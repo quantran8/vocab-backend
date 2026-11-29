@@ -1,6 +1,6 @@
 # Từ và nghĩa: đơn vị học, đơn vị đếm, mục tiêu buổi học
 
-Trạng thái: **đã chốt hướng sản phẩm (2026-11-29), chưa triển khai**. Khi phần nào đã code, chuyển nó sang `DECISIONS.md` và xoá khỏi đây.
+Trạng thái: **đã chốt hướng sản phẩm (2026-11-29)**. Bước 4 (chế độ Tự động) đã triển khai, xem `DECISIONS.md` "Session length (auto mode)"; các bước khác chưa. Khi phần nào đã code, chuyển nó sang `DECISIONS.md` và xoá khỏi đây.
 
 ## Vấn đề
 
@@ -70,7 +70,7 @@ Hệ quả: user chọn 5 từ nhưng có buổi chỉ nhận 3 từ mới; "+5 
 
 ### Cấu trúc
 
-> **Ôn** (nghĩa đến hạn) → **Học mới**: *Từ mới*, rồi *Mở rộng* → **Nhớ lại**
+> **Ôn** (nghĩa đến hạn) → **Học mới**: *Từ mới*, rồi *Mở rộng* (tách nhóm, từ mới trước) → **Nhớ lại**
 
 ### Hai chế độ
 
@@ -98,7 +98,7 @@ Hệ quả: user chọn 5 từ nhưng có buổi chỉ nhận 3 từ mới; "+5 
 
 ### Ưu tiên trong một buổi
 
-1. **Ôn đến hạn** trước: ôn đúng hạn mới giữ được trí nhớ. Ở Tự động, ôn chiếm tối đa `reviewShareMax` ngân sách thời gian khi scope còn từ mới.
+1. **Ôn đến hạn** trước: ôn đúng hạn mới giữ được trí nhớ. Ở Tự động, ôn chiếm tối đa `reviewShareMax` ngân sách thời gian khi scope còn từ mới; `reviewsPerSession` (nếu user đặt) vẫn là giới hạn trên.
 2. **Từ mới:** Tự chọn đúng X; Tự động lấy phần còn lại, tối thiểu `minNewWordsAuto` khi scope còn.
 3. **Mở rộng:** nghĩa user chọn ("Học nghĩa này") trước, rồi theo toggle; ≤ `maxExpansionsPerSession`.
 4. **Scope hết từ mới:** mở rộng là toàn bộ phần học mới (vẫn theo toggle và giới hạn). `scope_exhausted` chỉ khi cả hai đều hết.
@@ -147,7 +147,8 @@ Mục tiêu là mỗi buổi. Học xong một buổi luôn plan được buổi
 | `maxExpansionsPerSession` | 3 |
 | `minNewWordsAuto` | 2 |
 | `reviewShareMax` | 0.6 |
-| Thời gian ước tính mỗi loại bài | cần đo |
+| Thời gian ước tính mỗi loại bài | tạm: thẻ học 20 s, `select` 6, `cloze_select` 9, `typing` 14, `fly_reorder` 11, `recording` 12 (`POLICY.sessionBudget`); cần đo |
+| `maxNewWordsAuto` | 20 |
 | Lựa chọn thời lượng | 5 · 10 · 15 phút |
 
 ## Thay đổi
@@ -179,10 +180,8 @@ Mục tiêu là mỗi buổi. Học xong một buổi luôn plan được buổi
 1. Free limit theo Word (độc lập, dính paywall).
 2. `sense_tier`, item mở rộng, toggle, "Học nghĩa này", tách kết quả session, scope.
 3. Journey: `newMeanings`, `masteredWords`, tiến độ nghĩa.
-4. Chế độ Tự động: ngân sách thời gian, onboarding mới, migration user cũ.
+4. Chế độ Tự động: ngân sách thời gian, onboarding mới, migration user cũ. **Đã triển khai** (`session-budget.ts`, migration `0031_session_minutes`).
 
 ## Còn mở
 
 - **Thời gian ước tính mỗi loại bài:** cần số đo thật trước khi bật chế độ Tự động. `raw_events` có dấu thời gian từng bài không, hay chỉ dùng được thời lượng cả session.
-- **`reviewsPerSession` ở chế độ Tự động:** bỏ, hay giữ làm giới hạn trên trong ngân sách thời gian.
-- **Thứ tự giữa từ mới và mở rộng trong phần học mới:** tách nhóm (từ mới trước) hay xen kẽ; ảnh hưởng tới interleaver.

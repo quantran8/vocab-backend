@@ -45,7 +45,9 @@ export const userSettings = pgTable('user_settings', {
   explanationLocale: varchar('explanation_locale', { length: 32 }).notNull().default('vi-VN'),
   uiLocale: varchar('ui_locale', { length: 32 }).notNull().default('vi-VN'),
   timeZone: varchar('time_zone', { length: 64 }).notNull().default('Asia/Ho_Chi_Minh'),
-  dailyNewWordGoal: smallint('daily_new_word_goal').notNull().default(5),
+  /** Fixed mode; null in auto mode, where sessionMinutes is set instead. */
+  dailyNewWordGoal: smallint('daily_new_word_goal').default(5),
+  sessionMinutes: smallint('session_minutes'),
   /** Sessions the learner plans per week; a checkpoint challenge opens after this many. */
   weeklySessionGoal: smallint('weekly_session_goal').notNull().default(7),
   updatedAt: ts('updated_at').notNull().defaultNow(),

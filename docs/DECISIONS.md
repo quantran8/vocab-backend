@@ -76,6 +76,22 @@ Built from "Syll — Scope Completion & Review Load" v1.0, plus the follow-ups A
 | Known check (D) | Opt-in via `knownCheck: true`. A typing recall before the card; passed first try without hints, the word is learned with a 168 h first interval and its single-meaning tasks may be skipped. Failed checks are neither memory signals nor evidence. | Product experiment for learners who already know English. |
 | Simulation (§13) | Not run. `routineEstimateTable` is empty, so the goal hint is off. | Separate follow-up; its results settle the thresholds above. |
 
+## Session length (auto mode)
+
+Phase 4 of `docs/word-and-meaning.md`. Numbers are `[TRIAL]` in `POLICY.sessionBudget`; the split is `src/modules/review-load/domain/session-budget.ts`.
+
+| Topic | Current behavior | Why |
+| --- | --- | --- |
+| Two modes | `user_settings.session_minutes` (5/10/15, auto) or `daily_new_word_goal` (fixed); a CHECK keeps exactly one non-null. `PUT /v1/me/settings` takes one of them and clears the other; both at once is 400. | One stored mode, no flag that can disagree with the values. |
+| New rows | Default stays fixed at `daily_new_word_goal = 5`, `session_minutes` NULL. The new onboarding sends `sessionMinutes`. Existing rows keep their goal (the doc's "user cũ" rule). | A row is created at sign-up, before onboarding; older app builds read `dailyNewWordGoal` as a number and would break on NULL. |
+| Budget | Reviews first, up to `reviewShareMax` (0.6) of the time while new learning remains, leaving room for `minNewWordsAuto` (2) new words; then expansions (≤ `maxExpansionsPerSession`, toggle on); leftover to more new words (≤ `maxNewWordsAuto` 20). Once new learning is used up, its unused time goes back to reviews. | Doc "Ưu tiên trong một buổi". |
+| Time estimates | Per step: learn card 20 s, select 6, cloze_select 9, typing 14, fly_reorder 11, recording 12. A review is one Daily task weighted by `classPickWeight` (≈ 9.3 s); a new word or expansion is card + gloss + reverse + recall + gloss (≈ 50.5 s, +12 s with speaking). With speaking, the first `dailySpeakingCap` reviews add a recording. | Derived from what `buildPlan` issues; guesses until task times are measured. |
+| `reviewsPerSession` in auto | Kept as an upper bound on the review part; `null` means the time budget decides. | Open question in the doc, decided. |
+| New words vs expansions | Grouped: new words first, then expansions. | Open question in the doc, decided; keeps the interleaver unchanged. |
+| Fixed-mode controls | `new-word-override` PUT in auto mode is `409 NEW_WORD_OVERRIDE_AUTO_MODE`; switching to auto clears an override. A stored `autoBalanceNewWords` is kept but ignored; learn-home reports `override: null`, `autoBalance: false`, `promptChoice: false`. | The time budget already balances reviews and new words. |
+| Hooks | Planner and learn-home call `withSessionBudget` / `withSessionBudgetRow`, which put the budget into the goal and review cap the fixed-mode code reads. `newWords.requested` is the budget's new-word count (2 when scope is exhausted, so the reason is `scope_exhausted`). | Keeps fixed mode on its existing path. |
+| Known gaps | The free limit is applied after the split, so its unused time is not given to reviews. Expansions are reserved by the toggle and the cap, not by how many settled words exist, so a learner with none gets a shorter session. Fixed-mode `estimatedMinutes` counts no expansions. | Waiting for the expansion count from the planner work. |
+
 ## Ranking & Tier
 
 Built from "Syll — Ranking & Tier" v1.2, whose LP formula (§2) stands in for the Learning Points spec we do not have. Every number is `[TRIAL]` in `POLICY.lp`, `POLICY.tier` and `POLICY.ranking`; none is approved for launch (gates P1–P8 stay open).

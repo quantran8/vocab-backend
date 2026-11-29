@@ -3,6 +3,7 @@ import { Clock } from '../../../common/clock';
 import { DEFAULT_ACCENT, SPEAKING_STATUS } from '../../../common/constants/domain';
 import { MS_PER_DAY } from '../../../common/constants/time';
 import { activeOverride, effectiveNewWords, reviewsPerSession, scopeStatus, shouldPromptChoice } from '../../review-load/domain/review-load';
+import { estimateMinutes, sizeMode, withSessionBudgetRow, type Sized } from '../../review-load/domain/session-budget';
 import { ApiError } from '../../../common/http/api-error';
 import { AppConfig } from '../../../config/app-config';
 import { toDate } from '../../../db/db';
@@ -111,8 +112,9 @@ const wordSummary = (rows: MeaningRow[], meaningCount: number, ipaVaries: boolea
   })),
 });
 
-function learnHomeView(row: LearnHomeRow, now: Date, plan: PlanView) {
-  const { remaining, pendingCustom, topics, dailyNewWordGoal, reviewsPerSession: chosenReviews, autoBalanceNewWords, overrideValue, overrideMode, overrideUntil, lastPromptedBacklog, ...counts } = row;
+function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
+  const { remaining, pendingCustom, topics, dailyNewWordGoal, reviewsPerSession: chosenReviews, autoBalanceNewWords, overrideValue, overrideMode, overrideUntil, lastPromptedBacklog,
+    sessionMinutes, dailySpeaking, expandKnownWords: _expand, sessionBudget, ...counts } = row;
   const backlog = counts.dueCount;
   const stored = overrideValue === null || overrideMode === null
     ? null
@@ -121,18 +123,22 @@ function learnHomeView(row: LearnHomeRow, now: Date, plan: PlanView) {
   const free = freeRemaining(plan);
   const budget = effectiveNewWords({ goal: dailyNewWordGoal, override, autoBalance: autoBalanceNewWords, backlog, remaining, pendingCustom, freeRemaining: free, now });
   const status = scopeStatus(remaining, budget.chosen, counts.checkpointSessionsRequired);
+  const dueCap = reviewsPerSession(chosenReviews, dailyNewWordGoal);
+  const content = { reviews: Math.min(backlog, dueCap), newWords: budget.value, expansions: sessionBudget?.expansions ?? 0 };
   return {
     ...counts,
     scope: { ...status, remainingNewMeanings: remaining, pendingCustomMeanings: pendingCustom, topics },
     reviewLoad: {
       backlog,
-      dueCap: reviewsPerSession(chosenReviews, dailyNewWordGoal),
+      dueCap,
       effectiveNewPerSession: budget.value,
       newWordReason: budget.reason,
       override,
       autoBalance: autoBalanceNewWords,
-      promptChoice: shouldPromptChoice(backlog, lastPromptedBacklog),
+      // Review Load Choice is fixed-mode only: auto mode balances by time.
+      promptChoice: sessionMinutes === null && shouldPromptChoice(backlog, lastPromptedBacklog),
     },
+    sessionSize: { mode: sizeMode(row), sessionMinutes, estimatedMinutes: estimateMinutes(content, dailySpeaking) },
     // Free tier only: how many of its new words the learner has used.
     freeAllowance: plan.limits && { used: plan.limits.newWordsUsed, max: plan.limits.maxNewWords, remaining: free },
   };
@@ -151,7 +157,7 @@ export class ProgressService {
     const now = this.clock.now();
     const [row, plan] = await Promise.all([this.repository.learnHomeCounts(userId, now), this.entitlements.plan(userId, now)]);
     if (!row) throw new ApiError('NOT_FOUND', 'Settings not found');
-    return learnHomeView(row, now, plan);
+    return learnHomeView(withSessionBudgetRow(row), now, plan);
   }
 
   async words(userId: string, limit: number, offset: number, query?: string) {

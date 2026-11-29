@@ -32,6 +32,7 @@
     { "idx": 27, "version": "7", "when": 1761868800027, "tag": "0027_content_reports", "breakpoints": true },
     { "idx": 28, "version": "7", "when": 1761868800028, "tag": "0028_playstore", "breakpoints": true },
     { "idx": 29, "version": "7", "when": 1761868800029, "tag": "0029_topic_color", "breakpoints": true },
-    { "idx": 30, "version": "7", "when": 1761868800030, "tag": "0030_sense_tier", "breakpoints": true }
+    { "idx": 30, "version": "7", "when": 1761868800030, "tag": "0030_sense_tier", "breakpoints": true },
+    { "idx": 31, "version": "7", "when": 1761868800031, "tag": "0031_session_minutes", "breakpoints": true }
   ]
 }

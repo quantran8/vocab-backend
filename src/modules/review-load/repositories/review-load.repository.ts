@@ -9,18 +9,23 @@ export class ReviewLoadRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   // Without `until`, until_date ends with the learner's local Sunday (Postgres weeks start on Monday).
-  // No row means the value is not below the goal.
+  // No override means the value is not below the goal, or auto mode (no goal).
   async setOverride(userId: string, value: number, mode: NewWordOverrideMode, until: Date | null, now: Date) {
     const endOfWeek = sql`(date_trunc('week', ${now}::timestamptz AT TIME ZONE time_zone) + interval '7 days' - interval '1 second') AT TIME ZONE time_zone`;
-    const { rows: [row] } = await this.db.execute<{ value: number; mode: NewWordOverrideMode; until: string | null }>(sql`
-      UPDATE user_settings
-      SET new_word_override = ${value}::smallint, new_word_override_mode = ${mode},
-        new_word_override_until = CASE WHEN ${mode}::text = ${NEW_WORD_OVERRIDE_MODE.UNTIL_DATE}
-          THEN COALESCE(${until}::timestamptz, ${endOfWeek}) END,
-        updated_at = ${now}::timestamptz
-      WHERE user_id = ${userId}::uuid AND daily_new_word_goal > ${value}::smallint
-      RETURNING new_word_override::int AS value, new_word_override_mode AS mode, new_word_override_until AS until`);
-    return row && { ...row, until: row.until === null ? null : toDate(row.until) };
+    const { rows: [row] } = await this.db.execute<{ value: number | null; mode: NewWordOverrideMode | null; until: string | null; autoMode: boolean }>(sql`
+      WITH u AS (
+        UPDATE user_settings
+        SET new_word_override = ${value}::smallint, new_word_override_mode = ${mode},
+          new_word_override_until = CASE WHEN ${mode}::text = ${NEW_WORD_OVERRIDE_MODE.UNTIL_DATE}
+            THEN COALESCE(${until}::timestamptz, ${endOfWeek}) END,
+          updated_at = ${now}::timestamptz
+        WHERE user_id = ${userId}::uuid AND daily_new_word_goal > ${value}::smallint
+        RETURNING new_word_override::int AS value, new_word_override_mode AS mode, new_word_override_until AS until)
+      SELECT u.value, u.mode, u.until, s.session_minutes IS NOT NULL AS "autoMode"
+      FROM user_settings s LEFT JOIN u ON true
+      WHERE s.user_id = ${userId}::uuid`);
+    const override = row?.value != null && row.mode !== null ? { value: row.value, mode: row.mode, until: row.until === null ? null : toDate(row.until) } : null;
+    return { override, autoMode: row?.autoMode ?? false };
   }
 
   async clearOverride(userId: string, now: Date) {

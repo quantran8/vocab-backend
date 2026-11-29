@@ -347,6 +347,10 @@ export const NEW_WORD_OVERRIDE_MODE = { UNTIL_DATE: 'until_date', UNTIL_BACKLOG_
 export type NewWordOverrideMode = (typeof NEW_WORD_OVERRIDE_MODE)[keyof typeof NEW_WORD_OVERRIDE_MODE];
 export const NEW_WORD_OVERRIDE_MODES = Object.values(NEW_WORD_OVERRIDE_MODE);
 
+/** Daily sizing: AUTO splits a session length (user_settings.session_minutes), FIXED keeps daily_new_word_goal. */
+export const SESSION_SIZE_MODE = { AUTO: 'auto', FIXED: 'fixed' } as const;
+export type SessionSizeMode = (typeof SESSION_SIZE_MODE)[keyof typeof SESSION_SIZE_MODE];
+
 export const NEW_WORDS_BLOCKED_REASON = { SCOPE_EXHAUSTED: 'scope_exhausted', CHECKPOINT_GATE: 'checkpoint_gate' } as const;
 export type NewWordsBlockedReason = (typeof NEW_WORDS_BLOCKED_REASON)[keyof typeof NEW_WORDS_BLOCKED_REASON];
 

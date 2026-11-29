@@ -10,7 +10,8 @@ import { backlogSql, pendingCustomSql, remainingNewSql, scopeMembershipSql, unle
 export type LearnHomeRow = {
   dueCount: number; checkpointAvailable: number; checkpointSessionsDone: number; checkpointSessionsRequired: number; learnedTotal: number;
   remaining: number; pendingCustom: number; topics: { topicId: string; remainingNewMeanings: number; totalMeanings: number }[];
-  dailyNewWordGoal: number; reviewsPerSession: number | null; autoBalanceNewWords: boolean;
+  dailyNewWordGoal: number | null; reviewsPerSession: number | null; autoBalanceNewWords: boolean;
+  sessionMinutes: number | null; dailySpeaking: boolean; expandKnownWords: boolean;
   overrideValue: number | null; overrideMode: NewWordOverrideMode | null; overrideUntil: string | null;
   lastPromptedBacklog: number | null;
 };
@@ -84,6 +85,7 @@ export class ProgressRepository {
            FROM (${scopeMembershipSql(userId, locale)}) sm
            GROUP BY sm.topic_id) x) AS topics,
         us.daily_new_word_goal::int AS "dailyNewWordGoal", us.reviews_per_session::int AS "reviewsPerSession", us.auto_balance_new_words AS "autoBalanceNewWords",
+        us.session_minutes::int AS "sessionMinutes", us.daily_speaking AS "dailySpeaking", us.expand_known_words AS "expandKnownWords",
         us.new_word_override::int AS "overrideValue", us.new_word_override_mode AS "overrideMode", us.new_word_override_until AS "overrideUntil",
         (SELECT last_prompted_backlog FROM user_review_load_prompts WHERE user_id = ${userId}::uuid) AS "lastPromptedBacklog"
       FROM user_settings us
