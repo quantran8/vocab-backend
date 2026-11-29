@@ -111,7 +111,8 @@ export const POLICY = {
   // All-time chart: monthly points up to this span, then quarterly, then yearly.
   // New content reports per learner per rolling 24h; replays and duplicates are free.
   contentReport: { perDay: 20, noteMaxChars: 500, excerptMaxChars: 256 },
-  learningHistory: { monthlyBucketsUpToMonths: 24, quarterlyBucketsUpToMonths: 120 },
+  // dailyChainMinutes: how soon after an all-review Daily's commit the app's follow-up new-words Daily is planned.
+  learningHistory: { monthlyBucketsUpToMonths: 24, quarterlyBucketsUpToMonths: 120, dailyChainMinutes: 10 },
   journey: { defaultHistorySegments: 2, maxHistorySegments: 10, defaultFutureSegments: 1, maxFutureSegments: 3 },
   // Match Madness [TRIAL]: recognition practice only, never SRS or speaking progress. Bump `version` when any value changes.
   challenge: {

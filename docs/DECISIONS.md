@@ -130,7 +130,8 @@ Built from "Syll — Ranking & Tier" v1.2, whose LP formula (§2) stands in for 
 | New words list | `GET /v1/me/learning-journey/words` pages the period's new words with the meanings learned in it; `week.recentWords` names the newest three for Home | Home's "+24 · resilient, …" must lead somewhere that lists them |
 | Time zone | `user_settings.time_zone`; the request carries none | One source per account, so two devices never disagree; review-load already uses it |
 | Word | Counted per Word (`word_types.word_id`), first Meaning learned wins | A Word with several Meanings is one new word to the learner |
-| Sessions | Committed sessions of every mode except `checkpoint_challenge`. A Daily split into reviews then new words counts twice | There is no flow id to merge them by |
+| Sessions | `completedSessions`: committed sessions of every mode except `checkpoint_challenge`; a Daily split into reviews then new words counts twice. `studySessions` counts that split once: the planner flags an all-review Daily with no `withheldReason` (`scope_snapshot.chainsToNewWords`, the exact case the app continues), and the first session planned after its commit, if a committed non-`reviewOnly` Daily planned within `dailyChainMinutes`, is its second half | No new column: the flag sits in the existing `scope_snapshot`. With today's goals (≥ 1 new word) an all-review Daily always has a reason, so the two counts are equal until planning changes |
+| Goal weeks | `goalWeeks` judges whole Mon–Sun weeks against today's `weekly_session_goal`; the current week counts only once reached | The goal is not versioned; an unfinished week is not a miss yet |
 | Reviews | One per (session, Meaning) with a memory observation, excluding Meanings that session learned | Observations already exclude failed known-checks and skipped tasks |
 | LP days differ | LP `scoring_day` is UTC; journey days are local | The two are never shown side by side |
 
