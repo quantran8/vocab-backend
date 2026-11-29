@@ -1,6 +1,6 @@
 # Từ và nghĩa: đơn vị học, đơn vị đếm, mục tiêu buổi học
 
-Trạng thái: **đã chốt hướng sản phẩm (2026-11-29), chưa triển khai**. Khi phần nào đã code, chuyển nó sang `DECISIONS.md` và xoá khỏi đây.
+Trạng thái: **đã chốt hướng sản phẩm (2026-11-29)**. Bước 1–2 của "Thứ tự triển khai" đã triển khai (free limit theo Word, tier, mở rộng, toggle, "Học nghĩa này", tách kết quả, scope); quyết định nằm ở `DECISIONS.md` "Words and meanings", contract ở `FRONTEND_FLOW.md`. Bước 3–4 chưa làm. Khi phần nào đã code, chuyển nó sang `DECISIONS.md` và xoá khỏi đây.
 
 ## Vấn đề
 
@@ -176,8 +176,8 @@ Mục tiêu là mỗi buổi. Học xong một buổi luôn plan được buổi
 
 ### Thứ tự triển khai
 
-1. Free limit theo Word (độc lập, dính paywall).
-2. `sense_tier`, item mở rộng, toggle, "Học nghĩa này", tách kết quả session, scope.
+1. Free limit theo Word (độc lập, dính paywall). **Đã triển khai.**
+2. `sense_tier`, item mở rộng, toggle, "Học nghĩa này", tách kết quả session, scope. **Đã triển khai** (planner, learn-home, commit; admin/AI gán tier do phần admin/content làm).
 3. Journey: `newMeanings`, `masteredWords`, tiến độ nghĩa.
 4. Chế độ Tự động: ngân sách thời gian, onboarding mới, migration user cũ.
 

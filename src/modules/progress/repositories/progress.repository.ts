@@ -5,11 +5,14 @@ import { DB, Db } from '../../../db/db';
 import { MeaningOverride } from '../../practice-resolver/meaning-override';
 import { MeaningSnapshot } from '../../practice-resolver/task.types';
 import { needPracticeWordsSql, weakMeaningsSql, weakSince } from '../../review-load/repositories/weak-scope.sql';
-import { backlogSql, pendingCustomSql, remainingNewSql, scopeMembershipSql, unlearnedSql } from '../../review-load/repositories/review-scope.sql';
+import {
+  backlogSql, knownWordSql, pendingCustomSql, pendingCustomWordsSql, remainingExpansionsSql, remainingNewSql, remainingNewWordsSql, scopeMembershipSql, unlearnedSql,
+} from '../../review-load/repositories/review-scope.sql';
 
 export type LearnHomeRow = {
   dueCount: number; checkpointAvailable: number; checkpointSessionsDone: number; checkpointSessionsRequired: number; learnedTotal: number;
-  remaining: number; pendingCustom: number; topics: { topicId: string; remainingNewMeanings: number; totalMeanings: number }[];
+  remaining: number; pendingCustom: number; remainingNewWords: number; pendingCustomWords: number; remainingExpansions: number;
+  topics: { topicId: string; remainingNewMeanings: number; remainingNewWords: number; remainingExpansions: number; totalMeanings: number }[];
   dailyNewWordGoal: number; reviewsPerSession: number | null; autoBalanceNewWords: boolean;
   overrideValue: number | null; overrideMode: NewWordOverrideMode | null; overrideUntil: string | null;
   lastPromptedBacklog: number | null;
@@ -76,12 +79,21 @@ export class ProgressRepository {
         (SELECT count(*)::int FROM user_meaning_progress WHERE user_id = ${userId}::uuid) AS "learnedTotal",
         ${remainingNewSql(userId, locale)} AS remaining,
         ${pendingCustomSql(userId, locale)} AS "pendingCustom",
-        (SELECT COALESCE(json_agg(json_build_object('topicId', x.topic_id, 'remainingNewMeanings', x.remaining, 'totalMeanings', x.total)
-            ORDER BY x.topic_id), '[]'::json)
+        ${remainingNewWordsSql(userId, locale)} AS "remainingNewWords",
+        ${pendingCustomWordsSql(userId, locale)} AS "pendingCustomWords",
+        ${remainingExpansionsSql(userId, locale, sql`us.expand_known_words`)} AS "remainingExpansions",
+        (SELECT COALESCE(json_agg(json_build_object('topicId', x.topic_id, 'remainingNewMeanings', x.remaining, 'remainingNewWords', x.new_words,
+            'remainingExpansions', x.expansions, 'totalMeanings', x.total) ORDER BY x.topic_id), '[]'::json)
          FROM (
            SELECT sm.topic_id, count(DISTINCT sm.meaning_id)::int AS total,
-             (count(DISTINCT sm.meaning_id) FILTER (WHERE ${unlearnedSql(userId, sql`sm.meaning_id`)}))::int AS remaining
+             (count(DISTINCT sm.meaning_id) FILTER (WHERE ${unlearnedSql(userId, sql`sm.meaning_id`)}))::int AS remaining,
+             (count(DISTINCT wt.word_id) FILTER (WHERE NOT k.known))::int AS new_words,
+             -- A topic Meaning of a known Word is an expansion of any tier, but only while the toggle is on.
+             (count(DISTINCT sm.meaning_id) FILTER (WHERE k.known AND us.expand_known_words AND ${unlearnedSql(userId, sql`sm.meaning_id`)}))::int AS expansions
            FROM (${scopeMembershipSql(userId, locale)}) sm
+           JOIN meanings m ON m.id = sm.meaning_id
+           JOIN word_types wt ON wt.id = m.type_id
+           CROSS JOIN LATERAL (SELECT ${knownWordSql(userId, sql`wt.word_id`)} AS known) k
            GROUP BY sm.topic_id) x) AS topics,
         us.daily_new_word_goal::int AS "dailyNewWordGoal", us.reviews_per_session::int AS "reviewsPerSession", us.auto_balance_new_words AS "autoBalanceNewWords",
         us.new_word_override::int AS "overrideValue", us.new_word_override_mode AS "overrideMode", us.new_word_override_until AS "overrideUntil",

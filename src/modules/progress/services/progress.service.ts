@@ -112,18 +112,24 @@ const wordSummary = (rows: MeaningRow[], meaningCount: number, ipaVaries: boolea
 });
 
 function learnHomeView(row: LearnHomeRow, now: Date, plan: PlanView) {
-  const { remaining, pendingCustom, topics, dailyNewWordGoal, reviewsPerSession: chosenReviews, autoBalanceNewWords, overrideValue, overrideMode, overrideUntil, lastPromptedBacklog, ...counts } = row;
+  const { remaining, pendingCustom, remainingNewWords, pendingCustomWords, remainingExpansions, topics, dailyNewWordGoal, reviewsPerSession: chosenReviews, autoBalanceNewWords, overrideValue, overrideMode, overrideUntil, lastPromptedBacklog, ...counts } = row;
   const backlog = counts.dueCount;
   const stored = overrideValue === null || overrideMode === null
     ? null
     : { value: overrideValue, mode: overrideMode, until: overrideUntil === null ? null : toDate(overrideUntil) };
   const override = activeOverride(stored, now);
   const free = freeRemaining(plan);
-  const budget = effectiveNewWords({ goal: dailyNewWordGoal, override, autoBalance: autoBalanceNewWords, backlog, remaining, pendingCustom, freeRemaining: free, now });
-  const status = scopeStatus(remaining, budget.chosen, counts.checkpointSessionsRequired);
+  // The budget counts Words, as the planner does.
+  const budget = effectiveNewWords({
+    goal: dailyNewWordGoal, override, autoBalance: autoBalanceNewWords, backlog, remaining: remainingNewWords, pendingCustom: pendingCustomWords, freeRemaining: free, now,
+  });
+  const status = scopeStatus(remaining, remainingNewWords, budget.chosen, counts.checkpointSessionsRequired);
   return {
     ...counts,
-    scope: { ...status, remainingNewMeanings: remaining, pendingCustomMeanings: pendingCustom, topics },
+    scope: {
+      ...status, remainingNewMeanings: remaining, pendingCustomMeanings: pendingCustom,
+      remainingNewWords, pendingCustomWords, remainingExpansions, topics,
+    },
     reviewLoad: {
       backlog,
       dueCap: reviewsPerSession(chosenReviews, dailyNewWordGoal),

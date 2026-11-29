@@ -29,6 +29,8 @@ export const settingsSchema = z
     reviewsPerSession: z.number().int().min(POLICY.session.reviewsPerSession.min).max(POLICY.session.reviewsPerSession.max).nullable().optional(),
     leaderboardVisible: z.boolean().optional(),
     dailySpeaking: z.boolean().optional(),
+    // Daily may add further Meanings of known, settled Words (docs/word-and-meaning.md).
+    expandKnownWords: z.boolean().optional(),
   })
   .refine((value) => Object.keys(value).length > 0, 'No settings provided');
 

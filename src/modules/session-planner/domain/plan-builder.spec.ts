@@ -1,7 +1,7 @@
-import { ASSESSMENT_INTENT, PROMPT_TYPE, SESSION_MODE, TASK_PHASE, TEMPLATE } from '../../../common/constants/domain';
+import { ASSESSMENT_INTENT, NEW_ITEM_KIND, PROMPT_TYPE, SESSION_MODE, TASK_PHASE, TEMPLATE } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 import { DistractorView, MeaningSnapshot } from '../../practice-resolver/task.types';
-import { buildPlan, PlannedTask, PlanInput } from './plan-builder';
+import { buildPlan, PlannedLearn, PlannedTask, PlanInput } from './plan-builder';
 
 const snapshot = (lemma: string): MeaningSnapshot => ({
   wordId: `w-${lemma}`, lemma, typeId: 't', partOfSpeech: 'verb', meaningId: `m-${lemma}`, cefrLevel: 'B1',
@@ -133,5 +133,39 @@ describe('Daily review', () => {
     });
     expect(steps.filter((s) => s.kind === 'learn')).toHaveLength(1);
     expect(steps.some((s) => s.kind === 'task' && s.task.template === TEMPLATE.RECORDING)).toBe(false);
+  });
+});
+
+describe('New learning kinds', () => {
+  const learn = (input: Partial<PlanInput>) => buildPlan({
+    mode: SESSION_MODE.DAILY, newTargets: [], reviewTargets: [], pool, curated: [], proficiency: null, rng: () => 0.5,
+    ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: true, allowPlaceholderAudio: true },
+    ...input,
+  });
+
+  it('tags each learn step and its tasks, and shows an expansion what the learner already knows', () => {
+    const steps = learn({ newTargets: [snapshot('borrow'), snapshot('gather')], expansions: new Map([['m-gather', ['tụ tập']]]), knownCheck: true });
+    const learns = steps.filter((s): s is PlannedLearn => s.kind === 'learn');
+    expect(learns.map((s) => [s.meaningId, s.newItemKind])).toEqual([['m-borrow', NEW_ITEM_KIND.NEW_WORD], ['m-gather', NEW_ITEM_KIND.EXPANSION]]);
+    expect(learns[0].card).toMatchObject({ newItemKind: NEW_ITEM_KIND.NEW_WORD });
+    expect(learns[0].card).not.toHaveProperty('knownMeanings');
+    expect(learns[1].card).toMatchObject({ newItemKind: NEW_ITEM_KIND.EXPANSION, knownMeanings: ['tụ tập'] });
+    for (const task of steps.filter((s): s is PlannedTask => s.kind === 'task')) {
+      const kind = task.task.targets.some((t) => t.meaningId === 'm-gather' || t.pronunciationId === 'p-gather') ? NEW_ITEM_KIND.EXPANSION : NEW_ITEM_KIND.NEW_WORD;
+      expect(task.newItemKind).toBe(kind);
+    }
+  });
+
+  it('a match never pairs two Meanings of one Word', () => {
+    const sense = (id: string): MeaningSnapshot => ({ ...snapshot('bank'), meaningId: `m-${id}`, meaningText: `nghĩa ${id}` });
+    for (let seed = 0; seed < 20; seed += 1) {
+      let state = seed + 1;
+      const rng = () => ((state = (state * 16807) % 2147483647) / 2147483647);
+      const steps = buildPlan({
+        mode: SESSION_MODE.RANDOM_PRACTICE, newTargets: [], reviewTargets: [sense('a'), sense('b'), snapshot('clarify'), snapshot('notice')],
+        pool, curated: [], proficiency: null, rng, ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: true, allowPlaceholderAudio: true },
+      }).filter((s): s is PlannedTask => s.kind === 'task' && s.task.template === TEMPLATE.MATCH);
+      for (const { task } of steps) expect(task.targets.filter((t) => t.meaningId === 'm-a' || t.meaningId === 'm-b').length).toBeLessThanOrEqual(1);
+    }
   });
 });

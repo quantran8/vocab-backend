@@ -1,5 +1,5 @@
 import {
-  ASSESSMENT_INTENT, AssessmentIntent, DELIVERY_MODE, FSRS_GRADE, FsrsGrade, MEMORY_SIGNAL, MemorySignal, OUTCOME, Outcome,
+  ASSESSMENT_INTENT, AssessmentIntent, DELIVERY_MODE, FSRS_GRADE, FsrsGrade, MEMORY_SIGNAL, MemorySignal, NEW_ITEM_KIND, OUTCOME, Outcome,
   Skill, SPEAKING_CHANGE, SPEAKING_METHOD, SPEAKING_STATUS, TASK_PHASE, TaskPhase,
 } from '../../../common/constants/domain';
 import { addHours } from '../../../common/constants/time';
@@ -135,6 +135,14 @@ describe('newWordSummary', () => {
       const { struggledAt, cause } = i as { struggledAt?: Skill; cause?: string };
       return { group, struggledAt, ...(cause && { cause }) };
     }));
+
+  it('counts expansions apart from new words, and reads an old plan\'s step as a new word', () => {
+    const steps = [step('a'), { ...step('b'), newItemKind: NEW_ITEM_KIND.EXPANSION }, { ...step('c'), newItemKind: NEW_ITEM_KIND.EXPANSION }];
+    const summary = run([], new Set(['c']), steps);
+    expect(summary).toMatchObject({ total: 2, expansions: 1 });
+    expect(summary.groups.smooth.map((i) => [i.meaningId, i.newItemKind])).toEqual([['a', NEW_ITEM_KIND.NEW_WORD], ['b', NEW_ITEM_KIND.EXPANSION]]);
+    expect(summary.groups.known.map((i) => i.newItemKind)).toEqual([NEW_ITEM_KIND.EXPANSION]);
+  });
 
   it('every task right and unhinted: picked up right away', () => {
     expect(groupOf(run([{ id: '1', ordinal: 1, outcome: OUTCOME.CORRECT }]))).toEqual([{ group: 'smooth', struggledAt: undefined }]);
