@@ -80,22 +80,36 @@ const periodCtes = (userId: string, period: HistoryPeriod, now: Date) => sql`
 
 /**
  * Per Word in `source` (a CTE with `word_id`, after `periodCtes`): the mastery denominator, how many of it are learned,
- * and whether every one is learned with stability ≥ masteryStabilityDays. The denominator is every learned Meaning
- * plus the core/common (NULL = common) Meanings the learner can see. See docs/word-and-meaning.md.
+ * and whether every one is learned with stability ≥ masteryStabilityDays. The denominator is the Word's core/common
+ * (NULL = common) Meanings, learned or visible to the learner; a Word with none falls back to its learned Meanings.
+ * Peripheral Meanings never count otherwise, so learning one cannot take mastery away. See docs/word-and-meaning.md.
  */
 const wordMasteryCte = (userId: string, now: Date, source: SQL) => sql`
       word_mastery AS (
-        SELECT s.word_id, count(*) FILTER (WHERE p.meaning_id IS NOT NULL)::int AS learned, count(*)::int AS total,
-          bool_and(COALESCE(p.stability >= ${masteryStabilityDays}::numeric, false)) AS mastered
-        FROM cfg, ${source} s
-        JOIN word_types wt ON wt.word_id = s.word_id
-        JOIN meanings m ON m.type_id = wt.id AND (m.owner_user_id IS NULL OR m.owner_user_id = ${userId}::uuid)
-        LEFT JOIN user_meaning_progress p ON p.user_id = ${userId}::uuid AND p.meaning_id = m.id AND p.learned_at <= ${now}::timestamptz
-        WHERE p.meaning_id IS NOT NULL
-          OR (COALESCE(m.sense_tier, ${SENSE_TIER.COMMON}) IN (${SENSE_TIER.CORE}, ${SENSE_TIER.COMMON})
-            AND (m.owner_user_id IS NOT NULL OR EXISTS (SELECT 1 FROM active_meaning_publications a
-              WHERE a.meaning_id = m.id AND a.locale = cfg.explanation_locale AND a.recalled_at IS NULL)))
-        GROUP BY s.word_id
+        SELECT c.word_id,
+          CASE WHEN c.main_total > 0 THEN c.main_learned ELSE c.all_learned END AS learned,
+          CASE WHEN c.main_total > 0 THEN c.main_total ELSE c.all_learned END AS total,
+          CASE WHEN c.main_total > 0 THEN c.main_stable ELSE c.all_stable END AS mastered
+        FROM (
+          SELECT s.word_id,
+            count(*) FILTER (WHERE r.main)::int AS main_total,
+            count(*) FILTER (WHERE r.main AND r.learned)::int AS main_learned,
+            COALESCE(bool_and(r.stable) FILTER (WHERE r.main), false) AS main_stable,
+            count(*) FILTER (WHERE r.learned)::int AS all_learned,
+            COALESCE(bool_and(r.stable) FILTER (WHERE r.learned), false) AS all_stable
+          FROM cfg, ${source} s
+          JOIN word_types wt ON wt.word_id = s.word_id
+          JOIN meanings m ON m.type_id = wt.id AND (m.owner_user_id IS NULL OR m.owner_user_id = ${userId}::uuid)
+          LEFT JOIN user_meaning_progress p ON p.user_id = ${userId}::uuid AND p.meaning_id = m.id AND p.learned_at <= ${now}::timestamptz
+          CROSS JOIN LATERAL (SELECT
+            p.meaning_id IS NOT NULL AS learned,
+            COALESCE(p.stability >= ${masteryStabilityDays}::numeric, false) AS stable,
+            COALESCE(m.sense_tier, ${SENSE_TIER.COMMON}) IN (${SENSE_TIER.CORE}, ${SENSE_TIER.COMMON})
+              AND (p.meaning_id IS NOT NULL OR m.owner_user_id IS NOT NULL OR EXISTS (SELECT 1 FROM active_meaning_publications a
+                WHERE a.meaning_id = m.id AND a.locale = cfg.explanation_locale AND a.recalled_at IS NULL)) AS main) r
+          WHERE r.learned OR r.main
+          GROUP BY s.word_id
+        ) c
       )`;
 
 @Injectable()

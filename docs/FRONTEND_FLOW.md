@@ -1314,7 +1314,7 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 - **Từ mới / `cumulativeWords`:** số Word (không phải Meaning) học lần đầu. Hai nghĩa của một từ tính một. Không giảm khi đổi scope, tạm dừng ôn hay quên; chỉ xoá tài khoản mới xoá.
 - **`newMeanings`:** số Meaning học lần đầu (`learned_at`) trong kỳ, cùng quy tắc ngày local với `newWords`. Nghĩa mới của từ đã biết tính vào đây nhưng không tính vào `newWords`, nên `newMeanings` ≥ `newWords`. Có cả trong `week` và từng `week.days[]`.
 - **`masteredWords`:** số Word đang thành thạo **tại thời điểm `asOf`**, giống nhau với mọi `period` (không có giá trị cuối kỳ vì backend không lưu lịch sử stability). Một Word thành thạo khi mọi nghĩa trong mẫu số đã học và có FSRS stability ≥ 21 ngày (`POLICY.wordProgress.masteryStabilityDays`).
-  - Mẫu số: các nghĩa `core`/`common` (chưa có tier coi là `common`) người học thấy được (nghĩa chung có bản publish đang hiệu lực theo `explanationLocale`, hoặc nghĩa riêng của chính người học), cộng mọi nghĩa đã học (kể cả `peripheral`, custom). Nghĩa riêng của người khác không bao giờ tính.
+  - Mẫu số: các nghĩa `core`/`common` (chưa có tier coi là `common`) đã học hoặc người học thấy được (nghĩa chung có bản publish đang hiệu lực theo `explanationLocale`, hoặc nghĩa riêng của chính người học). Nghĩa `peripheral` không bao giờ tính, kể cả khi đã học, nên học thêm nghĩa hiếm không làm mất thành thạo. Từ không có nghĩa `core`/`common` nào thì mẫu số là các nghĩa đã học. Nghĩa riêng của người khác không bao giờ tính.
   - Thành thạo có thể mất: quên làm stability giảm dưới ngưỡng. Nghĩa mới học (kể cả "Tôi biết từ này") chưa thành thạo ngay.
 - **`completedSessions`:** session commit thành công, mọi mode trừ `checkpoint_challenge`. Match Madness và placement không phải session. Daily tách phần ôn và phần từ mới thành hai session nên tính hai buổi.
 - **`reviewedMeanings`:** lượt ôn: mỗi Meaning đã học từ trước và có bằng chứng trong một session tính một lần cho session đó. Từ học mới, known-check trượt và task bỏ qua không tính.
@@ -1345,7 +1345,7 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 ```
 
 - `meaningTexts`: các nghĩa của từ đó học trong kỳ, theo thứ tự học, đúng chữ người học thấy (gồm bản tự sửa). App nối bằng "; ".
-- `meaningsLearned` / `meaningsTotal`: số nghĩa đã học (đến nay, không chỉ trong kỳ) trên mẫu số thành thạo, như `masteredWords`; app vẽ thanh "get ●●○". `meaningsTotal` ≥ 1 và có thể tăng khi người học học một nghĩa `peripheral`.
+- `meaningsLearned` / `meaningsTotal`: số nghĩa đã học (đến nay, không chỉ trong kỳ) trên mẫu số thành thạo, như `masteredWords`; app vẽ thanh "get ●●○". `meaningsTotal` ≥ 1; học một nghĩa `peripheral` không đổi hai số này (trừ từ không có nghĩa `core`/`common`).
 - `mastered`: Word đang thành thạo, cùng quy tắc với `masteredWords`.
 - `learnedOn`: ngày local học từ đó lần đầu. App gom các từ theo ngày này thành dòng thời gian; "Xem thêm" tải trang tiếp và nối vào ngày đang dở.
 

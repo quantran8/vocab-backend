@@ -39,7 +39,7 @@ Hệ quả: user chọn 5 từ nhưng có buổi chỉ nhận 3 từ mới; "+5 
 | --- | --- | --- | --- |
 | `core` | Nghĩa lõi; một từ có thể có vài nghĩa lõi | Có | Có |
 | `common` | Nghĩa thông dụng thứ cấp | Có | Có |
-| `peripheral` | Nghĩa hiếm hoặc chuyên ngành | Chỉ khi nằm trong Topic đang học hoặc user bấm "Học nghĩa này" | Chỉ khi user đã học nó |
+| `peripheral` | Nghĩa hiếm hoặc chuyên ngành | Chỉ khi nằm trong Topic đang học hoặc user bấm "Học nghĩa này" | Không, kể cả khi đã học (trừ từ không có nghĩa `core`/`common`) |
 
 - Tier là trường sư phạm duy nhất. Các nghĩa cùng tier quan trọng ngang nhau; trong tier dùng tiêu chí hiện có (personal, độ hợp level CEFR, `curated_rank`, `meaning_id`) để chọn nghĩa hợp level và giữ plan xác định (không random).
 - **`popularity` bị bỏ:** nó chỉ sắp các nghĩa trong một từ, việc tier đã làm. Admin API ngừng nhận, prompt AI bỏ nó, cột xoá ở migration sau.
@@ -50,7 +50,7 @@ Hệ quả: user chọn 5 từ nhưng có buổi chỉ nhận 3 từ mới; "+5 
 - **Đã biết:** học ít nhất một nghĩa (`learned_at` có giá trị). Journey đang đếm đúng như vậy.
 - **Chín:** mọi nghĩa đã học có FSRS stability ≥ `senseUnlockStabilityDays`. Chỉ từ chín mới được mở rộng nghĩa.
 - **Thành thạo:** mọi nghĩa trong mẫu số đã học và có S ≥ `masteryStabilityDays`.
-  - Mẫu số = nghĩa `core` + `common` mà user thấy được (đã publish và chung, hoặc riêng của user), cộng mọi nghĩa user đã học (kể cả `peripheral`, custom).
+  - Mẫu số = nghĩa `core` + `common` đã học hoặc user thấy được (đã publish và chung, hoặc riêng của user). `peripheral` không tính, kể cả khi đã học: học thêm nghĩa hiếm qua "Học nghĩa này" không bao giờ làm mất thành thạo, nếu không user sẽ ngại học. Từ không có nghĩa `core`/`common` nào (thuật ngữ chuyên ngành) thì mẫu số là các nghĩa đã học.
   - FSRS không có khái niệm "mastered". Quy ước "mature" của Anki là interval ≥ 21 ngày; với `desiredRetention` 0.9 thì interval ≈ S, và S không bị chặn bởi `maxIntervalDays` nên dùng S. Không dùng retrievability vì nó giảm mỗi ngày làm trạng thái bật tắt.
   - Thành thạo có thể mất: quên làm S giảm. "Tôi biết từ này" bắt đầu ở `knownInitialDays` (7) nên chưa thành thạo ngay.
 

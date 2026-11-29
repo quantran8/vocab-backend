@@ -392,14 +392,26 @@ describe('learning journey history', () => {
       expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 2, meaningsTotal: 2, mastered: true });
     });
 
-    it('leaves an unlearned peripheral Meaning out and counts a learned one', async () => {
+    it('never counts a peripheral Meaning, learned or not, so learning one keeps mastery', async () => {
       const { learnedId, otherId } = await setup();
       await setStability(learnedId, 30);
       await moveInto(learnedId, otherId);
       await setMeaning(otherId, { senseTier: SENSE_TIER.PERIPHERAL });
       expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 1, meaningsTotal: 1, mastered: true });
       await learnAlso(learnedId, otherId, 3);
-      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 2, meaningsTotal: 2, mastered: false });
+      expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 1, meaningsTotal: 1, mastered: true });
+    });
+
+    it('judges a Word with no core or common Meaning by its learned Meanings', async () => {
+      const { learnedId, otherId } = await setup();
+      await setMeaning(learnedId, { senseTier: SENSE_TIER.PERIPHERAL });
+      await setStability(learnedId, 30);
+      expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 1, meaningsTotal: 1, mastered: true });
+      await setStability(learnedId, 3);
+      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 1, meaningsTotal: 1, mastered: false });
+      // Once the Word has a common Meaning, that alone is the denominator.
+      await moveInto(learnedId, otherId);
+      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 0, meaningsTotal: 1, mastered: false });
     });
 
     it('counts the learner\'s own private Meaning but never another user\'s, nor an unpublished shared one', async () => {
