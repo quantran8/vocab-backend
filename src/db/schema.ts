@@ -7,7 +7,7 @@ import {
 import {
   CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, MEANING_ORIGIN, SESSION_STATUS, CHECKPOINT_STATE, CHALLENGE_RUN_STATUS,
   type ChallengeRole, type ChallengeRunStatus, type GameMode,
-  type LexicalDraftKind, type MeaningOrigin, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type SessionMode, type SessionStatus, type StoredSpeakingStatus, type Template, type Validity, type Variant, type CheckpointState,
+  type LexicalDraftKind, type MeaningOrigin, type SenseTier, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type SessionMode, type SessionStatus, type StoredSpeakingStatus, type Template, type Validity, type Variant, type CheckpointState,
   type AvatarKey, type ContentProvenance,type EntitlementSource, type EntitlementStatus, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
   CONTENT_REPORT_STATUS, type ContentReportReason, type ContentReportSource, type ContentReportStatus,
 } from '../common/constants/domain';
@@ -45,7 +45,9 @@ export const userSettings = pgTable('user_settings', {
   explanationLocale: varchar('explanation_locale', { length: 32 }).notNull().default('vi-VN'),
   uiLocale: varchar('ui_locale', { length: 32 }).notNull().default('vi-VN'),
   timeZone: varchar('time_zone', { length: 64 }).notNull().default('Asia/Ho_Chi_Minh'),
-  dailyNewWordGoal: smallint('daily_new_word_goal').notNull().default(5),
+  /** Fixed mode; null in auto mode, where sessionMinutes is set instead. */
+  dailyNewWordGoal: smallint('daily_new_word_goal').default(5),
+  sessionMinutes: smallint('session_minutes'),
   /** Sessions the learner plans per week; a checkpoint challenge opens after this many. */
   weeklySessionGoal: smallint('weekly_session_goal').notNull().default(7),
   updatedAt: ts('updated_at').notNull().defaultNow(),
@@ -57,6 +59,8 @@ export const userSettings = pgTable('user_settings', {
   /** Reviews per daily session; null follows the new-word goal (see reviewsPerSession). */
   reviewsPerSession: smallint('reviews_per_session'),
   dailySpeaking: boolean('daily_speaking').notNull().default(false),
+  /** Daily may teach further meanings of words already known and settled. */
+  expandKnownWords: boolean('expand_known_words').notNull().default(true),
 });
 
 export const collections = pgTable('collections', {
@@ -158,6 +162,8 @@ export const meanings = pgTable('meanings', {
   lexicalDraftId: uuid('lexical_draft_id'),
   draftSenseIndex: smallint('draft_sense_index'),
   popularity: smallint('popularity'),
+  /** NULL counts as `common`; see docs/word-and-meaning.md. */
+  senseTier: varchar('sense_tier', { length: 16 }).$type<SenseTier>(),
   createdAt: createdAt(),
 }, (t) => [unique('meanings_lexical_draft_id_draft_sense_index_key').on(t.lexicalDraftId, t.draftSenseIndex)]);
 

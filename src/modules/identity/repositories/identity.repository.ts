@@ -32,15 +32,19 @@ export class IdentityRepository {
     await this.db.update(appUsers).set({ proficiencyLevel }).where(eq(appUsers.id, userId));
   }
 
-  // A new goal cancels the temporary override (§7.4); SET reads the old goal.
+  // A goal or a session length picks the mode and clears the other. A new goal cancels the temporary override (§7.4),
+  // auto mode has none; SET reads the old goal.
   async updateSettings(userId: string, patch: SettingsPatch) {
     const goal = patch.dailyNewWordGoal;
     const keepIfSameGoal = <T>(column: T) => sql`CASE WHEN ${userSettings.dailyNewWordGoal} = ${goal}::smallint THEN ${column} END`;
-    const cancel = goal === undefined ? {} : {
-      newWordOverride: keepIfSameGoal(userSettings.newWordOverride),
-      newWordOverrideMode: keepIfSameGoal(userSettings.newWordOverrideMode),
-      newWordOverrideUntil: keepIfSameGoal(userSettings.newWordOverrideUntil),
-    };
+    const cancel = patch.sessionMinutes != null
+      ? { dailyNewWordGoal: null, newWordOverride: null, newWordOverrideMode: null, newWordOverrideUntil: null }
+      : goal == null ? {} : {
+        sessionMinutes: null,
+        newWordOverride: keepIfSameGoal(userSettings.newWordOverride),
+        newWordOverrideMode: keepIfSameGoal(userSettings.newWordOverrideMode),
+        newWordOverrideUntil: keepIfSameGoal(userSettings.newWordOverrideUntil),
+      };
     const update = (db: Db | Tx) => db.update(userSettings).set({ ...patch, ...cancel }).where(eq(userSettings.userId, userId)).returning(settingsView);
     if (patch.leaderboardVisible === undefined) return (await update(this.db))[0];
     return this.db.transaction(async (tx) => {

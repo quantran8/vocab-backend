@@ -5,7 +5,7 @@ import { AnthropicLexicalProvider } from './anthropic-lexical.provider';
 const config = (model: string, anthropicApiKey: string | undefined = 'key') => ({ anthropicApiKey, lexicalAiModel: model }) as AppConfig;
 const word = {
   isValidWord: true, lemma: 'run', duplicateOfIndex: null,
-  senses: [{ partOfSpeech: 'verb', ipa: '/rʌn/', cefrLevel: 'A1', popularity: 90, meaningText: 'chạy', definitionText: 'di chuyển nhanh', examples: [{ text: 'I run.', translation: 'Tôi chạy.', target: 'run' }] }],
+  senses: [{ partOfSpeech: 'verb', ipa: '/rʌn/', cefrLevel: 'A1', senseTier: 'core', meaningText: 'chạy', definitionText: 'di chuyển nhanh', examples: [{ text: 'I run.', translation: 'Tôi chạy.', target: 'run' }] }],
 };
 const reply = (text: string, stop_reason = 'end_turn') => new Response(JSON.stringify({
   id: 'msg', type: 'message', role: 'assistant', model: 'm', stop_reason, stop_sequence: null,
@@ -35,6 +35,11 @@ describe('AnthropicLexicalProvider', () => {
     expect(body.output_config.effort).toBe('low');
     expect(body.output_config.format.type).toBe('json_schema');
     expect(body.output_config.format.schema.properties.senses.type).toBe('array');
+    const schema = JSON.stringify(body.output_config.format.schema);
+    // The SDK states a string enum in its description.
+    expect(schema).toMatch(/"senseTier":\{[^}]*core[^}]*common[^}]*peripheral/);
+    expect(schema).not.toContain('popularity');
+    expect(body.system).toMatch(/senseTier.*core.*common.*peripheral/s);
     expect(JSON.parse(body.messages[0].content)).toMatchObject({ text: 'ran', locale: 'vi-VN' });
   });
 

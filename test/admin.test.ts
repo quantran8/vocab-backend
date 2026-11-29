@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { PERSONAL_COLLECTION_SLUG } from '../src/common/constants/domain';
 import { AppConfig } from '../src/config/app-config';
 import { ApiError } from '../src/common/http/api-error';
-import { activeMeaningPublications, appUsers, collections, meaningPublications, pronunciations, topicMeanings, topics, userMeaningOverrides, words } from '../src/db/schema';
+import { activeMeaningPublications, appUsers, collections, meaningPublications, meanings, pronunciations, topicMeanings, topics, userMeaningOverrides, words } from '../src/db/schema';
 import { AuthProvider } from '../src/modules/auth/providers/auth.provider';
 import { seedAdmin } from '../src/seed/seed-admin';
 import { createHarness, Harness, SEED_ADMIN, seedWord } from './support/app';
@@ -79,6 +79,7 @@ describe('admin API', () => {
       expect(body.locales).toEqual(expect.arrayContaining([VI, 'en-US']));
       expect(body.templateVariants.select).toContain('gloss');
       expect(body.audioAccent).toBe('en-US');
+      expect(body.senseTiers).toEqual(['core', 'common', 'peripheral']);
     });
   });
 
@@ -217,6 +218,31 @@ describe('admin API', () => {
       await api('patch', `/admin/examples/${example.id}`).send({ sourceText: 'Probe me.', targetLocator: { start: 0, end: 5 } }).expect(200);
       await api('delete', `/admin/examples/${example.id}`).expect(204);
       await api('delete', `/admin/examples/${exampleId}`).expect(204);
+    });
+
+    it('stores, returns and edits a sense tier, and refuses an unknown tier or popularity', async () => {
+      const tiered = draft('tiered');
+      tiered.types[0].meanings[0] = { ...tiered.types[0].meanings[0], senseTier: 'core' } as never;
+      const created = (await api('post', '/admin/words').send(tiered).expect(201)).body;
+      const meaning = created.types[0].meanings[0];
+      expect(meaning.senseTier).toBe('core');
+      expect((await h.first(meanings, eq(meanings.id, meaning.id))).senseTier).toBe('core');
+
+      const added = (await api('post', `/admin/word-types/${created.types[0].id}/meanings`).send({ senseTier: 'peripheral' }).expect(201)).body;
+      const detail = (await api('get', `/admin/words/${created.wordId}`).expect(200)).body;
+      expect(detail.types[0].meanings.map((m: Json) => m.senseTier).sort()).toEqual(['core', 'peripheral']);
+      expect(detail.types[0].meanings[0]).not.toHaveProperty('popularity');
+      const listed = (await api('get', '/admin/meanings?q=tiered').expect(200)).body;
+      expect(listed.items.map((m: Json) => m.senseTier).sort()).toEqual(['core', 'peripheral']);
+
+      expect((await api('patch', `/admin/meanings/${added.id}`).send({ senseTier: 'common' }).expect(200)).body).toMatchObject({ senseTier: 'common' });
+      expect((await api('patch', `/admin/meanings/${added.id}`).send({ senseTier: null }).expect(200)).body.senseTier).toBeNull();
+      await api('patch', `/admin/meanings/${added.id}`).send({ senseTier: 'rare' }).expect(400);
+      await api('patch', `/admin/meanings/${added.id}`).send({ popularity: 50 }).expect(400);
+      await api('post', `/admin/word-types/${created.types[0].id}/meanings`).send({ senseTier: 'main' }).expect(400);
+      const withPopularity = draft('popular');
+      withPopularity.types[0].meanings[0] = { ...withPopularity.types[0].meanings[0], popularity: 50 } as never;
+      await api('post', '/admin/words').send(withPopularity).expect(400);
     });
 
     it('removes a draft locale with its example translations', async () => {

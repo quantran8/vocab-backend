@@ -68,7 +68,7 @@ describe('commit summary for the results screen', () => {
       expect(retried.text).toBe(first.text);
       const status = (await api('get', `/v1/sessions/${p.sessionId}/commit-status`).expect(200)).body;
       expect(status.response).toEqual(first.body);
-      expect((await result(p.sessionId)).summary).toEqual({ reviewTotal: 0, reviewSolid: 0, newTotal: 2, newSmooth: 2 });
+      expect((await result(p.sessionId)).summary).toEqual({ reviewTotal: 0, reviewSolid: 0, newTotal: 2, newExpansions: 0, newSmooth: 2 });
     });
 
     it('C64 a review: unaided recall is solid, a failed recall is relearn, with the learned date', async () => {
@@ -90,8 +90,8 @@ describe('commit summary for the results screen', () => {
       const kept = [...summary.review.groups.solid, ...summary.review.groups.shaky] as Item[];
       expect(kept).toEqual([expect.objectContaining({ meaningId: keep.meaningId, lemma: keep.lemma, gloss: keep.gloss, learnedAt: expect.any(String) })]);
       // Review only: the new-word block is empty, never null.
-      expect(summary.newWords).toEqual({ total: 0, groups: { smooth: [], retried: [], revealed: [], known: [] } });
-      expect((await result(p.sessionId)).summary).toEqual({ reviewTotal: 2, reviewSolid: summary.review.groups.solid.length, newTotal: 0, newSmooth: 0 });
+      expect(summary.newWords).toEqual({ total: 0, expansions: 0, groups: { smooth: [], retried: [], revealed: [], known: [] } });
+      expect((await result(p.sessionId)).summary).toEqual({ reviewTotal: 2, reviewSolid: summary.review.groups.solid.length, newTotal: 0, newExpansions: 0, newSmooth: 0 });
     });
 
     it('C65 mistakes while learning: revealed with the skill where it went wrong', async () => {

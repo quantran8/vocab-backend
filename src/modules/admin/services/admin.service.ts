@@ -35,7 +35,7 @@ export class AdminService {
     await this.repository.insertWordTree({
       word: { id: wordId, language: body.language, lemma: body.lemma, homographKey: body.homographKey },
       types: types.map(({ id, partOfSpeech }) => ({ id, wordId, partOfSpeech })),
-      meanings: typeMeanings.map(({ id, typeId, cefrLevel, coreDefinition, popularity }) => ({ id, typeId, cefrLevel, coreDefinition, popularity })),
+      meanings: typeMeanings.map(({ id, typeId, cefrLevel, coreDefinition, senseTier }) => ({ id, typeId, cefrLevel, coreDefinition, senseTier })),
       pronunciations: typeMeanings.flatMap((m) => m.pronunciations.map((p) => ({ ...p, meaningId: m.id }))),
       examples: typeMeanings.flatMap((m) =>
         m.examples.map(({ id, sourceText, targetLocator }) => ({ id, meaningId: m.id, sourceText, targetLocator })),

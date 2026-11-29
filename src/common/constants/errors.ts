@@ -36,6 +36,8 @@ export const ERROR = {
   CHALLENGE_RUN_EXPIRED: { status: 410, retryable: false },
   CHALLENGE_INVALID_EVENTS: { status: 422, retryable: false },
   REVIEW_PAUSE_ACTIVE_COLLECTION: { status: 422, retryable: false },
+  // A new-word override applies only in fixed mode; auto mode sizes new words from the session length.
+  NEW_WORD_OVERRIDE_AUTO_MODE: { status: 409, retryable: false },
   RANKING_DISABLED: { status: 403, retryable: false },
   FREE_TOPIC_LIMIT: { status: 403, retryable: false },
   FREE_COLLECTION_LOCKED: { status: 403, retryable: false },

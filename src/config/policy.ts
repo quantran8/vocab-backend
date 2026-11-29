@@ -113,6 +113,25 @@ export const POLICY = {
   contentReport: { perDay: 20, noteMaxChars: 500, excerptMaxChars: 256 },
   // dailyChainMinutes: how soon after an all-review Daily's commit the app's follow-up new-words Daily is planned.
   learningHistory: { monthlyBucketsUpToMonths: 24, quarterlyBucketsUpToMonths: 120, dailyChainMinutes: 10 },
+  // Word depth [TRIAL], docs/word-and-meaning.md. A Word is settled when every learned Meaning has stability ≥ senseUnlockStabilityDays,
+  // mastered when every counted Meaning has stability ≥ masteryStabilityDays.
+  wordProgress: { senseUnlockStabilityDays: 7, masteryStabilityDays: 21, maxExpansionsPerSession: 3 },
+  // Auto mode [TRIAL], docs/word-and-meaning.md: a session length split into reviews, new words and expansions.
+  // secondsPerStep are guesses until real task times are measured; a review is one Daily task, a new item its learn cycle.
+  sessionBudget: {
+    minuteOptions: [5, 10, 15] as readonly number[],
+    reviewShareMax: 0.6,
+    minNewWordsAuto: 2,
+    maxNewWordsAuto: 20,
+    secondsPerStep: {
+      learnCard: 20,
+      [TEMPLATE.SELECT]: 6,
+      [TEMPLATE.CLOZE_SELECT]: 9,
+      [TEMPLATE.TYPING]: 14,
+      [TEMPLATE.FLY_REORDER]: 11,
+      [TEMPLATE.RECORDING]: 12,
+    },
+  },
   journey: { defaultHistorySegments: 2, maxHistorySegments: 10, defaultFutureSegments: 1, maxFutureSegments: 3 },
   // Match Madness [TRIAL]: recognition practice only, never SRS or speaking progress. Bump `version` when any value changes.
   challenge: {

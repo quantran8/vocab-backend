@@ -1,7 +1,8 @@
 import { eq, inArray } from 'drizzle-orm';
-import { SESSION_MODE, SESSION_STATUS } from '../src/common/constants/domain';
+import { SENSE_TIER, SESSION_MODE, SESSION_STATUS } from '../src/common/constants/domain';
+import { POLICY } from '../src/config/policy';
 import { newId } from '../src/common/ids';
-import { appUsers, learningSessions, meanings, topicLocalizations, topics, userMeaningOverrides, userMeaningProgress } from '../src/db/schema';
+import { activeMeaningPublications, appUsers, learningSessions, meanings, topicLocalizations, topics, userMeaningOverrides, userMeaningProgress } from '../src/db/schema';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers } from './support/driver';
 
@@ -45,9 +46,9 @@ describe('learning journey history', () => {
     expect(body).toMatchObject({ timezone: 'Asia/Ho_Chi_Minh', historyAvailableFrom: null, historyComplete: true });
     expect(body.week).toMatchObject({ startDate: '2026-11-02', endDateExclusive: '2026-11-09', newWords: 0, completedSessions: 0, activeDays: 0, weeklySessionGoal: 7 });
     expect(body.week.days).toHaveLength(7);
-    expect(body.week.days[0]).toEqual({ date: '2026-11-02', completed: false, completedSessions: 0, newWords: 0 });
-    expect(body.week.days[1]).toEqual({ date: '2026-11-03', completed: null, completedSessions: null, newWords: null });
-    expect(body.period).toMatchObject({ kind: 'week', wordsAtStart: 0, wordsAtEnd: 0, newWords: 0, points: [{ date: '2026-11-02', cumulativeWords: 0 }] });
+    expect(body.week.days[0]).toEqual({ date: '2026-11-02', completed: false, completedSessions: 0, newWords: 0, newMeanings: 0 });
+    expect(body.week.days[1]).toEqual({ date: '2026-11-03', completed: null, completedSessions: null, newWords: null, newMeanings: null });
+    expect(body.period).toMatchObject({ kind: 'week', wordsAtStart: 0, wordsAtEnd: 0, newWords: 0, newMeanings: 0, masteredWords: 0, points: [{ date: '2026-11-02', cumulativeWords: 0 }] });
   });
 
   it('counts a Daily session, its new words and the day once; a retried commit changes nothing', async () => {
@@ -56,7 +57,7 @@ describe('learning journey history', () => {
     await commit(p, body);
     const week = (await journey()).week;
     expect(week).toMatchObject({ newWords: 2, completedSessions: 1, activeDays: 1 });
-    expect(week.days[0]).toEqual({ date: '2026-11-02', completed: true, completedSessions: 1, newWords: 2 });
+    expect(week.days[0]).toEqual({ date: '2026-11-02', completed: true, completedSessions: 1, newWords: 2, newMeanings: 2 });
   });
 
   it('J02 two Meanings of one Word count as one word', async () => {
@@ -98,7 +99,7 @@ describe('learning journey history', () => {
     const body = await journey();
     expect(body.timezone).toBe('America/Los_Angeles');
     expect(body.week.startDate).toBe('2026-10-26');
-    expect(body.week.days[6]).toEqual({ date: '2026-11-01', completed: true, completedSessions: 1, newWords: 2 });
+    expect(body.week.days[6]).toEqual({ date: '2026-11-01', completed: true, completedSessions: 1, newWords: 2, newMeanings: 2 });
     expect(body.period.wordsAtEnd).toBe(2);
   });
 
@@ -333,6 +334,115 @@ describe('learning journey history', () => {
       const list = (await api('get', '/v1/me/learning-journey/words?period=week&limit=11').expect(200)).body;
       expect(list.total).toBe(13);
       expect(list.items).toHaveLength(11);
+    });
+  });
+
+  describe('meanings and mastery', () => {
+    const typeOf = async (meaningId: string) =>
+      (await h.db.select({ typeId: meanings.typeId }).from(meanings).where(eq(meanings.id, meaningId)))[0].typeId;
+    const moveInto = async (meaningId: string, ...moved: string[]) =>
+      h.db.update(meanings).set({ typeId: await typeOf(meaningId) }).where(inArray(meanings.id, moved));
+    const setMeaning = (meaningId: string, values: Partial<typeof meanings.$inferInsert>) =>
+      h.db.update(meanings).set(values).where(eq(meanings.id, meaningId));
+    const setStability = (meaningId: string, stability: number) =>
+      h.db.update(userMeaningProgress).set({ stability }).where(eq(userMeaningProgress.meaningId, meaningId));
+    const learnAlso = async (from: string, meaningId: string, stability: number) => {
+      const [row] = await h.db.select().from(userMeaningProgress).where(eq(userMeaningProgress.meaningId, from));
+      await h.db.insert(userMeaningProgress).values({ ...row, meaningId, stability });
+    };
+    const item = async () => (await api('get', '/v1/me/learning-journey/words?period=week').expect(200)).body.items[0];
+    const mastery = async () => {
+      const [{ period }, { meaningsLearned, meaningsTotal, mastered }] = await Promise.all([journey(), item()]);
+      return { masteredWords: period.masteredWords, meaningsLearned, meaningsTotal, mastered };
+    };
+    // Word 0 is learned; topic-b's word stays out of scope so its Meaning can join word 0 unlearned.
+    const setup = async () => {
+      const a = await onboard(1);
+      const b = await h.seed('topic-b', [seedWord(10)]);
+      await learn(1);
+      return { learnedId: a.meaningIds[0], otherId: b.meaningIds[0] };
+    };
+
+    it('counts two Meanings of one Word as one new word and two new meanings', async () => {
+      const seeded = await onboard(2);
+      await learn(2);
+      await moveInto(seeded.meaningIds[0], seeded.meaningIds[1]);
+      const body = await journey();
+      expect(body.period).toMatchObject({ newWords: 1, newMeanings: 2 });
+      expect(body.week).toMatchObject({ newWords: 1, newMeanings: 2 });
+      expect(body.week.days[0]).toMatchObject({ newWords: 1, newMeanings: 2 });
+      h.clock.advance(24 * 7);
+      expect((await journey()).period).toMatchObject({ newWords: 0, newMeanings: 0 });
+      expect((await journey('all')).period).toMatchObject({ newWords: 1, newMeanings: 2 });
+    });
+
+    it('masters a Word only when every core and common Meaning is learned and stable', async () => {
+      const { learnedId, otherId } = await setup();
+      await setStability(learnedId, POLICY.wordProgress.masteryStabilityDays);
+      expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 1, meaningsTotal: 1, mastered: true });
+      // An unlearned common (NULL tier) or core Meaning blocks mastery.
+      await moveInto(learnedId, otherId);
+      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 1, meaningsTotal: 2, mastered: false });
+      await setMeaning(otherId, { senseTier: SENSE_TIER.CORE });
+      expect(await mastery()).toMatchObject({ meaningsTotal: 2, mastered: false });
+      // Learned but not yet stable enough, then stable.
+      await learnAlso(learnedId, otherId, POLICY.wordProgress.masteryStabilityDays - 1);
+      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 2, meaningsTotal: 2, mastered: false });
+      await setStability(otherId, 40);
+      expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 2, meaningsTotal: 2, mastered: true });
+    });
+
+    it('never counts a peripheral Meaning, learned or not, so learning one keeps mastery', async () => {
+      const { learnedId, otherId } = await setup();
+      await setStability(learnedId, 30);
+      await moveInto(learnedId, otherId);
+      await setMeaning(otherId, { senseTier: SENSE_TIER.PERIPHERAL });
+      expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 1, meaningsTotal: 1, mastered: true });
+      await learnAlso(learnedId, otherId, 3);
+      expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 1, meaningsTotal: 1, mastered: true });
+    });
+
+    it('judges a Word with no core or common Meaning by its learned Meanings', async () => {
+      const { learnedId, otherId } = await setup();
+      await setMeaning(learnedId, { senseTier: SENSE_TIER.PERIPHERAL });
+      await setStability(learnedId, 30);
+      expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 1, meaningsTotal: 1, mastered: true });
+      await setStability(learnedId, 3);
+      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 1, meaningsTotal: 1, mastered: false });
+      // Once the Word has a common Meaning, that alone is the denominator.
+      await moveInto(learnedId, otherId);
+      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 0, meaningsTotal: 1, mastered: false });
+    });
+
+    it('counts the learner\'s own private Meaning but never another user\'s, nor an unpublished shared one', async () => {
+      const { learnedId, otherId } = await setup();
+      const extra = await h.seed('topic-c', [seedWord(20), seedWord(21)]);
+      await setStability(learnedId, 30);
+      const otherAuth = await h.token('history-other');
+      await h.http().get('/v1/me').set('Authorization', `Bearer ${otherAuth}`).expect(200);
+      const [me] = await h.db.select({ id: userMeaningProgress.userId }).from(userMeaningProgress);
+      const [other] = (await h.db.select({ id: appUsers.id }).from(appUsers)).filter((u) => u.id !== me.id);
+      await moveInto(learnedId, otherId, ...extra.meaningIds);
+      await setMeaning(otherId, { ownerUserId: other.id, senseTier: SENSE_TIER.CORE });
+      await h.db.delete(activeMeaningPublications).where(eq(activeMeaningPublications.meaningId, extra.meaningIds[1]));
+      await setMeaning(extra.meaningIds[0], { ownerUserId: me.id });
+      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 1, meaningsTotal: 2, mastered: false });
+      await setMeaning(extra.meaningIds[0], { ownerUserId: other.id });
+      expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 1, meaningsTotal: 1, mastered: true });
+    });
+
+    it('loses mastery when stability drops below the threshold', async () => {
+      const { learnedId } = await setup();
+      await setStability(learnedId, 25);
+      expect((await mastery()).mastered).toBe(true);
+      await setStability(learnedId, POLICY.wordProgress.masteryStabilityDays - 0.5);
+      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 1, meaningsTotal: 1, mastered: false });
+    });
+
+    it('starts a fresh Meaning below mastery', async () => {
+      await onboard(2);
+      await learn(2);
+      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 1, meaningsTotal: 1, mastered: false });
     });
   });
 

@@ -1,3 +1,5 @@
+import { NewItemKind } from '../../../common/constants/domain';
+
 export interface PlanTarget {
   ordinal: number;
   meaningId: string | null;
@@ -27,6 +29,8 @@ export interface PlanLearnStep {
   firstRecallTaskId: string;
   /** Topic the Meaning was planned from; absent on plans issued before it existed. */
   viaTopicId?: string | null;
+  /** Absent on plans issued before expansions; read as new_word. */
+  newItemKind?: NewItemKind;
   knownCheckTaskId?: string;
   skippableTaskIds?: string[];
 }

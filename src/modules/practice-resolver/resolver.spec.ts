@@ -63,6 +63,20 @@ describe('generated tasks', () => {
     expect(buildSelectGloss(clarify, [{ wordId: clarify.wordId, lemma: 'c', meaningText: 'khác' }], PROMPT_TYPE.TEXT, ctx, rng)).toBeNull();
   });
 
+  it('never offers a sibling Meaning or a homograph spelled the same', () => {
+    const others = [
+      { wordId: clarify.wordId, lemma: 'clarify', meaningText: 'giải thích' },
+      { wordId: 'w-clarify-2', lemma: 'Clarify', meaningText: 'lọc trong' },
+      ...pool,
+    ];
+    for (const task of [buildSelectGloss(clarify, others, PROMPT_TYPE.TEXT, ctx, rng), buildSelectReverse(clarify, others, ctx, rng)]) {
+      const texts = (task!.clientPayload.options as { text: string }[]).map((o) => o.text);
+      expect(texts).not.toContain('giải thích');
+      expect(texts).not.toContain('lọc trong');
+      expect(texts).not.toContain('Clarify');
+    }
+  });
+
   it('never fakes audio: no capability or asset rejects the candidate', () => {
     expect(buildSelectGloss(clarify, pool, PROMPT_TYPE.AUDIO, { ...ctx, audioPlayback: false }, rng)).toBeNull();
     expect(buildSelectGloss(snapshot('clarify', 'làm rõ', null), pool, PROMPT_TYPE.AUDIO, ctx, rng)).toBeNull();
