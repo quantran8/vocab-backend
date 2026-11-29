@@ -1,9 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, count, desc, eq, isNull, lte, max, or, sql } from 'drizzle-orm';
+import { and, countDistinct, desc, eq, isNull, lte, max, or, sql } from 'drizzle-orm';
 import { ENTITLEMENT_SOURCE, ENTITLEMENT_STATUS } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { DB, Db, Executor } from '../../../db/db';
-import { appStoreNotifications, appUsers, playStoreNotifications, redeemCodeUses, redeemCodes, userEntitlements, userLearningScope, userMeaningProgress } from '../../../db/schema';
+import { appStoreNotifications, appUsers, meanings, playStoreNotifications, redeemCodeUses, redeemCodes, userEntitlements, userLearningScope, userMeaningProgress, wordTypes } from '../../../db/schema';
 import type { EntitlementUpdate } from '../domain/appstore';
 import type { EntitlementRow } from '../domain/entitlement';
 import { redeemExpiry } from '../domain/entitlement';
@@ -54,9 +54,12 @@ export class EntitlementRepository {
     return row?.collectionId ?? null;
   }
 
-  /** Every Meaning the learner has started, custom words and "I know this" included. */
+  /** Words with at least one started Meaning, custom words and "I know this" included; further Meanings are free. */
   async learnedCount(userId: string) {
-    const [{ n }] = await this.db.select({ n: count() }).from(userMeaningProgress).where(eq(userMeaningProgress.userId, userId));
+    const [{ n }] = await this.db.select({ n: countDistinct(wordTypes.wordId) }).from(userMeaningProgress)
+      .innerJoin(meanings, eq(meanings.id, userMeaningProgress.meaningId))
+      .innerJoin(wordTypes, eq(wordTypes.id, meanings.typeId))
+      .where(eq(userMeaningProgress.userId, userId));
     return n;
   }
 

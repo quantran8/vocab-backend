@@ -85,7 +85,7 @@ export class FakeSpeech extends SpeechProvider {
 }
 
 const sense = (lemma: string, locale: string, overrides: Partial<GeneratedWord['senses'][number]> = {}): GeneratedWord['senses'][number] => ({
-  partOfSpeech: 'noun', ipa: `/${lemma}/`, cefrLevel: 'B1', popularity: 50, meaningText: `${locale} gloss of ${lemma}`, definitionText: `${locale} definition of ${lemma}`,
+  partOfSpeech: 'noun', ipa: `/${lemma}/`, cefrLevel: 'B1', senseTier: 'core', meaningText: `${locale} gloss of ${lemma}`, definitionText: `${locale} definition of ${lemma}`,
   examples: [{ text: `Use ${lemma} here.`, translation: `${locale} sentence`, target: lemma }], ...overrides,
 });
 
@@ -107,7 +107,7 @@ export class FakeLexical extends LexicalProvider {
     if (this.duplicateOf !== null) return { isValidWord: true, lemma, duplicateOfIndex: this.duplicateOf, senses: [] };
     const senses = request.context
       ? [sense(lemma, request.locale, { partOfSpeech: 'verb', meaningText: `${request.locale} ${request.context}`, ...(this.ipa && { ipa: this.ipa }) })]
-      : [sense(lemma, request.locale), sense(lemma, request.locale, { partOfSpeech: 'verb', meaningText: `${request.locale} verb of ${lemma}` })];
+      : [sense(lemma, request.locale), sense(lemma, request.locale, { partOfSpeech: 'verb', senseTier: 'common', meaningText: `${request.locale} verb of ${lemma}` })];
     return { isValidWord: true, lemma, duplicateOfIndex: null, senses };
   }
 

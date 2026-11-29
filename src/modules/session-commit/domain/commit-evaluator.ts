@@ -18,7 +18,7 @@ export interface TargetRow {
   pronunciationId: string | null;
 }
 
-export type LearnStepRow = Pick<PlanLearnStep, 'id' | 'meaningId' | 'firstRecallTaskId' | 'knownCheckTaskId' | 'skippableTaskIds'>;
+export type LearnStepRow = Pick<PlanLearnStep, 'id' | 'meaningId' | 'firstRecallTaskId' | 'knownCheckTaskId' | 'skippableTaskIds' | 'newItemKind'>;
 
 export interface EvaluatedTask {
   task: TaskRow;

@@ -80,7 +80,11 @@ function pickDistractors(values: string[], correct: string, rng: Rng) {
   return unique.length > 0 ? unique.slice(0, wanted) : null;
 }
 
-const othersOf = (target: MeaningSnapshot, pool: DistractorView[]) => pool.filter((d) => d.wordId !== target.wordId);
+// Never a sibling Meaning (same Word), nor a homograph Word spelled the same: either would be a second right answer.
+const othersOf = (target: MeaningSnapshot, pool: DistractorView[]) => {
+  const lemma = target.lemma.trim().toLowerCase();
+  return pool.filter((d) => d.wordId !== target.wordId && d.lemma.trim().toLowerCase() !== lemma);
+};
 
 export function buildSelectGloss(target: MeaningSnapshot, pool: DistractorView[], promptType: PromptType, ctx: ResolveContext, rng: Rng) {
   const wrong = pickDistractors(othersOf(target, pool).map((d) => d.meaningText), target.meaningText, rng);

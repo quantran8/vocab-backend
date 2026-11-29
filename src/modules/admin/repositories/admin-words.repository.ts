@@ -69,7 +69,7 @@ export class AdminWordsRepository {
           with: {
             meanings: {
               where: (m) => isNull(m.ownerUserId),
-              columns: { id: true, cefrLevel: true, coreDefinition: true, popularity: true, origin: true, reviewedAt: true, createdAt: true },
+              columns: { id: true, cefrLevel: true, coreDefinition: true, senseTier: true, origin: true, reviewedAt: true, createdAt: true },
               with: {
                 pronunciations: { columns: { id: true, accentLocale: true, ipa: true, audioAssetKey: true } },
                 localizations: { columns: { locale: true, meaningText: true, definitionText: true, editorialState: true, origin: true, updatedAt: true } },
@@ -172,7 +172,7 @@ export class AdminWordsRepository {
     ];
     const { rows: [page] } = await this.db.execute<{ total: number; items: object[] }>(sql`
       WITH filtered AS (
-        SELECT m.id, m.type_id, m.cefr_level, wt.part_of_speech, w.id AS word_id, w.lemma
+        SELECT m.id, m.type_id, m.cefr_level, m.sense_tier, wt.part_of_speech, w.id AS word_id, w.lemma
         FROM meanings m JOIN word_types wt ON wt.id = m.type_id JOIN words w ON w.id = wt.word_id
         WHERE ${sql.join(conditions, sql` AND `)}
       ), page AS (
@@ -180,7 +180,7 @@ export class AdminWordsRepository {
       )
       SELECT (SELECT count(*)::int FROM filtered) AS total, COALESCE(jsonb_agg(row ORDER BY lower(btrim(row.lemma)), row.id), '[]') AS items
       FROM (
-        SELECT p.id, p.word_id AS "wordId", p.lemma, p.part_of_speech AS "partOfSpeech", p.cefr_level AS "cefrLevel",
+        SELECT p.id, p.word_id AS "wordId", p.lemma, p.part_of_speech AS "partOfSpeech", p.cefr_level AS "cefrLevel", p.sense_tier AS "senseTier",
           (SELECT ml.meaning_text FROM meaning_localizations ml WHERE ml.meaning_id = p.id AND ml.locale = ${locale}) AS "meaningText",
           COALESCE((SELECT jsonb_agg(a.locale ORDER BY a.locale) FROM active_meaning_publications a WHERE a.meaning_id = p.id AND a.recalled_at IS NULL), '[]') AS "liveLocales",
           COALESCE((SELECT jsonb_agg(jsonb_build_object('id', pr.id, 'accentLocale', pr.accent_locale, 'ipa', pr.ipa) ORDER BY pr.accent_locale)
@@ -200,7 +200,7 @@ export class AdminWordsRepository {
       .update(meanings)
       .set(body)
       .where(and(eq(meanings.id, id), isNull(meanings.ownerUserId)))
-      .returning({ id: meanings.id, cefrLevel: meanings.cefrLevel, coreDefinition: meanings.coreDefinition, popularity: meanings.popularity });
+      .returning({ id: meanings.id, cefrLevel: meanings.cefrLevel, coreDefinition: meanings.coreDefinition, senseTier: meanings.senseTier });
     return row;
   }
 

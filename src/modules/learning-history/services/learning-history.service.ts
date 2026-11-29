@@ -6,8 +6,8 @@ import { HistoryRow, JourneyTopicFilter, LearningHistoryRepository } from '../re
 /** The learning journey: history only, built from committed sessions. See docs/FRONTEND_FLOW.md §17. */
 export function learningHistoryView(row: HistoryRow, period: HistoryPeriod, now: Date) {
   const days = row.days.map((d) => (d.date > row.today
-    ? { date: d.date, completed: null, completedSessions: null, newWords: null }
-    : { date: d.date, completed: d.sessions > 0, completedSessions: d.sessions, newWords: d.newWords }));
+    ? { date: d.date, completed: null, completedSessions: null, newWords: null, newMeanings: null }
+    : { date: d.date, completed: d.sessions > 0, completedSessions: d.sessions, newWords: d.newWords, newMeanings: d.newMeanings }));
   const past = days.filter((d) => d.completed !== null);
   return {
     asOf: now.toISOString(),
@@ -18,6 +18,8 @@ export function learningHistoryView(row: HistoryRow, period: HistoryPeriod, now:
       startDate: row.weekStart,
       endDateExclusive: row.weekEnd,
       newWords: past.reduce((sum, d) => sum + d.newWords!, 0),
+      /** Meanings first learned this week; a new sense of a known Word counts here but not in `newWords`. */
+      newMeanings: past.reduce((sum, d) => sum + d.newMeanings!, 0),
       completedSessions: past.reduce((sum, d) => sum + d.completedSessions!, 0),
       activeDays: past.filter((d) => d.completed).length,
       weeklySessionGoal: row.weeklySessionGoal,
@@ -33,6 +35,9 @@ export function learningHistoryView(row: HistoryRow, period: HistoryPeriod, now:
       wordsAtStart: row.wordsAtStart,
       wordsAtEnd: row.wordsAtEnd,
       newWords: row.wordsAtEnd - row.wordsAtStart,
+      newMeanings: row.newMeanings,
+      /** Words mastered now, not at the period's end: stability history is not stored. */
+      masteredWords: row.masteredWords,
       activeDays: row.activeDays,
       completedSessions: row.completedSessions,
       reviewedMeanings: row.reviewedMeanings,

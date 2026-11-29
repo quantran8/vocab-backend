@@ -81,7 +81,7 @@ Backend proxy sang Supabase Auth. Mọi route đều public.
 ```jsonc
 {
   "id": "...", "proficiencyLevel": "B1" | null,
-  "settings": { "explanationLocale": "vi-VN", "uiLocale": "vi-VN", "timeZone": "...", "dailyNewWordGoal": 5, "weeklySessionGoal": 7, "...": "..." },
+  "settings": { "explanationLocale": "vi-VN", "uiLocale": "vi-VN", "timeZone": "...", "dailyNewWordGoal": 5, "sessionMinutes": null, "weeklySessionGoal": 7, "...": "..." },
   "scope": { "collectionId": "...", "topicIds": ["..."] } | null
 }
 ```
@@ -94,12 +94,18 @@ User mới: `proficiencyLevel` và `scope` là `null` thì đi onboarding. Chưa
 | Chưa biết level | Làm bài test ngắn thay cho bước trên, xem bên dưới |
 | Danh sách nội dung | `GET /v1/catalog/collections` → `{collections:[{id,slug,title,description,color,topics:[{id,slug,title,description,iosIcon,color}]}]}`, đã localize theo `uiLocale`. `color` (của Collection và của Topic) là `#RRGGBB` hoặc null; `iosIcon` là tên SF Symbol hoặc null. Màu của Topic cố định theo Topic (không theo thứ hạng), dùng ở mọi nơi vẽ Topic đó (vd. §17). Null hoặc symbol không tồn tại trên máy thì app dùng màu/icon mặc định |
 | Chọn phạm vi học | `PUT /v1/me/scope` `{collectionId, topicIds:[1..100]}`. Topic phải published và thuộc collection, nếu không thì `400` |
-| Cài đặt | `PUT /v1/me/settings` (strict, ít nhất 1 trường): `explanationLocale`, `uiLocale` (`en-US` hoặc `vi-VN`), `timeZone` (IANA, ví dụ `Asia/Ho_Chi_Minh`), `dailyNewWordGoal` (1–30), `weeklySessionGoal` (1–7), `reviewsPerSession` (1–50 hoặc `null`; `null` theo `dailyNewWordGoal`, ít nhất 5), `dailySpeaking` (boolean) |
+| Cài đặt | `PUT /v1/me/settings` (strict, ít nhất 1 trường): `explanationLocale`, `uiLocale` (`en-US` hoặc `vi-VN`), `timeZone` (IANA, ví dụ `Asia/Ho_Chi_Minh`), `sessionMinutes` (5, 10 hoặc 15: chế độ Tự động), `dailyNewWordGoal` (1–30: chế độ Tự chọn), `weeklySessionGoal` (1–7), `reviewsPerSession` (1–50 hoặc `null`; `null` theo `dailyNewWordGoal`, ít nhất 5), `dailySpeaking` (boolean), `expandKnownWords` (boolean) |
 
 - `explanationLocale` quyết định ngôn ngữ của nghĩa, câu hỏi và nội dung trong task. Đổi locale ảnh hưởng đến session sau đó, không ảnh hưởng session đã plan.
-- `dailyNewWordGoal` là số từ mới **mỗi session** daily, không phải mỗi ngày: hoàn tất một session thì luôn có thể plan session tiếp theo.
-- `reviewsPerSession` là số từ ôn tối đa mỗi session daily (kể cả review-only). `null` (mặc định) nghĩa là theo `dailyNewWordGoal`, nhưng không dưới 5. `GET /me` trả lại giá trị đã chọn; số đang áp dụng là `reviewLoad.dueCap` trong `learn-home`.
+- **Hai chế độ cỡ buổi học**, luôn đúng một trong hai trường có giá trị, trường kia `null`:
+  - **Tự động:** `sessionMinutes` (5 · 10 · 15 phút). Server chia thời lượng cho ôn, từ mới và mở rộng (§13.7). Gửi `sessionMinutes` thì chuyển sang Tự động, `dailyNewWordGoal` thành `null` và override (§13.5) bị hủy.
+  - **Tự chọn:** `dailyNewWordGoal` là số từ mới **mỗi session** daily, không phải mỗi ngày: hoàn tất một session thì luôn có thể plan session tiếp theo. Gửi `dailyNewWordGoal` thì chuyển sang Tự chọn, `sessionMinutes` thành `null`.
+  - Gửi cả hai trong một request: 400. Muốn chuyển chế độ thì gửi trường của chế độ mới, không gửi `null`.
+  - User mới (và mọi user cũ) bắt đầu ở Tự chọn với `dailyNewWordGoal: 5`, để app cũ vẫn đọc được số. **Onboarding mới** hỏi "Mỗi buổi bạn muốn học khoảng bao lâu? 5 · 10 · 15 phút" rồi gửi `sessionMinutes`; không hỏi số từ. User cũ giữ nguyên số đã chọn, không tự chuyển sang Tự động.
+  - Cài đặt: "Từ mới mỗi buổi: **Tự động** · 3 · 5 · 10 · 15 · 20". Chọn Tự động thì hiện thêm lựa chọn thời lượng. Chế độ đang dùng: `learn-home.sessionSize.mode`.
+- `reviewsPerSession` là số từ ôn tối đa mỗi session daily (kể cả review-only). `null` (mặc định) nghĩa là theo `dailyNewWordGoal`, nhưng không dưới 5; ở chế độ Tự động `null` nghĩa là theo thời lượng, còn số đã chọn vẫn là giới hạn trên. `GET /me` trả lại giá trị đã chọn; số đang áp dụng là `reviewLoad.dueCap` trong `learn-home`.
 - `dailySpeaking` (mặc định `false`) bật bài luyện nói (`recording`) trong Daily: mỗi từ mới có một lượt đọc to, và tối đa `5` từ ôn mỗi session có thêm một lượt (ưu tiên từ lần trước nói trượt → chưa thử → đang luyện → `fluent`, như `speaking_practice`). Hỏi ở bước onboarding và cho đổi bất cứ lúc nào trong Cài đặt; áp dụng từ session plan sau. Cần nói rõ với user: **đúng hay sai phần nói không ảnh hưởng tiến độ học của từ** (lịch ôn, nhóm kết quả, LP), chỉ giúp luyện phát âm. Thiết bị gửi `capabilities.microphone=false` thì Daily không có recording dù đã bật.
+- `expandKnownWords` (mặc định `true`): "Học thêm nghĩa khác của từ đã biết". Bật thì Daily thêm tối đa 3 **nghĩa mở rộng** mỗi buổi (ngoài `dailyNewWordGoal`) cho các từ đã nhớ chắc (§5.2). Tắt thì chỉ còn nghĩa user tự chọn qua "Học nghĩa này" (§11.3). `GET /me` trả lại trong `settings`.
 - `weeklySessionGoal` là số buổi học mỗi tuần user chọn (mặc định 7). Chỉ dùng để hiển thị (`checkpointSessionsRequired`, độ dài chặng Journey cũ): không còn mở challenge, và không ảnh hưởng Challenge Map. `dailyNewWordGoal` cũng không ảnh hưởng Challenge Map.
 
 ### Bài test xếp level
@@ -224,7 +230,9 @@ Response:
 ### 5.1 Learn step
 
 ```jsonc
-{ "type": "learn", "id": "...", "card": {
+{ "type": "learn", "id": "...", "newItemKind": "new_word", "card": {
+  "newItemKind": "new_word",            // new_word | expansion
+  "knownMeanings": ["nhận"],            // chỉ có khi expansion: các nghĩa của từ này user đã học
   "wordId": "01a0...", "meaningId": "01a1...", "word": "clarify", "partOfSpeech": "verb", "meaning": "làm rõ", "definition": "...", "ipa": "/ˈklærɪfaɪ/",
   "audio": { "url": "https://...", "locale": "en-US" },   // có thể vắng
   "examples": [{ "text": "...", "translation": "..." }]
@@ -232,6 +240,8 @@ Response:
 ```
 
 Hiển thị thẻ, người dùng bấm tiếp tục. Chỉ cần ghi nhớ `id` để đưa vào `learnStepsCompleted` khi commit. `ipa` và `audio` có thể vắng.
+
+`newItemKind` (ở step và trong `card`) cho biết loại item học mới: `new_word` là nghĩa đầu tiên của một từ user chưa biết (nhãn *Từ mới*); `expansion` là một nghĩa chưa học của từ user đã biết (nhãn *Mở rộng*, hiện dòng "bạn đã biết: {knownMeanings}"). Hai loại học y hệt nhau (cùng bài, cùng luật commit, cùng "Tôi biết từ này"); dòng "bạn đã biết" chỉ là ngữ cảnh, không phải một lần ôn. Plan cũ không có `newItemKind`: coi là `new_word`.
 
 `wordId` dùng để gọi `GET /v1/words/{wordId}` khi cần hiện các nghĩa khác của từ (chỉ để tham khảo, không thuộc session); `meaningId` là nghĩa của thẻ này, dùng để loại nó ra khỏi danh sách đó. Plan tạo trước khi có hai field này thì không có chúng.
 
@@ -246,6 +256,12 @@ Từ mới được chia thành nhóm 2-3 Meaning (tối đa `introBatchSize` = 
 5. `select/gloss` lần nữa
 
 Task ôn tập (due review) đứng trước phần từ mới.
+
+Phần học mới gồm **từ mới** trước, rồi **mở rộng**. Step practice (`new_practice`, `known_check`) của phần này có `newItemKind` như learn step của nghĩa đó.
+
+- Từ mới: đúng `dailyNewWordGoal` từ (trừ khi scope cạn hoặc free limit), mỗi từ một nghĩa, ưu tiên nghĩa lõi của từ.
+- Mở rộng: tối đa 3 mỗi buổi, thêm ngoài goal. Nghĩa user chọn "Học nghĩa này" đi trước và luôn được học (kể cả toggle tắt). Ngoài ra, khi `expandKnownWords` bật, chỉ từ đã nhớ chắc (mọi nghĩa đã học có độ ổn định ≥ 7 ngày) mới được mở rộng. Scope hết từ mới thì vẫn có mở rộng.
+- Mỗi buổi tối đa một nghĩa mới cho một từ, tính cả hai loại.
 
 Từ user tự thêm (mục 11) luôn được xếp trước các từ từ topic đã chọn.
 
@@ -640,7 +656,7 @@ Với `available` và `translation_draft`, user sửa được trước khi thê
       "partOfSpeech": "noun",
       "ipa": "/ˌserənˈdɪpəti/",
       "cefrLevel": "C1",
-      "popularity": 35,
+      "senseTier": "core",
       "meaningText": "sự tình cờ may mắn",
       "definitionText": "Việc tìm thấy điều tốt đẹp một cách tình cờ.",
       "examples": [
@@ -656,6 +672,8 @@ Với `available` và `translation_draft`, user sửa được trước khi thê
 ```
 
 `targetLocator` là vị trí từ cần highlight trong `text` (`start` tính từ 0, `end` không bao gồm). Bản nháp chưa có audio; audio được tạo khi xác nhận.
+
+`senseTier` là mức độ của nghĩa trong từ: `core` (nghĩa lõi, thường gặp hằng ngày), `common` (nghĩa thông dụng khác), `peripheral` (nghĩa hiếm hoặc chuyên ngành). Có thể là `null` với bản nháp tạo trước khi có tier; coi như `common`. Client có thể dùng để gắn nhãn, không bắt buộc. Field `popularity` cũ không còn trả về.
 
 `result = "invalid"`: chỉ có `{ "result": "invalid" }`.
 
@@ -681,7 +699,9 @@ Trả `201`:
 { "meaningId": "01a1...", "added": true }
 ```
 
-`added = false` nghĩa là từ đã có trong lộ trình, vẫn coi là thành công. Gọi lại an toàn, không tạo trùng. Nếu tạo audio thất bại, từ vẫn được thêm; backend tự bổ sung sau, và khi đó learn step dùng text như trường hợp không có audio.
+`added = false` nghĩa là từ đã có trong lộ trình, vẫn coi là thành công.
+
+**"Học nghĩa này"** (word detail, danh sách từ): gửi `{meaningId}` của một nghĩa chưa học của từ user đã biết. Daily dạy nó ở buổi sau như một item **mở rộng** (§5.2), trước các mở rộng khác, kể cả khi `expandKnownWords` tắt hoặc từ chưa nhớ chắc, và không tốn lượt free (§16.2). Gọi lại an toàn, không tạo trùng. Nếu tạo audio thất bại, từ vẫn được thêm; backend tự bổ sung sau, và khi đó learn step dùng text như trường hợp không có audio.
 
 ### 11.4 Danh sách và xoá
 
@@ -902,16 +922,22 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 - Scope (Collection + các Topic đã chọn) chỉ quyết định **từ mới**. Phần ôn của daily, Random "Tất cả" và Weak lấy mọi nghĩa đã học, trừ nghĩa chỉ thuộc Collection đang tạm dừng (§13.5).
 - Đổi scope không đổi tiến trình. Nghĩa đã học ở chỗ khác không bị dạy lại.
 
-### 13.2 `GET /v1/me/learn-home`: thêm hai khối
+### 13.2 `GET /v1/me/learn-home`: thêm ba khối
 ```jsonc
 "scope": { "status": "ok | low | exhausted", "remainingNewMeanings": 14, "pendingCustomMeanings": 0, "sessionsLeftEstimate": 3,
-           "topics": [{ "topicId": "...", "remainingNewMeanings": 0, "totalMeanings": 120 }] },
+           "remainingNewWords": 12, "pendingCustomWords": 0, "remainingExpansions": 3,
+           "topics": [{ "topicId": "...", "remainingNewMeanings": 0, "remainingNewWords": 0, "remainingExpansions": 0, "totalMeanings": 120 }] },
 "reviewLoad": { "backlog": 34, "dueCap": 10, "effectiveNewPerSession": 2,
                 "newWordReason": "goal | user_override | auto_balanced | checkpoint_gate | scope_limited | scope_exhausted",
                 "override": { "value": 2, "mode": "until_date", "until": "2026-11-15T16:59:59.000Z" } /* hoặc null */,
-                "autoBalance": false, "promptChoice": true }
+                "autoBalance": false, "promptChoice": true },
+"sessionSize": { "mode": "auto | fixed", "sessionMinutes": 10 /* null ở Tự chọn */, "estimatedMinutes": 9 }
 ```
+- `sessionSize.estimatedMinutes` là thời lượng ước tính của buổi daily kế tiếp (theo `dueCap`, `effectiveNewPerSession` và `dailySpeaking`). Tự chọn: hiện "≈ 12 phút". Tự động: hiện "Khoảng 10 phút" theo `sessionMinutes`; `estimatedMinutes` có thể nhỏ hơn khi không còn đủ nội dung. 0 khi không có gì để học.
+- Ở Tự động, `dueCap` và `effectiveNewPerSession` là phần chia của thời lượng (§13.7), `newWordReason: "goal"` nghĩa là theo thời lượng, `override` luôn `null`, `autoBalance` và `promptChoice` luôn `false`.
 - `dueCount` bằng `reviewLoad.backlog`: chỉ đếm nghĩa thuộc diện ôn.
+- Đếm theo **từ** (dùng để hiển thị "Còn 12 từ mới · 3 nghĩa mở rộng"): `remainingNewWords` = số từ chưa biết còn nghĩa trong scope; `pendingCustomWords` = số từ chưa biết trong lộ trình riêng; `remainingExpansions` = số nghĩa chưa học của từ đã biết mà Daily có thể mở rộng (lộ trình riêng luôn tính; khi `expandKnownWords` bật thêm nghĩa lõi/thông dụng và nghĩa trong topic đang học), chưa xét từ đã nhớ chắc hay chưa. Theo từng topic: mở rộng là nghĩa chưa học của từ đã biết trong topic, bằng 0 khi toggle tắt. `remainingNewMeanings` / `pendingCustomMeanings` vẫn đếm theo nghĩa như cũ.
+- `status = exhausted` khi scope không còn nghĩa nào chưa học (`remainingNewMeanings = 0`). `low` và `sessionsLeftEstimate` tính theo `remainingNewWords`. `effectiveNewPerSession` / `newWordReason` chỉ nói về từ mới; mở rộng không tính vào.
 - `low` nghĩa là còn ít hơn một chặng (`weeklySessionGoal` buổi). `sessionsLeftEstimate` chỉ là ước lượng, null khi không có từ mới mỗi buổi.
 - `promptChoice: true` thì hiện màn Review Load Choice, nhưng **không** hiện giữa session và tối đa một lần mỗi lần mở app. Chọn bất kỳ lựa chọn nào thì gọi `POST /v1/me/review-load/ack {backlog}` (trả `{backlog}`), sau đó `promptChoice` thành false trên mọi thiết bị.
 - `checkpoint_gate` được giữ chỗ và hiện không bao giờ xuất hiện.
@@ -922,7 +948,7 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
   - `knownCheck: true` (§13.6).
 
   Gửi các trường này với mode khác daily thì trả 400.
-- Response daily có thêm `newWords: {requested, issued, withheldReason}`, kể cả khi plan rỗng (`sessionId: null`).
+- Response daily có thêm `newWords: {requested, issued, expansions, withheldReason}`, kể cả khi plan rỗng (`sessionId: null`). `issued` chỉ đếm từ mới; `expansions` là số nghĩa mở rộng đã phát hành (không tính vào `requested`/`issued`).
   - `withheldReason` là `null | review_only | user_override | auto_balanced | scope_limited | scope_exhausted | checkpoint_gate | free_limit` (`free_limit`: §16).
   - **Client chỉ tự plan tiếp daily khi `withheldReason == null`.** Mọi lý do khác thì đi thẳng tới màn kết quả.
 - Step ôn (`phase: "due_review"`) có thêm `sourceTopic: {id, name}`, tên đã localize. Từ tự thêm có tên "Từ của bạn" / "Your words".
@@ -933,11 +959,12 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 - `summary.knownMeanings` là số từ qua "Tôi biết từ này" (sắp gỡ; dùng `summary.newWords.groups.known`, §15).
 
 ### 13.5 Settings, giảm tạm thời, tạm dừng ôn
-- `PUT /v1/me/settings` nhận thêm `autoBalanceNewWords`. Đổi `dailyNewWordGoal` thì override bị hủy. `GET /v1/me` trả các cột mới trong `settings` và `reviewPauses: [{collectionId, pausedAt}]`.
+- `PUT /v1/me/settings` nhận thêm `autoBalanceNewWords`. Đổi `dailyNewWordGoal` hoặc chuyển sang Tự động thì override bị hủy. `autoBalanceNewWords`, override và Review Load Choice chỉ áp dụng ở chế độ Tự chọn: ở Tự động giá trị `autoBalanceNewWords` đã lưu được giữ nhưng bị bỏ qua. `GET /v1/me` trả các cột mới trong `settings` và `reviewPauses: [{collectionId, pausedAt}]`.
 - `PUT /v1/me/new-word-override {value, mode, until?}` trả `{override}`:
   - `value` từ 1 đến goal − 1, ngoài khoảng thì trả 400;
   - `mode` là `until_date` hoặc `until_backlog_clear`;
-  - với `until_date`, thiếu `until` thì server đặt đến hết Chủ Nhật tuần này theo `timeZone`; `until` ở quá khứ thì trả 400.
+  - với `until_date`, thiếu `until` thì server đặt đến hết Chủ Nhật tuần này theo `timeZone`; `until` ở quá khứ thì trả 400;
+  - ở chế độ Tự động: `409 NEW_WORD_OVERRIDE_AUTO_MODE` (ẩn nút "giảm tạm thời").
 
   `DELETE /v1/me/new-word-override` để hủy. `until_backlog_clear` tự hết ở commit đầu tiên còn ≤ 10 từ chờ ôn.
 - `PUT|DELETE /v1/me/review-pauses/{collectionId}`:
@@ -951,6 +978,12 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
   - Lọc theo đúng Collection đang tạm dừng vẫn lấy được từ của nó.
 - `GET /v1/catalog/collections`: mỗi Collection và Topic có thêm `learnedMeanings` và `totalMeanings`.
 - `GET /v1/me/journey` và `GET /v1/me/challenge-map` có thêm `newWordsBlockedReason`: `scope_exhausted` hoặc null.
+
+### 13.7 Chế độ Tự động: chia thời lượng
+- Mỗi lần plan daily (và mỗi lần mở learn-home), server quy `sessionMinutes` ra số item bằng thời gian ước tính từng loại bài (`POLICY.sessionBudget`, giá trị thử nghiệm). Một từ ôn là một bài; một từ mới hoặc mở rộng là thẻ học + 4 bài; `dailySpeaking` bật (và `capabilities.microphone`) thì tính thêm phần ghi âm.
+- Thứ tự: **ôn đến hạn** trước, tối đa 60% thời lượng khi còn nội dung mới; **từ mới** ít nhất 2 khi scope còn; rồi **mở rộng** (tối đa 3); thời gian còn lại cho thêm từ mới (tối đa 20). Hết nội dung mới thì phần ôn lấy cả buổi. `reviewsPerSession` đã chọn vẫn là giới hạn trên của phần ôn.
+- Plan daily: `newWords.requested` là số từ mới theo thời lượng. Scope hết từ mới: `requested` là 2, `issued: 0`, `withheldReason: "scope_exhausted"`. Free limit vẫn cắt phần từ mới như Tự chọn (`free_limit`).
+- Thời lượng chỉ là ước lượng ("khoảng"), không phải giới hạn cứng: client không đếm giờ, không cắt buổi.
 
 ### 13.6 "Tôi biết từ này" (thử nghiệm, bật bằng `knownCheck: true`)
 - Ngay trước mỗi Learn card có một task `typing` với `phase: "known_check"`. Learn step có thêm `knownCheckTaskId` và `skippableTaskIds`.
@@ -1110,7 +1143,7 @@ Mảng trong `groups` luôn có mặt (rỗng khi không có), thứ tự theo p
 ```jsonc
 "summary": {
   "review":   { "total": 9, "groups": { "solid": [Item], "shaky": [Item], "relearn": [Item] } },
-  "newWords": { "total": 4, "groups": { "smooth": [Item], "retried": [Item], "revealed": [Item], "known": [Item] } },
+  "newWords": { "total": 4, "expansions": 1, "groups": { "smooth": [Item], "retried": [Item], "revealed": [Item], "known": [Item] } },
   "speaking": Speaking | null,
   "practice": null, "skillChanges": null, "needPractice": null, "countedAsReview": null
 }
@@ -1118,7 +1151,8 @@ Mảng trong `groups` luôn có mặt (rỗng khi không có), thứ tự theo p
 
 - `review`: theo đúng/sai, không theo trọng số bằng chứng. `solid` = mọi câu đúng ngay, không trợ giúp, kể cả chỉ có bài chọn đáp án. `shaky` = đúng nhưng có hint, thử lại, bị "primed", hoặc chọn sai trước khi tự nhớ ra đúng. `relearn` = có câu sai (FSRS Again, lapse +1). Lịch ôn mới vẫn theo trọng số của từng dạng bài (gõ > xếp chữ > chọn trong câu > chọn), nên `nextReviewAt` của các từ `solid` có thể khác nhau. Từ đến hạn mà không có task tạo tín hiệu nhớ thì không đếm. `total = solid + shaky + relearn`.
 - `newWords`: nhóm tệ nhất qua các task học mới của từ (không tính `known_check` và task đã bỏ qua). `smooth` = mọi task đúng ngay, không hint. `retried` = có hint hoặc đúng sau khi thử lại, hoặc ghi âm chấm chưa đạt. `revealed` = xem đáp án hoặc hết lượt. Ghi âm `unavailable` / không hợp lệ không hạ nhóm. `known` = qua known check hoặc bấm "Tôi biết từ này". `total = smooth + retried + revealed` (không gồm `known`).
-- `reviewOnly`: `newWords` là `{total: 0, groups: {…rỗng}}`, không null.
+- `newWords.expansions`: trong `total`, số nghĩa mở rộng (không gồm `known`); số từ mới = `total − expansions`. Mỗi item trong `newWords.groups` có thêm `newItemKind` (`new_word | expansion`), để màn kết quả ghi "Học mới: 3 từ mới · 1 từ mở rộng nghĩa". Commit trước bản này không có hai field: coi như `expansions = 0`, mọi item là `new_word`.
+- `reviewOnly`: `newWords` là `{total: 0, expansions: 0, groups: {…rỗng}}`, không null.
 - Daily hai commit (ôn → từ mới): client giữ `review` của commit đầu và ghép với `newWords` của commit sau.
 
 ### 15.3 Random và Weak
@@ -1185,12 +1219,12 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 
 - `adEverySessions`: user đang bị giới hạn free (`limits != null`) thấy một quảng cáo interstitial sau mỗi N session hoàn thành (commit thành công), không bao giờ giữa session. `0` hoặc thiếu: không quảng cáo. Bằng `0` khi `FREEMIUM_ENABLED` tắt.
 - Client coi `limits != null` là đang bị giới hạn free. Thiếu `plan` (backend cũ) thì coi như không giới hạn.
-- `newWordsUsed` đếm mọi Meaning đã có tiến trình, gồm custom word và từ đánh dấu "Tôi biết từ này".
+- `newWordsUsed` đếm **từ** (Word) có ít nhất một nghĩa đã có tiến trình, gồm custom word và từ đánh dấu "Tôi biết từ này". Học thêm nghĩa của từ đã biết không làm tăng số này.
 
 ### 16.2 Giới hạn
 
 - **Scope:** user free chỉ giữ collection chọn đầu tiên: `PUT /v1/me/scope` với collection khác trả `403 FREE_COLLECTION_LOCKED` (`details.collectionId` là collection đang giữ); vẫn đổi topic trong collection đó được. Với số topic lớn hơn `limits.maxTopics` trả `403 FREE_TOPIC_LIMIT` (`details.maxTopics`). Scope đã lưu lúc còn Premium được giữ nguyên khi hết hạn; giới hạn áp dụng từ lần lưu sau.
-- **Từ mới:** daily chỉ phát hành tối đa `maxNewWords − newWordsUsed` từ mới. Khi đó là giới hạn chặt nhất, `newWords.withheldReason` là `free_limit` (§13.3: client không tự plan tiếp). `GET /v1/me/learn-home` có `reviewLoad.newWordReason = "free_limit"` và `freeAllowance: {used, max, remaining}` (null khi không bị giới hạn). Ôn tập không bị giới hạn.
+- **Từ mới:** daily chỉ phát hành tối đa `maxNewWords − newWordsUsed` từ mới. Nghĩa mở rộng (gồm "Học nghĩa này") không bị giới hạn này: hết lượt free vẫn có mở rộng. Khi free là giới hạn chặt nhất và thật sự giữ lại từ mới, `newWords.withheldReason` là `free_limit` (§13.3: client không tự plan tiếp). `GET /v1/me/learn-home` có `reviewLoad.newWordReason = "free_limit"` và `freeAllowance: {used, max, remaining}` (null khi không bị giới hạn). Ôn tập không bị giới hạn.
 - **Phát âm:** `POST /sessions/{id}/recording-assess` trả `403 PREMIUM_REQUIRED` cho user free. Client chấm trên máy (event `transcribed`) hoặc gửi `unavailable`. Plan vẫn phát hành task `recording` như cũ.
 
 ### 16.3 App Store
@@ -1244,18 +1278,20 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
   "historyComplete": true,                 // luôn true: lịch sử có đủ từ ngày đầu
   "week": {                                // luôn là tuần hiện tại, T2–CN, không theo period
     "startDate": "2026-11-23", "endDateExclusive": "2026-11-30",
-    "newWords": 24, "completedSessions": 5, "activeDays": 4,
+    "newWords": 24, "newMeanings": 27, "completedSessions": 5, "activeDays": 4,
     "weeklySessionGoal": 3,
     "recentWords": [ { "wordId": "...", "lemma": "resilient" } ],  // tối đa 3, mới nhất trước
     "days": [
-      { "date": "2026-11-23", "completed": true, "completedSessions": 2, "newWords": 5 },
-      // ... ngày tương lai: completed/completedSessions/newWords đều null
+      { "date": "2026-11-23", "completed": true, "completedSessions": 2, "newWords": 5, "newMeanings": 6 },
+      // ... ngày tương lai: completed/completedSessions/newWords/newMeanings đều null
     ]
   },
   "period": {
     "kind": "month", "startDate": "2026-11-01", "endDateExclusive": "2026-12-01",
     "bucketGranularity": "day",            // day | month | quarter | year
     "wordsAtStart": 120, "wordsAtEnd": 248, "newWords": 128,
+    "newMeanings": 141,                    // nghĩa học lần đầu trong kỳ
+    "masteredWords": 37,                   // số từ thành thạo hiện tại, không theo kỳ
     "activeDays": 18, "completedSessions": 26, "reviewedMeanings": 312,
     "reviewedWords": 140, "studySessions": 24,
     "peakDay": { "date": "2026-11-14", "sessions": 3 },   // null khi kỳ chưa có buổi nào
@@ -1276,6 +1312,10 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 - **`recentWords`:** tối đa 3 từ học lần đầu tuần này, mới nhất trước, cho dòng "resilient, meticulous, ambiguous và 21 từ khác" (21 = `newWords` − số từ đã nêu).
 - **Ngày** là ngày lịch theo `timeZone` trong settings, không theo request. Client cập nhật `PUT /v1/me/settings {timeZone}` khi múi giờ máy đổi rồi tải lại. Đổi múi giờ có thể dời ngày của các buổi cũ, tổng không đổi.
 - **Từ mới / `cumulativeWords`:** số Word (không phải Meaning) học lần đầu. Hai nghĩa của một từ tính một. Không giảm khi đổi scope, tạm dừng ôn hay quên; chỉ xoá tài khoản mới xoá.
+- **`newMeanings`:** số Meaning học lần đầu (`learned_at`) trong kỳ, cùng quy tắc ngày local với `newWords`. Nghĩa mới của từ đã biết tính vào đây nhưng không tính vào `newWords`, nên `newMeanings` ≥ `newWords`. Có cả trong `week` và từng `week.days[]`.
+- **`masteredWords`:** số Word đang thành thạo **tại thời điểm `asOf`**, giống nhau với mọi `period` (không có giá trị cuối kỳ vì backend không lưu lịch sử stability). Một Word thành thạo khi mọi nghĩa trong mẫu số đã học và có FSRS stability ≥ 21 ngày (`POLICY.wordProgress.masteryStabilityDays`).
+  - Mẫu số: các nghĩa `core`/`common` (chưa có tier coi là `common`) người học thấy được (nghĩa chung có bản publish đang hiệu lực theo `explanationLocale`, hoặc nghĩa riêng của chính người học), cộng mọi nghĩa đã học (kể cả `peripheral`, custom). Nghĩa riêng của người khác không bao giờ tính.
+  - Thành thạo có thể mất: quên làm stability giảm dưới ngưỡng. Nghĩa mới học (kể cả "Tôi biết từ này") chưa thành thạo ngay.
 - **`completedSessions`:** session commit thành công, mọi mode trừ `checkpoint_challenge`. Match Madness và placement không phải session. Daily tách phần ôn và phần từ mới thành hai session nên tính hai buổi.
 - **`reviewedMeanings`:** lượt ôn: mỗi Meaning đã học từ trước và có bằng chứng trong một session tính một lần cho session đó. Từ học mới, known-check trượt và task bỏ qua không tính.
 - **`reviewedWords`:** số Word (không phải Meaning) có ít nhất một Meaning được ôn trong kỳ, cùng quy tắc với `reviewedMeanings`, nhưng mỗi Word tính một lần cho cả kỳ dù ôn nhiều nghĩa hay nhiều buổi.
@@ -1300,10 +1340,13 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 
 ```jsonc
 { "total": 128,
-  "items": [ { "wordId": "...", "lemma": "resilient", "meaningTexts": ["kiên cường", "đàn hồi"], "learnedOn": "2026-11-26" } ] }
+  "items": [ { "wordId": "...", "lemma": "resilient", "meaningTexts": ["kiên cường", "đàn hồi"], "learnedOn": "2026-11-26",
+               "meaningsLearned": 2, "meaningsTotal": 3, "mastered": false } ] }
 ```
 
 - `meaningTexts`: các nghĩa của từ đó học trong kỳ, theo thứ tự học, đúng chữ người học thấy (gồm bản tự sửa). App nối bằng "; ".
+- `meaningsLearned` / `meaningsTotal`: số nghĩa đã học (đến nay, không chỉ trong kỳ) trên mẫu số thành thạo, như `masteredWords`; app vẽ thanh "get ●●○". `meaningsTotal` ≥ 1 và có thể tăng khi người học học một nghĩa `peripheral`.
+- `mastered`: Word đang thành thạo, cùng quy tắc với `masteredWords`.
 - `learnedOn`: ngày local học từ đó lần đầu. App gom các từ theo ngày này thành dòng thời gian; "Xem thêm" tải trang tiếp và nối vào ngày đang dở.
 
 ## 18. Báo lỗi nội dung

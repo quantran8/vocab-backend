@@ -159,7 +159,8 @@ export class CommitService {
       return {
         summary: { ...none, review, newWords },
         stats: {
-          reviewTotal: review.total, reviewSolid: review.groups.solid.length, newTotal: newWords.total, newSmooth: newWords.groups.smooth.length,
+          reviewTotal: review.total, reviewSolid: review.groups.solid.length, newTotal: newWords.total, newExpansions: newWords.expansions,
+          newSmooth: newWords.groups.smooth.length,
           ...speakingStats,
         },
       };

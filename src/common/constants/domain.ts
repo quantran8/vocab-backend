@@ -1,8 +1,6 @@
 export const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type CefrLevel = (typeof CEFR_LEVELS)[number];
 
-export const MEANING_POPULARITY = { MIN: 0, MAX: 100 } as const;
-
 export const TEMPLATE = {
   SELECT: 'select',
   MATCH: 'match',
@@ -298,6 +296,13 @@ export const ADMIN_ROLES = [ADMIN_ROLE.EDITOR, ADMIN_ROLE.ADMIN] as const;
 export const ASSIGNABLE_ROLES = [ADMIN_ROLE.EDITOR] as const;
 
 export const MEANING_ORIGIN = { CURATED: 'curated', AI_GENERATED: 'ai_generated' } as const;
+/** How central a Meaning is to its Word; NULL in the DB counts as COMMON. */
+export const SENSE_TIER = { CORE: 'core', COMMON: 'common', PERIPHERAL: 'peripheral' } as const;
+export type SenseTier = (typeof SENSE_TIER)[keyof typeof SENSE_TIER];
+export const SENSE_TIERS = Object.values(SENSE_TIER);
+/** A new-learning item: the first Meaning of an unknown Word, or a further Meaning of a known one. */
+export const NEW_ITEM_KIND = { NEW_WORD: 'new_word', EXPANSION: 'expansion' } as const;
+export type NewItemKind = (typeof NEW_ITEM_KIND)[keyof typeof NEW_ITEM_KIND];
 export type MeaningOrigin = (typeof MEANING_ORIGIN)[keyof typeof MEANING_ORIGIN];
 
 export const LEXICAL_DRAFT_KIND = { WORD: 'word', MEANING: 'meaning', TRANSLATION: 'translation' } as const;
@@ -339,6 +344,10 @@ export type WithheldReason = Exclude<NewWordReason, typeof NEW_WORD_REASON.GOAL>
 export const NEW_WORD_OVERRIDE_MODE = { UNTIL_DATE: 'until_date', UNTIL_BACKLOG_CLEAR: 'until_backlog_clear' } as const;
 export type NewWordOverrideMode = (typeof NEW_WORD_OVERRIDE_MODE)[keyof typeof NEW_WORD_OVERRIDE_MODE];
 export const NEW_WORD_OVERRIDE_MODES = Object.values(NEW_WORD_OVERRIDE_MODE);
+
+/** Daily sizing: AUTO splits a session length (user_settings.session_minutes), FIXED keeps daily_new_word_goal. */
+export const SESSION_SIZE_MODE = { AUTO: 'auto', FIXED: 'fixed' } as const;
+export type SessionSizeMode = (typeof SESSION_SIZE_MODE)[keyof typeof SESSION_SIZE_MODE];
 
 export const NEW_WORDS_BLOCKED_REASON = { SCOPE_EXHAUSTED: 'scope_exhausted', CHECKPOINT_GATE: 'checkpoint_gate' } as const;
 export type NewWordsBlockedReason = (typeof NEW_WORDS_BLOCKED_REASON)[keyof typeof NEW_WORDS_BLOCKED_REASON];

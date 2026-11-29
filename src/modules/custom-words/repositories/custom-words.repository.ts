@@ -13,7 +13,7 @@ import {
 } from '../../../db/schema';
 import { MeaningOverride } from '../../practice-resolver/meaning-override';
 import { ExampleView, MeaningSnapshot } from '../../practice-resolver/task.types';
-import { DraftSense, TranslationDraftPayload, WordDraftPayload } from '../providers/lexical.provider';
+import { currentDraft, DraftSense, TranslationDraftPayload, WordDraftPayload } from '../providers/lexical.provider';
 
 const LANGUAGE = LEARNING_LANGUAGE;
 const sameLemma = (normalized: string) => sql`${words.language} = ${LANGUAGE} AND lower(btrim(${words.lemma})) = ${normalized}`;
@@ -92,7 +92,7 @@ export class CustomWordsRepository {
         eq(lexicalDrafts.language, LANGUAGE), eq(lexicalDrafts.normalizedText, normalizedText),
         eq(lexicalDrafts.locale, locale), eq(lexicalDrafts.contextKey, contextKey),
       ));
-    return row as { id: string; payload: WordDraftPayload } | undefined;
+    return row && { id: row.id, payload: currentDraft(row.payload as WordDraftPayload) };
   }
 
   // The no-op update makes RETURNING yield the row a concurrent lookup already stored.
@@ -196,7 +196,7 @@ export class CustomWordsRepository {
     const typeId = await this.ensureType(tx, wordId, sense.partOfSpeech);
     const meaningId = newId();
     await tx.insert(meanings).values({
-      id: meaningId, typeId, cefrLevel: sense.cefrLevel, coreDefinition: sense.definitionText, popularity: sense.popularity ?? null, origin: MEANING_ORIGIN.AI_GENERATED,
+      id: meaningId, typeId, cefrLevel: sense.cefrLevel, coreDefinition: sense.definitionText, senseTier: sense.senseTier ?? null, origin: MEANING_ORIGIN.AI_GENERATED,
       createdByUserId: userId, ownerUserId: isPrivate ? userId : null, lexicalDraftId: draftId, draftSenseIndex: senseIndex,
     });
     // The sense's own IPA: another sense of this spelling may sound different.

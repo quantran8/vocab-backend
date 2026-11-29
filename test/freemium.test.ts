@@ -3,6 +3,7 @@ import { CONTENT_STATUS, TEMPLATE } from '../src/common/constants/domain';
 import { appStoreNotifications, redeemCodes, topics, userEntitlements } from '../src/db/schema';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers, tasksOf } from './support/driver';
+import { seedSenses } from './support/senses';
 
 const words = (n: number, from = 0) => Array.from({ length: n }, (_, i) => seedWord(i + from));
 const DAY = 86_400_000;
@@ -88,7 +89,7 @@ describe('freemium', () => {
     const [a] = await onboard();
     await api('put', '/v1/me/scope').send({ collectionId: a.collectionId, topicIds: [a.topicId] }).expect(200);
     const first = await plan();
-    expect(first.newWords).toEqual({ requested: 5, issued: 3, withheldReason: 'free_limit' });
+    expect(first.newWords).toEqual({ requested: 5, issued: 3, expansions: 0, withheldReason: 'free_limit' });
     await api('post', `/v1/sessions/${first.sessionId}/commit`).send(answers(first)).expect(200);
 
     expect((await me()).plan.limits.newWordsUsed).toBe(3);
@@ -98,10 +99,30 @@ describe('freemium', () => {
     expect((await plan()).newWords).toMatchObject({ issued: 0, withheldReason: 'free_limit' });
   });
 
+  it('counts Words, not Meanings, and never withholds a further Meaning of a known Word', async () => {
+    const [a] = await onboard();
+    await api('put', '/v1/me/scope').send({ collectionId: a.collectionId, topicIds: [a.topicId] }).expect(200);
+    // The learner's own Word goes first; its two Meanings count once.
+    const run = await seedSenses(h, 'run', [{ text: 'chạy' }, { text: 'vận hành' }]);
+    await api('post', '/v1/custom-words').send({ meaningId: run.meaningIds[0] }).expect(201);
+    await api('put', '/v1/me/settings').send({ dailyNewWordGoal: 3 }).expect(200);
+    const first = await plan();
+    expect(first.newWords).toEqual({ requested: 3, issued: 3, expansions: 0, withheldReason: null });
+    await api('post', `/v1/sessions/${first.sessionId}/commit`).send(answers(first)).expect(200);
+    expect((await me()).plan.limits.newWordsUsed).toBe(3);
+
+    // The allowance is used up, yet the Word already opened keeps teaching its other Meaning.
+    await api('post', '/v1/custom-words').send({ meaningId: run.meaningIds[1] }).expect(201);
+    const next = await plan();
+    expect(next.newWords).toEqual({ requested: 3, issued: 0, expansions: 1, withheldReason: 'free_limit' });
+    await api('post', `/v1/sessions/${next.sessionId}/commit`).send(answers(next)).expect(200);
+    expect((await me()).plan.limits.newWordsUsed).toBe(3);
+  });
+
   it('scores recordings on the server only for Premium', async () => {
     const [a] = await onboard();
     await api('put', '/v1/me/scope').send({ collectionId: a.collectionId, topicIds: [a.topicId] }).expect(200);
-    await api('put', '/v1/me/settings').send({ dailyNewWordGoal: 1 }).expect(200);
+    await api('put', '/v1/me/settings').send({ dailyNewWordGoal: 1, dailySpeaking: true }).expect(200);
     const p = await plan();
     const recording = tasksOf(p).find((t) => t.template === TEMPLATE.RECORDING);
     expect(recording).toBeDefined();

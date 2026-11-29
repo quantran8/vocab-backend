@@ -1,5 +1,5 @@
 import {
-  ASSESSMENT_INTENT, AssessmentIntent, FSRS_GRADE, MEMORY_SIGNAL, NEW_WORD_GROUP, NewWordGroup, OUTCOME, Outcome, PRACTICE_EXCLUDED_REASON,
+  ASSESSMENT_INTENT, AssessmentIntent, FSRS_GRADE, MEMORY_SIGNAL, NEW_ITEM_KIND, NewItemKind, NEW_WORD_GROUP, NewWordGroup, OUTCOME, Outcome, PRACTICE_EXCLUDED_REASON,
   PRACTICE_GROUP, PracticeExcludedReason, PracticeGroup, RESULT_CAUSE, ResultCause, REVIEW_GROUP, ReviewGroup, Skill, SPEAKING_CHANGE,
   PronunciationBand, SPEAKING_METHOD, SpeakingChange, StoredSpeakingStatus, TASK_PHASE,
 } from '../../../common/constants/domain';
@@ -229,10 +229,14 @@ export function newWordSummary(input: {
   const { steps, counted, targets, known, newStates, labels } = input;
   const answers = answersByMeaning(counted, targets, labels, new Set(steps.map((s) => s.meaningId)), TASK_PHASE.NEW_PRACTICE);
 
-  type NewWordItem = ReturnType<typeof item> & { nextReviewAt: string | null; cause?: ResultCause; struggledAt?: Skill };
+  type NewWordItem = ReturnType<typeof item> & { newItemKind: NewItemKind; nextReviewAt: string | null; cause?: ResultCause; struggledAt?: Skill };
   const groups = emptyGroups<NewWordGroup, NewWordItem>(Object.values(NEW_WORD_GROUP));
   for (const step of steps) {
-    const base = { ...item(step.meaningId, labels), nextReviewAt: iso(newStates.get(step.meaningId)?.nextReviewAt) };
+    const base = {
+      ...item(step.meaningId, labels),
+      newItemKind: step.newItemKind ?? NEW_ITEM_KIND.NEW_WORD,
+      nextReviewAt: iso(newStates.get(step.meaningId)?.nextReviewAt),
+    };
     if (known.has(step.meaningId)) {
       groups[NEW_WORD_GROUP.KNOWN].push(base);
       continue;
@@ -246,7 +250,11 @@ export function newWordSummary(input: {
     groups[group].push(group === NEW_WORD_GROUP.SMOOTH ? base : { ...base, ...worstCause(deciding) });
   }
   const total = steps.length - groups[NEW_WORD_GROUP.KNOWN].length;
-  return { total, groups };
+  // Of `total`, the further Meanings of known Words; new Words are total - expansions.
+  const expansions = Object.entries(groups)
+    .filter(([group]) => group !== NEW_WORD_GROUP.KNOWN)
+    .reduce((n, [, list]) => n + list.filter((i) => i.newItemKind === NEW_ITEM_KIND.EXPANSION).length, 0);
+  return { total, expansions, groups };
 }
 
 // --- Random / Weak: practice answers ---------------------------------------------------------------

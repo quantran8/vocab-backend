@@ -1,4 +1,4 @@
-import { ASSESSMENT_INTENT, PROMPT_TYPE, PromptType, SESSION_MODE, SessionMode, TASK_PHASE, TaskPhase, TEMPLATE, VARIANT } from '../../../common/constants/domain';
+import { ASSESSMENT_INTENT, NEW_ITEM_KIND, NewItemKind, PROMPT_TYPE, PromptType, SESSION_MODE, SessionMode, TASK_PHASE, TaskPhase, TEMPLATE, VARIANT } from '../../../common/constants/domain';
 import { newId } from '../../../common/ids';
 import { POLICY } from '../../../config/policy';
 import { normalizeAnswer } from '../../practice-evaluator/normalizer';
@@ -15,6 +15,8 @@ import { pickWeighted, planNewMeanings, Rng, shuffle, TaskSlot } from './interle
 export interface PlanInput {
   mode: SessionMode;
   newTargets: MeaningSnapshot[];
+  // New targets that are expansions, with the Word's Meanings the learner already knows; the rest are new words.
+  expansions?: Map<string, string[]>;
   reviewTargets: MeaningSnapshot[];
   pool: DistractorView[];
   curated: CuratedItem[];
@@ -34,6 +36,7 @@ export interface PlannedLearn {
   id: string;
   ordinal: number;
   meaningId: string;
+  newItemKind: NewItemKind;
   card: Record<string, unknown>;
   firstRecallTaskId: string;
   knownCheckTaskId?: string;
@@ -47,6 +50,8 @@ export interface PlannedTask {
   ordinal: number;
   phase: TaskPhase;
   task: ResolvedTask;
+  /** New learning only: the kind of the one Meaning the task is about. */
+  newItemKind?: NewItemKind;
 }
 
 export type PlannedStep = PlannedLearn | PlannedTask;
@@ -160,7 +165,10 @@ function reviewTasks(input: PlanInput): ResolvedTask[] {
     if (bonus) tasks.push(bonus);
   }
   if (mode !== SESSION_MODE.DAILY && mode !== SESSION_MODE.CHECKPOINT_CHALLENGE && rng() < matchChance) {
-    const match = buildMatch(shuffle(reviewTargets, rng).slice(0, POLICY.newLearning.matchPairCount), ctx, rng);
+    // One Meaning per Word: two pairs with the same lemma would each fit both glosses.
+    const words = new Set<string>();
+    const distinct = shuffle(reviewTargets, rng).filter((t) => !words.has(t.wordId) && words.add(t.wordId));
+    const match = buildMatch(distinct.slice(0, POLICY.newLearning.matchPairCount), ctx, rng);
     if (match) tasks.push(match);
   }
   return shuffle(tasks, rng);
@@ -239,8 +247,8 @@ function markPriming(steps: PlannedStep[]) {
 
 export function buildPlan(input: PlanInput): PlannedStep[] {
   const steps: PlannedStep[] = [];
-  const addTask = (task: ResolvedTask, phase: TaskPhase) => {
-    const planned: PlannedTask = { kind: 'task', id: newId(), ordinal: steps.length, phase, task };
+  const addTask = (task: ResolvedTask, phase: TaskPhase, newItemKind?: NewItemKind) => {
+    const planned: PlannedTask = { kind: 'task', id: newId(), ordinal: steps.length, phase, task, ...(newItemKind && { newItemKind }) };
     steps.push(planned);
     return planned;
   };
@@ -253,13 +261,15 @@ export function buildPlan(input: PlanInput): PlannedStep[] {
   const learnSteps = new Map<number, PlannedLearn>();
   for (const slot of planNewMeanings(learnable.length, input.rng, speaking)) {
     const target = learnable[slot.meaningIndex];
+    const known = input.expansions?.get(target.meaningId);
+    const newItemKind = known ? NEW_ITEM_KIND.EXPANSION : NEW_ITEM_KIND.NEW_WORD;
     if (slot.kind === 'learn') {
       // Placed right before the card, so nothing has shown the answer yet.
       const check = input.knownCheck ? buildTypingRecall(target, input.ctx) : null;
-      const knownCheckTaskId = check ? addTask(check, TASK_PHASE.KNOWN_CHECK).id : undefined;
+      const knownCheckTaskId = check ? addTask(check, TASK_PHASE.KNOWN_CHECK, newItemKind).id : undefined;
       const learn: PlannedLearn = {
-        kind: 'learn', id: newId(), ordinal: steps.length, meaningId: target.meaningId,
-        card: buildCard(target, input.ctx), firstRecallTaskId: '',
+        kind: 'learn', id: newId(), ordinal: steps.length, meaningId: target.meaningId, newItemKind,
+        card: { ...buildCard(target, input.ctx), newItemKind, ...(known && { knownMeanings: known }) }, firstRecallTaskId: '',
         ...(knownCheckTaskId && { knownCheckTaskId }),
       };
       steps.push(learn);
@@ -268,7 +278,7 @@ export function buildPlan(input: PlanInput): PlannedStep[] {
     }
     const built = buildNewSlot(slot, target, input);
     if (!built) continue;
-    const planned = addTask(built, TASK_PHASE.NEW_PRACTICE);
+    const planned = addTask(built, TASK_PHASE.NEW_PRACTICE, newItemKind);
     if (slot.isFirstRecall) {
       planned.task.serverEvaluation.isFirstRecall = true;
       learnSteps.get(slot.meaningIndex)!.firstRecallTaskId = planned.id;

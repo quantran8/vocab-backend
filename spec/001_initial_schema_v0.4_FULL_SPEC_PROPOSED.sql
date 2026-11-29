@@ -31,7 +31,9 @@ CREATE TABLE user_settings (
     explanation_locale VARCHAR(32) NOT NULL DEFAULT 'vi-VN',
     ui_locale VARCHAR(32) NOT NULL DEFAULT 'vi-VN',
     time_zone VARCHAR(64) NOT NULL DEFAULT 'Asia/Ho_Chi_Minh',
-    daily_new_word_goal SMALLINT NOT NULL DEFAULT 5 CHECK (daily_new_word_goal BETWEEN 1 AND 30),
+    -- Fixed mode: new words per session. A new row starts fixed at 5; onboarding switches it to auto.
+    daily_new_word_goal SMALLINT DEFAULT 5 CHECK (daily_new_word_goal BETWEEN 1 AND 30),
+    session_minutes SMALLINT CHECK (session_minutes IN (5, 10, 15)), -- auto mode: session length; see docs/word-and-meaning.md
     weekly_session_goal SMALLINT NOT NULL DEFAULT 7 CHECK (weekly_session_goal BETWEEN 1 AND 7), -- sessions per checkpoint challenge
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     auto_balance_new_words BOOLEAN NOT NULL DEFAULT false,
@@ -42,6 +44,8 @@ CREATE TABLE user_settings (
     leaderboard_visible BOOLEAN NOT NULL DEFAULT false,
     reviews_per_session SMALLINT CHECK (reviews_per_session BETWEEN 1 AND 50), -- NULL follows daily_new_word_goal
     daily_speaking BOOLEAN NOT NULL DEFAULT false, -- opt-in recordings in Daily; never move memory
+    expand_known_words BOOLEAN NOT NULL DEFAULT true, -- Daily may teach further meanings of known, settled words
+    CHECK ((daily_new_word_goal IS NULL) <> (session_minutes IS NULL)),
     CHECK ((new_word_override IS NULL) = (new_word_override_mode IS NULL)),
     CHECK ((new_word_override_until IS NOT NULL) = (new_word_override_mode IS NOT DISTINCT FROM 'until_date'))
 );
@@ -135,6 +139,7 @@ CREATE TABLE meanings (
     lexical_draft_id UUID, -- FK added after lexical_drafts
     draft_sense_index SMALLINT,
     popularity SMALLINT CHECK (popularity BETWEEN 0 AND 100), -- higher = more common sense; picks which meaning of a word is learned first
+    sense_tier VARCHAR(16) CHECK (sense_tier IN ('core','common','peripheral')), -- NULL counts as common; see docs/word-and-meaning.md
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     UNIQUE (lexical_draft_id, draft_sense_index)
 );

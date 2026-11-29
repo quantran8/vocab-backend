@@ -13,7 +13,8 @@ export class ReviewLoadService {
     const now = this.clock.now();
     const untilDate = until ? new Date(until) : null;
     if (untilDate && untilDate <= now) throw new ApiError('VALIDATION_FAILED', 'until must be in the future');
-    const override = await this.repository.setOverride(userId, value, mode, untilDate, now);
+    const { override, autoMode } = await this.repository.setOverride(userId, value, mode, untilDate, now);
+    if (autoMode) throw new ApiError('NEW_WORD_OVERRIDE_AUTO_MODE', 'A new-word override applies only with a fixed dailyNewWordGoal');
     if (!override) throw new ApiError('VALIDATION_FAILED', 'value must be below dailyNewWordGoal');
     return { override };
   }

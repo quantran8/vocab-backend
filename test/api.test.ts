@@ -1,9 +1,9 @@
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
-import { FSRS_GRADE, MEMORY_SIGNAL, TEMPLATE, VALIDITY } from '../src/common/constants/domain';
+import { FSRS_GRADE, MEMORY_SIGNAL, SENSE_TIER, TEMPLATE, VALIDITY } from '../src/common/constants/domain';
 import { ApiError } from '../src/common/http/api-error';
 import { POLICY } from '../src/config/policy';
 import {
-  appUsers, checkpointChallengeMeanings, checkpointChallenges, learningSessions, meaningLocalizations, meaningPublications, memoryObservations, practiceItems,
+  appUsers, checkpointChallengeMeanings, checkpointChallenges, learningSessions, meaningLocalizations, meaningPublications, meanings as meaningsTable, memoryObservations, practiceItems,
   speechAssessmentReceipts, topicMeanings, topics, userMeaningProgress, userSettings, userSpeakingProgress, words as wordsTable,
 } from '../src/db/schema';
 import { AdminService } from '../src/modules/admin/services/admin.service';
@@ -47,6 +47,8 @@ describe('Vocab Flow API', () => {
     return learnSteps.map(({ firstRecallTaskId }) => ({ firstRecallTaskId, template: tasks.find((t) => t.id === firstRecallTaskId)!.template }));
   };
   const progressRows = () => h.db.select().from(userMeaningProgress);
+  // Every learned Meaning past senseUnlockStabilityDays, so its Word may be expanded.
+  const settle = () => h.db.update(userMeaningProgress).set({ stability: POLICY.wordProgress.senseUnlockStabilityDays + 1 });
 
   beforeAll(async () => { h = await createHarness(); });
   afterAll(async () => { await h.close(); });
@@ -323,7 +325,7 @@ describe('Vocab Flow API', () => {
     it('returns an empty plan instead of an empty session', async () => {
       await api('get', '/v1/me').expect(200);
       expect(await plan()).toEqual({
-        sessionId: null, mode: 'daily', newWords: { requested: 5, issued: 0, withheldReason: 'scope_exhausted' }, steps: [],
+        sessionId: null, mode: 'daily', newWords: { requested: 5, issued: 0, expansions: 0, withheldReason: 'scope_exhausted' }, steps: [],
       });
       expect(await h.count(learningSessions)).toBe(0);
     });
@@ -604,7 +606,7 @@ describe('Vocab Flow API', () => {
       expect(new Set(ids).size).toBe(ids.length);
     });
 
-    it('C02 C03 only the focused Meaning learns; a new Meaning of a learned Word takes its own goal slot', async () => {
+    it('C02 C03 only the focused Meaning learns; a further Meaning of a learned Word comes as an expansion once the Word is settled', async () => {
       const seeded = await onboard(words(4));
       const admin = h.app.get(AdminService);
       const example = { sourceText: 'Use bank here.', targetLocator: { start: 4, end: 8 } };
@@ -644,7 +646,15 @@ describe('Vocab Flow API', () => {
       expect(bank).toMatchObject({ meaningCount: 2, ipaVaries: true, meanings: [expect.anything()] });
 
       h.clock.advance(24);
+      const unsettled = await plan();
+      expect(unsettled.newWords).toMatchObject({ issued: 0, expansions: 0, withheldReason: 'scope_exhausted' });
+      expect(unsettled.steps.some((s: { card?: { meaningId: string } }) => s.card?.meaningId === second.id)).toBe(false);
+
+      await settle();
       const tomorrow = await plan();
+      expect(tomorrow.newWords).toMatchObject({ issued: 0, expansions: 1 });
+      const step = tomorrow.steps.find((s: { card?: { meaningId: string } }) => s.card?.meaningId === second.id);
+      expect(step).toMatchObject({ newItemKind: 'expansion', card: { newItemKind: 'expansion', knownMeanings: ['ngân hàng 0'] } });
       expect(cardOf(tomorrow, second.id).ipa).toBe('/bɑŋk/');
       await commit(tomorrow, answers(tomorrow)).expect(200);
       expect((await progressRows()).map((r) => r.meaningId)).toContain(second.id);
@@ -668,9 +678,10 @@ describe('Vocab Flow API', () => {
       }
       await h.db.insert(topicMeanings).values(senses.map((m, i) => ({ topicId: seeded.topicId, meaningId: m.id, curatedRank: 100 + i })));
       await h.db.delete(topicMeanings).where(inArray(topicMeanings.meaningId, seeded.meaningIds));
-      // One Meaning of a Word per session.
+      // One Meaning of a Word per session, the next only once the Word is settled.
       for (let day = 0; day < senses.length; day += 1) {
         await learnOne();
+        await settle();
         h.clock.advance(24);
       }
       expect(await h.count(userMeaningProgress)).toBe(3);
@@ -692,7 +703,7 @@ describe('Vocab Flow API', () => {
       expect(recordings(daily).map((t) => t.ipa).sort()).toEqual(['/bæŋk/', '/bɑŋk/']);
     });
 
-    it('the most popular Meaning of a Word is learned first, ahead of CEFR fit and curated rank', async () => {
+    it('the most central tier of a Word is learned first, ahead of CEFR fit and curated rank', async () => {
       const seeded = await onboard(words(4), 'B1');
       const admin = h.app.get(AdminService);
       const example = { sourceText: 'Use bank here.', targetLocator: { start: 4, end: 8 } };
@@ -701,27 +712,34 @@ describe('Vocab Flow API', () => {
         types: [{
           partOfSpeech: 'noun',
           meanings: [
-            { cefrLevel: 'B1', popularity: 20, pronunciations: [{ accentLocale: 'en-US', ipa: '/bæŋk/' }], examples: [example] },
-            { cefrLevel: 'A1', popularity: 90, pronunciations: [{ accentLocale: 'en-US', ipa: '/bæŋk/' }], examples: [example] },
+            { cefrLevel: 'B1', pronunciations: [{ accentLocale: 'en-US', ipa: '/bæŋk/' }], examples: [example] },
+            { cefrLevel: 'B1', pronunciations: [{ accentLocale: 'en-US', ipa: '/bæŋk/' }], examples: [example] },
+            { cefrLevel: 'A1', pronunciations: [{ accentLocale: 'en-US', ipa: '/bæŋk/' }], examples: [example] },
           ],
         }],
       });
-      const [rare, common] = created.types[0].meanings;
-      for (const meaning of [rare, common]) {
+      const [rare, plain, core] = created.types[0].meanings;
+      for (const meaning of [rare, plain, core]) {
         await admin.putMeaningLocale(meaning.id, 'vi-VN', {
           meaningText: `ngân hàng ${meaning.id}`, definitionText: 'x', editorialState: 'approved',
           exampleTranslations: [{ exampleId: meaning.examples[0].id, translationText: 'dịch' }],
         });
         await h.app.get(PublicationService).publish(meaning.id, 'vi-VN');
       }
-      await h.db.insert(topicMeanings).values([rare, common].map((m, i) => ({ topicId: seeded.topicId, meaningId: m.id, curatedRank: 100 + i })));
+      await h.db.update(meaningsTable).set({ senseTier: SENSE_TIER.PERIPHERAL }).where(eq(meaningsTable.id, rare.id));
+      await h.db.update(meaningsTable).set({ senseTier: SENSE_TIER.CORE }).where(eq(meaningsTable.id, core.id));
+      await h.db.insert(topicMeanings).values([rare, plain, core].map((m, i) => ({ topicId: seeded.topicId, meaningId: m.id, curatedRank: 100 + i })));
       await h.db.delete(topicMeanings).where(inArray(topicMeanings.meaningId, seeded.meaningIds));
 
       await goal(2);
       const p = await plan();
       await commit(p, answers(p)).expect(200);
-      const learned = (await progressRows()).map((r) => r.meaningId);
-      expect(learned).toEqual([common.id]);
+      expect((await progressRows()).map((r) => r.meaningId)).toEqual([core.id]);
+      // A NULL tier counts as common, so it beats peripheral once the Word is settled.
+      await settle();
+      const next = await plan();
+      await commit(next, answers(next)).expect(200);
+      expect((await progressRows()).map((r) => r.meaningId).sort()).toEqual([core.id, plain.id].sort());
     });
 
     it('a completed session never blocks the next: each daily plan offers a fresh goal of new Meanings', async () => {
