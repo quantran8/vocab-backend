@@ -50,9 +50,12 @@ describe('effectiveNewWords', () => {
 
 describe('scopeStatus', () => {
   it('is exhausted, low or ok', () => {
-    expect(scopeStatus(0, 5, 7).status).toBe(SCOPE_STATUS.EXHAUSTED);
-    expect(scopeStatus(12, 5, 7)).toEqual({ status: SCOPE_STATUS.LOW, sessionsLeftEstimate: 3 });
-    expect(scopeStatus(35, 5, 7).status).toBe(SCOPE_STATUS.OK);
+    expect(scopeStatus(0, 0, 5, 7).status).toBe(SCOPE_STATUS.EXHAUSTED);
+    expect(scopeStatus(14, 12, 5, 7)).toEqual({ status: SCOPE_STATUS.LOW, sessionsLeftEstimate: 3 });
+    expect(scopeStatus(40, 35, 5, 7).status).toBe(SCOPE_STATUS.OK);
+  });
+  it('counts new Words, not Meanings, for the estimate', () => {
+    expect(scopeStatus(3, 0, 5, 7)).toEqual({ status: SCOPE_STATUS.LOW, sessionsLeftEstimate: 0 });
   });
 });
 

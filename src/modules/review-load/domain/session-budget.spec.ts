@@ -173,7 +173,7 @@ describe('hooks', () => {
 
   it('the learn-home row gets the same budget', () => {
     const row = {
-      ...settings, dueCount: counts.backlog, remaining: counts.remaining, pendingCustom: 0,
+      ...settings, dueCount: counts.backlog, remainingNewWords: counts.remaining, pendingCustomWords: 0,
       autoBalanceNewWords: true, overrideValue: 2, overrideMode: 'until_backlog_clear', overrideUntil: null,
     };
     const sized = withSessionBudgetRow(row);

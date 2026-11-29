@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { z } from 'zod';
 import { Clock } from '../../../common/clock';
-import { DEFAULT_ACCENT, EVALUATOR_VERSION, PLAN_VERSION, SESSION_MODE, SESSION_MODES, SCHEDULER_VERSION, TASK_PHASE, WithheldReason } from '../../../common/constants/domain';
+import { DEFAULT_ACCENT, EVALUATOR_VERSION, NEW_ITEM_KIND, PLAN_VERSION, SESSION_MODE, SESSION_MODES, SCHEDULER_VERSION, TASK_PHASE, WithheldReason } from '../../../common/constants/domain';
 import { addHours } from '../../../common/constants/time';
 import { ApiError } from '../../../common/http/api-error';
 import { newId } from '../../../common/ids';
@@ -15,7 +15,7 @@ import { EntitlementService } from '../../entitlement/services/entitlement.servi
 import { MeaningSnapshot } from '../../practice-resolver/task.types';
 import { Rng, shuffle } from '../domain/interleave';
 import { buildPlan, PlannedLearn, PlannedStep, PlannedTask } from '../domain/plan-builder';
-import { Learner, PlannerRepository, PracticeFilter, SourceTopic } from '../repositories/planner.repository';
+import { Learner, NewTarget, PlannerRepository, PracticeFilter, SourceTopic } from '../repositories/planner.repository';
 import { SessionPlan } from '../domain/session-plan';
 import { weakSince } from '../../review-load/repositories/weak-scope.sql';
 
@@ -71,12 +71,14 @@ export class PlannerService {
 
     const selected = await this.selectTargets(userId, request, learner, now);
     const { challengeId, budget } = selected;
-    const newWords = (issued: number) => budget && {
+    // `issued` counts new Words only; expansions never take the goal or the free allowance.
+    const newWords = (issued: number, expansions: number) => budget && {
       requested: settings.dailyNewWordGoal,
       issued,
+      expansions,
       withheldReason: withheldReason(settings.dailyNewWordGoal, issued, budget) as WithheldReason | null,
     };
-    if (selected.reviewTargets.length + selected.newTargets.length === 0) return empty(request.mode, newWords(0));
+    if (selected.reviewTargets.length + selected.newTargets.length === 0) return empty(request.mode, newWords(0, 0));
 
     const reviewSnapshots = selected.reviewTargets.map((t) => t.snapshot);
     const newSnapshots = selected.newTargets.map((t) => t.snapshot);
@@ -98,6 +100,7 @@ export class PlannerService {
       mode: request.mode,
       reviewTargets,
       newTargets,
+      expansions: new Map(selected.newTargets.flatMap((t) => (t.kind === NEW_ITEM_KIND.EXPANSION ? [[t.snapshot.meaningId, t.knownMeanings ?? []] as const] : []))),
       pool,
       curated,
       proficiency: learner.proficiencyLevel,
@@ -112,9 +115,11 @@ export class PlannerService {
         allowPlaceholderAudio: this.config.allowPlaceholderAudio,
       },
     });
-    const issued = steps.filter((s) => s.kind === 'learn').length;
-    if (steps.length === 0) return empty(request.mode, newWords(0));
-    const chainsToNewWords = request.mode === SESSION_MODE.DAILY && !request.reviewOnly && issued === 0 && newWords(issued)?.withheldReason === null;
+    const learns = steps.filter((s) => s.kind === 'learn');
+    const issued = learns.filter((s) => s.newItemKind === NEW_ITEM_KIND.NEW_WORD).length;
+    const expansions = learns.length - issued;
+    if (steps.length === 0) return empty(request.mode, newWords(0, 0));
+    const chainsToNewWords = request.mode === SESSION_MODE.DAILY && !request.reviewOnly && learns.length === 0 && newWords(issued, expansions)?.withheldReason === null;
 
     const labels: Labels = {
       // Recording targets a pronunciation, so its id carries the label too.
@@ -155,7 +160,7 @@ export class PlannerService {
       sessionId,
       mode: request.mode,
       expiresAt,
-      ...(budget && { newWords: newWords(issued), reviewWords }),
+      ...(budget && { newWords: newWords(issued, expansions), reviewWords }),
       steps: steps.map((step) => toClientStep(step, sourceTopics)),
     };
   }
@@ -187,7 +192,13 @@ export class PlannerService {
       });
       const [reviewTargets, newTargets] = await Promise.all([
         this.repository.dueTargets(userId, locale, settings.uiLocale, now, reviewsPerSession(settings.reviewsPerSession, settings.dailyNewWordGoal)),
-        this.repository.newTargets(userId, locale, learner.proficiencyLevel, budget.value),
+        this.repository.newTargets(userId, locale, learner.proficiencyLevel, budget.value, {
+          // Auto mode sizes expansions by time; a roadmap pick still comes with the toggle off.
+          limit: reviewOnly ? 0 : settings.sessionBudget && settings.expandKnownWords ? settings.sessionBudget.expansions : POLICY.wordProgress.maxExpansionsPerSession,
+          expand: settings.expandKnownWords,
+          // Auto mode only: expansion slots no settled Word fills go to new words, within the free tier.
+          spill: settings.sessionBudget ? Math.max(0, Math.min(settings.sessionBudget.expansions, (freeRemaining ?? Infinity) - budget.value)) : 0,
+        }),
       ]);
       return { reviewTargets, newTargets, budget };
     }
@@ -223,7 +234,7 @@ export class PlannerService {
 
 type Selection = {
   reviewTargets: { snapshot: MeaningSnapshot; sourceTopic: SourceTopic | null; speakingOrder?: number }[];
-  newTargets: { snapshot: MeaningSnapshot; viaTopicId: string | null }[];
+  newTargets: NewTarget[];
   challengeId?: string;
   budget?: ReturnType<typeof effectiveNewWords>;
 };
@@ -256,8 +267,8 @@ function toSessionPlan(steps: PlannedStep[], labels: Labels): SessionPlan {
         ...(sourceTopic && { sourceTopic }),
       };
     }),
-    learnSteps: steps.filter((s): s is PlannedLearn => s.kind === 'learn').map(({ id, ordinal, meaningId, card, firstRecallTaskId, knownCheckTaskId, skippableTaskIds }) => ({
-      id, meaningId, ordinal, clientCard: card, firstRecallTaskId, viaTopicId: labels.viaTopics.get(meaningId) ?? null,
+    learnSteps: steps.filter((s): s is PlannedLearn => s.kind === 'learn').map(({ id, ordinal, meaningId, card, firstRecallTaskId, knownCheckTaskId, skippableTaskIds, newItemKind }) => ({
+      id, meaningId, ordinal, clientCard: card, firstRecallTaskId, viaTopicId: labels.viaTopics.get(meaningId) ?? null, newItemKind,
       ...(knownCheckTaskId && { knownCheckTaskId, skippableTaskIds }),
     })),
   };
@@ -266,10 +277,13 @@ function toSessionPlan(steps: PlannedStep[], labels: Labels): SessionPlan {
 function toClientStep(step: PlannedStep, sourceTopics: Map<string, { id: string; name: string }>) {
   if (step.kind === 'learn') {
     return {
-      type: 'learn', id: step.id, card: step.card,
+      type: 'learn', id: step.id, newItemKind: step.newItemKind, card: step.card,
       ...(step.knownCheckTaskId && { knownCheckTaskId: step.knownCheckTaskId, skippableTaskIds: step.skippableTaskIds }),
     };
   }
   const sourceTopic = sourceTopics.get(step.id);
-  return { type: 'practice', phase: step.phase, ...(sourceTopic && { sourceTopic }), task: { id: step.id, ...step.task.clientPayload } };
+  return {
+    type: 'practice', phase: step.phase, ...(sourceTopic && { sourceTopic }), ...(step.newItemKind && { newItemKind: step.newItemKind }),
+    task: { id: step.id, ...step.task.clientPayload },
+  };
 }

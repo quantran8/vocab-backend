@@ -137,14 +137,15 @@ export function withSessionBudget<L extends LearnerLike>(learner: L, microphone:
 }
 
 type LearnHomeLike = SizingSettings & {
-  dueCount: number; remaining: number; pendingCustom: number;
+  dueCount: number; remainingNewWords: number; pendingCustomWords: number;
   autoBalanceNewWords: boolean; overrideValue: number | null; overrideMode: unknown; overrideUntil: unknown;
 };
 
 /** Learn-home hook, same rule as the planner; speaking follows the setting since the device is unknown. */
 export function withSessionBudgetRow<R extends LearnHomeLike>(row: R): Sized<R> {
   if (row.sessionMinutes === null) return { ...row, sessionBudget: null } as Sized<R>;
-  const counts = { backlog: row.dueCount, remaining: row.remaining, pendingCustom: row.pendingCustom };
+  // Words, as the planner counts them.
+  const counts = { backlog: row.dueCount, remaining: row.remainingNewWords, pendingCustom: row.pendingCustomWords };
   const sized = autoSizing({ ...row, sessionMinutes: row.sessionMinutes }, counts, row.dailySpeaking);
   return {
     ...row, dailyNewWordGoal: sized.goal, reviewsPerSession: sized.reviewsPerSession,

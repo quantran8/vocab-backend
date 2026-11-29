@@ -15,16 +15,18 @@ export interface NewWordBudgetInput {
   override: NewWordOverride | null;
   autoBalance: boolean;
   backlog: number;
+  /** Unknown Words left in scope; expansions are never budgeted here. */
   remaining: number;
+  /** Unknown Words in the learner's roadmap. */
   pendingCustom: number;
   reviewOnly?: boolean;
-  /** New words the free tier still allows; null or absent means no limit. */
+  /** New Words the free tier still allows; null or absent means no limit. */
   freeRemaining?: number | null;
   now: Date;
 }
 
 export interface NewWordBudget {
-  /** New words per session after every limit. */
+  /** New Words per session after every limit. */
   value: number;
   /** The learner's choice before scope limits; sizes the "low" scope status. */
   chosen: number;
@@ -74,10 +76,11 @@ export function effectiveNewWords(input: NewWordBudgetInput): NewWordBudget {
   return budget;
 }
 
-export function scopeStatus(remaining: number, chosen: number, weeklySessionGoal: number): { status: ScopeStatus; sessionsLeftEstimate: number | null } {
-  const sessionsLeftEstimate = chosen > 0 ? Math.ceil(remaining / chosen) : null;
-  if (remaining === 0) return { status: SCOPE_STATUS.EXHAUSTED, sessionsLeftEstimate };
-  const low = remaining < chosen * weeklySessionGoal * scopeLowWeeks;
+/** Exhausted only when no scope Meaning is left (R); the estimate and "low" count new Words. */
+export function scopeStatus(remainingMeanings: number, remainingNewWords: number, chosen: number, weeklySessionGoal: number): { status: ScopeStatus; sessionsLeftEstimate: number | null } {
+  const sessionsLeftEstimate = chosen > 0 ? Math.ceil(remainingNewWords / chosen) : null;
+  if (remainingMeanings === 0) return { status: SCOPE_STATUS.EXHAUSTED, sessionsLeftEstimate };
+  const low = remainingNewWords < chosen * weeklySessionGoal * scopeLowWeeks;
   return { status: low ? SCOPE_STATUS.LOW : SCOPE_STATUS.OK, sessionsLeftEstimate };
 }
 
@@ -86,7 +89,7 @@ export function shouldPromptChoice(backlog: number, lastPromptedBacklog: number 
   return lastPromptedBacklog === null || backlog >= lastPromptedBacklog * backlogRepromptMultiplier;
 }
 
-/** Null only when the plan issued every new word the goal asked for. */
+/** Null only when the plan issued every new Word the goal asked for; `issued` excludes expansions. */
 export function withheldReason(requested: number, issued: number, budget: NewWordBudget): WithheldReason | null {
   if (issued >= requested) return null;
   if (budget.reason !== NEW_WORD_REASON.GOAL) return budget.reason as WithheldReason;

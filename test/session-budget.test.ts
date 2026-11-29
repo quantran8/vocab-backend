@@ -77,8 +77,10 @@ describe('session length (auto mode)', () => {
       await settings({ sessionMinutes: 10 }).expect(200);
       const expected = sessionBudget({ minutes: 10, dueAvailable: 0, newWordsAvailable: 40, expansions, speaking: false, reviewCap: null });
       const p = await plan();
-      expect(p.newWords).toEqual({ requested: expected.newWords, issued: expected.newWords, withheldReason: null });
-      expect(learnIds(p)).toHaveLength(expected.newWords);
+      // No Word is settled yet, so the expansion slots spill to new words.
+      const issued = expected.newWords + expected.expansions;
+      expect(p.newWords).toEqual({ requested: expected.newWords, issued, expansions: 0, withheldReason: null });
+      expect(learnIds(p)).toHaveLength(issued);
 
       const view = await home();
       expect(view.sessionSize).toEqual({
@@ -98,7 +100,8 @@ describe('session length (auto mode)', () => {
       const expected = sessionBudget({ minutes, dueAvailable: 30, newWordsAvailable: 30, expansions, speaking: false, reviewCap: null });
       const p = await plan();
       expect(reviews(p)).toHaveLength(expected.reviews);
-      expect(p.newWords).toEqual({ requested: expected.newWords, issued: expected.newWords, withheldReason: null });
+      // The seeded Words have one Meaning each, so expansion slots spill to new words.
+      expect(p.newWords).toEqual({ requested: expected.newWords, issued: expected.newWords + expected.expansions, expansions: 0, withheldReason: null });
       expect((await home()).reviewLoad).toMatchObject({ backlog: 30, dueCap: expected.reviews, effectiveNewPerSession: expected.newWords });
       if (minutes === 5) {
         expect(expected.reviews).toBeLessThan(30);
@@ -128,13 +131,13 @@ describe('session length (auto mode)', () => {
       await onboard(3);
       await learn(3);
       await settings({ sessionMinutes: 5 }).expect(200);
-      expect((await plan()).newWords).toEqual({ requested: POLICY.sessionBudget.minNewWordsAuto, issued: 0, withheldReason: 'scope_exhausted' });
+      expect((await plan()).newWords).toEqual({ requested: POLICY.sessionBudget.minNewWordsAuto, issued: 0, expansions: 0, withheldReason: 'scope_exhausted' });
     });
 
     it('fixed mode is unchanged and shows an estimate', async () => {
       await onboard(20);
       await settings({ dailyNewWordGoal: 5 }).expect(200);
-      expect((await plan()).newWords).toEqual({ requested: 5, issued: 5, withheldReason: null });
+      expect((await plan()).newWords).toEqual({ requested: 5, issued: 5, expansions: 0, withheldReason: null });
       expect((await home()).sessionSize).toEqual({
         mode: 'fixed', sessionMinutes: null, estimatedMinutes: estimateMinutes({ reviews: 0, newWords: 5, expansions: 0 }, false),
       });

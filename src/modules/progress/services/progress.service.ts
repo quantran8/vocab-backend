@@ -6,6 +6,7 @@ import { activeOverride, effectiveNewWords, reviewsPerSession, scopeStatus, shou
 import { estimateMinutes, sizeMode, withSessionBudgetRow, type Sized } from '../../review-load/domain/session-budget';
 import { ApiError } from '../../../common/http/api-error';
 import { AppConfig } from '../../../config/app-config';
+import { POLICY } from '../../../config/policy';
 import { toDate } from '../../../db/db';
 import { resolveAudioUrl } from '../../practice-resolver/asset-url';
 import { applyOverride } from '../../practice-resolver/meaning-override';
@@ -113,7 +114,8 @@ const wordSummary = (rows: MeaningRow[], meaningCount: number, ipaVaries: boolea
 });
 
 function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
-  const { remaining, pendingCustom, topics, dailyNewWordGoal, reviewsPerSession: chosenReviews, autoBalanceNewWords, overrideValue, overrideMode, overrideUntil, lastPromptedBacklog,
+  const { remaining, pendingCustom, remainingNewWords, pendingCustomWords, remainingExpansions, topics, dailyNewWordGoal, reviewsPerSession: chosenReviews,
+    autoBalanceNewWords, overrideValue, overrideMode, overrideUntil, lastPromptedBacklog,
     sessionMinutes, dailySpeaking, expandKnownWords: _expand, sessionBudget, ...counts } = row;
   const backlog = counts.dueCount;
   const stored = overrideValue === null || overrideMode === null
@@ -121,13 +123,19 @@ function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
     : { value: overrideValue, mode: overrideMode, until: overrideUntil === null ? null : toDate(overrideUntil) };
   const override = activeOverride(stored, now);
   const free = freeRemaining(plan);
-  const budget = effectiveNewWords({ goal: dailyNewWordGoal, override, autoBalance: autoBalanceNewWords, backlog, remaining, pendingCustom, freeRemaining: free, now });
-  const status = scopeStatus(remaining, budget.chosen, counts.checkpointSessionsRequired);
+  // The budget counts Words, as the planner does.
+  const budget = effectiveNewWords({
+    goal: dailyNewWordGoal, override, autoBalance: autoBalanceNewWords, backlog, remaining: remainingNewWords, pendingCustom: pendingCustomWords, freeRemaining: free, now,
+  });
+  const status = scopeStatus(remaining, remainingNewWords, budget.chosen, counts.checkpointSessionsRequired);
   const dueCap = reviewsPerSession(chosenReviews, dailyNewWordGoal);
-  const content = { reviews: Math.min(backlog, dueCap), newWords: budget.value, expansions: sessionBudget?.expansions ?? 0 };
+  const content = { reviews: Math.min(backlog, dueCap), newWords: budget.value, expansions: sessionBudget?.expansions ?? Math.min(remainingExpansions, POLICY.wordProgress.maxExpansionsPerSession) };
   return {
     ...counts,
-    scope: { ...status, remainingNewMeanings: remaining, pendingCustomMeanings: pendingCustom, topics },
+    scope: {
+      ...status, remainingNewMeanings: remaining, pendingCustomMeanings: pendingCustom,
+      remainingNewWords, pendingCustomWords, remainingExpansions, topics,
+    },
     reviewLoad: {
       backlog,
       dueCap,

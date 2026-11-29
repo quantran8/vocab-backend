@@ -1,8 +1,6 @@
 # Từ và nghĩa: đơn vị học, đơn vị đếm, mục tiêu buổi học
 
-Trạng thái: **đã chốt hướng sản phẩm (2026-11-29)**. Bước 4 (chế độ Tự động) đã triển khai, xem `DECISIONS.md` "Session length (auto mode)"; các bước khác chưa. Khi phần nào đã code, chuyển nó sang `DECISIONS.md` và xoá khỏi đây.
-
-**Đã triển khai phần nội dung:** admin API nhận và trả `senseTier` (ngừng nhận `popularity`), AI gán tier cho custom word, seed nhận `senseTier`. Xem dòng "Sense tier" trong `DECISIONS.md`.
+Trạng thái: **đã chốt hướng sản phẩm (2026-11-29), đã triển khai cả 4 bước** trên nhánh `feat/word-meaning`. Quyết định nằm ở `DECISIONS.md` ("Words and meanings", "Sense tier", "Learning journey history", "Session length (auto mode)"), contract ở `FRONTEND_FLOW.md`. Khi đã merge, phần còn mở ở cuối là việc tiếp theo.
 
 ## Vấn đề
 
@@ -179,8 +177,8 @@ Mục tiêu là mỗi buổi. Học xong một buổi luôn plan được buổi
 
 ### Thứ tự triển khai
 
-1. Free limit theo Word (độc lập, dính paywall).
-2. `sense_tier`, item mở rộng, toggle, "Học nghĩa này", tách kết quả session, scope.
+1. Free limit theo Word (độc lập, dính paywall). **Đã triển khai.**
+2. `sense_tier`, item mở rộng, toggle, "Học nghĩa này", tách kết quả session, scope. **Đã triển khai** (planner, learn-home, commit; admin/AI gán tier ở phần nội dung).
 3. Journey: `newMeanings`, `masteredWords`, tiến độ nghĩa. **Đã triển khai** (`learning-history`, xem `DECISIONS.md` "Learning journey history"); `masteredWords` là trạng thái hiện tại, không theo kỳ, vì không lưu lịch sử stability.
 4. Chế độ Tự động: ngân sách thời gian, onboarding mới, migration user cũ. **Đã triển khai** (`session-budget.ts`, migration `0031_session_minutes`).
 

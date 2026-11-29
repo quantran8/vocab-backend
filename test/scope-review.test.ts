@@ -46,7 +46,7 @@ describe('scope completion and review load', () => {
     it('limits to what is left, reports the transition once, and replays it on retry', async () => {
       const seeded = await onboard(words(2));
       const first = await plan();
-      expect(first.newWords).toEqual({ requested: 5, issued: 2, withheldReason: 'scope_limited' });
+      expect(first.newWords).toEqual({ requested: 5, issued: 2, expansions: 0, withheldReason: 'scope_limited' });
 
       const body = answers(first);
       const committed = (await commit(first, body).expect(200)).body;
@@ -58,8 +58,8 @@ describe('scope completion and review load', () => {
 
       const view = await home();
       expect(view.scope).toMatchObject({ status: 'exhausted', remainingNewMeanings: 0, pendingCustomMeanings: 0 });
-      expect(view.scope.topics).toEqual([{ topicId: seeded.topicId, remainingNewMeanings: 0, totalMeanings: 2 }]);
-      expect((await plan()).newWords).toEqual({ requested: 5, issued: 0, withheldReason: 'scope_exhausted' });
+      expect(view.scope.topics).toEqual([{ topicId: seeded.topicId, remainingNewMeanings: 0, remainingNewWords: 0, remainingExpansions: 0, totalMeanings: 2 }]);
+      expect((await plan()).newWords).toEqual({ requested: 5, issued: 0, expansions: 0, withheldReason: 'scope_exhausted' });
       expect((await api('get', '/v1/me/journey').expect(200)).body.newWordsBlockedReason).toBe('scope_exhausted');
       expect((await api('get', '/v1/me/challenge-map').expect(200)).body.newWordsBlockedReason).toBe('scope_exhausted');
     });
@@ -152,7 +152,7 @@ describe('scope completion and review load', () => {
       await goal(5);
       await api('put', '/v1/me/settings').send({ autoBalanceNewWords: true }).expect(200);
       expect((await home()).reviewLoad).toMatchObject({ effectiveNewPerSession: 2, newWordReason: 'auto_balanced', autoBalance: true });
-      expect((await plan()).newWords).toEqual({ requested: 5, issued: 2, withheldReason: 'auto_balanced' });
+      expect((await plan()).newWords).toEqual({ requested: 5, issued: 2, expansions: 0, withheldReason: 'auto_balanced' });
     });
 
     it('review-only plans no new words, moves the schedule and takes no journey slot', async () => {
@@ -160,7 +160,7 @@ describe('scope completion and review load', () => {
       await learn(2);
       h.clock.advance(100);
       const p = await plan({ reviewOnly: true });
-      expect(p.newWords).toEqual({ requested: 2, issued: 0, withheldReason: 'review_only' });
+      expect(p.newWords).toEqual({ requested: 2, issued: 0, expansions: 0, withheldReason: 'review_only' });
       expect(learnIds(p)).toEqual([]);
       expect(reviews(p).length).toBeGreaterThan(0);
       const due = await h.db.select().from(userMeaningProgress);
@@ -184,7 +184,7 @@ describe('scope completion and review load', () => {
       expect(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'short', hour: 'numeric', hourCycle: 'h23' })
         .format(until)).toBe('Sun, 23');
       expect(until > h.clock.now()).toBe(true);
-      expect((await plan()).newWords).toEqual({ requested: 5, issued: 2, withheldReason: 'user_override' });
+      expect((await plan()).newWords).toEqual({ requested: 5, issued: 2, expansions: 0, withheldReason: 'user_override' });
 
       h.clock.advance((until.getTime() - h.clock.now().getTime()) / 3_600_000 + 1);
       expect((await home()).reviewLoad).toMatchObject({ override: null, effectiveNewPerSession: 5 });
