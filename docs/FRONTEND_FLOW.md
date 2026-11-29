@@ -640,7 +640,7 @@ Với `available` và `translation_draft`, user sửa được trước khi thê
       "partOfSpeech": "noun",
       "ipa": "/ˌserənˈdɪpəti/",
       "cefrLevel": "C1",
-      "popularity": 35,
+      "senseTier": "core",
       "meaningText": "sự tình cờ may mắn",
       "definitionText": "Việc tìm thấy điều tốt đẹp một cách tình cờ.",
       "examples": [
@@ -656,6 +656,8 @@ Với `available` và `translation_draft`, user sửa được trước khi thê
 ```
 
 `targetLocator` là vị trí từ cần highlight trong `text` (`start` tính từ 0, `end` không bao gồm). Bản nháp chưa có audio; audio được tạo khi xác nhận.
+
+`senseTier` là mức độ của nghĩa trong từ: `core` (nghĩa lõi, thường gặp hằng ngày), `common` (nghĩa thông dụng khác), `peripheral` (nghĩa hiếm hoặc chuyên ngành). Có thể là `null` với bản nháp tạo trước khi có tier; coi như `common`. Client có thể dùng để gắn nhãn, không bắt buộc. Field `popularity` cũ không còn trả về.
 
 `result = "invalid"`: chỉ có `{ "result": "invalid" }`.
 

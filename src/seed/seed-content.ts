@@ -1,5 +1,5 @@
 import { eq, max } from 'drizzle-orm';
-import { CONTENT_STATUS, DEFAULT_ACCENT, DEFAULT_LOCALE, EDITORIAL_STATE, LEARNING_LANGUAGE, PartOfSpeech } from '../common/constants/domain';
+import { CONTENT_STATUS, DEFAULT_ACCENT, DEFAULT_LOCALE, EDITORIAL_STATE, LEARNING_LANGUAGE, PartOfSpeech, SenseTier } from '../common/constants/domain';
 import { Db } from '../db/db';
 import { collections, topicMeanings, topics } from '../db/schema';
 import { AdminService } from '../modules/admin/services/admin.service';
@@ -10,6 +10,8 @@ export interface SeedWord {
   partOfSpeech: PartOfSpeech;
   ipa: string;
   cefrLevel: string;
+  senseTier?: SenseTier | null;
+  /** Old seed files only: ignored, superseded by senseTier. */
   popularity?: number;
   meaningText: string;
   definitionText: string;
@@ -51,7 +53,7 @@ export async function seedTopic({ db, admin, publications }: SeedServices, slug:
         meanings: [{
           cefrLevel: word.cefrLevel as never,
           coreDefinition: word.definitionText,
-          popularity: word.popularity,
+          senseTier: word.senseTier,
           pronunciations: [{ accentLocale: DEFAULT_ACCENT, ipa: word.ipa, audioAssetKey: word.audioUrl }],
           examples: [{ sourceText: word.example, targetLocator: { start, end: start + word.lemma.length } }],
         }],

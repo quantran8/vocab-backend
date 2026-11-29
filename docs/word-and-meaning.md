@@ -2,6 +2,8 @@
 
 Trạng thái: **đã chốt hướng sản phẩm (2026-11-29), chưa triển khai**. Khi phần nào đã code, chuyển nó sang `DECISIONS.md` và xoá khỏi đây.
 
+**Đã triển khai phần nội dung:** admin API nhận và trả `senseTier` (ngừng nhận `popularity`), AI gán tier cho custom word, seed nhận `senseTier`. Xem dòng "Sense tier" trong `DECISIONS.md`.
+
 ## Vấn đề
 
 App học theo **Meaning** (progress, FSRS, goal slot đều theo `(userId, meaningId)`), nhưng UI và onboarding nói "từ":

@@ -108,6 +108,43 @@ describe('custom words', () => {
     });
   });
 
+  describe('sense tier', () => {
+    it('drafts a tier per sense and writes it to the added meaning', async () => {
+      await onboard();
+      const draft = await lookup('serendipity');
+      expect(draft.senses.map((s: Json) => s.senseTier)).toEqual(['core', 'common']);
+      expect(draft.senses[0]).not.toHaveProperty('popularity');
+      const { meaningId } = (await add({ draftId: draft.draftId, senseIndex: 1 }).expect(201)).body;
+      expect(await h.first(meanings, eq(meanings.id, meaningId))).toMatchObject({ senseTier: 'common', popularity: null });
+    });
+
+    it('stores a tier outside the enum as untiered', async () => {
+      await onboard();
+      const generated = await h.lexical.generate({ text: 'serendipity', locale: VI, maxSenses: 3 });
+      vi.spyOn(h.lexical, 'generate').mockResolvedValueOnce({ ...generated, senses: [{ ...generated.senses[0], senseTier: 'rare' as never }] });
+      const draft = await lookup('serendipity');
+      expect(draft.senses[0].senseTier).toBeNull();
+      const { meaningId } = (await add({ draftId: draft.draftId }).expect(201)).body;
+      expect((await h.first(meanings, eq(meanings.id, meaningId))).senseTier).toBeNull();
+    });
+
+    it('still adds a draft stored before tiers, with popularity and no tier', async () => {
+      await onboard();
+      const { draftId } = await lookup('serendipity');
+      // The pre-tier payload shape.
+      await h.db.execute(sql`
+        UPDATE lexical_drafts SET payload = jsonb_set(payload, '{senses}',
+          (SELECT jsonb_agg((s - 'senseTier') || '{"popularity": 70}') FROM jsonb_array_elements(payload->'senses') s))
+        WHERE id = ${draftId}::uuid`);
+      const again = await lookup('serendipity', other);
+      expect(again.draftId).toBe(draftId);
+      expect(again.senses.map((s: Json) => s.senseTier)).toEqual([null, null]);
+      expect(again.senses[0]).not.toHaveProperty('popularity');
+      const { meaningId } = (await add({ draftId }).expect(201)).body;
+      expect(await h.first(meanings, eq(meanings.id, meaningId))).toMatchObject({ senseTier: null, popularity: null });
+    });
+  });
+
   describe('no duplicates', () => {
     it('keeps one word when two users confirm the same draft together', async () => {
       await onboard();
