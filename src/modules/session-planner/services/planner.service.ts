@@ -10,6 +10,7 @@ import { POLICY } from '../../../config/policy';
 import { copyFor } from '../../practice-resolver/locale-copy';
 import { applyOverride } from '../../practice-resolver/meaning-override';
 import { effectiveNewWords, reviewsPerSession, withheldReason } from '../../review-load/domain/review-load';
+import { withSessionBudget } from '../../review-load/domain/session-budget';
 import { EntitlementService } from '../../entitlement/services/entitlement.service';
 import { MeaningSnapshot } from '../../practice-resolver/task.types';
 import { Rng, shuffle } from '../domain/interleave';
@@ -64,7 +65,7 @@ export class PlannerService {
       throw new ApiError('NOT_FOUND', 'Collection or Topic not found');
     }
     const now = this.clock.now();
-    const learner = await this.repository.loadLearner(userId, now, request.mode === SESSION_MODE.DAILY);
+    const learner = withSessionBudget(await this.repository.loadLearner(userId, now, request.mode === SESSION_MODE.DAILY), request.capabilities.microphone);
     const { settings } = learner;
     const locale = settings.explanationLocale;
 
@@ -162,7 +163,7 @@ export class PlannerService {
   private async selectTargets(
     userId: string,
     { mode, challengeId, reviewOnly, filter }: PlanRequest,
-    learner: Learner,
+    learner: SizedLearner,
     now: Date,
   ): Promise<Selection> {
     const { settings } = learner;
@@ -226,6 +227,8 @@ type Selection = {
   challengeId?: string;
   budget?: ReturnType<typeof effectiveNewWords>;
 };
+
+type SizedLearner = ReturnType<typeof withSessionBudget<Learner>>;
 
 type Labels = { sourceTopics: Map<string, { id: string; name: string }>; viaTopics: Map<string, string | null> };
 
