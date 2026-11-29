@@ -113,6 +113,7 @@ export class PlannerService {
     });
     const issued = steps.filter((s) => s.kind === 'learn').length;
     if (steps.length === 0) return empty(request.mode, newWords(0));
+    const chainsToNewWords = request.mode === SESSION_MODE.DAILY && !request.reviewOnly && issued === 0 && newWords(issued)?.withheldReason === null;
 
     const labels: Labels = {
       // Recording targets a pronunciation, so its id carries the label too.
@@ -132,6 +133,8 @@ export class PlannerService {
       capabilities: request.capabilities,
       ...(challengeId && { challengeId }),
       ...(request.reviewOnly && { reviewOnly: true }),
+      // The app plans a follow-up Daily for new words after exactly this plan; the journey counts the two as one.
+      ...(chainsToNewWords && { chainsToNewWords: true }),
       ...(request.knownCheck && { knownCheck: true }),
       ...(request.filter && { filter: request.filter }),
     });

@@ -36,6 +36,12 @@ export function learningHistoryView(row: HistoryRow, period: HistoryPeriod, now:
       activeDays: row.activeDays,
       completedSessions: row.completedSessions,
       reviewedMeanings: row.reviewedMeanings,
+      reviewedWords: row.reviewedWords,
+      /** Sessions as the learner sees them: a Daily the app continued from review into new words counts once. */
+      studySessions: row.studySessions,
+      peakDay: row.peakDay,
+      typicalDaySessions: row.typicalDaySessions,
+      goalWeeks: row.goalWeeks,
       points: row.points,
       /** The period's new words by the Topic each was first learned in; counts add up to `newWords`. */
       newWordsByTopic: row.newWordsByTopic,

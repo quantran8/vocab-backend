@@ -14,6 +14,8 @@ export type HistoryRow = {
   timeZone: string; weeklySessionGoal: number; today: string; firstDay: string | null;
   weekStart: string; weekEnd: string; periodStart: string; periodEnd: string; bucket: HistoryBucket;
   wordsAtStart: number; wordsAtEnd: number; activeDays: number; completedSessions: number; reviewedMeanings: number;
+  reviewedWords: number; studySessions: number; peakDay: { date: string; sessions: number } | null; typicalDaySessions: number | null;
+  goalWeeks: { reached: number; total: number } | null;
   days: HistoryDayRow[]; points: HistoryPointRow[]; recentWords: { wordId: string; lemma: string }[];
   newWordsByTopic: HistoryTopicRow[];
 };
@@ -26,7 +28,7 @@ export type JourneyWordRow = { wordId: string; lemma: string; meaningTexts: stri
 /** Home names this many of the week's newest words; each topic row names as many of its own. */
 const RECENT_WORDS = 3;
 
-const { monthlyBucketsUpToMonths, quarterlyBucketsUpToMonths } = POLICY.learningHistory;
+const { monthlyBucketsUpToMonths, quarterlyBucketsUpToMonths, dailyChainMinutes } = POLICY.learningHistory;
 const iso = (column: ReturnType<typeof sql>) => sql`to_char(${column}, 'YYYY-MM-DD')`;
 
 /**
@@ -45,7 +47,8 @@ const periodCtes = (userId: string, period: HistoryPeriod, now: Date) => sql`
         WHERE p.user_id = ${userId}::uuid AND p.learned_at <= ${now}::timestamptz
         ORDER BY wt.word_id, p.learned_at, p.meaning_id
       ), sess AS (
-        SELECT s.id, (s.committed_at AT TIME ZONE cfg.tz)::date AS day
+        SELECT s.id, (s.committed_at AT TIME ZONE cfg.tz)::date AS day, s.committed_at AS at,
+          (s.scope_snapshot ->> 'chainsToNewWords')::boolean IS TRUE AS chains
         FROM cfg, learning_sessions s
         WHERE s.user_id = ${userId}::uuid AND s.status = ${SESSION_STATUS.COMMITTED}
           AND s.mode <> ${SESSION_MODE.CHECKPOINT_CHALLENGE} AND s.committed_at <= ${now}::timestamptz
@@ -90,6 +93,32 @@ export class LearningHistoryRepository {
         SELECT ip.topic_id, count(*)::int AS count,
           COALESCE(json_agg(w.lemma ORDER BY ip.at DESC, ip.word_id) FILTER (WHERE ip.rank <= ${RECENT_WORDS}::int), '[]'::json) AS recent
         FROM in_period ip JOIN words w ON w.id = ip.word_id GROUP BY ip.topic_id
+      ), reviews AS (
+        -- A review is a Meaning with evidence in a session that did not learn it; one per session.
+        SELECT mo.session_id, wt.word_id
+        FROM memory_observations mo JOIN sess ON sess.id = mo.session_id CROSS JOIN span
+        JOIN meanings m ON m.id = mo.meaning_id JOIN word_types wt ON wt.id = m.type_id
+        WHERE mo.user_id = ${userId}::uuid AND sess.day >= span.period_start AND sess.day < span.period_end
+          AND NOT EXISTS (SELECT 1 FROM user_meaning_progress p
+            WHERE p.user_id = mo.user_id AND p.meaning_id = mo.meaning_id AND p.learned_session_id = mo.session_id)
+      ), trip_days AS (
+        -- One per trip to a results screen: an all-review Daily that the app continued into new words merges into the next one.
+        SELECT s.day, count(*)::int AS sessions FROM sess s, span
+        WHERE s.day >= span.period_start AND s.day < span.period_end
+          AND NOT (s.chains AND COALESCE((
+            SELECT n.mode = ${SESSION_MODE.DAILY} AND n.status = ${SESSION_STATUS.COMMITTED} AND n.committed_at <= ${now}::timestamptz
+              AND n.scope_snapshot ->> 'reviewOnly' IS NULL
+              AND n.issued_at <= s.at + make_interval(mins => ${dailyChainMinutes}::int)
+            FROM learning_sessions n
+            WHERE n.user_id = ${userId}::uuid AND n.issued_at >= s.at
+            ORDER BY n.issued_at, n.id LIMIT 1), false))
+        GROUP BY s.day
+      ), goal_weeks AS (
+        -- Mon–Sun weeks from the period's first studied week; the current one counts only once reached.
+        SELECT wk::date + 7 <= g.today AS finished,
+          (SELECT count(DISTINCT day) FROM sess WHERE sess.day >= wk::date AND sess.day < wk::date + 7) >= g.goal AS reached
+        FROM grain g, generate_series(date_trunc('week', GREATEST(g.period_start, g.first_day)::timestamp),
+          LEAST(g.period_end - 1, g.today)::timestamp, interval '1 week') wk
       ), topic_done AS (
         -- Finished as the catalog counts it (learned = total), stamped with the Topic's last learning.
         SELECT x.topic_id, count(DISTINCT x.meaning_id) FILTER (WHERE x.learned_at IS NOT NULL) = count(DISTINCT x.meaning_id) AS complete,
@@ -106,11 +135,14 @@ export class LearningHistoryRepository {
         (SELECT count(*)::int FROM firsts) AS "wordsAtEnd",
         (SELECT count(DISTINCT day)::int FROM sess WHERE day >= g.period_start AND day < g.period_end) AS "activeDays",
         (SELECT count(*)::int FROM sess WHERE day >= g.period_start AND day < g.period_end) AS "completedSessions",
-        -- A review is a Meaning with evidence in a session that did not learn it; one per session.
-        (SELECT count(*)::int FROM memory_observations mo JOIN sess ON sess.id = mo.session_id
-         WHERE mo.user_id = ${userId}::uuid AND sess.day >= g.period_start AND sess.day < g.period_end
-           AND NOT EXISTS (SELECT 1 FROM user_meaning_progress p
-             WHERE p.user_id = mo.user_id AND p.meaning_id = mo.meaning_id AND p.learned_session_id = mo.session_id)) AS "reviewedMeanings",
+        (SELECT count(*)::int FROM reviews) AS "reviewedMeanings",
+        (SELECT count(DISTINCT word_id)::int FROM reviews) AS "reviewedWords",
+        (SELECT COALESCE(sum(sessions), 0)::int FROM trip_days) AS "studySessions",
+        (SELECT json_build_object('date', ${iso(sql`day`)}, 'sessions', sessions) FROM trip_days ORDER BY sessions DESC, day DESC LIMIT 1) AS "peakDay",
+        (SELECT sessions FROM trip_days GROUP BY sessions ORDER BY count(*) DESC, sessions LIMIT 1) AS "typicalDaySessions",
+        CASE WHEN g.first_day IS NOT NULL THEN (SELECT json_build_object(
+            'reached', count(*) FILTER (WHERE reached), 'total', count(*) FILTER (WHERE finished OR reached)) FROM goal_weeks)
+        END AS "goalWeeks",
         (SELECT COALESCE(json_agg(json_build_object('wordId', r.word_id, 'lemma', w.lemma) ORDER BY r.at DESC, r.word_id), '[]'::json)
          FROM (SELECT word_id, at FROM firsts WHERE day >= g.week_start ORDER BY at DESC, word_id LIMIT ${RECENT_WORDS}::int) r
          JOIN words w ON w.id = r.word_id) AS "recentWords",

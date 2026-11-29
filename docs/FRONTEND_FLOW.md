@@ -1257,6 +1257,10 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
     "bucketGranularity": "day",            // day | month | quarter | year
     "wordsAtStart": 120, "wordsAtEnd": 248, "newWords": 128,
     "activeDays": 18, "completedSessions": 26, "reviewedMeanings": 312,
+    "reviewedWords": 140, "studySessions": 24,
+    "peakDay": { "date": "2026-11-14", "sessions": 3 },   // null khi kỳ chưa có buổi nào
+    "typicalDaySessions": 1,                               // null khi kỳ chưa có ngày học
+    "goalWeeks": { "reached": 3, "total": 4 },             // null khi chưa có lịch sử
     "points": [ { "date": "2026-11-01", "cumulativeWords": 124 } /* ... đến hôm nay */ ],
     "newWordsByTopic": [                   // count giảm dần, rồi title tăng dần; nhóm topicId null luôn cuối
       { "topicId": "...", "title": "Du lịch", "iosIcon": "airplane", "color": "#2F9BF4",
@@ -1274,6 +1278,11 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 - **Từ mới / `cumulativeWords`:** số Word (không phải Meaning) học lần đầu. Hai nghĩa của một từ tính một. Không giảm khi đổi scope, tạm dừng ôn hay quên; chỉ xoá tài khoản mới xoá.
 - **`completedSessions`:** session commit thành công, mọi mode trừ `checkpoint_challenge`. Match Madness và placement không phải session. Daily tách phần ôn và phần từ mới thành hai session nên tính hai buổi.
 - **`reviewedMeanings`:** lượt ôn: mỗi Meaning đã học từ trước và có bằng chứng trong một session tính một lần cho session đó. Từ học mới, known-check trượt và task bỏ qua không tính.
+- **`reviewedWords`:** số Word (không phải Meaning) có ít nhất một Meaning được ôn trong kỳ, cùng quy tắc với `reviewedMeanings`, nhưng mỗi Word tính một lần cho cả kỳ dù ôn nhiều nghĩa hay nhiều buổi.
+- **`studySessions`:** số buổi người học thấy, mỗi lần tới màn kết quả là một buổi. Cùng quy tắc mode với `completedSessions`, trừ một điều: khi app tự đi tiếp từ một daily toàn ôn sang daily từ mới (§13.3), hai session đó tính một buổi, vào ngày của session từ mới. Backend nhận ra chuỗi này chính xác: lúc plan, daily (không `reviewOnly`) không có từ mới và `withheldReason == null` (đúng điều kiện app đi tiếp) được đánh dấu `scope_snapshot.chainsToNewWords`; session đầu tiên được plan sau lúc commit nó, nếu là daily (không `reviewOnly`) đã commit và được plan trong vòng 10 phút (`POLICY.learningHistory.dailyChainMinutes`), là phần tiếp theo. Với planner hiện tại (goal từ mới ≥ 1) daily toàn ôn luôn có `withheldReason`, nên trên thực tế `studySessions` = `completedSessions`.
+- **`peakDay`:** ngày local trong kỳ có nhiều `studySessions` nhất (hoà thì ngày muộn nhất), kèm số buổi. null khi kỳ chưa có buổi nào. App chỉ hiện khi `peakDay.sessions > typicalDaySessions`.
+- **`typicalDaySessions`:** số `studySessions` gặp nhiều nhất trong các ngày học của kỳ (hoà thì số nhỏ hơn). null khi kỳ chưa có ngày học.
+- **`goalWeeks`:** các tuần T2–CN (theo `timeZone`, như `week`) chạm vào kỳ, tính từ tuần chứa max(`startDate`, `historyAvailableFrom`) tới tuần hiện tại. Mỗi tuần đếm cả tuần (kể cả ngày nằm ngoài kỳ): `activeDays` ≥ goal thì đạt. `reached` = số tuần đạt; `total` = mọi tuần đã kết thúc, cộng tuần hiện tại chỉ khi đã đạt (tuần chưa hết chưa phải trượt). Goal là `week.weeklySessionGoal` hiện tại: lịch sử dùng goal của hôm nay, không lưu goal cũ. null khi chưa có lịch sử. `period=week` cũng trả (0/0 hoặc 1/1); app bỏ qua.
 - **`points`:** mỗi bucket một điểm, `date` là ngày cuối bucket (bucket hiện tại kết thúc hôm nay), không có điểm tương lai. Client tự thêm điểm đầu kỳ `wordsAtStart` tại `startDate`. `all` bắt đầu từ `historyAvailableFrom`, gộp theo tháng tới 24 tháng, theo quý tới 10 năm, sau đó theo năm.
 - **`newWordsByTopic`:** từ mới của kỳ theo Topic. Mỗi Word thuộc đúng một Topic: Topic mà nghĩa đầu tiên của từ được học qua (`learned_via_topic_id` của Meaning có `learned_at` sớm nhất, hoà thì theo meaning id). Vì vậy tổng `count` = `period.newWords`. Mảng rỗng khi kỳ không có từ mới.
   - `topicId: null`: từ không học qua Topic nào (từ tự thêm, dữ liệu cũ). `title`, `iosIcon`, `color` đều null; app tự localize nhãn (vd. "Từ của bạn").
@@ -1286,6 +1295,7 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 
 `GET /v1/me/learning-journey/words?period=week|month|all&limit=20&offset=0[&topicId=]` (limit 1–50): các từ học lần đầu trong kỳ, mới nhất trước, cùng cách đếm và múi giờ với `newWords` (nên `total` = `period.newWords`).
 
+- Bỏ `topicId` để lấy các từ mới nhất của kỳ (vd. `limit=11` cho màn hành trình).
 - `topicId` (tuỳ chọn): một uuid → chỉ các từ được gán cho Topic đó theo quy tắc của `newWordsByTopic`; `none` → chỉ nhóm `topicId: null`. Khi lọc, `total` = `count` của nhóm đó. Giá trị khác → 400. Bỏ trống → mọi từ của kỳ.
 
 ```jsonc

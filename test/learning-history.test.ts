@@ -244,6 +244,98 @@ describe('learning journey history', () => {
     });
   });
 
+  describe('study sessions, peak day, goal weeks and reviewed words', () => {
+    const practice = async () => {
+      const p = await plan(SESSION_MODE.RANDOM_PRACTICE);
+      await commit(p, answers(p));
+    };
+
+    it('reports nothing for an empty period', async () => {
+      expect((await journey('month')).period).toMatchObject({
+        reviewedWords: 0, studySessions: 0, peakDay: null, typicalDaySessions: null, goalWeeks: null,
+      });
+    });
+
+    it('counts a Daily the app continued from review into new words as one study session', async () => {
+      await onboard(3);
+      await learn(1);
+      const [next] = await h.db.select().from(learningSessions).where(eq(learningSessions.status, SESSION_STATUS.COMMITTED));
+      const minutes = (n: number) => new Date(next.issuedAt.getTime() - n * 60_000);
+      const review = (issuedAt: Date, committedAt: Date, chainsToNewWords = true) =>
+        h.db.insert(learningSessions).values({ ...next, id: newId(), issuedAt, committedAt, scopeSnapshot: { chainsToNewWords } });
+
+      // The all-review part, committed a minute before the new-words part was planned.
+      await review(minutes(5), minutes(1));
+      expect((await journey()).period).toMatchObject({ completedSessions: 2, studySessions: 1, peakDay: { date: '2026-11-02', sessions: 1 } });
+      // Too long before, or not flagged by the planner: a separate trip.
+      await review(minutes(40), minutes(30));
+      await review(minutes(4), minutes(2), false);
+      expect((await journey()).period).toMatchObject({ completedSessions: 4, studySessions: 3 });
+    });
+
+    it('does not chain when another session was planned after the review part', async () => {
+      await onboard(3);
+      await learn(1);
+      const [next] = await h.db.select().from(learningSessions).where(eq(learningSessions.status, SESSION_STATUS.COMMITTED));
+      const at = (n: number) => new Date(next.issuedAt.getTime() - n * 60_000);
+      await h.db.insert(learningSessions).values([
+        { ...next, id: newId(), issuedAt: at(5), committedAt: at(3), scopeSnapshot: { chainsToNewWords: true } },
+        { ...next, id: newId(), issuedAt: at(2), status: SESSION_STATUS.ISSUED, committedAt: null,
+          commitRequestSha256: null, commitResponse: null, rawEvents: null, result: null, scopeSnapshot: {} },
+      ]);
+      expect((await journey()).period).toMatchObject({ completedSessions: 2, studySessions: 2 });
+    });
+
+    it('names the latest busiest day and the smaller of the most common day counts', async () => {
+      await onboard(4);
+      await learn(2); // Mon: 1
+      h.clock.advance(24);
+      await practice(); await practice(); // Tue: 2
+      h.clock.advance(24);
+      await practice(); await practice(); // Wed: 2
+      h.clock.advance(24);
+      await practice(); // Thu: 1
+      expect((await journey()).period).toMatchObject({
+        studySessions: 6, completedSessions: 6, activeDays: 4, peakDay: { date: '2026-11-04', sessions: 2 }, typicalDaySessions: 1,
+      });
+    });
+
+    it('counts finished weeks and the current one only once its goal is reached', async () => {
+      await onboard(3);
+      await settings({ weeklySessionGoal: 1 });
+      await learn(1); // week of 11-02 reached
+      h.clock.advance(24 * 14); // 11-09 missed, now Monday 11-16
+      expect((await journey('all')).period.goalWeeks).toEqual({ reached: 1, total: 2 });
+      expect((await journey('week')).period.goalWeeks).toEqual({ reached: 0, total: 0 });
+      await practice();
+      expect((await journey('all')).period.goalWeeks).toEqual({ reached: 2, total: 3 });
+      expect((await journey('month')).period.goalWeeks).toEqual({ reached: 2, total: 3 });
+      expect((await journey('week')).period.goalWeeks).toEqual({ reached: 1, total: 1 });
+    });
+
+    it('counts a reviewed Word once across Meanings and sessions', async () => {
+      const seeded = await onboard(2);
+      await learn(2);
+      const [first] = await h.db.select({ typeId: meanings.typeId }).from(meanings).where(eq(meanings.id, seeded.meaningIds[0]));
+      await h.db.update(meanings).set({ typeId: first.typeId }).where(eq(meanings.id, seeded.meaningIds[1]));
+      h.clock.advance(24 * 3);
+      const review = await plan();
+      await commit(review, answers(review));
+      await practice();
+      const { period } = await journey();
+      expect(period.reviewedMeanings).toBeGreaterThanOrEqual(2);
+      expect(period.reviewedWords).toBe(1);
+    });
+
+    it('lists the period\'s newest words without a topic filter', async () => {
+      await onboard(13);
+      await learn(13);
+      const list = (await api('get', '/v1/me/learning-journey/words?period=week&limit=11').expect(200)).body;
+      expect(list.total).toBe(13);
+      expect(list.items).toHaveLength(11);
+    });
+  });
+
   it('rejects an unknown period', async () => {
     await api('get', '/v1/me/learning-journey?period=year').expect(400);
   });
