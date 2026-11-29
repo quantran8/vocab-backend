@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, P
 import { z } from 'zod';
 import { AdminOnly, AuthUser, CurrentUser, FullAdminOnly } from '../../../common/auth/auth.decorators';
 import {
-  ADMIN_ROLES, AI_MEANING_SCOPE, ASSIGNABLE_ROLES, CEFR_LEVELS, CONTENT_STATUS, DEFAULT_ACCENT, EDITORIAL_STATE, ITEM_STATUS, MEANING_ORIGIN, PARTS_OF_SPEECH, TEMPLATE_VARIANTS,
+  ADMIN_ROLES, AI_MEANING_SCOPE, ASSIGNABLE_ROLES, CEFR_LEVELS, CONTENT_STATUS, DEFAULT_ACCENT, EDITORIAL_STATE, ITEM_STATUS, MEANING_ORIGIN, PARTS_OF_SPEECH, SENSE_TIERS, TEMPLATE_VARIANTS,
 } from '../../../common/constants/domain';
 import { ZodPipe } from '../../../common/http/zod.pipe';
 import { SUPPORTED_LOCALES } from '../../practice-resolver/locale-copy';
@@ -31,6 +31,7 @@ export class AdminWordsController {
       locales: SUPPORTED_LOCALES,
       cefrLevels: CEFR_LEVELS,
       partsOfSpeech: PARTS_OF_SPEECH,
+      senseTiers: SENSE_TIERS,
       templateVariants: TEMPLATE_VARIANTS,
       editorialStates: Object.values(EDITORIAL_STATE),
       itemStatuses: Object.values(ITEM_STATUS),

@@ -3,7 +3,7 @@ import { FSRS_GRADE, MEMORY_SIGNAL, TEMPLATE, VALIDITY } from '../src/common/con
 import { ApiError } from '../src/common/http/api-error';
 import { POLICY } from '../src/config/policy';
 import {
-  appUsers, checkpointChallengeMeanings, checkpointChallenges, learningSessions, meaningLocalizations, meaningPublications, memoryObservations, practiceItems,
+  appUsers, checkpointChallengeMeanings, checkpointChallenges, learningSessions, meaningLocalizations, meaningPublications, meanings, memoryObservations, practiceItems,
   speechAssessmentReceipts, topicMeanings, topics, userMeaningProgress, userSettings, userSpeakingProgress, words as wordsTable,
 } from '../src/db/schema';
 import { AdminService } from '../src/modules/admin/services/admin.service';
@@ -701,12 +701,15 @@ describe('Vocab Flow API', () => {
         types: [{
           partOfSpeech: 'noun',
           meanings: [
-            { cefrLevel: 'B1', popularity: 20, pronunciations: [{ accentLocale: 'en-US', ipa: '/bæŋk/' }], examples: [example] },
-            { cefrLevel: 'A1', popularity: 90, pronunciations: [{ accentLocale: 'en-US', ipa: '/bæŋk/' }], examples: [example] },
+            { cefrLevel: 'B1', senseTier: 'peripheral', pronunciations: [{ accentLocale: 'en-US', ipa: '/bæŋk/' }], examples: [example] },
+            { cefrLevel: 'A1', senseTier: 'core', pronunciations: [{ accentLocale: 'en-US', ipa: '/bæŋk/' }], examples: [example] },
           ],
         }],
       });
       const [rare, common] = created.types[0].meanings;
+      // The planner still orders by popularity until it reads senseTier; admin no longer sets it.
+      await h.db.update(meanings).set({ popularity: 20 }).where(eq(meanings.id, rare.id));
+      await h.db.update(meanings).set({ popularity: 90 }).where(eq(meanings.id, common.id));
       for (const meaning of [rare, common]) {
         await admin.putMeaningLocale(meaning.id, 'vi-VN', {
           meaningText: `ngân hàng ${meaning.id}`, definitionText: 'x', editorialState: 'approved',
