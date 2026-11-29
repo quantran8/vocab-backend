@@ -178,7 +178,7 @@ Mục tiêu là mỗi buổi. Học xong một buổi luôn plan được buổi
 
 1. Free limit theo Word (độc lập, dính paywall).
 2. `sense_tier`, item mở rộng, toggle, "Học nghĩa này", tách kết quả session, scope.
-3. Journey: `newMeanings`, `masteredWords`, tiến độ nghĩa.
+3. Journey: `newMeanings`, `masteredWords`, tiến độ nghĩa. **Đã triển khai** (`learning-history`, xem `DECISIONS.md` "Learning journey history"); `masteredWords` là trạng thái hiện tại, không theo kỳ, vì không lưu lịch sử stability.
 4. Chế độ Tự động: ngân sách thời gian, onboarding mới, migration user cũ.
 
 ## Còn mở

@@ -1,11 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { sql } from 'drizzle-orm';
-import { HISTORY_BUCKET, HISTORY_PERIOD, HistoryBucket, HistoryPeriod, JOURNEY_TOPIC_FILTER, SESSION_MODE, SESSION_STATUS } from '../../../common/constants/domain';
+import { sql, SQL } from 'drizzle-orm';
+import {
+  HISTORY_BUCKET, HISTORY_PERIOD, HistoryBucket, HistoryPeriod, JOURNEY_TOPIC_FILTER, SENSE_TIER, SESSION_MODE, SESSION_STATUS,
+} from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 import { DB, Db } from '../../../db/db';
 import { topicMeaningsSql } from '../../catalog/repositories/topic-meanings.sql';
 
-export type HistoryDayRow = { date: string; sessions: number; newWords: number };
+export type HistoryDayRow = { date: string; sessions: number; newWords: number; newMeanings: number };
 export type HistoryPointRow = { date: string; cumulativeWords: number };
 export type HistoryTopicRow = {
   topicId: string | null; title: string | null; iosIcon: string | null; color: string | null; count: number; recentLemmas: string[]; finishedInPeriod: boolean;
@@ -13,7 +15,7 @@ export type HistoryTopicRow = {
 export type HistoryRow = {
   timeZone: string; weeklySessionGoal: number; today: string; firstDay: string | null;
   weekStart: string; weekEnd: string; periodStart: string; periodEnd: string; bucket: HistoryBucket;
-  wordsAtStart: number; wordsAtEnd: number; activeDays: number; completedSessions: number; reviewedMeanings: number;
+  wordsAtStart: number; wordsAtEnd: number; newMeanings: number; masteredWords: number; activeDays: number; completedSessions: number; reviewedMeanings: number;
   reviewedWords: number; studySessions: number; peakDay: { date: string; sessions: number } | null; typicalDaySessions: number | null;
   goalWeeks: { reached: number; total: number } | null;
   days: HistoryDayRow[]; points: HistoryPointRow[]; recentWords: { wordId: string; lemma: string }[];
@@ -23,29 +25,34 @@ export type HistoryRow = {
 /** A Topic id, `none` for words learned outside any Topic, or undefined for every word. */
 export type JourneyTopicFilter = string | undefined;
 
-export type JourneyWordRow = { wordId: string; lemma: string; meaningTexts: string[]; learnedOn: string };
+export type JourneyWordRow = {
+  wordId: string; lemma: string; meaningTexts: string[]; learnedOn: string; meaningsLearned: number; meaningsTotal: number; mastered: boolean;
+};
 
 /** Home names this many of the week's newest words; each topic row names as many of its own. */
 const RECENT_WORDS = 3;
 
 const { monthlyBucketsUpToMonths, quarterlyBucketsUpToMonths, dailyChainMinutes } = POLICY.learningHistory;
+const { masteryStabilityDays } = POLICY.wordProgress;
 const iso = (column: ReturnType<typeof sql>) => sql`to_char(${column}, 'YYYY-MM-DD')`;
 
 /**
- * The learner's zone and goal (`cfg`), each Word's first learning (`firsts`), committed sessions (`sess`) and the
- * period's local-day bounds (`span`). Shared so every journey figure counts the same way.
+ * The learner's zone and goal (`cfg`), each learned Meaning (`learned`), each Word's first learning (`firsts`),
+ * committed sessions (`sess`) and the period's local-day bounds (`span`). Shared so every journey figure counts the same way.
  */
 const periodCtes = (userId: string, period: HistoryPeriod, now: Date) => sql`
       cfg AS (
-        SELECT time_zone AS tz, ui_locale, weekly_session_goal::int AS goal, (${now}::timestamptz AT TIME ZONE time_zone)::date AS today
+        SELECT time_zone AS tz, ui_locale, explanation_locale, weekly_session_goal::int AS goal,
+          (${now}::timestamptz AT TIME ZONE time_zone)::date AS today
         FROM user_settings WHERE user_id = ${userId}::uuid
-      ), firsts AS (
-        -- A Word counts once, when its first Meaning was learned (learned_at is never rewritten), in that Meaning's topic.
-        SELECT DISTINCT ON (wt.word_id) wt.word_id, p.learned_at AS at, (p.learned_at AT TIME ZONE cfg.tz)::date AS day,
+      ), learned AS (
+        SELECT p.meaning_id, wt.word_id, p.learned_at AS at, (p.learned_at AT TIME ZONE cfg.tz)::date AS day,
           p.learned_via_topic_id AS topic_id
         FROM cfg, user_meaning_progress p JOIN meanings m ON m.id = p.meaning_id JOIN word_types wt ON wt.id = m.type_id
         WHERE p.user_id = ${userId}::uuid AND p.learned_at <= ${now}::timestamptz
-        ORDER BY wt.word_id, p.learned_at, p.meaning_id
+      ), firsts AS (
+        -- A Word counts once, when its first Meaning was learned (learned_at is never rewritten), in that Meaning's topic.
+        SELECT DISTINCT ON (word_id) word_id, at, day, topic_id FROM learned ORDER BY word_id, at, meaning_id
       ), sess AS (
         SELECT s.id, (s.committed_at AT TIME ZONE cfg.tz)::date AS day, s.committed_at AS at,
           (s.scope_snapshot ->> 'chainsToNewWords')::boolean IS TRUE AS chains
@@ -71,6 +78,26 @@ const periodCtes = (userId: string, period: HistoryPeriod, now: Date) => sql`
         FROM origin o
       )`;
 
+/**
+ * Per Word in `source` (a CTE with `word_id`, after `periodCtes`): the mastery denominator, how many of it are learned,
+ * and whether every one is learned with stability ≥ masteryStabilityDays. The denominator is every learned Meaning
+ * plus the core/common (NULL = common) Meanings the learner can see. See docs/word-and-meaning.md.
+ */
+const wordMasteryCte = (userId: string, now: Date, source: SQL) => sql`
+      word_mastery AS (
+        SELECT s.word_id, count(*) FILTER (WHERE p.meaning_id IS NOT NULL)::int AS learned, count(*)::int AS total,
+          bool_and(COALESCE(p.stability >= ${masteryStabilityDays}::numeric, false)) AS mastered
+        FROM cfg, ${source} s
+        JOIN word_types wt ON wt.word_id = s.word_id
+        JOIN meanings m ON m.type_id = wt.id AND (m.owner_user_id IS NULL OR m.owner_user_id = ${userId}::uuid)
+        LEFT JOIN user_meaning_progress p ON p.user_id = ${userId}::uuid AND p.meaning_id = m.id AND p.learned_at <= ${now}::timestamptz
+        WHERE p.meaning_id IS NOT NULL
+          OR (COALESCE(m.sense_tier, ${SENSE_TIER.COMMON}) IN (${SENSE_TIER.CORE}, ${SENSE_TIER.COMMON})
+            AND (m.owner_user_id IS NOT NULL OR EXISTS (SELECT 1 FROM active_meaning_publications a
+              WHERE a.meaning_id = m.id AND a.locale = cfg.explanation_locale AND a.recalled_at IS NULL)))
+        GROUP BY s.word_id
+      )`;
+
 @Injectable()
 export class LearningHistoryRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -78,7 +105,7 @@ export class LearningHistoryRepository {
   // One statement for the whole screen. Dates are the learner's local calendar days (user_settings.time_zone).
   async history(userId: string, period: HistoryPeriod, now: Date) {
     const { rows: [row] } = await this.db.execute<HistoryRow>(sql`
-      WITH ${periodCtes(userId, period, now)}, grain AS (
+      WITH ${periodCtes(userId, period, now)}, ${wordMasteryCte(userId, now, sql`firsts`)}, grain AS (
         SELECT span.*, CASE span.unit
           WHEN ${HISTORY_BUCKET.DAY} THEN interval '1 day' WHEN ${HISTORY_BUCKET.MONTH} THEN interval '1 month'
           WHEN ${HISTORY_BUCKET.QUARTER} THEN interval '3 months' ELSE interval '1 year' END AS step
@@ -133,6 +160,8 @@ export class LearningHistoryRepository {
         ${iso(sql`g.period_start`)} AS "periodStart", ${iso(sql`g.period_end`)} AS "periodEnd", g.unit AS bucket,
         (SELECT count(*)::int FROM firsts WHERE day < g.period_start) AS "wordsAtStart",
         (SELECT count(*)::int FROM firsts) AS "wordsAtEnd",
+        (SELECT count(*)::int FROM learned WHERE day >= g.period_start AND day < g.period_end) AS "newMeanings",
+        (SELECT count(*)::int FROM word_mastery WHERE mastered) AS "masteredWords",
         (SELECT count(DISTINCT day)::int FROM sess WHERE day >= g.period_start AND day < g.period_end) AS "activeDays",
         (SELECT count(*)::int FROM sess WHERE day >= g.period_start AND day < g.period_end) AS "completedSessions",
         (SELECT count(*)::int FROM reviews) AS "reviewedMeanings",
@@ -148,7 +177,8 @@ export class LearningHistoryRepository {
          JOIN words w ON w.id = r.word_id) AS "recentWords",
         (SELECT json_agg(json_build_object('date', ${iso(sql`d`)},
             'sessions', (SELECT count(*) FROM sess WHERE sess.day = d::date),
-            'newWords', (SELECT count(*) FROM firsts WHERE firsts.day = d::date)) ORDER BY d)
+            'newWords', (SELECT count(*) FROM firsts WHERE firsts.day = d::date),
+            'newMeanings', (SELECT count(*) FROM learned WHERE learned.day = d::date)) ORDER BY d)
          FROM generate_series(g.week_start::timestamp, g.week_start::timestamp + interval '6 days', interval '1 day') d) AS days,
         (SELECT json_agg(json_build_object('date', ${iso(sql`LEAST(b.end_day - 1, g.today)`)},
             'cumulativeWords', (SELECT count(*) FROM firsts WHERE firsts.day < b.end_day)) ORDER BY b.start_day)
@@ -182,11 +212,12 @@ export class LearningHistoryRepository {
         SELECT f.word_id, f.at, f.day FROM chosen f
         ORDER BY f.at DESC, f.word_id
         LIMIT ${limit}::int OFFSET ${offset}::int
-      )
+      ), ${wordMasteryCte(userId, now, sql`picked`)}
       SELECT
         (SELECT count(*)::int FROM chosen) AS total,
         (SELECT json_agg(json_build_object(
             'wordId', pk.word_id, 'lemma', w.lemma, 'learnedOn', ${iso(sql`pk.day`)},
+            'meaningsLearned', wm.learned, 'meaningsTotal', wm.total, 'mastered', wm.mastered,
             'meaningTexts', (
               SELECT COALESCE(json_agg(x.text ORDER BY x.at, x.id) FILTER (WHERE x.text IS NOT NULL), '[]'::json)
               FROM (
@@ -204,7 +235,7 @@ export class LearningHistoryRepository {
                   AND (p.learned_at AT TIME ZONE span.tz)::date < span.period_end
               ) x)
           ) ORDER BY pk.at DESC, pk.word_id)
-         FROM picked pk JOIN words w ON w.id = pk.word_id) AS items
+         FROM picked pk JOIN words w ON w.id = pk.word_id JOIN word_mastery wm ON wm.word_id = pk.word_id) AS items
       FROM span`);
     return { total: row?.total ?? 0, items: row?.items ?? [] };
   }

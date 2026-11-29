@@ -1244,18 +1244,20 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
   "historyComplete": true,                 // luôn true: lịch sử có đủ từ ngày đầu
   "week": {                                // luôn là tuần hiện tại, T2–CN, không theo period
     "startDate": "2026-11-23", "endDateExclusive": "2026-11-30",
-    "newWords": 24, "completedSessions": 5, "activeDays": 4,
+    "newWords": 24, "newMeanings": 27, "completedSessions": 5, "activeDays": 4,
     "weeklySessionGoal": 3,
     "recentWords": [ { "wordId": "...", "lemma": "resilient" } ],  // tối đa 3, mới nhất trước
     "days": [
-      { "date": "2026-11-23", "completed": true, "completedSessions": 2, "newWords": 5 },
-      // ... ngày tương lai: completed/completedSessions/newWords đều null
+      { "date": "2026-11-23", "completed": true, "completedSessions": 2, "newWords": 5, "newMeanings": 6 },
+      // ... ngày tương lai: completed/completedSessions/newWords/newMeanings đều null
     ]
   },
   "period": {
     "kind": "month", "startDate": "2026-11-01", "endDateExclusive": "2026-12-01",
     "bucketGranularity": "day",            // day | month | quarter | year
     "wordsAtStart": 120, "wordsAtEnd": 248, "newWords": 128,
+    "newMeanings": 141,                    // nghĩa học lần đầu trong kỳ
+    "masteredWords": 37,                   // số từ thành thạo hiện tại, không theo kỳ
     "activeDays": 18, "completedSessions": 26, "reviewedMeanings": 312,
     "reviewedWords": 140, "studySessions": 24,
     "peakDay": { "date": "2026-11-14", "sessions": 3 },   // null khi kỳ chưa có buổi nào
@@ -1276,6 +1278,10 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 - **`recentWords`:** tối đa 3 từ học lần đầu tuần này, mới nhất trước, cho dòng "resilient, meticulous, ambiguous và 21 từ khác" (21 = `newWords` − số từ đã nêu).
 - **Ngày** là ngày lịch theo `timeZone` trong settings, không theo request. Client cập nhật `PUT /v1/me/settings {timeZone}` khi múi giờ máy đổi rồi tải lại. Đổi múi giờ có thể dời ngày của các buổi cũ, tổng không đổi.
 - **Từ mới / `cumulativeWords`:** số Word (không phải Meaning) học lần đầu. Hai nghĩa của một từ tính một. Không giảm khi đổi scope, tạm dừng ôn hay quên; chỉ xoá tài khoản mới xoá.
+- **`newMeanings`:** số Meaning học lần đầu (`learned_at`) trong kỳ, cùng quy tắc ngày local với `newWords`. Nghĩa mới của từ đã biết tính vào đây nhưng không tính vào `newWords`, nên `newMeanings` ≥ `newWords`. Có cả trong `week` và từng `week.days[]`.
+- **`masteredWords`:** số Word đang thành thạo **tại thời điểm `asOf`**, giống nhau với mọi `period` (không có giá trị cuối kỳ vì backend không lưu lịch sử stability). Một Word thành thạo khi mọi nghĩa trong mẫu số đã học và có FSRS stability ≥ 21 ngày (`POLICY.wordProgress.masteryStabilityDays`).
+  - Mẫu số: các nghĩa `core`/`common` (chưa có tier coi là `common`) người học thấy được (nghĩa chung có bản publish đang hiệu lực theo `explanationLocale`, hoặc nghĩa riêng của chính người học), cộng mọi nghĩa đã học (kể cả `peripheral`, custom). Nghĩa riêng của người khác không bao giờ tính.
+  - Thành thạo có thể mất: quên làm stability giảm dưới ngưỡng. Nghĩa mới học (kể cả "Tôi biết từ này") chưa thành thạo ngay.
 - **`completedSessions`:** session commit thành công, mọi mode trừ `checkpoint_challenge`. Match Madness và placement không phải session. Daily tách phần ôn và phần từ mới thành hai session nên tính hai buổi.
 - **`reviewedMeanings`:** lượt ôn: mỗi Meaning đã học từ trước và có bằng chứng trong một session tính một lần cho session đó. Từ học mới, known-check trượt và task bỏ qua không tính.
 - **`reviewedWords`:** số Word (không phải Meaning) có ít nhất một Meaning được ôn trong kỳ, cùng quy tắc với `reviewedMeanings`, nhưng mỗi Word tính một lần cho cả kỳ dù ôn nhiều nghĩa hay nhiều buổi.
@@ -1300,10 +1306,13 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 
 ```jsonc
 { "total": 128,
-  "items": [ { "wordId": "...", "lemma": "resilient", "meaningTexts": ["kiên cường", "đàn hồi"], "learnedOn": "2026-11-26" } ] }
+  "items": [ { "wordId": "...", "lemma": "resilient", "meaningTexts": ["kiên cường", "đàn hồi"], "learnedOn": "2026-11-26",
+               "meaningsLearned": 2, "meaningsTotal": 3, "mastered": false } ] }
 ```
 
 - `meaningTexts`: các nghĩa của từ đó học trong kỳ, theo thứ tự học, đúng chữ người học thấy (gồm bản tự sửa). App nối bằng "; ".
+- `meaningsLearned` / `meaningsTotal`: số nghĩa đã học (đến nay, không chỉ trong kỳ) trên mẫu số thành thạo, như `masteredWords`; app vẽ thanh "get ●●○". `meaningsTotal` ≥ 1 và có thể tăng khi người học học một nghĩa `peripheral`.
+- `mastered`: Word đang thành thạo, cùng quy tắc với `masteredWords`.
 - `learnedOn`: ngày local học từ đó lần đầu. App gom các từ theo ngày này thành dòng thời gian; "Xem thêm" tải trang tiếp và nối vào ngày đang dở.
 
 ## 18. Báo lỗi nội dung
