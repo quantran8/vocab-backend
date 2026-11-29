@@ -298,6 +298,13 @@ export const ADMIN_ROLES = [ADMIN_ROLE.EDITOR, ADMIN_ROLE.ADMIN] as const;
 export const ASSIGNABLE_ROLES = [ADMIN_ROLE.EDITOR] as const;
 
 export const MEANING_ORIGIN = { CURATED: 'curated', AI_GENERATED: 'ai_generated' } as const;
+/** How central a Meaning is to its Word; NULL in the DB counts as COMMON. */
+export const SENSE_TIER = { CORE: 'core', COMMON: 'common', PERIPHERAL: 'peripheral' } as const;
+export type SenseTier = (typeof SENSE_TIER)[keyof typeof SENSE_TIER];
+export const SENSE_TIERS = Object.values(SENSE_TIER);
+/** A new-learning item: the first Meaning of an unknown Word, or a further Meaning of a known one. */
+export const NEW_ITEM_KIND = { NEW_WORD: 'new_word', EXPANSION: 'expansion' } as const;
+export type NewItemKind = (typeof NEW_ITEM_KIND)[keyof typeof NEW_ITEM_KIND];
 export type MeaningOrigin = (typeof MEANING_ORIGIN)[keyof typeof MEANING_ORIGIN];
 
 export const LEXICAL_DRAFT_KIND = { WORD: 'word', MEANING: 'meaning', TRANSLATION: 'translation' } as const;
