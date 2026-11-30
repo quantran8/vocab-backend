@@ -57,9 +57,12 @@ describe('new words and expansions', () => {
   it('expands a known Word only once it is settled, by tier, and never into a peripheral Meaning outside a topic', async () => {
     const { run } = await knowRun();
     h.clock.advance(1);
+    // Home counts only what the plan would teach: the pool holds "vận hành", but "run" is not settled yet.
+    expect((await home()).sessionSize.content).toMatchObject({ newWords: 0, expansions: 0 });
     expect((await plan()).newWords).toMatchObject({ issued: 0, expansions: 0, withheldReason: 'scope_exhausted' });
 
     await settle();
+    expect((await home()).sessionSize.content).toMatchObject({ newWords: 0, expansions: 1 });
     const p = await plan();
     expect(p.newWords).toEqual({ requested: 5, issued: 0, expansions: 1, withheldReason: 'scope_exhausted' });
     const [step] = learnSteps(p);
@@ -85,7 +88,7 @@ describe('new words and expansions', () => {
 
     const added = await api('post', '/v1/custom-words').send({ meaningId: run.meaningIds[2] }).expect(201);
     expect(added.body).toEqual({ meaningId: run.meaningIds[2], added: true });
-    expect((await home()).scope).toMatchObject({ remainingExpansions: 1, remainingNewWords: 0 });
+    expect(await home()).toMatchObject({ scope: { remainingExpansions: 1, remainingNewWords: 0 }, sessionSize: { content: { expansions: 1 } } });
 
     const p = await plan({ knownCheck: true });
     expect(p.newWords).toMatchObject({ issued: 0, expansions: 1 });

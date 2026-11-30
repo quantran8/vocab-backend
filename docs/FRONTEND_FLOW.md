@@ -931,9 +931,11 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
                 "newWordReason": "goal | user_override | auto_balanced | checkpoint_gate | scope_limited | scope_exhausted",
                 "override": { "value": 2, "mode": "until_date", "until": "2026-11-15T16:59:59.000Z" } /* hoặc null */,
                 "autoBalance": false, "promptChoice": true },
-"sessionSize": { "mode": "auto | fixed", "sessionMinutes": 10 /* null ở Tự chọn */, "estimatedMinutes": 9 }
+"sessionSize": { "mode": "auto | fixed", "sessionMinutes": 10 /* null ở Tự chọn */, "estimatedMinutes": 9,
+                 "content": { "reviews": 10, "newWords": 2, "expansions": 2 } }
 ```
-- `sessionSize.estimatedMinutes` là thời lượng ước tính của buổi daily kế tiếp (theo `dueCap`, `effectiveNewPerSession` và `dailySpeaking`). Tự chọn: hiện "≈ 12 phút". Tự động: hiện "Khoảng 10 phút" theo `sessionMinutes`; `estimatedMinutes` có thể nhỏ hơn khi không còn đủ nội dung. 0 khi không có gì để học.
+- `sessionSize.content` là nội dung buổi daily kế tiếp đúng như planner sẽ chọn. Thẻ "Bài học hôm nay" hiển thị `newWords` và `expansions` từ đây ("2 từ mới · 2 nghĩa mới"). `expansions` chỉ đếm từ đã biết có thể mở rộng ngay (lộ trình riêng, hoặc từ đã nhớ chắc), mỗi từ một nghĩa. Ở Tự động, chỗ mở rộng không dùng hết được chuyển sang từ mới, nên `content.newWords` có thể lớn hơn `effectiveNewPerSession`.
+- `sessionSize.estimatedMinutes` là thời lượng ước tính của buổi daily kế tiếp (theo `content` và `dailySpeaking`). Tự chọn: hiện "≈ 12 phút". Tự động: hiện "Khoảng 10 phút" theo `sessionMinutes`; `estimatedMinutes` có thể nhỏ hơn khi không còn đủ nội dung. 0 khi không có gì để học.
 - Ở Tự động, `dueCap` và `effectiveNewPerSession` là phần chia của thời lượng (§13.7), `newWordReason: "goal"` nghĩa là theo thời lượng, `override` luôn `null`, `autoBalance` và `promptChoice` luôn `false`.
 - `dueCount` bằng `reviewLoad.backlog`: chỉ đếm nghĩa thuộc diện ôn.
 - Đếm theo **từ** (dùng để hiển thị "Còn 12 từ mới · 3 nghĩa mở rộng"): `remainingNewWords` = số từ chưa biết còn nghĩa trong scope; `pendingCustomWords` = số từ chưa biết trong lộ trình riêng; `remainingExpansions` = số nghĩa chưa học của từ đã biết mà Daily có thể mở rộng (lộ trình riêng luôn tính; khi `expandKnownWords` bật thêm nghĩa lõi/thông dụng và nghĩa trong topic đang học), chưa xét từ đã nhớ chắc hay chưa. Theo từng topic: mở rộng là nghĩa chưa học của từ đã biết trong topic, bằng 0 khi toggle tắt. `remainingNewMeanings` / `pendingCustomMeanings` vẫn đếm theo nghĩa như cũ.

@@ -86,6 +86,10 @@ export const pendingCustomWordsSql = (userId: string, locale: SQL) => newWordsIn
 export const remainingExpansionsSql = (userId: string, locale: SQL, expand: SQL) => sql`(
   SELECT count(*)::int FROM (${expansionPoolSql(userId, locale, expand)}) ep)`;
 
+/** Known Words Daily can expand now: one Meaning each, roadmap or settled, as `newTargets` picks them. */
+export const expansionsReadySql = (userId: string, locale: SQL, expand: SQL) => sql`(
+  SELECT count(DISTINCT ep.word_id)::int FROM (${expansionPoolSql(userId, locale, expand)}) ep WHERE ep.roadmap OR ep.settled)`;
+
 /** R: distinct scope Meanings not learned yet. */
 export const remainingNewSql = (userId: string, locale: SQL) => sql`(
   SELECT count(DISTINCT sm.meaning_id)::int FROM (${scopeMembershipSql(userId, locale)}) sm
