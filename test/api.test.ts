@@ -11,6 +11,7 @@ import { PublicationService } from '../src/modules/admin/services/publication.se
 import { MaintenanceService } from '../src/modules/maintenance/services/maintenance.service';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers, correctEvents, learnIds, tasksOf, wrongEvents } from './support/driver';
+import { seedSenses } from './support/senses';
 
 const USER = 'user-1';
 const words = (n: number, from = 0) => Array.from({ length: n }, (_, i) => seedWord(i + from));
@@ -309,6 +310,13 @@ describe('Vocab Flow API', () => {
       const word = (await api('get', `/v1/words/${card.wordId}`).expect(200)).body;
       expect(word.lemma).toBe(card.word);
       expect(word.meanings.map((m: { meaningId: string }) => m.meaningId)).toContain(card.meaningId);
+    });
+
+    it('lists word detail Meanings by sense tier, core first', async () => {
+      await onboard();
+      const odd = await seedSenses(h, 'odd', [{ text: 'hiếm', tier: 'peripheral' }, { text: 'chưa xếp' }, { text: 'chính', tier: 'core' }]);
+      const word = (await api('get', `/v1/words/${odd.wordId}`).expect(200)).body;
+      expect(word.meanings.map((m: { meaningId: string }) => m.meaningId)).toEqual([odd.meaningIds[2], odd.meaningIds[1], odd.meaningIds[0]]);
     });
 
     it('prefers new Meanings at or above the level', async () => {
