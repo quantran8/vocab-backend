@@ -430,5 +430,9 @@ export const PLAYSTORE_ENVIRONMENT = { SANDBOX: 'sandbox', PRODUCTION: 'producti
 export const ENTITLEMENT_STATUS = { ACTIVE: 'active', GRACE: 'grace', EXPIRED: 'expired', REVOKED: 'revoked' } as const;
 export type EntitlementStatus = (typeof ENTITLEMENT_STATUS)[keyof typeof ENTITLEMENT_STATUS];
 
+/** Which Azure Speech resource scored a take: the F0 one first, S0 when it is busy. */
+export const SPEECH_TIER = { FREE: 'free', STANDARD: 'standard' } as const;
+export type SpeechTier = (typeof SPEECH_TIER)[keyof typeof SPEECH_TIER];
+
 export const PLAN_TIER = { FREE: 'free', PREMIUM: 'premium' } as const;
 export type PlanTier = (typeof PLAN_TIER)[keyof typeof PLAN_TIER];

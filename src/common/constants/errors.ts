@@ -23,6 +23,7 @@ export const ERROR = {
   PAYLOAD_TOO_LARGE: { status: 413, retryable: false },
   CUSTOM_WORD_LIMIT_REACHED: { status: 429, retryable: false },
   SPEECH_PROVIDER_UNAVAILABLE: { status: 503, retryable: true },
+  SPEECH_QUOTA_EXCEEDED: { status: 429, retryable: false },
   AUTH_PROVIDER_UNAVAILABLE: { status: 503, retryable: true },
   LEXICAL_PROVIDER_UNAVAILABLE: { status: 503, retryable: true },
   TTS_PROVIDER_UNAVAILABLE: { status: 503, retryable: true },

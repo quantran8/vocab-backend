@@ -10,6 +10,17 @@ const envSchema = z.object({
   JWT_AUDIENCE: z.string().default('authenticated'),
   AZURE_SPEECH_KEY: z.string().optional(),
   AZURE_SPEECH_REGION: z.string().optional(),
+  // F0 resource tried first; AZURE_SPEECH_KEY (S0) takes a take it cannot serve within the wait.
+  AZURE_SPEECH_FREE_KEY: z.string().optional(),
+  AZURE_SPEECH_FREE_REGION: z.string().optional(),
+  AZURE_SPEECH_FREE_MAX_WAIT_MS: z.coerce.number().int().nonnegative().default(1000),
+  // Server-scored speech per learner: a calendar month (UTC), or a yearly product's whole subscription year.
+  SPEECH_MONTHLY_MINUTES: z.coerce.number().int().nonnegative().default(60),
+  SPEECH_YEARLY_MINUTES: z.coerce.number().int().nonnegative().default(600),
+  SPEECH_YEARLY_PRODUCT_IDS: z
+    .string()
+    .default('syll.premium.yearly')
+    .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
   SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
   ANTHROPIC_API_KEY: z.string().optional(),
   LEXICAL_AI_MODEL: z.string().default('claude-opus-5-5'),
@@ -31,7 +42,7 @@ const envSchema = z.object({
   // Freemium launch gate: off, every learner has full access (old app builds keep working).
   FREEMIUM_ENABLED: z.stringbool().default(true),
   FREE_MAX_TOPICS: z.coerce.number().int().positive().default(5),
-  FREE_MAX_NEW_WORDS: z.coerce.number().int().nonnegative().default(200),
+  FREE_MAX_NEW_WORDS: z.coerce.number().int().nonnegative().default(90),
   REDEEM_ENABLED: z.stringbool().default(false),
   // Free learners see an interstitial ad after every N finished sessions; 0 turns ads off.
   AD_EVERY_SESSIONS: z.coerce.number().int().nonnegative().default(3),
@@ -88,6 +99,12 @@ export class AppConfig {
   readonly jwtAudience = this.env.JWT_AUDIENCE;
   readonly azureSpeechKey = this.env.AZURE_SPEECH_KEY;
   readonly azureSpeechRegion = this.env.AZURE_SPEECH_REGION;
+  readonly azureSpeechFreeKey = this.env.AZURE_SPEECH_FREE_KEY;
+  readonly azureSpeechFreeRegion = this.env.AZURE_SPEECH_FREE_REGION;
+  readonly azureSpeechFreeMaxWaitMs = this.env.AZURE_SPEECH_FREE_MAX_WAIT_MS;
+  readonly speechMonthlyMinutes = this.env.SPEECH_MONTHLY_MINUTES;
+  readonly speechYearlyMinutes = this.env.SPEECH_YEARLY_MINUTES;
+  readonly speechYearlyProductIds = this.env.SPEECH_YEARLY_PRODUCT_IDS;
   readonly supabaseUrl = this.env.SUPABASE_URL.replace(/\/$/, '');
   readonly supabaseServiceRoleKey = this.env.SUPABASE_SERVICE_ROLE_KEY;
   readonly anthropicApiKey = this.env.ANTHROPIC_API_KEY;

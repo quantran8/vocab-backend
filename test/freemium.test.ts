@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { CONTENT_STATUS, TEMPLATE } from '../src/common/constants/domain';
-import { appStoreNotifications, redeemCodes, topics, userEntitlements } from '../src/db/schema';
+import { appStoreNotifications, redeemCodes, speechUsage, topics, userEntitlements } from '../src/db/schema';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers, tasksOf } from './support/driver';
 import { seedSenses } from './support/senses';
@@ -14,7 +14,7 @@ const BUNDLE = 'com.visiongroup.syll';
 const b64 = (v: object) => Buffer.from(JSON.stringify(v)).toString('base64url');
 const jws = (payload: object) => `${b64({ alg: 'ES256', typ: 'JWT' })}.${b64(payload)}.c2ln`;
 
-const FLAGS = { FREEMIUM_ENABLED: 'true', REDEEM_ENABLED: 'true', APPSTORE_ALLOW_XCODE: 'true', FREE_MAX_TOPICS: '2', FREE_MAX_NEW_WORDS: '3' };
+const FLAGS = { FREEMIUM_ENABLED: 'true', REDEEM_ENABLED: 'true', APPSTORE_ALLOW_XCODE: 'true', FREE_MAX_TOPICS: '2', FREE_MAX_NEW_WORDS: '3', SPEECH_MONTHLY_MINUTES: '1' };
 
 describe('freemium', () => {
   let h: Harness;
@@ -132,6 +132,30 @@ describe('freemium', () => {
 
     await api('post', '/v1/me/subscriptions/appstore').send({ signedTransaction: jws(transaction()) }).expect(200);
     await assess().expect(200);
+  });
+
+  it('counts Premium speech against the monthly quota and stops at it', async () => {
+    const [a] = await onboard();
+    await api('put', '/v1/me/scope').send({ collectionId: a.collectionId, topicIds: [a.topicId] }).expect(200);
+    await api('put', '/v1/me/settings').send({ dailyNewWordGoal: 1, dailySpeaking: true }).expect(200);
+    expect((await me()).speechAllowance).toBeNull();
+    await api('post', '/v1/me/subscriptions/appstore').send({ signedTransaction: jws(transaction()) }).expect(200);
+
+    // Earlier this month, and last month (not counted).
+    const now = h.clock.now();
+    const lastMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0));
+    await h.db.insert(speechUsage).values([{ userId, seconds: 58, usedAt: now }, { userId, seconds: 500, usedAt: lastMonth }]);
+    expect((await me()).speechAllowance).toMatchObject({ usedSeconds: 58, limitSeconds: 60, remainingSeconds: 2 });
+
+    const p = await plan();
+    const recording = tasksOf(p).find((t) => t.template === TEMPLATE.RECORDING);
+    const assess = () => api('post', `/v1/sessions/${p.sessionId}/recording-assess`).field('taskId', recording.id)
+      .attach('audio', Buffer.from('RIFF'), { filename: 'a.wav', contentType: 'audio/wav' });
+    await assess().expect(200);
+    await assess().expect(200);
+    const { body } = await assess().expect(429);
+    expect(body).toMatchObject({ code: 'SPEECH_QUOTA_EXCEEDED', retryable: false });
+    expect((await me()).speechAllowance).toMatchObject({ usedSeconds: 60, remainingSeconds: 0 });
   });
 
   describe('App Store', () => {

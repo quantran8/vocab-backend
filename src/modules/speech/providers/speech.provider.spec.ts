@@ -1,6 +1,7 @@
 import { VALIDITY } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { AppConfig } from '../../../config/app-config';
+import { POLICY } from '../../../config/policy';
 import { AzureRestSpeechProvider } from './speech.provider';
 
 const REQUEST = { audio: Buffer.from('wav'), contentType: 'audio/wav', referenceText: 'clarify', locale: 'en-US' };
@@ -79,9 +80,90 @@ describe('AzureRestSpeechProvider', () => {
     await expectUnavailable(provider.assess(REQUEST));
   });
 
+  it.each([401, 403, 429])('maps a %s refusal to a retryable error, not invalid audio', async (status) => {
+    fetchMock.mockResolvedValue(respond(status));
+    await expectUnavailable(provider.assess(REQUEST));
+  });
+
   it('is unavailable without credentials, and never calls out', async () => {
     const unconfigured = new AzureRestSpeechProvider({} as AppConfig);
     await expect(unconfigured.assess(REQUEST)).rejects.toBeInstanceOf(ApiError);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('AzureRestSpeechProvider hybrid F0/S0', () => {
+  const hybrid = {
+    azureSpeechFreeKey: 'free-key', azureSpeechFreeRegion: 'eastus', azureSpeechKey: 'paid-key', azureSpeechRegion: 'southeastasia',
+    azureSpeechFreeMaxWaitMs: 50,
+  } as AppConfig;
+  const fetchMock = vi.fn<typeof fetch>();
+  const scored = () => respond(200, { RecognitionStatus: 'Success', NBest: [{ AccuracyScore: 90 }] });
+  const keysUsed = () => fetchMock.mock.calls.map(([, init]) => (init!.headers as Record<string, string>)['Ocp-Apim-Subscription-Key']);
+
+  beforeEach(() => {
+    fetchMock.mockReset();
+    vi.stubGlobal('fetch', fetchMock);
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it('scores on F0 while it is free', async () => {
+    fetchMock.mockImplementation(async () => scored());
+    const result = await new AzureRestSpeechProvider(hybrid).assess(REQUEST);
+    expect(result.meta).toMatchObject({ tier: 'free' });
+    expect(keysUsed()).toEqual(['free-key']);
+  });
+
+  it('sends a take to S0 when F0 stays busy past the wait', async () => {
+    const provider = new AzureRestSpeechProvider(hybrid);
+    let finishFree!: (r: Response) => void;
+    fetchMock.mockImplementationOnce(() => new Promise((resolve) => { finishFree = resolve; }));
+    fetchMock.mockImplementation(async () => scored());
+    const first = provider.assess(REQUEST);
+    const second = await provider.assess(REQUEST);
+    expect(second.meta).toMatchObject({ tier: 'standard' });
+    finishFree(scored());
+    expect((await first).meta).toMatchObject({ tier: 'free' });
+    expect(keysUsed()).toEqual(['free-key', 'paid-key']);
+  });
+
+  it('waits for F0 when it frees up within the wait', async () => {
+    const provider = new AzureRestSpeechProvider({ ...hybrid, azureSpeechFreeMaxWaitMs: 1_000 } as AppConfig);
+    let finishFree!: (r: Response) => void;
+    fetchMock.mockImplementationOnce(() => new Promise((resolve) => { finishFree = resolve; }));
+    fetchMock.mockImplementation(async () => scored());
+    const first = provider.assess(REQUEST);
+    const second = provider.assess(REQUEST);
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+    finishFree(scored());
+    await first;
+    expect((await second).meta).toMatchObject({ tier: 'free' });
+    expect(keysUsed()).toEqual(['free-key', 'free-key']);
+  });
+
+  it('falls back to S0 when F0 refuses, then skips F0 until the cooldown ends', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const provider = new AzureRestSpeechProvider(hybrid);
+    fetchMock.mockResolvedValueOnce(respond(429));
+    fetchMock.mockImplementation(async () => scored());
+    expect((await provider.assess(REQUEST)).meta).toMatchObject({ tier: 'standard' });
+    expect((await provider.assess(REQUEST)).meta).toMatchObject({ tier: 'standard' });
+    vi.advanceTimersByTime(POLICY.speech.freeTier.throttledCooldownMs);
+    expect((await provider.assess(REQUEST)).meta).toMatchObject({ tier: 'free' });
+    expect(keysUsed()).toEqual(['free-key', 'paid-key', 'paid-key', 'free-key']);
+  });
+
+  it('keeps invalid audio from F0 as invalid, without trying S0', async () => {
+    fetchMock.mockResolvedValue(respond(400));
+    expect(await new AzureRestSpeechProvider(hybrid).assess(REQUEST)).toMatchObject({ validity: VALIDITY.INVALID });
+    expect(keysUsed()).toEqual(['free-key']);
+  });
+
+  it('reads where Azure heard the speech end', async () => {
+    fetchMock.mockResolvedValue(respond(200, { RecognitionStatus: 'Success', Offset: 5_000_000, Duration: 15_000_000, NBest: [{ AccuracyScore: 90 }] }));
+    expect((await new AzureRestSpeechProvider(hybrid).assess(REQUEST)).audioMs).toBe(2_000);
   });
 });

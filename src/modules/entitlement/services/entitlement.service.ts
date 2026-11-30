@@ -42,10 +42,6 @@ export class EntitlementService {
     }
   }
 
-  async assertPremium(userId: string) {
-    if ((await this.plan(userId)).limits) throw new ApiError('PREMIUM_REQUIRED');
-  }
-
   async redeem(userId: string, code: string) {
     if (!this.config.redeemEnabled) throw new ApiError('NOT_FOUND');
     const now = this.clock.now();
