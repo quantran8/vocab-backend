@@ -113,10 +113,19 @@ const wordSummary = (rows: MeaningRow[], meaningCount: number, ipaVaries: boolea
   })),
 });
 
+/** What the next Daily's `newTargets` would pick: expansion slots, filled by ready Words; auto mode spills the rest to new words. */
+function dailyNewItems(row: Sized<LearnHomeRow>, newWords: number, free: number | null) {
+  const { sessionBudget, expandKnownWords } = row;
+  const slots = sessionBudget && expandKnownWords ? sessionBudget.expansions : POLICY.wordProgress.maxExpansionsPerSession;
+  const expansions = Math.min(row.expansionsReady, slots);
+  const spill = sessionBudget ? Math.max(0, Math.min(sessionBudget.expansions, (free ?? Infinity) - newWords)) : 0;
+  return { newWords: Math.min(newWords + Math.min(spill, slots - expansions), row.remainingNewWords + row.pendingCustomWords), expansions };
+}
+
 function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
-  const { remaining, pendingCustom, remainingNewWords, pendingCustomWords, remainingExpansions, topics, dailyNewWordGoal, reviewsPerSession: chosenReviews,
-    autoBalanceNewWords, overrideValue, overrideMode, overrideUntil, lastPromptedBacklog,
-    sessionMinutes, dailySpeaking, expandKnownWords: _expand, sessionBudget, ...counts } = row;
+  const { remaining, pendingCustom, remainingNewWords, pendingCustomWords, remainingExpansions, expansionsReady: _ready, topics, dailyNewWordGoal,
+    reviewsPerSession: chosenReviews, autoBalanceNewWords, overrideValue, overrideMode, overrideUntil, lastPromptedBacklog,
+    sessionMinutes, dailySpeaking, expandKnownWords: _expand, sessionBudget: _budget, ...counts } = row;
   const backlog = counts.dueCount;
   const stored = overrideValue === null || overrideMode === null
     ? null
@@ -129,7 +138,7 @@ function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
   });
   const status = scopeStatus(remaining, remainingNewWords, budget.chosen, counts.checkpointSessionsRequired);
   const dueCap = reviewsPerSession(chosenReviews, dailyNewWordGoal);
-  const content = { reviews: Math.min(backlog, dueCap), newWords: budget.value, expansions: sessionBudget?.expansions ?? Math.min(remainingExpansions, POLICY.wordProgress.maxExpansionsPerSession) };
+  const content = { reviews: Math.min(backlog, dueCap), ...dailyNewItems(row, budget.value, free) };
   return {
     ...counts,
     scope: {
@@ -146,7 +155,7 @@ function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
       // Review Load Choice is fixed-mode only: auto mode balances by time.
       promptChoice: sessionMinutes === null && shouldPromptChoice(backlog, lastPromptedBacklog),
     },
-    sessionSize: { mode: sizeMode(row), sessionMinutes, estimatedMinutes: estimateMinutes(content, dailySpeaking) },
+    sessionSize: { mode: sizeMode(row), sessionMinutes, estimatedMinutes: estimateMinutes(content, dailySpeaking), content },
     // Free tier only: how many of its new words the learner has used.
     freeAllowance: plan.limits && { used: plan.limits.newWordsUsed, max: plan.limits.maxNewWords, remaining: free },
   };

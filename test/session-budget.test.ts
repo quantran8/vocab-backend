@@ -83,10 +83,12 @@ describe('session length (auto mode)', () => {
       expect(learnIds(p)).toHaveLength(issued);
 
       const view = await home();
-      expect(view.sessionSize).toEqual({
+      expect(view.sessionSize).toMatchObject({
         mode: 'auto', sessionMinutes: 10, estimatedMinutes: estimateMinutes(expected, false),
       });
       expect(view.reviewLoad).toMatchObject({ effectiveNewPerSession: expected.newWords, newWordReason: 'goal', dueCap: 0 });
+      // The card shows what the plan issues, spill included.
+      expect(view.sessionSize.content).toEqual({ reviews: 0, newWords: issued, expansions: 0 });
     });
 
     it.each([
@@ -138,7 +140,7 @@ describe('session length (auto mode)', () => {
       await onboard(20);
       await settings({ dailyNewWordGoal: 5 }).expect(200);
       expect((await plan()).newWords).toEqual({ requested: 5, issued: 5, expansions: 0, withheldReason: null });
-      expect((await home()).sessionSize).toEqual({
+      expect((await home()).sessionSize).toMatchObject({
         mode: 'fixed', sessionMinutes: null, estimatedMinutes: estimateMinutes({ reviews: 0, newWords: 5, expansions: 0 }, false),
       });
     });

@@ -6,12 +6,12 @@ import { MeaningOverride } from '../../practice-resolver/meaning-override';
 import { MeaningSnapshot } from '../../practice-resolver/task.types';
 import { needPracticeWordsSql, weakMeaningsSql, weakSince } from '../../review-load/repositories/weak-scope.sql';
 import {
-  backlogSql, knownWordSql, pendingCustomSql, pendingCustomWordsSql, remainingExpansionsSql, remainingNewSql, remainingNewWordsSql, scopeMembershipSql, tierRankSql, unlearnedSql,
+  backlogSql, expansionsReadySql, knownWordSql, pendingCustomSql, pendingCustomWordsSql, remainingExpansionsSql, remainingNewSql, remainingNewWordsSql, scopeMembershipSql, tierRankSql, unlearnedSql,
 } from '../../review-load/repositories/review-scope.sql';
 
 export type LearnHomeRow = {
   dueCount: number; checkpointAvailable: number; checkpointSessionsDone: number; checkpointSessionsRequired: number; learnedTotal: number;
-  remaining: number; pendingCustom: number; remainingNewWords: number; pendingCustomWords: number; remainingExpansions: number;
+  remaining: number; pendingCustom: number; remainingNewWords: number; pendingCustomWords: number; remainingExpansions: number; expansionsReady: number;
   topics: { topicId: string; remainingNewMeanings: number; remainingNewWords: number; remainingExpansions: number; totalMeanings: number }[];
   dailyNewWordGoal: number | null; reviewsPerSession: number | null; autoBalanceNewWords: boolean;
   sessionMinutes: number | null; dailySpeaking: boolean; expandKnownWords: boolean;
@@ -83,6 +83,7 @@ export class ProgressRepository {
         ${remainingNewWordsSql(userId, locale)} AS "remainingNewWords",
         ${pendingCustomWordsSql(userId, locale)} AS "pendingCustomWords",
         ${remainingExpansionsSql(userId, locale, sql`us.expand_known_words`)} AS "remainingExpansions",
+        ${expansionsReadySql(userId, locale, sql`us.expand_known_words`)} AS "expansionsReady",
         (SELECT COALESCE(json_agg(json_build_object('topicId', x.topic_id, 'remainingNewMeanings', x.remaining, 'remainingNewWords', x.new_words,
             'remainingExpansions', x.expansions, 'totalMeanings', x.total) ORDER BY x.topic_id), '[]'::json)
          FROM (
