@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, inArray, isNotNull, lte, or } from 'drizzle-orm';
 import { SESSION_STATUS } from '../../../common/constants/domain';
 import { DB, Db } from '../../../db/db';
-import { deletedIdentities, learningSessions, speechAssessmentReceipts } from '../../../db/schema';
+import { deletedIdentities, learningSessions, speechAssessmentReceipts, speechUsage } from '../../../db/schema';
 
 @Injectable()
 export class MaintenanceRepository {
@@ -34,6 +34,10 @@ export class MaintenanceRepository {
           or(expiredBeforeCutoff, and(eq(learningSessions.status, SESSION_STATUS.COMMITTED), lte(learningSessions.committedAt, cutoff))),
         ));
     });
+  }
+
+  async purgeSpeechUsage(cutoff: Date) {
+    await this.db.delete(speechUsage).where(lte(speechUsage.usedAt, cutoff));
   }
 
   async purgeDeletedIdentities(cutoff: Date) {

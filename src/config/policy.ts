@@ -88,6 +88,12 @@ export const POLICY = {
     // Lowest score of each overall band; good starts at passAccuracy so the title never contradicts `passed`.
     bandFloors: { [PRONUNCIATION_BAND.EXCELLENT]: 90, [PRONUNCIATION_BAND.GOOD]: 80, [PRONUNCIATION_BAND.FAIR]: 60 },
     syllableGoodFloor: 80,
+    // Azure bills whole seconds; a take is never counted as less than this.
+    minBilledSeconds: 1,
+    // Longer than the yearly quota window, so a yearly learner's usage is never purged early.
+    usageRetentionDays: 400,
+    // F0 is skipped this long after it refuses a take, so the next ones go straight to S0.
+    freeTier: { timeoutMs: 6_000, throttledCooldownMs: 10_000, deniedCooldownMs: 3_600_000, failedCooldownMs: 30_000 },
   },
   // Speaking progress [TRIAL]: on-device fluent after this many passing sessions in a row;
   // Azure fluent at an EWMA score >= fluentScore over minScoredSessions, back to practicing below slipScore.

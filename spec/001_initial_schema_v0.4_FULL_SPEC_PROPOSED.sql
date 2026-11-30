@@ -356,6 +356,13 @@ CREATE TABLE speech_assessment_receipts (
 );
 CREATE INDEX idx_speech_receipts_expiry ON speech_assessment_receipts(expires_at);
 CREATE INDEX idx_speech_receipts_task ON speech_assessment_receipts(session_id, task_id);
+CREATE TABLE speech_usage (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+    seconds INTEGER NOT NULL CHECK (seconds > 0),
+    used_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX idx_speech_usage_user ON speech_usage (user_id, used_at);
 
 -- E. Committed practice and normalized evidence. No records before Finish commit.
 CREATE TABLE user_meaning_progress (

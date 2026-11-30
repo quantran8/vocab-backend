@@ -316,6 +316,14 @@ export const speechAssessmentReceipts = pgTable('speech_assessment_receipts', {
   consumedAt: ts('consumed_at'),
 }, (t) => [index('idx_speech_receipts_expiry').on(t.expiresAt), index('idx_speech_receipts_task').on(t.sessionId, t.taskId)]);
 
+/** Seconds of audio scored by Azure, per take; the Premium speech quota sums these. */
+export const speechUsage = pgTable('speech_usage', {
+  id: id(),
+  userId: uuid('user_id').notNull(),
+  seconds: integer('seconds').notNull(),
+  usedAt: ts('used_at').notNull(),
+}, (t) => [index('idx_speech_usage_user').on(t.userId, t.usedAt)]);
+
 // E. Cross-session learning state and evidence
 export const userMeaningProgress = pgTable('user_meaning_progress', {
   userId: uuid('user_id').notNull(),

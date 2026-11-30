@@ -1,14 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { Clock } from '../../../common/clock';
 import { SESSION_STATUS, TEMPLATE, VALIDITY } from '../../../common/constants/domain';
-import { addHours } from '../../../common/constants/time';
+import { addHours, MS_PER_SECOND } from '../../../common/constants/time';
 import { ApiError } from '../../../common/http/api-error';
 import { POLICY } from '../../../config/policy';
 import { toDate } from '../../../db/db';
+import { wavDurationMs } from '../domain/audio-duration';
 import { bandedSyllables, pronunciationBand } from '../domain/pronunciation-bands';
 import { SpeechProvider } from '../providers/speech.provider';
 import { SpeechRepository } from '../repositories/speech.repository';
-import { EntitlementService } from '../../entitlement/services/entitlement.service';
+import { SpeechQuotaService } from './speech-quota.service';
 
 interface AudioUpload {
   buffer: Buffer;
@@ -20,7 +21,7 @@ export class SpeechService {
   constructor(
     private readonly repository: SpeechRepository,
     private readonly provider: SpeechProvider,
-    private readonly entitlements: EntitlementService,
+    private readonly quota: SpeechQuotaService,
     private readonly clock: Clock,
   ) {}
 
@@ -40,14 +41,15 @@ export class SpeechService {
 
     const { referenceText, referenceLocale } = task.serverEvaluation;
     if (!referenceText || !referenceLocale) throw new ApiError('TASK_DATA_INVALID', 'Recording has no reference');
-    // Free learners are scored on the device; only Premium pays for the provider.
-    await this.entitlements.assertPremium(userId);
+    await this.quota.assertAvailable(userId, now);
 
     // Audio stays in memory only and is dropped after this call; never inside a DB transaction.
     const result = await this.provider.assess({ audio: audio.buffer, contentType: audio.mimetype, referenceText, locale: referenceLocale });
 
     const valid = result.validity === VALIDITY.VALID;
     const passed = valid ? (result.accuracyScore ?? 0) >= POLICY.speech.passAccuracy : null;
+    const audioMs = wavDurationMs(audio.buffer) ?? result.audioMs ?? 0;
+    const seconds = Math.max(Math.ceil(audioMs / MS_PER_SECOND), POLICY.speech.minBilledSeconds);
     const receiptId = await this.repository.insertReceipt({
       sessionId,
       taskId,
@@ -57,7 +59,7 @@ export class SpeechService {
       providerMeta: result.meta,
       assessedAt: now,
       expiresAt: addHours(now, POLICY.speech.receiptTtlHours),
-    });
+    }, { userId, seconds });
     // Display only: band and syllables are not stored, the commit reads `passed` from the receipt.
     const score = valid ? result.accuracyScore : null;
     return {

@@ -57,6 +57,7 @@ import { PlannerService } from './modules/session-planner/services/planner.servi
 import { SessionPlannerController } from './modules/session-planner/controllers/session-planner.controller';
 import { SpeechController } from './modules/speech/controllers/speech.controller';
 import { AzureRestSpeechProvider, SpeechProvider } from './modules/speech/providers/speech.provider';
+import { SpeechQuotaService } from './modules/speech/services/speech-quota.service';
 import { SpeechService } from './modules/speech/services/speech.service';
 import { CheckpointController } from './modules/checkpoint/controllers/checkpoint.controller';
 import { CheckpointService } from './modules/checkpoint/services/checkpoint.service';
@@ -116,7 +117,7 @@ import { PlayStoreService } from './modules/entitlement/services/playstore.servi
     { provide: GooglePlayClient, useClass: GooglePlayApiClient },
     { provide: PubSubPushVerifier, useClass: GooglePubSubPushVerifier },
     AuthProvider, AuthService, IdentityService, PlacementRepository, PlacementService, AccountDeletionService, ProgressService, PlannerRepository, PlannerService, CommitService,
-    SpeechService, CheckpointService, JourneyService, ChallengeMapService, ChallengeRunService, ChallengeRepository, MaintenanceService, AdminService, PublicationService,
+    SpeechService, SpeechQuotaService, CheckpointService, JourneyService, ChallengeMapService, ChallengeRunService, ChallengeRepository, MaintenanceService, AdminService, PublicationService,
     AdminRepository, PublicationRepository, AdminWordsRepository, AdminPracticeItemsRepository, AdminCatalogRepository, AdminUsersRepository,
     AdminWordsService, AdminPracticeItemsService, AdminCatalogService, AdminUsersService,
     CommitRepository, ProgressRepository, IdentityRepository, AccountDeletionRepository, CheckpointRepository, JourneyRepository, MaintenanceRepository, CatalogRepository,
