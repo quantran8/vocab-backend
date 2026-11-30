@@ -6,7 +6,7 @@ import { MeaningOverride } from '../../practice-resolver/meaning-override';
 import { MeaningSnapshot } from '../../practice-resolver/task.types';
 import { needPracticeWordsSql, weakMeaningsSql, weakSince } from '../../review-load/repositories/weak-scope.sql';
 import {
-  backlogSql, knownWordSql, pendingCustomSql, pendingCustomWordsSql, remainingExpansionsSql, remainingNewSql, remainingNewWordsSql, scopeMembershipSql, unlearnedSql,
+  backlogSql, knownWordSql, pendingCustomSql, pendingCustomWordsSql, remainingExpansionsSql, remainingNewSql, remainingNewWordsSql, scopeMembershipSql, tierRankSql, unlearnedSql,
 } from '../../review-load/repositories/review-scope.sql';
 
 export type LearnHomeRow = {
@@ -191,7 +191,7 @@ export class ProgressRepository {
         LEFT JOIN user_speaking_progress sp ON sp.user_id = s.user_id AND sp.pronunciation_id = ${defaultPronunciationSql}
         WHERE wt.word_id = ${wordId}::uuid AND (a.recalled_at IS NULL OR ump.user_id IS NOT NULL)
           AND (m.owner_user_id IS NULL OR m.owner_user_id = s.user_id)
-        ORDER BY m.id`);
+        ORDER BY ${tierRankSql(sql`m.sense_tier`)}, m.id`);
     return rows;
   }
 }
