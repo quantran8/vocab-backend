@@ -5,7 +5,7 @@ Flow từ đăng nhập đến hoàn thành một session practice, và chi ti�
 Quy ước chung:
 
 - Base path `/v1`. Body và response là JSON, camelCase. Id là UUID v7 dạng string, **trừ** `option/tile/pair id` bên trong task là số nguyên.
-- Mọi route yêu cầu `Authorization: Bearer <accessToken>` trừ `/v1/auth/*`.
+- Mọi route yêu cầu `Authorization: Bearer <accessToken>` trừ `/v1/auth/*` và `/v1/public/*` (§3.1).
 - Không gửi `userId` ở bất kỳ đâu. Backend lấy user từ token. User được tạo tự động ở request đầu tiên có token hợp lệ.
 - Thời gian trả về là ISO 8601 UTC.
 - Swagger: `/docs`.
@@ -13,12 +13,16 @@ Quy ước chung:
 ## 1. Tổng quan flow
 
 ```
-signup / login / google ──► token
+Onboarding trước khi đăng ký (§3.1), chưa có token:
+        GET /public/placement-test + POST /public/placement-test/score → GET /public/catalog/collections
+        │      (lưu lựa chọn trên máy)
+        ▼
+signup / login / google / apple ──► token
         │
         ▼
-GET /me ──► (chưa có level/scope?) ──► onboarding:
-        │      PUT /me/levels hoặc bài test (GET + POST /me/placement-test)
-        │      → GET /catalog/collections → PUT /me/scope (+ PUT /me/settings)
+GET /me ──► (chưa có level/scope?) ──► gửi lựa chọn đã lưu:
+        │      PUT /me/levels → PUT /me/scope → PUT /me/settings
+        │      (đã có scope: tài khoản cũ, bỏ lựa chọn trên máy)
         ▼
 GET /me/learn-home ──► chọn mode
         │
@@ -64,6 +68,7 @@ Backend proxy sang Supabase Auth. Mọi route đều public.
 - **Lưu token:** Keychain. Refresh token dùng một lần, mỗi lần refresh nhận cặp token mới và phải thay cả hai.
 - **Refresh:** gọi khi `expiresIn` sắp hết, hoặc khi bất kỳ request nào nhận `401 UNAUTHORIZED`: refresh một lần rồi retry request gốc một lần. Nếu refresh cũng `401` thì đăng xuất.
 - Lỗi: `401 UNAUTHORIZED` (sai thông tin/token hỏng), `409 EMAIL_ALREADY_REGISTERED`, `400 VALIDATION_FAILED`, `503 AUTH_PROVIDER_UNAVAILABLE` (retryable).
+- **Giới hạn tần suất:** `signup`, `login`, `google`, `apple`, `recover`, `recover/verify` dùng chung tối đa 20 request mỗi phút cho mỗi IP. Vượt thì `429 RATE_LIMITED`, kèm header `Retry-After` và `details.retryAfterSeconds`: báo user thử lại sau, không tự retry. `refresh` và `apple/callback` không bị giới hạn.
 
 ### Xoá tài khoản
 
@@ -139,6 +144,25 @@ Response `200 {proficiencyLevel, correctCount, totalCount}`. Level được lưu
 - Một level đạt khi đúng từ 60% số câu. Kết quả là level cao nhất mà nó và mọi level dưới nó đều đạt; không đạt level nào thì là `A1`.
 - User vẫn đổi được kết quả bằng `PUT /v1/me/levels`, và làm lại test được. Bài test không tạo tiến độ học hay tiến độ phát âm.
 - `400 VALIDATION_FAILED`: trùng `questionId`, hoặc không có câu nào hợp lệ.
+
+### 3.1 Onboarding trước khi đăng ký
+
+App chạy onboarding (level, bài test, collection, topic, lịch học) **trước** màn đăng ký và lưu lựa chọn trên máy. Ba route dưới đây không cần token, không tạo user và không ghi gì:
+
+| Endpoint | Giống | Khác |
+|---|---|---|
+| `GET /v1/public/placement-test?explanationLocale=` | `GET /v1/me/placement-test` | Locale lấy từ query (mặc định `vi-VN`; locale không hỗ trợ: `400`) thay vì settings |
+| `POST /v1/public/placement-test/score` | `POST /v1/me/placement-test`, cùng body và response | **Không lưu level.** Sau khi đăng nhập, app gửi `proficiencyLevel` bằng `PUT /v1/me/levels` |
+| `GET /v1/public/catalog/collections?locale=` | `GET /v1/catalog/collections` | Không có `learnedMeanings`/`totalMeanings`. Locale lấy từ query, locale không hỗ trợ thì dùng `vi-VN` (giống user đã đăng nhập). Thêm `freeLimits: {maxTopics}` (null khi không giới hạn) để bộ chọn topic chặn đúng như `plan.limits.maxTopics` |
+
+Sau khi có token (đăng ký, đăng nhập, Google, Apple):
+
+1. `GET /v1/me`. Nếu `scope` khác null thì đây là tài khoản đã onboard: bỏ lựa chọn trên máy, vào Home.
+2. Ngược lại gửi theo thứ tự `PUT /v1/me/levels` → `PUT /v1/me/scope` → `PUT /v1/me/settings`, rồi xoá lựa chọn trên máy. `PUT /v1/me/scope` vẫn có thể trả `403 FREE_TOPIC_LIMIT` (giới hạn đổi giữa lúc chọn và lúc gửi): đưa user về bước chọn topic.
+3. Đăng ký cần xác nhận email (`confirmationRequired: true`): giữ lựa chọn trên máy đến lần đăng nhập sau.
+
+- Cả ba route dùng chung tối đa 60 request mỗi phút cho mỗi IP; vượt thì `429 RATE_LIMITED` như §2.
+- Các route `/v1/me/placement-test` vẫn giữ cho việc làm lại bài test trong Hồ sơ và cho app chưa cập nhật.
 
 ## 4. Màn hình Home và tiến độ
 
@@ -519,6 +543,7 @@ Mọi lỗi có dạng `{code, message, retryable, requestId}`, một số lỗi
 | 403 | `SESSION_NOT_OWNED` | Session không phải của user. Bỏ session |
 | 404 | `NOT_FOUND` | Không có dữ liệu (ví dụ không có checkpoint challenge) |
 | 409 | `EMAIL_ALREADY_REGISTERED` | Gợi ý đăng nhập |
+| 429 | `RATE_LIMITED` | Quá nhiều request từ một IP (§2, §3.1). Báo user thử lại sau `details.retryAfterSeconds` giây |
 | 409 | `SESSION_PAYLOAD_CONFLICT` | Session đã commit với dữ liệu khác. Gọi `commit-status`, đồng bộ trạng thái |
 | 409 | `SESSION_STALE` | Session đã commit, hoặc một Meaning đã được học ở session khác. Bỏ session, plan lại |
 | 410 | `SESSION_EXPIRED` | Quá 72 giờ. Bỏ session, plan lại |

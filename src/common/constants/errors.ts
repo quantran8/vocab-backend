@@ -62,6 +62,7 @@ export const ERROR = {
   REPORT_CONTEXT_UNAVAILABLE: { status: 404, retryable: false },
   REPORT_IDEMPOTENCY_CONFLICT: { status: 409, retryable: false },
   REPORT_TARGET_OVERRIDDEN: { status: 422, retryable: false },
+  RATE_LIMITED: { status: 429, retryable: false },
   INTERNAL_ERROR: { status: 500, retryable: true },
 } as const;
 export type ErrorCode = keyof typeof ERROR;
