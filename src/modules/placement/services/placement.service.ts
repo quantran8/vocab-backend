@@ -18,10 +18,14 @@ export class PlacementService {
     private readonly identity: IdentityRepository,
   ) {}
 
-  // Empty when there is too little content; the client falls back to self-select.
   async getTest(userId: string) {
     const locale = await this.repository.explanationLocale(userId);
     if (!locale) throw new ApiError('NOT_FOUND', 'Settings not found');
+    return this.questions(locale);
+  }
+
+  // Empty when there is too little content; the client falls back to self-select.
+  async questions(locale: string) {
     const [candidates, pool] = await Promise.all([
       this.repository.candidates(locale, questionsPerLevel),
       this.planner.distractorPool(locale, POLICY.session.distractorPoolSize),
@@ -30,7 +34,13 @@ export class PlacementService {
   }
 
   // Sets the level only: no learnedAt, review history or speaking progress (spec §2.7).
-  async submit(userId: string, { answers }: PlacementSubmit) {
+  async submit(userId: string, body: PlacementSubmit) {
+    const result = await this.score(body);
+    await this.identity.updateProficiency(userId, result.proficiencyLevel);
+    return result;
+  }
+
+  async score({ answers }: PlacementSubmit) {
     const keys = await this.repository.questionKeys(answers.map((a) => a.questionId));
     const byMeaning = new Map(keys.map((k) => [k.meaningId, k]));
     const scored = answers.flatMap(({ questionId, optionId }) => {
@@ -40,7 +50,6 @@ export class PlacementService {
     if (scored.length === 0) throw new ApiError('VALIDATION_FAILED', 'No known questions in answers');
 
     const proficiencyLevel = estimateLevel(scored);
-    await this.identity.updateProficiency(userId, proficiencyLevel);
     return { proficiencyLevel, correctCount: scored.filter((a) => a.correct).length, totalCount: scored.length };
   }
 }

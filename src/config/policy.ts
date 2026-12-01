@@ -168,6 +168,11 @@ export const POLICY = {
   },
   // A level passes at this ratio; the result is the highest level with every level below it passed too.
   placement: { questionsPerLevel: 3, minCorrectRatio: 0.6 },
+  // Per client IP. Generous because carrier NAT puts many learners behind one address.
+  rateLimit: {
+    public: { max: 60, windowSeconds: 60 },
+    auth: { max: 20, windowSeconds: 60 },
+  },
   // Ranking & Tier v1.2 [TRIAL]: none of these is approved for launch. Bump a version when its values change.
   lp: {
     version: 'lp_effort_trial_v1',

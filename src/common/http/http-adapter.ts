@@ -6,6 +6,9 @@ export const REQUEST_ID_HEADER = 'x-request-id';
 
 const JSON_BODY_LIMIT_BYTES = 1024 * 1024;
 const APPLE_FORM_FIELDS = ['id_token', 'state', 'error'];
+// Caddy is the one proxy in front (deploy/vocab.caddy) and overwrites X-Forwarded-For, so request.ip is the client.
+const DEFAULT_TRUSTED_PROXY_HOPS = 1;
+const trustedProxyHops = Number(process.env.TRUST_PROXY_HOPS ?? DEFAULT_TRUSTED_PROXY_HOPS);
 
 const logger = new Logger('HTTP');
 
@@ -33,6 +36,8 @@ export function createHttpAdapter() {
     bodyLimit: JSON_BODY_LIMIT_BYTES,
     genReqId: () => randomUUID(),
     routerOptions: { ignoreTrailingSlash: true },
+    // Same as Fastify's numeric form, which the adapter's option type leaves out.
+    trustProxy: (_address: string, hop: number) => hop < trustedProxyHops,
   });
   // Sign in with Apple's web flow posts its result as a form (`response_mode=form_post`, see AuthController), the
   // only form the API takes. Keep just the fields the app needs, before the body is logged: Apple's `user` JSON
