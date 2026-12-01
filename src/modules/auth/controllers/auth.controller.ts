@@ -2,6 +2,8 @@ import { Body, Controller, HttpCode, Post, Res } from '@nestjs/common';
 import type { FastifyReply } from 'fastify';
 import { z } from 'zod';
 import { Public } from '../../../common/auth/auth.decorators';
+import { RATE_LIMIT_BUCKET } from '../../../common/constants/domain';
+import { RateLimit } from '../../../common/http/rate-limit';
 import { ZodPipe } from '../../../common/http/zod.pipe';
 import { AppConfig } from '../../../config/app-config';
 import { appleCallbackSchema, credentialsSchema, idTokenSchema, loginSchema, recoverSchema, recoverVerifySchema, refreshSchema } from '../dto/auth.schemas';
@@ -10,6 +12,7 @@ import { AuthService } from '../services/auth.service';
 // The app's callback scheme (AppleSignInCallbackActivity on Android).
 const APPLE_ANDROID_SCHEME = 'syll-apple';
 
+// Refresh and the Apple callback carry no guessable secret and every signed-in app calls refresh, so they are not limited.
 @Public()
 @Controller('v1/auth')
 export class AuthController {
@@ -18,23 +21,27 @@ export class AuthController {
     private readonly config: AppConfig,
   ) {}
 
+  @RateLimit(RATE_LIMIT_BUCKET.AUTH)
   @Post('signup')
   signup(@Body(new ZodPipe(credentialsSchema, 'VALIDATION_FAILED')) body: z.infer<typeof credentialsSchema>) {
     return this.auth.signup(body);
   }
 
+  @RateLimit(RATE_LIMIT_BUCKET.AUTH)
   @Post('login')
   @HttpCode(200)
   login(@Body(new ZodPipe(loginSchema, 'VALIDATION_FAILED')) body: z.infer<typeof loginSchema>) {
     return this.auth.login(body);
   }
 
+  @RateLimit(RATE_LIMIT_BUCKET.AUTH)
   @Post('google')
   @HttpCode(200)
   google(@Body(new ZodPipe(idTokenSchema, 'VALIDATION_FAILED')) body: z.infer<typeof idTokenSchema>) {
     return this.auth.google(body);
   }
 
+  @RateLimit(RATE_LIMIT_BUCKET.AUTH)
   @Post('apple')
   @HttpCode(200)
   apple(@Body(new ZodPipe(idTokenSchema, 'VALIDATION_FAILED')) body: z.infer<typeof idTokenSchema>) {
@@ -52,12 +59,14 @@ export class AuthController {
   }
 
   // Sends Supabase's reset-password email with a code for `recover/verify`.
+  @RateLimit(RATE_LIMIT_BUCKET.AUTH)
   @Post('recover')
   @HttpCode(200)
   recover(@Body(new ZodPipe(recoverSchema, 'VALIDATION_FAILED')) body: z.infer<typeof recoverSchema>) {
     return this.auth.recover(body);
   }
 
+  @RateLimit(RATE_LIMIT_BUCKET.AUTH)
   @Post('recover/verify')
   @HttpCode(200)
   recoverVerify(@Body(new ZodPipe(recoverVerifySchema, 'VALIDATION_FAILED')) body: z.infer<typeof recoverVerifySchema>) {

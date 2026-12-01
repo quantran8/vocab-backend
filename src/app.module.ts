@@ -4,6 +4,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { SupabaseJwtGuard } from './common/auth/supabase-jwt.guard';
 import { UserIdCache } from './common/auth/user-id-cache';
 import { ApiExceptionFilter } from './common/http/api-exception.filter';
+import { RateLimiter, RateLimitGuard } from './common/http/rate-limit';
 import { DbModule } from './db/db.module';
 import { AdminController } from './modules/admin/controllers/admin.controller';
 import { AdminCatalogController, AdminPracticeItemsController, AdminUsersController, AdminWordsController } from './modules/admin/controllers/admin-content.controller';
@@ -22,7 +23,7 @@ import { AdminUsersRepository } from './modules/admin/repositories/admin-users.r
 import { AuthController } from './modules/auth/controllers/auth.controller';
 import { AuthProvider } from './modules/auth/providers/auth.provider';
 import { AuthService } from './modules/auth/services/auth.service';
-import { CatalogController } from './modules/catalog/controllers/catalog.controller';
+import { CatalogController, PublicCatalogController } from './modules/catalog/controllers/catalog.controller';
 import { AnthropicLexicalProvider } from './modules/custom-words/providers/anthropic-lexical.provider';
 import { AudioStorage, R2AudioStorage } from './modules/custom-words/providers/audio-storage';
 import { CustomWordsController } from './modules/custom-words/controllers/custom-words.controller';
@@ -49,7 +50,7 @@ import { ProgressController } from './modules/progress/controllers/progress.cont
 import { ProgressService } from './modules/progress/services/progress.service';
 import { CommitService } from './modules/session-commit/services/commit.service';
 import { SessionCommitController } from './modules/session-commit/controllers/session-commit.controller';
-import { PlacementController } from './modules/placement/controllers/placement.controller';
+import { PlacementController, PublicPlacementController } from './modules/placement/controllers/placement.controller';
 import { PlacementRepository } from './modules/placement/repositories/placement.repository';
 import { PlacementService } from './modules/placement/services/placement.service';
 import { PlannerRepository } from './modules/session-planner/repositories/planner.repository';
@@ -100,14 +101,16 @@ import { PlayStoreService } from './modules/entitlement/services/playstore.servi
 @Module({
   imports: [DbModule, ScheduleModule.forRoot()],
   controllers: [
-    AuthController, IdentityController, PlacementController, CatalogController, ProgressController, SessionPlannerController,
+    AuthController, IdentityController, PlacementController, PublicPlacementController, CatalogController, PublicCatalogController, ProgressController, SessionPlannerController,
     SessionCommitController, SpeechController, CheckpointController, JourneyController, LearningHistoryController, ContentReportController, AdminContentReportController, ChallengeController, ReviewLoadController, CustomWordsController, AdminController,
     AdminWordsController, AdminPracticeItemsController, AdminCatalogController, AdminUsersController, AdminRankingController, AdminAudioController,
     MeRankingController, RankingController, HealthController, MeEntitlementController, AppStoreNotificationsController, PlayStoreNotificationsController,
     AdminRedeemCodesController,
   ],
   providers: [
-    UserIdCache, UserProvisioningRepository, SpeechRepository,
+    UserIdCache, UserProvisioningRepository, SpeechRepository, RateLimiter,
+    // Runs first, so a refused request never reaches token checks.
+    { provide: APP_GUARD, useClass: RateLimitGuard },
     { provide: APP_GUARD, useClass: SupabaseJwtGuard },
     { provide: APP_FILTER, useClass: ApiExceptionFilter },
     { provide: SpeechProvider, useClass: AzureRestSpeechProvider },

@@ -63,6 +63,11 @@ describe('freemium', () => {
     });
   });
 
+  it('tells onboarding before sign-up the free topic cap', async () => {
+    const { body } = await h.http().get('/v1/public/catalog/collections').expect(200);
+    expect(body.freeLimits).toEqual({ maxTopics: 2 });
+  });
+
   it('refuses more topics than the free plan allows', async () => {
     const [a] = await onboard();
     const extra = await h.db.insert(topics).values(['b', 'c'].map((slug) => ({ collectionId: a.collectionId, slug, title: slug, status: CONTENT_STATUS.PUBLISHED })))

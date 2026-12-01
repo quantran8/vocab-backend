@@ -1,4 +1,5 @@
 import { UserIdCache } from '../../src/common/auth/user-id-cache';
+import { RateLimiter } from '../../src/common/http/rate-limit';
 import { randomUUID } from 'node:crypto';
 import { createServer, Server } from 'node:http';
 import { AddressInfo } from 'node:net';
@@ -320,6 +321,7 @@ export async function createHarness(): Promise<Harness> {
       clock.current = START;
       authUsers.length = 0;
       app.get(UserIdCache).clear();
+      app.get(RateLimiter).clear();
       Object.assign(lexical, { generated: [], translated: [], duplicateOf: null, ipa: undefined, error: undefined });
       lexical.lemmas.clear();
       lexical.invalid.clear();
