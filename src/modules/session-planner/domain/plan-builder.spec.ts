@@ -143,6 +143,19 @@ describe('New learning kinds', () => {
     ...input,
   });
 
+  it('finishes every new word before the first expansion card, whatever the order of the targets', () => {
+    for (let seed = 1; seed < 20; seed += 1) {
+      let state = seed;
+      const rng = () => ((state = (state * 16807) % 2147483647) / 2147483647);
+      const steps = learn({
+        newTargets: [snapshot('gather'), snapshot('borrow'), snapshot('choose')],
+        expansions: new Map([['m-gather', ['tụ tập']]]), knownCheck: true, rng,
+      });
+      const kinds = steps.map((s) => s.newItemKind);
+      expect(kinds.lastIndexOf(NEW_ITEM_KIND.NEW_WORD)).toBeLessThan(kinds.indexOf(NEW_ITEM_KIND.EXPANSION));
+    }
+  });
+
   it('tags each learn step and its tasks, and shows an expansion what the learner already knows', () => {
     const steps = learn({ newTargets: [snapshot('borrow'), snapshot('gather')], expansions: new Map([['m-gather', ['tụ tập']]]), knownCheck: true });
     const learns = steps.filter((s): s is PlannedLearn => s.kind === 'learn');
