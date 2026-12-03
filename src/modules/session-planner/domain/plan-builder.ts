@@ -258,30 +258,34 @@ export function buildPlan(input: PlanInput): PlannedStep[] {
   for (const task of speaking ? withRecordings(review, input) : review) addTask(task, PHASE_BY_MODE[input.mode]);
 
   const learnable = input.newTargets.filter((target) => canLearn(target, input));
-  const learnSteps = new Map<number, PlannedLearn>();
-  for (const slot of planNewMeanings(learnable.length, input.rng, speaking)) {
-    const target = learnable[slot.meaningIndex];
-    const known = input.expansions?.get(target.meaningId);
-    const newItemKind = known ? NEW_ITEM_KIND.EXPANSION : NEW_ITEM_KIND.NEW_WORD;
-    if (slot.kind === 'learn') {
-      // Placed right before the card, so nothing has shown the answer yet.
-      const check = input.knownCheck ? buildTypingRecall(target, input.ctx) : null;
-      const knownCheckTaskId = check ? addTask(check, TASK_PHASE.KNOWN_CHECK, newItemKind).id : undefined;
-      const learn: PlannedLearn = {
-        kind: 'learn', id: newId(), ordinal: steps.length, meaningId: target.meaningId, newItemKind,
-        card: { ...buildCard(target, input.ctx), newItemKind, ...(known && { knownMeanings: known }) }, firstRecallTaskId: '',
-        ...(knownCheckTaskId && { knownCheckTaskId }),
-      };
-      steps.push(learn);
-      learnSteps.set(slot.meaningIndex, learn);
-      continue;
-    }
-    const built = buildNewSlot(slot, target, input);
-    if (!built) continue;
-    const planned = addTask(built, TASK_PHASE.NEW_PRACTICE, newItemKind);
-    if (slot.isFirstRecall) {
-      planned.task.serverEvaluation.isFirstRecall = true;
-      learnSteps.get(slot.meaningIndex)!.firstRecallTaskId = planned.id;
+  // Batched apart, so the app can open each part with its own screen (docs/FRONTEND_FLOW.md 5.2).
+  const isExpansion = (target: MeaningSnapshot) => input.expansions?.has(target.meaningId) ?? false;
+  for (const targets of [learnable.filter((t) => !isExpansion(t)), learnable.filter(isExpansion)]) {
+    const learnSteps = new Map<number, PlannedLearn>();
+    for (const slot of planNewMeanings(targets.length, input.rng, speaking)) {
+      const target = targets[slot.meaningIndex];
+      const known = input.expansions?.get(target.meaningId);
+      const newItemKind = known ? NEW_ITEM_KIND.EXPANSION : NEW_ITEM_KIND.NEW_WORD;
+      if (slot.kind === 'learn') {
+        // Placed right before the card, so nothing has shown the answer yet.
+        const check = input.knownCheck ? buildTypingRecall(target, input.ctx) : null;
+        const knownCheckTaskId = check ? addTask(check, TASK_PHASE.KNOWN_CHECK, newItemKind).id : undefined;
+        const learn: PlannedLearn = {
+          kind: 'learn', id: newId(), ordinal: steps.length, meaningId: target.meaningId, newItemKind,
+          card: { ...buildCard(target, input.ctx), newItemKind, ...(known && { knownMeanings: known }) }, firstRecallTaskId: '',
+          ...(knownCheckTaskId && { knownCheckTaskId }),
+        };
+        steps.push(learn);
+        learnSteps.set(slot.meaningIndex, learn);
+        continue;
+      }
+      const built = buildNewSlot(slot, target, input);
+      if (!built) continue;
+      const planned = addTask(built, TASK_PHASE.NEW_PRACTICE, newItemKind);
+      if (slot.isFirstRecall) {
+        planned.task.serverEvaluation.isFirstRecall = true;
+        learnSteps.get(slot.meaningIndex)!.firstRecallTaskId = planned.id;
+      }
     }
   }
   if (input.knownCheck) markSkippable(steps, learnable);

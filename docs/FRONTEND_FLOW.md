@@ -265,13 +265,13 @@ Response:
 
 Hiển thị thẻ, người dùng bấm tiếp tục. Chỉ cần ghi nhớ `id` để đưa vào `learnStepsCompleted` khi commit. `ipa` và `audio` có thể vắng.
 
-`newItemKind` (ở step và trong `card`) cho biết loại item học mới: `new_word` là nghĩa đầu tiên của một từ user chưa biết (nhãn *Từ mới*); `expansion` là một nghĩa chưa học của từ user đã biết (nhãn *Mở rộng*, hiện dòng "bạn đã biết: {knownMeanings}"). Hai loại học y hệt nhau (cùng bài, cùng luật commit, cùng "Tôi biết từ này"); dòng "bạn đã biết" chỉ là ngữ cảnh, không phải một lần ôn. Plan cũ không có `newItemKind`: coi là `new_word`.
+`newItemKind` (ở step và trong `card`) cho biết loại item học mới: `new_word` là nghĩa đầu tiên của một từ user chưa biết (nhãn *Từ mới*); `expansion` là một nghĩa chưa học của từ user đã biết (nhãn *Nghĩa mới của từ đã biết*). Hai loại học y hệt nhau (cùng bài, cùng luật commit, cùng "Tôi biết từ này"). `card.knownMeanings` chỉ là ngữ cảnh, app iOS không hiện. Plan cũ không có `newItemKind`: coi là `new_word`.
 
 `wordId` dùng để gọi `GET /v1/words/{wordId}` khi cần hiện các nghĩa khác của từ (chỉ để tham khảo, không thuộc session); `meaningId` là nghĩa của thẻ này, dùng để loại nó ra khỏi danh sách đó. Plan tạo trước khi có hai field này thì không có chúng.
 
 ### 5.2 Thứ tự từ mới (mode daily)
 
-Từ mới được chia thành nhóm 2-3 Meaning (tối đa `introBatchSize` = 3). Mỗi nhóm gồm các `learn` card liên tiếp, rồi mới đến 5 vòng practice, **xen kẽ** giữa các Meaning trong nhóm; nhóm sau bắt đầu khi nhóm trước xong:
+Từ mới được chia thành nhóm 2-3 Meaning (tối đa `introBatchSize` = 3). Mỗi nhóm gồm các `learn` card liên tiếp, rồi mới đến 5 vòng practice, **xen kẽ** giữa các Meaning trong nhóm; nhóm sau bắt đầu khi nhóm trước xong. Từ mới (`new_word`) và nghĩa mới (`expansion`) không bao giờ chung nhóm: xong hết bài của từ mới mới đến `learn` card đầu tiên của nghĩa mới, để app mở mỗi phần bằng một màn riêng:
 
 1. `select/gloss` (sau khi cả nhóm đã có `learn` card)
 2. `select/reverseGloss`
