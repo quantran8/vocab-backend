@@ -69,4 +69,4 @@ dùng chung cho `check` và `ingest`.
 
 - IPA UK (Britfone) mới có trong lexicon, chưa nạp: cần chuẩn hoá ký hiệu (ɹ, ɛ, vị trí dấu trọng âm) và app chưa chọn giọng.
 - Audio: bạn tự sinh; pipeline không ghi `audio_asset_key`.
-- Item curated (`cloze_select`…): đợt 1.5, dùng `confusables` và ví dụ có sẵn (`docs/content-sources.md` §6).
+- Item curated (`cloze_select`, `meaning_clash`): đợt 1.5, từ câu luyện tập riêng, không dùng lại câu ví dụ (`docs/content-sources.md` §6).

@@ -56,7 +56,7 @@ mới không phải nhập lại và để code có dữ liệu kiểm tra đầ
 | `meaning_localizations` | AI | |
 | `pronunciations.ipa` | Data | CMUdict (đổi sang IPA). AI chỉ chọn cách đọc nào trong CMUdict ứng với nghĩa nào ở từ đồng tự (*read*, *lead*) |
 | `pronunciations.audio_asset_key` | TTS | |
-| `meaning_examples.source_text` | AI | Đúng nghĩa, đúng level, theo spec câu ví dụ (§6) |
+| `meaning_examples.source_text` | AI | Đúng nghĩa, đúng level; không dùng lại làm bài tập (§6) |
 | `meaning_examples.target_locator` | Code | Tìm vị trí từ đích trong câu, kể cả dạng chia. Không lấy offset do AI trả |
 | `example_localizations` | AI | |
 | `collections` | Data | §4 |
@@ -92,24 +92,41 @@ Bản ghi không qua kiểm tra giữ ở `editorial_state = draft` để ngư�
 
 ## 6. Curated template
 
-Template curated (`cloze_select`, `surgery`, `select` biến thể `meaning_clash`/`phonetic_choice`/`stress_choice`)
-**làm sau** nội dung đợt 1:
+App vẫn chạy đủ với template generated; curated chỉ xuất hiện khi có item đã duyệt (`DECISIONS.md`, "Generated vs curated").
+Vì vậy curated **làm sau** nội dung đợt 1. `practice_item_targets` trỏ tới meaning, nên soạn khi nghĩa còn đổi sẽ phải tạo
+bản thay thế (`supersedes_item_id`).
 
-- App vẫn chạy đủ với template generated; curated chỉ xuất hiện khi có item đã duyệt (`DECISIONS.md`, "Generated vs curated").
-- Curated không quyết định độ nhớ: `cloze_select` có trọng số 0.4, `surgery` là `weak_template`.
-- `practice_item_targets` trỏ tới meaning. Soạn khi nghĩa còn đổi sẽ phải tạo bản thay thế (`supersedes_item_id`).
+**Pipeline sinh hai loại**, dùng chung một stage sinh câu luyện tập:
 
-Ba việc phải làm ngay trong đợt 1 để khỏi làm lại:
+| Loại | Trọng số FSRS | AI sinh | Code ghép khi `load` |
+|---|---|---|---|
+| `cloze_select` / `single_blank` | 0.4 | Câu + 3 từ nhiễu | Tách câu quanh chỗ trống |
+| `select` / `meaning_clash` | 0.3 | Câu | Vị trí từ cần đánh dấu; đáp án nhiễu là bản dịch các nghĩa khác của cùng từ, thiếu thì bù bằng nghĩa của từ khác |
 
-1. **Spec câu ví dụ:** ngữ cảnh đủ để **chỉ** từ đích điền vừa, có `context_cefr_level`. Khi đó `meaning_examples` dùng lại được làm nguồn `cloze_select`.
-2. **Giữ trọng âm** (dấu 0/1/2 của CMUdict, Britfone) trong kho tra cứu, cho `phonetic_choice`/`stress_choice`.
-3. **Tính sẵn cặp từ dễ nhầm** trong kho tra cứu (khoảng cách chỉnh sửa, đồng âm theo CMUdict, synset gần nhau), cho `meaning_clash`/`surgery`.
+**Không sinh cho session học:** `surgery`, `phonetic_choice`, `stress_choice`. Chúng không hỏi nghĩa nên không có trọng số
+FSRS. Giữ template để dùng cho game sau này (kiểu Match Madness); khi làm game mới sinh dữ liệu.
+
+**Câu luyện tập:**
+
+- 2–3 câu mỗi nghĩa, **tách khỏi `meaning_examples`**. Thẻ học và word detail hiện mọi câu ví dụ, nên dùng lại thì người học
+  nhận ra câu quen thay vì hiểu từ. Câu luyện tập chỉ nằm trong `practice_items`.
+- Khác hẳn câu ví dụ: đổi tình huống và từ đi kèm, không chỉ thay tên hay chủ ngữ.
+- Đủ rõ: `cloze_select` chỉ một đáp án điền vừa, `meaning_clash` chỉ hợp một nghĩa. Một lượt AI khác soát lại. Nghĩa không viết
+  được câu đạt yêu cầu (hay gặp ở từ chức năng: and, of) thì bỏ qua.
+- Mỗi câu chỉ dùng cho một loại bài, để bài này không lộ đáp án bài kia.
+- Có `context_cefr_level`; planner chỉ phát item có level không cao hơn trình độ người học.
+- Không dịch câu: cloze không cần gợi ý, còn bản dịch làm lộ đáp án `meaning_clash`. Item vẫn cần một bản ghi
+  `practice_item_localizations` đã duyệt cho mỗi locale trong `APP_LOCALES`.
+- Sửa bản dịch của một nghĩa thì phải tạo bản thay thế cho mọi item `meaning_clash` dùng nghĩa đó, kể cả làm đáp án nhiễu.
+
+Kho tra cứu giữ sẵn trọng âm (dấu 0/1/2 của CMUdict, Britfone) và cặp từ dễ nhầm (`confusables`): cặp từ dễ nhầm để gợi ý
+từ nhiễu cho cloze, cả hai để dành cho game.
 
 Thứ tự:
 
 1. Đợt 1: kho tra cứu → Essential với template generated → chạy thử ở một thị trường.
-2. Đợt 1.5, khi nghĩa của Essential đã publish ổn định: AI sinh item curated từ dữ liệu đã có, người duyệt. Làm `cloze_select` trước (template curated duy nhất có memory signal).
-3. Đợt 2 trở đi: gen nghĩa và item curated trong cùng một đợt cho mỗi collection mới.
+2. Đợt 1.5, khi nghĩa của Essential đã publish ổn định: stage câu luyện tập, người duyệt.
+3. Đợt 2 trở đi: sinh nghĩa và câu luyện tập trong cùng một đợt cho mỗi collection mới.
 
 ## 7. Locale nội dung
 
