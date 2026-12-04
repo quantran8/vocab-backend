@@ -1,11 +1,11 @@
-import { APP_LOCALES, CEFR_LEVELS, CefrLevel, PartOfSpeech } from '../../common/constants/domain';
+import { APP_LOCALES, CEFR_LEVELS, CefrLevel, PartOfSpeech, SenseTier } from '../../common/constants/domain';
 import { EntryReview, GeneratedEntry, GeneratedExample, RankedLemma, TranslatedMeaning, TranslationReview } from '../build.types';
 import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
 import { CLASH_LOCALE, clashingMeaningIds, translationClashes } from './clashes';
 import { headwordForms, leakedForms } from './leaks';
-import { lemmaGroups, popularities } from './rank';
+import { lemmaGroups, senseTiers, tierOrder } from './rank';
 import { isReviewCurrent } from './review';
 import { localizedCatalog, localizedMeaning, SOURCE_LOCALE } from './translate';
 import { isTranslationApproved, isTranslationReviewCurrent } from './translation-review';
@@ -21,7 +21,7 @@ export interface PlannedMeaning {
   pos: PartOfSpeech;
   cefrLevel: CefrLevel;
   coreDefinition: string;
-  popularity: number;
+  senseTier: SenseTier;
   ipaUs: string;
   topic: string;
   examples: GeneratedExample[];
@@ -62,9 +62,9 @@ export function buildLoadPlan(
   const vi = translations.get(CLASH_LOCALE);
   const clashes = vi ? clashingMeaningIds(translationClashes(entries, vi)) : new Set<string>();
   let missingRequiredLocale = 0;
-  const popularity = new Map<string, number>();
+  const tiers = new Map<string, SenseTier>();
   for (const group of lemmaGroups(entries, lexicon)) {
-    for (const [id, value] of popularities(group, ranks.rows.get(group.lemma)) ?? []) popularity.set(id, value);
+    for (const [id, tier] of senseTiers(group, ranks.rows.get(group.lemma)) ?? []) tiers.set(id, tier);
   }
 
   const meanings = entries.flatMap((entry) => entry.meanings.flatMap((m): PlannedMeaning[] => {
@@ -72,7 +72,7 @@ export function buildLoadPlan(
     if (!isReviewCurrent(entry, reviews)) { unreviewed += 1; return []; }
     if (reviews.rows.get(entry.key)!.problems.length > 0) { rejectedByReview += 1; return []; }
     if (clashes.has(m.meaningId)) { clashing += 1; return []; }
-    if (!popularity.has(m.meaningId)) { unranked += 1; return []; }
+    if (!tiers.has(m.meaningId)) { unranked += 1; return []; }
     // A "pick the word for this meaning" question would print its answer.
     const forms = headwordForms(entry.lemma, lexiconByKey.get(entry.key));
     if (leakedForms(m.gloss, forms).length) { headwordLeaks += 1; return []; }
@@ -90,14 +90,14 @@ export function buildLoadPlan(
     if (REQUIRED_LOCALES.some((locale) => !localizations.some((l) => l.locale === locale))) { missingRequiredLocale += 1; return []; }
     return [{
       meaningId: m.meaningId, lemma: entry.lemma, pos: entry.pos, cefrLevel: m.cefrLevel, coreDefinition: m.definition,
-      popularity: popularity.get(m.meaningId)!, ipaUs: m.ipaUs, topic: m.topic, examples: m.examples, localizations,
+      senseTier: tiers.get(m.meaningId)!, ipaUs: m.ipaUs, topic: m.topic, examples: m.examples, localizations,
     }];
   }));
 
   // Easier and more frequent words first inside each topic.
   const rank = (m: PlannedMeaning) => rankOf.get(`${m.lemma}|${m.pos}`) ?? Number.MAX_SAFE_INTEGER;
   const ranked = [...meanings].sort((a, b) =>
-    CEFR_LEVELS.indexOf(a.cefrLevel) - CEFR_LEVELS.indexOf(b.cefrLevel) || rank(a) - rank(b) || b.popularity - a.popularity);
+    CEFR_LEVELS.indexOf(a.cefrLevel) - CEFR_LEVELS.indexOf(b.cefrLevel) || rank(a) - rank(b) || tierOrder(a.senseTier) - tierOrder(b.senseTier));
 
   return {
     collection: { slug: spec.slug, title: spec.title, color: spec.color },

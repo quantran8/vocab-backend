@@ -50,7 +50,7 @@ mới không phải nhập lại và để code có dữ liệu kiểm tra đầ
 | `words.homograph_key` | Không dùng | Từ đồng tự phân biệt bằng IPA theo meaning |
 | `word_types.part_of_speech` | Data | CEFR-J/OVP. Determiner gộp vào pronoun (app không có từ loại determiner). NGSL gộp mọi từ loại nên không dùng để tách từ loại |
 | Danh sách `meanings` | Data làm khung, AI chọn, AI khác review | Synset OEWN → chia như từ điển cho người học (một ý cốt lõi một nghĩa); hai nghĩa của một từ không được trùng bản dịch; tối đa 5 (từ cốt lõi) hoặc 3 nghĩa |
-| `meanings.popularity` | AI cho điểm, data kiểm tra | Xếp theo từ (gộp từ loại); số đếm SemCor là bằng chứng và chặn việc xếp ngược rõ ràng giữa hai từ loại |
+| `meanings.sense_tier` | AI gán, data kiểm tra | `core`/`common`/`peripheral` theo từ (gộp từ loại); mỗi từ có ít nhất một `core`; số đếm SemCor là bằng chứng và chặn việc xếp ngược rõ ràng giữa hai từ loại. `popularity` không còn được ghi |
 | `meanings.cefr_level` | Data làm nền, AI chỉnh | Nghĩa phổ biến nhất lấy level của cặp (từ, từ loại). Nghĩa phụ do AI gán, **không thấp hơn level nền** |
 | `meanings.core_definition` | AI | Tiếng Anh đơn giản, không chép nguyên gloss WordNet |
 | `meaning_localizations` | AI | |
@@ -61,7 +61,7 @@ mới không phải nhập lại và để code có dữ liệu kiểm tra đầ
 | `example_localizations` | AI | |
 | `collections` | Data | §4 |
 | `topics` + localizations | Người chốt danh sách, AI xếp meaning vào topic | Danh sách topic nằm trong spec của collection |
-| `topic_meanings.curated_rank` | Data | Level, rồi thứ hạng NGSL, rồi `popularity` |
+| `topic_meanings.curated_rank` | Data | Level, rồi thứ hạng NGSL, rồi `sense_tier` |
 | `practice_items` (curated) | AI sinh, người duyệt | §6 |
 
 ## 4. Collection

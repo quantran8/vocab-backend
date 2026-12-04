@@ -74,9 +74,9 @@ export async function writeContent(tx: Tx, plan: LoadPlan, editorialState: strin
     .insert(meanings)
     .values(part.map((m) => ({
       id: m.meaningId, typeId: typeId.get(`${wordId.get(m.lemma)}|${m.pos}`)!, cefrLevel: m.cefrLevel, coreDefinition: m.coreDefinition,
-      popularity: m.popularity, origin: MEANING_ORIGIN.CURATED,
+      senseTier: m.senseTier, origin: MEANING_ORIGIN.CURATED,
     })))
-    .onConflictDoUpdate({ target: meanings.id, set: { cefrLevel: sql`excluded.cefr_level`, coreDefinition: sql`excluded.core_definition`, popularity: sql`excluded.popularity` } }));
+    .onConflictDoUpdate({ target: meanings.id, set: { cefrLevel: sql`excluded.cefr_level`, coreDefinition: sql`excluded.core_definition`, senseTier: sql`excluded.sense_tier` } }));
 
   // Audio is set elsewhere; only the IPA comes from the pipeline.
   await inChunks(plan.meanings, (part) => tx

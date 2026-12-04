@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GeneratedEntry, GeneratedMeaning } from '../build.types';
-import { corpusContradictions, LemmaGroup, popularities } from './rank';
+import { corpusContradictions, LemmaGroup, rankProblems, senseTiers } from './rank';
 
 const meaning = (meaningId: string): GeneratedMeaning => ({
   meaningId, senseKeys: [], cefrLevel: 'A1', gloss: meaningId, definition: '', ipaUs: '/x/', topic: 't', examples: [],
@@ -10,23 +10,34 @@ const group = (items: [GeneratedEntry['pos'], string, number | null][]): LemmaGr
   lemma: 'take', sourceHash: 'h', meanings: items.map(([pos, id, semcorCount]) => ({ entry: entry(pos), m: meaning(id), semcorCount })),
 });
 
-describe('popularities', () => {
-  it('uses the model frequencies as popularity', () => {
+describe('senseTiers', () => {
+  it('uses the model tiers', () => {
     const g = group([['verb', 'create', 120], ['verb', 'cause', 702]]);
-    const out = popularities(g, { key: 'take', sourceHash: 'h', model: 'm', frequencies: { create: 95, cause: 88 } })!;
-    expect(out).toEqual(new Map([['create', 95], ['cause', 88]]));
+    const out = senseTiers(g, { key: 'take', sourceHash: 'h', model: 'm', tiers: { create: 'common', cause: 'core' } })!;
+    expect(out).toEqual(new Map([['create', 'common'], ['cause', 'core']]));
   });
 
-  it('flags a clear inversion between parts of speech, not within one', () => {
+  it('flags a clear inversion between parts of speech, not within one or at the same tier', () => {
     const g = group([['noun', 'film-take', 0], ['verb', 'get-hold', 135], ['verb', 'need-time', 74]]);
-    expect(corpusContradictions(g, { 'film-take': 90, 'get-hold': 60, 'need-time': 70 })).toHaveLength(2);
-    expect(corpusContradictions(g, { 'film-take': 8, 'get-hold': 60, 'need-time': 70 })).toEqual([]);
-    expect(corpusContradictions(group([['verb', 'used-to', 0], ['noun', 'purpose', 25]]), { 'used-to': 70, purpose: 60 })).toEqual([]);
+    expect(corpusContradictions(g, { 'film-take': 'core', 'get-hold': 'common', 'need-time': 'common' })).toHaveLength(2);
+    expect(corpusContradictions(g, { 'film-take': 'peripheral', 'get-hold': 'core', 'need-time': 'common' })).toEqual([]);
+    expect(corpusContradictions(g, { 'film-take': 'common', 'get-hold': 'common', 'need-time': 'core' })).toEqual([]);
+    expect(corpusContradictions(group([['verb', 'used-to', 0], ['noun', 'purpose', 25]]), { 'used-to': 'core', purpose: 'peripheral' })).toEqual([]);
   });
 
-  it('needs a current rank for a word with several meanings, but not for a single one', () => {
-    expect(popularities(group([['verb', 'a', 1], ['verb', 'b', 2]]), undefined)).toBeNull();
-    expect(popularities(group([['verb', 'a', 1], ['verb', 'b', 2]]), { key: 'take', sourceHash: 'old', model: 'm', frequencies: {} })).toBeNull();
-    expect(popularities(group([['verb', 'a', 1]]), undefined)).toEqual(new Map([['a', 100]]));
+  it('needs every meaning and at least one core one', () => {
+    const g = group([['verb', 'a', 1], ['verb', 'b', 2]]);
+    const out = (tiers: [string, 'core' | 'common' | 'peripheral'][]) => ({ words: [{ lemma: 'take', meanings: tiers.map(([id, senseTier]) => ({ id, senseTier })) }] });
+    expect(rankProblems([g], out([['a', 'core']]))).toEqual(['take b: missing']);
+    expect(rankProblems([g], out([['a', 'common'], ['b', 'peripheral']]))).toEqual(['take: no core meaning']);
+    expect(rankProblems([g], out([['a', 'core'], ['b', 'core']]))).toEqual([]);
+  });
+
+  it('needs a current tiered rank for a word with several meanings, but not for a single one', () => {
+    const g = group([['verb', 'a', 1], ['verb', 'b', 2]]);
+    expect(senseTiers(g, undefined)).toBeNull();
+    expect(senseTiers(g, { key: 'take', sourceHash: 'old', model: 'm', tiers: { a: 'core', b: 'common' } })).toBeNull();
+    expect(senseTiers(g, { key: 'take', sourceHash: 'h', model: 'm', frequencies: { a: 90, b: 40 } })).toBeNull();
+    expect(senseTiers(group([['verb', 'a', 1]]), undefined)).toEqual(new Map([['a', 'core']]));
   });
 });

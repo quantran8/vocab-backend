@@ -46,10 +46,12 @@ dùng chung cho `check` và `ingest`.
   `alsoTaughtAs` để AI không viết nghĩa thuộc từ loại khác của cùng từ.
 - **Sense WordNet:** nghĩa nên map về sense WordNet, nhưng nghĩa phổ biến mà WordNet thiếu ("there is", look "tìm", take "quan điểm")
   được thêm với `senses: []`. Reviewer chịu trách nhiệm bắt nghĩa bịa.
-- **Popularity** (`stages/rank.ts`): planner dạy nghĩa có `popularity` cao nhất của mỗi từ trước (gộp mọi từ loại), nên điểm
-  được tính theo từ, không theo cặp (từ, từ loại). AI cho điểm 1–100 khi thấy mọi nghĩa của từ cùng số đếm SemCor. Code chỉ chặn
-  việc xếp ngược bằng chứng mạnh giữa hai từ loại (gấp ≥5 lần và ≥50 lần xuất hiện; SemCor nhỏ nên dưới 50 là bằng chứng yếu); trong cùng từ loại, SemCor không đủ tin
-  (gộp sense, "used to" đếm 0) nên không ép. Thứ hạng NGSL chỉ dùng để sắp thứ tự trong topic.
+- **Sense tier** (`stages/rank.ts`): mỗi nghĩa nhận `core`, `common` hoặc `peripheral` (`docs/word-and-meaning.md`), xét theo từ
+  (gộp mọi từ loại), không theo cặp (từ, từ loại). AI gán tier khi thấy mọi nghĩa của từ cùng số đếm SemCor; mỗi từ phải có ít
+  nhất một nghĩa `core`, từ chỉ có một nghĩa thì nghĩa đó là `core`. Code chặn việc đặt một nghĩa ở tier cao hơn nghĩa của từ
+  loại khác có bằng chứng mạnh hơn (gấp ≥5 lần và ≥50 lần xuất hiện; SemCor nhỏ nên dưới 50 là bằng chứng yếu); trong cùng từ
+  loại, SemCor không đủ tin (gộp sense, "used to" đếm 0) nên không ép. Pipeline không ghi `popularity` nữa. Thứ hạng NGSL chỉ
+  dùng để sắp thứ tự trong topic.
 - **Kiểm tra bằng code** (`rules.ts`): target của ví dụ phải là một dạng của từ, từ trong ví dụ không vượt level (cho
   lệch 2 từ), level không thấp hơn level nền và không vượt `maxLevel`, IPA hợp lệ và lấy từ CMUdict, sense có thật.
   Meaning lỗi luật **không được nạp**; xem bằng `report --verbose`, sửa bằng `tasks generate --retry-issues`.

@@ -20,7 +20,7 @@ fetch → lexicon → tasks generate → ingest → tasks review → ingest ⟲ 
 | `lexicon` | Dựng kho tra cứu `content/build/lexicon.json` | Không |
 | `tasks generate` | Xuất task: chọn nghĩa, level, ví dụ, IPA, topic | Tạo việc |
 | `tasks review` | Xuất task: một AI khác soát lại từng từ (gộp mọi từ loại) | Tạo việc |
-| `tasks rank` | Xuất task: xếp thứ tự các nghĩa của mỗi từ (gộp mọi từ loại) | Tạo việc |
+| `tasks rank` | Xuất task: gán sense tier (core, common, peripheral) cho các nghĩa của mỗi từ (gộp mọi từ loại) | Tạo việc |
 | `tasks translate` | Xuất task: dịch nghĩa, ví dụ, tên collection/topic sang **mọi** ngôn ngữ app hỗ trợ | Tạo việc |
 | `tasks translate-review` | Xuất task: một AI khác soát bản dịch theo từng từ, mỗi task một locale | Tạo việc |
 | `check <id>` | Kiểm tra một file đầu ra, không ghi gì | Không |
@@ -93,16 +93,21 @@ Sửa nội dung một mục, hoặc tăng `promptVersion`, thì review cũ hế
 `reviews.jsonl`. Nếu thấy reviewer sai luật, sửa hướng dẫn review rồi review lại bằng một agent khác.
 Sau `MAX_ATTEMPTS` lần sinh lại mà vẫn bị từ chối, `report` liệt kê mục đó để người quyết định.
 
-## Bước AI: xếp hạng nghĩa
+## Bước AI: sense tier
 
 ```bash
 pnpm content tasks rank          # mỗi task 30 từ; từ chỉ có một nghĩa thì không cần
 ```
 
-App dạy nghĩa có `popularity` cao nhất của mỗi từ trước. Thứ tự là **nghĩa người học nên học trước**: nghĩa cốt lõi mà từ điển cho người học xếp đầu (take "cầm, lấy"), sau đó tới tần suất. Đổi tiêu chí thì chạy lại bằng `tasks rank --force`. Task gom **mọi nghĩa của một từ, gộp các từ loại**, kèm số lần
-xuất hiện của nghĩa trong corpus SemCor (`semcorCount`). Claude Code cho điểm tần suất 1–100 và điểm đó là `popularity`.
-`check`/`ingest` từ chối đầu ra xếp ngược bằng chứng SemCor rõ ràng giữa hai từ loại (ví dụ *take* "cảnh quay" trên *take* "lấy").
-Trong cùng một từ loại thì không ép theo SemCor, vì SemCor gộp sense và bỏ sót cách dùng phổ biến ("used to" đếm 0). Sinh lại nghĩa của một từ thì hạng cũ hết hiệu lực.
+Mỗi nghĩa nhận một `senseTier` (`meanings.sense_tier`, xem `docs/word-and-meaning.md`): `core` là nghĩa lõi mà từ điển cho người học
+xếp đầu (take "cầm, lấy"; một từ có thể có vài nghĩa lõi, như get "nhận" và "trở nên"), `common` là nghĩa thông dụng khác,
+`peripheral` là nghĩa hiếm, cũ, chuyên ngành hoặc thuộc từ loại hiếm (*take* "cảnh quay"). App dạy `core` trước, rồi `common`;
+`peripheral` chỉ được dạy khi nằm trong topic đang học. Task gom **mọi nghĩa của một từ, gộp các từ loại**, kèm số lần xuất
+hiện của nghĩa trong corpus SemCor (`semcorCount`). Đổi tiêu chí thì chạy lại bằng `tasks rank --force`.
+`check`/`ingest` từ chối đầu ra không có nghĩa `core` nào, hoặc đặt một nghĩa ở tier cao hơn nghĩa của từ loại khác có bằng
+chứng SemCor mạnh hơn rõ ràng. Trong cùng một từ loại, hay khi cùng tier, thì không ép theo SemCor, vì SemCor gộp sense và
+bỏ sót cách dùng phổ biến ("used to" đếm 0). Sinh lại nghĩa của một từ thì tier cũ hết hiệu lực; dòng `ranks.jsonl` cũ
+(điểm 1–100, chưa có `tiers`) cũng tính là chưa xếp. Từ chỉ có một nghĩa thì nghĩa đó là `core`.
 Meaning chưa có hạng thì không được nạp.
 
 ## Bước AI: dịch
@@ -179,7 +184,7 @@ content/
   build/lexicon.json             kho tra cứu                                               dựng lại được, không commit
   build/<slug>/generated.jsonl   kết quả AI đã kiểm tra, có id                             commit
   build/<slug>/reviews.jsonl     kết quả review theo mục                                   commit
-  build/<slug>/ranks.jsonl       điểm tần suất theo từ                                     commit
+  build/<slug>/ranks.jsonl       sense tier theo từ                                        commit
   build/<slug>/translations/     bản dịch theo locale, kèm <locale>.reviews.jsonl          commit
   build/<slug>/tasks/            task đang chờ Claude Code                                 không commit
   build/<slug>/load-report.json  kết quả lần load gần nhất                                 không commit

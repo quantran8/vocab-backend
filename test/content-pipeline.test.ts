@@ -98,6 +98,8 @@ describe('content pipeline load', () => {
     expect(await h.count(words, sql`lower(btrim(${words.lemma})) = 'bank'`)).toBe(1);
     expect(await h.count(wordTypes, eq(wordTypes.wordId, custom.id))).toBe(1);
     expect(await h.count(topicMeanings)).toBe(4);
+    // A lemma with a single meaning needs no rank: that meaning is its core sense.
+    expect(await h.count(meanings, eq(meanings.senseTier, 'core'))).toBe(4);
     expect(await h.first(pronunciations, eq(pronunciations.meaningId, entries[0].meanings[0].meaningId))).toMatchObject({ ipa: '/bank/' });
 
     expect(await loadPlan(h.db, plan, true)).toMatchObject({ words: 0, published: everyLocale(0) });

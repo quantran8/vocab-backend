@@ -345,7 +345,7 @@ function ingestRank(spec: CollectionSpec, task: TaskFile, raw: unknown) {
   // rankProblems already required every current meaning, so the stored hash matches what was ranked.
   const rows = groups.map((g): RankedLemma => ({
     key: g.lemma, sourceHash: g.sourceHash, model: AUTHOR,
-    frequencies: Object.fromEntries(byLemma.get(g.lemma)!.meanings.map((x) => [x.id, x.frequency])),
+    tiers: Object.fromEntries(byLemma.get(g.lemma)!.meanings.map((x) => [x.id, x.senseTier])),
   }));
   new JsonlStore<RankedLemma>(ranksPath(spec)).append(rows);
   return rows.length;

@@ -1,4 +1,4 @@
-import { CefrLevel, PartOfSpeech } from '../common/constants/domain';
+import { CefrLevel, PartOfSpeech, SenseTier } from '../common/constants/domain';
 
 export interface GeneratedExample {
   exampleId: string;
@@ -70,11 +70,14 @@ export interface TranslationReview {
   model: string;
 }
 
-/** One line of ranks.jsonl: model frequencies for every meaning of a lemma. `sourceHash` ties it to that meaning set. */
+/** One line of ranks.jsonl: the sense tier of every meaning of a lemma. `sourceHash` ties it to that meaning set. */
 export interface RankedLemma {
   key: string;
   sourceHash: string;
-  frequencies: Record<string, number>;
+  /** Absent on rows from the old 1–100 ranking, which count as unranked. */
+  tiers?: Record<string, SenseTier>;
+  /** Old 1–100 ranking only: no longer read. */
+  frequencies?: Record<string, number>;
   model: string;
 }
 
