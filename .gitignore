@@ -10,5 +10,6 @@ src/generated/
 content/sources/oewn/
 content/sources/oewn-index/
 content/build/lexicon.json
+content/build/spellings.json
 content/build/*/load-report.json
 content/build/*/tasks/

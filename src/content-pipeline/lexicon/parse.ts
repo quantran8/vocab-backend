@@ -139,6 +139,12 @@ export function parseWordnet(dir: string, indexDir: string, lemmas: Set<string>)
   return { senses, synsets };
 }
 
+/** Single words OEWN has an entry for, names included. */
+export function parseWordnetLemmas(dir: string): string[] {
+  return readdirSync(dir).filter((f) => f.startsWith('entries-'))
+    .flatMap((file) => Object.keys(JSON.parse(readFileSync(join(dir, file), 'utf8')) as Record<string, unknown>));
+}
+
 /** SemCor tag counts by sense key; OEWN zeroed them, Princeton WordNet 3.0 still has them. */
 export function parseSenseCounts(path: string, lemmas: Set<string>): Map<string, number> {
   const out = new Map<string, number>();

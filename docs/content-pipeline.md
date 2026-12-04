@@ -14,9 +14,10 @@ dùng chung cho `check` và `ingest`.
 | Stage | Đọc | Ghi | Commit? |
 |---|---|---|---|
 | `fetch` | URL trong `sources.ts` | `content/sources/*` + `manifest.json` (sha256, license) | Có: bản lưu nguồn, phòng URL gốc mất |
-| `lexicon` | `content/sources` | `content/build/lexicon.json` | Không: dựng lại được |
+| `lexicon` | `content/sources` | `content/build/lexicon.json`, `spellings.json` | Không: dựng lại được |
 | `tasks generate` / `review` / `rank` / `translate` / `translate-review` | lexicon / generated | `content/build/<slug>/tasks/*.json` | Không |
 | `ingest` | `tasks/*.out.json` | `generated.jsonl`, `reviews.jsonl`, `ranks.jsonl`, `translations/<locale>.jsonl`, `<locale>.reviews.jsonl`, `<locale>.catalog.json` | **Có**: kết quả AI |
+| `tasks word-forms` / `word-forms-review` rồi `ingest` | lexicon / generated | `content/build/word-forms.jsonl`, `word-forms.reviews.jsonl` | **Có** |
 | `load` | tất cả | DB, `load-report.json` | Không |
 
 ## Quy tắc
@@ -58,6 +59,11 @@ dùng chung cho `check` và `ingest`.
 - **Review bản dịch** (`stages/translation-review.ts`): một lượt AI khác soát bản dịch theo từng từ, mỗi task một locale.
   Kết quả lưu ở `translations/<locale>.reviews.jsonl`, gắn với hash của bản dịch. Bản bị từ chối được dịch lại kèm ghi chú
   (`tasks translate`), tối đa `MAX_ATTEMPTS` lần. Bản chưa review hoặc bị từ chối không được nạp.
+- **Âm tiết và lỗi chính tả** (`stages/word-forms.ts`, cho `docs/daily-challenge.md`): một dòng mỗi từ, dùng chung mọi collection. Trọng âm
+  do code tính lúc nạp: chỉ hỏi khi mọi cách đọc của từ (IPA các nghĩa, CMUdict, Britfone) nhấn cùng một âm tiết và reviewer không đánh dấu
+  `stressVaries`. Lỗi chính tả phải lệch đúng một chữ (sai hoặc thừa). Danh sách từ có thật (`spellings.json`) lấy từ OEWN, Britfone và các dạng chia,
+  không lấy CMUdict vì ở đó có cả họ người và từ viết sai (*proffit*, *goverment*). Id của lỗi giữ theo chữ hiển thị khi sinh lại. Từ trong DB viết hoa
+  khác (custom word "Bank") không nhận phần này.
 - **Đủ mọi ngôn ngữ app hỗ trợ:** `APP_LOCALES` (constants) là danh sách duy nhất. Một task dịch trả về mọi locale còn
   thiếu của các meaning trong task; meaning thiếu bất kỳ locale nào thì không được nạp. Topic không còn meaning nào được chuyển về `draft`.
 - **Nạp:** một transaction, ghi theo lô. Gắn vào từ đã có cùng lemma (seed hoặc custom word) thay vì tạo trùng. Meaning

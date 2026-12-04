@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { APP_LOCALES, LEARNING_LANGUAGE } from '../src/common/constants/domain';
 import { activeMeaningPublications, appUsers, meaningExamples, meaningPublications, meanings, pronunciations, topicMeanings, userMeaningOverrides, words, wordTypes } from '../src/db/schema';
-import { EntryReview, GeneratedEntry, RankedLemma, TranslatedMeaning, TranslationReview } from '../src/content-pipeline/build.types';
+import { EntryReview, GeneratedEntry, RankedLemma, TranslatedMeaning, TranslationReview, WordForm, WordFormReview } from '../src/content-pipeline/build.types';
 import { CollectionSpec } from '../src/content-pipeline/collections/collection.types';
 import { JsonlStore } from '../src/content-pipeline/jsonl';
 import { Lexicon, LexiconEntry } from '../src/content-pipeline/lexicon/lexicon.types';
@@ -58,9 +58,12 @@ function reviewedTranslations(translations: Map<string, JsonlStore<TranslatedMea
   }));
 }
 
+const wordForms = { forms: new JsonlStore<WordForm>('/dev/null'), reviews: new JsonlStore<WordFormReview>('/dev/null') };
+beforeEach(() => { wordForms.forms.rows.clear(); wordForms.reviews.rows.clear(); });
+
 /** Builds a plan whose translations all passed review. */
 const planOf = (entries: GeneratedEntry[], translations: Map<string, JsonlStore<TranslatedMeaning>>, reviews: JsonlStore<EntryReview>) =>
-  buildLoadPlan(spec, lexicon, entries, LOCALES, translations, noRanks, reviews, reviewedTranslations(translations));
+  buildLoadPlan(spec, lexicon, entries, LOCALES, translations, noRanks, reviews, reviewedTranslations(translations), wordForms);
 
 const everyLocale = (n: number) => Object.fromEntries(LOCALES.map((l) => [l, n]));
 
@@ -156,7 +159,7 @@ describe('content pipeline load', () => {
     reviews.get('ko-KR')!.rows.delete(id('cash'));
     // Text edited after its review: the old verdict no longer counts.
     translations.get('th-TH')!.rows.get(id('coin'))!.meaningText = 'edited';
-    const plan = buildLoadPlan(spec, lexicon, entries, LOCALES, translations, noRanks, approved(entries), reviews);
+    const plan = buildLoadPlan(spec, lexicon, entries, LOCALES, translations, noRanks, approved(entries), reviews, wordForms);
     expect(plan.report).toMatchObject({ meanings: 1, missingRequiredLocale: 3 });
     expect(plan.report.translationRejected).toMatchObject({ 'ja-JP': 1, 'en-US': 0 });
     expect(plan.report.translationUnreviewed).toMatchObject({ 'ko-KR': 1, 'th-TH': 1 });
@@ -168,7 +171,7 @@ describe('content pipeline load', () => {
     const translations = translated(entries);
     const coin = entries.find((e) => e.lemma === 'coin')!.meanings[0].meaningId;
     translations.get('vi-VN')!.rows.get(coin)!.meaningText = 'đồng xu (coins)';
-    const plan = buildLoadPlan(spec, lexicon, entries, LOCALES, translations, noRanks, approved(entries), reviewedTranslations(translations));
+    const plan = buildLoadPlan(spec, lexicon, entries, LOCALES, translations, noRanks, approved(entries), reviewedTranslations(translations), wordForms);
     expect(plan.report.translationRejected).toMatchObject({ 'vi-VN': 1 });
     expect(plan.meanings.map((m) => m.lemma)).not.toContain('coin');
   });

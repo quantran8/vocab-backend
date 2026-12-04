@@ -5,7 +5,7 @@ import { EntryReview, GeneratedEntry, RankedLemma, TranslatedMeaning, Translatio
 import { CollectionSpec } from '../collections/collection.types';
 import { chunk, JsonlStore, readJson } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
-import { collectionDir, LEXICON_FILE } from '../paths';
+import { collectionDir, LEXICON_FILE, SPELLINGS_FILE } from '../paths';
 import { currentEntries, generatedPath, generateInput, generateInstructions, generateSchema, pendingEntries, selectEntries, siblingsOf, toGeneratedEntry } from './generate';
 import {
   fixRequests, pendingReviews, rejectedKeys, ReviewGroup, reviewGroups, reviewInput, reviewInstructions, reviewProblems, reviewSchema, reviewsPath, toReviews,
@@ -21,13 +21,19 @@ import {
   canRetranslate, isTranslationRejected, isTranslationReviewCurrent, reviewableWords, toTranslationReviews, translationReviewInput, translationReviewInstructions,
   translationReviewProblems, translationReviewSchema, translationReviewsPath, translationReviewStores,
 } from './translation-review';
+import {
+  isWordFormReviewed, pendingWordForms, toWordForm, toWordFormReviews, wordFormFixes, WordFormInput, wordFormInput, wordFormInstructions, wordFormProblems, WordFormReviewInput,
+  wordFormReviewInput, wordFormReviewInstructions, wordFormReviewProblems, wordFormReviewSchema, wordFormReviewStore, wordFormSchema, wordFormStore, wordSounds,
+} from './word-forms';
 
 const UPGRADE_NOTE = 'rules changed: previous was written under older rules. Redo the entry under the current instructions; copy the gloss, definition and examples of any meaning that stays the same word for word.';
 
 /** Who wrote the AI output; the work is done by Claude Code reading task files, not by an API call. */
 export const AUTHOR = 'claude-code';
 
-type TaskKind = 'generate' | 'review' | 'rank' | 'translate' | 'translate-review' | 'catalog';
+export const EXPORT_KINDS = ['generate', 'review', 'rank', 'translate', 'translate-review', 'word-forms', 'word-forms-review'] as const;
+export type ExportKind = (typeof EXPORT_KINDS)[number];
+type TaskKind = ExportKind | 'catalog';
 
 /** One unit of AI work: read `instructions` and `input`, write JSON matching `outputSchema` to `output`. */
 export interface TaskFile {
@@ -128,7 +134,7 @@ function translationFixes(spec: CollectionSpec, stores: Map<string, JsonlStore<T
 }
 
 /** Writes task files for work not done and not already waiting in an open task. */
-export function exportTasks(spec: CollectionSpec, kind: 'generate' | 'review' | 'rank' | 'translate' | 'translate-review', options: ExportOptions) {
+export function exportTasks(spec: CollectionSpec, kind: ExportKind, options: ExportOptions) {
   const open = openTasks(spec);
   if (kind === 'generate') {
     const waiting = new Set(open.filter((t) => t.kind === 'generate').flatMap((t) => (t.input as GenerateInput).entries.map((e) => e.key)));
@@ -214,6 +220,27 @@ export function exportTasks(spec: CollectionSpec, kind: 'generate' | 'review' | 
     return;
   }
 
+  if (kind === 'word-forms' || kind === 'word-forms-review') {
+    const waiting = new Set(open.filter((t) => t.kind === kind).flatMap((t) => (t.input as WordFormInput | WordFormReviewInput).words.map((w) => w.lemma)));
+    const lexicon = readJson<Lexicon>(LEXICON_FILE);
+    const words = wordSounds(currentEntries(spec, lexicon), lexicon).filter((w) => !options.only || options.only.includes(w.lemma));
+    const forms = wordFormStore();
+    const reviews = wordFormReviewStore();
+    const todo = kind === 'word-forms'
+      ? (options.force ? words : pendingWordForms(words, forms, reviews))
+      : words.filter((w) => forms.rows.has(w.lemma) && (options.force || !isWordFormReviewed(forms.rows.get(w.lemma)!, reviews)));
+    const pending = todo.filter((w) => !waiting.has(w.lemma)).slice(0, options.limit);
+    const fixes = wordFormFixes(pending, forms, reviews);
+    const ids = writeTasks(spec, kind === 'word-forms' ? 'wf' : 'wfr', chunk(pending, options.batchSize).map((batch) => ({
+      kind, collection: spec.slug, locales: [], promptVersion: spec.promptVersion,
+      ...(kind === 'word-forms'
+        ? { instructions: wordFormInstructions, outputSchema: z.toJSONSchema(wordFormSchema), input: wordFormInput(batch, fixes) }
+        : { instructions: wordFormReviewInstructions, outputSchema: z.toJSONSchema(wordFormReviewSchema), input: wordFormReviewInput(batch, forms) }),
+    })));
+    console.log(`${kind}: ${pending.length} words in ${ids.length} new tasks, ${waiting.size} already waiting`);
+    return;
+  }
+
   const staleCatalog = staleCatalogLocales(spec);
   if (staleCatalog.length > 0 && !open.some((t) => t.kind === 'catalog')) {
     writeTasks(spec, 'cat', [{
@@ -279,6 +306,8 @@ export function ingestTasks(spec: CollectionSpec) {
       else if (task.kind === 'rank') stored += ingestRank(spec, task, raw);
       else if (task.kind === 'review') stored += ingestReview(spec, task, raw);
       else if (task.kind === 'translate-review') stored += ingestTranslationReview(spec, task, raw);
+      else if (task.kind === 'word-forms') stored += ingestWordForms(task, raw);
+      else if (task.kind === 'word-forms-review') stored += ingestWordFormReview(task, raw);
       else { writeCatalogs(spec, catalogSchema.parse(raw)); stored += task.locales.length; }
       rmSync(join(dir, `${task.id}.json`));
       rmSync(join(dir, task.output));
@@ -324,6 +353,28 @@ function ingestTranslationReview(spec: CollectionSpec, task: TaskFile, raw: unkn
   const rows = toTranslationReviews(input, out, new JsonlStore<TranslatedMeaning>(translationsPath(spec, locale)), AUTHOR);
   new JsonlStore<TranslationReview>(translationReviewsPath(spec, locale)).append(rows);
   return rows.length;
+}
+
+const knownSpellings = () => new Set(readJson<string[]>(SPELLINGS_FILE));
+
+function ingestWordForms(task: TaskFile, raw: unknown) {
+  const out = wordFormSchema.parse(raw);
+  const input = task.input as WordFormInput;
+  const problems = wordFormProblems(input, out, knownSpellings());
+  if (problems.length) throw new Error(problems.slice(0, 5).join('; '));
+  const store = wordFormStore();
+  const byLemma = new Map(out.words.map((w) => [w.lemma, w]));
+  store.append(input.words.map((w) => toWordForm(byLemma.get(w.lemma)!, store.rows.get(w.lemma), AUTHOR)));
+  return input.words.length;
+}
+
+function ingestWordFormReview(task: TaskFile, raw: unknown) {
+  const out = wordFormReviewSchema.parse(raw);
+  const input = task.input as WordFormReviewInput;
+  const problems = wordFormReviewProblems(input, out);
+  if (problems.length) throw new Error(problems.slice(0, 5).join('; '));
+  wordFormReviewStore().append(toWordFormReviews(input, out, AUTHOR));
+  return input.words.length;
 }
 
 function currentGroups(spec: CollectionSpec) {
@@ -410,6 +461,10 @@ export function checkTask(spec: CollectionSpec, id: string) {
     problems.push(...reviewProblems(askedReviewGroups(spec, task), reviewSchema.parse(raw)));
   } else if (task.kind === 'translate-review') {
     problems.push(...translationReviewProblems(task.input as TranslationReviewInput, translationReviewSchema.parse(raw)));
+  } else if (task.kind === 'word-forms') {
+    problems.push(...wordFormProblems(task.input as WordFormInput, wordFormSchema.parse(raw), knownSpellings()));
+  } else if (task.kind === 'word-forms-review') {
+    problems.push(...wordFormReviewProblems(task.input as WordFormReviewInput, wordFormReviewSchema.parse(raw)));
   } else {
     const lexicon = readJson<Lexicon>(LEXICON_FILE);
     const byKey = new Map(lexicon.entries.map((e) => [e.key, e]));

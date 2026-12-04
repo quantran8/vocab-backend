@@ -5,7 +5,7 @@ import { writeLexicon } from './lexicon/build-lexicon';
 import { fetchSources } from './sources';
 import { load } from './stages/load';
 import { report } from './stages/report';
-import { checkTask, exportTasks, ingestTasks } from './stages/tasks';
+import { checkTask, EXPORT_KINDS, ExportKind, exportTasks, ingestTasks } from './stages/tasks';
 
 // Stage order and options: docs/content-pipeline.md
 const USAGE = `pnpm content <stage> [options]
@@ -16,6 +16,8 @@ const USAGE = `pnpm content <stage> [options]
   tasks rank       write AI task files: order of each word's meanings      [--limit n] [--batch 30]
   tasks translate  write AI task files: translations into every app locale  [--limit n] [--batch 8]
   tasks translate-review  write AI task files: native check of each word's translations, one locale per task  [--locale l,l] [--limit n] [--force] [--batch 10]
+  tasks word-forms         write AI task files: syllables and misspellings of each word  [--limit n] [--only lemma,lemma] [--force] [--batch 50]
+  tasks word-forms-review  write AI task files: independent check of those               [--limit n] [--only lemma,lemma] [--force] [--batch 50]
   check <task-id>  validate one task output without storing it
   ingest           validate finished task outputs (<id>.out.json) and store them
   report     rule issues, translation coverage, topic sizes        [--verbose]
@@ -50,9 +52,9 @@ async function main() {
     case 'fetch': return fetchSources(values.force);
     case 'lexicon': return writeLexicon();
     case 'tasks':
-      if (kind !== 'generate' && kind !== 'review' && kind !== 'rank' && kind !== 'translate' && kind !== 'translate-review') break;
-      return exportTasks(spec(), kind, {
-        batchSize: Number(values.batch ?? { generate: 10, review: 10, rank: 30, translate: 8, 'translate-review': 10 }[kind]), limit, force: values.force, retryIssues: values['retry-issues'], fixesOnly: values['fixes-only'],
+      if (!EXPORT_KINDS.includes(kind as ExportKind)) break;
+      return exportTasks(spec(), kind as ExportKind, {
+        batchSize: Number(values.batch ?? { generate: 10, review: 10, rank: 30, translate: 8, 'translate-review': 10, 'word-forms': 50, 'word-forms-review': 50 }[kind as ExportKind]), limit, force: values.force, retryIssues: values['retry-issues'], fixesOnly: values['fixes-only'],
         only: values.only?.split(',').map((k) => k.trim()), locales: values.locale?.split(',').map((l) => l.trim()),
       });
     case 'check': if (kind) return checkTask(spec(), kind); break;

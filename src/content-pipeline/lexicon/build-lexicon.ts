@@ -1,11 +1,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CEFR_LEVELS, CefrLevel, PART_OF_SPEECH } from '../../common/constants/domain';
-import { LEXICON_FILE } from '../paths';
+import { LEXICON_FILE, SPELLINGS_FILE } from '../paths';
 import { extractedDir, sourcePath } from '../sources';
 import { posForms, regularForms } from './inflect';
 import { Lexicon, LexiconEntry, entryKey } from './lexicon.types';
-import { cmudictIpa, DETERMINER, parseBritfone, parseCmudict, parseNgslForms, parseListRanks, parseProfile, parseSenseCounts, parseWordnet, ProfileRow } from './parse';
+import { cmudictIpa, DETERMINER, parseBritfone, parseCmudict, parseNgslForms, parseListRanks, parseProfile, parseSenseCounts, parseWordnet, parseWordnetLemmas, ProfileRow } from './parse';
 
 const MAX_SENSES = 15;
 // NGSL files "won" (from won't) under will and gives win no past form; "lives" is only under live.
@@ -148,10 +148,20 @@ function isOneEdit(a: string, b: string) {
   return false;
 }
 
+/** Real spellings in a–z, so a misspelling can be told from a word. Not CMUdict: its surnames and typos ("proffit", "goverment") are natural mistakes. */
+function knownSpellings(lexicon: Lexicon): string[] {
+  const all = [
+    ...parseBritfone(sourcePath('britfone')).keys(), ...parseWordnetLemmas(extractedDir('oewn')),
+    ...Object.keys(lexicon.levelOfForm), ...lexicon.entries.flatMap((e) => e.forms),
+  ];
+  return [...new Set(all.map((w) => w.toLowerCase()).filter((w) => /^[a-z]+$/.test(w)))].sort();
+}
+
 export function writeLexicon() {
   const lexicon = buildLexicon();
   mkdirSync(dirname(LEXICON_FILE), { recursive: true });
   writeFileSync(LEXICON_FILE, JSON.stringify(lexicon));
+  writeFileSync(SPELLINGS_FILE, JSON.stringify(knownSpellings(lexicon)));
   const withSenses = lexicon.entries.filter((e) => e.senses.length > 0).length;
   const withIpa = lexicon.entries.filter((e) => e.ipaUs.length > 0).length;
   const withCounts = lexicon.entries.filter((e) => e.senses.some((s) => s.count > 0)).length;

@@ -1,5 +1,5 @@
 import { APP_LOCALES, CEFR_LEVELS, CefrLevel, PartOfSpeech, SenseTier } from '../../common/constants/domain';
-import { EntryReview, GeneratedEntry, GeneratedExample, RankedLemma, TranslatedMeaning, TranslationReview } from '../build.types';
+import { EntryReview, GeneratedEntry, GeneratedExample, RankedLemma, TranslatedMeaning, TranslationReview, WordForm, WordFormReview } from '../build.types';
 import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
@@ -9,6 +9,7 @@ import { lemmaGroups, senseTiers, tierOrder } from './rank';
 import { isReviewCurrent } from './review';
 import { localizedCatalog, localizedMeaning, SOURCE_LOCALE } from './translate';
 import { isTranslationApproved, isTranslationReviewCurrent } from './translation-review';
+import { PlannedWordForm, plannedWordForms, wordSounds } from './word-forms';
 
 /** A meaning ships in every app locale or not at all. */
 export const REQUIRED_LOCALES: readonly string[] = APP_LOCALES;
@@ -33,6 +34,7 @@ export interface LoadPlan {
   topics: { slug: string; title: string; iosIcon: string; meaningIds: string[] }[];
   catalogLocalizations: { locale: string; collection: { title: string; description: string }; topics: Record<string, { title: string; description: string }> }[];
   meanings: PlannedMeaning[];
+  wordForms: PlannedWordForm[];
   report: {
     entries: number; meanings: number; ruleFailures: number; unreviewed: number;
     /** Meanings whose English gloss shows the headword; translations that do are counted in translationRejected. */
@@ -40,6 +42,7 @@ export interface LoadPlan {
     missingRequiredLocale: number; untranslated: Record<string, number>;
     /** Translations with no current review, or rejected by it; neither ships. */
     translationUnreviewed: Record<string, number>; translationRejected: Record<string, number>;
+    wordForms: ReturnType<typeof plannedWordForms>['report'];
   };
 }
 
@@ -47,6 +50,7 @@ export interface LoadPlan {
 export function buildLoadPlan(
   spec: CollectionSpec, lexicon: Lexicon, entries: GeneratedEntry[], locales: string[], translations: Map<string, JsonlStore<TranslatedMeaning>>,
   ranks: JsonlStore<RankedLemma>, reviews: JsonlStore<EntryReview>, translationReviews: Map<string, JsonlStore<TranslationReview>>,
+  wordForms: { forms: JsonlStore<WordForm>; reviews: JsonlStore<WordFormReview> },
 ): LoadPlan {
   const rankOf = new Map(lexicon.entries.map((e) => [e.key, spec.rank(e) ?? Number.MAX_SAFE_INTEGER]));
   const untranslated: Record<string, number> = Object.fromEntries(locales.map((l) => [l, 0]));
@@ -94,6 +98,10 @@ export function buildLoadPlan(
     }];
   }));
 
+  // Stress is judged over every meaning of the word, loaded or not.
+  const loadedLemmas = new Set(meanings.map((m) => m.lemma));
+  const forms = plannedWordForms(wordSounds(entries, lexicon).filter((w) => loadedLemmas.has(w.lemma)), wordForms.forms, wordForms.reviews);
+
   // Easier and more frequent words first inside each topic.
   const rank = (m: PlannedMeaning) => rankOf.get(`${m.lemma}|${m.pos}`) ?? Number.MAX_SAFE_INTEGER;
   const ranked = [...meanings].sort((a, b) =>
@@ -107,6 +115,7 @@ export function buildLoadPlan(
       return catalog ? [{ locale, ...catalog }] : [];
     }),
     meanings,
-    report: { entries: entries.length, meanings: meanings.length, ruleFailures, headwordLeaks, unreviewed, rejectedByReview, translationClashes: clashing, unranked, missingRequiredLocale, untranslated, translationUnreviewed, translationRejected },
+    wordForms: forms.planned,
+    report: { entries: entries.length, meanings: meanings.length, ruleFailures, headwordLeaks, unreviewed, rejectedByReview, translationClashes: clashing, unranked, missingRequiredLocale, untranslated, translationUnreviewed, translationRejected, wordForms: forms.report },
   };
 }

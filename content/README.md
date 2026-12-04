@@ -23,6 +23,8 @@ fetch → lexicon → tasks generate → ingest → tasks review → ingest ⟲ 
 | `tasks rank` | Xuất task: gán sense tier (core, common, peripheral) cho các nghĩa của mỗi từ (gộp mọi từ loại) | Tạo việc |
 | `tasks translate` | Xuất task: dịch nghĩa, ví dụ, tên collection/topic sang **mọi** ngôn ngữ app hỗ trợ | Tạo việc |
 | `tasks translate-review` | Xuất task: một AI khác soát bản dịch theo từng từ, mỗi task một locale | Tạo việc |
+| `tasks word-forms` | Xuất task: âm tiết và lỗi chính tả thường gặp của mỗi từ, cho thử thách mỗi ngày | Tạo việc |
+| `tasks word-forms-review` | Xuất task: một AI khác soát phần trên | Tạo việc |
 | `check <id>` | Kiểm tra một file đầu ra, không ghi gì | Không |
 | `ingest` | Kiểm tra mọi đầu ra đã xong và lưu vào `content/build/<slug>/` | Không |
 | `report` | Lỗi luật, độ phủ bản dịch, số meaning mỗi topic | Không |
@@ -157,6 +159,22 @@ Sửa bản dịch hoặc tiếng Anh thì review cũ hết hiệu lực. Agent 
 **Đủ bộ hoặc không nạp:** meaning thiếu bất kỳ locale nào trong `APP_LOCALES` thì không được nạp. Thêm ngôn ngữ mới cho app
 thì thêm vào `APP_LOCALES` (kèm ghi chú dịch trong `stages/translate.ts`), rồi chạy `tasks translate` để bù cho mọi meaning đã có.
 
+## Bước AI: âm tiết và lỗi chính tả
+
+```bash
+pnpm content tasks word-forms            # mỗi task 50 từ
+# Claude Code làm task, rồi:
+pnpm content ingest
+pnpm content tasks word-forms-review     # agent khác soát
+pnpm content ingest
+pnpm content tasks word-forms            # chỉ xuất lại từ bị từ chối, kèm ghi chú
+```
+
+Dữ liệu cho thử thách mỗi ngày (`docs/daily-challenge.md` mục 2). Lưu theo **từ** ở `content/build/word-forms.jsonl`, dùng chung cho mọi collection.
+AI viết cách chia âm tiết, lỗi chính tả và mồi nhiễu. Code tự tính âm tiết được nhấn (từ IPA), chữ sai và cách sửa.
+Từ chưa có, chưa review hoặc bị từ chối vẫn được nạp, chỉ thiếu phần này; `report` đếm chúng ở `wordForms`.
+Bước này không chặn việc dịch hay nạp nghĩa, nên có thể chạy bất cứ lúc nào sau `ingest` của `tasks generate`.
+
 ## Nạp vào DB
 
 ```bash
@@ -182,6 +200,8 @@ Kết quả lần chạy ghi vào `content/build/<slug>/load-report.json`.
 content/
   sources/                       nguồn tải về + manifest.json (URL, sha256, license)      commit
   build/lexicon.json             kho tra cứu                                               dựng lại được, không commit
+  build/spellings.json           từ có thật, để lỗi chính tả không trùng                   dựng lại được, không commit
+  build/word-forms.jsonl         âm tiết và lỗi chính tả theo từ, kèm word-forms.reviews.jsonl   commit
   build/<slug>/generated.jsonl   kết quả AI đã kiểm tra, có id                             commit
   build/<slug>/reviews.jsonl     kết quả review theo mục                                   commit
   build/<slug>/ranks.jsonl       sense tier theo từ                                        commit

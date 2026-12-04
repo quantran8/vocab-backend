@@ -86,3 +86,30 @@ export interface CatalogTranslation {
   collection: { title: string; description: string };
   topics: Record<string, { title: string; description: string }>;
 }
+
+export interface Misspelling {
+  id: string;
+  shown: string;
+  wrongIndex: number;
+  /** '' deletes the wrong letter. */
+  correctFix: string;
+  decoys: string[];
+}
+
+/** One line of word-forms.jsonl: what the daily challenge asks about a word's sound and spelling. */
+export interface WordForm {
+  key: string;
+  syllables: string[];
+  /** Dictionaries give more than one main stress, so stress is never asked. */
+  stressVaries: boolean;
+  misspellings: Misspelling[];
+  model: string;
+  attempts?: number;
+}
+
+export interface WordFormReview {
+  key: string;
+  sourceHash: string;
+  problems: { kind: string; note: string }[];
+  model: string;
+}
