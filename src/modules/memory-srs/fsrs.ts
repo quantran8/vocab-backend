@@ -53,11 +53,15 @@ function shortTermStability(s: number, g: number) {
   return clampS(s * (g >= 2 ? Math.max(sinc, 1) : sinc));
 }
 
-/** Unweighted FSRS-6 step, the reference the weighted update scales; `elapsedDays` < 1 is a same-day review. */
+// Below the shortest interval a review is early, so it is a same-day one. Not a full day: a word due after 12h and
+// answered 23h later would count as same-day for ever (docs/DECISIONS.md, FSRS).
+const SAME_DAY_DAYS = F.minIntervalHours / HOURS_PER_DAY;
+
+/** Unweighted FSRS-6 step, the reference the weighted update scales. */
 export function fsrsStep(state: { stability: number; difficulty: number }, elapsedDays: number, g: number) {
   const { stability: s, difficulty: d } = state;
   const r = retrievability(elapsedDays, s);
-  const stability = elapsedDays < 1 ? shortTermStability(s, g) : g === 1 ? forgetStability(d, s, r) : recallStability(d, s, r, g);
+  const stability = elapsedDays < SAME_DAY_DAYS ? shortTermStability(s, g) : g === 1 ? forgetStability(d, s, r) : recallStability(d, s, r, g);
   return { stability, difficulty: nextDifficulty(d, g) };
 }
 

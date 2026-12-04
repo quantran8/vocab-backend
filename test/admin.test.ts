@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { PERSONAL_COLLECTION_SLUG } from '../src/common/constants/domain';
 import { AppConfig } from '../src/config/app-config';
 import { ApiError } from '../src/common/http/api-error';
-import { activeMeaningPublications, appUsers, collections, meaningPublications, pronunciations, topicMeanings, topics, userMeaningOverrides, words } from '../src/db/schema';
+import { activeMeaningPublications, appUsers, collections, meaningPublications, meanings, pronunciations, topicMeanings, topics, userMeaningOverrides, words } from '../src/db/schema';
 import { AuthProvider } from '../src/modules/auth/providers/auth.provider';
 import { seedAdmin } from '../src/seed/seed-admin';
 import { createHarness, Harness, SEED_ADMIN, seedWord } from './support/app';
@@ -79,6 +79,7 @@ describe('admin API', () => {
       expect(body.locales).toEqual(expect.arrayContaining([VI, 'en-US']));
       expect(body.templateVariants.select).toContain('gloss');
       expect(body.audioAccent).toBe('en-US');
+      expect(body.senseTiers).toEqual(['core', 'common', 'peripheral']);
     });
   });
 
@@ -217,6 +218,31 @@ describe('admin API', () => {
       await api('patch', `/admin/examples/${example.id}`).send({ sourceText: 'Probe me.', targetLocator: { start: 0, end: 5 } }).expect(200);
       await api('delete', `/admin/examples/${example.id}`).expect(204);
       await api('delete', `/admin/examples/${exampleId}`).expect(204);
+    });
+
+    it('stores, returns and edits a sense tier, and refuses an unknown tier or popularity', async () => {
+      const tiered = draft('tiered');
+      tiered.types[0].meanings[0] = { ...tiered.types[0].meanings[0], senseTier: 'core' } as never;
+      const created = (await api('post', '/admin/words').send(tiered).expect(201)).body;
+      const meaning = created.types[0].meanings[0];
+      expect(meaning.senseTier).toBe('core');
+      expect((await h.first(meanings, eq(meanings.id, meaning.id))).senseTier).toBe('core');
+
+      const added = (await api('post', `/admin/word-types/${created.types[0].id}/meanings`).send({ senseTier: 'peripheral' }).expect(201)).body;
+      const detail = (await api('get', `/admin/words/${created.wordId}`).expect(200)).body;
+      expect(detail.types[0].meanings.map((m: Json) => m.senseTier).sort()).toEqual(['core', 'peripheral']);
+      expect(detail.types[0].meanings[0]).not.toHaveProperty('popularity');
+      const listed = (await api('get', '/admin/meanings?q=tiered').expect(200)).body;
+      expect(listed.items.map((m: Json) => m.senseTier).sort()).toEqual(['core', 'peripheral']);
+
+      expect((await api('patch', `/admin/meanings/${added.id}`).send({ senseTier: 'common' }).expect(200)).body).toMatchObject({ senseTier: 'common' });
+      expect((await api('patch', `/admin/meanings/${added.id}`).send({ senseTier: null }).expect(200)).body.senseTier).toBeNull();
+      await api('patch', `/admin/meanings/${added.id}`).send({ senseTier: 'rare' }).expect(400);
+      await api('patch', `/admin/meanings/${added.id}`).send({ popularity: 50 }).expect(400);
+      await api('post', `/admin/word-types/${created.types[0].id}/meanings`).send({ senseTier: 'main' }).expect(400);
+      const withPopularity = draft('popular');
+      withPopularity.types[0].meanings[0] = { ...withPopularity.types[0].meanings[0], popularity: 50 } as never;
+      await api('post', '/admin/words').send(withPopularity).expect(400);
     });
 
     it('removes a draft locale with its example translations', async () => {
@@ -374,6 +400,9 @@ describe('admin API', () => {
       expect((await api('patch', `/admin/topics/${topicId}`).send({ iosIcon: 'globe' }).expect(200)).body.iosIcon).toBe('globe');
       expect((await api('patch', `/admin/collections/${id}`).send({ color: null }).expect(200)).body.color).toBeNull();
       expect((await api('get', `/admin/topics/${topicId}`).expect(200)).body.iosIcon).toBe('globe');
+      expect((await api('patch', `/admin/topics/${topicId}`).send({ color: '#2f9bf4' }).expect(200)).body.color).toBe('#2F9BF4');
+      await api('patch', `/admin/topics/${topicId}`).send({ color: '#2F9BF' }).expect(400);
+      expect((await api('get', `/admin/collections/${id}`).expect(200)).body.topics[0].color).toBe('#2F9BF4');
     });
 
     it('deletes only drafts, and only when learners do not use them', async () => {
@@ -509,9 +538,9 @@ describe('admin API', () => {
 
     it('signs in with the login name, and accepts no other bare name', async () => {
       const login = (email: string) => h.http().post('/v1/auth/login').send({ email, password: 'correct-horse' });
-      expect((await login(' Admin ').expect(200)).body.user.email).toBe(SEED_ADMIN.EMAIL);
+      expect((await login(` ${SEED_ADMIN.USERNAME.toUpperCase()} `).expect(200)).body.user.email).toBe(SEED_ADMIN.EMAIL);
       await login('someone').expect(400);
-      await h.http().post('/v1/auth/signup').send({ email: 'admin', password: 'correct-horse' }).expect(400);
+      await h.http().post('/v1/auth/signup').send({ email: SEED_ADMIN.USERNAME, password: 'correct-horse' }).expect(400);
     });
   });
 
@@ -649,6 +678,16 @@ describe('admin API', () => {
       const learner = await h.token('learner');
       await generate({}, learner).expect(403);
       await api('get', '/admin/audio/status', learner).expect(403);
+    });
+
+    it('stores an uploaded file under a content key and refuses other types and learners', async () => {
+      const upload = (type: string, token = admin) => api('post', '/admin/audio/upload', token).attach('audio', Buffer.from('ID3 fake'), { filename: 'a', contentType: type });
+      const first = (await upload('audio/mpeg').expect(200)).body.url;
+      expect(first).toMatch(/^https:\/\/cdn\.example\.invalid\/uploads\/[0-9a-f]{64}\.mp3$/);
+      expect((await upload('audio/mpeg').expect(200)).body.url).toBe(first);
+      expect((await upload('text/plain').expect(400)).body.code).toBe('VALIDATION_FAILED');
+      await api('post', '/admin/audio/upload').expect(400);
+      await upload('audio/mpeg', await h.token('learner')).expect(403);
     });
 
     it('counts live snapshots that still miss the new audio until republished', async () => {

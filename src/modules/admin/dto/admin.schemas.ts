@@ -1,18 +1,22 @@
 import { z } from 'zod';
-import { CEFR_LEVELS, CONTENT_STATUS, MEANING_POPULARITY, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, PARTS_OF_SPEECH, TEMPLATES, VARIANTS, ASSIGNABLE_ROLES } from '../../../common/constants/domain';
+import { CEFR_LEVELS, CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, PARTS_OF_SPEECH, SENSE_TIERS, TEMPLATES, VARIANTS, ASSIGNABLE_ROLES } from '../../../common/constants/domain';
 import { ZodPipe } from '../../../common/http/zod.pipe';
 import { POLICY } from '../../../config/policy';
+import { cleanLemma } from '../../custom-words/domain/custom-word-text';
 import { hasLocaleCopy } from '../../practice-resolver/locale-copy';
 import { hasValidHighlight } from '../services/publication.service';
 
+const lemma = z.string().transform(cleanLemma).pipe(z.string().min(1));
 const locale = z.string().min(2).max(32);
 const editorial = z.enum(Object.values(EDITORIAL_STATE));
-const popularity = z.number().int().min(MEANING_POPULARITY.MIN).max(MEANING_POPULARITY.MAX);
+// NULL counts as common.
+const senseTier = z.enum(SENSE_TIERS).nullable();
 
 export const createWordSchema = z.strictObject({
   language: z.string().max(16).default(LEARNING_LANGUAGE),
-  lemma: z.string().trim().min(1),
-  homographKey: z.string().optional(),
+  lemma,
+  // An empty key is no key: '' and NULL would be two words of one spelling.
+  homographKey: z.string().trim().transform((key) => key || undefined).optional(),
   types: z.array(
     z.strictObject({
       partOfSpeech: z.enum(PARTS_OF_SPEECH),
@@ -20,7 +24,7 @@ export const createWordSchema = z.strictObject({
         z.strictObject({
           cefrLevel: z.enum(CEFR_LEVELS).optional(),
           coreDefinition: z.string().optional(),
-          popularity: popularity.optional(),
+          senseTier: senseTier.optional(),
           // Per meaning: senses of one spelling can sound different.
           pronunciations: z.array(
             z.strictObject({ accentLocale: locale, ipa: z.string().optional(), audioAssetKey: z.string().optional() }),
@@ -73,7 +77,7 @@ const searchText = z.string().trim().min(1).max(100).optional();
 
 export const listWordsSchema = z.object({ ...page, q: searchText, language: z.string().max(16).optional() });
 export type ListWords = z.infer<typeof listWordsSchema>;
-export const patchWordSchema = z.strictObject({ lemma: z.string().trim().min(1).optional(), homographKey: z.string().trim().min(1).nullable().optional() })
+export const patchWordSchema = z.strictObject({ lemma: lemma.optional(), homographKey: z.string().trim().min(1).nullable().optional() })
   .refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchWord = z.infer<typeof patchWordSchema>;
 
@@ -94,13 +98,13 @@ export type ExampleBody = z.infer<typeof exampleSchema>;
 export const meaningSchema = z.strictObject({
   cefrLevel: z.enum(CEFR_LEVELS).optional(),
   coreDefinition: z.string().trim().min(1).optional(),
-  popularity: popularity.optional(),
+  senseTier: senseTier.optional(),
   pronunciations: z.array(pronunciationSchema).default([]),
   examples: z.array(exampleSchema).default([]),
 });
 export type MeaningBody = z.infer<typeof meaningSchema>;
 export const patchMeaningSchema = z.strictObject({
-  cefrLevel: z.enum(CEFR_LEVELS).nullable().optional(), coreDefinition: z.string().trim().min(1).nullable().optional(), popularity: popularity.nullable().optional(),
+  cefrLevel: z.enum(CEFR_LEVELS).nullable().optional(), coreDefinition: z.string().trim().min(1).nullable().optional(), senseTier: senseTier.optional(),
 })
   .refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchMeaning = z.infer<typeof patchMeaningSchema>;
@@ -140,9 +144,9 @@ export const createCollectionSchema = z.strictObject({ ...catalogEntry, color: c
 export type CreateCollection = z.infer<typeof createCollectionSchema>;
 export const patchCollectionSchema = z.strictObject({ ...patchEntry, color: color.optional() }).refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchCollection = z.infer<typeof patchCollectionSchema>;
-export const createTopicSchema = z.strictObject({ ...catalogEntry, iosIcon: iosIcon.optional() });
+export const createTopicSchema = z.strictObject({ ...catalogEntry, iosIcon: iosIcon.optional(), color: color.optional() });
 export type CreateTopic = z.infer<typeof createTopicSchema>;
-export const patchTopicSchema = z.strictObject({ ...patchEntry, iosIcon: iosIcon.optional() }).refine(notEmpty, NOTHING_TO_UPDATE);
+export const patchTopicSchema = z.strictObject({ ...patchEntry, iosIcon: iosIcon.optional(), color: color.optional() }).refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchTopic = z.infer<typeof patchTopicSchema>;
 export const catalogLocaleSchema = z.strictObject({ title: z.string().trim().min(1), description: z.string().trim().min(1).nullable().optional() });
 export type CatalogLocale = z.infer<typeof catalogLocaleSchema>;

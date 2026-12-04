@@ -1,8 +1,6 @@
 export const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type CefrLevel = (typeof CEFR_LEVELS)[number];
 
-export const MEANING_POPULARITY = { MIN: 0, MAX: 100 } as const;
-
 export const TEMPLATE = {
   SELECT: 'select',
   MATCH: 'match',
@@ -88,6 +86,7 @@ export const SESSION_MODE = {
   CHECKPOINT_CHALLENGE: 'checkpoint_challenge',
   RANDOM_PRACTICE: 'random_practice',
   WEAK_WORDS_PRACTICE: 'weak_words_practice',
+  SPEAKING_PRACTICE: 'speaking_practice',
 } as const;
 export type SessionMode = (typeof SESSION_MODE)[keyof typeof SESSION_MODE];
 export const SESSION_MODES = Object.values(SESSION_MODE);
@@ -103,6 +102,7 @@ export const TASK_PHASE = {
   CHECKPOINT_CHALLENGE: 'checkpoint_challenge',
   RANDOM_PRACTICE: 'random_practice',
   WEAK_WORDS_PRACTICE: 'weak_words_practice',
+  SPEAKING_PRACTICE: 'speaking_practice',
 } as const;
 export type TaskPhase = (typeof TASK_PHASE)[keyof typeof TASK_PHASE];
 
@@ -122,45 +122,39 @@ export const FSRS_GRADE_VALUE: Record<FsrsGrade, 1 | 2 | 3 | 4> = {
   [FSRS_GRADE.AGAIN]: 1, [FSRS_GRADE.HARD]: 2, [FSRS_GRADE.GOOD]: 3, [FSRS_GRADE.EASY]: 4,
 };
 
-// Form skills only: whether the learner remembers the meaning is FSRS's job.
+// Task-type labels on the results sheet; memory itself is FSRS's job.
 export const SKILL = {
   LISTENING: 'listening',
   SPEAKING: 'speaking',
   SPELLING: 'spelling',
 } as const;
 export type Skill = (typeof SKILL)[keyof typeof SKILL];
-export const SKILLS = Object.values(SKILL);
 
-export const SKILL_STATUS = {
-  NOT_VERIFIED: 'not_verified',
-  DEMONSTRATED: 'demonstrated',
-} as const;
-export type SkillStatus = (typeof SKILL_STATUS)[keyof typeof SKILL_STATUS];
+// `not_tried` means the learner has no row; it is never stored.
+export const SPEAKING_STATUS = { NOT_TRIED: 'not_tried', PRACTICING: 'practicing', FLUENT: 'fluent' } as const;
+export type SpeakingStatus = (typeof SPEAKING_STATUS)[keyof typeof SPEAKING_STATUS];
+export type StoredSpeakingStatus = Exclude<SpeakingStatus, typeof SPEAKING_STATUS.NOT_TRIED>;
 
-/** Why an evidence row is not direct; an empty list means direct. */
-export const SKILL_ISSUE = {
-  FAILED: 'failed',
-  ASSISTED: 'assisted',
-} as const;
-export type SkillIssue = (typeof SKILL_ISSUE)[keyof typeof SKILL_ISSUE];
+/** How a recording was graded: a transcript on the device (pass/fail) or an Azure score. */
+export const SPEAKING_METHOD = { DEVICE: 'device', AZURE: 'azure' } as const;
+export type SpeakingMethod = (typeof SPEAKING_METHOD)[keyof typeof SPEAKING_METHOD];
 
-export const EVIDENCE_REASON = {
-  NEW_PRACTICE: 'new_practice',
-  HINTED: 'hinted',
-  REVEALED: 'revealed',
-  RETRIED: 'retried',
-  PRIMED: 'primed',
-  WEAK_TEMPLATE: 'weak_template',
-  QUALITY_UNQUALIFIED: 'quality_unqualified',
-  AUDIO_NOT_PLAYED: 'audio_not_played',
-  INVALID_RECORDING: 'invalid_recording',
-  // Only on rows backfilled by migration 0010 whose plan was already cleared.
-  UNKNOWN: 'unknown',
-} as const;
-export type EvidenceReason = (typeof EVIDENCE_REASON)[keyof typeof EVIDENCE_REASON];
+export const SPEAKING_CHANGE = { BECAME_FLUENT: 'became_fluent', SLIPPED: 'slipped' } as const;
+export type SpeakingChange = (typeof SPEAKING_CHANGE)[keyof typeof SPEAKING_CHANGE];
+
+/** Why a practice answer is left out of the results groups: it says nothing about the learner. */
+export const PRACTICE_EXCLUDED_REASON = { INVALID_RECORDING: 'invalid_recording', UNAVAILABLE: 'unavailable' } as const;
+export type PracticeExcludedReason = (typeof PRACTICE_EXCLUDED_REASON)[keyof typeof PRACTICE_EXCLUDED_REASON];
 
 export const VALIDITY = { VALID: 'valid', INVALID: 'invalid' } as const;
 export type Validity = (typeof VALIDITY)[keyof typeof VALIDITY];
+
+// Recording score bands the app colours by; thresholds in POLICY.speech.
+export const PRONUNCIATION_BAND = { EXCELLENT: 'excellent', GOOD: 'good', FAIR: 'fair', POOR: 'poor' } as const;
+export type PronunciationBand = (typeof PRONUNCIATION_BAND)[keyof typeof PRONUNCIATION_BAND];
+
+export const SYLLABLE_BAND = { GOOD: 'good', POOR: 'poor' } as const;
+export type SyllableBand = (typeof SYLLABLE_BAND)[keyof typeof SYLLABLE_BAND];
 
 export const DELIVERY_MODE = { AUDIO: 'audio', FALLBACK: 'fallback', NONE: 'none' } as const;
 export type DeliveryMode = (typeof DELIVERY_MODE)[keyof typeof DELIVERY_MODE];
@@ -216,10 +210,6 @@ export const PRACTICE_GROUP = { CLEAN: 'clean', HELPED: 'helped', MISSED: 'misse
 export type PracticeGroup = (typeof PRACTICE_GROUP)[keyof typeof PRACTICE_GROUP];
 export const PRACTICE_GROUPS = Object.values(PRACTICE_GROUP);
 
-export const SKILL_CHANGE = { LEVELED_UP: 'leveledUp', CLEARED: 'cleared', PENDING_CONFIRM: 'pendingConfirm', REGRESSED: 'regressed' } as const;
-export type SkillChange = (typeof SKILL_CHANGE)[keyof typeof SKILL_CHANGE];
-export const SKILL_CHANGES = Object.values(SKILL_CHANGE);
-
 /** Why a word landed in a weaker group: the answer that decided it. Shown per word on the results sheet. */
 export const RESULT_CAUSE = {
   HINTED: 'hinted',
@@ -247,6 +237,32 @@ export const JOURNEY_NODE_STATE = { LOCKED: 'locked', CURRENT: 'current', COMPLE
 export type JourneyNodeState = (typeof JOURNEY_NODE_STATE)[keyof typeof JOURNEY_NODE_STATE];
 export const JOURNEY_SEGMENT_STATUS = { COMPLETED: 'completed', ACTIVE: 'active', PREVIEW: 'preview' } as const;
 export type JourneySegmentStatus = (typeof JOURNEY_SEGMENT_STATUS)[keyof typeof JOURNEY_SEGMENT_STATUS];
+
+export const HISTORY_PERIOD = { WEEK: 'week', MONTH: 'month', ALL: 'all' } as const;
+export type HistoryPeriod = (typeof HISTORY_PERIOD)[keyof typeof HISTORY_PERIOD];
+export const HISTORY_PERIODS = Object.values(HISTORY_PERIOD);
+export const HISTORY_BUCKET = { DAY: 'day', MONTH: 'month', QUARTER: 'quarter', YEAR: 'year' } as const;
+export type HistoryBucket = (typeof HISTORY_BUCKET)[keyof typeof HISTORY_BUCKET];
+/** `topicId` filter of the journey's word list for words learned outside any Topic. */
+export const JOURNEY_TOPIC_FILTER = { NONE: 'none' } as const;
+
+export const CONTENT_REPORT_SOURCE = { LEARN_CARD: 'learn_card', PRACTICE_TASK: 'practice_task', WORD_DETAIL: 'word_detail' } as const;
+export type ContentReportSource = (typeof CONTENT_REPORT_SOURCE)[keyof typeof CONTENT_REPORT_SOURCE];
+export const CONTENT_REPORT_REASON = {
+  INCORRECT_MEANING: 'incorrect_meaning',
+  INCORRECT_DEFINITION: 'incorrect_definition',
+  INCORRECT_EXAMPLE: 'incorrect_example',
+  ANSWER_SHOULD_BE_ACCEPTED: 'answer_should_be_accepted',
+  INCORRECT_QUESTION: 'incorrect_question',
+  AUDIO_ISSUE: 'audio_issue',
+  OTHER: 'other',
+} as const;
+export type ContentReportReason = (typeof CONTENT_REPORT_REASON)[keyof typeof CONTENT_REPORT_REASON];
+export const CONTENT_REPORT_REASONS = Object.values(CONTENT_REPORT_REASON);
+export const CONTENT_REPORT_STATUS = { PENDING: 'pending', UNDER_REVIEW: 'under_review', RESOLVED: 'resolved', DISMISSED: 'dismissed' } as const;
+export type ContentReportStatus = (typeof CONTENT_REPORT_STATUS)[keyof typeof CONTENT_REPORT_STATUS];
+export const CONTENT_REPORT_STATUSES = Object.values(CONTENT_REPORT_STATUS);
+export const CONTENT_REPORT_SORT = { OLDEST: 'oldest', MOST_REPORTED: 'most_reported' } as const;
 
 export const GAME_MODE = { MATCH_MADNESS: 'match_madness' } as const;
 export type GameMode = (typeof GAME_MODE)[keyof typeof GAME_MODE];
@@ -280,6 +296,13 @@ export const ADMIN_ROLES = [ADMIN_ROLE.EDITOR, ADMIN_ROLE.ADMIN] as const;
 export const ASSIGNABLE_ROLES = [ADMIN_ROLE.EDITOR] as const;
 
 export const MEANING_ORIGIN = { CURATED: 'curated', AI_GENERATED: 'ai_generated' } as const;
+/** How central a Meaning is to its Word; NULL in the DB counts as COMMON. */
+export const SENSE_TIER = { CORE: 'core', COMMON: 'common', PERIPHERAL: 'peripheral' } as const;
+export type SenseTier = (typeof SENSE_TIER)[keyof typeof SENSE_TIER];
+export const SENSE_TIERS = Object.values(SENSE_TIER);
+/** A new-learning item: the first Meaning of an unknown Word, or a further Meaning of a known one. */
+export const NEW_ITEM_KIND = { NEW_WORD: 'new_word', EXPANSION: 'expansion' } as const;
+export type NewItemKind = (typeof NEW_ITEM_KIND)[keyof typeof NEW_ITEM_KIND];
 export type MeaningOrigin = (typeof MEANING_ORIGIN)[keyof typeof MEANING_ORIGIN];
 
 export const LEXICAL_DRAFT_KIND = { WORD: 'word', MEANING: 'meaning', TRANSLATION: 'translation' } as const;
@@ -312,6 +335,8 @@ export const NEW_WORD_REASON = {
   SCOPE_LIMITED: 'scope_limited',
   SCOPE_EXHAUSTED: 'scope_exhausted',
   REVIEW_ONLY: 'review_only',
+  // Free tier: the learner has used every new word it allows.
+  FREE_LIMIT: 'free_limit',
 } as const;
 export type NewWordReason = (typeof NEW_WORD_REASON)[keyof typeof NEW_WORD_REASON];
 export type WithheldReason = Exclude<NewWordReason, typeof NEW_WORD_REASON.GOAL>;
@@ -319,6 +344,10 @@ export type WithheldReason = Exclude<NewWordReason, typeof NEW_WORD_REASON.GOAL>
 export const NEW_WORD_OVERRIDE_MODE = { UNTIL_DATE: 'until_date', UNTIL_BACKLOG_CLEAR: 'until_backlog_clear' } as const;
 export type NewWordOverrideMode = (typeof NEW_WORD_OVERRIDE_MODE)[keyof typeof NEW_WORD_OVERRIDE_MODE];
 export const NEW_WORD_OVERRIDE_MODES = Object.values(NEW_WORD_OVERRIDE_MODE);
+
+/** Daily sizing: AUTO splits a session length (user_settings.session_minutes), FIXED keeps daily_new_word_goal. */
+export const SESSION_SIZE_MODE = { AUTO: 'auto', FIXED: 'fixed' } as const;
+export type SessionSizeMode = (typeof SESSION_SIZE_MODE)[keyof typeof SESSION_SIZE_MODE];
 
 export const NEW_WORDS_BLOCKED_REASON = { SCOPE_EXHAUSTED: 'scope_exhausted', CHECKPOINT_GATE: 'checkpoint_gate' } as const;
 export type NewWordsBlockedReason = (typeof NEW_WORDS_BLOCKED_REASON)[keyof typeof NEW_WORDS_BLOCKED_REASON];
@@ -331,6 +360,10 @@ export const EVENT_SCHEMA_VERSION = 1;
 export const DEFAULT_LOCALE = 'vi-VN';
 /** Every uiLocale the app ships; learning content must exist in all of them. Markets: iOS LOCALIZATION_MARKETS.md. */
 export const APP_LOCALES = ['vi-VN', 'en-US', 'hi-IN', 'es-MX', 'ja-JP', 'pt-BR', 'ko-KR', 'zh-TW', 'th-TH', 'ar-SA', 'id-ID'] as const;
+
+/** Requests per client IP share one counter per bucket (POLICY.rateLimit). */
+export const RATE_LIMIT_BUCKET = { PUBLIC: 'public', AUTH: 'auth' } as const;
+export type RateLimitBucket = (typeof RATE_LIMIT_BUCKET)[keyof typeof RATE_LIMIT_BUCKET];
 export const DEFAULT_ACCENT = 'en-US';
 export const LEARNING_LANGUAGE = 'en';
 
@@ -393,3 +426,19 @@ export const REPORT_STATUS = { OPEN: 'open', RESOLVED: 'resolved' } as const;
 export const RANKING_POSITION_KIND = { RANK: 'rank', PERCENTILE: 'percentile', UNRANKED: 'unranked' } as const;
 export type RankingPositionKind = (typeof RANKING_POSITION_KIND)[keyof typeof RANKING_POSITION_KIND];
 export const LEADERBOARD_VIEW = { TOP: 'top', AROUND: 'around' } as const;
+
+export const ENTITLEMENT_SOURCE = { APPSTORE: 'appstore', PLAYSTORE: 'playstore', REDEEM: 'redeem' } as const;
+export type EntitlementSource = (typeof ENTITLEMENT_SOURCE)[keyof typeof ENTITLEMENT_SOURCE];
+/** Stored as a Play subscription's environment; App Store rows keep Apple's own value. */
+export const PLAYSTORE_ENVIRONMENT = { SANDBOX: 'sandbox', PRODUCTION: 'production' } as const;
+
+/** active and grace grant Premium until expiresAt; the others never do. */
+export const ENTITLEMENT_STATUS = { ACTIVE: 'active', GRACE: 'grace', EXPIRED: 'expired', REVOKED: 'revoked' } as const;
+export type EntitlementStatus = (typeof ENTITLEMENT_STATUS)[keyof typeof ENTITLEMENT_STATUS];
+
+/** Which Azure Speech resource scored a take: the F0 one first, S0 when it is busy. */
+export const SPEECH_TIER = { FREE: 'free', STANDARD: 'standard' } as const;
+export type SpeechTier = (typeof SPEECH_TIER)[keyof typeof SPEECH_TIER];
+
+export const PLAN_TIER = { FREE: 'free', PREMIUM: 'premium' } as const;
+export type PlanTier = (typeof PLAN_TIER)[keyof typeof PLAN_TIER];

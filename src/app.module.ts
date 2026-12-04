@@ -4,6 +4,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { SupabaseJwtGuard } from './common/auth/supabase-jwt.guard';
 import { UserIdCache } from './common/auth/user-id-cache';
 import { ApiExceptionFilter } from './common/http/api-exception.filter';
+import { RateLimiter, RateLimitGuard } from './common/http/rate-limit';
 import { DbModule } from './db/db.module';
 import { AdminController } from './modules/admin/controllers/admin.controller';
 import { AdminCatalogController, AdminPracticeItemsController, AdminUsersController, AdminWordsController } from './modules/admin/controllers/admin-content.controller';
@@ -22,7 +23,7 @@ import { AdminUsersRepository } from './modules/admin/repositories/admin-users.r
 import { AuthController } from './modules/auth/controllers/auth.controller';
 import { AuthProvider } from './modules/auth/providers/auth.provider';
 import { AuthService } from './modules/auth/services/auth.service';
-import { CatalogController } from './modules/catalog/controllers/catalog.controller';
+import { CatalogController, PublicCatalogController } from './modules/catalog/controllers/catalog.controller';
 import { AnthropicLexicalProvider } from './modules/custom-words/providers/anthropic-lexical.provider';
 import { AudioStorage, R2AudioStorage } from './modules/custom-words/providers/audio-storage';
 import { CustomWordsController } from './modules/custom-words/controllers/custom-words.controller';
@@ -49,7 +50,7 @@ import { ProgressController } from './modules/progress/controllers/progress.cont
 import { ProgressService } from './modules/progress/services/progress.service';
 import { CommitService } from './modules/session-commit/services/commit.service';
 import { SessionCommitController } from './modules/session-commit/controllers/session-commit.controller';
-import { PlacementController } from './modules/placement/controllers/placement.controller';
+import { PlacementController, PublicPlacementController } from './modules/placement/controllers/placement.controller';
 import { PlacementRepository } from './modules/placement/repositories/placement.repository';
 import { PlacementService } from './modules/placement/services/placement.service';
 import { PlannerRepository } from './modules/session-planner/repositories/planner.repository';
@@ -57,6 +58,7 @@ import { PlannerService } from './modules/session-planner/services/planner.servi
 import { SessionPlannerController } from './modules/session-planner/controllers/session-planner.controller';
 import { SpeechController } from './modules/speech/controllers/speech.controller';
 import { AzureRestSpeechProvider, SpeechProvider } from './modules/speech/providers/speech.provider';
+import { SpeechQuotaService } from './modules/speech/services/speech-quota.service';
 import { SpeechService } from './modules/speech/services/speech.service';
 import { CheckpointController } from './modules/checkpoint/controllers/checkpoint.controller';
 import { CheckpointService } from './modules/checkpoint/services/checkpoint.service';
@@ -80,30 +82,53 @@ import { EffortRepository } from './modules/learning-points/repositories/effort.
 import { MeRankingController, RankingController } from './modules/ranking/controllers/ranking.controller';
 import { RankingRepository } from './modules/ranking/repositories/ranking.repository';
 import { RankingService } from './modules/ranking/services/ranking.service';
+import {
+  AdminRedeemCodesController, AppStoreNotificationsController, MeEntitlementController, PlayStoreNotificationsController,
+} from './modules/entitlement/controllers/entitlement.controller';
+import { GooglePlayApiClient, GooglePlayClient } from './modules/entitlement/providers/google-play.client';
+import { GooglePubSubPushVerifier, PubSubPushVerifier } from './modules/entitlement/providers/pubsub-push.verifier';
+import { EntitlementRepository } from './modules/entitlement/repositories/entitlement.repository';
+import { AdminContentReportController, ContentReportController } from './modules/content-report/controllers/content-report.controller';
+import { ContentReportRepository } from './modules/content-report/repositories/content-report.repository';
+import { ContentReportService } from './modules/content-report/services/content-report.service';
+import { LearningHistoryController } from './modules/learning-history/controllers/learning-history.controller';
+import { LearningHistoryRepository } from './modules/learning-history/repositories/learning-history.repository';
+import { LearningHistoryService } from './modules/learning-history/services/learning-history.service';
+import { AppStoreService } from './modules/entitlement/services/appstore.service';
+import { EntitlementService } from './modules/entitlement/services/entitlement.service';
+import { PlayStoreService } from './modules/entitlement/services/playstore.service';
 
 @Module({
   imports: [DbModule, ScheduleModule.forRoot()],
   controllers: [
-    AuthController, IdentityController, PlacementController, CatalogController, ProgressController, SessionPlannerController,
-    SessionCommitController, SpeechController, CheckpointController, JourneyController, ChallengeController, ReviewLoadController, CustomWordsController, AdminController,
+    AuthController, IdentityController, PlacementController, PublicPlacementController, CatalogController, PublicCatalogController, ProgressController, SessionPlannerController,
+    SessionCommitController, SpeechController, CheckpointController, JourneyController, LearningHistoryController, ContentReportController, AdminContentReportController, ChallengeController, ReviewLoadController, CustomWordsController, AdminController,
     AdminWordsController, AdminPracticeItemsController, AdminCatalogController, AdminUsersController, AdminRankingController, AdminAudioController,
-    MeRankingController, RankingController, HealthController,
+    MeRankingController, RankingController, HealthController, MeEntitlementController, AppStoreNotificationsController, PlayStoreNotificationsController,
+    AdminRedeemCodesController,
   ],
   providers: [
-    UserIdCache, UserProvisioningRepository, SpeechRepository,
+    UserIdCache, UserProvisioningRepository, SpeechRepository, RateLimiter,
+    // Runs first, so a refused request never reaches token checks.
+    { provide: APP_GUARD, useClass: RateLimitGuard },
     { provide: APP_GUARD, useClass: SupabaseJwtGuard },
     { provide: APP_FILTER, useClass: ApiExceptionFilter },
     { provide: SpeechProvider, useClass: AzureRestSpeechProvider },
     { provide: LexicalProvider, useClass: AnthropicLexicalProvider },
     { provide: TtsProvider, useClass: ElevenLabsTtsProvider },
     { provide: AudioStorage, useClass: R2AudioStorage },
+    { provide: GooglePlayClient, useClass: GooglePlayApiClient },
+    { provide: PubSubPushVerifier, useClass: GooglePubSubPushVerifier },
     AuthProvider, AuthService, IdentityService, PlacementRepository, PlacementService, AccountDeletionService, ProgressService, PlannerRepository, PlannerService, CommitService,
-    SpeechService, CheckpointService, JourneyService, ChallengeMapService, ChallengeRunService, ChallengeRepository, MaintenanceService, AdminService, PublicationService,
+    SpeechService, SpeechQuotaService, CheckpointService, JourneyService, ChallengeMapService, ChallengeRunService, ChallengeRepository, MaintenanceService, AdminService, PublicationService,
     AdminRepository, PublicationRepository, AdminWordsRepository, AdminPracticeItemsRepository, AdminCatalogRepository, AdminUsersRepository,
     AdminWordsService, AdminPracticeItemsService, AdminCatalogService, AdminUsersService,
     CommitRepository, ProgressRepository, IdentityRepository, AccountDeletionRepository, CheckpointRepository, JourneyRepository, MaintenanceRepository, CatalogRepository,
     CustomWordsRepository, CustomWordsService, CustomWordsWorker, PronunciationAudio, ReviewLoadRepository, ReviewLoadService,
     EffortRepository, RankingRepository, RankingService, AdminRankingService, AdminAudioRepository, AdminAudioService,
+    EntitlementRepository, EntitlementService, AppStoreService, LearningHistoryRepository, LearningHistoryService,
+    ContentReportRepository, ContentReportService,
+    EntitlementRepository, EntitlementService, AppStoreService, PlayStoreService,
   ],
 })
 export class AppModule {}

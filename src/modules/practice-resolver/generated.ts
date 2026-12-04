@@ -2,7 +2,7 @@ import {
   ASSESSMENT_INTENT, AssessmentIntent, PROMPT_TYPE, PromptType, TEMPLATE, Template, VARIANT, Variant,
 } from '../../common/constants/domain';
 import { POLICY } from '../../config/policy';
-import { splitGraphemes } from '../practice-evaluator/normalizer';
+import { normalizeAnswer, splitGraphemes } from '../practice-evaluator/normalizer';
 import { Rng, shuffle } from '../session-planner/domain/interleave';
 import { resolveAudioUrl } from './asset-url';
 import { copyFor } from './locale-copy';
@@ -80,7 +80,11 @@ function pickDistractors(values: string[], correct: string, rng: Rng) {
   return unique.length > 0 ? unique.slice(0, wanted) : null;
 }
 
-const othersOf = (target: MeaningSnapshot, pool: DistractorView[]) => pool.filter((d) => d.wordId !== target.wordId);
+// Never a sibling Meaning (same Word), nor a homograph Word spelled the same: either would be a second right answer.
+const othersOf = (target: MeaningSnapshot, pool: DistractorView[]) => {
+  const lemma = target.lemma.trim().toLowerCase();
+  return pool.filter((d) => d.wordId !== target.wordId && d.lemma.trim().toLowerCase() !== lemma);
+};
 
 export function buildSelectGloss(target: MeaningSnapshot, pool: DistractorView[], promptType: PromptType, ctx: ResolveContext, rng: Rng) {
   const wrong = pickDistractors(othersOf(target, pool).map((d) => d.meaningText), target.meaningText, rng);
@@ -104,7 +108,10 @@ export function buildSelectGloss(target: MeaningSnapshot, pool: DistractorView[]
 }
 
 export function buildSelectReverse(target: MeaningSnapshot, pool: DistractorView[], ctx: ResolveContext, rng: Rng) {
-  const wrong = pickDistractors(othersOf(target, pool).map((d) => d.lemma), target.lemma, rng);
+  // A synonym with the same gloss would be a second right answer.
+  const gloss = normalizeAnswer(target.meaningText);
+  const others = othersOf(target, pool).filter((d) => normalizeAnswer(d.meaningText) !== gloss);
+  const wrong = pickDistractors(others.map((d) => d.lemma), target.lemma, rng);
   if (!wrong) return null;
   const { options, correctOptionId } = buildOptions(target.lemma, wrong, rng);
   return assemble({
@@ -178,7 +185,8 @@ export function buildFlyReorder(target: MeaningSnapshot, ctx: ResolveContext, rn
 }
 
 // Text prompt only: an audio prompt would let the learner just repeat the clip.
-export function buildRecording(target: MeaningSnapshot, ctx: ResolveContext) {
+/** With `meaningCue`, the client first shows the meaning for an unscored try; only the read-aloud is scored. */
+export function buildRecording(target: MeaningSnapshot, ctx: ResolveContext, { meaningCue }: { meaningCue: boolean }) {
   const pronunciation = pronunciationFor(target, ctx.accent);
   if (!pronunciation) return null;
   return assemble({
@@ -186,7 +194,12 @@ export function buildRecording(target: MeaningSnapshot, ctx: ResolveContext) {
     variant: VARIANT.SCRIPTED_PRONUNCIATION,
     intent: ASSESSMENT_INTENT.PRONUNCIATION,
     prompt: textPrompt(target.lemma),
-    body: { question: copyFor(ctx.locale, 'recording.question'), assessment: AZURE_ASSESSMENT },
+    body: {
+      question: copyFor(ctx.locale, 'recording.question'),
+      assessment: AZURE_ASSESSMENT,
+      ...(pronunciation.ipa?.trim() && { ipa: pronunciation.ipa.trim() }),
+      ...(meaningCue && { meaningCue: { text: target.meaningText, question: copyFor(ctx.locale, 'recording.meaningCue.question') } }),
+    },
     evaluation: { acceptedResponses: [target.lemma] },
     key: { referenceText: target.lemma, referenceLocale: pronunciation.accentLocale },
     answerTexts: [],

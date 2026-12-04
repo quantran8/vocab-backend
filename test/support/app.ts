@@ -1,4 +1,5 @@
 import { UserIdCache } from '../../src/common/auth/user-id-cache';
+import { RateLimiter } from '../../src/common/http/rate-limit';
 import { randomUUID } from 'node:crypto';
 import { createServer, Server } from 'node:http';
 import { AddressInfo } from 'node:net';
@@ -11,13 +12,19 @@ import request from 'supertest';
 import { seedTopic, SeedWord } from '../../src/seed/seed-content';
 import { AppModule } from '../../src/app.module';
 import { Clock } from '../../src/common/clock';
-import { VALIDITY } from '../../src/common/constants/domain';
+import { ENTITLEMENT_SOURCE, ENTITLEMENT_STATUS, VALIDITY } from '../../src/common/constants/domain';
 import { addHours } from '../../src/common/constants/time';
 import { configureCors } from '../../src/common/http/cors';
 import { createHttpAdapter } from '../../src/common/http/http-adapter';
 import { DB, Db, QueryStats } from '../../src/db/db';
 import { AdminService } from '../../src/modules/admin/services/admin.service';
 import { AudioStorage } from '../../src/modules/custom-words/providers/audio-storage';
+import { ApiError } from '../../src/common/http/api-error';
+import type { EntitlementRow } from '../../src/modules/entitlement/domain/entitlement';
+import type { PlaySubscription } from '../../src/modules/entitlement/domain/playstore';
+import { GooglePlayClient } from '../../src/modules/entitlement/providers/google-play.client';
+import { PubSubPushVerifier } from '../../src/modules/entitlement/providers/pubsub-push.verifier';
+import { EntitlementRepository } from '../../src/modules/entitlement/repositories/entitlement.repository';
 import { CustomWordsService } from '../../src/modules/custom-words/services/custom-words.service';
 import { GeneratedWord, GenerateRequest, LexicalProvider, SourceMeaning, TranslatedMeaning } from '../../src/modules/custom-words/providers/lexical.provider';
 import { TtsProvider } from '../../src/modules/custom-words/providers/tts.provider';
@@ -81,7 +88,7 @@ export class FakeSpeech extends SpeechProvider {
 }
 
 const sense = (lemma: string, locale: string, overrides: Partial<GeneratedWord['senses'][number]> = {}): GeneratedWord['senses'][number] => ({
-  partOfSpeech: 'noun', ipa: `/${lemma}/`, cefrLevel: 'B1', popularity: 50, meaningText: `${locale} gloss of ${lemma}`, definitionText: `${locale} definition of ${lemma}`,
+  partOfSpeech: 'noun', ipa: `/${lemma}/`, cefrLevel: 'B1', senseTier: 'core', meaningText: `${locale} gloss of ${lemma}`, definitionText: `${locale} definition of ${lemma}`,
   examples: [{ text: `Use ${lemma} here.`, translation: `${locale} sentence`, target: lemma }], ...overrides,
 });
 
@@ -103,7 +110,7 @@ export class FakeLexical extends LexicalProvider {
     if (this.duplicateOf !== null) return { isValidWord: true, lemma, duplicateOfIndex: this.duplicateOf, senses: [] };
     const senses = request.context
       ? [sense(lemma, request.locale, { partOfSpeech: 'verb', meaningText: `${request.locale} ${request.context}`, ...(this.ipa && { ipa: this.ipa }) })]
-      : [sense(lemma, request.locale), sense(lemma, request.locale, { partOfSpeech: 'verb', meaningText: `${request.locale} verb of ${lemma}` })];
+      : [sense(lemma, request.locale), sense(lemma, request.locale, { partOfSpeech: 'verb', senseTier: 'common', meaningText: `${request.locale} verb of ${lemma}` })];
     return { isValidWord: true, lemma, duplicateOfIndex: null, senses };
   }
 
@@ -136,6 +143,27 @@ export class FakeAudioStorage extends AudioStorage {
   }
 }
 
+/** Subscriptions by purchase token for `PLAY_PACKAGE`; `error` stands for Google failing. */
+export class FakeGooglePlay extends GooglePlayClient {
+  subscriptions = new Map<string, PlaySubscription>();
+  calls: string[] = [];
+  error?: Error;
+  async subscription(packageName: string, purchaseToken: string) {
+    this.calls.push(purchaseToken);
+    if (this.error) throw this.error;
+    return packageName === PLAY_PACKAGE ? this.subscriptions.get(purchaseToken) ?? null : null;
+  }
+}
+
+export const PLAY_PACKAGE = 'com.syll';
+export const PUSH_TOKEN = 'good-push-token';
+
+export class FakePushVerifier extends PubSubPushVerifier {
+  async verify(authorization: string | undefined) {
+    if (authorization !== `Bearer ${PUSH_TOKEN}`) throw new ApiError('UNAUTHORIZED', 'Invalid push token');
+  }
+}
+
 export const seedWord = (i: number, overrides: Partial<SeedWord> = {}): SeedWord => {
   const lemma = `word${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + (Math.floor(i / 26) % 26))}`;
   return {
@@ -161,6 +189,7 @@ export interface Harness {
   lexical: FakeLexical;
   tts: FakeTts;
   authAdmin: FakeAuthAdmin;
+  play: FakeGooglePlay;
   customWords: CustomWordsService;
   planner: PlannerService;
   http: () => ReturnType<typeof request>;
@@ -171,7 +200,10 @@ export interface Harness {
   countQueries: <T>(run: () => Promise<T>) => Promise<{ result: T; queries: number }>;
 }
 
-export async function createHarness(): Promise<Harness> {
+const PREMIUM: EntitlementRow = { source: ENTITLEMENT_SOURCE.REDEEM, status: ENTITLEMENT_STATUS.ACTIVE, expiresAt: new Date('2100-01-01'), productId: null, autoRenew: null };
+
+/** Learners are Premium unless the test is about the free plan. */
+export async function createHarness({ freePlan = false } = {}): Promise<Harness> {
   const { publicKey, privateKey } = await generateKeyPair('RS256');
   const jwk = { ...(await exportJWK(publicKey)), kid: 'test', alg: 'RS256', use: 'sig' };
   const authUsers: FakeAuthUser[] = [];
@@ -253,23 +285,32 @@ export async function createHarness(): Promise<Harness> {
   const speech = new FakeSpeech();
   const lexical = new FakeLexical();
   const tts = new FakeTts();
+  const play = new FakeGooglePlay();
   const module = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(Clock).useValue(clock)
     .overrideProvider(SpeechProvider).useValue(speech)
     .overrideProvider(LexicalProvider).useValue(lexical)
     .overrideProvider(TtsProvider).useValue(tts)
     .overrideProvider(AudioStorage).useValue(new FakeAudioStorage())
+    .overrideProvider(GooglePlayClient).useValue(play)
+    .overrideProvider(PubSubPushVerifier).useValue(new FakePushVerifier())
     .compile();
   const app = module.createNestApplication<NestFastifyApplication>(createHttpAdapter());
   configureCors(app);
   await app.init();
   await app.getHttpAdapter().getInstance().ready();
 
+  if (!freePlan) {
+    const entitlements = app.get(EntitlementRepository);
+    const stored = entitlements.entitlements.bind(entitlements);
+    entitlements.entitlements = async (userId) => [...await stored(userId), PREMIUM];
+  }
+
   const db = app.get<Db>(DB);
   const stats = app.get(QueryStats);
 
   return {
-    app, db, authUsers, authAdmin, clock, speech, lexical, tts,
+    app, db, authUsers, authAdmin, clock, speech, lexical, tts, play,
     customWords: app.get(CustomWordsService),
     count: async (table, where) => (await db.select({ n: countRows() }).from(table).where(where))[0].n,
     first: async (table, where) => {
@@ -289,11 +330,14 @@ export async function createHarness(): Promise<Harness> {
       clock.current = START;
       authUsers.length = 0;
       app.get(UserIdCache).clear();
+      app.get(RateLimiter).clear();
       Object.assign(lexical, { generated: [], translated: [], duplicateOf: null, ipa: undefined, error: undefined });
       lexical.lemmas.clear();
       lexical.invalid.clear();
       Object.assign(tts, { calls: [], voices: [], error: undefined });
       Object.assign(authAdmin, { deleted: [], deleteStatus: 200 });
+      Object.assign(play, { calls: [], error: undefined });
+      play.subscriptions.clear();
       const { rows } = await db.execute<{ tablename: string }>(sql`SELECT tablename FROM pg_tables WHERE schemaname = 'public'`);
       await db.execute(sql.raw(`TRUNCATE ${rows.map((t) => `"${t.tablename}"`).join(', ')} CASCADE`));
     },

@@ -25,7 +25,23 @@ env:
   EDGE_DIR: ${{ vars.EDGE_DIR || '/opt/money-space' }}
 
 jobs:
+  test:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Same pnpm as the Dockerfile.
+      - run: corepack enable && corepack prepare pnpm@11.18.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
   build:
+    needs: test
     if: github.ref == 'refs/heads/master'
     # Native runner: arm64 under QEMU crashes Node layers and takes 10+ minutes.
     runs-on: ${{ vars.BUILD_PLATFORM == 'linux/amd64' && 'ubuntu-latest' || 'ubuntu-24.04-arm' }}
@@ -141,6 +157,12 @@ jobs:
           DB_POOL_SIZE: ${{ vars.DB_POOL_SIZE }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
+          AZURE_SPEECH_FREE_KEY: ${{ secrets.AZURE_SPEECH_FREE_KEY }}
+          AZURE_SPEECH_FREE_REGION: ${{ vars.AZURE_SPEECH_FREE_REGION }}
+          AZURE_SPEECH_FREE_MAX_WAIT_MS: ${{ vars.AZURE_SPEECH_FREE_MAX_WAIT_MS }}
+          SPEECH_MONTHLY_MINUTES: ${{ vars.SPEECH_MONTHLY_MINUTES }}
+          SPEECH_YEARLY_MINUTES: ${{ vars.SPEECH_YEARLY_MINUTES }}
+          SPEECH_YEARLY_PRODUCT_IDS: ${{ vars.SPEECH_YEARLY_PRODUCT_IDS }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           LEXICAL_AI_MODEL: ${{ vars.LEXICAL_AI_MODEL }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -154,7 +176,20 @@ jobs:
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
           ENABLE_CRON: ${{ vars.ENABLE_CRON }}
           RANKING_ENABLED: ${{ vars.RANKING_ENABLED }}
+          FREE_MAX_TOPICS: ${{ vars.FREE_MAX_TOPICS }}
+          FREE_MAX_NEW_WORDS: ${{ vars.FREE_MAX_NEW_WORDS }}
+          REDEEM_ENABLED: ${{ vars.REDEEM_ENABLED }}
+          AD_EVERY_SESSIONS: ${{ vars.AD_EVERY_SESSIONS }}
+          APPSTORE_BUNDLE_ID: ${{ vars.APPSTORE_BUNDLE_ID }}
+          APPSTORE_PRODUCT_IDS: ${{ vars.APPSTORE_PRODUCT_IDS }}
+          PLAYSTORE_PACKAGE_NAME: ${{ vars.PLAYSTORE_PACKAGE_NAME }}
+          PLAYSTORE_PRODUCT_IDS: ${{ vars.PLAYSTORE_PRODUCT_IDS }}
+          PLAYSTORE_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAYSTORE_SERVICE_ACCOUNT_JSON }}
+          PLAYSTORE_PUSH_AUDIENCE: ${{ vars.PLAYSTORE_PUSH_AUDIENCE }}
+          PLAYSTORE_PUSH_SERVICE_ACCOUNT: ${{ vars.PLAYSTORE_PUSH_SERVICE_ACCOUNT }}
+          APPLE_ANDROID_PACKAGE: ${{ vars.APPLE_ANDROID_PACKAGE }}
           CORS_ORIGINS: ${{ vars.CORS_ORIGINS }}
+          TRUST_PROXY_HOPS: ${{ vars.TRUST_PROXY_HOPS }}
           SEED_ADMIN_USERNAME: ${{ vars.SEED_ADMIN_USERNAME }}
           SEED_ADMIN_EMAIL: ${{ vars.SEED_ADMIN_EMAIL }}
         run: |
@@ -163,10 +198,17 @@ jobs:
             for key in DATABASE_URL DIRECT_URL SUPABASE_URL SUPABASE_ANON_KEY \
                        SUPABASE_SERVICE_ROLE_KEY JWT_AUDIENCE DB_POOL_SIZE \
                        AZURE_SPEECH_KEY AZURE_SPEECH_REGION \
+                       AZURE_SPEECH_FREE_KEY AZURE_SPEECH_FREE_REGION AZURE_SPEECH_FREE_MAX_WAIT_MS \
+                       SPEECH_MONTHLY_MINUTES SPEECH_YEARLY_MINUTES SPEECH_YEARLY_PRODUCT_IDS \
                        ANTHROPIC_API_KEY LEXICAL_AI_MODEL \
                        ELEVENLABS_API_KEY ELEVENLABS_VOICE_ID ELEVENLABS_MODEL_ID ELEVENLABS_VOICE_OPTIONS \
                        R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET R2_PUBLIC_BASE_URL \
                        SEED_ADMIN_USERNAME SEED_ADMIN_EMAIL \
+                       FREE_MAX_TOPICS FREE_MAX_NEW_WORDS REDEEM_ENABLED AD_EVERY_SESSIONS \
+                       APPSTORE_BUNDLE_ID APPSTORE_PRODUCT_IDS \
+                       PLAYSTORE_PACKAGE_NAME PLAYSTORE_PRODUCT_IDS PLAYSTORE_SERVICE_ACCOUNT_JSON \
+                       PLAYSTORE_PUSH_AUDIENCE PLAYSTORE_PUSH_SERVICE_ACCOUNT \
+                       APPLE_ANDROID_PACKAGE TRUST_PROXY_HOPS \
                        ENABLE_CRON RANKING_ENABLED CORS_ORIGINS BACKEND_IMAGE APP_PORT; do
               # Unset must be absent, not KEY="": optional providers switch on by presence, and "" beats zod defaults.
               if [ -z "${!key}" ]; then continue; fi

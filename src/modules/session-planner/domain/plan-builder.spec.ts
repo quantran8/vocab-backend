@@ -1,7 +1,7 @@
-import { ASSESSMENT_INTENT, PROMPT_TYPE, SESSION_MODE, SKILL, Skill, TEMPLATE } from '../../../common/constants/domain';
+import { ASSESSMENT_INTENT, NEW_ITEM_KIND, PROMPT_TYPE, SESSION_MODE, TASK_PHASE, TEMPLATE } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 import { DistractorView, MeaningSnapshot } from '../../practice-resolver/task.types';
-import { buildPlan, PlannedTask, PlanInput } from './plan-builder';
+import { buildPlan, PlannedLearn, PlannedTask, PlanInput } from './plan-builder';
 
 const snapshot = (lemma: string): MeaningSnapshot => ({
   wordId: `w-${lemma}`, lemma, typeId: 't', partOfSpeech: 'verb', meaningId: `m-${lemma}`, cefrLevel: 'B1',
@@ -11,47 +11,32 @@ const snapshot = (lemma: string): MeaningSnapshot => ({
 });
 const pool: DistractorView[] = ['one', 'two', 'three', 'four'].map((w) => ({ wordId: `w-${w}`, lemma: w, meaningText: `nghĩa ${w}` }));
 
-const weakPlan = (targets: MeaningSnapshot[], focus: [string, Skill[]][], overrides: Partial<PlanInput['ctx']> = {}) =>
+const plan = (mode: PlanInput['mode'], targets: MeaningSnapshot[], overrides: Partial<PlanInput['ctx']> = {}) =>
   buildPlan({
-    mode: SESSION_MODE.WEAK_WORDS_PRACTICE, newTargets: [], reviewTargets: targets, focusSkills: new Map(focus),
-    pool, curated: [], proficiency: null, rng: () => 0.5,
+    mode, newTargets: [], reviewTargets: targets, pool, curated: [], proficiency: null, rng: () => 0.5,
     ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: true, allowPlaceholderAudio: true, ...overrides },
   }).filter((s): s is PlannedTask => s.kind === 'task');
 
-describe('Weak focuses on the skill with an issue', () => {
-  const word = snapshot('clarify');
-  const only = (skill: Skill) => weakPlan([word], [[word.meaningId, [skill]]]);
-
-  it('builds one direct task per skill', () => {
-    expect(only(SKILL.SPELLING).map((s) => s.task.serverEvaluation.intent)).toEqual([ASSESSMENT_INTENT.MEANING_RECALL]);
-    expect(only(SKILL.LISTENING)[0].task).toMatchObject({ template: TEMPLATE.SELECT, serverEvaluation: { promptIsTargetAudio: true } });
-    expect(only(SKILL.SPEAKING).map((s) => s.task.template)).toEqual([TEMPLATE.RECORDING]);
+describe('Speaking practice', () => {
+  it('gives each target one recording with a meaning cue, in the planner\'s order', () => {
+    const words = ['clarify', 'achieve', 'borrow'].map(snapshot);
+    const steps = plan(SESSION_MODE.SPEAKING_PRACTICE, words);
+    expect(steps.map((s) => s.task.template)).toEqual([TEMPLATE.RECORDING, TEMPLATE.RECORDING, TEMPLATE.RECORDING]);
+    expect(steps.map((s) => s.task.targets[0].pronunciationId)).toEqual(words.map((w) => w.pronunciations[0].id));
+    expect(steps.every((s) => s.phase === TASK_PHASE.SPEAKING_PRACTICE && s.task.clientPayload.meaningCue)).toBe(true);
   });
 
-  it('asks recall first so another task of the word cannot prime it', () => {
-    const steps = weakPlan([word], [[word.meaningId, [SKILL.LISTENING, SKILL.SPELLING, SKILL.SPEAKING]]]);
-    expect(steps).toHaveLength(3);
-    expect(steps[0].task.serverEvaluation).toMatchObject({ intent: ASSESSMENT_INTENT.MEANING_RECALL, isPrimed: false });
+  it('skips a target with no pronunciation in the accent', () => {
+    expect(plan(SESSION_MODE.SPEAKING_PRACTICE, [{ ...snapshot('borrow'), pronunciations: [] }])).toEqual([]);
   });
+});
 
-  it('falls back to a semantic task when the skill cannot be practiced', () => {
-    const steps = weakPlan([word], [[word.meaningId, [SKILL.LISTENING]]], { audioPlayback: false });
+describe('Weak practice', () => {
+  it('is mixed meaning practice, not a skill drill', () => {
+    const steps = plan(SESSION_MODE.WEAK_WORDS_PRACTICE, [snapshot('clarify')], { audioPlayback: false });
     expect(steps).toHaveLength(1);
     expect(steps[0].task.clientPayload.prompt!.type).toBe(PROMPT_TYPE.TEXT);
-  });
-
-  it('gives each target its first skill before capping', () => {
-    const targets = Array.from({ length: POLICY.session.practiceTaskCap }, (_, i) => snapshot(`word${i}`));
-    const all = [SKILL.LISTENING, SKILL.SPELLING];
-    const steps = weakPlan(targets, targets.map((t) => [t.meaningId, all]));
-    expect(steps).toHaveLength(POLICY.session.practiceTaskCap);
-    expect(new Set(steps.map((s) => s.task.targets[0].meaningId)).size).toBe(targets.length);
-  });
-
-  it('a target without an issue still gets a semantic task', () => {
-    const other = snapshot('achieve');
-    const steps = weakPlan([word, other], [[word.meaningId, [SKILL.SPEAKING]]]);
-    expect(steps.map((s) => s.task.targets[0].meaningId)).toContain(other.meaningId);
+    expect([ASSESSMENT_INTENT.MEANING_RECALL, ASSESSMENT_INTENT.MEANING_RECOGNITION]).toContain(steps[0].task.serverEvaluation.intent);
   });
 });
 
@@ -77,14 +62,154 @@ describe('Daily review', () => {
     }
   });
 
-  it('an open listening issue favours audio prompts', () => {
-    let state = 7;
-    const rng = () => ((state = (state * 16807) % 2147483647) / 2147483647);
-    const audioShare = (gaps?: Map<string, Skill[]>) => {
-      const steps = Array.from({ length: 40 }, () => daily({ skillGaps: gaps }, rng)).flat();
-      return steps.filter((s) => s.task.serverEvaluation.promptIsTargetAudio).length / steps.length;
+  it('speaking on adds capped recordings, each after its word\'s meaning task', () => {
+    const many = Array.from({ length: POLICY.review.dailySpeakingCap + 3 }, (_, i) => snapshot(`word${i}`));
+    for (let seed = 0; seed < 20; seed += 1) {
+      let state = seed + 1;
+      const rng = () => ((state = (state * 16807) % 2147483647) / 2147483647);
+      const steps = daily({ reviewTargets: many, speaking: true }, rng);
+      const recordings = steps.filter((s) => s.task.template === TEMPLATE.RECORDING);
+      expect(recordings).toHaveLength(POLICY.review.dailySpeakingCap);
+      for (const { task } of recordings) expect(task.clientPayload.meaningCue).toBeDefined();
+      for (const recording of recordings) {
+        const pronunciationId = recording.task.targets[0].pronunciationId;
+        const meaning = steps.findIndex((s) => s.task.template !== TEMPLATE.RECORDING && `p-${s.task.targets[0].meaningId!.slice(2)}` === pronunciationId);
+        expect(meaning).toBeLessThan(steps.indexOf(recording));
+      }
+      expect(steps.filter((s) => s.task.template !== TEMPLATE.RECORDING)).toHaveLength(many.length);
+    }
+  });
+
+  it('recordings go to the due words first in speaking order, whatever the rng', () => {
+    const many = Array.from({ length: POLICY.review.dailySpeakingCap + 3 }, (_, i) => snapshot(`word${i}`));
+    // Reverse of the review order, so the pick cannot come from the planner's FSRS order.
+    const speakingOrder = new Map(many.map((t, i) => [t.meaningId, many.length - i]));
+    const expected = many.slice(-POLICY.review.dailySpeakingCap).map((t) => `p-${t.lemma}`).sort();
+    for (let seed = 0; seed < 20; seed += 1) {
+      let state = seed + 1;
+      const rng = () => ((state = (state * 16807) % 2147483647) / 2147483647);
+      const steps = daily({ reviewTargets: many, speaking: true, speakingOrder }, rng);
+      const spoken = steps.filter((s) => s.task.template === TEMPLATE.RECORDING).map((s) => s.task.targets[0].pronunciationId);
+      expect(spoken.sort()).toEqual(expected);
+    }
+  });
+
+  it('meanings that share a spelling and IPA get one recording, the first in speaking order', () => {
+    const sense = (id: string, ipa: string): MeaningSnapshot => {
+      const base = snapshot('bank');
+      return { ...base, meaningId: `m-${id}`, pronunciations: [{ ...base.pronunciations[0], id: `p-${id}`, ipa }] };
     };
-    const gaps = new Map(words.map((w) => [w.meaningId, [SKILL.LISTENING]]));
-    expect(audioShare(gaps)).toBeGreaterThan(audioShare());
+    const targets = [sense('a', '/bæŋk/'), sense('b', '/bæŋk/'), sense('c', '/bɑŋk/')];
+    const speakingOrder = new Map([['m-a', 3], ['m-b', 1], ['m-c', 2]]);
+    const steps = daily({ reviewTargets: targets, speaking: true, speakingOrder });
+    const spoken = steps.filter((s) => s.task.template === TEMPLATE.RECORDING);
+    expect(spoken.map((s) => s.task.targets[0].pronunciationId).sort()).toEqual(['p-b', 'p-c']);
+    expect(spoken.map((s) => s.task.clientPayload.ipa).sort()).toEqual(['/bæŋk/', '/bɑŋk/']);
+  });
+
+  it('speaking off, or outside Daily, adds no recording', () => {
+    expect(daily({ speaking: false }).some((s) => s.task.template === TEMPLATE.RECORDING)).toBe(false);
+    const learning = buildPlan({
+      mode: SESSION_MODE.DAILY, newTargets: [snapshot('borrow')], reviewTargets: [], pool, curated: [], proficiency: null, rng: () => 0.5,
+      ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: true, allowPlaceholderAudio: true },
+    });
+    expect(learning.some((s) => s.kind === 'task' && s.task.template === TEMPLATE.RECORDING)).toBe(false);
+  });
+
+  it('a new word\'s recording is read from the word, with no meaning cue', () => {
+    const steps = buildPlan({
+      mode: SESSION_MODE.DAILY, newTargets: [snapshot('borrow')], reviewTargets: [], pool, curated: [], proficiency: null, rng: () => 0.5, speaking: true,
+      ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: true, allowPlaceholderAudio: true },
+    }).filter((s): s is PlannedTask => s.kind === 'task' && s.task.template === TEMPLATE.RECORDING);
+    expect(steps).toHaveLength(1);
+    expect(steps[0].task.clientPayload.meaningCue).toBeUndefined();
+  });
+
+  it('a new word without a pronunciation is still learnable', () => {
+    const silent = { ...snapshot('borrow'), pronunciations: [] };
+    const steps = buildPlan({
+      mode: SESSION_MODE.DAILY, newTargets: [silent], reviewTargets: [], pool, curated: [], proficiency: null, rng: () => 0.5, speaking: true,
+      ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: true, allowPlaceholderAudio: true },
+    });
+    expect(steps.filter((s) => s.kind === 'learn')).toHaveLength(1);
+    expect(steps.some((s) => s.kind === 'task' && s.task.template === TEMPLATE.RECORDING)).toBe(false);
+  });
+});
+
+describe('New learning kinds', () => {
+  const learn = (input: Partial<PlanInput>) => buildPlan({
+    mode: SESSION_MODE.DAILY, newTargets: [], reviewTargets: [], pool, curated: [], proficiency: null, rng: () => 0.5,
+    ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: true, allowPlaceholderAudio: true },
+    ...input,
+  });
+
+  it('finishes every new word before the first expansion card, whatever the order of the targets', () => {
+    for (let seed = 1; seed < 20; seed += 1) {
+      let state = seed;
+      const rng = () => ((state = (state * 16807) % 2147483647) / 2147483647);
+      const steps = learn({
+        newTargets: [snapshot('gather'), snapshot('borrow'), snapshot('choose')],
+        expansions: new Map([['m-gather', ['tụ tập']]]), knownCheck: true, rng,
+      });
+      const kinds = steps.map((s) => s.newItemKind);
+      expect(kinds.lastIndexOf(NEW_ITEM_KIND.NEW_WORD)).toBeLessThan(kinds.indexOf(NEW_ITEM_KIND.EXPANSION));
+    }
+  });
+
+  it('tags each learn step and its tasks, and shows an expansion what the learner already knows', () => {
+    const steps = learn({ newTargets: [snapshot('borrow'), snapshot('gather')], expansions: new Map([['m-gather', ['tụ tập']]]), knownCheck: true });
+    const learns = steps.filter((s): s is PlannedLearn => s.kind === 'learn');
+    expect(learns.map((s) => [s.meaningId, s.newItemKind])).toEqual([['m-borrow', NEW_ITEM_KIND.NEW_WORD], ['m-gather', NEW_ITEM_KIND.EXPANSION]]);
+    expect(learns[0].card).toMatchObject({ newItemKind: NEW_ITEM_KIND.NEW_WORD });
+    expect(learns[0].card).not.toHaveProperty('knownMeanings');
+    expect(learns[1].card).toMatchObject({ newItemKind: NEW_ITEM_KIND.EXPANSION, knownMeanings: ['tụ tập'] });
+    for (const task of steps.filter((s): s is PlannedTask => s.kind === 'task')) {
+      const kind = task.task.targets.some((t) => t.meaningId === 'm-gather' || t.pronunciationId === 'p-gather') ? NEW_ITEM_KIND.EXPANSION : NEW_ITEM_KIND.NEW_WORD;
+      expect(task.newItemKind).toBe(kind);
+    }
+  });
+
+  it('a match never pairs two Meanings of one Word', () => {
+    const sense = (id: string): MeaningSnapshot => ({ ...snapshot('bank'), meaningId: `m-${id}`, meaningText: `nghĩa ${id}` });
+    for (let seed = 0; seed < 20; seed += 1) {
+      let state = seed + 1;
+      const rng = () => ((state = (state * 16807) % 2147483647) / 2147483647);
+      const steps = buildPlan({
+        mode: SESSION_MODE.RANDOM_PRACTICE, newTargets: [], reviewTargets: [sense('a'), sense('b'), snapshot('clarify'), snapshot('notice')],
+        pool, curated: [], proficiency: null, rng, ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: true, allowPlaceholderAudio: true },
+      }).filter((s): s is PlannedTask => s.kind === 'task' && s.task.template === TEMPLATE.MATCH);
+      for (const { task } of steps) expect(task.targets.filter((t) => t.meaningId === 'm-a' || t.meaningId === 'm-b').length).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+describe('priming', () => {
+  const seeded = (seed: number) => {
+    let state = (seed + 1) * 7_919_993;
+    return () => ((state = (state * 16807) % 2147483647) / 2147483647);
+  };
+  const recalls = (lemma: string, others: string[]) => Array.from({ length: 40 }, (_, seed) => recallSteps(lemma, others, seeded(seed))).flat();
+  const recallSteps = (lemma: string, others: string[], rng: () => number) => {
+    const steps = buildPlan({
+      mode: SESSION_MODE.DAILY, newTargets: [], reviewTargets: [lemma, ...others].map(snapshot), pool, curated: [], proficiency: null, rng,
+      ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: true, allowPlaceholderAudio: true },
+    }) as PlannedTask[];
+    return steps.filter((s, i) => i > 0 && s.task.targets[0].meaningId === `m-${lemma}` && s.task.serverEvaluation.intent === ASSESSMENT_INTENT.MEANING_RECALL);
+  };
+
+  it.each(['text', 'type', 'question', 'audio', 'on', 'select'])('does not read "%s" out of field names, enum values or URLs', (lemma) => {
+    const found = recalls(lemma, ['clarify', 'borrow']);
+    expect(found.length).toBeGreaterThan(0);
+    expect(found.filter((s) => s.task.serverEvaluation.isPrimed)).toEqual([]);
+  });
+
+  it('still catches an answer the previous task showed as a word', () => {
+    const shown = { ...snapshot('clarify'), meaningText: 'to borrow, then give back' };
+    const steps = Array.from({ length: 60 }, (_, seed) => buildPlan({
+      mode: SESSION_MODE.DAILY, newTargets: [], reviewTargets: [shown, snapshot('borrow')], pool: [], curated: [], proficiency: null, rng: seeded(seed),
+      ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: false, allowPlaceholderAudio: true },
+    }) as PlannedTask[]).filter((s) => s.length === 2 && s[1].task.targets[0].meaningId === 'm-borrow');
+    expect(steps.length).toBeGreaterThan(0);
+    expect(steps.every((s) => s[1].task.serverEvaluation.isPrimed)).toBe(true);
   });
 });

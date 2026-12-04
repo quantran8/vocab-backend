@@ -7,8 +7,9 @@ import {
 import {
   CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, MEANING_ORIGIN, SESSION_STATUS, CHECKPOINT_STATE, CHALLENGE_RUN_STATUS,
   type ChallengeRole, type ChallengeRunStatus, type GameMode,
-  type LexicalDraftKind, type MeaningOrigin, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type SessionMode, type SessionStatus, type Skill, type Template, type Validity, type Variant, type CheckpointState, type EvidenceReason,
-  type AvatarKey, type ContentProvenance, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
+  type LexicalDraftKind, type MeaningOrigin, type SenseTier, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type SessionMode, type SessionStatus, type StoredSpeakingStatus, type Template, type Validity, type Variant, type CheckpointState,
+  type AvatarKey, type ContentProvenance,type EntitlementSource, type EntitlementStatus, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
+  CONTENT_REPORT_STATUS, type ContentReportReason, type ContentReportSource, type ContentReportStatus,
 } from '../common/constants/domain';
 import { newId } from '../common/ids';
 import type { MeaningOverride } from '../modules/practice-resolver/meaning-override';
@@ -44,7 +45,9 @@ export const userSettings = pgTable('user_settings', {
   explanationLocale: varchar('explanation_locale', { length: 32 }).notNull().default('vi-VN'),
   uiLocale: varchar('ui_locale', { length: 32 }).notNull().default('vi-VN'),
   timeZone: varchar('time_zone', { length: 64 }).notNull().default('Asia/Ho_Chi_Minh'),
-  dailyNewWordGoal: smallint('daily_new_word_goal').notNull().default(5),
+  /** Fixed mode; null in auto mode, where sessionMinutes is set instead. */
+  dailyNewWordGoal: smallint('daily_new_word_goal').default(5),
+  sessionMinutes: smallint('session_minutes'),
   /** Sessions the learner plans per week; a checkpoint challenge opens after this many. */
   weeklySessionGoal: smallint('weekly_session_goal').notNull().default(7),
   updatedAt: ts('updated_at').notNull().defaultNow(),
@@ -55,6 +58,9 @@ export const userSettings = pgTable('user_settings', {
   leaderboardVisible: boolean('leaderboard_visible').notNull().default(false),
   /** Reviews per daily session; null follows the new-word goal (see reviewsPerSession). */
   reviewsPerSession: smallint('reviews_per_session'),
+  dailySpeaking: boolean('daily_speaking').notNull().default(false),
+  /** Daily may teach further meanings of words already known and settled. */
+  expandKnownWords: boolean('expand_known_words').notNull().default(true),
 });
 
 export const collections = pgTable('collections', {
@@ -74,6 +80,8 @@ export const topics = pgTable('topics', {
   ownerUserId: uuid('owner_user_id'),
   /** SF Symbol name; other platforms get their own column. */
   iosIcon: varchar('ios_icon', { length: 100 }),
+  /** #RRGGBB, the topic's fixed colour in apps. */
+  color: varchar('color', { length: 7 }),
 }, (t) => [unique('topics_collection_id_slug_key').on(t.collectionId, t.slug)]);
 
 export const collectionLocalizations = pgTable('collection_localizations', {
@@ -154,6 +162,8 @@ export const meanings = pgTable('meanings', {
   lexicalDraftId: uuid('lexical_draft_id'),
   draftSenseIndex: smallint('draft_sense_index'),
   popularity: smallint('popularity'),
+  /** NULL counts as `common`; see docs/word-and-meaning.md. */
+  senseTier: varchar('sense_tier', { length: 16 }).$type<SenseTier>(),
   createdAt: createdAt(),
 }, (t) => [unique('meanings_lexical_draft_id_draft_sense_index_key').on(t.lexicalDraftId, t.draftSenseIndex)]);
 
@@ -306,6 +316,14 @@ export const speechAssessmentReceipts = pgTable('speech_assessment_receipts', {
   consumedAt: ts('consumed_at'),
 }, (t) => [index('idx_speech_receipts_expiry').on(t.expiresAt), index('idx_speech_receipts_task').on(t.sessionId, t.taskId)]);
 
+/** Seconds of audio scored by Azure, per take; the Premium speech quota sums these. */
+export const speechUsage = pgTable('speech_usage', {
+  id: id(),
+  userId: uuid('user_id').notNull(),
+  seconds: integer('seconds').notNull(),
+  usedAt: ts('used_at').notNull(),
+}, (t) => [index('idx_speech_usage_user').on(t.userId, t.usedAt)]);
+
 // E. Cross-session learning state and evidence
 export const userMeaningProgress = pgTable('user_meaning_progress', {
   userId: uuid('user_id').notNull(),
@@ -343,23 +361,24 @@ export const memoryObservations = pgTable('memory_observations', {
   index('idx_memory_user_meaning').on(t.userId, t.meaningId, t.observedAt.desc()),
 ]);
 
-export const skillEvidence = pgTable('skill_evidence', {
-  id: id(),
+// One row per (learner, pronunciation); absent means not tried.
+export const userSpeakingProgress = pgTable('user_speaking_progress', {
   userId: uuid('user_id').notNull(),
-  sessionId: uuid('session_id').notNull(),
-  taskId: uuid('task_id').notNull(),
-  targetOrdinal: smallint('target_ordinal').notNull(),
-  skill: varchar('skill', { length: 12 }).$type<Skill>().notNull(),
-  reasons: jsonb('reasons').notNull().$type<EvidenceReason[]>(),
-  validity: varchar('validity', { length: 12 }).$type<Validity>().notNull(),
-  passed: boolean('passed'),
-  meaningId: uuid('meaning_id'),
-  pronunciationId: uuid('pronunciation_id'),
-  assessedAt: ts('assessed_at').notNull(),
-  committedAt: ts('committed_at').notNull(),
-  assessmentReceiptId: uuid('assessment_receipt_id'),
-  evaluatorVersion: varchar('evaluator_version', { length: 40 }).notNull(),
-}, (t) => [unique('skill_evidence_session_id_task_id_target_ordinal_skill_key').on(t.sessionId, t.taskId, t.targetOrdinal, t.skill)]);
+  pronunciationId: uuid('pronunciation_id').notNull(),
+  status: varchar('status', { length: 12 }).$type<StoredSpeakingStatus>().notNull(),
+  deviceSessions: integer('device_sessions').notNull().default(0),
+  deviceStreak: smallint('device_streak').notNull().default(0),
+  scoredSessions: integer('scored_sessions').notNull().default(0),
+  scoreAvg: numeric('score_avg', { precision: 5, scale: 2, mode: 'number' }),
+  lastScore: numeric('last_score', { precision: 5, scale: 2, mode: 'number' }),
+  bestScore: numeric('best_score', { precision: 5, scale: 2, mode: 'number' }),
+  lastPassed: boolean('last_passed').notNull(),
+  lastAssessedAt: ts('last_assessed_at').notNull(),
+  fluentAt: ts('fluent_at'),
+}, (t) => [
+  primaryKey({ columns: [t.userId, t.pronunciationId] }),
+  index('idx_speaking_user_due').on(t.userId, t.status, t.lastPassed, t.lastAssessedAt),
+]);
 
 // F. Checkpoint challenge snapshots, one per N learning sessions
 export const checkpointChallenges = pgTable('checkpoint_challenges', {
@@ -437,6 +456,47 @@ export const challengeRuns = pgTable('challenge_runs', {
   commitResponse: jsonb('commit_response'),
   result: jsonb('result'),
 });
+
+// I. Content reports: learner feedback for admins; never read by learning code.
+export const contentReports = pgTable('content_reports', {
+  id: id(),
+  reporterId: uuid('reporter_id').notNull(),
+  clientReportId: uuid('client_report_id').notNull(),
+  requestSha256: char('request_sha256', { length: 64 }).notNull(),
+  source: varchar('source', { length: 16 }).$type<ContentReportSource>().notNull(),
+  reason: varchar('reason', { length: 32 }).$type<ContentReportReason>().notNull(),
+  note: text('note'),
+  sessionId: uuid('session_id'),
+  taskId: uuid('task_id'),
+  learnStepId: uuid('learn_step_id'),
+  meaningIds: jsonb('meaning_ids').notNull().$type<string[]>(),
+  /** Groups reports of the same content revision; see docs/content-reports.md. */
+  targetKey: text('target_key').notNull(),
+  contentVersion: text('content_version'),
+  explanationLocale: varchar('explanation_locale', { length: 32 }).notNull(),
+  snapshot: jsonb('snapshot').notNull(),
+  attemptExcerpt: jsonb('attempt_excerpt'),
+  status: varchar('status', { length: 16 }).$type<ContentReportStatus>().notNull().default(CONTENT_REPORT_STATUS.PENDING),
+  reviewedBy: uuid('reviewed_by'),
+  reviewedAt: ts('reviewed_at'),
+  resolutionNote: text('resolution_note'),
+  createdAt: createdAt(),
+}, (t) => [
+  unique('content_reports_reporter_id_client_report_id_key').on(t.reporterId, t.clientReportId),
+  index('idx_content_reports_queue').on(t.status, t.createdAt),
+  index('idx_content_reports_target').on(t.targetKey, t.reason, t.explanationLocale),
+  index('idx_content_reports_reporter').on(t.reporterId, t.createdAt),
+]);
+
+export const contentReportEvents = pgTable('content_report_events', {
+  id: id(),
+  reportId: uuid('report_id').notNull(),
+  actorId: uuid('actor_id').notNull(),
+  fromStatus: varchar('from_status', { length: 16 }).$type<ContentReportStatus>().notNull(),
+  toStatus: varchar('to_status', { length: 16 }).$type<ContentReportStatus>().notNull(),
+  note: text('note'),
+  createdAt: createdAt(),
+}, (t) => [index('idx_content_report_events_report').on(t.reportId, t.createdAt)]);
 
 // Relations are only declared for the nested reads that use `db.query`.
 // G. Ranking & Tier: the LP ledger is the source of truth; totals, days and weekly scores are aggregates of it.
@@ -530,6 +590,64 @@ export const rankingEligibilityAudit = pgTable('ranking_eligibility_audit', {
   reason: text('reason').notNull(),
   createdAt: ts('created_at').notNull(),
 });
+
+// H. Premium: App Store subscriptions and redeem codes
+export const userEntitlements = pgTable('user_entitlements', {
+  id: id(),
+  userId: uuid('user_id').notNull(),
+  source: varchar('source', { length: 16 }).$type<EntitlementSource>().notNull(),
+  productId: text('product_id'),
+  /** Store subscriptions only (App Store original transaction id, Play purchase token): one row each, whoever it moves to. */
+  originalTransactionId: text('original_transaction_id').unique('user_entitlements_original_transaction_id_key'),
+  environment: varchar('environment', { length: 16 }),
+  status: varchar('status', { length: 16 }).$type<EntitlementStatus>().notNull(),
+  expiresAt: ts('expires_at').notNull(),
+  autoRenew: boolean('auto_renew'),
+  /** signedDate of the newest App Store payload (or when Play was last asked) applied; an older one arriving late is ignored. */
+  signedAt: ts('signed_at'),
+  /** App Store: start of the paid period the row describes; NULL for Play and redeem codes. */
+  purchasedAt: ts('purchased_at'),
+  redeemCode: text('redeem_code'),
+  createdAt: createdAt(),
+  updatedAt: ts('updated_at').notNull().defaultNow(),
+}, (t) => [index('idx_user_entitlements_user').on(t.userId, t.expiresAt)]);
+
+export const appStoreNotifications = pgTable('appstore_notifications', {
+  notificationUuid: uuid('notification_uuid').primaryKey(),
+  notificationType: varchar('notification_type', { length: 64 }).notNull(),
+  subtype: varchar('subtype', { length: 64 }),
+  environment: varchar('environment', { length: 16 }),
+  originalTransactionId: text('original_transaction_id'),
+  transactionId: text('transaction_id'),
+  signedAt: ts('signed_at').notNull(),
+  receivedAt: ts('received_at').notNull().defaultNow(),
+});
+
+/** Real-time Developer Notifications already applied, by Pub/Sub message id. */
+export const playStoreNotifications = pgTable('playstore_notifications', {
+  messageId: text('message_id').primaryKey(),
+  notificationType: integer('notification_type'),
+  purchaseToken: text('purchase_token'),
+  eventAt: ts('event_at').notNull(),
+  receivedAt: ts('received_at').notNull().defaultNow(),
+});
+
+export const redeemCodes = pgTable('redeem_codes', {
+  code: text('code').primaryKey(),
+  durationDays: integer('duration_days').notNull(),
+  maxUses: integer('max_uses').notNull(),
+  usedCount: integer('used_count').notNull().default(0),
+  expiresAt: ts('expires_at'),
+  disabledAt: ts('disabled_at'),
+  note: text('note'),
+  createdAt: createdAt(),
+});
+
+export const redeemCodeUses = pgTable('redeem_code_uses', {
+  code: text('code').notNull(),
+  userId: uuid('user_id').notNull(),
+  redeemedAt: ts('redeemed_at').notNull(),
+}, (t) => [primaryKey({ columns: [t.code, t.userId] })]);
 
 export const appUsersRelations = relations(appUsers, ({ one, many }) => ({
   settings: one(userSettings, { fields: [appUsers.id], references: [userSettings.userId] }),

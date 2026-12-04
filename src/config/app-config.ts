@@ -10,6 +10,17 @@ const envSchema = z.object({
   JWT_AUDIENCE: z.string().default('authenticated'),
   AZURE_SPEECH_KEY: z.string().optional(),
   AZURE_SPEECH_REGION: z.string().optional(),
+  // F0 resource tried first; AZURE_SPEECH_KEY (S0) takes a take it cannot serve within the wait.
+  AZURE_SPEECH_FREE_KEY: z.string().optional(),
+  AZURE_SPEECH_FREE_REGION: z.string().optional(),
+  AZURE_SPEECH_FREE_MAX_WAIT_MS: z.coerce.number().int().nonnegative().default(1000),
+  // Server-scored speech per learner: a calendar month (UTC), or a yearly product's whole subscription year.
+  SPEECH_MONTHLY_MINUTES: z.coerce.number().int().nonnegative().default(60),
+  SPEECH_YEARLY_MINUTES: z.coerce.number().int().nonnegative().default(600),
+  SPEECH_YEARLY_PRODUCT_IDS: z
+    .string()
+    .default('syll.premium.yearly')
+    .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
   SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
   ANTHROPIC_API_KEY: z.string().optional(),
   LEXICAL_AI_MODEL: z.string().default('claude-opus-5-5'),
@@ -28,6 +39,38 @@ const envSchema = z.object({
   ENABLE_CRON: z.stringbool().default(true),
   // Leaderboard launch gate (Ranking spec R14); LP and Tier work either way.
   RANKING_ENABLED: z.stringbool().default(false),
+  FREE_MAX_TOPICS: z.coerce.number().int().positive().default(5),
+  FREE_MAX_NEW_WORDS: z.coerce.number().int().nonnegative().default(90),
+  REDEEM_ENABLED: z.stringbool().default(false),
+  // Free learners see an interstitial ad after every N finished sessions; 0 turns ads off.
+  AD_EVERY_SESSIONS: z.coerce.number().int().nonnegative().default(3),
+  APPSTORE_BUNDLE_ID: z.string().default('com.visiongroup.syll'),
+  // Comma-separated product ids that grant Premium.
+  APPSTORE_PRODUCT_IDS: z
+    .string()
+    .default('syll.premium.monthly,syll.premium.yearly')
+    .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
+  // Accept unsigned Xcode StoreKit-testing transactions. Never on in production.
+  APPSTORE_ALLOW_XCODE: z.stringbool().default(false),
+  // SHA-256 fingerprints (hex, colons optional) of trusted root certificates; defaults to Apple Root CA - G3.
+  APPSTORE_ROOT_FINGERPRINTS: z
+    .string()
+    .default('63343ABFB89A6A03EBB57E9B3F5FA7BE7C4F5C756F3017B3A8C488C3653E9179')
+    .transform((v) => v.split(',').map((f) => f.replace(/[^0-9a-f]/gi, '').toUpperCase()).filter(Boolean)),
+  PLAYSTORE_PACKAGE_NAME: z.string().regex(/^[A-Za-z][\w.]*$/).default('com.syll'),
+  // Comma-separated subscription product ids that grant Premium.
+  PLAYSTORE_PRODUCT_IDS: z
+    .string()
+    .default('syll.premium.monthly,syll.premium.yearly')
+    .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
+  // Service account key with access to the Play Developer API: the JSON file's content, raw or base64.
+  PLAYSTORE_SERVICE_ACCOUNT_JSON: z.preprocess((v) => (v === '' ? undefined : v), z.string().transform(parseServiceAccount).optional()),
+  // Audience set on the Pub/Sub push subscription for Real-time Developer Notifications; unset refuses every push.
+  PLAYSTORE_PUSH_AUDIENCE: z.preprocess((v) => (v === '' ? undefined : v), z.string().optional()),
+  // The push subscription's service account; when set, a push token must carry this email.
+  PLAYSTORE_PUSH_SERVICE_ACCOUNT: z.preprocess((v) => (v === '' ? undefined : v), z.email().optional()),
+  // The Android app that `auth/apple/callback` sends Sign in with Apple's result back to.
+  APPLE_ANDROID_PACKAGE: z.string().regex(/^[A-Za-z][\w.]*$/).default('com.syll'),
   SEED_ADMIN_USERNAME: z.string().trim().toLowerCase().min(1).optional(),
   SEED_ADMIN_EMAIL: z.string().trim().toLowerCase().pipe(z.email()).optional(),
   SEED_ADMIN_PASSWORD: z.string().optional(),
@@ -54,6 +97,12 @@ export class AppConfig {
   readonly jwtAudience = this.env.JWT_AUDIENCE;
   readonly azureSpeechKey = this.env.AZURE_SPEECH_KEY;
   readonly azureSpeechRegion = this.env.AZURE_SPEECH_REGION;
+  readonly azureSpeechFreeKey = this.env.AZURE_SPEECH_FREE_KEY;
+  readonly azureSpeechFreeRegion = this.env.AZURE_SPEECH_FREE_REGION;
+  readonly azureSpeechFreeMaxWaitMs = this.env.AZURE_SPEECH_FREE_MAX_WAIT_MS;
+  readonly speechMonthlyMinutes = this.env.SPEECH_MONTHLY_MINUTES;
+  readonly speechYearlyMinutes = this.env.SPEECH_YEARLY_MINUTES;
+  readonly speechYearlyProductIds = this.env.SPEECH_YEARLY_PRODUCT_IDS;
   readonly supabaseUrl = this.env.SUPABASE_URL.replace(/\/$/, '');
   readonly supabaseServiceRoleKey = this.env.SUPABASE_SERVICE_ROLE_KEY;
   readonly anthropicApiKey = this.env.ANTHROPIC_API_KEY;
@@ -71,12 +120,50 @@ export class AppConfig {
   readonly allowPlaceholderAudio = this.env.ALLOW_PLACEHOLDER_AUDIO;
   readonly enableCron = this.env.ENABLE_CRON;
   readonly rankingEnabled = this.env.RANKING_ENABLED;
+  readonly freeMaxTopics = this.env.FREE_MAX_TOPICS;
+  readonly freeMaxNewWords = this.env.FREE_MAX_NEW_WORDS;
+  readonly redeemEnabled = this.env.REDEEM_ENABLED;
+  readonly adEverySessions = this.env.AD_EVERY_SESSIONS;
+  readonly appStoreBundleId = this.env.APPSTORE_BUNDLE_ID;
+  readonly appStoreProductIds = this.env.APPSTORE_PRODUCT_IDS;
+  readonly appStoreAllowXcode = this.env.APPSTORE_ALLOW_XCODE;
+  readonly appStoreRootFingerprints = this.env.APPSTORE_ROOT_FINGERPRINTS;
+  readonly playStorePackageName = this.env.PLAYSTORE_PACKAGE_NAME;
+  readonly playStoreProductIds = this.env.PLAYSTORE_PRODUCT_IDS;
+  readonly playStoreServiceAccount = this.env.PLAYSTORE_SERVICE_ACCOUNT_JSON;
+  readonly playStorePushAudience = this.env.PLAYSTORE_PUSH_AUDIENCE;
+  readonly playStorePushServiceAccount = this.env.PLAYSTORE_PUSH_SERVICE_ACCOUNT;
+  readonly appleAndroidPackage = this.env.APPLE_ANDROID_PACKAGE;
   readonly seedAdminUsername = this.env.SEED_ADMIN_USERNAME;
   readonly seedAdminEmail = this.env.SEED_ADMIN_EMAIL;
   readonly seedAdminPassword = this.env.SEED_ADMIN_PASSWORD;
   readonly corsOrigins = this.env.CORS_ORIGINS;
   readonly appVersion = this.env.APP_VERSION;
   readonly appCommit = this.env.APP_COMMIT;
+}
+
+export interface ServiceAccount {
+  clientEmail: string;
+  privateKey: string;
+  privateKeyId?: string;
+}
+
+const serviceAccountSchema = z.object({ client_email: z.email(), private_key: z.string().min(1), private_key_id: z.string().optional() });
+
+/** A Google service account key file, given as its JSON or base64 of it. */
+export function parseServiceAccount(raw: string, ctx: z.RefinementCtx): ServiceAccount {
+  const text = raw.trim().startsWith('{') ? raw : Buffer.from(raw, 'base64').toString('utf8');
+  let parsed: z.ZodSafeParseResult<z.infer<typeof serviceAccountSchema>>;
+  try {
+    parsed = serviceAccountSchema.safeParse(JSON.parse(text));
+  } catch {
+    parsed = serviceAccountSchema.safeParse(null);
+  }
+  if (!parsed.success) {
+    ctx.addIssue({ code: 'custom', message: 'Not a service account key (JSON or base64 of it)' });
+    return z.NEVER;
+  }
+  return { clientEmail: parsed.data.client_email, privateKey: parsed.data.private_key, privateKeyId: parsed.data.private_key_id };
 }
 
 export function parseVoices(defaultId: string | undefined, options: string | undefined) {

@@ -1,4 +1,4 @@
-import { EVIDENCE_CLASS, TEMPLATE, TIER_KEY } from '../common/constants/domain';
+import { EVIDENCE_CLASS, PRONUNCIATION_BAND, TEMPLATE, TIER_KEY } from '../common/constants/domain';
 import { HOURS_PER_DAY } from '../common/constants/time';
 
 // Every [TRIAL] value from the spec; tune here, not at call sites.
@@ -26,11 +26,13 @@ export const POLICY = {
       [EVIDENCE_CLASS.RECALL_ASSEMBLED]: 1.5,
       [EVIDENCE_CLASS.RECALL_PRODUCE]: 1,
     },
-    // A due word with an open form-skill issue favours tasks that train that skill.
-    skillGapBoost: 2,
+    // Daily with speaking on: at most this many due words also get a recording [TRIAL].
+    dailySpeakingCap: 5,
   },
   newLearning: { introBatchSize: 3, selectOptionCount: 4, recallTypingWeight: 0.5, matchPairCount: 4 },
   practice: {
+    // Speaking mode: recordings per session [TRIAL].
+    speakingTaskCap: 10,
     // Longer words get typing instead: tiles past this count render too small on the phone.
     flyReorderMaxTiles: 8,
     // Retries after a wrong answer before the app moves on. match counts per left item; recording counts speech assessments.
@@ -78,8 +80,24 @@ export const POLICY = {
     },
     maxElapsedMs: 30 * 60_000,
   },
-  memory: { lightRetryAttempts: 2, recoveryHours: 12 },
-  speech: { passAccuracy: 80, receiptTtlHours: 72, maxAudioBytes: 2 * 1024 * 1024 },
+  memory: { lightRetryAttempts: 2 },
+  speech: {
+    passAccuracy: 80,
+    receiptTtlHours: 72,
+    maxAudioBytes: 2 * 1024 * 1024,
+    // Lowest score of each overall band; good starts at passAccuracy so the title never contradicts `passed`.
+    bandFloors: { [PRONUNCIATION_BAND.EXCELLENT]: 90, [PRONUNCIATION_BAND.GOOD]: 80, [PRONUNCIATION_BAND.FAIR]: 60 },
+    syllableGoodFloor: 80,
+    // Azure bills whole seconds; a take is never counted as less than this.
+    minBilledSeconds: 1,
+    // Longer than the yearly quota window, so a yearly learner's usage is never purged early.
+    usageRetentionDays: 400,
+    // F0 is skipped this long after it refuses a take, so the next ones go straight to S0.
+    freeTier: { timeoutMs: 6_000, throttledCooldownMs: 10_000, deniedCooldownMs: 3_600_000, failedCooldownMs: 30_000 },
+  },
+  // Speaking progress [TRIAL]: on-device fluent after this many passing sessions in a row;
+  // Azure fluent at an EWMA score >= fluentScore over minScoredSessions, back to practicing below slipScore.
+  speaking: { deviceFluentStreak: 2, scoreAlpha: 0.4, fluentScore: 85, slipScore: 75, minScoredSessions: 2 },
   weak: { lookbackDays: 30, minAttempts: 3 },
   // Scope completion and review load [TRIAL] until the simulation in docs/DECISIONS.md settles them.
   reviewLoad: {
@@ -96,8 +114,32 @@ export const POLICY = {
   },
   // Legacy: no new challenges are generated and nothing gates Daily; the Challenge Map replaces them.
   checkpoint: { defaultSessionsPerChallenge: 7, maxSessionsPerChallenge: 7 },
+  // All-time chart: monthly points up to this span, then quarterly, then yearly.
+  // New content reports per learner per rolling 24h; replays and duplicates are free.
+  contentReport: { perDay: 20, noteMaxChars: 500, excerptMaxChars: 256 },
+  // dailyChainMinutes: how soon after an all-review Daily's commit the app's follow-up new-words Daily is planned.
+  learningHistory: { monthlyBucketsUpToMonths: 24, quarterlyBucketsUpToMonths: 120, dailyChainMinutes: 10 },
+  // Word depth [TRIAL], docs/word-and-meaning.md. A Word is settled when every learned Meaning has stability ≥ senseUnlockStabilityDays,
+  // mastered when every counted Meaning has stability ≥ masteryStabilityDays.
+  wordProgress: { senseUnlockStabilityDays: 7, masteryStabilityDays: 21, maxExpansionsPerSession: 3 },
+  // Auto mode [TRIAL], docs/word-and-meaning.md: a session length split into reviews, new words and expansions.
+  // secondsPerStep are guesses until real task times are measured; a review is one Daily task, a new item its learn cycle.
+  sessionBudget: {
+    minuteOptions: [5, 10, 15] as readonly number[],
+    reviewShareMax: 0.6,
+    minNewWordsAuto: 2,
+    maxNewWordsAuto: 20,
+    secondsPerStep: {
+      learnCard: 20,
+      [TEMPLATE.SELECT]: 6,
+      [TEMPLATE.CLOZE_SELECT]: 9,
+      [TEMPLATE.TYPING]: 14,
+      [TEMPLATE.FLY_REORDER]: 11,
+      [TEMPLATE.RECORDING]: 12,
+    },
+  },
   journey: { defaultHistorySegments: 2, maxHistorySegments: 10, defaultFutureSegments: 1, maxFutureSegments: 3 },
-  // Match Madness [TRIAL]: recognition practice only, never SRS or skill evidence. Bump `version` when any value changes.
+  // Match Madness [TRIAL]: recognition practice only, never SRS or speaking progress. Bump `version` when any value changes.
   challenge: {
     version: 'match-madness-trial-v1',
     chapterNewMeaningCount: 12,
@@ -126,6 +168,11 @@ export const POLICY = {
   },
   // A level passes at this ratio; the result is the highest level with every level below it passed too.
   placement: { questionsPerLevel: 3, minCorrectRatio: 0.6 },
+  // Per client IP. Generous because carrier NAT puts many learners behind one address.
+  rateLimit: {
+    public: { max: 60, windowSeconds: 60 },
+    auth: { max: 20, windowSeconds: 60 },
+  },
   // Ranking & Tier v1.2 [TRIAL]: none of these is approved for launch. Bump a version when its values change.
   lp: {
     version: 'lp_effort_trial_v1',
@@ -166,6 +213,6 @@ export const POLICY = {
     reportsPerUtcDay: 10,
   },
   // Admin bulk TTS: ElevenLabs allows 2 requests at once on the free plan (more on paid ones).
-  audio: { maxBatchSize: 50, defaultBatchSize: 20, ttsConcurrency: 2, maxRefreshBatch: 200 },
-  customWords: { maxRoadmapWords: 500, dailyLookups: 30, maxTextLength: 64, maxContextLength: 200, maxMeaningsPerWord: 8, maxSensesPerDraft: 3 },
+  audio: { maxBatchSize: 50, defaultBatchSize: 20, ttsConcurrency: 2, maxRefreshBatch: 200, maxUploadBytes: 5 * 1024 * 1024 },
+  customWords: { maxRoadmapWords: 500, dailyLookups: 30, maxTextLength: 64, maxContextLength: 200, maxMeaningsPerWord: 8, maxSensesPerDraft: 3, translationRetry: { baseMs: 5 * 60_000, maxMs: 24 * 3_600_000 } },
 } as const;

@@ -1,10 +1,11 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { createRemoteJWKSet, jwtVerify } from 'jose';
+import { jwtVerify } from 'jose';
 import { AppConfig } from '../../config/app-config';
 import { ADMIN_ROLE, ADMIN_ROLES } from '../constants/domain';
 import { ApiError } from '../http/api-error';
 import { AuthUser, IS_ADMIN, IS_FULL_ADMIN, IS_PUBLIC } from './auth.decorators';
+import { resilientJwks } from './resilient-jwks';
 import { UserIdCache } from './user-id-cache';
 import { UserProvisioningRepository } from './user-provisioning.repository';
 
@@ -20,7 +21,7 @@ export class SupabaseJwtGuard implements CanActivate {
     private readonly config: AppConfig,
     private readonly userIds: UserIdCache,
   ) {
-    this.jwks = createRemoteJWKSet(new URL(config.jwksUrl));
+    this.jwks = resilientJwks(new URL(config.jwksUrl));
   }
 
   async canActivate(context: ExecutionContext) {
@@ -65,7 +66,9 @@ export class SupabaseJwtGuard implements CanActivate {
         audience: this.config.jwtAudience,
       });
       return payload;
-    } catch {
+    } catch (error) {
+      // Unreachable signing keys are a 503: a 401 would make every client refresh its session at once.
+      if (error instanceof ApiError) throw error;
       throw new ApiError('UNAUTHORIZED', 'Invalid token');
     }
   }

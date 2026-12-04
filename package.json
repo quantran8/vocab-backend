@@ -11,6 +11,7 @@
     "start": "node --env-file-if-exists=.env dist/main.js",
     "start:dev": "nest start --watch --env-file .env",
     "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:unit": "vitest run src/",
     "test:int": "vitest run test/",
@@ -18,7 +19,8 @@
     "db:seed": "nest build && node --env-file-if-exists=.env dist/seed/seed.js",
     "db:seed:heteronyms": "nest build && node --env-file-if-exists=.env dist/seed/seed-heteronyms.js",
     "db:generate": "drizzle-kit generate",
-    "content": "nest build && node --env-file-if-exists=.env dist/content-pipeline/cli.js"
+    "content": "nest build && node --env-file-if-exists=.env dist/content-pipeline/cli.js",
+    "db:seed:redeem": "nest build && node --env-file-if-exists=.env dist/seed/seed-redeem-codes.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.3.0",

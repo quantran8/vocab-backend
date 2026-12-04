@@ -44,6 +44,7 @@ export class MaintenanceService implements OnApplicationBootstrap {
     const now = this.clock.now();
     const expired = await this.repository.expireIssuedSessions(now);
     await this.repository.purge(now, addHours(now, -POLICY.session.retentionHours));
+    await this.repository.purgeSpeechUsage(addDays(now, -POLICY.speech.usageRetentionDays));
     await this.repository.purgeDeletedIdentities(addHours(now, -POLICY.account.deletedIdentityRetentionHours));
     await this.challenges.expireRuns(now);
     await this.challenges.purgeRuns(addHours(now, -POLICY.challenge.eventsRetentionDays * HOURS_PER_DAY));

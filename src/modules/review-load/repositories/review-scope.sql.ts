@@ -1,5 +1,6 @@
 import { SQL, sql } from 'drizzle-orm';
-import { CONTENT_STATUS, NEW_WORDS_BLOCKED_REASON } from '../../../common/constants/domain';
+import { CONTENT_STATUS, NEW_WORDS_BLOCKED_REASON, SENSE_TIER } from '../../../common/constants/domain';
+import { POLICY } from '../../../config/policy';
 
 // Fragments shared by planner, learn-home, commit and the journey screens so R, C and B mean the same everywhere.
 // `userId` is a bound uuid string; `locale` and column refs are SQL so callers can pass a column or a parameter.
@@ -27,6 +28,69 @@ export const customMembershipSql = (userId: string, locale: SQL) => sql`
 export const unlearnedSql = (userId: string, meaningId: SQL) => sql`NOT EXISTS (
   SELECT 1 FROM user_meaning_progress ump_l WHERE ump_l.user_id = ${userId}::uuid AND ump_l.meaning_id = ${meaningId})`;
 
+/** True when the learner has learned at least one Meaning of Word `wordId`. */
+export const knownWordSql = (userId: string, wordId: SQL) => sql`EXISTS (
+  SELECT 1 FROM user_meaning_progress ump_w
+  JOIN meanings m_w ON m_w.id = ump_w.meaning_id
+  JOIN word_types wt_w ON wt_w.id = m_w.type_id
+  WHERE ump_w.user_id = ${userId}::uuid AND wt_w.word_id = ${wordId})`;
+
+/** Known Words; `settled` when every learned Meaning has stability ≥ senseUnlockStabilityDays. */
+export const knownWordsSql = (userId: string) => sql`
+  SELECT wt_k.word_id, bool_and(ump_k.stability >= ${POLICY.wordProgress.senseUnlockStabilityDays}::numeric) AS settled
+  FROM user_meaning_progress ump_k
+  JOIN meanings m_k ON m_k.id = ump_k.meaning_id
+  JOIN word_types wt_k ON wt_k.id = m_k.type_id
+  WHERE ump_k.user_id = ${userId}::uuid
+  GROUP BY wt_k.word_id`;
+
+/** 0 core, 1 common (NULL counts as common), 2 peripheral. */
+export const tierRankSql = (tier: SQL) =>
+  sql`CASE COALESCE(${tier}, ${SENSE_TIER.COMMON}) WHEN ${SENSE_TIER.CORE} THEN 0 WHEN ${SENSE_TIER.COMMON} THEN 1 ELSE 2 END`;
+
+/**
+ * Unlearned Meanings of known Words that Daily may teach as expansions, settled or not:
+ * the learner's roadmap always; with `expand`, shared core/common ones and any shared one in an active topic.
+ * The learner's own private Meaning counts only while it is in the roadmap: deleting it must stick.
+ */
+export const expansionPoolSql = (userId: string, locale: SQL, expand: SQL) => sql`
+  SELECT m_e.id AS meaning_id, kw.word_id, kw.settled, a_e.publication_id, m_e.cefr_level,
+    ${tierRankSql(sql`m_e.sense_tier`)} AS tier_rank, f.roadmap
+  FROM (${knownWordsSql(userId)}) kw
+  JOIN word_types wt_e ON wt_e.word_id = kw.word_id
+  JOIN meanings m_e ON m_e.type_id = wt_e.id AND (m_e.owner_user_id IS NULL OR m_e.owner_user_id = ${userId}::uuid)
+  JOIN active_meaning_publications a_e ON a_e.meaning_id = m_e.id AND a_e.locale = ${locale} AND a_e.recalled_at IS NULL
+  CROSS JOIN LATERAL (SELECT
+    EXISTS (SELECT 1 FROM topic_meanings tm_r JOIN topics t_r ON t_r.id = tm_r.topic_id
+      WHERE tm_r.meaning_id = m_e.id AND t_r.owner_user_id = ${userId}::uuid) AS roadmap,
+    EXISTS (SELECT 1 FROM topic_meanings tm_a
+      JOIN user_active_topics uat_a ON uat_a.topic_id = tm_a.topic_id AND uat_a.user_id = ${userId}::uuid
+      JOIN topics t_a ON t_a.id = tm_a.topic_id AND t_a.status = ${CONTENT_STATUS.PUBLISHED}
+      WHERE tm_a.meaning_id = m_e.id) AS topical) f
+  WHERE ${unlearnedSql(userId, sql`m_e.id`)}
+    AND (f.roadmap OR (${expand} AND m_e.owner_user_id IS NULL AND (m_e.sense_tier IS DISTINCT FROM ${SENSE_TIER.PERIPHERAL} OR f.topical)))`;
+
+/** Distinct unknown Words among the Meanings of `membership` (rows with a `meaning_id`). */
+const newWordsInSql = (userId: string, membership: SQL) => sql`(
+  SELECT count(DISTINCT wt_n.word_id)::int FROM (${membership}) mb
+  JOIN meanings m_n ON m_n.id = mb.meaning_id
+  JOIN word_types wt_n ON wt_n.id = m_n.type_id
+  WHERE NOT ${knownWordSql(userId, sql`wt_n.word_id`)})`;
+
+/** Unknown Words with a scope Meaning; what Daily can still teach as new words. */
+export const remainingNewWordsSql = (userId: string, locale: SQL) => newWordsInSql(userId, scopeMembershipSql(userId, locale));
+
+/** Unknown Words in the learner's own roadmap. */
+export const pendingCustomWordsSql = (userId: string, locale: SQL) => newWordsInSql(userId, customMembershipSql(userId, locale));
+
+/** Meanings Daily may still teach as expansions (`expansionPoolSql`), before the settled check. */
+export const remainingExpansionsSql = (userId: string, locale: SQL, expand: SQL) => sql`(
+  SELECT count(*)::int FROM (${expansionPoolSql(userId, locale, expand)}) ep)`;
+
+/** Known Words Daily can expand now: one Meaning each, roadmap or settled, as `newTargets` picks them. */
+export const expansionsReadySql = (userId: string, locale: SQL, expand: SQL) => sql`(
+  SELECT count(DISTINCT ep.word_id)::int FROM (${expansionPoolSql(userId, locale, expand)}) ep WHERE ep.roadmap OR ep.settled)`;
+
 /** R: distinct scope Meanings not learned yet. */
 export const remainingNewSql = (userId: string, locale: SQL) => sql`(
   SELECT count(DISTINCT sm.meaning_id)::int FROM (${scopeMembershipSql(userId, locale)}) sm
@@ -39,14 +103,20 @@ export const pendingCustomSql = (userId: string, locale: SQL) => sql`(
 
 /**
  * A learned Meaning leaves review only when it is in a paused collection,
- * not in the active collection and not one of the learner's own words (§8).
+ * not in the active collection and not one of the learner's own words (§8),
+ * or when it was learned from the roadmap and then deleted from it (docs/FRONTEND_FLOW.md §11.4).
  */
 export const reviewableSql = (userId: string, meaningId: SQL) => sql`(
-  NOT EXISTS (
+  (NOT EXISTS (
     SELECT 1 FROM topic_meanings tm_p
     JOIN topics t_p ON t_p.id = tm_p.topic_id
     JOIN user_collection_review_pauses rp ON rp.collection_id = t_p.collection_id AND rp.user_id = ${userId}::uuid
     WHERE tm_p.meaning_id = ${meaningId})
+   AND NOT EXISTS (
+    SELECT 1 FROM user_meaning_progress ump_d
+    JOIN topics t_d ON t_d.id = ump_d.learned_via_topic_id AND t_d.owner_user_id = ${userId}::uuid
+    WHERE ump_d.user_id = ${userId}::uuid AND ump_d.meaning_id = ${meaningId}
+      AND NOT EXISTS (SELECT 1 FROM topic_meanings tm_d WHERE tm_d.topic_id = t_d.id AND tm_d.meaning_id = ${meaningId})))
   OR EXISTS (
     SELECT 1 FROM topic_meanings tm_k
     JOIN topics t_k ON t_k.id = tm_k.topic_id

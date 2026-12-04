@@ -31,7 +31,9 @@ CREATE TABLE user_settings (
     explanation_locale VARCHAR(32) NOT NULL DEFAULT 'vi-VN',
     ui_locale VARCHAR(32) NOT NULL DEFAULT 'vi-VN',
     time_zone VARCHAR(64) NOT NULL DEFAULT 'Asia/Ho_Chi_Minh',
-    daily_new_word_goal SMALLINT NOT NULL DEFAULT 5 CHECK (daily_new_word_goal BETWEEN 1 AND 30),
+    -- Fixed mode: new words per session. A new row starts fixed at 5; onboarding switches it to auto.
+    daily_new_word_goal SMALLINT DEFAULT 5 CHECK (daily_new_word_goal BETWEEN 1 AND 30),
+    session_minutes SMALLINT CHECK (session_minutes IN (5, 10, 15)), -- auto mode: session length; see docs/word-and-meaning.md
     weekly_session_goal SMALLINT NOT NULL DEFAULT 7 CHECK (weekly_session_goal BETWEEN 1 AND 7), -- sessions per checkpoint challenge
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     auto_balance_new_words BOOLEAN NOT NULL DEFAULT false,
@@ -40,7 +42,10 @@ CREATE TABLE user_settings (
     new_word_override_mode VARCHAR(32) CHECK (new_word_override_mode IN ('until_date','until_backlog_clear')),
     new_word_override_until TIMESTAMPTZ,
     leaderboard_visible BOOLEAN NOT NULL DEFAULT false,
-    reviews_per_session SMALLINT CHECK (reviews_per_session BETWEEN 5 AND 50), -- NULL follows daily_new_word_goal
+    reviews_per_session SMALLINT CHECK (reviews_per_session BETWEEN 1 AND 50), -- NULL follows daily_new_word_goal
+    daily_speaking BOOLEAN NOT NULL DEFAULT false, -- opt-in recordings in Daily; never move memory
+    expand_known_words BOOLEAN NOT NULL DEFAULT true, -- Daily may teach further meanings of known, settled words
+    CHECK ((daily_new_word_goal IS NULL) <> (session_minutes IS NULL)),
     CHECK ((new_word_override IS NULL) = (new_word_override_mode IS NULL)),
     CHECK ((new_word_override_until IS NOT NULL) = (new_word_override_mode IS NOT DISTINCT FROM 'until_date'))
 );
@@ -62,6 +67,7 @@ CREATE TABLE topics (
        CHECK (status IN ('draft','published','archived')),
     owner_user_id UUID REFERENCES app_user(id), -- set only on a learner's personal roadmap topic
     ios_icon VARCHAR(100) CHECK (ios_icon ~ '^[a-z0-9]+(\.[a-z0-9]+)*$'), -- SF Symbol name
+    color VARCHAR(7) CHECK (color ~ '^#[0-9A-F]{6}$'), -- #RRGGBB shown by apps
     UNIQUE (collection_id, slug)
 );
 CREATE UNIQUE INDEX topics_owner_user_id_key ON topics(owner_user_id) WHERE owner_user_id IS NOT NULL;
@@ -133,6 +139,7 @@ CREATE TABLE meanings (
     lexical_draft_id UUID, -- FK added after lexical_drafts
     draft_sense_index SMALLINT,
     popularity SMALLINT CHECK (popularity BETWEEN 0 AND 100), -- higher = more common sense; picks which meaning of a word is learned first
+    sense_tier VARCHAR(16) CHECK (sense_tier IN ('core','common','peripheral')), -- NULL counts as common; see docs/word-and-meaning.md
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     UNIQUE (lexical_draft_id, draft_sense_index)
 );
@@ -299,7 +306,7 @@ CREATE TABLE learning_sessions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES app_user(id),
     mode VARCHAR(24) NOT NULL
-       CHECK (mode IN ('daily','checkpoint_challenge','random_practice','weak_words_practice')),
+       CHECK (mode IN ('daily','checkpoint_challenge','random_practice','weak_words_practice','speaking_practice')),
     status VARCHAR(16) NOT NULL DEFAULT 'issued'
        CHECK (status IN ('issued','committed','expired')),
     scope_snapshot JSONB NOT NULL DEFAULT '{}'::jsonb
@@ -327,6 +334,7 @@ CREATE TABLE learning_sessions (
 );
 CREATE INDEX idx_sessions_user_issued ON learning_sessions(user_id, issued_at DESC);
 CREATE INDEX idx_sessions_expiry ON learning_sessions(expires_at) WHERE status = 'issued';
+CREATE INDEX idx_sessions_user_committed ON learning_sessions(user_id, committed_at) WHERE status = 'committed';
 
 -- Azure result receipt is temporary technical staging, not learned progress.
 CREATE TABLE speech_assessment_receipts (
@@ -348,6 +356,13 @@ CREATE TABLE speech_assessment_receipts (
 );
 CREATE INDEX idx_speech_receipts_expiry ON speech_assessment_receipts(expires_at);
 CREATE INDEX idx_speech_receipts_task ON speech_assessment_receipts(session_id, task_id);
+CREATE TABLE speech_usage (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+    seconds INTEGER NOT NULL CHECK (seconds > 0),
+    used_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX idx_speech_usage_user ON speech_usage (user_id, used_at);
 
 -- E. Committed practice and normalized evidence. No records before Finish commit.
 CREATE TABLE user_meaning_progress (
@@ -384,34 +399,24 @@ CREATE TABLE memory_observations (
 );
 CREATE INDEX idx_memory_user_meaning ON memory_observations(user_id, meaning_id, observed_at DESC);
 
-CREATE TABLE skill_evidence (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+CREATE TABLE user_speaking_progress (
     user_id UUID NOT NULL REFERENCES app_user(id),
-    session_id UUID NOT NULL,
-    task_id UUID NOT NULL,
-    target_ordinal SMALLINT NOT NULL,
-    skill VARCHAR(12) NOT NULL CHECK (skill IN ('listening','speaking','spelling')),
-    reasons JSONB NOT NULL CHECK (jsonb_typeof(reasons) = 'array' AND reasons <@ '["new_practice","hinted","revealed","retried","primed","weak_template","quality_unqualified","audio_not_played","invalid_recording","unknown"]'::jsonb),
-    validity VARCHAR(12) NOT NULL CHECK (validity IN ('valid','invalid')),
-    passed BOOLEAN,
-    meaning_id UUID REFERENCES meanings(id),
-    pronunciation_id UUID REFERENCES pronunciations(id),
-    assessed_at TIMESTAMPTZ NOT NULL,
-    committed_at TIMESTAMPTZ NOT NULL,
-    assessment_receipt_id UUID REFERENCES speech_assessment_receipts(id),
-    evaluator_version VARCHAR(40) NOT NULL,
-    FOREIGN KEY (session_id, user_id) REFERENCES learning_sessions(id, user_id),
-    UNIQUE (session_id, task_id, target_ordinal, skill),
-    CHECK ((meaning_id IS NOT NULL) <> (pronunciation_id IS NOT NULL)),
-    CHECK ((skill = 'spelling' AND meaning_id IS NOT NULL)
-        OR (skill IN ('listening','speaking') AND pronunciation_id IS NOT NULL)),
-    CHECK ((validity = 'valid' AND passed IS NOT NULL)
-        OR (validity = 'invalid' AND passed IS NULL))
+    pronunciation_id UUID NOT NULL REFERENCES pronunciations(id),
+    status VARCHAR(12) NOT NULL CHECK (status IN ('practicing','fluent')),
+    device_sessions INTEGER NOT NULL DEFAULT 0 CHECK (device_sessions >= 0),
+    device_streak SMALLINT NOT NULL DEFAULT 0 CHECK (device_streak >= 0),
+    scored_sessions INTEGER NOT NULL DEFAULT 0 CHECK (scored_sessions >= 0),
+    score_avg NUMERIC(5,2),
+    last_score NUMERIC(5,2),
+    best_score NUMERIC(5,2),
+    last_passed BOOLEAN NOT NULL,
+    last_assessed_at TIMESTAMPTZ NOT NULL,
+    fluent_at TIMESTAMPTZ,
+    PRIMARY KEY (user_id, pronunciation_id),
+    CHECK ((scored_sessions = 0) = (score_avg IS NULL)),
+    CHECK ((status = 'fluent') = (fluent_at IS NOT NULL))
 );
-CREATE INDEX idx_skill_meaning ON skill_evidence(user_id, skill, meaning_id, committed_at DESC)
-    WHERE meaning_id IS NOT NULL;
-CREATE INDEX idx_skill_pronunciation ON skill_evidence(user_id, skill, pronunciation_id, committed_at DESC)
-    WHERE pronunciation_id IS NOT NULL;
+CREATE INDEX idx_speaking_user_due ON user_speaking_progress(user_id, status, last_passed, last_assessed_at);
 
 -- F. Checkpoint challenge snapshots, one per N learning sessions.
 CREATE TABLE checkpoint_challenges (
@@ -432,7 +437,7 @@ CREATE TABLE checkpoint_challenge_meanings (
     PRIMARY KEY (challenge_id, meaning_id)
 );
 
--- G. Challenge Map (Match Madness): recognition games over learned Meanings, never SRS or skill evidence.
+-- G. Challenge Map (Match Madness): recognition games over learned Meanings, never SRS or speaking progress.
 CREATE TABLE challenge_chapters (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES app_user(id),
@@ -622,3 +627,109 @@ CREATE TABLE ranking_eligibility_audit (
     created_at TIMESTAMPTZ NOT NULL
 );
 CREATE INDEX idx_ranking_eligibility_audit_user ON ranking_eligibility_audit(user_id, created_at);
+
+-- Premium: App Store and Google Play subscriptions, redeem codes (0025_freemium, 0028_playstore)
+CREATE TABLE user_entitlements (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+    source VARCHAR(16) NOT NULL CHECK (source IN ('appstore','playstore','redeem')),
+    product_id TEXT,
+    original_transaction_id TEXT,
+    environment VARCHAR(16),
+    status VARCHAR(16) NOT NULL CHECK (status IN ('active','grace','expired','revoked')),
+    expires_at TIMESTAMPTZ NOT NULL,
+    auto_renew BOOLEAN,
+    signed_at TIMESTAMPTZ,
+    purchased_at TIMESTAMPTZ, -- App Store: start of the paid period
+    redeem_code TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT user_entitlements_original_transaction_id_key UNIQUE (original_transaction_id),
+    CHECK ((source IN ('appstore','playstore')) = (original_transaction_id IS NOT NULL))
+);
+CREATE INDEX idx_user_entitlements_user ON user_entitlements (user_id, expires_at);
+CREATE TABLE appstore_notifications (
+    notification_uuid UUID PRIMARY KEY,
+    notification_type VARCHAR(64) NOT NULL,
+    subtype VARCHAR(64),
+    environment VARCHAR(16),
+    original_transaction_id TEXT,
+    transaction_id TEXT,
+    signed_at TIMESTAMPTZ NOT NULL,
+    received_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_appstore_notifications_transaction ON appstore_notifications (transaction_id, signed_at) WHERE transaction_id IS NOT NULL;
+CREATE TABLE playstore_notifications (
+    message_id TEXT PRIMARY KEY,
+    notification_type INTEGER,
+    purchase_token TEXT,
+    event_at TIMESTAMPTZ NOT NULL,
+    received_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE redeem_codes (
+    code TEXT PRIMARY KEY CHECK (code = upper(code) AND code ~ '^[A-Z0-9-]{4,64}$'),
+    duration_days INTEGER NOT NULL CHECK (duration_days BETWEEN 1 AND 3650),
+    max_uses INTEGER NOT NULL CHECK (max_uses >= 1),
+    used_count INTEGER NOT NULL DEFAULT 0 CHECK (used_count >= 0 AND used_count <= max_uses),
+    expires_at TIMESTAMPTZ,
+    disabled_at TIMESTAMPTZ,
+    note TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE redeem_code_uses (
+    code TEXT NOT NULL REFERENCES redeem_codes(code),
+    user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+    redeemed_at TIMESTAMPTZ NOT NULL,
+    PRIMARY KEY (code, user_id)
+);
+
+-- Content reports: learner feedback on catalog content, reviewed by admins; never touches learning state.
+CREATE TABLE content_reports (
+    id UUID PRIMARY KEY,
+    reporter_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+    client_report_id UUID NOT NULL,
+    request_sha256 CHAR(64) NOT NULL,
+    source VARCHAR(16) NOT NULL CHECK (source IN ('learn_card','practice_task','word_detail')),
+    reason VARCHAR(32) NOT NULL CHECK (reason IN ('incorrect_meaning','incorrect_definition','incorrect_example','answer_should_be_accepted','incorrect_question','audio_issue','other')),
+    note TEXT CHECK (char_length(note) BETWEEN 1 AND 500),
+    session_id UUID,
+    task_id UUID,
+    learn_step_id UUID,
+    meaning_ids JSONB NOT NULL CHECK (jsonb_typeof(meaning_ids) = 'array'),
+    target_key TEXT NOT NULL,
+    content_version TEXT,
+    explanation_locale VARCHAR(32) NOT NULL,
+    snapshot JSONB NOT NULL CHECK (jsonb_typeof(snapshot) = 'object'),
+    attempt_excerpt JSONB CHECK (jsonb_typeof(attempt_excerpt) = 'object'),
+    status VARCHAR(16) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','under_review','resolved','dismissed')),
+    reviewed_by UUID,
+    reviewed_at TIMESTAMPTZ,
+    resolution_note TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT content_reports_reporter_id_client_report_id_key UNIQUE (reporter_id, client_report_id),
+    CHECK ((source = 'word_detail') = (session_id IS NULL)),
+    CHECK (reason <> 'other' OR note IS NOT NULL),
+    CHECK (status IN ('pending','under_review') OR (reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL AND resolution_note IS NOT NULL))
+);
+-- One open report per reporter, target, reason and locale; a closed one does not block a new report.
+CREATE UNIQUE INDEX content_reports_open_target_key ON content_reports (reporter_id, target_key, reason, explanation_locale)
+    WHERE status IN ('pending','under_review');
+CREATE INDEX idx_content_reports_queue ON content_reports (status, created_at);
+CREATE INDEX idx_content_reports_target ON content_reports (target_key, reason, explanation_locale);
+CREATE INDEX idx_content_reports_reporter ON content_reports (reporter_id, created_at);
+
+CREATE TABLE content_report_events (
+    id UUID PRIMARY KEY,
+    report_id UUID NOT NULL REFERENCES content_reports(id) ON DELETE CASCADE,
+    actor_id UUID NOT NULL,
+    from_status VARCHAR(16) NOT NULL CHECK (from_status IN ('pending','under_review','resolved','dismissed')),
+    to_status VARCHAR(16) NOT NULL CHECK (to_status IN ('pending','under_review','resolved','dismissed')),
+    note TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_content_report_events_report ON content_report_events (report_id, created_at);
+
+CREATE INDEX idx_topic_meanings_meaning ON topic_meanings (meaning_id);
+CREATE INDEX idx_meanings_type ON meanings (type_id);
+CREATE INDEX idx_progress_learned_session ON user_meaning_progress (learned_session_id);
+CREATE INDEX idx_learning_point_awards_session ON learning_point_awards (session_id);

@@ -22,14 +22,23 @@ export const settingsSchema = z
     explanationLocale: locale.optional(),
     uiLocale: locale.optional(),
     timeZone: z.string().max(64).refine(isTimeZone, 'Unknown time zone').optional(),
+    // Fixed mode: switches away from auto mode.
     dailyNewWordGoal: z.number().int().min(1).max(30).optional(),
+    // Auto mode: switches away from fixed mode.
+    sessionMinutes: z.number().int().refine((value) => POLICY.sessionBudget.minuteOptions.includes(value), 'Unsupported session length').optional(),
     weeklySessionGoal: z.number().int().min(1).max(POLICY.checkpoint.maxSessionsPerChallenge).optional(),
     autoBalanceNewWords: z.boolean().optional(),
     // null goes back to following dailyNewWordGoal.
     reviewsPerSession: z.number().int().min(POLICY.session.reviewsPerSession.min).max(POLICY.session.reviewsPerSession.max).nullable().optional(),
     leaderboardVisible: z.boolean().optional(),
+    dailySpeaking: z.boolean().optional(),
+    // Daily may add further Meanings of known, settled Words (docs/word-and-meaning.md).
+    expandKnownWords: z.boolean().optional(),
   })
-  .refine((value) => Object.keys(value).length > 0, 'No settings provided');
+  .refine((value) => Object.keys(value).length > 0, 'No settings provided')
+  .refine((value) => value.sessionMinutes === undefined || value.dailyNewWordGoal === undefined, {
+    path: ['sessionMinutes'], message: 'Send sessionMinutes or dailyNewWordGoal, not both',
+  });
 
 export const scopeSchema = z.strictObject({
   collectionId: z.uuid(),

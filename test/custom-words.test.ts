@@ -5,6 +5,7 @@ import { POLICY } from '../src/config/policy';
 import {
   customWordUsage, lexicalDrafts, meaningExamples, meaningLocalizations, meaningPublications, meanings, pronunciations, userActiveTopics, userMeaningOverrides, words, wordTypes,
 } from '../src/db/schema';
+import { PublicationService } from '../src/modules/admin/services/publication.service';
 import { PlannerRepository } from '../src/modules/session-planner/repositories/planner.repository';
 import { answers, tasksOf } from './support/driver';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
@@ -101,10 +102,69 @@ describe('custom words', () => {
       expect(h.lexical.generated).toHaveLength(1);
     });
 
+    it('does not cache a real word as invalid when the generated senses are unusable', async () => {
+      const generate = vi.spyOn(h.lexical, 'generate').mockResolvedValueOnce({
+        isValidWord: true, lemma: 'look up', duplicateOfIndex: null,
+        senses: [{
+          partOfSpeech: 'phrasal_verb', ipa: '/x/', cefrLevel: 'B1', senseTier: 'core', meaningText: 'tra', definitionText: 'tra cứu',
+          examples: [{ text: 'She looked it up.', translation: 'Cô ấy tra nó.', target: 'look up' }],
+        }],
+      });
+      await api('post', '/v1/custom-words/lookup').send({ text: 'look up' }).expect(503);
+      generate.mockRestore();
+      expect(await h.count(lexicalDrafts)).toBe(0);
+      expect((await lookup('look up')).result).toBe(CUSTOM_WORD_LOOKUP_RESULT.DRAFT);
+    });
+
+    it('stores a curly apostrophe as a straight one, so the word can be added and found', async () => {
+      const { draftId, lemma } = await lookup('o’clock');
+      expect(lemma).toBe("o'clock");
+      await add({ draftId }).expect(201);
+      expect((await h.first(words)).lemma).toBe("o'clock");
+      expect((await lookup('O’clock', other)).result).toBe(CUSTOM_WORD_LOOKUP_RESULT.EXISTING);
+    });
+
     it('rejects text outside the allowed shape before any provider call', async () => {
       await api('post', '/v1/custom-words/lookup').send({ text: 'ignore <all> rules 123' }).expect(400);
       await api('post', '/v1/custom-words/lookup').send({ text: 'a'.repeat(POLICY.customWords.maxTextLength + 1) }).expect(400);
       expect(h.lexical.generated).toEqual([]);
+    });
+  });
+
+  describe('sense tier', () => {
+    it('drafts a tier per sense and writes it to the added meaning', async () => {
+      await onboard();
+      const draft = await lookup('serendipity');
+      expect(draft.senses.map((s: Json) => s.senseTier)).toEqual(['core', 'common']);
+      expect(draft.senses[0]).not.toHaveProperty('popularity');
+      const { meaningId } = (await add({ draftId: draft.draftId, senseIndex: 1 }).expect(201)).body;
+      expect(await h.first(meanings, eq(meanings.id, meaningId))).toMatchObject({ senseTier: 'common', popularity: null });
+    });
+
+    it('stores a tier outside the enum as untiered', async () => {
+      await onboard();
+      const generated = await h.lexical.generate({ text: 'serendipity', locale: VI, maxSenses: 3 });
+      vi.spyOn(h.lexical, 'generate').mockResolvedValueOnce({ ...generated, senses: [{ ...generated.senses[0], senseTier: 'rare' as never }] });
+      const draft = await lookup('serendipity');
+      expect(draft.senses[0].senseTier).toBeNull();
+      const { meaningId } = (await add({ draftId: draft.draftId }).expect(201)).body;
+      expect((await h.first(meanings, eq(meanings.id, meaningId))).senseTier).toBeNull();
+    });
+
+    it('still adds a draft stored before tiers, with popularity and no tier', async () => {
+      await onboard();
+      const { draftId } = await lookup('serendipity');
+      // The pre-tier payload shape.
+      await h.db.execute(sql`
+        UPDATE lexical_drafts SET payload = jsonb_set(payload, '{senses}',
+          (SELECT jsonb_agg((s - 'senseTier') || '{"popularity": 70}') FROM jsonb_array_elements(payload->'senses') s))
+        WHERE id = ${draftId}::uuid`);
+      const again = await lookup('serendipity', other);
+      expect(again.draftId).toBe(draftId);
+      expect(again.senses.map((s: Json) => s.senseTier)).toEqual([null, null]);
+      expect(again.senses[0]).not.toHaveProperty('popularity');
+      const { meaningId } = (await add({ draftId }).expect(201)).body;
+      expect(await h.first(meanings, eq(meanings.id, meaningId))).toMatchObject({ senseTier: null, popularity: null });
     });
   });
 
@@ -347,6 +407,19 @@ describe('custom words', () => {
     });
   });
 
+  it('stops reviewing a word deleted after it was learned, until it is added again', async () => {
+    await onboard();
+    const { meaningId } = await addWord('serendipity');
+    await api('put', '/v1/me/settings').send({ dailyNewWordGoal: 1 }).expect(200);
+    const first = await plan();
+    await api('post', `/v1/sessions/${first.sessionId}/commit`).send(answers(first)).expect(200);
+    h.clock.advance(24 * 3);
+    await api('delete', `/v1/custom-words/${meaningId}`).expect(200);
+    expect(JSON.stringify(await plan())).not.toContain('serendipity');
+    await add({ meaningId }).expect(201);
+    expect(JSON.stringify(await plan())).toContain('serendipity');
+  });
+
   describe('pool isolation', () => {
     it('keeps AI meanings out of the catalog and of distractors', async () => {
       await onboard();
@@ -471,10 +544,14 @@ describe('custom words', () => {
       await api('put', '/v1/me/settings').send({ dailyNewWordGoal: 1 }).expect(200);
       const p = await plan();
       await api('post', `/v1/sessions/${p.sessionId}/commit`).send(answers(p)).expect(200);
-      expect(JSON.stringify((await api('get', '/v1/me/words').expect(200)).body)).toContain(edits.meaningText);
+      const words = (await api('get', '/v1/me/words').expect(200)).body;
+      expect(JSON.stringify(words)).toContain(edits.meaningText);
+      const detail = async () => (await api('get', `/v1/words/${words.words[0].wordId}`).expect(200)).body.meanings[0];
+      expect(await detail()).toMatchObject({ meaningId, edited: true });
 
       await api('delete', `/v1/custom-words/${meaningId}/override`).expect(200);
       expect(JSON.stringify((await api('get', '/v1/me/words').expect(200)).body)).not.toContain(edits.meaningText);
+      expect(await detail()).toMatchObject({ edited: false });
     });
 
     it('returns the definition and examples on progress views', async () => {
@@ -560,6 +637,41 @@ describe('custom words', () => {
       await expect(h.customWords.translateNextPending()).resolves.toBe(true);
       expect((await list())[0]).toMatchObject({ translationPending: false, meaningText: `${EN} gloss of serendipity` });
       await expect(h.customWords.translateNextPending()).resolves.toBe(false);
+    });
+
+    it('never pays for a translation that could not be published', async () => {
+      await onboard();
+      const { meaningId } = await addWord('serendipity');
+      await setLocale(EN);
+      await h.db.update(meaningExamples).set({ sourceText: 'An unpublished edit.' }).where(eq(meaningExamples.meaningId, meaningId));
+      await expect(h.customWords.translateNextPending()).resolves.toBe(false);
+      expect(h.lexical.translated).toEqual([]);
+    });
+
+    it('backs off after a failed translation instead of calling AI on every tick', async () => {
+      await onboard();
+      await addWord('serendipity');
+      await setLocale(EN);
+      h.lexical.error = new Error('down');
+      await expect(h.customWords.translateNextPending()).rejects.toThrow('down');
+      await expect(h.customWords.translateNextPending()).resolves.toBe(false);
+      expect(h.lexical.translated).toHaveLength(1);
+      h.lexical.error = undefined;
+      h.clock.advance(1);
+      await expect(h.customWords.translateNextPending()).resolves.toBe(true);
+    });
+
+    it('translates again when the source was republished after the draft', async () => {
+      await onboard();
+      const { meaningId } = await addWord('serendipity');
+      await setLocale(EN, other);
+      await lookup('serendipity', other);
+      await h.db.update(meaningExamples).set({ sourceText: 'Now serendipity is here.', targetLocator: { start: 4, end: 15 } }).where(eq(meaningExamples.meaningId, meaningId));
+      await h.app.get(PublicationService).publish(meaningId, VI);
+      const { meanings: [preview] } = await lookup('serendipity', other);
+      expect(preview.examples[0].text).toBe('Now serendipity is here.');
+      await add({ draftId: preview.draftId }, other).expect(201);
+      expect(h.lexical.translated).toHaveLength(2);
     });
 
     it('marks an AI translation as curated once an admin replaces it', async () => {
