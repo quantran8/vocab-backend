@@ -2,14 +2,17 @@ import { createHash } from 'node:crypto';
 
 const CURLY_APOSTROPHE = /[‘’]/g;
 
-/** Must stay equivalent to lower(btrim(lemma)) in the words unique index. */
-export const normalizeText = (text: string) =>
-  text.normalize('NFC').replace(CURLY_APOSTROPHE, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+/** The form a lemma is stored in. Typing tasks compare against it, and phone keyboards write straight apostrophes there. */
+export const cleanLemma = (text: string) => text.normalize('NFC').replace(CURLY_APOSTROPHE, "'").replace(/\s+/g, ' ').trim();
+
+/** Equals lower(btrim(lemma)), the words unique index, only for a lemma stored through `cleanLemma`. */
+export const normalizeText = (text: string) => cleanLemma(text).toLowerCase();
 
 // Per user: a draft shaped by someone's own words is never served to anyone else.
 export const contextKey = (userId: string, context: string) => `sense:${userId}:${createHash('sha256').update(normalizeText(context)).digest('hex')}`;
 
-export const translationKey = (meaningId: string) => `meaning:${meaningId}`;
+// Per source revision: a republished Meaning needs a new translation, its old one would no longer publish.
+export const translationKey = (meaningId: string, sourcePublicationId: string) => `meaning:${meaningId}:${sourcePublicationId}`;
 
 /** IPA without the /slashes/ or [brackets] editors may type; null when nothing is left. */
 export const bareIpa = (ipa: string | null | undefined) => ipa?.normalize('NFC').trim().replace(/^[/[]+|[/\]]+$/g, '').trim() || null;

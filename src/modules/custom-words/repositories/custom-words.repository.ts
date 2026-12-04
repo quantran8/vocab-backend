@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq, inArray, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, sql } from 'drizzle-orm';
 import {
   CONTENT_STATUS, DEFAULT_ACCENT, EDITORIAL_STATE, LEARNING_LANGUAGE, LEXICAL_DRAFT_KIND, LexicalDraftKind, MEANING_ORIGIN, PERSONAL_COLLECTION_SLUG, PartOfSpeech,
 } from '../../../common/constants/domain';
@@ -26,11 +26,14 @@ export type WordMatch = {
   ownerUserId: string | null;
   snapshot: MeaningSnapshot | null;
   sourceSnapshot: MeaningSnapshot | null;
+  sourcePublicationId: string | null;
   recalled: boolean;
   hasLocalization: boolean;
   inRoadmap: boolean;
   learned: boolean;
 };
+
+export type PendingTranslation = { meaningId: string; locale: string; lemma: string; partOfSpeech: string; snapshot: MeaningSnapshot };
 
 export interface DraftKey {
   kind: LexicalDraftKind;
@@ -61,7 +64,7 @@ export class CustomWordsRepository {
   async findMatches(normalized: string, userId: string, locale: string) {
     const { rows } = await this.db.execute<WordMatch>(sql`
       SELECT w.id AS "wordId", w.lemma, wt.part_of_speech AS "partOfSpeech", m.id AS "meaningId", m.owner_user_id AS "ownerUserId",
-        pub.snapshot, src.snapshot AS "sourceSnapshot",
+        pub.snapshot, src.snapshot AS "sourceSnapshot", src.id AS "sourcePublicationId",
         EXISTS (SELECT 1 FROM active_meaning_publications r WHERE r.meaning_id = m.id AND r.recalled_at IS NOT NULL) AS recalled,
         EXISTS (SELECT 1 FROM meaning_localizations ml WHERE ml.meaning_id = m.id AND ml.locale = ${locale}) AS "hasLocalization",
         EXISTS (SELECT 1 FROM topic_meanings tm JOIN topics t ON t.id = tm.topic_id
@@ -73,7 +76,7 @@ export class CustomWordsRepository {
       LEFT JOIN active_meaning_publications a ON a.meaning_id = m.id AND a.locale = ${locale} AND a.recalled_at IS NULL
       LEFT JOIN meaning_publications pub ON pub.id = a.publication_id
       LEFT JOIN LATERAL (
-        SELECT p.snapshot FROM active_meaning_publications s
+        SELECT p.id, p.snapshot FROM active_meaning_publications s
         JOIN meaning_publications p ON p.id = s.publication_id
         WHERE s.meaning_id = m.id AND s.recalled_at IS NULL
         ORDER BY s.locale LIMIT 1
@@ -108,13 +111,13 @@ export class CustomWordsRepository {
       .returning({ id: lexicalDrafts.id, meaningId: lexicalDrafts.meaningId, payload: lexicalDrafts.payload });
   }
 
-  translationDrafts(meaningIds: string[], locale: string) {
-    if (meaningIds.length === 0) return Promise.resolve([]);
+  translationDrafts(contextKeys: string[], locale: string) {
+    if (contextKeys.length === 0) return Promise.resolve([]);
     return this.db
       .select({ id: lexicalDrafts.id, meaningId: lexicalDrafts.meaningId, payload: lexicalDrafts.payload })
       .from(lexicalDrafts)
       .where(and(
-        inArray(lexicalDrafts.meaningId, meaningIds), eq(lexicalDrafts.locale, locale), eq(lexicalDrafts.kind, LEXICAL_DRAFT_KIND.TRANSLATION),
+        inArray(lexicalDrafts.contextKey, contextKeys), isNotNull(lexicalDrafts.meaningId), eq(lexicalDrafts.locale, locale), eq(lexicalDrafts.kind, LEXICAL_DRAFT_KIND.TRANSLATION),
       ));
   }
 
@@ -342,9 +345,12 @@ export class CustomWordsRepository {
       ORDER BY tm.curated_rank DESC`).then((r) => r.rows);
   }
 
-  /** Random so one failing row cannot block the queue. */
-  async nextUntranslated() {
-    const { rows: [row] } = await this.db.execute<{ meaningId: string; locale: string; lemma: string; partOfSpeech: string; snapshot: MeaningSnapshot }>(sql`
+  /**
+   * Random so one failing row cannot block the queue; `blocked` holds `meaningId|locale` keys still backing off.
+   * Skips what publish would reject anyway, for example after an unpublished edit: translating it is a wasted AI call.
+   */
+  async nextUntranslated(blocked: string[] = []) {
+    const { rows: [row] } = await this.db.execute<PendingTranslation>(sql`
       SELECT tm.meaning_id AS "meaningId", s.explanation_locale AS locale, src.snapshot->>'lemma' AS lemma,
         src.snapshot->>'partOfSpeech' AS "partOfSpeech", src.snapshot
       FROM topics t
@@ -359,6 +365,12 @@ export class CustomWordsRepository {
       WHERE t.owner_user_id IS NOT NULL
         AND NOT EXISTS (SELECT 1 FROM meaning_localizations ml WHERE ml.meaning_id = tm.meaning_id AND ml.locale = s.explanation_locale)
         AND NOT EXISTS (SELECT 1 FROM active_meaning_publications r WHERE r.meaning_id = tm.meaning_id AND r.recalled_at IS NOT NULL)
+        AND (tm.meaning_id::text || '|' || s.explanation_locale) NOT IN (SELECT jsonb_array_elements_text(${JSON.stringify(blocked)}::jsonb))
+        AND EXISTS (SELECT 1 FROM meanings m WHERE m.id = tm.meaning_id AND m.cefr_level IS NOT NULL)
+        AND EXISTS (SELECT 1 FROM pronunciations pr WHERE pr.meaning_id = tm.meaning_id)
+        AND NOT EXISTS (SELECT 1 FROM pronunciations pr WHERE pr.meaning_id = tm.meaning_id AND COALESCE(btrim(pr.ipa), '') = '')
+        AND EXISTS (SELECT 1 FROM meaning_examples me JOIN jsonb_array_elements(src.snapshot->'examples') e ON e->>'text' = me.source_text
+          WHERE me.meaning_id = tm.meaning_id)
       ORDER BY random() LIMIT 1`);
     return row;
   }

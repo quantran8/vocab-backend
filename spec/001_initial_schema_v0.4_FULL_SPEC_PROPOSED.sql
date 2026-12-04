@@ -640,6 +640,7 @@ CREATE TABLE user_entitlements (
     expires_at TIMESTAMPTZ NOT NULL,
     auto_renew BOOLEAN,
     signed_at TIMESTAMPTZ,
+    purchased_at TIMESTAMPTZ, -- App Store: start of the paid period
     redeem_code TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -653,9 +654,11 @@ CREATE TABLE appstore_notifications (
     subtype VARCHAR(64),
     environment VARCHAR(16),
     original_transaction_id TEXT,
+    transaction_id TEXT,
     signed_at TIMESTAMPTZ NOT NULL,
     received_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE INDEX idx_appstore_notifications_transaction ON appstore_notifications (transaction_id, signed_at) WHERE transaction_id IS NOT NULL;
 CREATE TABLE playstore_notifications (
     message_id TEXT PRIMARY KEY,
     notification_type INTEGER,
@@ -725,3 +728,8 @@ CREATE TABLE content_report_events (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX idx_content_report_events_report ON content_report_events (report_id, created_at);
+
+CREATE INDEX idx_topic_meanings_meaning ON topic_meanings (meaning_id);
+CREATE INDEX idx_meanings_type ON meanings (type_id);
+CREATE INDEX idx_progress_learned_session ON user_meaning_progress (learned_session_id);
+CREATE INDEX idx_learning_point_awards_session ON learning_point_awards (session_id);

@@ -11,6 +11,7 @@
     "start": "node --env-file-if-exists=.env dist/main.js",
     "start:dev": "nest start --watch --env-file .env",
     "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:unit": "vitest run src/",
     "test:int": "vitest run test/",

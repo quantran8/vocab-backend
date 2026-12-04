@@ -56,7 +56,7 @@ export class PublicCatalogController {
     const rows = await this.repository.listPublished(query.locale);
     return {
       collections: collectionsView(rows),
-      freeLimits: this.config.freemiumEnabled ? { maxTopics: this.config.freeMaxTopics } : null,
+      freeLimits: { maxTopics: this.config.freeMaxTopics },
     };
   }
 }

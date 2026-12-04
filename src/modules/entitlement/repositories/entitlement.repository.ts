@@ -1,10 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, countDistinct, desc, eq, isNull, lte, max, or, sql } from 'drizzle-orm';
+import { and, countDistinct, desc, eq, gt, inArray, isNull, lte, max, or, sql } from 'drizzle-orm';
 import { ENTITLEMENT_SOURCE, ENTITLEMENT_STATUS } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { DB, Db, Executor } from '../../../db/db';
 import { appStoreNotifications, appUsers, meanings, playStoreNotifications, redeemCodeUses, redeemCodes, userEntitlements, userLearningScope, userMeaningProgress, wordTypes } from '../../../db/schema';
-import type { EntitlementUpdate } from '../domain/appstore';
+import { NOTIFICATION, REVOCATION_NOTIFICATIONS, type EntitlementUpdate } from '../domain/appstore';
 import type { EntitlementRow } from '../domain/entitlement';
 import { redeemExpiry } from '../domain/entitlement';
 
@@ -14,6 +14,7 @@ export interface NotificationRecord {
   subtype: string | null;
   environment: string | null;
   originalTransactionId: string | null;
+  transactionId: string | null;
   signedAt: Date;
 }
 
@@ -74,16 +75,42 @@ export class EntitlementRepository {
     return !!row;
   }
 
-  /** Inserts or moves the subscription to `userId`; a payload older than the stored one changes nothing. */
+  /** Whether Apple took this transaction back after `signedAt`: an older payload of it still looks paid. */
+  async revokedSince(transactionId: string, signedAt: Date) {
+    const [row] = await this.db.select({ type: appStoreNotifications.notificationType }).from(appStoreNotifications)
+      .where(and(
+        eq(appStoreNotifications.transactionId, transactionId),
+        inArray(appStoreNotifications.notificationType, REVOCATION_NOTIFICATIONS),
+        gt(appStoreNotifications.signedAt, signedAt),
+      ))
+      .orderBy(desc(appStoreNotifications.signedAt)).limit(1);
+    return !!row && row.type !== NOTIFICATION.REFUND_REVERSED;
+  }
+
+  /**
+   * Inserts or moves the subscription to `userId`. The newest paid period wins; within one period (and for Play,
+   * which has none) the newest payload does. See docs/DECISIONS.md (App Store ordering).
+   */
   async upsertSubscription(userId: string, source: StoreSource, update: EntitlementUpdate, now: Date, db: Executor = this.db) {
     const values = { ...update, userId, source, updatedAt: now };
+    const stored = userEntitlements;
+    // A device's transaction carries no renewal info, so it must not end the grace period of its own period.
+    const inGrace = sql`(${stored.purchasedAt} = excluded.purchased_at AND ${stored.status} = ${ENTITLEMENT_STATUS.GRACE}
+      AND excluded.status = ${ENTITLEMENT_STATUS.ACTIVE} AND excluded.expires_at < ${stored.expiresAt})`;
+    const samePeriod = or(isNull(stored.purchasedAt), sql`excluded.purchased_at IS NULL`, sql`${stored.purchasedAt} = excluded.purchased_at`);
     await db.insert(userEntitlements).values(values).onConflictDoUpdate({
       target: userEntitlements.originalTransactionId,
       set: {
-        userId, productId: update.productId, environment: update.environment, status: update.status, expiresAt: update.expiresAt,
+        userId, productId: update.productId, environment: update.environment,
+        status: sql`CASE WHEN ${inGrace} THEN ${stored.status} ELSE excluded.status END`,
+        expiresAt: sql`CASE WHEN ${inGrace} THEN ${stored.expiresAt} ELSE excluded.expires_at END`,
+        purchasedAt: sql`COALESCE(excluded.purchased_at, ${stored.purchasedAt})`,
         autoRenew: sql`COALESCE(excluded.auto_renew, ${userEntitlements.autoRenew})`, signedAt: update.signedAt, updatedAt: now,
       },
-      setWhere: or(isNull(userEntitlements.signedAt), lte(userEntitlements.signedAt, update.signedAt)),
+      setWhere: or(
+        sql`${stored.purchasedAt} < excluded.purchased_at`,
+        and(samePeriod, or(isNull(stored.signedAt), lte(stored.signedAt, update.signedAt))),
+      ),
     });
   }
 

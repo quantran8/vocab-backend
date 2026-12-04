@@ -23,7 +23,7 @@ export interface PlanView {
   source: EntitlementSource | null;
   productId: string | null;
   autoRenew: boolean | null;
-  /** Present only while the free tier limits this learner. */
+  /** Null for Premium. */
   limits: FreeLimits | null;
 }
 
@@ -35,13 +35,12 @@ export function currentEntitlement(rows: EntitlementRow[], now: Date): Entitleme
   return rows.filter((r) => grants(r, now)).reduce<EntitlementRow | null>((best, r) => (!best || r.expiresAt > best.expiresAt ? r : best), null);
 }
 
-export function planView(rows: EntitlementRow[], now: Date, free: { enabled: boolean; maxTopics: number; maxNewWords: number; newWordsUsed: number }): PlanView {
+export function planView(rows: EntitlementRow[], now: Date, free: FreeLimits): PlanView {
   const current = currentEntitlement(rows, now);
   if (current) {
     return { tier: PLAN_TIER.PREMIUM, premiumUntil: current.expiresAt, source: current.source, productId: current.productId, autoRenew: current.autoRenew, limits: null };
   }
-  const limits = free.enabled ? { maxTopics: free.maxTopics, maxNewWords: free.maxNewWords, newWordsUsed: free.newWordsUsed } : null;
-  return { tier: PLAN_TIER.FREE, premiumUntil: null, source: null, productId: null, autoRenew: null, limits };
+  return { tier: PLAN_TIER.FREE, premiumUntil: null, source: null, productId: null, autoRenew: null, limits: free };
 }
 
 /** New words the free tier still allows, or null when nothing limits them. */

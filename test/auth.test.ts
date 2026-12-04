@@ -62,6 +62,16 @@ describe('Auth', () => {
     expect(cancelled.headers.location).toBe('intent://callback?state=s2&error=user_cancelled_authorize#Intent;package=com.syll;scheme=syll-apple;end');
   });
 
+  it('hands over a live session when the password changes, as the provider ends the old one', async () => {
+    h.authUsers.push({ id: 'pw-1', email: 'a@example.com' });
+    const change = async (currentPassword: string) =>
+      h.http().put('/v1/me/password').set('Authorization', `Bearer ${await h.token('pw-1')}`).send({ currentPassword, newPassword: 'new-horse-1' });
+    expect((await change('wrong-horse')).body.code).toBe('WRONG_PASSWORD');
+    expect((await change('correct-horse')).body).toEqual({
+      changed: true, session: { accessToken: 'access-a@example.com', refreshToken: 'refresh-a@example.com', expiresIn: 3600, user: { id: 'uid-a@example.com', email: 'a@example.com' } },
+    });
+  });
+
   it('refreshes a session', async () => {
     await post('refresh', { refreshToken: 'refresh-a@example.com' }).expect(200);
     await post('refresh', { refreshToken: 'stale' }).expect(401);

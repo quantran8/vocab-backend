@@ -13,7 +13,8 @@ const trustedProxyHops = Number(process.env.TRUST_PROXY_HOPS ?? DEFAULT_TRUSTED_
 const logger = new Logger('HTTP');
 
 const LOG_BODY_MAX_CHARS = 2000;
-const REDACTED_KEY = /password|token|secret|authorization|apikey|audio|email/i;
+// `code` is a reset or redeem code, `data` a Pub/Sub message holding a purchase token.
+const REDACTED_KEY = /password|token|secret|authorization|apikey|audio|email|signed|nonce|^code$|^data$|^note$|^context$/i;
 
 // Secrets, emails and audio payloads must not reach logs; long bodies are cut.
 function bodyForLog(body: unknown) {

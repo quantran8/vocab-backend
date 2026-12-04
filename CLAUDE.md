@@ -5,7 +5,7 @@ NestJS (Fastify) + Drizzle ORM + Supabase (Postgres, Auth). Spec: `spec/`. Open 
 ## Commands
 
 - `pnpm test` runs everything against an embedded real Postgres (no Docker needed)
-- `pnpm test:unit`, `pnpm test:int`, `pnpm lint`, `pnpm build`
+- `pnpm test:unit`, `pnpm test:int`, `pnpm lint`, `pnpm typecheck`, `pnpm build`
 - `pnpm db:migrate`, `pnpm db:seed`
 
 ## Coding rules

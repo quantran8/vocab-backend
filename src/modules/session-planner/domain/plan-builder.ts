@@ -227,14 +227,21 @@ const canLearn = (target: MeaningSnapshot, { pool, ctx, rng }: PlanInput) =>
       buildTypingRecall(target, ctx),
   );
 
-const visibleText = ({ task }: PlannedTask) => {
-  const { evaluation: _evaluation, ...shown } = task.clientPayload as Record<string, unknown>;
-  return normalizeAnswer(JSON.stringify(shown));
+// Fields that are not content: UI copy, enum values, ids and URLs would match answers like "text", "type" or "audio".
+const NOT_CONTENT = new Set(['evaluation', 'template', 'variant', 'question', 'type', 'audio', 'assessment', 'ipa', 'tiles']);
+const NOT_WORD = /[^\p{L}\p{N}']+/gu;
+const asWords = (text: string) => ` ${normalizeAnswer(text).replace(/[‘’]/g, "'").replace(NOT_WORD, ' ').trim()} `;
+
+const contentTexts = (value: unknown): string[] => {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(contentTexts);
+  if (value === null || typeof value !== 'object') return [];
+  return Object.entries(value).flatMap(([key, inner]) => (NOT_CONTENT.has(key) ? [] : contentTexts(inner)));
 };
 
 const previousShowsAnswer = (step: PlannedStep, answers: string[]) =>
   step.kind === 'task'
-    ? answers.some((a) => visibleText(step).includes(normalizeAnswer(a)))
+    ? answers.some((a) => contentTexts(step.task.clientPayload).some((text) => asWords(text).includes(asWords(a))))
     : answers.some((a) => normalizeAnswer(String(step.card.word)) === normalizeAnswer(a));
 
 function markPriming(steps: PlannedStep[]) {

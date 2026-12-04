@@ -3,13 +3,11 @@ import { utcDay, utcWeekStart } from '../../../common/constants/time';
 import { eligibleTier, nextTier, tierView, unlockedBetween } from './tier';
 
 describe('lifetime tier', () => {
-  it('needs both the LP and the active-day threshold (spec §13.2)', () => {
-    expect(eligibleTier(12_450, 86)).toBe(3);
-    expect(eligibleTier(12_450, 300)).toBe(6);
-    expect(eligibleTier(20_000, 364)).toBe(6);
-    expect(eligibleTier(20_000, 365)).toBe(7);
+  it('depends on lifetime LP only (tier_lifetime_lp_v2)', () => {
+    expect(eligibleTier(12_450, 0)).toBe(6);
+    expect(eligibleTier(19_999, 400)).toBe(6);
+    expect(eligibleTier(20_000, 0)).toBe(7);
     expect(eligibleTier(39, 400)).toBe(0);
-    expect(eligibleTier(100_000, 0)).toBe(0);
   });
 
   it('lists every level a jump crosses and nothing past the top', () => {
@@ -18,9 +16,9 @@ describe('lifetime tier', () => {
     expect(nextTier(7)).toBeNull();
   });
 
-  it('reports what is still missing on each axis separately', () => {
-    expect(tierView({ lifetimeLP: 12_450, lifetimeActiveDays: 86, tierLevel: 3 }).nextTier)
-      .toMatchObject({ level: 4, key: 'steady_effort', remainingLP: 0, remainingActiveDays: 4 });
+  it('reports the LP still missing, and never any active days', () => {
+    expect(tierView({ lifetimeLP: 1_450, lifetimeActiveDays: 2, tierLevel: 3 }).nextTier)
+      .toMatchObject({ level: 4, key: 'steady_effort', remainingLP: 50, remainingActiveDays: 0 });
     expect(tierView({ lifetimeLP: 0, lifetimeActiveDays: 0, tierLevel: 0 })).toMatchObject({ level: 0, key: null });
   });
 

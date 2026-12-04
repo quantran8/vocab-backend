@@ -538,9 +538,9 @@ describe('admin API', () => {
 
     it('signs in with the login name, and accepts no other bare name', async () => {
       const login = (email: string) => h.http().post('/v1/auth/login').send({ email, password: 'correct-horse' });
-      expect((await login(' Admin ').expect(200)).body.user.email).toBe(SEED_ADMIN.EMAIL);
+      expect((await login(` ${SEED_ADMIN.USERNAME.toUpperCase()} `).expect(200)).body.user.email).toBe(SEED_ADMIN.EMAIL);
       await login('someone').expect(400);
-      await h.http().post('/v1/auth/signup').send({ email: 'admin', password: 'correct-horse' }).expect(400);
+      await h.http().post('/v1/auth/signup').send({ email: SEED_ADMIN.USERNAME, password: 'correct-horse' }).expect(400);
     });
   });
 

@@ -152,6 +152,29 @@ describe('content reports', () => {
       await report({ ...learnContext(p), reason: R.AUDIO_ISSUE }).expect(422);
     });
 
+    it('never stores the edits an expansion card shows of the other Meanings', async () => {
+      await onboard();
+      const p = await plan();
+      const row = await h.first(learningSessions, eq(learningSessions.id, p.sessionId));
+      const [step, ...rest] = row.plan!.learnSteps;
+      const learnSteps = [{ ...step, clientCard: { ...(step.clientCard as Json), knownMeanings: ['ghi chú riêng'] } }, ...rest];
+      const copy = { ...row, id: crypto.randomUUID(), plan: { ...row.plan!, learnSteps } };
+      await h.db.insert(learningSessions).values(copy);
+      const { body } = await report({ source: S.LEARN_CARD, context: { sessionId: copy.id, learnStepId: step.id }, reason: R.INCORRECT_MEANING }).expect(201);
+      const stored = await h.first(contentReports, eq(contentReports.id, body.reportId));
+      expect((stored.snapshot as Json).clientCard.word).toBeDefined();
+      expect(JSON.stringify(stored.snapshot)).not.toContain('ghi chú riêng');
+    });
+
+    it('judges an edit in the language of the plan, not of today\'s setting', async () => {
+      await onboard();
+      const p = await plan();
+      const [{ id: userId }] = await h.db.select({ id: appUsers.id }).from(appUsers);
+      await h.db.insert(userMeaningOverrides).values({ userId, meaningId: await firstLearnedMeaning(p), locale: 'vi-VN', content: { meaningText: 'của tôi' } });
+      await api('put', '/v1/me/settings').send({ explanationLocale: 'en-US' }).expect(200);
+      await report({ ...learnContext(p), reason: R.INCORRECT_MEANING }).expect(422);
+    });
+
     it('caps new reports per day but not replays or duplicates', async () => {
       await onboard();
       const p = await plan();

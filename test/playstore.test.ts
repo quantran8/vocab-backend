@@ -6,7 +6,7 @@ import { createHarness, Harness, PLAY_PACKAGE, PUSH_TOKEN } from './support/app'
 
 const DAY = 86_400_000;
 const PRODUCT = 'syll.premium.monthly';
-const FLAGS = { FREEMIUM_ENABLED: 'true', FREE_MAX_TOPICS: '2', FREE_MAX_NEW_WORDS: '3' };
+const FLAGS = { FREE_MAX_TOPICS: '2', FREE_MAX_NEW_WORDS: '3' };
 
 describe('Google Play subscriptions', () => {
   let h: Harness;
@@ -23,7 +23,7 @@ describe('Google Play subscriptions', () => {
     externalAccountIdentifiers: { obfuscatedExternalAccountId: userId },
     ...over,
   });
-  const push = (data: object, messageId = crypto.randomUUID(), authorization = `Bearer ${PUSH_TOKEN}`) =>
+  const push = (data: object, messageId: string = crypto.randomUUID(), authorization = `Bearer ${PUSH_TOKEN}`) =>
     h.http().post('/v1/playstore/notifications').set('Authorization', authorization).send({
       message: { data: Buffer.from(JSON.stringify(data)).toString('base64'), messageId, publishTime: h.clock.now().toISOString() },
       subscription: 'projects/p/subscriptions/play-rtdn',
@@ -36,7 +36,7 @@ describe('Google Play subscriptions', () => {
 
   beforeAll(async () => {
     Object.assign(process.env, FLAGS);
-    h = await createHarness();
+    h = await createHarness({ freePlan: true });
   });
   afterAll(async () => {
     await h.close();

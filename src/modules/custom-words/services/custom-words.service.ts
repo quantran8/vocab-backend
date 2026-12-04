@@ -8,9 +8,10 @@ import { POLICY } from '../../../config/policy';
 import { hasValidHighlight, PublicationService } from '../../admin/services/publication.service';
 import { MeaningOverride } from '../../practice-resolver/meaning-override';
 import { ExampleView, MeaningSnapshot } from '../../practice-resolver/task.types';
-import { bareIpa, contextKey, locateTarget, normalizeText, translationKey } from '../domain/custom-word-text';
+import { bareIpa, cleanLemma, contextKey, locateTarget, normalizeText, translationKey } from '../domain/custom-word-text';
+import { Backoff } from '../domain/backoff';
 import { AddRequest, LookupRequest, OverrideRequest } from '../dto/custom-words.schemas';
-import { CustomWordsRepository, DraftKey, WordMatch } from '../repositories/custom-words.repository';
+import { CustomWordsRepository, DraftKey, PendingTranslation, WordMatch } from '../repositories/custom-words.repository';
 import { PronunciationAudio } from './pronunciation-audio.service';
 import { GeneratedWord, LexicalProvider, SourceMeaning, TranslationDraftPayload, WordDraftPayload } from '../providers/lexical.provider';
 
@@ -39,7 +40,10 @@ function withLocators(draft?: TranslationDraftPayload, source?: MeaningSnapshot 
 // Not every provider validates its output: an unknown tier is stored as untiered (common).
 const tierOf = (tier: string) => (SENSE_TIERS as readonly string[]).includes(tier) ? tier as SenseTier : null;
 
-/** Drops examples whose target is not in the sentence, then senses left without one: publish would reject them. */
+/**
+ * Drops examples whose target is not in the sentence, then senses left without one: publish would reject them.
+ * Throws when nothing usable is left of a real word: stored, it would tell every learner the word is invalid.
+ */
 function toPayload(generated: GeneratedWord, duplicateOfMeaningId: string | null = null): WordDraftPayload {
   const senses = generated.senses.slice(0, maxSensesPerDraft).flatMap((sense) => {
     const examples = sense.examples.flatMap(({ text, translation, target }) => {
@@ -48,7 +52,10 @@ function toPayload(generated: GeneratedWord, duplicateOfMeaningId: string | null
     });
     return examples.length > 0 && sense.ipa.trim() && sense.meaningText.trim() && sense.definitionText.trim() ? [{ ...sense, senseTier: tierOf(sense.senseTier), examples }] : [];
   });
-  return { isValidWord: generated.isValidWord && senses.length > 0, lemma: generated.lemma.trim(), duplicateOfMeaningId, senses };
+  if (generated.isValidWord && senses.length === 0 && !duplicateOfMeaningId) {
+    throw new ApiError('LEXICAL_PROVIDER_UNAVAILABLE', 'Generated senses are unusable');
+  }
+  return { isValidWord: generated.isValidWord && senses.length > 0, lemma: cleanLemma(generated.lemma), duplicateOfMeaningId, senses };
 }
 
 function assertEdits(edits: MeaningOverride) {
@@ -60,6 +67,8 @@ function assertEdits(edits: MeaningOverride) {
 @Injectable()
 export class CustomWordsService {
   private readonly logger = new Logger(CustomWordsService.name);
+  // In memory: one instance runs the worker, and a restart costs one extra try per Meaning.
+  private readonly translationBackoff = new Backoff(POLICY.customWords.translationRetry);
 
   constructor(
     private readonly repository: CustomWordsRepository,
@@ -139,7 +148,8 @@ export class CustomWordsService {
 
   private async translationDrafts(userId: string, matches: WordMatch[], locale: string) {
     const needed = matches.filter((m) => statusOf(m) === CUSTOM_MEANING_STATUS.TRANSLATION_DRAFT);
-    const cached = await this.repository.translationDrafts(needed.map((m) => m.meaningId), locale);
+    const keyOf = (m: WordMatch) => translationKey(m.meaningId, m.sourcePublicationId!);
+    const cached = await this.repository.translationDrafts(needed.map(keyOf), locale);
     const found = new Map(cached.map((d) => [d.meaningId!, { id: d.id, payload: d.payload as TranslationDraftPayload }]));
     const missing = needed.filter((m) => !found.has(m.meaningId));
     if (missing.length === 0) return found;
@@ -147,7 +157,7 @@ export class CustomWordsService {
     await this.repository.consumeLookup(userId, this.today());
     const translated = await this.translate(missing.map((m) => sourceOf(m.lemma, m.partOfSpeech, m.sourceSnapshot!)), locale);
     const saved = await this.repository.saveDrafts(missing.map((m, i) => ({
-      ...this.draftRow(LEXICAL_DRAFT_KIND.TRANSLATION, normalizeText(m.lemma), locale, translationKey(m.meaningId), translated[i], m.meaningId),
+      ...this.draftRow(LEXICAL_DRAFT_KIND.TRANSLATION, normalizeText(m.lemma), locale, keyOf(m), translated[i], m.meaningId),
       ownerUserId: m.ownerUserId ?? undefined,
     })));
     for (const d of saved) found.set(d.meaningId!, { id: d.id, payload: d.payload as TranslationDraftPayload });
@@ -214,11 +224,12 @@ export class CustomWordsService {
     const sense = payload.senses[body.senseIndex];
     if (!payload.isValidWord || !sense) throw new ApiError('CUSTOM_WORD_INVALID', 'Draft has no such sense');
 
-    const normalized = normalizeText(payload.lemma);
+    // Drafts stored before lemmas were cleaned may still hold a curly apostrophe.
+    const lemma = cleanLemma(payload.lemma);
     const audioUrl = await this.audioFor(sense.ipa);
     return this.repository.transaction(async (tx) => {
       const { meaningId, created } = await this.repository.addSense(tx, {
-        kind: draft.kind, draftId: draft.id, senseIndex: body.senseIndex, userId, locale, lemma: payload.lemma, normalized, sense, audioUrl,
+        kind: draft.kind, draftId: draft.id, senseIndex: body.senseIndex, userId, locale, lemma, normalized: normalizeText(lemma), sense, audioUrl,
       });
       if (created) await this.publications.publish(meaningId, locale, tx);
       const added = await this.repository.attach(tx, userId, meaningId);
@@ -273,17 +284,28 @@ export class CustomWordsService {
     return { meaningId, removed: true };
   }
 
-  /** One meaning per call. Returns false when nothing was pending. */
+  /** One meaning per call. Returns false when nothing was pending. A failure backs off, as every try is a paid AI call. */
   async translateNextPending() {
-    const next = await this.repository.nextUntranslated();
+    const next = await this.repository.nextUntranslated(this.translationBackoff.blocked(this.clock.now()));
     if (!next) return false;
+    const key = `${next.meaningId}|${next.locale}`;
+    try {
+      await this.translatePending(next);
+    } catch (error) {
+      this.translationBackoff.failed(key, this.clock.now());
+      throw error;
+    }
+    this.translationBackoff.succeeded(key);
+    return true;
+  }
+
+  private async translatePending(next: PendingTranslation) {
     const [translated] = await this.translate([sourceOf(next.lemma, next.partOfSpeech, next.snapshot)], next.locale);
     await this.repository.transaction(async (tx) => {
       if (await this.repository.addTranslation(tx, next.meaningId, next.locale, translated)) {
         await this.publications.publish(next.meaningId, next.locale, tx);
       }
     });
-    return true;
   }
 
   /** One job per call, so a tick never publishes in a loop. */

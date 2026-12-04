@@ -53,6 +53,9 @@ export const NOTIFICATION = {
   TEST: 'TEST',
 } as const;
 
+/** The last of these about one transaction says whether it was taken back. */
+export const REVOCATION_NOTIFICATIONS: string[] = [NOTIFICATION.REFUND, NOTIFICATION.REVOKE, NOTIFICATION.REFUND_REVERSED];
+
 /** Types that change who has Premium; anything else is recorded and otherwise ignored. */
 export const HANDLED_NOTIFICATIONS = new Set<string>(Object.values(NOTIFICATION).filter((t) => t !== NOTIFICATION.TEST));
 
@@ -64,6 +67,8 @@ export interface EntitlementUpdate {
   expiresAt: Date;
   autoRenew: boolean | null;
   signedAt: Date;
+  /** Start of the paid period (App Store only): a payload about an older period never changes a newer one. */
+  purchasedAt?: Date | null;
 }
 
 /**
@@ -86,5 +91,6 @@ export function entitlementFrom(tx: AppStoreTransaction, renewal: AppStoreRenewa
     expiresAt: new Date(Math.max(expires, grace)),
     autoRenew,
     signedAt: new Date(Math.max(tx.signedDate, renewal?.signedDate ?? 0)),
+    purchasedAt: tx.purchaseDate ? new Date(tx.purchaseDate) : null,
   };
 }

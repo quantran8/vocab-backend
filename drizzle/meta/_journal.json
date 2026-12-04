@@ -34,6 +34,7 @@
     { "idx": 29, "version": "7", "when": 1761868800029, "tag": "0029_topic_color", "breakpoints": true },
     { "idx": 30, "version": "7", "when": 1761868800030, "tag": "0030_sense_tier", "breakpoints": true },
     { "idx": 31, "version": "7", "when": 1761868800031, "tag": "0031_session_minutes", "breakpoints": true },
-    { "idx": 32, "version": "7", "when": 1761868800032, "tag": "0032_speech_usage", "breakpoints": true }
+    { "idx": 32, "version": "7", "when": 1761868800032, "tag": "0032_speech_usage", "breakpoints": true },
+    { "idx": 33, "version": "7", "when": 1761868800033, "tag": "0033_launch_fixes", "breakpoints": true }
   ]
 }

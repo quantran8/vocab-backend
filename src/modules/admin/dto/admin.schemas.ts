@@ -2,9 +2,11 @@ import { z } from 'zod';
 import { CEFR_LEVELS, CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, PARTS_OF_SPEECH, SENSE_TIERS, TEMPLATES, VARIANTS, ASSIGNABLE_ROLES } from '../../../common/constants/domain';
 import { ZodPipe } from '../../../common/http/zod.pipe';
 import { POLICY } from '../../../config/policy';
+import { cleanLemma } from '../../custom-words/domain/custom-word-text';
 import { hasLocaleCopy } from '../../practice-resolver/locale-copy';
 import { hasValidHighlight } from '../services/publication.service';
 
+const lemma = z.string().transform(cleanLemma).pipe(z.string().min(1));
 const locale = z.string().min(2).max(32);
 const editorial = z.enum(Object.values(EDITORIAL_STATE));
 // NULL counts as common.
@@ -12,8 +14,9 @@ const senseTier = z.enum(SENSE_TIERS).nullable();
 
 export const createWordSchema = z.strictObject({
   language: z.string().max(16).default(LEARNING_LANGUAGE),
-  lemma: z.string().trim().min(1),
-  homographKey: z.string().optional(),
+  lemma,
+  // An empty key is no key: '' and NULL would be two words of one spelling.
+  homographKey: z.string().trim().transform((key) => key || undefined).optional(),
   types: z.array(
     z.strictObject({
       partOfSpeech: z.enum(PARTS_OF_SPEECH),
@@ -74,7 +77,7 @@ const searchText = z.string().trim().min(1).max(100).optional();
 
 export const listWordsSchema = z.object({ ...page, q: searchText, language: z.string().max(16).optional() });
 export type ListWords = z.infer<typeof listWordsSchema>;
-export const patchWordSchema = z.strictObject({ lemma: z.string().trim().min(1).optional(), homographKey: z.string().trim().min(1).nullable().optional() })
+export const patchWordSchema = z.strictObject({ lemma: lemma.optional(), homographKey: z.string().trim().min(1).nullable().optional() })
   .refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchWord = z.infer<typeof patchWordSchema>;
 

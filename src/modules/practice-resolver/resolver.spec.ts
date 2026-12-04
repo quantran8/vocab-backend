@@ -48,6 +48,11 @@ const CURATED_BY_TEMPLATE = {
 };
 
 describe('generated tasks', () => {
+  it('never offers a synonym with the same gloss as a wrong answer to that gloss', () => {
+    const synonym = { wordId: 'w-synonym', lemma: 'synonym', meaningText: ` ${clarify.meaningText.toUpperCase()}` };
+    expect(buildSelectReverse(clarify, [synonym], ctx, () => 0.5)).toBeNull();
+  });
+
   it('C07 C42 resolves self-contained select for locale, text and audio', () => {
     const text = expectClean(buildSelectGloss(clarify, pool, PROMPT_TYPE.TEXT, ctx, rng));
     expect(text.clientPayload).toMatchObject({ prompt: { type: 'text', text: 'clarify' }, question: 'Từ này có nghĩa là gì?' });
