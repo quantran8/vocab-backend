@@ -1076,3 +1076,240 @@
 {"key":"high|adverb","sourceHash":"6e9ad26515d3dde2","model":"claude-code","problems":[]}
 {"key":"believe|verb","sourceHash":"0b7e0cb49f23aa33","model":"claude-code","problems":[]}
 {"key":"develop|verb","sourceHash":"7a8e38f3187baa06","model":"claude-code","problems":[{"key":"develop|verb","gloss":"grow or create","kind":"merged","note":"Covers two core ideas that several target languages translate differently: grow/become more advanced (children develop; ja 発達する, zh 发育/发展, ko 발달하다) vs make a new product or idea (develop a car; ja 開発する, zh 开发, ko 개발하다). Split into \"grow, change\" and \"create, make over time\"."}]}
+{"key":"and|conjunction","sourceHash":"a9c0bfe264647055","model":"claude-code","problems":[]}
+{"key":"of|preposition","sourceHash":"d4f18783410cdcf6","model":"claude-code","problems":[{"key":"of|preposition","gloss":"from a group","kind":"wrong_definition","note":"The definition says 'one member from a larger group', but the meaning and its own example 'Some of these students' also cover several members. Change it to 'Shows that one or more people or things are part of a larger group.'"}]}
+{"key":"to|preposition","sourceHash":"b06735df4553c125","model":"claude-code","problems":[]}
+{"key":"in|adverb","sourceHash":"dc2ac08f6b8c8998","model":"claude-code","problems":[{"key":"in|adverb","gloss":null,"kind":"missing_core","note":"Add the literal movement sense 'into a place' (A2): moving from outside to inside a room, building or container, e.g. 'He opened the door and went in.' / 'It's cold outside, so please come in.' It is a basic adverb sense, translated differently from 'at home or work' (Vietnamese 'vào', Spanish 'adentro'), and there is room for it."}]}
+{"key":"in|preposition","sourceHash":"ce984d3e2f60f52d","model":"claude-code","problems":[]}
+{"key":"it|noun","sourceHash":"99f8c107da65f0e5","model":"claude-code","problems":[]}
+{"key":"it|pronoun","sourceHash":"4dd869e0888265d7","model":"claude-code","problems":[]}
+{"key":"you|pronoun","sourceHash":"66f5e1c0bd68bb5e","model":"claude-code","problems":[{"key":"you|pronoun","gloss":"people in general","kind":"example_mismatch","note":"'You can't smoke inside the hospital, so please go outside.' speaks to one particular smoker ('please go outside'), so 'you' is the person spoken to. Replace it with a clearly general sentence, e.g. 'You can't buy happiness with money.'"}]}
+{"key":"he|pronoun","sourceHash":"949be26fbd37e14b","model":"claude-code","problems":[]}
+{"key":"for|conjunction","sourceHash":"e0fb90b60d22611f","model":"claude-code","problems":[]}
+{"key":"for|preposition","sourceHash":"ae3992db03482b28","model":"claude-code","problems":[]}
+{"key":"they|pronoun","sourceHash":"bc45d08a1fa333ce","model":"claude-code","problems":[]}
+{"key":"not|adverb","sourceHash":"be99f22a154e6af0","model":"claude-code","problems":[]}
+{"key":"that|adverb","sourceHash":"7c32f6cfee3fd5a5","model":"claude-code","problems":[]}
+{"key":"that|conjunction","sourceHash":"c5209b6100125552","model":"claude-code","problems":[]}
+{"key":"that|pronoun","sourceHash":"d55f8faab75163b4","model":"claude-code","problems":[]}
+{"key":"we|pronoun","sourceHash":"6db7f05541648a4a","model":"claude-code","problems":[]}
+{"key":"on|adverb","sourceHash":"7b43faf8fbe6ddda","model":"claude-code","problems":[{"key":"on|adverb","gloss":"continuing","kind":"example_mismatch","note":"'He did not stop and walked on to the station.' is awkward, and 'on to the station' can be read as 'onto'. It also repeats 'walked on' from the other example. Replace it with another verb and no following 'to', e.g. 'We were tired, but we drove on through the night.'"}]}
+{"key":"on|preposition","sourceHash":"64c62563b98750ff","model":"claude-code","problems":[{"key":"on|preposition","gloss":null,"kind":"missing_core","note":"Add the sense 'in an activity or state' (A2), used to say what someone is doing or what condition something is in, e.g. 'My parents are on holiday in Spain.' / 'The house was on fire when they arrived.' It is frequent, listed in learner's dictionaries, and not translated like 'touching a surface', 'at a day or date' or 'about a subject'."}]}
+{"key":"with|preposition","sourceHash":"ca13056aa4e8a739","model":"claude-code","problems":[]}
+{"key":"this|pronoun","sourceHash":"ea6d48ee42929216","model":"claude-code","problems":[]}
+{"key":"i|pronoun","sourceHash":"5cf62f95f5fe0877","model":"claude-code","problems":[]}
+{"key":"as|conjunction","sourceHash":"38e8125bab61dfac","model":"claude-code","problems":[]}
+{"key":"as|preposition","sourceHash":"c0c773f744863586","model":"claude-code","problems":[]}
+{"key":"at|preposition","sourceHash":"05f64bcdf74cfe5c","model":"claude-code","problems":[]}
+{"key":"she|pronoun","sourceHash":"614042d36ce34cd1","model":"claude-code","problems":[]}
+{"key":"but|conjunction","sourceHash":"8a9720adb8b54970","model":"claude-code","problems":[]}
+{"key":"but|preposition","sourceHash":"fb6f5d8f03920179","model":"claude-code","problems":[]}
+{"key":"from|preposition","sourceHash":"0342116fe8dd2564","model":"claude-code","problems":[]}
+{"key":"by|preposition","sourceHash":"84eeb0e6a192d289","model":"claude-code","problems":[]}
+{"key":"will|noun","sourceHash":"74584fcaf4b34632","model":"claude-code","problems":[]}
+{"key":"or|conjunction","sourceHash":"587508add28ff947","model":"claude-code","problems":[{"key":"or|conjunction","gloss":null,"kind":"missing_core","note":"Add the use after a negative, 'and also not' (A2), joining things that are all untrue, e.g. 'I don't eat meat or fish.' / 'She can't read or write yet.' It does not offer a choice, and many learners need a different word for it (Spanish 'ni', Portuguese 'nem')."}]}
+{"key":"say|noun","sourceHash":"80154e0cd4d0e296","model":"claude-code","problems":[]}
+{"key":"say|verb","sourceHash":"0a347f007eea314d","model":"claude-code","problems":[]}
+{"key":"go|noun","sourceHash":"4d9bad2dbb664aed","model":"claude-code","problems":[]}
+{"key":"go|verb","sourceHash":"e76410bb693e54a7","model":"claude-code","problems":[{"key":"go|verb","gloss":"lead to a place","kind":"wrong_definition","note":"'To have a road, path or line that reaches a certain place' is wrong: the road itself goes, it does not have a road. Change it to 'If a road or path does this, it leads to or reaches a certain place.'"}]}
+{"key":"so|adverb","sourceHash":"3af41d22485d1d2c","model":"claude-code","problems":[]}
+{"key":"so|conjunction","sourceHash":"376c67a43a49d115","model":"claude-code","problems":[]}
+{"key":"all|adverb","sourceHash":"e3d7e8fb0a3febec","model":"claude-code","problems":[]}
+{"key":"all|pronoun","sourceHash":"76cf894631c6b190","model":"claude-code","problems":[{"key":"all|pronoun","gloss":"the whole of","kind":"wrong_definition","note":"The definition limits this meaning to a period of time, so common uses such as 'all the money' or 'all the cake' fit no meaning of the entry. Change it to 'The whole of an amount, thing or period of time' and replace one of the two time examples with e.g. 'Who ate all the cake?'"}]}
+{"key":"if|conjunction","sourceHash":"170eb2c845611a3a","model":"claude-code","problems":[]}
+{"key":"one|pronoun","sourceHash":"4c8918f0db8953db","model":"claude-code","problems":[{"key":"one|pronoun","gloss":"some day","kind":"wrong_definition","note":"The gloss 'some day' means an unknown time in the future, which does not fit the past example 'One morning last week, the car would not start.' Change the gloss to 'a time not named exactly', so it covers both past and future; the definition can stay."}]}
+{"key":"about|adverb","sourceHash":"99627e5d048f92fb","model":"claude-code","problems":[]}
+{"key":"about|preposition","sourceHash":"2a63f2e36f9ba826","model":"claude-code","problems":[{"key":"about|preposition","gloss":"on the subject of","kind":"wrong_definition","note":"\"What something is on or concerns\" is misleading at A1: \"is on\" reads as physical position. Change the definition to something like \"Used to show the subject of a book, talk, thought or feeling.\" Keep the gloss and examples."}]}
+{"key":"can|noun","sourceHash":"6d159e7a5f6ec219","model":"claude-code","problems":[]}
+{"key":"which|pronoun","sourceHash":"af87e0b4bf424899","model":"claude-code","problems":[]}
+{"key":"there|adverb","sourceHash":"5bbd8e931454c391","model":"claude-code","problems":[]}
+{"key":"know|verb","sourceHash":"c7d3d3794e72667c","model":"claude-code","problems":[]}
+{"key":"more|adverb","sourceHash":"73145d5aad59cad5","model":"claude-code","problems":[]}
+{"key":"more|pronoun","sourceHash":"e55cc297ef040661","model":"claude-code","problems":[]}
+{"key":"get|verb","sourceHash":"01751efef187a12b","model":"claude-code","problems":[]}
+{"key":"who|pronoun","sourceHash":"7f0aad796720bc3c","model":"claude-code","problems":[]}
+{"key":"like|conjunction","sourceHash":"28c420fc2df5815f","model":"claude-code","problems":[]}
+{"key":"like|preposition","sourceHash":"433c6190541448b2","model":"claude-code","problems":[]}
+{"key":"like|verb","sourceHash":"a78fbf421e692490","model":"claude-code","problems":[]}
+{"key":"when|adverb","sourceHash":"9e878582585f18fe","model":"claude-code","problems":[]}
+{"key":"when|conjunction","sourceHash":"21419e50c4e7df35","model":"claude-code","problems":[{"key":"when|conjunction","gloss":"even though","kind":"wrong_definition","note":"The examples mean \"considering that\", not \"although\" (\"Why take a taxi even though the bus is so cheap?\" does not say the same thing), and \"Although something is true, so it seems strange\" is unclear. Change the gloss to \"considering that\" and the definition to something like \"Used to give a fact that makes an action or idea seem strange or unnecessary.\" Keep the examples."}]}
+{"key":"think|verb","sourceHash":"087eb561ca3072f1","model":"claude-code","problems":[]}
+{"key":"make|noun","sourceHash":"0621b6b5b27982c9","model":"claude-code","problems":[]}
+{"key":"make|verb","sourceHash":"4aa80dfff7361398","model":"claude-code","problems":[{"key":"make|verb","gloss":"cause to become","kind":"example_mismatch","note":"\"This sad song always makes me cry\" shows causing someone to do something (make + person + verb), not to become or be a certain way as the gloss and definition say; it uses the same pattern as the \"force\" meaning. Replace it with make + object + adjective, e.g. \"This song always makes me sad.\""}]}
+{"key":"time|noun","sourceHash":"2d579d8a7a3d8140","model":"claude-code","problems":[]}
+{"key":"time|verb","sourceHash":"cc2864134703c2e6","model":"claude-code","problems":[]}
+{"key":"see|verb","sourceHash":"960f1643db319731","model":"claude-code","problems":[{"key":"see|verb","gloss":"regard in a certain way","kind":"example_mismatch","note":"\"I can't see her as a teacher; she hates children\" means \"imagine her being a teacher\", which is another sense. Replace it with an opinion about someone or something, e.g. \"She sees her job as the most important thing in her life.\""}]}
+{"key":"what|pronoun","sourceHash":"edbb67cc12d8f4ce","model":"claude-code","problems":[]}
+{"key":"up|adverb","sourceHash":"b642e3efb2781662","model":"claude-code","problems":[]}
+{"key":"up|preposition","sourceHash":"d7fa095d34a83d12","model":"claude-code","problems":[]}
+{"key":"some|pronoun","sourceHash":"41a5952714cfab05","model":"claude-code","problems":[{"key":"some|pronoun","gloss":"an unknown","kind":"example_mismatch","note":"\"in some magazine at the doctor\" is unnatural; the place is \"at the doctor's\". Change the example to e.g. \"She read about it in some magazine at the doctor's\" or \"She read about it in some old magazine.\""}]}
+{"key":"other|pronoun","sourceHash":"6e046c0b31000489","model":"claude-code","problems":[{"key":"other|pronoun","gloss":"different","kind":"example_mismatch","note":"\"I like this shirt, but not the other colours\" uses \"the other\" for the ones that are left, which is the \"the remaining one\" meaning, and it compares a shirt with colours. Replace it with \"other\" without \"the\", e.g. \"Do you have this shirt in other colours?\""}]}
+{"key":"out|adverb","sourceHash":"f2363e8102d536be","model":"claude-code","problems":[]}
+{"key":"good|adjective","sourceHash":"97a3e1cd6c02dd6e","model":"claude-code","problems":[]}
+{"key":"good|noun","sourceHash":"da1969280658dcf4","model":"claude-code","problems":[]}
+{"key":"people|noun","sourceHash":"13cb6bc8a5878972","model":"claude-code","problems":[]}
+{"key":"year|noun","sourceHash":"82944e30ed59b688","model":"claude-code","problems":[{"key":"year|noun","gloss":"academic period","kind":"duplicate","note":"In \"school year\" the word \"year\" keeps the idea and translation of \"twelve months\" (VN \"năm\", ES \"año\"); only \"school\" adds the new part. Drop this meaning, or move one \"school year\" example to \"twelve months\"."}]}
+{"key":"take|noun","sourceHash":"6e6d056232d5abad","model":"claude-code","problems":[]}
+{"key":"take|verb","sourceHash":"cd9806332548bf30","model":"claude-code","problems":[]}
+{"key":"no|adverb","sourceHash":"95547ba4a546968f","model":"claude-code","problems":[{"key":"no|adverb","gloss":null,"kind":"missing_core","note":"The very common A1 use before a noun, \"not any\" (\"I have no money\", \"There are no buses today\"), is taught nowhere, although the word has only two meanings. Add a meaning \"not any\" (A1). It is a determiner use, so put it in a pronoun entry as for other determiners, or in this entry if no pronoun entry is possible. It is not the same as the negative answer (ES \"ningún\" vs \"no\", JA \"ない\" vs \"いいえ\")."}]}
+{"key":"well|adjective","sourceHash":"4d09aae77fcc75dd","model":"claude-code","problems":[]}
+{"key":"well|adverb","sourceHash":"b106275527135c2d","model":"claude-code","problems":[{"key":"well|adverb","gloss":"thoroughly","kind":"duplicate","note":"Same core idea as \"closely\": to a great or full degree (know well, remember well, shake well, mix well). Learner's dictionaries give these as one sense, and many languages use one word (VN \"kỹ/rõ\", ES \"bien\"). Merge into one A2 meaning \"thoroughly\", defined as \"Completely or in detail\", with one \"know\" example and one \"shake/mix\" example."}]}
+{"key":"because|conjunction","sourceHash":"64fe2e9914c95ce3","model":"claude-code","problems":[]}
+{"key":"very|adjective","sourceHash":"790aeeb8fbcd2e99","model":"claude-code","problems":[]}
+{"key":"very|adverb","sourceHash":"b38784383297dfc9","model":"claude-code","problems":[]}
+{"key":"just|adverb","sourceHash":"ebcd007517c187f3","model":"claude-code","problems":[]}
+{"key":"come|verb","sourceHash":"b9b811fc0be6fac8","model":"claude-code","problems":[{"key":"come|verb","gloss":"go along with someone","kind":"example_mismatch","note":"\"Can my sister come to your party too?\" shows going to the listener's place, which is the meaning \"move towards or arrive\", not going somewhere together with the speaker. Replace it with e.g. \"We're going for a walk. Do you want to come with us?\""}]}
+{"key":"work|noun","sourceHash":"13ab0e284fd69c8f","model":"claude-code","problems":[]}
+{"key":"work|verb","sourceHash":"b3933b1cbed77243","model":"claude-code","problems":[{"key":"work|verb","gloss":"function","kind":"example_mismatch","note":"\"My phone doesn't work since I dropped it\" is ungrammatical: \"since\" with a past starting point needs the present perfect. Change to \"My phone doesn't work because I dropped it\" or \"My phone hasn't worked since I dropped it.\""}]}
+{"key":"use|noun","sourceHash":"e98ef270dec6082b","model":"claude-code","problems":[]}
+{"key":"use|verb","sourceHash":"3d475135459c8011","model":"claude-code","problems":[]}
+{"key":"than|conjunction","sourceHash":"02f3f037f72b993a","model":"claude-code","problems":[]}
+{"key":"than|preposition","sourceHash":"e2ea5f60f098f581","model":"claude-code","problems":[]}
+{"key":"now|adverb","sourceHash":"6658fbf447a00cdb","model":"claude-code","problems":[]}
+{"key":"now|conjunction","sourceHash":"4452c46d95e70af6","model":"claude-code","problems":[]}
+{"key":"then|adverb","sourceHash":"701ef71dfe572965","model":"claude-code","problems":[]}
+{"key":"also|adverb","sourceHash":"51b41943edec1df5","model":"claude-code","problems":[]}
+{"key":"into|preposition","sourceHash":"a06e249eecf98b48","model":"claude-code","problems":[]}
+{"key":"only|adjective","sourceHash":"052dd7fccdbb8d9d","model":"claude-code","problems":[]}
+{"key":"only|adverb","sourceHash":"876ab8ef145a0b71","model":"claude-code","problems":[]}
+{"key":"look|noun","sourceHash":"c25810af0e244b39","model":"claude-code","problems":[]}
+{"key":"look|verb","sourceHash":"81448cc72a7dfdae","model":"claude-code","problems":[]}
+{"key":"want|noun","sourceHash":"58dfb7e6044c5980","model":"claude-code","problems":[]}
+{"key":"want|verb","sourceHash":"4137cfe3aae0fdc2","model":"claude-code","problems":[]}
+{"key":"across|adverb","sourceHash":"8eefa8eb4eec9bc2","model":"claude-code","problems":[]}
+{"key":"across|preposition","sourceHash":"32a06634e4c989dd","model":"claude-code","problems":[]}
+{"key":"note|noun","sourceHash":"945aa328a40741c1","model":"claude-code","problems":[]}
+{"key":"note|verb","sourceHash":"514910b23391f775","model":"claude-code","problems":[]}
+{"key":"history|noun","sourceHash":"430e488a97b86aa2","model":"claude-code","problems":[]}
+{"key":"create|verb","sourceHash":"93a0ea33c66300f0","model":"claude-code","problems":[]}
+{"key":"drive|noun","sourceHash":"97ed43de184a0de6","model":"claude-code","problems":[]}
+{"key":"drive|verb","sourceHash":"fd04534583b5bfa2","model":"claude-code","problems":[]}
+{"key":"along|adverb","sourceHash":"4a0c6c301184c6de","model":"claude-code","problems":[]}
+{"key":"along|preposition","sourceHash":"926be66b42142777","model":"claude-code","problems":[]}
+{"key":"type|noun","sourceHash":"a74dc37eb51ca6ab","model":"claude-code","problems":[]}
+{"key":"type|verb","sourceHash":"fb4185bdab9dd883","model":"claude-code","problems":[]}
+{"key":"sound|adjective","sourceHash":"ac5fa7fb1b71c416","model":"claude-code","problems":[]}
+{"key":"sound|noun","sourceHash":"5b52c7cab900774b","model":"claude-code","problems":[]}
+{"key":"sound|verb","sourceHash":"ce41359881ac734e","model":"claude-code","problems":[]}
+{"key":"eye|noun","sourceHash":"fef0ef67bc397fba","model":"claude-code","problems":[]}
+{"key":"music|noun","sourceHash":"2bc721fc915010ce","model":"claude-code","problems":[]}
+{"key":"game|noun","sourceHash":"52d3ce2a3e36165f","model":"claude-code","problems":[]}
+{"key":"political|adjective","sourceHash":"5c72703ac3d8a425","model":"claude-code","problems":[]}
+{"key":"free|adjective","sourceHash":"0b1ad49a298750c4","model":"claude-code","problems":[]}
+{"key":"free|adverb","sourceHash":"94fb5d0488f336bc","model":"claude-code","problems":[]}
+{"key":"free|verb","sourceHash":"d2e36eba5dc4f38f","model":"claude-code","problems":[]}
+{"key":"receive|verb","sourceHash":"1e4d45908d0910f9","model":"claude-code","problems":[]}
+{"key":"moment|noun","sourceHash":"83a066c93696c41a","model":"claude-code","problems":[]}
+{"key":"sale|noun","sourceHash":"88ae53a40ed9a2be","model":"claude-code","problems":[]}
+{"key":"policy|noun","sourceHash":"9673ce57acf3b8df","model":"claude-code","problems":[]}
+{"key":"further|adjective","sourceHash":"a4a35e5e07abdfe9","model":"claude-code","problems":[]}
+{"key":"further|adverb","sourceHash":"8b820e034d513af9","model":"claude-code","problems":[]}
+{"key":"body|noun","sourceHash":"f6177bbfdd9816af","model":"claude-code","problems":[{"key":"body|noun","gloss":"whole person or animal","kind":"example_mismatch","note":"\"My dog has a long body and very short legs\" uses body for the trunk only, as opposed to the legs, but the definition says all the parts from head to feet. Keep the meaning and the first example; replace this one with a sentence about the whole body, e.g. \"After the long run, my whole body hurt.\" Do not add a separate trunk meaning: it would get the same translation."}]}
+{"key":"require|verb","sourceHash":"c503919899628924","model":"claude-code","problems":[]}
+{"key":"wait|noun","sourceHash":"81064bdb6f45de94","model":"claude-code","problems":[]}
+{"key":"wait|verb","sourceHash":"afb45c9b1f54d0bc","model":"claude-code","problems":[]}
+{"key":"general|adjective","sourceHash":"9ca19a6de3354540","model":"claude-code","problems":[]}
+{"key":"general|noun","sourceHash":"20b49c2c6fe1b77b","model":"claude-code","problems":[]}
+{"key":"appear|verb","sourceHash":"97c066524333a3b8","model":"claude-code","problems":[]}
+{"key":"toward|preposition","sourceHash":"f511e6c1eaaca230","model":"claude-code","problems":[]}
+{"key":"team|noun","sourceHash":"da0e6026dcf5a7c2","model":"claude-code","problems":[]}
+{"key":"easy|adjective","sourceHash":"f03c91100caebf97","model":"claude-code","problems":[]}
+{"key":"individual|adjective","sourceHash":"b2a58a62953ec76f","model":"claude-code","problems":[]}
+{"key":"individual|noun","sourceHash":"72634e08fe382792","model":"claude-code","problems":[]}
+{"key":"full|adjective","sourceHash":"950611b6474ee139","model":"claude-code","problems":[]}
+{"key":"black|adjective","sourceHash":"697b639508fed4f3","model":"claude-code","problems":[]}
+{"key":"black|noun","sourceHash":"ce92576f892dd0f5","model":"claude-code","problems":[]}
+{"key":"sense|noun","sourceHash":"5d7c752749de216d","model":"claude-code","problems":[]}
+{"key":"sense|verb","sourceHash":"91f2731c5d8f9d7a","model":"claude-code","problems":[]}
+{"key":"perhaps|adverb","sourceHash":"8b2c5231b71acbd2","model":"claude-code","problems":[]}
+{"key":"add|verb","sourceHash":"4183c4b442319a1c","model":"claude-code","problems":[]}
+{"key":"rule|noun","sourceHash":"548a64295b6803d8","model":"claude-code","problems":[]}
+{"key":"rule|verb","sourceHash":"07a46096a3d77afa","model":"claude-code","problems":[]}
+{"key":"pass|noun","sourceHash":"b329ca32abd9dcf5","model":"claude-code","problems":[]}
+{"key":"pass|verb","sourceHash":"df33f14ea8958044","model":"claude-code","problems":[{"key":"pass|verb","gloss":"give by hand","kind":"wrong_definition","note":"The gloss \"give by hand\" contradicts the definition and the second example, which also cover kicking or throwing a ball to a teammate. Keep this as one meaning, but change the gloss to one that fits both uses, such as \"give or send to someone\". The definition and examples can stay."}]}
+{"key":"produce|verb","sourceHash":"32e1ee3abddf74ef","model":"claude-code","problems":[]}
+{"key":"sell|verb","sourceHash":"5e4af5fd35cf7dc1","model":"claude-code","problems":[]}
+{"key":"short|adjective","sourceHash":"a6ac9673a9403e9a","model":"claude-code","problems":[]}
+{"key":"short|adverb","sourceHash":"85b7f54327edfae4","model":"claude-code","problems":[]}
+{"key":"short|noun","sourceHash":"be97b9bf6b30b29b","model":"claude-code","problems":[]}
+{"key":"agree|verb","sourceHash":"9498009ff380e002","model":"claude-code","problems":[]}
+{"key":"law|noun","sourceHash":"bc7d1ca0c51445ce","model":"claude-code","problems":[]}
+{"key":"everything|pronoun","sourceHash":"3a39a0d6c921262a","model":"claude-code","problems":[{"key":"everything|pronoun","gloss":"what matters most","kind":"duplicate","note":"\"Money isn't everything\" and \"Her children are everything to her\" are translated with the same word as \"all things\" in most learner languages (Vietnamese \"tất cả\", Spanish \"todo\", Chinese \"一切\", Indonesian \"segalanya\"), so the two cards could not be told apart. Drop this meaning and keep only \"all things\" with its current definition and examples."}]}
+{"key":"research|noun","sourceHash":"f9f28645d399acdb","model":"claude-code","problems":[]}
+{"key":"research|verb","sourceHash":"1a9538107b04a7cd","model":"claude-code","problems":[]}
+{"key":"cover|noun","sourceHash":"e026abfb217b63b3","model":"claude-code","problems":[]}
+{"key":"cover|verb","sourceHash":"73da0f34534276cb","model":"claude-code","problems":[]}
+{"key":"paper|noun","sourceHash":"60160264f0d52d3c","model":"claude-code","problems":[]}
+{"key":"position|noun","sourceHash":"ffc95bc20fe38ac3","model":"claude-code","problems":[]}
+{"key":"near|adjective","sourceHash":"f296d30afc60d3f7","model":"claude-code","problems":[]}
+{"key":"near|adverb","sourceHash":"dc461c2140044319","model":"claude-code","problems":[]}
+{"key":"near|preposition","sourceHash":"52d78addcb499fcc","model":"claude-code","problems":[]}
+{"key":"human|adjective","sourceHash":"731f91f6c5be7226","model":"claude-code","problems":[]}
+{"key":"human|noun","sourceHash":"d5743eed74f2d61b","model":"claude-code","problems":[]}
+{"key":"computer|noun","sourceHash":"fd1fbc5e90415c21","model":"claude-code","problems":[]}
+{"key":"situation|noun","sourceHash":"5da1eb97ae0ff954","model":"claude-code","problems":[]}
+{"key":"staff|noun","sourceHash":"4b3f661d15e612fd","model":"claude-code","problems":[]}
+{"key":"activity|noun","sourceHash":"61b79af2d740aa37","model":"claude-code","problems":[]}
+{"key":"film|noun","sourceHash":"cf4df84e41b6e394","model":"claude-code","problems":[]}
+{"key":"film|verb","sourceHash":"dc8924458ddc85bc","model":"claude-code","problems":[]}
+{"key":"morning|noun","sourceHash":"a371c9f6396568e7","model":"claude-code","problems":[]}
+{"key":"war|noun","sourceHash":"72e2e5a3e9ca2a7a","model":"claude-code","problems":[]}
+{"key":"account|noun","sourceHash":"9402057221c8e410","model":"claude-code","problems":[]}
+{"key":"account|verb","sourceHash":"8f7130068e4a5554","model":"claude-code","problems":[]}
+{"key":"shop|noun","sourceHash":"b620eac90945e117","model":"claude-code","problems":[]}
+{"key":"shop|verb","sourceHash":"a7eae0078a785e34","model":"claude-code","problems":[]}
+{"key":"major|adjective","sourceHash":"872c25839bf3bb93","model":"claude-code","problems":[]}
+{"key":"major|noun","sourceHash":"c99a34afe4edd13a","model":"claude-code","problems":[]}
+{"key":"someone|pronoun","sourceHash":"6847c04aa90cb04b","model":"claude-code","problems":[]}
+{"key":"above|adjective","sourceHash":"80c80f404609d9e8","model":"claude-code","problems":[]}
+{"key":"above|adverb","sourceHash":"052a5ca843cec11e","model":"claude-code","problems":[]}
+{"key":"above|preposition","sourceHash":"959c9bdcd4ba59bf","model":"claude-code","problems":[]}
+{"key":"design|noun","sourceHash":"4e662ece3ac77f0d","model":"claude-code","problems":[]}
+{"key":"design|verb","sourceHash":"86912f3cbac7843b","model":"claude-code","problems":[]}
+{"key":"event|noun","sourceHash":"5e62840c7f02a2d0","model":"claude-code","problems":[]}
+{"key":"special|adjective","sourceHash":"df20182e33bc9e62","model":"claude-code","problems":[]}
+{"key":"sometimes|adverb","sourceHash":"92463bd13b3c3f9f","model":"claude-code","problems":[]}
+{"key":"condition|noun","sourceHash":"5411b7b5665787b8","model":"claude-code","problems":[]}
+{"key":"carry|verb","sourceHash":"40f26efb800f0d61","model":"claude-code","problems":[]}
+{"key":"choose|verb","sourceHash":"ac0ea6825ffde92e","model":"claude-code","problems":[]}
+{"key":"father|noun","sourceHash":"1ceba4461bca9ed3","model":"claude-code","problems":[]}
+{"key":"decision|noun","sourceHash":"b2c00fde71e2601b","model":"claude-code","problems":[]}
+{"key":"table|noun","sourceHash":"b6923daaa1ff0a9b","model":"claude-code","problems":[]}
+{"key":"certain|adjective","sourceHash":"445ec54a35d1fa07","model":"claude-code","problems":[]}
+{"key":"body|noun","sourceHash":"56e20938d2014952","model":"claude-code","problems":[]}
+{"key":"pass|noun","sourceHash":"b329ca32abd9dcf5","model":"claude-code","problems":[]}
+{"key":"pass|verb","sourceHash":"bfb5215c6c903b47","model":"claude-code","problems":[]}
+{"key":"everything|pronoun","sourceHash":"3e9c98eed26c3501","model":"claude-code","problems":[]}
+{"key":"of|preposition","sourceHash":"7b2e3e8ec14a128a","model":"claude-code","problems":[]}
+{"key":"in|adverb","sourceHash":"aebd575ce6a52401","model":"claude-code","problems":[]}
+{"key":"in|preposition","sourceHash":"ce984d3e2f60f52d","model":"claude-code","problems":[]}
+{"key":"you|pronoun","sourceHash":"518f4049d1c49a02","model":"claude-code","problems":[]}
+{"key":"on|adverb","sourceHash":"5520b4e0a5756045","model":"claude-code","problems":[{"key":"on|adverb","gloss":null,"kind":"missing_core","note":"Add the meaning \"happening or being shown\" (B1), used about films, programmes and events: \"What's on at the cinema tonight?\", \"There is a good film on tonight.\" Learner's dictionaries list it, and it is translated differently from \"working\" (a machine or light that is switched on)."}]}
+{"key":"on|preposition","sourceHash":"eb85d984fc73eb51","model":"claude-code","problems":[]}
+{"key":"or|conjunction","sourceHash":"33280b2676a29763","model":"claude-code","problems":[]}
+{"key":"go|noun","sourceHash":"4d9bad2dbb664aed","model":"claude-code","problems":[]}
+{"key":"go|verb","sourceHash":"918db4afa8830c53","model":"claude-code","problems":[]}
+{"key":"all|adverb","sourceHash":"e3d7e8fb0a3febec","model":"claude-code","problems":[]}
+{"key":"all|pronoun","sourceHash":"88024c5d1b8ae374","model":"claude-code","problems":[]}
+{"key":"one|pronoun","sourceHash":"0e4bc8161a201bb8","model":"claude-code","problems":[]}
+{"key":"about|adverb","sourceHash":"99627e5d048f92fb","model":"claude-code","problems":[]}
+{"key":"about|preposition","sourceHash":"cf262952bbb705bb","model":"claude-code","problems":[]}
+{"key":"when|adverb","sourceHash":"9e878582585f18fe","model":"claude-code","problems":[]}
+{"key":"when|conjunction","sourceHash":"6cb2d6e5c54d22de","model":"claude-code","problems":[]}
+{"key":"make|noun","sourceHash":"0621b6b5b27982c9","model":"claude-code","problems":[]}
+{"key":"make|verb","sourceHash":"fb819568f81a98ba","model":"claude-code","problems":[{"key":"make|verb","gloss":"turn out to be","kind":"wrong_definition","note":"The gloss is misleading: \"turn out to be\" means to prove to be something in the end, often as a surprise, and does not fit \"This old box will make a nice bed\". Change the gloss to \"be suitable as\"; keep the definition and examples."}]}
+{"key":"see|verb","sourceHash":"a9a2adc35fe05133","model":"claude-code","problems":[]}
+{"key":"some|pronoun","sourceHash":"2ded0ea8abcd561e","model":"claude-code","problems":[]}
+{"key":"other|pronoun","sourceHash":"9da5f28367bb5e7a","model":"claude-code","problems":[]}
+{"key":"year|noun","sourceHash":"ff2893a7f6079ed8","model":"claude-code","problems":[]}
+{"key":"no|adverb","sourceHash":"95547ba4a546968f","model":"claude-code","problems":[]}
+{"key":"no|pronoun","sourceHash":"ef1d806e998fd7ba","model":"claude-code","problems":[]}
+{"key":"well|adjective","sourceHash":"4d09aae77fcc75dd","model":"claude-code","problems":[]}
+{"key":"well|adverb","sourceHash":"0bf2cafebde1183b","model":"claude-code","problems":[]}
+{"key":"come|verb","sourceHash":"efd740aa749e08c3","model":"claude-code","problems":[]}
+{"key":"work|noun","sourceHash":"13ab0e284fd69c8f","model":"claude-code","problems":[]}
+{"key":"work|verb","sourceHash":"6e84626f40823c53","model":"claude-code","problems":[]}
+{"key":"on|adverb","sourceHash":"5605058560e9472d","model":"claude-code","problems":[]}
+{"key":"on|preposition","sourceHash":"eb85d984fc73eb51","model":"claude-code","problems":[]}
+{"key":"make|noun","sourceHash":"0621b6b5b27982c9","model":"claude-code","problems":[]}
+{"key":"make|verb","sourceHash":"42dc2062312ba992","model":"claude-code","problems":[]}

@@ -40,6 +40,7 @@ dùng chung cho `check` và `ingest`.
 - **Review độc lập** (`stages/review.ts`): một lượt AI khác soát từng từ (gộp mọi từ loại). Mục bị từ chối được sinh lại kèm
   ghi chú, tối đa `MAX_ATTEMPTS` lần; mục chưa review hoặc bị từ chối không được nạp.
 - **Determiner:** app không có từ loại này; mục determiner của CEFR-J gộp vào pronoun của cùng từ ("more water", "some more").
+  Từ chỉ là determiner (the, a, every) thì không dạy, trừ các từ trong `TAUGHT_DETERMINERS` (`no`: "I have no time").
 - **Dạng từ theo từ loại** (`lexicon/inflect.ts`, `posForms`): NGSL gộp cả họ từ (time: timing; I: me, my), nên mỗi mục chỉ nhận
   dạng chia đúng từ loại của nó. Đại từ, giới từ, liên từ chỉ nhận chính từ đó: "me", "my", "whose" là mục riêng. Đầu vào có
   `alsoTaughtAs` để AI không viết nghĩa thuộc từ loại khác của cùng từ.

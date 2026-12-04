@@ -12,6 +12,8 @@ const MAX_SENSES = 15;
 const NGSL_FORM_FIXES: Record<string, { add?: string[]; remove?: string[] }> = {
   win: { add: ['won'] }, will: { remove: ['won'] }, life: { add: ['lives'] },
 };
+// Determiner-only, but its main use ("I have no time") is A1 and has no other entry to live in.
+const TAUGHT_DETERMINERS = ['no'];
 const VERB_PREFIXES = ['mis', 'out', 'over', 'under', 'with', 'fore', 'up', 're', 'un'];
 
 /** A prefixed verb outside NGSL takes its base's irregular forms (mislead: misled, repay: repaid). */
@@ -40,8 +42,8 @@ export function buildLexicon(): Lexicon {
   const britfone = parseBritfone(sourcePath('britfone'));
 
   // The app has no determiner: a determiner joins the pronoun entry when the word is also a pronoun (more, this, some),
-  // as learner dictionaries list them together. Determiner-only words (the, a, every, my) are not taught.
-  const pronounLemmas = new Set([...cefrj, ...ovp].filter((r) => r.pos === PART_OF_SPEECH.PRONOUN).map((r) => r.lemma));
+  // as learner dictionaries list them together. Other determiner-only words (the, a, every, my) are not taught.
+  const pronounLemmas = new Set([...TAUGHT_DETERMINERS, ...[...cefrj, ...ovp].filter((r) => r.pos === PART_OF_SPEECH.PRONOUN).map((r) => r.lemma)]);
   const profile = [...cefrj, ...ovp].map((r) => (r.sourcePos === DETERMINER && pronounLemmas.has(r.lemma) ? { ...r, pos: PART_OF_SPEECH.PRONOUN } : r));
 
   // CEFR-J wins over Octanove; within one source the lowest level wins.
