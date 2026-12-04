@@ -7,6 +7,7 @@ import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore } from '../jsonl';
 import { LexiconEntry, Lexicon } from '../lexicon/lexicon.types';
 import { collectionDir } from '../paths';
+import { glossLeakProblem, headwordForms, leakedForms } from './leaks';
 import { ABOVE_LEVEL_ALLOWANCE, isLevelAtLeast, isLevelAtMost, isValidIpa, locateTarget, wordsAboveLevel } from '../rules';
 
 export const generatedPath = (spec: CollectionSpec) => join(collectionDir(spec.slug), 'generated.jsonl');
@@ -23,7 +24,7 @@ For each entry return up to maxMeanings meanings worth teaching to a learner up 
 - Teach only this word in this part of speech. Do not add meanings that belong to another part of speech listed in alsoTaughtAs, or to another word (for "I", not "me" or "my"; for "who", not "whose"); those have their own entries. A pronoun entry also covers the word's determiner use (more water, this book, some people).
 - senses: the numbers of the WordNet senses the meaning covers. Leave out rare, technical, archaic or offensive senses and any sense above ${spec.maxLevel}. If the entry has no senses, write the meanings yourself with senses: []. ${UNLISTED_SENSE_NOTE}
 - cefrLevel: the level at which learners usually meet this meaning, never below the baseline and never above ${spec.maxLevel}. The first meaning is usually at the baseline.
-- gloss: 1 to 5 English words naming that one sense, with no ";" or "/". definition: one clear sentence a learner at that level understands, without the headword.
+- gloss: 1 to 5 English words naming that one sense, with no ";" or "/" and without the headword or its forms (learners pick the word for it). definition: one clear sentence a learner at that level understands, without the headword.
 - examples: exactly ${spec.examplesPerMeaning} natural sentences of 6 to 14 words that use the headword as this part of speech in exactly this meaning, using only words at or below its level, with enough context that only this word fits. target: the exact form of the headword as it appears in the sentence (its first occurrence if it appears twice, as in "as tall as"); it must be one of the listed forms.
 - ipa: the number of the US pronunciation that matches this meaning. Pronunciations given on senses tell homographs apart.
 - topic: the one topic slug that best fits this meaning.
@@ -125,6 +126,8 @@ export function toGeneratedEntry(
     if (!isValidIpa(ipaUs)) problems.push('no matching US IPA');
     if (!m.gloss.trim() || !m.definition.trim()) problems.push('empty gloss or definition');
     if (/[;/]/.test(m.gloss)) problems.push(`gloss "${m.gloss}" joins several senses: split them or keep one`);
+    const leaked = leakedForms(m.gloss, headwordForms(entry.lemma, entry));
+    if (leaked.length) problems.push(glossLeakProblem(m.gloss.trim(), leaked));
 
     const examples = m.examples.slice(0, spec.examplesPerMeaning).flatMap((example, i) => {
       const at = locateTarget(example.text, example.target, entry.forms);

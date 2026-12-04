@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { GeneratedEntry, TranslatedMeaning } from '../build.types';
 import { JsonlStore } from '../jsonl';
-import { clashingMeaningIds, terms, translationClashes } from './clashes';
+import { clashingMeaningIds, translationClashes } from './clashes';
+import { terms } from './leaks';
 import { meaningSourceHash } from './translate';
 
 const entry = (pos: GeneratedEntry['pos'], glosses: string[]): GeneratedEntry => ({

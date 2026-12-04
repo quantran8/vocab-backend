@@ -4,6 +4,7 @@ import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
 import { CLASH_LOCALE, clashingMeaningIds, translationClashes } from './clashes';
+import { headwordForms, leakedForms } from './leaks';
 import { lemmaGroups, popularities } from './rank';
 import { isReviewCurrent } from './review';
 import { localizedCatalog, localizedMeaning, SOURCE_LOCALE } from './translate';
@@ -33,7 +34,9 @@ export interface LoadPlan {
   catalogLocalizations: { locale: string; collection: { title: string; description: string }; topics: Record<string, { title: string; description: string }> }[];
   meanings: PlannedMeaning[];
   report: {
-    entries: number; meanings: number; ruleFailures: number; unreviewed: number; rejectedByReview: number; translationClashes: number; unranked: number;
+    entries: number; meanings: number; ruleFailures: number; unreviewed: number;
+    /** Meanings whose English gloss shows the headword; translations that do are counted in translationRejected. */
+    headwordLeaks: number; rejectedByReview: number; translationClashes: number; unranked: number;
     missingRequiredLocale: number; untranslated: Record<string, number>;
     /** Translations with no current review, or rejected by it; neither ships. */
     translationUnreviewed: Record<string, number>; translationRejected: Record<string, number>;
@@ -50,6 +53,8 @@ export function buildLoadPlan(
   const translationUnreviewed: Record<string, number> = Object.fromEntries(locales.map((l) => [l, 0]));
   const translationRejected: Record<string, number> = Object.fromEntries(locales.map((l) => [l, 0]));
   let ruleFailures = 0;
+  let headwordLeaks = 0;
+  const lexiconByKey = new Map(lexicon.entries.map((e) => [e.key, e]));
   let unranked = 0;
   let unreviewed = 0;
   let rejectedByReview = 0;
@@ -68,9 +73,13 @@ export function buildLoadPlan(
     if (reviews.rows.get(entry.key)!.problems.length > 0) { rejectedByReview += 1; return []; }
     if (clashes.has(m.meaningId)) { clashing += 1; return []; }
     if (!popularity.has(m.meaningId)) { unranked += 1; return []; }
+    // A "pick the word for this meaning" question would print its answer.
+    const forms = headwordForms(entry.lemma, lexiconByKey.get(entry.key));
+    if (leakedForms(m.gloss, forms).length) { headwordLeaks += 1; return []; }
     const localizations = locales.flatMap((locale) => {
       const text = localizedMeaning(locale, entry, m, translations.get(locale) ?? null);
       if (!text) { untranslated[locale] += 1; return []; }
+      if (locale !== SOURCE_LOCALE && leakedForms(text.meaningText, forms).length) { translationRejected[locale] += 1; return []; }
       if (locale !== SOURCE_LOCALE && !isTranslationApproved(text as TranslatedMeaning, translationReviews.get(locale))) {
         if (isTranslationReviewCurrent(text as TranslatedMeaning, translationReviews.get(locale))) translationRejected[locale] += 1;
         else translationUnreviewed[locale] += 1;
@@ -98,6 +107,6 @@ export function buildLoadPlan(
       return catalog ? [{ locale, ...catalog }] : [];
     }),
     meanings,
-    report: { entries: entries.length, meanings: meanings.length, ruleFailures, unreviewed, rejectedByReview, translationClashes: clashing, unranked, missingRequiredLocale, untranslated, translationUnreviewed, translationRejected },
+    report: { entries: entries.length, meanings: meanings.length, ruleFailures, headwordLeaks, unreviewed, rejectedByReview, translationClashes: clashing, unranked, missingRequiredLocale, untranslated, translationUnreviewed, translationRejected },
   };
 }

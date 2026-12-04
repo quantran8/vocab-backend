@@ -1,20 +1,11 @@
 import { DEFAULT_LOCALE } from '../../common/constants/domain';
 import { GeneratedEntry, TranslatedMeaning } from '../build.types';
 import { JsonlStore } from '../jsonl';
+import { terms } from './leaks';
 import { meaningSourceHash } from './translate';
 
 /** The locale whose learners decide whether two meanings can be told apart. */
 export const CLASH_LOCALE = DEFAULT_LOCALE;
-
-/** Equivalents in a meaningText ("cầm, nắm (bằng tay)" → cầm, nắm), so near-synonym lists compare term by term. */
-export function terms(meaningText: string): string[] {
-  return meaningText
-    .toLowerCase()
-    .replace(/[(（][^)）]*[)）]/g, ' ')
-    .split(/[,;/、，；]/)
-    .map((t) => t.replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
-}
 
 interface Side { key: string; meaningId: string }
 export interface Clash { a: Side; b: Side; problem: string }

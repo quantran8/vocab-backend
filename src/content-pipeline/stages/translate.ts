@@ -9,6 +9,7 @@ import { JsonlStore, readJson } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
 import { collectionDir, LEXICON_FILE } from '../paths';
 import { currentEntries } from './generate';
+import { headwordForms } from './leaks';
 
 /** Content written in English needs no translation for this locale. */
 export const SOURCE_LOCALE = 'en-US';
@@ -44,7 +45,7 @@ export const meaningInstructions = (locales: string[]) => `You translate entries
 For each meaning, return one translation for every one of these locales:
 ${languageList(locales)}
 Each translation has:
-- meaningText: the short equivalent a bilingual learner's dictionary prints for this exact sense and part of speech: one to three words or short phrases separated by ", ", never an explanation or a usage note (a brief parenthetical hint is fine). Choose what a native speaker would actually write when translating the examples; avoid dated, literary or regional words.
+- meaningText: the short equivalent a bilingual learner's dictionary prints for this exact sense and part of speech: one to three words or short phrases separated by ", ", never an explanation or a usage note (a brief parenthetical hint in the target language is fine). It never contains the headword, any of headwordForms or other English words: learners are asked to pick the English word for it, so English in it gives the answer away. Translate a pattern such as "because of" or "used to" instead of quoting it. Choose what a native speaker would actually write when translating the examples; avoid dated, literary or regional words.
 - definitionText: the English definition translated naturally.
 - exampleTranslations: a natural translation of each example, in order, same count, keeping the sense of the headword, names and numbers.
 Meanings with the same headword are separate cards, so give them different equivalents wherever the language has different natural words. otherCards lists, per headword, the word's other meanings that are not in this task, with their current translations (null when there is none yet); keep the new equivalents apart from those too.
@@ -73,21 +74,24 @@ export const catalogSchema = z.object({
   })),
 });
 
-export interface PendingMeaning { entry: GeneratedEntry; m: GeneratedMeaning; sourceHash: string; missing: string[] }
+export interface PendingMeaning { entry: GeneratedEntry; m: GeneratedMeaning; forms: string[]; sourceHash: string; missing: string[] }
 
 /** A current translation that must be made again, such as one a reviewer rejected. */
-export type RedoCheck = (locale: string, t: TranslatedMeaning) => boolean;
+export type RedoCheck = (locale: string, t: TranslatedMeaning, forms: string[]) => boolean;
 
 /** Meanings with any target locale missing, made from older English or to redo, and which locales they need. */
 export function pendingTranslations(spec: CollectionSpec, stores: Map<string, JsonlStore<TranslatedMeaning>>, redo: RedoCheck = () => false): PendingMeaning[] {
-  return currentEntries(spec, readJson<Lexicon>(LEXICON_FILE))
+  const lexicon = readJson<Lexicon>(LEXICON_FILE);
+  const lexiconByKey = new Map(lexicon.entries.map((e) => [e.key, e]));
+  return currentEntries(spec, lexicon)
     .flatMap((entry) => entry.meanings.map((m) => {
       const sourceHash = meaningSourceHash(entry, m);
+      const forms = headwordForms(entry.lemma, lexiconByKey.get(entry.key));
       const missing = TARGET_LOCALES.filter((l) => {
         const t = stores.get(l)?.rows.get(m.meaningId);
-        return t?.sourceHash !== sourceHash || redo(l, t);
+        return t?.sourceHash !== sourceHash || redo(l, t, forms);
       });
-      return { entry, m, sourceHash, missing };
+      return { entry, m, forms, sourceHash, missing };
     }))
     .filter((p) => p.missing.length > 0);
 }
@@ -120,8 +124,8 @@ export const translationInput = (
 ) => ({
   locales,
   otherCards: others,
-  meanings: batch.map(({ entry, m }) => ({
-    id: m.meaningId, headword: entry.lemma, partOfSpeech: entry.pos, gloss: m.gloss, definition: m.definition, examples: m.examples.map((e) => e.text),
+  meanings: batch.map(({ entry, m, forms }) => ({
+    id: m.meaningId, headword: entry.lemma, headwordForms: forms, partOfSpeech: entry.pos, gloss: m.gloss, definition: m.definition, examples: m.examples.map((e) => e.text),
     ...(fixes.has(m.meaningId) ? { fix: fixes.get(m.meaningId) } : {}),
   })),
 });

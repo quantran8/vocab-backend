@@ -18,7 +18,7 @@ describe('translate input', () => {
       vi.rows.set(`get-${gloss}`, { key: `get-${gloss}`, meaningId: `get-${gloss}`, sourceHash, meaningText: text, definitionText: '', exampleTranslations: [], model: 'm' });
     row('receive', 'nhận được');
     row('buy', 'mua', 'stale');
-    const batch: PendingMeaning[] = [{ entry: get, m: get.meanings[2], sourceHash: '', missing: ['vi-VN'] }];
+    const batch: PendingMeaning[] = [{ entry: get, m: get.meanings[2], forms: ['get'], sourceHash: '', missing: ['vi-VN'] }];
 
     const others = otherCards(entries, new Map([['vi-VN', vi]]), ['vi-VN'], batch);
     expect(others).toEqual({

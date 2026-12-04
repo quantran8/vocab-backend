@@ -21,7 +21,28 @@ export const bareIpa = (ipa: string | null | undefined) => ipa?.normalize('NFC')
 export const audioKey = (voice: string, accent: string, ipa: string) =>
   `tts/${voice}/${accent}/${createHash('sha256').update(ipa).digest('hex')}.mp3`;
 
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const wholeWord = (word: string) => new RegExp(`(?<![\\p{L}'’])${escapeRegExp(word)}(?![\\p{L}])`, 'iu');
+
+/** Regular inflections of a dictionary form: run → runs, running; try → tries, tried; make → making. */
+function regularForms(word: string): string[] {
+  const forms = [`${word}s`, `${word}es`, `${word}ed`, `${word}d`, `${word}ing`];
+  if (/[^aeiou]y$/i.test(word)) forms.push(`${word.slice(0, -1)}ies`, `${word.slice(0, -1)}ied`);
+  if (/[^aeiou]e$/i.test(word)) forms.push(`${word.slice(0, -1)}ing`);
+  if (/[^aeiou][aeiou][^aeiouwxy]$/i.test(word)) forms.push(`${word}${word.slice(-1)}ed`, `${word}${word.slice(-1)}ing`);
+  return forms;
+}
+
+/**
+ * The target as a whole word, never inside another one ("go" in "gold"). A model that answers with the dictionary
+ * form while the sentence inflects it regularly still gets its highlight; irregular forms rely on the prompt.
+ */
 export function locateTarget(text: string, target: string) {
-  const start = text.toLowerCase().indexOf(target.trim().toLowerCase());
-  return start < 0 || !target.trim() ? null : { start, end: start + target.trim().length };
+  const wanted = target.trim();
+  if (!wanted) return null;
+  for (const form of [wanted, ...(wanted.includes(' ') ? [] : regularForms(wanted))]) {
+    const match = wholeWord(form).exec(text);
+    if (match) return { start: match.index, end: match.index + match[0].length };
+  }
+  return null;
 }

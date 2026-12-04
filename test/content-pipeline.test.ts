@@ -68,12 +68,12 @@ const everyLocale = (n: number) => Object.fromEntries(LOCALES.map((l) => [l, n])
 function translated(entries: GeneratedEntry[], options: { skip?: string[]; missingLocale?: string; prefix?: string } = {}) {
   return new Map(TARGET_LOCALES.map((locale) => {
     const store = new JsonlStore<TranslatedMeaning>('/dev/null');
-    for (const e of entries) {
+    for (const [i, e] of entries.entries()) {
       if (options.skip?.includes(e.lemma) && locale === options.missingLocale) continue;
       const m = e.meanings[0];
       store.rows.set(m.meaningId, {
         key: m.meaningId, meaningId: m.meaningId, sourceHash: meaningSourceHash(e, m),
-        meaningText: `${options.prefix ?? 'nghĩa'} ${e.lemma} ${locale}`, definitionText: 'Một thứ dùng làm tiền.', exampleTranslations: ['Tôi có một thứ trong túi.'], model: 'test-model',
+        meaningText: `${options.prefix ?? 'nghĩa'} ${i + 1} ${locale}`, definitionText: 'Một thứ dùng làm tiền.', exampleTranslations: ['Tôi có một thứ trong túi.'], model: 'test-model',
       });
     }
     return [locale, store];
@@ -139,6 +139,16 @@ describe('content pipeline load', () => {
     expect(plan.report.translationRejected).toMatchObject({ 'ja-JP': 1, 'en-US': 0 });
     expect(plan.report.translationUnreviewed).toMatchObject({ 'ko-KR': 1, 'th-TH': 1 });
     expect(plan.meanings.map((m) => m.lemma)).toEqual(['price']);
+  });
+
+  it('leaves out a meaning whose approved translation quotes the English headword', () => {
+    const entries = generated();
+    const translations = translated(entries);
+    const coin = entries.find((e) => e.lemma === 'coin')!.meanings[0].meaningId;
+    translations.get('vi-VN')!.rows.get(coin)!.meaningText = 'đồng xu (coins)';
+    const plan = buildLoadPlan(spec, lexicon, entries, LOCALES, translations, noRanks, approved(entries), reviewedTranslations(translations));
+    expect(plan.report.translationRejected).toMatchObject({ 'vi-VN': 1 });
+    expect(plan.meanings.map((m) => m.lemma)).not.toContain('coin');
   });
 
   it('serves loaded content to a learner', async () => {

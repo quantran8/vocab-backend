@@ -11,6 +11,7 @@ import {
   fixRequests, pendingReviews, rejectedKeys, ReviewGroup, reviewGroups, reviewInput, reviewInstructions, reviewProblems, reviewSchema, reviewsPath, toReviews,
 } from './review';
 import { CLASH_LOCALE, clashProblems, translationClashes } from './clashes';
+import { glossLeakProblems, leakedForms, translationLeakProblem } from './leaks';
 import { LemmaGroup, lemmaGroups, pendingRanks, rankInput, rankInstructions, rankProblems, ranksPath, rankSchema } from './rank';
 import {
   catalogInput, catalogInstructions, catalogSchema, meaningInstructions, meaningSchema, PendingMeaning, pendingTranslations, RedoCheck, staleCatalogLocales,
@@ -89,23 +90,36 @@ function chunkByLemma<T>(items: T[], size: number, lemmaOf: (item: T) => string)
   return batches;
 }
 
-/** Rejected translations a model may still redo; after MAX_ATTEMPTS they wait for a human. */
+/** Joins per-key problem lists from several checks. */
+function mergeProblems(...maps: Map<string, string[]>[]) {
+  const out = new Map<string, string[]>();
+  for (const map of maps) for (const [key, problems] of map) out.set(key, [...(out.get(key) ?? []), ...problems]);
+  return out;
+}
+
+/** Rejected or headword-leaking translations a model may still redo; after MAX_ATTEMPTS they wait for a human. */
 function translationRedo(spec: CollectionSpec): RedoCheck {
   const reviews = translationReviewStores(spec);
-  return (locale, t) => isTranslationRejected(t, reviews.get(locale)) && canRetranslate(t);
+  return (locale, t, forms) => (isTranslationRejected(t, reviews.get(locale)) || leakedForms(t.meaningText, forms).length > 0) && canRetranslate(t);
 }
 
 /** The rejected previous translation and the reviewer's notes, per meaning and locale. */
 function translationFixes(spec: CollectionSpec, stores: Map<string, JsonlStore<TranslatedMeaning>>, pending: PendingMeaning[]) {
   const reviews = translationReviewStores(spec);
   const out = new Map<string, Record<string, TranslationFix>>();
-  for (const { m, sourceHash, missing } of pending) {
+  for (const { m, forms, sourceHash, missing } of pending) {
     for (const locale of missing) {
       const t = stores.get(locale)?.rows.get(m.meaningId);
-      if (!t || t.sourceHash !== sourceHash || !isTranslationRejected(t, reviews.get(locale))) continue;
+      if (!t || t.sourceHash !== sourceHash) continue;
+      const leaked = leakedForms(t.meaningText, forms);
+      const rejected = isTranslationRejected(t, reviews.get(locale));
+      if (!rejected && !leaked.length) continue;
       const fix = {
         previous: { meaningText: t.meaningText, definitionText: t.definitionText, exampleTranslations: t.exampleTranslations },
-        problems: reviews.get(locale)!.rows.get(m.meaningId)!.problems.map((p) => `${p.kind}: ${p.note}`),
+        problems: [
+          ...(rejected ? reviews.get(locale)!.rows.get(m.meaningId)!.problems.map((p) => `${p.kind}: ${p.note}`) : []),
+          ...(leaked.length ? [translationLeakProblem(leaked)] : []),
+        ],
       };
       out.set(m.meaningId, { ...out.get(m.meaningId), [locale]: fix });
     }
@@ -122,7 +136,8 @@ export function exportTasks(spec: CollectionSpec, kind: 'generate' | 'review' | 
     const store = new JsonlStore<GeneratedEntry>(generatedPath(spec));
     const reviews = new JsonlStore<EntryReview>(reviewsPath(spec));
     const clashes = clashProblems(translationClashes(currentEntries(spec, lexicon, store), new JsonlStore<TranslatedMeaning>(translationsPath(spec, CLASH_LOCALE))));
-    const rejected = new Set([...rejectedKeys(store, reviews), ...clashes.keys()]);
+    const glossLeaks = glossLeakProblems(currentEntries(spec, lexicon, store), new Map(lexicon.entries.map((e) => [e.key, e])));
+    const rejected = new Set([...rejectedKeys(store, reviews), ...clashes.keys(), ...glossLeaks.keys()]);
     const all = pendingEntries(spec, lexicon, store, options, rejected)
       .filter((e) => !waiting.has(e.key) && (!options.fixesOnly || rejected.has(e.key)));
     // A limit never splits a word: the reviewer needs every part of speech to judge it.
@@ -135,7 +150,7 @@ export function exportTasks(spec: CollectionSpec, kind: 'generate' | 'review' | 
       const old = store.rows.get(e.key);
       return old && old.promptVersion !== spec.promptVersion && old.meanings.length ? [[e.key, [UPGRADE_NOTE]]] : [];
     }));
-    const fixes = fixRequests(store, reviews, pending.map((e) => e.key), new Map([...upgrades, ...clashes]), new Map(lexicon.entries.map((e) => [e.key, e])));
+    const fixes = fixRequests(store, reviews, pending.map((e) => e.key), mergeProblems(upgrades, clashes, glossLeaks), new Map(lexicon.entries.map((e) => [e.key, e])));
     const ids = writeTasks(spec, 'gen', chunk(pending, options.batchSize).map((batch) => ({
       kind: 'generate', collection: spec.slug, locales: [], promptVersion: spec.promptVersion,
       instructions: generateInstructions(spec), outputSchema: z.toJSONSchema(generateSchema(spec)), input: generateInput(spec, batch, siblings, fixes),
@@ -235,6 +250,9 @@ function translateProblems(task: TaskFile, out: z.infer<typeof meaningSchema>) {
       const t = got.translations.find((x) => x.locale === locale);
       if (!t) return [`${asked.id} ${locale}: missing`];
       if (!t.meaningText.trim() || !t.definitionText.trim()) return [`${asked.id} ${locale}: empty text`];
+      // Tasks written before headwordForms existed fall back to the headword.
+      const leaked = leakedForms(t.meaningText, asked.headwordForms ?? [asked.headword.toLowerCase()]);
+      if (leaked.length) return [`${asked.id} ${locale}: "${t.meaningText}" ${translationLeakProblem(leaked)}`];
       if (t.exampleTranslations.length !== asked.examples.length || t.exampleTranslations.some((x) => !x.trim())) {
         return [`${asked.id} ${locale}: ${t.exampleTranslations.length} example translations for ${asked.examples.length} examples`];
       }
