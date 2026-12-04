@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { APP_LOCALES, LEARNING_LANGUAGE } from '../src/common/constants/domain';
-import { activeMeaningPublications, meaningPublications, meanings, pronunciations, topicMeanings, words, wordTypes } from '../src/db/schema';
+import { activeMeaningPublications, appUsers, meaningExamples, meaningPublications, meanings, pronunciations, topicMeanings, userMeaningOverrides, words, wordTypes } from '../src/db/schema';
 import { EntryReview, GeneratedEntry, RankedLemma, TranslatedMeaning, TranslationReview } from '../src/content-pipeline/build.types';
 import { CollectionSpec } from '../src/content-pipeline/collections/collection.types';
 import { JsonlStore } from '../src/content-pipeline/jsonl';
@@ -16,12 +16,12 @@ import { CAPS, createHarness, Harness } from './support/app';
 
 const spec: CollectionSpec = {
   slug: 'pipeline-test', title: 'Pipeline Test', description: 'Test collection.', color: '#123456', promptVersion: 1,
-  select: () => true, maxLevel: 'B2', maxMeanings: () => 3, examplesPerMeaning: 1,
+  select: () => true, rank: (e) => e.ngslRank, maxLevel: 'B2', maxMeanings: () => 3, examplesPerMeaning: 1,
   topics: [{ slug: 'money', title: 'Money', description: 'Money words.', iosIcon: 'banknote', covers: 'money' }],
 };
 
 const entry = (lemma: string, rank: number): LexiconEntry => ({
-  key: `${lemma}|noun`, lemma, pos: 'noun', cefr: 'A1', cefrSource: 'cefrj', ngslRank: rank,
+  key: `${lemma}|noun`, lemma, pos: 'noun', cefr: 'A1', cefrSource: 'cefrj', ngslRank: rank, bslRank: null,
   forms: [lemma, `${lemma}s`], senses: [{ key: `${lemma}%1:14:00::`, gloss: 'a thing', lexname: 'noun.possession', homograph: null, pronunciations: [], count: 3 }],
   ipaUs: [`/${lemma}/`], ipaUk: [], confusables: { homophones: [], spelling: [] },
 });
@@ -108,6 +108,26 @@ describe('content pipeline load', () => {
     expect(third.published).toEqual({ ...everyLocale(4), 'en-US': 0 });
     expect(await h.count(meaningPublications)).toBe(4 * LOCALES.length + 4 * TARGET_LOCALES.length);
     expect(await h.count(activeMeaningPublications)).toBe(4 * LOCALES.length);
+  });
+
+  it('prunes meanings no topic lists, with their words, but keeps one a learner edited', async () => {
+    const entries = generated();
+    await loadPlan(h.db, planOf(entries, translated(entries), approved(entries)), true);
+    const id = (lemma: string) => entries.find((e) => e.lemma === lemma)!.meanings[0].meaningId;
+    const auth = await h.token('learner');
+    await h.http().get('/v1/me').set('Authorization', `Bearer ${auth}`).expect(200);
+    const [{ id: userId }] = await h.db.select({ id: appUsers.id }).from(appUsers);
+    await h.db.insert(userMeaningOverrides).values({ userId, meaningId: id('price'), locale: 'vi-VN', content: { meaningText: 'của tôi' } });
+
+    // "coin" and "price" fail a rule now, so the next load leaves them out of every topic.
+    for (const lemma of ['coin', 'price']) entries.find((e) => e.lemma === lemma)!.issues[id(lemma)] = ['example 1: target not found'];
+    const result = await loadPlan(h.db, planOf(entries, translated(entries), approved(entries)), true, { prune: true });
+    expect(result.pruned).toEqual({ meanings: 1, words: 1 });
+    expect(await h.count(meanings, eq(meanings.id, id('coin')))).toBe(0);
+    expect(await h.count(meaningExamples, eq(meaningExamples.meaningId, id('coin')))).toBe(0);
+    expect(await h.count(words, sql`lower(${words.lemma}) = 'coin'`)).toBe(0);
+    expect(await h.count(meanings, eq(meanings.id, id('price')))).toBe(1);
+    expect(await h.count(meanings)).toBe(3);
   });
 
   it('leaves out meanings with rule failures or missing any app locale', async () => {

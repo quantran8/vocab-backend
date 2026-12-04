@@ -29,7 +29,7 @@ For each entry return up to maxMeanings meanings worth teaching to a learner up 
 - ipa: the number of the US pronunciation that matches this meaning. Pronunciations given on senses tell homographs apart.
 - topic: the one topic slug that best fits this meaning.
 When an entry has fix, a reviewer found these problems in an earlier version (shown as previous); write the entry again so none of them remain.
-Set skip to a short reason, with no meanings, when the entry is not worth teaching as vocabulary in this part of speech (a mistagged part of speech, or a grammar word with nothing to learn). Otherwise skip is null.`;
+Set skip to a short reason, with no meanings, when the entry is not worth teaching as vocabulary in this part of speech (a mistagged part of speech, or a grammar word with nothing to learn). Otherwise skip is null.${spec.focus ? `\n${spec.focus}` : ''}`;
 
 export function generateSchema(spec: CollectionSpec) {
   const topics = spec.topics.map((t) => t.slug) as [string, ...string[]];
@@ -98,7 +98,7 @@ export function currentEntries(spec: CollectionSpec, lexicon: Lexicon, store = n
 }
 
 export function selectEntries(spec: CollectionSpec, lexicon: Lexicon) {
-  return lexicon.entries.filter((e) => spec.select(e)).sort((a, b) => (a.ngslRank ?? 1e9) - (b.ngslRank ?? 1e9) || a.key.localeCompare(b.key));
+  return lexicon.entries.filter((e) => spec.select(e)).sort((a, b) => (spec.rank(a) ?? 1e9) - (spec.rank(b) ?? 1e9) || a.key.localeCompare(b.key));
 }
 
 /** Turns model output into a stored entry: ids kept from the previous run of the same sense, and rule checks recorded. */

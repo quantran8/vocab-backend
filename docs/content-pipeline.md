@@ -59,7 +59,9 @@ dùng chung cho `check` và `ingest`.
   thiếu của các meaning trong task; meaning thiếu bất kỳ locale nào thì không được nạp. Topic không còn meaning nào được chuyển về `draft`.
 - **Nạp:** một transaction, ghi theo lô. Gắn vào từ đã có cùng lemma (seed hoặc custom word) thay vì tạo trùng. Meaning
   có `origin = curated`, nên không lọt vào hàng chờ duyệt AI hay worker tự sinh audio. Pronunciation chỉ ghi IPA, không
-  đụng audio. Thứ tự trong topic: level, rồi thứ hạng NGSL, rồi `popularity`; `topic_meanings` của collection được ghi lại toàn bộ.
+  đụng audio. Thứ tự trong topic: level, rồi thứ hạng NGSL, rồi tier; `topic_meanings` của collection được ghi lại toàn bộ.
+  `--prune` xoá trong cùng transaction các meaning curated không còn topic nào chứa, kèm word/type rỗng; meaning còn được
+  tham chiếu (progress, override, practice item, challenge, draft, speaking) thì giữ.
 - **Publish:** `--publish` duyệt bản dịch và publish qua cùng hàm `toMeaningSnapshot` mà API admin dùng. Chạy lại
   không tạo revision nếu snapshot không đổi. Không có `--publish` thì bản dịch ở trạng thái `draft` để admin duyệt.
 - **Từ đồng tự:** không dùng `homograph_key`; IPA gắn theo meaning (lead /liːd/ và /led/), AI chọn trong các cách đọc

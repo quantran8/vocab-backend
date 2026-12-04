@@ -153,3 +153,46 @@ export async function publishSnapshots(tx: Executor, locale: string, snapshots: 
   return rows.length;
 }
 
+
+/**
+ * Deletes curated shared Meanings that no topic lists, with their content tree and any Word or type left empty.
+ * Skips a Meaning anything else still points at: progress, an override, a practice item, a challenge or a draft.
+ * One statement: NO ACTION foreign keys are checked when it ends, after children and parents are both gone.
+ */
+export async function pruneUnlinked(tx: Executor) {
+  const { rows: [result] } = await tx.execute<{ meanings: number; words: number }>(sql`
+    WITH stale AS (
+      SELECT m.id, m.type_id FROM meanings m
+      WHERE m.origin = ${MEANING_ORIGIN.CURATED} AND m.owner_user_id IS NULL
+        AND NOT EXISTS (SELECT 1 FROM topic_meanings x WHERE x.meaning_id = m.id)
+        AND NOT EXISTS (SELECT 1 FROM user_meaning_progress x WHERE x.meaning_id = m.id)
+        AND NOT EXISTS (SELECT 1 FROM user_meaning_overrides x WHERE x.meaning_id = m.id)
+        AND NOT EXISTS (SELECT 1 FROM memory_observations x WHERE x.meaning_id = m.id)
+        AND NOT EXISTS (SELECT 1 FROM practice_item_targets x WHERE x.meaning_id = m.id)
+        AND NOT EXISTS (SELECT 1 FROM challenge_chapter_meanings x WHERE x.meaning_id = m.id)
+        AND NOT EXISTS (SELECT 1 FROM checkpoint_challenge_meanings x WHERE x.meaning_id = m.id)
+        AND NOT EXISTS (SELECT 1 FROM lexical_drafts x WHERE x.meaning_id = m.id)
+        AND NOT EXISTS (SELECT 1 FROM user_speaking_progress x JOIN pronunciations p ON p.id = x.pronunciation_id WHERE p.meaning_id = m.id)
+    ),
+    active AS (DELETE FROM active_meaning_publications WHERE meaning_id IN (SELECT id FROM stale)),
+    published AS (DELETE FROM meaning_publications WHERE meaning_id IN (SELECT id FROM stale)),
+    example_texts AS (DELETE FROM example_localizations WHERE example_id IN (SELECT e.id FROM meaning_examples e JOIN stale s ON s.id = e.meaning_id)),
+    examples AS (DELETE FROM meaning_examples WHERE meaning_id IN (SELECT id FROM stale)),
+    texts AS (DELETE FROM meaning_localizations WHERE meaning_id IN (SELECT id FROM stale)),
+    sounds AS (DELETE FROM pronunciations WHERE meaning_id IN (SELECT id FROM stale)),
+    gone AS (DELETE FROM meanings WHERE id IN (SELECT id FROM stale) RETURNING id),
+    -- Every statement sees the same snapshot, so "empty" has to leave out what this statement deletes.
+    types AS (
+      DELETE FROM word_types t WHERE t.id IN (SELECT type_id FROM stale)
+        AND NOT EXISTS (SELECT 1 FROM meanings m WHERE m.type_id = t.id AND m.id NOT IN (SELECT id FROM stale))
+      RETURNING t.id, t.word_id
+    ),
+    lemmas AS (
+      DELETE FROM words w WHERE w.id IN (SELECT word_id FROM types)
+        AND NOT EXISTS (SELECT 1 FROM word_types t WHERE t.word_id = w.id AND t.id NOT IN (SELECT id FROM types))
+      RETURNING w.id
+    )
+    SELECT (SELECT count(*) FROM gone)::int AS meanings, (SELECT count(*) FROM lemmas)::int AS words
+  `);
+  return result;
+}

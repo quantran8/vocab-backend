@@ -16,9 +16,12 @@ export function regularForms(lemma: string, pos: PartOfSpeech): string[] {
   if (pos === PART_OF_SPEECH.VERB) {
     const doubled = /[^aeiou][aeiou][bdgklmnprt]$/.test(lemma) ? lemma + last : lemma;
     forms.add(consonantY ? `${stem}ied` : last === 'e' ? `${lemma}d` : `${lemma}ed`);
-    forms.add(`${doubled}ed`);
     forms.add(last === 'e' && !lemma.endsWith('ee') ? `${stem}ing` : `${lemma}ing`);
-    forms.add(`${doubled}ing`);
+    // Doubling depends on stress (refer: referred, audit: audited), so both spellings stay.
+    if (doubled !== lemma) {
+      forms.add(`${doubled}ed`);
+      forms.add(`${doubled}ing`);
+    }
   }
   if (pos === PART_OF_SPEECH.ADJECTIVE) {
     forms.add(consonantY ? `${stem}ier` : last === 'e' ? `${lemma}r` : `${lemma}er`);
@@ -42,7 +45,9 @@ export function posForms(lemma: string, pos: PartOfSpeech, family: string[] = []
   const others = family.filter((f) => f !== lemma && !INFORMAL.has(f));
   const kept = (() => {
     switch (pos) {
-      case PART_OF_SPEECH.NOUN: return others.filter((f) => IRREGULAR_PLURALS.has(f) || (f.endsWith('s') && !f.endsWith('ings') && f.startsWith(lemma.slice(0, -1))));
+      // life: lives, half: halves.
+      case PART_OF_SPEECH.NOUN: return others.filter((f) => IRREGULAR_PLURALS.has(f) || f === lemma.replace(/fe?$/, 'ves')
+        || (f.endsWith('s') && !f.endsWith('ings') && f.startsWith(lemma.slice(0, -1))));
       // A verb form ending in -s is its third person (goes, has); anything else in -s is a noun (thoughts).
       case PART_OF_SPEECH.VERB: return others.filter((f) => regular.includes(f) || (!DERIVED.test(f) && (!f.endsWith('s') || VERB_S_FORMS.has(f))));
       case PART_OF_SPEECH.PRONOUN: return others.filter((f) => f === `${lemma}s`);

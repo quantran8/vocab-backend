@@ -1,8 +1,9 @@
 import { CollectionSpec } from './collection.types';
+import { BUSINESS } from './business';
 import { ESSENTIAL } from './essential';
 
 // A new collection is one spec file plus a line here; every stage is shared.
-export const COLLECTIONS: CollectionSpec[] = [ESSENTIAL];
+export const COLLECTIONS: CollectionSpec[] = [ESSENTIAL, BUSINESS];
 
 export function collectionBySlug(slug: string): CollectionSpec {
   const spec = COLLECTIONS.find((c) => c.slug === slug);

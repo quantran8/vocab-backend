@@ -21,6 +21,8 @@ export interface LexiconEntry {
   cefr: CefrLevel;
   cefrSource: 'cefrj' | 'ovp';
   ngslRank: number | null;
+  /** Business Service List rank; the BSL leaves out NGSL words. */
+  bslRank: number | null;
   forms: string[];
   /** Most frequent first, as WordNet orders them. */
   senses: LexiconSense[];

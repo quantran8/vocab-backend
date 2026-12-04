@@ -15,7 +15,7 @@ import { glossLeakProblems, leakedForms, translationLeakProblem } from './leaks'
 import { LemmaGroup, lemmaGroups, pendingRanks, rankInput, rankInstructions, rankProblems, ranksPath, rankSchema } from './rank';
 import {
   catalogInput, catalogInstructions, catalogSchema, meaningInstructions, meaningSchema, PendingMeaning, pendingTranslations, RedoCheck, staleCatalogLocales,
-  otherCards, TARGET_LOCALES, TranslationFix, translationInput, translationsPath, translationStores, writeCatalogs,
+  normalizeMeaningText, otherCards, TARGET_LOCALES, TranslationFix, translationInput, translationsPath, translationStores, writeCatalogs,
 } from './translate';
 import {
   canRetranslate, isTranslationRejected, isTranslationReviewCurrent, reviewableWords, toTranslationReviews, translationReviewInput, translationReviewInstructions,
@@ -169,7 +169,7 @@ export function exportTasks(spec: CollectionSpec, kind: 'generate' | 'review' | 
     const groups = (options.force ? chosen : pendingReviews(chosen, reviews)).filter((g) => !waiting.has(g.lemma)).slice(0, options.limit);
     const ids = writeTasks(spec, 'rev', chunk(groups, options.batchSize).map((batch) => ({
       kind: 'review', collection: spec.slug, locales: [], promptVersion: spec.promptVersion,
-      instructions: reviewInstructions, outputSchema: z.toJSONSchema(reviewSchema), input: reviewInput(spec, lexicon, batch),
+      instructions: reviewInstructions(spec), outputSchema: z.toJSONSchema(reviewSchema), input: reviewInput(spec, lexicon, batch),
     })));
     console.log(`review: ${groups.length} words in ${ids.length} new tasks, ${waiting.size} already waiting`);
     return;
@@ -379,7 +379,7 @@ function ingestTranslate(spec: CollectionSpec, stores: Map<string, JsonlStore<Tr
       if (!source || !source.missing.includes(locale)) return [];
       const previous = store.rows.get(m.id);
       return [{
-        key: m.id, meaningId: m.id, sourceHash: source.sourceHash, meaningText: t.meaningText.trim(), definitionText: t.definitionText.trim(),
+        key: m.id, meaningId: m.id, sourceHash: source.sourceHash, meaningText: normalizeMeaningText(locale, t.meaningText), definitionText: t.definitionText.trim(),
         exampleTranslations: t.exampleTranslations.map((x) => x.trim()), model: AUTHOR,
         attempts: previous?.sourceHash === source.sourceHash ? (previous.attempts ?? 1) + 1 : 1,
       }];

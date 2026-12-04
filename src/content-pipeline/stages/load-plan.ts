@@ -48,7 +48,7 @@ export function buildLoadPlan(
   spec: CollectionSpec, lexicon: Lexicon, entries: GeneratedEntry[], locales: string[], translations: Map<string, JsonlStore<TranslatedMeaning>>,
   ranks: JsonlStore<RankedLemma>, reviews: JsonlStore<EntryReview>, translationReviews: Map<string, JsonlStore<TranslationReview>>,
 ): LoadPlan {
-  const rankOf = new Map(lexicon.entries.map((e) => [e.key, e.ngslRank ?? Number.MAX_SAFE_INTEGER]));
+  const rankOf = new Map(lexicon.entries.map((e) => [e.key, spec.rank(e) ?? Number.MAX_SAFE_INTEGER]));
   const untranslated: Record<string, number> = Object.fromEntries(locales.map((l) => [l, 0]));
   const translationUnreviewed: Record<string, number> = Object.fromEntries(locales.map((l) => [l, 0]));
   const translationRejected: Record<string, number> = Object.fromEntries(locales.map((l) => [l, 0]));

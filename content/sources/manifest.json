@@ -32,6 +32,14 @@
     "sha256": "b54e297244988237457e04f823aa8dca68e3d646938dc76d383e099f04cb7666"
   },
   {
+    "id": "bsl-stats",
+    "file": "BSL_120_stats.csv",
+    "url": "https://www.newgeneralservicelist.com/s/BSL_120_stats.csv",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Business Service List 1.20 by Browne, C. and Culligan, B.",
+    "sha256": "45055265eb4e74c65f5d26edabbc1a0da38c45bbb924cd9bd01fd391b74ff157"
+  },
+  {
     "id": "oewn",
     "file": "english-wordnet-2025-json.zip",
     "url": "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-json.zip",

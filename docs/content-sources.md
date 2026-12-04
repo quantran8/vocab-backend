@@ -29,7 +29,7 @@ Lấy A1–B2 từ CEFR-J, chỉ dùng OVP cho C1–C2, và dùng thứ hạng N
 **Wiktionary/Kaikki, Tatoeba:** chỉ dùng tham khảo khi gen. Wiktionary vướng CC BY-SA kèm GFDL; câu Tatoeba không
 gắn với nghĩa cụ thể nên không khớp được `target_locator` đúng sense.
 
-App phải có trang ghi nguồn: CEFR-J, Octanove, NGSL project, Open English WordNet, Princeton WordNet 3.0, CMUdict, Britfone.
+App phải có trang ghi nguồn: CEFR-J, Octanove, NGSL project (NGSL, BSL), Open English WordNet, Princeton WordNet 3.0, CMUdict, Britfone.
 
 ## 2. Hai lớp dữ liệu
 
@@ -73,12 +73,13 @@ mục tiêu học chọn theo thị trường, không suy ngược từ kho từ
 |---|---|---|---|---|
 | 1 | Essential English (A1→B2, topic theo chủ đề) | NGSL ∩ CEFR-J | ~2.8k từ | Tất cả |
 | 2 | TOEIC | TSL | ~1.2k từ | JP, KR, TW, VN, TH, ID |
-| 2 | Business English | BSL | ~1.7k từ | IN, MX, BR, SA, ES |
+| 2 | Business English (B1→C1, `business-english`) | BSL ∩ CEFR-J/OVP | ~950 từ tới C1 | IN, MX, BR, SA, ES |
 | 3 | Academic | NAWL | ~960 từ | IN, VN, SA, KR |
 | 3 | Advanced C1–C2 | OVP | tuỳ chọn | JP, KR |
 
 TSL, BSL, NAWL loại sẵn các từ đã có trong NGSL, nên giả định người học biết từ cơ bản. Nghĩa NGSL mang nghĩa riêng
 trong ngữ cảnh chuyên đề (*bill* = hoá đơn) có thể thêm vào topic của collection đó.
+Collection chuyên đề đặt `focus` trong spec: generator chỉ giữ nghĩa thuộc chuyên đề, reviewer không đòi nghĩa đời thường.
 
 ## 5. Kiểm tra đầu ra AI bằng code
 

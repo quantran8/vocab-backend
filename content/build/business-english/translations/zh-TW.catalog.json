@@ -1,0 +1,49 @@
+{
+  "sourceHash": "3e6cdc1965f5e5ec",
+  "collection": {
+    "title": "商用英文",
+    "description": "工作、金錢、市場與貿易相關單字，程度 B1 到 C1。"
+  },
+  "topics": {
+    "money-finance": {
+      "title": "金錢與財務",
+      "description": "帳戶、投資、銀行與稅務。"
+    },
+    "markets-economy": {
+      "title": "市場與經濟",
+      "description": "經濟與市場的漲跌起伏。"
+    },
+    "sales-marketing": {
+      "title": "銷售與行銷",
+      "description": "顧客、品牌、銷售與廣告。"
+    },
+    "companies-management": {
+      "title": "公司與管理",
+      "description": "公司如何擁有、經營與組織。"
+    },
+    "work-careers": {
+      "title": "工作與職涯",
+      "description": "職業、招募、薪資與職場生活。"
+    },
+    "law-contracts": {
+      "title": "法律與合約",
+      "description": "協議、規定、權利與糾紛。"
+    },
+    "government-policy": {
+      "title": "政府與政策",
+      "description": "政府、公共政策及其對企業的影響。"
+    },
+    "trade-operations": {
+      "title": "貿易與營運",
+      "description": "商品的生產、運輸與配送。"
+    },
+    "meetings-communication": {
+      "title": "會議與溝通",
+      "description": "會議、談判、報告與簡報。"
+    },
+    "planning-analysis": {
+      "title": "規劃與分析",
+      "description": "數據、風險、目標與決策。"
+    }
+  }
+}

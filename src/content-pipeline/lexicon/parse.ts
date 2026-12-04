@@ -50,7 +50,8 @@ export function parseProfile(path: string): ProfileRow[] {
   });
 }
 
-export function parseNgslRanks(path: string): Map<string, number> {
+/** NGSL and BSL stats files: word, then rank. */
+export function parseListRanks(path: string): Map<string, number> {
   const [, ...rows] = parseCsv(readFileSync(path, 'utf8'));
   return new Map(rows.map(([lemma, rank]) => [lemma.trim().toLowerCase(), Number(rank)]));
 }

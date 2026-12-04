@@ -1,0 +1,49 @@
+{
+  "sourceHash": "3e6cdc1965f5e5ec",
+  "collection": {
+    "title": "Bahasa Inggris Bisnis",
+    "description": "Kosakata seputar pekerjaan, uang, pasar, dan perdagangan, dari B1 hingga C1."
+  },
+  "topics": {
+    "money-finance": {
+      "title": "Uang & Keuangan",
+      "description": "Rekening, investasi, perbankan, dan pajak."
+    },
+    "markets-economy": {
+      "title": "Pasar & Ekonomi",
+      "description": "Bagaimana ekonomi dan pasar naik turun."
+    },
+    "sales-marketing": {
+      "title": "Penjualan & Pemasaran",
+      "description": "Pelanggan, merek, penjualan, dan iklan."
+    },
+    "companies-management": {
+      "title": "Perusahaan & Manajemen",
+      "description": "Bagaimana perusahaan dimiliki, dijalankan, dan diatur."
+    },
+    "work-careers": {
+      "title": "Kerja & Karier",
+      "description": "Pekerjaan, perekrutan, gaji, dan kehidupan kerja."
+    },
+    "law-contracts": {
+      "title": "Hukum & Kontrak",
+      "description": "Perjanjian, aturan, hak, dan sengketa."
+    },
+    "government-policy": {
+      "title": "Pemerintah & Kebijakan",
+      "description": "Pemerintah, kebijakan publik, dan dampaknya bagi bisnis."
+    },
+    "trade-operations": {
+      "title": "Perdagangan & Operasional",
+      "description": "Membuat, memindahkan, dan mengirim barang."
+    },
+    "meetings-communication": {
+      "title": "Rapat & Komunikasi",
+      "description": "Rapat, negosiasi, laporan, dan presentasi."
+    },
+    "planning-analysis": {
+      "title": "Perencanaan & Analisis",
+      "description": "Data, risiko, sasaran, dan keputusan."
+    }
+  }
+}

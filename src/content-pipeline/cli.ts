@@ -19,7 +19,8 @@ const USAGE = `pnpm content <stage> [options]
   check <task-id>  validate one task output without storing it
   ingest           validate finished task outputs (<id>.out.json) and store them
   report     rule issues, translation coverage, topic sizes        [--verbose]
-  load       write to DIRECT_URL (else DATABASE_URL)                [--publish] [--dry-run]
+  load       write to DIRECT_URL (else DATABASE_URL)                [--publish] [--dry-run] [--prune]
+             --prune deletes curated meanings no topic lists and nothing else references
 common: --collection <slug> (default essential-english)
 Locales are APP_LOCALES: a meaning missing any of them is not loaded.`;
 
@@ -37,6 +38,7 @@ async function main() {
       'fixes-only': { type: 'boolean', default: false },
       publish: { type: 'boolean', default: false },
       'dry-run': { type: 'boolean', default: false },
+      prune: { type: 'boolean', default: false },
       verbose: { type: 'boolean', default: false },
     },
   });
@@ -56,7 +58,7 @@ async function main() {
     case 'check': if (kind) return checkTask(spec(), kind); break;
     case 'ingest': return ingestTasks(spec());
     case 'report': return report(spec(), values.verbose);
-    case 'load': return load(spec(), { publish: values.publish, dryRun: values['dry-run'] });
+    case 'load': return load(spec(), { publish: values.publish, dryRun: values['dry-run'], prune: values.prune });
   }
   console.log(USAGE);
   process.exitCode = stage ? 1 : 0;

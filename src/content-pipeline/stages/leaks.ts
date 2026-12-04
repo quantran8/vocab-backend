@@ -6,7 +6,7 @@ export function terms(meaningText: string): string[] {
   return meaningText
     .toLowerCase()
     .replace(/[(（][^)）]*[)）]/g, ' ')
-    .split(/[,;/、，；]/)
+    .split(/[,;/、，；،]/)
     .map((t) => t.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
 }

@@ -283,3 +283,796 @@
 {"key":"take|noun","sourceHash":"49135635b786faaf","model":"claude-code","problems":[]}
 {"key":"take|verb","sourceHash":"53384e3b72a0c201","model":"claude-code","problems":[]}
 {"key":"from|preposition","sourceHash":"baa4d56b0efe192c","model":"claude-code","problems":[]}
+{"key":"and|conjunction","sourceHash":"a9c0bfe264647055","model":"claude-code","problems":[]}
+{"key":"of|preposition","sourceHash":"d4f18783410cdcf6","model":"claude-code","problems":[]}
+{"key":"to|preposition","sourceHash":"b06735df4553c125","model":"claude-code","problems":[]}
+{"key":"in|adverb","sourceHash":"0cf0c1ef6d7cc84b","model":"claude-code","problems":[]}
+{"key":"in|preposition","sourceHash":"ce984d3e2f60f52d","model":"claude-code","problems":[]}
+{"key":"it|noun","sourceHash":"99f8c107da65f0e5","model":"claude-code","problems":[]}
+{"key":"it|pronoun","sourceHash":"4dd869e0888265d7","model":"claude-code","problems":[]}
+{"key":"you|pronoun","sourceHash":"11ddc5726fe22d83","model":"claude-code","problems":[]}
+{"key":"he|pronoun","sourceHash":"949be26fbd37e14b","model":"claude-code","problems":[]}
+{"key":"for|conjunction","sourceHash":"e0fb90b60d22611f","model":"claude-code","problems":[]}
+{"key":"for|preposition","sourceHash":"35f84f0a5886a2cd","model":"claude-code","problems":[{"key":"for|preposition","gloss":null,"kind":"missing_core","note":"Add the destination sense 'going towards a place' (A2/B1): the train for London, She left for work at eight."}]}
+{"key":"they|pronoun","sourceHash":"a68904718988500e","model":"claude-code","problems":[]}
+{"key":"not|adverb","sourceHash":"be99f22a154e6af0","model":"claude-code","problems":[]}
+{"key":"that|adverb","sourceHash":"7c32f6cfee3fd5a5","model":"claude-code","problems":[]}
+{"key":"that|conjunction","sourceHash":"c5209b6100125552","model":"claude-code","problems":[]}
+{"key":"that|pronoun","sourceHash":"d55f8faab75163b4","model":"claude-code","problems":[]}
+{"key":"we|pronoun","sourceHash":"6db7f05541648a4a","model":"claude-code","problems":[]}
+{"key":"on|adverb","sourceHash":"7b43faf8fbe6ddda","model":"claude-code","problems":[]}
+{"key":"on|preposition","sourceHash":"7b3e8fcec40437e3","model":"claude-code","problems":[]}
+{"key":"with|preposition","sourceHash":"ca13056aa4e8a739","model":"claude-code","problems":[]}
+{"key":"this|pronoun","sourceHash":"ea6d48ee42929216","model":"claude-code","problems":[]}
+{"key":"i|pronoun","sourceHash":"5cf62f95f5fe0877","model":"claude-code","problems":[]}
+{"key":"as|conjunction","sourceHash":"38e8125bab61dfac","model":"claude-code","problems":[]}
+{"key":"as|preposition","sourceHash":"c0c773f744863586","model":"claude-code","problems":[]}
+{"key":"at|preposition","sourceHash":"05f64bcdf74cfe5c","model":"claude-code","problems":[]}
+{"key":"she|pronoun","sourceHash":"614042d36ce34cd1","model":"claude-code","problems":[]}
+{"key":"but|conjunction","sourceHash":"8a9720adb8b54970","model":"claude-code","problems":[]}
+{"key":"but|preposition","sourceHash":"fb6f5d8f03920179","model":"claude-code","problems":[]}
+{"key":"from|preposition","sourceHash":"0342116fe8dd2564","model":"claude-code","problems":[]}
+{"key":"by|preposition","sourceHash":"84eeb0e6a192d289","model":"claude-code","problems":[]}
+{"key":"will|noun","sourceHash":"74584fcaf4b34632","model":"claude-code","problems":[]}
+{"key":"or|conjunction","sourceHash":"587508add28ff947","model":"claude-code","problems":[]}
+{"key":"say|noun","sourceHash":"80154e0cd4d0e296","model":"claude-code","problems":[]}
+{"key":"say|verb","sourceHash":"0a347f007eea314d","model":"claude-code","problems":[]}
+{"key":"go|noun","sourceHash":"4d9bad2dbb664aed","model":"claude-code","problems":[]}
+{"key":"go|verb","sourceHash":"db09470f3f39c39b","model":"claude-code","problems":[{"key":"go|verb","gloss":"move to a place or leave","kind":"merged","note":"Split 'travel to a place' (go to school) from 'leave' (I must go now); many learner languages translate them differently (ir/irse, 行く/帰る)."}]}
+{"key":"so|adverb","sourceHash":"b8137954405a1f8b","model":"claude-code","problems":[]}
+{"key":"so|conjunction","sourceHash":"376c67a43a49d115","model":"claude-code","problems":[]}
+{"key":"all|adverb","sourceHash":"e3d7e8fb0a3febec","model":"claude-code","problems":[]}
+{"key":"all|pronoun","sourceHash":"76cf894631c6b190","model":"claude-code","problems":[]}
+{"key":"if|conjunction","sourceHash":"170eb2c845611a3a","model":"claude-code","problems":[]}
+{"key":"one|pronoun","sourceHash":"4c8918f0db8953db","model":"claude-code","problems":[]}
+{"key":"about|adverb","sourceHash":"99627e5d048f92fb","model":"claude-code","problems":[]}
+{"key":"about|preposition","sourceHash":"2a63f2e36f9ba826","model":"claude-code","problems":[]}
+{"key":"can|noun","sourceHash":"6d159e7a5f6ec219","model":"claude-code","problems":[]}
+{"key":"which|pronoun","sourceHash":"af87e0b4bf424899","model":"claude-code","problems":[]}
+{"key":"there|adverb","sourceHash":"5bbd8e931454c391","model":"claude-code","problems":[]}
+{"key":"know|verb","sourceHash":"40f653628c061420","model":"claude-code","problems":[]}
+{"key":"more|adverb","sourceHash":"7034759597a15dd0","model":"claude-code","problems":[]}
+{"key":"more|pronoun","sourceHash":"e55cc297ef040661","model":"claude-code","problems":[]}
+{"key":"get|verb","sourceHash":"01751efef187a12b","model":"claude-code","problems":[]}
+{"key":"who|pronoun","sourceHash":"7f0aad796720bc3c","model":"claude-code","problems":[]}
+{"key":"like|conjunction","sourceHash":"3c0d73cb77a3a1e6","model":"claude-code","problems":[]}
+{"key":"like|preposition","sourceHash":"849cf8b5785ab5e6","model":"claude-code","problems":[]}
+{"key":"like|verb","sourceHash":"d54e133fee22331b","model":"claude-code","problems":[{"key":"like|verb","gloss":"want","kind":"wrong_definition","note":"This sense exists only in the fixed phrase 'would like' (both examples use it); drop it here and teach 'would like' as a phrase entry."}]}
+{"key":"when|adverb","sourceHash":"9e878582585f18fe","model":"claude-code","problems":[]}
+{"key":"when|conjunction","sourceHash":"21419e50c4e7df35","model":"claude-code","problems":[]}
+{"key":"think|verb","sourceHash":"087eb561ca3072f1","model":"claude-code","problems":[]}
+{"key":"make|noun","sourceHash":"0621b6b5b27982c9","model":"claude-code","problems":[]}
+{"key":"make|verb","sourceHash":"4aa80dfff7361398","model":"claude-code","problems":[]}
+{"key":"time|noun","sourceHash":"2d579d8a7a3d8140","model":"claude-code","problems":[]}
+{"key":"time|verb","sourceHash":"cc2864134703c2e6","model":"claude-code","problems":[]}
+{"key":"see|verb","sourceHash":"960f1643db319731","model":"claude-code","problems":[]}
+{"key":"what|pronoun","sourceHash":"edbb67cc12d8f4ce","model":"claude-code","problems":[]}
+{"key":"up|adverb","sourceHash":"b642e3efb2781662","model":"claude-code","problems":[]}
+{"key":"up|preposition","sourceHash":"5d2bb27d7572c253","model":"claude-code","problems":[]}
+{"key":"some|pronoun","sourceHash":"41a5952714cfab05","model":"claude-code","problems":[]}
+{"key":"other|pronoun","sourceHash":"6e046c0b31000489","model":"claude-code","problems":[]}
+{"key":"out|adverb","sourceHash":"f2363e8102d536be","model":"claude-code","problems":[]}
+{"key":"good|adjective","sourceHash":"97a3e1cd6c02dd6e","model":"claude-code","problems":[]}
+{"key":"good|noun","sourceHash":"da1969280658dcf4","model":"claude-code","problems":[]}
+{"key":"people|noun","sourceHash":"13cb6bc8a5878972","model":"claude-code","problems":[]}
+{"key":"year|noun","sourceHash":"82944e30ed59b688","model":"claude-code","problems":[]}
+{"key":"take|noun","sourceHash":"6e6d056232d5abad","model":"claude-code","problems":[]}
+{"key":"take|verb","sourceHash":"cd9806332548bf30","model":"claude-code","problems":[]}
+{"key":"no|adverb","sourceHash":"95547ba4a546968f","model":"claude-code","problems":[{"key":"no|adverb","gloss":null,"kind":"missing_core","note":"The A1 determiner use 'not any' (There is no milk; I have no time) is not taught; add a pronoun entry for it, since the app teaches determiner uses there."}]}
+{"key":"well|adjective","sourceHash":"4d09aae77fcc75dd","model":"claude-code","problems":[]}
+{"key":"well|adverb","sourceHash":"b106275527135c2d","model":"claude-code","problems":[]}
+{"key":"because|conjunction","sourceHash":"64fe2e9914c95ce3","model":"claude-code","problems":[]}
+{"key":"very|adjective","sourceHash":"790aeeb8fbcd2e99","model":"claude-code","problems":[]}
+{"key":"very|adverb","sourceHash":"c46b19e7c1da8c15","model":"claude-code","problems":[]}
+{"key":"just|adverb","sourceHash":"ebcd007517c187f3","model":"claude-code","problems":[]}
+{"key":"come|verb","sourceHash":"b9b811fc0be6fac8","model":"claude-code","problems":[]}
+{"key":"work|noun","sourceHash":"13ab0e284fd69c8f","model":"claude-code","problems":[]}
+{"key":"work|verb","sourceHash":"b3933b1cbed77243","model":"claude-code","problems":[]}
+{"key":"use|noun","sourceHash":"e98ef270dec6082b","model":"claude-code","problems":[]}
+{"key":"use|verb","sourceHash":"3d475135459c8011","model":"claude-code","problems":[]}
+{"key":"than|conjunction","sourceHash":"1ee01628ba44d489","model":"claude-code","problems":[{"key":"than|conjunction","gloss":"comparing with a clause","kind":"duplicate","note":"Same core idea and translation as than|preposition 'compared with'; merge into one meaning and keep the clause example there."}]}
+{"key":"than|preposition","sourceHash":"e2ea5f60f098f581","model":"claude-code","problems":[]}
+{"key":"now|adverb","sourceHash":"6658fbf447a00cdb","model":"claude-code","problems":[]}
+{"key":"now|conjunction","sourceHash":"4452c46d95e70af6","model":"claude-code","problems":[]}
+{"key":"then|adverb","sourceHash":"701ef71dfe572965","model":"claude-code","problems":[]}
+{"key":"also|adverb","sourceHash":"51b41943edec1df5","model":"claude-code","problems":[]}
+{"key":"into|preposition","sourceHash":"a06e249eecf98b48","model":"claude-code","problems":[]}
+{"key":"only|adjective","sourceHash":"052dd7fccdbb8d9d","model":"claude-code","problems":[]}
+{"key":"only|adverb","sourceHash":"876ab8ef145a0b71","model":"claude-code","problems":[]}
+{"key":"look|noun","sourceHash":"c25810af0e244b39","model":"claude-code","problems":[]}
+{"key":"look|verb","sourceHash":"81448cc72a7dfdae","model":"claude-code","problems":[]}
+{"key":"want|noun","sourceHash":"58dfb7e6044c5980","model":"claude-code","problems":[]}
+{"key":"want|verb","sourceHash":"4137cfe3aae0fdc2","model":"claude-code","problems":[]}
+{"key":"give|verb","sourceHash":"0a7446f7c6925bdb","model":"claude-code","problems":[]}
+{"key":"first|adjective","sourceHash":"b7c07b6a7333e1ee","model":"claude-code","problems":[]}
+{"key":"first|adverb","sourceHash":"fd5dd0d64e17adc5","model":"claude-code","problems":[]}
+{"key":"new|adjective","sourceHash":"1e500fd0b32f37a7","model":"claude-code","problems":[{"key":"new|adjective","gloss":"different from before","kind":"duplicate","note":"A new job/house gets the same translation as 'recently made or bought' (mới, nuevo, 新しい); merge into that meaning."}]}
+{"key":"way|noun","sourceHash":"2f4c54e443e8f6f3","model":"claude-code","problems":[]}
+{"key":"find|verb","sourceHash":"40e1c59427b4f50e","model":"claude-code","problems":[{"key":"find|verb","gloss":"succeed in getting","kind":"duplicate","note":"Finding a job or hotel is the same 'find after looking' idea and translation as 'discover'; merge into that meaning."}]}
+{"key":"over|adverb","sourceHash":"2d33138412297b7d","model":"claude-code","problems":[{"key":"over|adverb","gloss":"more than that","kind":"duplicate","note":"'Eighteen and over' is the same idea and translation as over|preposition 'more than'; merge into that meaning."}]}
+{"key":"over|preposition","sourceHash":"79f1d620b055fe73","model":"claude-code","problems":[]}
+{"key":"any|pronoun","sourceHash":"8626f7c7871b11d4","model":"claude-code","problems":[]}
+{"key":"after|adverb","sourceHash":"cef94c49fb735257","model":"claude-code","problems":[]}
+{"key":"after|conjunction","sourceHash":"7b3b588705534cf5","model":"claude-code","problems":[{"key":"after|conjunction","gloss":"when something has finished","kind":"duplicate","note":"Same core idea and translation as after|preposition 'later than'; merge into one meaning."}]}
+{"key":"after|preposition","sourceHash":"35ee16ed1c5c35f0","model":"claude-code","problems":[]}
+{"key":"day|noun","sourceHash":"ebe6e44da5a60ceb","model":"claude-code","problems":[{"key":"day|noun","gloss":"hours of daylight","kind":"example_mismatch","note":"'I had a long, busy day at work' means the day as a whole, not daylight hours; replace with an example like 'Owls sleep during the day.'"}]}
+{"key":"where|adverb","sourceHash":"3bfbf7b5dc9727c1","model":"claude-code","problems":[]}
+{"key":"where|conjunction","sourceHash":"17f2f077a676be7c","model":"claude-code","problems":[{"key":"where|conjunction","gloss":"in the place that","kind":"duplicate","note":"Same idea and translation as where|adverb 'at which place' (nơi, donde); merge into one meaning."}]}
+{"key":"thing|noun","sourceHash":"613e2564f364f05c","model":"claude-code","problems":[]}
+{"key":"most|adverb","sourceHash":"75c6cffdaf18185e","model":"claude-code","problems":[]}
+{"key":"most|pronoun","sourceHash":"95d1fe73ef33a1a8","model":"claude-code","problems":[]}
+{"key":"need|noun","sourceHash":"fe22678e8aea1e52","model":"claude-code","problems":[]}
+{"key":"need|verb","sourceHash":"6c3c287eb108a311","model":"claude-code","problems":[]}
+{"key":"much|adverb","sourceHash":"be68f2245eb957dd","model":"claude-code","problems":[]}
+{"key":"much|pronoun","sourceHash":"81d1fbc36d22cab2","model":"claude-code","problems":[]}
+{"key":"right|adjective","sourceHash":"8fde2dbd99403761","model":"claude-code","problems":[]}
+{"key":"right|adverb","sourceHash":"4a67bb862cbd90e4","model":"claude-code","problems":[{"key":"right|adverb","gloss":"toward the side opposite left","kind":"duplicate","note":"Same idea and translation as right|adjective 'opposite of left' (phải, 右); merge into one direction meaning."}]}
+{"key":"right|noun","sourceHash":"169be196d8926d94","model":"claude-code","problems":[{"key":"right|noun","gloss":"side opposite the left","kind":"duplicate","note":"Same idea and translation as right|adjective 'opposite of left'; merge into one direction meaning."},{"key":"right|noun","gloss":"what is morally good","kind":"duplicate","note":"Same idea and translation as right|adjective 'morally acceptable'; merge into one meaning."}]}
+{"key":"how|adverb","sourceHash":"3f103a09dd1e0e59","model":"claude-code","problems":[]}
+{"key":"back|adjective","sourceHash":"0bd4b856ab93a796","model":"claude-code","problems":[{"key":"back|adjective","gloss":"at the rear","kind":"duplicate","note":"Same idea and translation as back|noun 'rear part' (phía sau); merge into one meaning."}]}
+{"key":"back|adverb","sourceHash":"42721e5c0ea42b74","model":"claude-code","problems":[]}
+{"key":"back|noun","sourceHash":"4a593e60ec5dd3d7","model":"claude-code","problems":[]}
+{"key":"back|verb","sourceHash":"4c467824b82a774b","model":"claude-code","problems":[]}
+{"key":"mean|adjective","sourceHash":"2c4a0b6ba8a96a9c","model":"claude-code","problems":[]}
+{"key":"mean|noun","sourceHash":"35a99f676f296456","model":"claude-code","problems":[]}
+{"key":"mean|verb","sourceHash":"e277fe7434fe1613","model":"claude-code","problems":[]}
+{"key":"even|adjective","sourceHash":"a83f0ec586267fae","model":"claude-code","problems":[]}
+{"key":"even|adverb","sourceHash":"ca520609800d1407","model":"claude-code","problems":[]}
+{"key":"may|noun","sourceHash":"3f2a393c2208fc08","model":"claude-code","problems":[]}
+{"key":"here|adverb","sourceHash":"0250815c3aaef550","model":"claude-code","problems":[]}
+{"key":"many|pronoun","sourceHash":"36565529469d20a9","model":"claude-code","problems":[]}
+{"key":"such|pronoun","sourceHash":"8d318e0056dda354","model":"claude-code","problems":[]}
+{"key":"last|adverb","sourceHash":"73291fbff7a4d21c","model":"claude-code","problems":[{"key":"last|adverb","gloss":"after all others","kind":"duplicate","note":"Same idea and translation as last|pronoun 'final' (cuối cùng); merge into one meaning."}]}
+{"key":"last|pronoun","sourceHash":"07b8fa94d5b3a682","model":"claude-code","problems":[]}
+{"key":"last|verb","sourceHash":"c750a5943e024ede","model":"claude-code","problems":[]}
+{"key":"child|noun","sourceHash":"fb2331441e517611","model":"claude-code","problems":[]}
+{"key":"tell|verb","sourceHash":"6a054564282d424b","model":"claude-code","problems":[]}
+{"key":"really|adverb","sourceHash":"9467a54a7673d5d4","model":"claude-code","problems":[]}
+{"key":"call|noun","sourceHash":"f7d687f87e3c970b","model":"claude-code","problems":[]}
+{"key":"call|verb","sourceHash":"a49200320f73ed4c","model":"claude-code","problems":[]}
+{"key":"before|adverb","sourceHash":"13541daa155dc30e","model":"claude-code","problems":[]}
+{"key":"before|conjunction","sourceHash":"8d09b224ea20b5b1","model":"claude-code","problems":[{"key":"before|conjunction","gloss":"earlier than when","kind":"duplicate","note":"Same core idea and translation as before|preposition 'earlier than'; merge into one meaning."}]}
+{"key":"before|preposition","sourceHash":"66d50c0b8b724ba0","model":"claude-code","problems":[]}
+{"key":"company|noun","sourceHash":"8045d6a030f99f54","model":"claude-code","problems":[]}
+{"key":"through|adverb","sourceHash":"7a7bcb7e64a35d4d","model":"claude-code","problems":[{"key":"through|adverb","gloss":"from one side to the other","kind":"duplicate","note":"Same idea and translation as through|preposition 'in one side and out' (qua); merge into one meaning."},{"key":"through|adverb","gloss":"from start to finish","kind":"merged","note":"Mixes 'until the end' (slept through, a duplicate of preposition 'during the whole of') with 'completely' (wet through); keep only 'completely' or drop the meaning."}]}
+{"key":"through|preposition","sourceHash":"e1fbcdc16676ff24","model":"claude-code","problems":[]}
+{"key":"down|adjective","sourceHash":"0d875fc7984375af","model":"claude-code","problems":[{"key":"down|adjective","gloss":"lower than before","kind":"duplicate","note":"Same idea and translation as down|adverb 'to a smaller amount' (giảm); merge into one meaning."}]}
+{"key":"down|adverb","sourceHash":"c96b9fd88930339d","model":"claude-code","problems":[]}
+{"key":"down|preposition","sourceHash":"4688fea529d15e42","model":"claude-code","problems":[{"key":"down|preposition","gloss":"from higher to lower","kind":"duplicate","note":"Same idea and translation as down|adverb 'to a lower place' (xuống); merge into one meaning."}]}
+{"key":"show|noun","sourceHash":"b7680be53852c4ab","model":"claude-code","problems":[]}
+{"key":"show|verb","sourceHash":"92d617a372418bba","model":"claude-code","problems":[]}
+{"key":"life|noun","sourceHash":"3418cf43c25b2e1f","model":"claude-code","problems":[]}
+{"key":"man|noun","sourceHash":"0eb5bfc30863a8a2","model":"claude-code","problems":[]}
+{"key":"change|noun","sourceHash":"bda7b8346063c537","model":"claude-code","problems":[]}
+{"key":"change|verb","sourceHash":"d293318bca5f91c2","model":"claude-code","problems":[]}
+{"key":"place|noun","sourceHash":"7198058084734777","model":"claude-code","problems":[]}
+{"key":"place|verb","sourceHash":"1dbbded68abbc298","model":"claude-code","problems":[]}
+{"key":"long|adjective","sourceHash":"20e6005af7491e19","model":"claude-code","problems":[]}
+{"key":"long|adverb","sourceHash":"d445eee1c1be33bd","model":"claude-code","problems":[{"key":"long|adverb","gloss":"for a great time","kind":"duplicate","note":"Same idea and translation as long|adjective 'lasting a great time' (lâu); merge into one meaning."}]}
+{"key":"between|preposition","sourceHash":"0171dcbeb0877fd4","model":"claude-code","problems":[]}
+{"key":"feel|noun","sourceHash":"7e553ec251e2eabe","model":"claude-code","problems":[]}
+{"key":"feel|verb","sourceHash":"47b6f5421d80bad2","model":"claude-code","problems":[]}
+{"key":"too|adverb","sourceHash":"a11d3a565e6c1e2a","model":"claude-code","problems":[]}
+{"key":"still|adjective","sourceHash":"496914df7eb0eb0e","model":"claude-code","problems":[]}
+{"key":"still|adverb","sourceHash":"d33d06882d608779","model":"claude-code","problems":[]}
+{"key":"problem|noun","sourceHash":"2d2355d05c95f0ab","model":"claude-code","problems":[]}
+{"key":"write|verb","sourceHash":"cdd2d52f865659a1","model":"claude-code","problems":[]}
+{"key":"same|adjective","sourceHash":"801d555a2fe0e40b","model":"claude-code","problems":[]}
+{"key":"same|adverb","sourceHash":"252e56e1cbc5a04f","model":"claude-code","problems":[{"key":"same|adverb","gloss":"in an identical way","kind":"duplicate","note":"Same idea and translation as same|adjective 'exactly alike'; merge into that meaning."},{"key":"same|adverb","gloss":"in an identical way","kind":"wrong_part_of_speech","note":"In 'These two words sound the same', the same follows a linking verb and is an adjective; use an action verb example or move it."}]}
+{"key":"same|pronoun","sourceHash":"5686799d3f85db79","model":"claude-code","problems":[]}
+{"key":"lot|adverb","sourceHash":"6a497191e98a7463","model":"claude-code","problems":[]}
+{"key":"lot|noun","sourceHash":"bc01f10d89678b5e","model":"claude-code","problems":[]}
+{"key":"lot|pronoun","sourceHash":"c4ff0587ab8c006f","model":"claude-code","problems":[]}
+{"key":"great|adjective","sourceHash":"9b60e336a78574a1","model":"claude-code","problems":[]}
+{"key":"try|noun","sourceHash":"0c4656ec8d56d3c9","model":"claude-code","problems":[]}
+{"key":"try|verb","sourceHash":"470370b9ee985fa6","model":"claude-code","problems":[]}
+{"key":"leave|noun","sourceHash":"78f1e86b278b9cf3","model":"claude-code","problems":[]}
+{"key":"leave|verb","sourceHash":"d694f567c66ba476","model":"claude-code","problems":[]}
+{"key":"number|noun","sourceHash":"cfa942425e50e14c","model":"claude-code","problems":[]}
+{"key":"both|adverb","sourceHash":"9016cf2e71e14034","model":"claude-code","problems":[]}
+{"key":"both|pronoun","sourceHash":"f78904061ac01272","model":"claude-code","problems":[]}
+{"key":"own|adjective","sourceHash":"51874899f08439b0","model":"claude-code","problems":[]}
+{"key":"own|pronoun","sourceHash":"c7dc8dcd7bbda17f","model":"claude-code","problems":[]}
+{"key":"own|verb","sourceHash":"40a39c1a9c50e928","model":"claude-code","problems":[]}
+{"key":"part|noun","sourceHash":"64aeb373609addca","model":"claude-code","problems":[]}
+{"key":"part|verb","sourceHash":"9ff4fe6ca83b2b79","model":"claude-code","problems":[]}
+{"key":"point|noun","sourceHash":"94bedcc3466bdd08","model":"claude-code","problems":[]}
+{"key":"point|verb","sourceHash":"dd9498dc10862a07","model":"claude-code","problems":[]}
+{"key":"little|adjective","sourceHash":"59c9829719fb5d10","model":"claude-code","problems":[]}
+{"key":"little|adverb","sourceHash":"4088a8b8a25ed8b0","model":"claude-code","problems":[{"key":"little|adverb","gloss":"not much","kind":"duplicate","note":"Same gloss and core idea as little|pronoun 'not much' (slept very little / very little money are both 'rất ít'); the two cards cannot be told apart. Keep one 'not much' meaning, in one entry only."}]}
+{"key":"little|pronoun","sourceHash":"23847387e3cbf66f","model":"claude-code","problems":[]}
+{"key":"help|noun","sourceHash":"095988fd56555764","model":"claude-code","problems":[]}
+{"key":"help|verb","sourceHash":"dc6e3b85d0889826","model":"claude-code","problems":[]}
+{"key":"ask|verb","sourceHash":"013db6ba3c4f2d98","model":"claude-code","problems":[]}
+{"key":"meet|verb","sourceHash":"e195f211ec5b5607","model":"claude-code","problems":[]}
+{"key":"start|noun","sourceHash":"280fbfd1b8d4b6f7","model":"claude-code","problems":[]}
+{"key":"start|verb","sourceHash":"824dd4acd85bd783","model":"claude-code","problems":[]}
+{"key":"talk|noun","sourceHash":"429ea58aa4dde578","model":"claude-code","problems":[]}
+{"key":"talk|verb","sourceHash":"1b3d7ac9679f9c26","model":"claude-code","problems":[]}
+{"key":"something|pronoun","sourceHash":"e7458b3b57817c18","model":"claude-code","problems":[]}
+{"key":"put|verb","sourceHash":"3d825ec9e663a95b","model":"claude-code","problems":[{"key":"put|verb","gloss":"write","kind":"example_mismatch","note":"'She put a note on the door' means placing a note there (the 'place' sense), not writing. Replace it with a writing example, e.g. 'Put your address on the back of the envelope.'"}]}
+{"key":"another|pronoun","sourceHash":"d91dc12e8c433243","model":"claude-code","problems":[]}
+{"key":"become|verb","sourceHash":"d815bae200553a20","model":"claude-code","problems":[]}
+{"key":"interest|noun","sourceHash":"5b0bcd035ee61a33","model":"claude-code","problems":[]}
+{"key":"interest|verb","sourceHash":"c355ded90d9916c6","model":"claude-code","problems":[]}
+{"key":"country|noun","sourceHash":"a0c60c72f035dafa","model":"claude-code","problems":[]}
+{"key":"old|adjective","sourceHash":"3ba830e1656a3ef5","model":"claude-code","problems":[]}
+{"key":"each|pronoun","sourceHash":"320f9a3e159d5aa4","model":"claude-code","problems":[]}
+{"key":"school|noun","sourceHash":"de40b73cdc999b4f","model":"claude-code","problems":[]}
+{"key":"late|adjective","sourceHash":"7591707a363ffe72","model":"claude-code","problems":[]}
+{"key":"late|adverb","sourceHash":"9b3ff31dd6bebf34","model":"claude-code","problems":[{"key":"late|adverb","gloss":"after the usual time","kind":"duplicate","note":"Same core idea and translation (muộn/trễ) as late|adjective 'after the expected time'. Keep this sense in one entry only."},{"key":"late|adverb","gloss":"near the end","kind":"duplicate","note":"Same gloss, idea and translation as late|adjective 'near the end' (work late / a late lunch). Keep it in one entry only."}]}
+{"key":"high|adjective","sourceHash":"5b545e3d53fd70f9","model":"claude-code","problems":[]}
+{"key":"high|adverb","sourceHash":"5887da1c7f3eb972","model":"claude-code","problems":[{"key":"high|adverb","gloss":"far up","kind":"duplicate","note":"Same core idea and translation (cao) as high|adjective 'tall or far up'. Keep the sense in one entry only."}]}
+{"key":"different|adjective","sourceHash":"692c520ce51117e7","model":"claude-code","problems":[]}
+{"key":"off|adjective","sourceHash":"538f081041d27f4a","model":"claude-code","problems":[]}
+{"key":"off|adverb","sourceHash":"6c7fdad2616479a5","model":"claude-code","problems":[]}
+{"key":"off|preposition","sourceHash":"a6f529bfda429c59","model":"claude-code","problems":[]}
+{"key":"next|adverb","sourceHash":"3bf625e244cc6643","model":"claude-code","problems":[{"key":"next|adverb","gloss":"after that","kind":"duplicate","note":"Same core idea and translation (tiếp theo / 次) as next|pronoun 'following'. Keep it in one entry only."}]}
+{"key":"next|pronoun","sourceHash":"bc44037076631cbc","model":"claude-code","problems":[]}
+{"key":"end|noun","sourceHash":"71465963781b3a3c","model":"claude-code","problems":[]}
+{"key":"end|verb","sourceHash":"1719bfd53164e9a9","model":"claude-code","problems":[]}
+{"key":"live|adjective","sourceHash":"f26a1fc22103f0dc","model":"claude-code","problems":[{"key":"live|adjective","gloss":"happening now","kind":"merged","note":"Definition covers broadcast at the time it happens (live on TV = trực tiếp), but 'live music' means performed in front of an audience, not recorded (nhạc sống). Keep the broadcast sense and replace the 'live music' example, e.g. 'The news is live from London.'"}]}
+{"key":"live|verb","sourceHash":"000ba5b34bd48400","model":"claude-code","problems":[]}
+{"key":"why|adverb","sourceHash":"c54981a3332e1188","model":"claude-code","problems":[]}
+{"key":"while|conjunction","sourceHash":"cca7b190ef8536a2","model":"claude-code","problems":[]}
+{"key":"while|noun","sourceHash":"261d0a436647159c","model":"claude-code","problems":[]}
+{"key":"world|noun","sourceHash":"65bdf5c0c2df034f","model":"claude-code","problems":[]}
+{"key":"week|noun","sourceHash":"7a344b517e45ec1e","model":"claude-code","problems":[]}
+{"key":"play|noun","sourceHash":"6ed725df07385dd1","model":"claude-code","problems":[]}
+{"key":"play|verb","sourceHash":"d9232e6c276f43b7","model":"claude-code","problems":[]}
+{"key":"home|adverb","sourceHash":"0fe0790655dc45b3","model":"claude-code","problems":[]}
+{"key":"home|noun","sourceHash":"a7318aedafb377bb","model":"claude-code","problems":[{"key":"home|noun","gloss":"natural place of","kind":"merged","note":"Mixes where an animal or plant lives ('home to many rare birds') with where something started ('the home of jazz'), which translate differently. Limit it to the habitat sense and replace the jazz example."}]}
+{"key":"never|adverb","sourceHash":"ba7b461adb175c93","model":"claude-code","problems":[]}
+{"key":"include|verb","sourceHash":"cad503bf0ecea392","model":"claude-code","problems":[]}
+{"key":"course|noun","sourceHash":"0431a6edaacf5e0c","model":"claude-code","problems":[]}
+{"key":"house|noun","sourceHash":"e44d411cf725b696","model":"claude-code","problems":[]}
+{"key":"report|noun","sourceHash":"ac8c75962f76b086","model":"claude-code","problems":[]}
+{"key":"report|verb","sourceHash":"7d06e4520e181e92","model":"claude-code","problems":[]}
+{"key":"group|noun","sourceHash":"35892ed733db2cb1","model":"claude-code","problems":[]}
+{"key":"group|verb","sourceHash":"30a967fd0b4d8081","model":"claude-code","problems":[]}
+{"key":"case|noun","sourceHash":"44b17f59979adad8","model":"claude-code","problems":[]}
+{"key":"woman|noun","sourceHash":"e8c573aaad1cff44","model":"claude-code","problems":[]}
+{"key":"around|adverb","sourceHash":"a7a4f637ce0e64b0","model":"claude-code","problems":[{"key":"around|adverb","gloss":"here and there","kind":"wrong_part_of_speech","note":"'walking around the old town' has an object, so 'around' is a preposition there. Use an example without an object, e.g. 'We just walked around for an hour.'"},{"key":"around|adverb","gloss":"here and there","kind":"duplicate","note":"Same idea and translation (khắp, loanh quanh) as around|preposition 'in many parts of'. Keep the sense in one entry only."},{"key":"around|adverb","gloss":"in a circle","kind":"merged","note":"Mixes 'on all sides' (a crowd gathered around = xung quanh, already the preposition's 'on all sides of') with circular movement (spun around = quay tròn). Limit it to moving in a circle and replace the crowd example."}]}
+{"key":"around|preposition","sourceHash":"b039efadde5dc5d7","model":"claude-code","problems":[]}
+{"key":"book|noun","sourceHash":"983a80e58757c3af","model":"claude-code","problems":[]}
+{"key":"book|verb","sourceHash":"2cb51fbdde8aa423","model":"claude-code","problems":[]}
+{"key":"family|noun","sourceHash":"c11a11abb8da627a","model":"claude-code","problems":[]}
+{"key":"seem|verb","sourceHash":"4cfbbd79f882d6e2","model":"claude-code","problems":[]}
+{"key":"let|verb","sourceHash":"23c52274ad816a82","model":"claude-code","problems":[]}
+{"key":"again|adverb","sourceHash":"2ebc43c98414a80d","model":"claude-code","problems":[]}
+{"key":"kind|adjective","sourceHash":"baabf92bccc8c1ae","model":"claude-code","problems":[]}
+{"key":"kind|noun","sourceHash":"9deb35b32c88ba36","model":"claude-code","problems":[]}
+{"key":"keep|verb","sourceHash":"46af765b019e9327","model":"claude-code","problems":[]}
+{"key":"hear|verb","sourceHash":"056bf6dcbecd7a4b","model":"claude-code","problems":[]}
+{"key":"system|noun","sourceHash":"4108060c8b24e792","model":"claude-code","problems":[]}
+{"key":"question|noun","sourceHash":"5a865abb72bde78b","model":"claude-code","problems":[]}
+{"key":"question|verb","sourceHash":"4c9e329364994de4","model":"claude-code","problems":[]}
+{"key":"during|preposition","sourceHash":"55d205a467916d11","model":"claude-code","problems":[{"key":"during|preposition","gloss":"at one point in","kind":"duplicate","note":"Translated the same as 'all through a period' (trong, durante); as two cards they cannot be told apart. Merge into one meaning 'in or throughout a period of time'."}]}
+{"key":"always|adverb","sourceHash":"fe755683529acb08","model":"claude-code","problems":[]}
+{"key":"big|adjective","sourceHash":"427fab54c257aea0","model":"claude-code","problems":[]}
+{"key":"set|noun","sourceHash":"8f8dcb528ca4e65c","model":"claude-code","problems":[]}
+{"key":"set|verb","sourceHash":"35463a0db9003088","model":"claude-code","problems":[]}
+{"key":"small|adjective","sourceHash":"30ba1c3fafef0373","model":"claude-code","problems":[]}
+{"key":"study|noun","sourceHash":"75f2032f801f47ec","model":"claude-code","problems":[]}
+{"key":"study|verb","sourceHash":"0ecf3d1dc88f3f27","model":"claude-code","problems":[]}
+{"key":"follow|verb","sourceHash":"23fc5dc700eb66bb","model":"claude-code","problems":[]}
+{"key":"begin|verb","sourceHash":"2f2df6539030f914","model":"claude-code","problems":[]}
+{"key":"important|adjective","sourceHash":"5ab7cc368186c35d","model":"claude-code","problems":[]}
+{"key":"since|adverb","sourceHash":"2f8a376d0f394721","model":"claude-code","problems":[]}
+{"key":"since|conjunction","sourceHash":"e46e382fd1e22043","model":"claude-code","problems":[{"key":"since|conjunction","gloss":"from the time when","kind":"duplicate","note":"Same idea and translation (từ khi) as since|preposition 'from a past time'; only the following clause differs. Keep the sense in one entry only."}]}
+{"key":"since|preposition","sourceHash":"9d740b3aca0a9bf5","model":"claude-code","problems":[]}
+{"key":"run|noun","sourceHash":"051064c43a182895","model":"claude-code","problems":[]}
+{"key":"run|verb","sourceHash":"5c9a2fe05cc89053","model":"claude-code","problems":[]}
+{"key":"under|preposition","sourceHash":"3872a4bc379aa1e4","model":"claude-code","problems":[]}
+{"key":"turn|noun","sourceHash":"49b0c66712401fb1","model":"claude-code","problems":[]}
+{"key":"turn|verb","sourceHash":"15ebaadc789ffc5e","model":"claude-code","problems":[]}
+{"key":"few|pronoun","sourceHash":"f9aaff72e0fa4422","model":"claude-code","problems":[]}
+{"key":"bring|verb","sourceHash":"e443c3f42e89f76c","model":"claude-code","problems":[]}
+{"key":"early|adjective","sourceHash":"3fd96c10b768e77c","model":"claude-code","problems":[]}
+{"key":"early|adverb","sourceHash":"f22fa617558924ab","model":"claude-code","problems":[]}
+{"key":"hand|noun","sourceHash":"5e32c9eb481ebec0","model":"claude-code","problems":[]}
+{"key":"hand|verb","sourceHash":"bcbc974fbce48d50","model":"claude-code","problems":[]}
+{"key":"state|adjective","sourceHash":"083f5bf475534733","model":"claude-code","problems":[]}
+{"key":"state|noun","sourceHash":"92b54dbe416d71e1","model":"claude-code","problems":[]}
+{"key":"state|verb","sourceHash":"04d08b490eaf8db4","model":"claude-code","problems":[]}
+{"key":"move|noun","sourceHash":"c35bc48c85a20846","model":"claude-code","problems":[]}
+{"key":"move|verb","sourceHash":"91dd81fd58c188e4","model":"claude-code","problems":[{"key":"move|verb","gloss":null,"kind":"missing_core","note":"Add B1 'change the time of an event' (We moved the meeting to Friday); learners translate it differently from moving an object."}]}
+{"key":"money|noun","sourceHash":"9e192f510a93baa1","model":"claude-code","problems":[]}
+{"key":"fact|noun","sourceHash":"6536cdd277b04af0","model":"claude-code","problems":[]}
+{"key":"however|adverb","sourceHash":"a6498f573f84feae","model":"claude-code","problems":[]}
+{"key":"area|noun","sourceHash":"37330a1eb813d09c","model":"claude-code","problems":[]}
+{"key":"provide|verb","sourceHash":"744bfbb4c87fbac3","model":"claude-code","problems":[]}
+{"key":"name|noun","sourceHash":"ff36139416ea45f0","model":"claude-code","problems":[]}
+{"key":"name|verb","sourceHash":"b0d4019773d7bf37","model":"claude-code","problems":[]}
+{"key":"read|verb","sourceHash":"8f30678df1a9b246","model":"claude-code","problems":[]}
+{"key":"friend|noun","sourceHash":"21ba6bab9da9ed75","model":"claude-code","problems":[]}
+{"key":"month|noun","sourceHash":"7d1cc8495f899204","model":"claude-code","problems":[{"key":"month|noun","gloss":"about thirty days","kind":"duplicate","note":"Same core idea and translation as 'part of the year'; merge into one meaning with examples of both uses."}]}
+{"key":"large|adjective","sourceHash":"699224330ade40b9","model":"claude-code","problems":[{"key":"large|adjective","gloss":"important or serious","kind":"duplicate","note":"'a large part/factor' is still 'big in amount or degree' and gets the same translation as 'big'; merge into the first meaning or drop."}]}
+{"key":"business|noun","sourceHash":"4694c8e4f175c326","model":"claude-code","problems":[]}
+{"key":"without|preposition","sourceHash":"3a159448aff734ed","model":"claude-code","problems":[]}
+{"key":"information|noun","sourceHash":"8f6cbf348b746dc8","model":"claude-code","problems":[]}
+{"key":"open|adjective","sourceHash":"3f5bff23132569a2","model":"claude-code","problems":[]}
+{"key":"open|verb","sourceHash":"839a5073fd83193b","model":"claude-code","problems":[{"key":"open|verb","gloss":"start a computer file","kind":"duplicate","note":"Opening a file or program is the same core idea and translation as 'make not closed'; merge it there as an example."}]}
+{"key":"order|noun","sourceHash":"7e20a9bbaa1a3a94","model":"claude-code","problems":[{"key":"order|noun","gloss":"request to buy goods","kind":"duplicate","note":"Same core idea as 'request for food' (asking to buy something), and the verb already treats food and goods as one meaning; merge the two noun meanings."}]}
+{"key":"order|verb","sourceHash":"74426ff1d56b2095","model":"claude-code","problems":[]}
+{"key":"government|noun","sourceHash":"c680825dc2e9bdbe","model":"claude-code","problems":[]}
+{"key":"word|noun","sourceHash":"7ab17ccca3fb21fa","model":"claude-code","problems":[]}
+{"key":"issue|noun","sourceHash":"cdf0c69567f91410","model":"claude-code","problems":[]}
+{"key":"issue|verb","sourceHash":"b55d7c071cd9f703","model":"claude-code","problems":[]}
+{"key":"market|noun","sourceHash":"33d832b27fae85a0","model":"claude-code","problems":[]}
+{"key":"market|verb","sourceHash":"d4a5d289ccc794fa","model":"claude-code","problems":[]}
+{"key":"pay|noun","sourceHash":"e2a6800ff9aad34b","model":"claude-code","problems":[]}
+{"key":"pay|verb","sourceHash":"6e8097a324cf85ce","model":"claude-code","problems":[{"key":"pay|verb","gloss":"give wages","kind":"duplicate","note":"'give money' already covers paying for work done; merge 'give wages' into it (keep 'My new job pays well' as an example)."}]}
+{"key":"build|verb","sourceHash":"14dcba6d46a747ff","model":"claude-code","problems":[]}
+{"key":"hold|noun","sourceHash":"3fe9f83a557da659","model":"claude-code","problems":[{"key":"hold|noun","gloss":"waiting on the phone","kind":"merged","note":"Covers two ideas (waiting on a phone line vs a plan being paused); both only occur in the fixed phrase 'on hold', so teach it as a phrase entry and drop or split this meaning."}]}
+{"key":"hold|verb","sourceHash":"e65df4b1d3d5f8e4","model":"claude-code","problems":[]}
+{"key":"service|noun","sourceHash":"15ce051f43a97492","model":"claude-code","problems":[]}
+{"key":"service|verb","sourceHash":"677bdf3efdcfcfce","model":"claude-code","problems":[]}
+{"key":"against|preposition","sourceHash":"b0f8af991d4730a2","model":"claude-code","problems":[]}
+{"key":"believe|verb","sourceHash":"c14acd274c0318eb","model":"claude-code","problems":[]}
+{"key":"second|adjective","sourceHash":"01d1713b2e94d58b","model":"claude-code","problems":[]}
+{"key":"second|adverb","sourceHash":"890e6623062d1b4d","model":"claude-code","problems":[]}
+{"key":"second|noun","sourceHash":"2170a013a977f17f","model":"claude-code","problems":[]}
+{"key":"second|pronoun","sourceHash":"eb5daf1a907bc58f","model":"claude-code","problems":[]}
+{"key":"though|adverb","sourceHash":"42c7d23a56a6b83c","model":"claude-code","problems":[]}
+{"key":"though|conjunction","sourceHash":"9c383f4dd8a3a97d","model":"claude-code","problems":[]}
+{"key":"yes|adverb","sourceHash":"3513eed601f69b2e","model":"claude-code","problems":[]}
+{"key":"love|noun","sourceHash":"4823b99a9cdf3832","model":"claude-code","problems":[]}
+{"key":"love|verb","sourceHash":"4c61056482205d03","model":"claude-code","problems":[]}
+{"key":"increase|noun","sourceHash":"3f5779b6863d24ba","model":"claude-code","problems":[]}
+{"key":"increase|verb","sourceHash":"398a830d6381f609","model":"claude-code","problems":[]}
+{"key":"job|noun","sourceHash":"183c7cc7d5974600","model":"claude-code","problems":[]}
+{"key":"plan|noun","sourceHash":"f13abba41bd6667a","model":"claude-code","problems":[]}
+{"key":"plan|verb","sourceHash":"2732dc118e6f5e06","model":"claude-code","problems":[]}
+{"key":"result|noun","sourceHash":"5f442083975e4973","model":"claude-code","problems":[]}
+{"key":"result|verb","sourceHash":"743295e599a32bc7","model":"claude-code","problems":[]}
+{"key":"away|adverb","sourceHash":"68a8c28958b0ec19","model":"claude-code","problems":[]}
+{"key":"example|noun","sourceHash":"23a44c6b71858db9","model":"claude-code","problems":[]}
+{"key":"happen|verb","sourceHash":"4956d8b476a85505","model":"claude-code","problems":[]}
+{"key":"offer|noun","sourceHash":"20df4d833b1e720e","model":"claude-code","problems":[]}
+{"key":"offer|verb","sourceHash":"455b2e7e921c6ad7","model":"claude-code","problems":[]}
+{"key":"young|adjective","sourceHash":"3ab783bd895c36bc","model":"claude-code","problems":[]}
+{"key":"close|adjective","sourceHash":"2485ebf21a4ff16a","model":"claude-code","problems":[]}
+{"key":"close|verb","sourceHash":"106837697bea37ac","model":"claude-code","problems":[{"key":"close|verb","gloss":"shut a computer window","kind":"duplicate","note":"Closing a program or window is the same core idea and translation as 'shut'; merge it there as an example."}]}
+{"key":"program|noun","sourceHash":"10233e226888bd99","model":"claude-code","problems":[]}
+{"key":"program|verb","sourceHash":"2118b541e64d861c","model":"claude-code","problems":[]}
+{"key":"lead|adjective","sourceHash":"909029ad1cc43157","model":"claude-code","problems":[]}
+{"key":"lead|noun","sourceHash":"c1275136c9dc3492","model":"claude-code","problems":[{"key":"lead|noun","gloss":"main part in a show","kind":"duplicate","note":"Same idea and translation as the adjective 'main' (lead role = the lead); keep one, e.g. drop the noun meaning or move 'the lead in a play' into the adjective's examples."}]}
+{"key":"lead|verb","sourceHash":"5456de85dc743de6","model":"claude-code","problems":[]}
+{"key":"buy|verb","sourceHash":"a67ceeabf7011b3e","model":"claude-code","problems":[]}
+{"key":"understand|verb","sourceHash":"51085a289dce74c4","model":"claude-code","problems":[]}
+{"key":"thank|verb","sourceHash":"9a8c598aaad72485","model":"claude-code","problems":[]}
+{"key":"far|adjective","sourceHash":"e31cb91bafe769b9","model":"claude-code","problems":[]}
+{"key":"far|adverb","sourceHash":"277859c7bbee0e59","model":"claude-code","problems":[]}
+{"key":"today|adverb","sourceHash":"b0bd0c9b3a004b4a","model":"claude-code","problems":[]}
+{"key":"today|noun","sourceHash":"d04a15f041108c75","model":"claude-code","problems":[{"key":"today|noun","gloss":"this day","kind":"duplicate","note":"Same idea and translation as today|adverb 'on this day' (hôm nay / hoy); keep one meaning, e.g. drop it from the noun entry or skip the noun."},{"key":"today|noun","gloss":"the present age","kind":"duplicate","note":"Same idea and translation as today|adverb 'nowadays' (ngày nay); keep only one of the two."}]}
+{"key":"hour|noun","sourceHash":"e17caa2f620eebea","model":"claude-code","problems":[]}
+{"key":"student|noun","sourceHash":"d398b87de06c0dde","model":"claude-code","problems":[]}
+{"key":"face|noun","sourceHash":"a0fa7e8715752bb1","model":"claude-code","problems":[]}
+{"key":"face|verb","sourceHash":"6685711bf7430ab5","model":"claude-code","problems":[]}
+{"key":"hope|noun","sourceHash":"5679f94a950547af","model":"claude-code","problems":[{"key":"hope|noun","gloss":"chance","kind":"duplicate","note":"'no hope of finishing' / 'any hope that the weather will get better' translates the same as 'wish for the future' (hy vọng / esperanza); merge into one meaning."}]}
+{"key":"hope|verb","sourceHash":"b6056911e0055395","model":"claude-code","problems":[]}
+{"key":"idea|noun","sourceHash":"b0d54808e9f62348","model":"claude-code","problems":[]}
+{"key":"cost|noun","sourceHash":"994a64778f264088","model":"claude-code","problems":[]}
+{"key":"cost|verb","sourceHash":"bc7f3f345d2dda3f","model":"claude-code","problems":[]}
+{"key":"less|adverb","sourceHash":"8190c867b2b0f4f8","model":"claude-code","problems":[{"key":"less|adverb","gloss":"not as much","kind":"duplicate","note":"Same idea and translation as less|pronoun 'a smaller amount' (ít hơn / menos); keep one meaning across the two entries."}]}
+{"key":"less|pronoun","sourceHash":"6056c150b62746e5","model":"claude-code","problems":[]}
+{"key":"room|noun","sourceHash":"d7cc04065288c3e7","model":"claude-code","problems":[]}
+{"key":"room|verb","sourceHash":"681b7d85112972e4","model":"claude-code","problems":[]}
+{"key":"until|conjunction","sourceHash":"728306870666a128","model":"claude-code","problems":[{"key":"until|conjunction","gloss":"up to the time when","kind":"duplicate","note":"Same idea and translation as until|preposition 'up to a time' (cho đến / hasta); keep one meaning across the two entries."}]}
+{"key":"until|preposition","sourceHash":"67ae9821d54675d4","model":"claude-code","problems":[]}
+{"key":"reason|noun","sourceHash":"37005529452bb20c","model":"claude-code","problems":[]}
+{"key":"form|noun","sourceHash":"fa5f19ca2fb934d4","model":"claude-code","problems":[]}
+{"key":"form|verb","sourceHash":"c8181ac4f119ab8f","model":"claude-code","problems":[]}
+{"key":"spend|verb","sourceHash":"fea269a50ed303ed","model":"claude-code","problems":[]}
+{"key":"head|noun","sourceHash":"b81aef080bb727f8","model":"claude-code","problems":[]}
+{"key":"head|verb","sourceHash":"06416a4dc40f7a54","model":"claude-code","problems":[]}
+{"key":"car|noun","sourceHash":"e2593e50ea59a652","model":"claude-code","problems":[]}
+{"key":"learn|verb","sourceHash":"fc9e90d253890bc7","model":"claude-code","problems":[]}
+{"key":"level|adjective","sourceHash":"5eb9fdd3c65fa8a5","model":"claude-code","problems":[]}
+{"key":"level|noun","sourceHash":"b97ef84db8902b7e","model":"claude-code","problems":[]}
+{"key":"level|verb","sourceHash":"c6cf645259409a31","model":"claude-code","problems":[]}
+{"key":"person|noun","sourceHash":"95294c213e7d03fe","model":"claude-code","problems":[]}
+{"key":"experience|noun","sourceHash":"1e757ea19da54328","model":"claude-code","problems":[]}
+{"key":"experience|verb","sourceHash":"e2a77827980c03c3","model":"claude-code","problems":[]}
+{"key":"once|adverb","sourceHash":"4c85080b98689ccd","model":"claude-code","problems":[]}
+{"key":"once|conjunction","sourceHash":"6fc60cb621196628","model":"claude-code","problems":[]}
+{"key":"member|noun","sourceHash":"78cb2dad633760ce","model":"claude-code","problems":[]}
+{"key":"enough|adverb","sourceHash":"aaf27cdfaf1c4e2d","model":"claude-code","problems":[{"key":"enough|adverb","gloss":"to the necessary degree","kind":"duplicate","note":"Same idea and translation as enough|pronoun 'as much as needed' (đủ / suficiente); keep one meaning across the two entries."}]}
+{"key":"enough|pronoun","sourceHash":"4de8974e94c67000","model":"claude-code","problems":[]}
+{"key":"bad|adjective","sourceHash":"0ef7e670ca9e1ad9","model":"claude-code","problems":[]}
+{"key":"city|noun","sourceHash":"5b5ac612512291c9","model":"claude-code","problems":[]}
+{"key":"night|noun","sourceHash":"a20cae1eda78ee3e","model":"claude-code","problems":[]}
+{"key":"able|adjective","sourceHash":"d352afd4fb113b0c","model":"claude-code","problems":[]}
+{"key":"support|noun","sourceHash":"cdd44aab566eacfd","model":"claude-code","problems":[]}
+{"key":"support|verb","sourceHash":"8e1dfbdd7fe5c772","model":"claude-code","problems":[]}
+{"key":"whether|conjunction","sourceHash":"a358ef7619d3a1ba","model":"claude-code","problems":[]}
+{"key":"line|noun","sourceHash":"26960328ce12d0aa","model":"claude-code","problems":[]}
+{"key":"line|verb","sourceHash":"1734f34443834f7d","model":"claude-code","problems":[]}
+{"key":"present|adjective","sourceHash":"b5b2fe12d05a3205","model":"claude-code","problems":[]}
+{"key":"present|noun","sourceHash":"c7a84bfe356b4efe","model":"claude-code","problems":[]}
+{"key":"present|verb","sourceHash":"f6e4339cce41e6f6","model":"claude-code","problems":[]}
+{"key":"side|noun","sourceHash":"921dce6a8109f9c6","model":"claude-code","problems":[]}
+{"key":"quite|adverb","sourceHash":"72b98bb904303cd0","model":"claude-code","problems":[]}
+{"key":"although|conjunction","sourceHash":"335f93025c5e9721","model":"claude-code","problems":[]}
+{"key":"sure|adjective","sourceHash":"18f9ff0f913da301","model":"claude-code","problems":[]}
+{"key":"sure|adverb","sourceHash":"b02690243d112ccb","model":"claude-code","problems":[]}
+{"key":"term|noun","sourceHash":"bef779ac81f0b337","model":"claude-code","problems":[]}
+{"key":"least|adverb","sourceHash":"86bb5b8a24c3d894","model":"claude-code","problems":[{"key":"least|adverb","gloss":"to the smallest degree","kind":"duplicate","note":"Same idea and translation as least|pronoun 'the smallest amount' (ít nhất / menos); keep one meaning across the two entries."}]}
+{"key":"least|pronoun","sourceHash":"dd956a31f6ff79d5","model":"claude-code","problems":[]}
+{"key":"age|noun","sourceHash":"f8ce5c5d20384bae","model":"claude-code","problems":[]}
+{"key":"low|adjective","sourceHash":"c1188075f2549200","model":"claude-code","problems":[]}
+{"key":"low|adverb","sourceHash":"58085e566e5aa992","model":"claude-code","problems":[]}
+{"key":"speak|verb","sourceHash":"d0e91eb333a6dd7b","model":"claude-code","problems":[]}
+{"key":"within|preposition","sourceHash":"6445accff2056eb8","model":"claude-code","problems":[]}
+{"key":"process|noun","sourceHash":"d9d1ed0fc50b49e2","model":"claude-code","problems":[]}
+{"key":"process|verb","sourceHash":"1fb6f141493812da","model":"claude-code","problems":[]}
+{"key":"public|adjective","sourceHash":"31fc50b8e79b3ae8","model":"claude-code","problems":[]}
+{"key":"public|noun","sourceHash":"d45b57068fb23ab2","model":"claude-code","problems":[]}
+{"key":"often|adverb","sourceHash":"233574ebc1ad1e97","model":"claude-code","problems":[]}
+{"key":"train|noun","sourceHash":"ccd3ee1b536a9d4b","model":"claude-code","problems":[]}
+{"key":"train|verb","sourceHash":"049c302f5af807a4","model":"claude-code","problems":[]}
+{"key":"possible|adjective","sourceHash":"008638981e94e38c","model":"claude-code","problems":[]}
+{"key":"actually|adverb","sourceHash":"f6996e5ca0a9fbac","model":"claude-code","problems":[]}
+{"key":"rather|adverb","sourceHash":"7bd37802b74f4e35","model":"claude-code","problems":[]}
+{"key":"view|noun","sourceHash":"78944417387eba46","model":"claude-code","problems":[]}
+{"key":"view|verb","sourceHash":"9ae18460253143a8","model":"claude-code","problems":[]}
+{"key":"together|adverb","sourceHash":"d430fdc66bc931d0","model":"claude-code","problems":[]}
+{"key":"consider|verb","sourceHash":"7bf3c389e3c1e2f0","model":"claude-code","problems":[]}
+{"key":"price|noun","sourceHash":"42cb477c3fdd26d8","model":"claude-code","problems":[]}
+{"key":"price|verb","sourceHash":"c150b14489f6840d","model":"claude-code","problems":[]}
+{"key":"parent|noun","sourceHash":"c9a323deaba45afa","model":"claude-code","problems":[]}
+{"key":"hard|adjective","sourceHash":"c3e4e0b8cf287fd1","model":"claude-code","problems":[{"key":"hard|adjective","gloss":"needing much effort","kind":"example_mismatch","note":"'a hard worker' means a person who puts in a lot of effort (chăm chỉ), not a task needing effort; replace with e.g. 'The climb to the top was long and hard.'"}]}
+{"key":"hard|adverb","sourceHash":"e055e813dc269add","model":"claude-code","problems":[]}
+{"key":"party|noun","sourceHash":"c65baf5b54f827ee","model":"claude-code","problems":[]}
+{"key":"local|adjective","sourceHash":"0415f23b351722a3","model":"claude-code","problems":[]}
+{"key":"control|noun","sourceHash":"e34613be38233022","model":"claude-code","problems":[]}
+{"key":"control|verb","sourceHash":"03d73a5f735bec90","model":"claude-code","problems":[]}
+{"key":"already|adverb","sourceHash":"aee89ad4804b8fa0","model":"claude-code","problems":[]}
+{"key":"concern|noun","sourceHash":"9f564ee6b4d242e1","model":"claude-code","problems":[]}
+{"key":"concern|verb","sourceHash":"5f6b899e9cafaf66","model":"claude-code","problems":[]}
+{"key":"product|noun","sourceHash":"657cd027d1941b71","model":"claude-code","problems":[]}
+{"key":"lose|verb","sourceHash":"55ebf06d0e66ba98","model":"claude-code","problems":[{"key":"lose|verb","gloss":"stop having","kind":"example_mismatch","note":"'lose five kilos' is the 'have less weight' use (giảm cân), not 'no longer have'; replace with e.g. 'She lost her voice after the concert.'"}]}
+{"key":"story|noun","sourceHash":"cbb8c4b477e60adf","model":"claude-code","problems":[]}
+{"key":"almost|adverb","sourceHash":"5e01daa783145db7","model":"claude-code","problems":[]}
+{"key":"continue|verb","sourceHash":"fc0cacda35a29a12","model":"claude-code","problems":[]}
+{"key":"stand|noun","sourceHash":"cfc76cdd9999f2d4","model":"claude-code","problems":[]}
+{"key":"stand|verb","sourceHash":"64dcb0085e273062","model":"claude-code","problems":[]}
+{"key":"whole|adjective","sourceHash":"86f4630607ffcafd","model":"claude-code","problems":[]}
+{"key":"whole|noun","sourceHash":"b4269a1664031712","model":"claude-code","problems":[{"key":"whole|noun","gloss":"complete thing","kind":"merged","note":"Mixes 'the whole of X' (all of, same as the adjective 'whole') with 'a complete unit' (two halves make a whole); keep only the 'complete unit' idea with two matching examples."}]}
+{"key":"yet|adverb","sourceHash":"04ac17531712a0c3","model":"claude-code","problems":[{"key":"yet|adverb","gloss":"even more, again","kind":"example_mismatch","note":"'The train is late again, for yet another day' is unnatural; use e.g. 'The train was late yet again this morning.'"}]}
+{"key":"yet|conjunction","sourceHash":"0d30aae0cc158b70","model":"claude-code","problems":[]}
+{"key":"rate|noun","sourceHash":"b2149a0cdc95e5f5","model":"claude-code","problems":[]}
+{"key":"rate|verb","sourceHash":"e9441037bcd111cb","model":"claude-code","problems":[]}
+{"key":"care|noun","sourceHash":"af6420f0a7ff507b","model":"claude-code","problems":[]}
+{"key":"care|verb","sourceHash":"9a66ef3c8ad0e50d","model":"claude-code","problems":[]}
+{"key":"expect|verb","sourceHash":"2b8465de133131e6","model":"claude-code","problems":[]}
+{"key":"effect|noun","sourceHash":"954a0ff176924d19","model":"claude-code","problems":[]}
+{"key":"sort|noun","sourceHash":"e27ba5a482066c8b","model":"claude-code","problems":[]}
+{"key":"sort|verb","sourceHash":"abc0f7880ee2318d","model":"claude-code","problems":[]}
+{"key":"ever|adverb","sourceHash":"315f29b07b2b4d12","model":"claude-code","problems":[]}
+{"key":"anything|pronoun","sourceHash":"3297660fd432d486","model":"claude-code","problems":[]}
+{"key":"cause|noun","sourceHash":"d48852675c8ce4a5","model":"claude-code","problems":[]}
+{"key":"cause|verb","sourceHash":"251fb3aef6010249","model":"claude-code","problems":[]}
+{"key":"fall|noun","sourceHash":"1bf579899526a7bd","model":"claude-code","problems":[]}
+{"key":"fall|verb","sourceHash":"bd967c3261b42cc2","model":"claude-code","problems":[]}
+{"key":"deal|noun","sourceHash":"1b0db608266464ad","model":"claude-code","problems":[]}
+{"key":"deal|verb","sourceHash":"7fc233bb3a50f0fe","model":"claude-code","problems":[]}
+{"key":"water|noun","sourceHash":"72cf6df0e1208baa","model":"claude-code","problems":[]}
+{"key":"water|verb","sourceHash":"a24187ccf2c3b8aa","model":"claude-code","problems":[]}
+{"key":"send|verb","sourceHash":"41b048a3c2e69af3","model":"claude-code","problems":[]}
+{"key":"allow|verb","sourceHash":"5bea6404e1f22c46","model":"claude-code","problems":[]}
+{"key":"soon|adverb","sourceHash":"3ff3086aa9be2ce9","model":"claude-code","problems":[]}
+{"key":"watch|noun","sourceHash":"488b9d01b113022c","model":"claude-code","problems":[]}
+{"key":"watch|verb","sourceHash":"2b3ca53d0576404d","model":"claude-code","problems":[]}
+{"key":"base|noun","sourceHash":"c6d3ee9f9e15608d","model":"claude-code","problems":[{"key":"base|noun","gloss":"starting point","kind":"example_mismatch","note":"'a large base of loyal customers' is the 'group giving support' sense, not a starting point; replace with e.g. 'His research is the base for the new theory.'"}]}
+{"key":"base|verb","sourceHash":"c90a86497bebbd21","model":"claude-code","problems":[]}
+{"key":"probably|adverb","sourceHash":"3e8469d776da41be","model":"claude-code","problems":[]}
+{"key":"suggest|verb","sourceHash":"eafac99c290061c6","model":"claude-code","problems":[]}
+{"key":"past|adjective","sourceHash":"15c048dc69ac98c0","model":"claude-code","problems":[{"key":"past|adjective","gloss":null,"kind":"missing_core","note":"The noun 'the past' (earlier time: in the past, forget the past) is A2 and very common but has no entry; add a past|noun entry."}]}
+{"key":"past|adverb","sourceHash":"77c52ddbcbd534a8","model":"claude-code","problems":[{"key":"past|adverb","gloss":"going by a point","kind":"duplicate","note":"Same idea and translation as the preposition meaning 'walk past the church'; keep one of them."}]}
+{"key":"past|preposition","sourceHash":"4d5fb4273b0152cb","model":"claude-code","problems":[{"key":"past|preposition","gloss":"farther than","kind":"wrong_definition","note":"Gloss 'farther than' (beyond) does not match the definition and examples, which mean going by; change the gloss to 'going by'."}]}
+{"key":"power|noun","sourceHash":"17fe252ee5b5a21e","model":"claude-code","problems":[]}
+{"key":"test|noun","sourceHash":"fa4f7f8e04af592b","model":"claude-code","problems":[]}
+{"key":"test|verb","sourceHash":"d0a56c41d493e3f3","model":"claude-code","problems":[]}
+{"key":"visit|noun","sourceHash":"89900354921b8417","model":"claude-code","problems":[]}
+{"key":"visit|verb","sourceHash":"9b324f7283b0e399","model":"claude-code","problems":[]}
+{"key":"center|noun","sourceHash":"f7eb4b2d5ff627f8","model":"claude-code","problems":[]}
+{"key":"grow|verb","sourceHash":"023258905c1e8b5c","model":"claude-code","problems":[]}
+{"key":"nothing|pronoun","sourceHash":"40379616fbb0b8d5","model":"claude-code","problems":[]}
+{"key":"return|noun","sourceHash":"0288cd16ce978d32","model":"claude-code","problems":[]}
+{"key":"return|verb","sourceHash":"9f809c0e8257b685","model":"claude-code","problems":[]}
+{"key":"mother|noun","sourceHash":"405bf620c5a8f672","model":"claude-code","problems":[]}
+{"key":"walk|noun","sourceHash":"1ac15e013135669e","model":"claude-code","problems":[]}
+{"key":"walk|verb","sourceHash":"214d133850fa506e","model":"claude-code","problems":[]}
+{"key":"matter|noun","sourceHash":"b808b2e230297aee","model":"claude-code","problems":[{"key":"matter|noun","gloss":"physical substance","kind":"example_mismatch","note":"Plants do not turn dead leaves into soil; use e.g. 'Worms turn dead leaves and other matter into rich soil.'"}]}
+{"key":"matter|verb","sourceHash":"18caf14ecde3ad85","model":"claude-code","problems":[]}
+{"key":"mind|noun","sourceHash":"b4c76b9ccc3ccb50","model":"claude-code","problems":[]}
+{"key":"mind|verb","sourceHash":"b529f344d3ba48c6","model":"claude-code","problems":[]}
+{"key":"value|noun","sourceHash":"602f049ee928dd6e","model":"claude-code","problems":[]}
+{"key":"value|verb","sourceHash":"367fda254acb37ed","model":"claude-code","problems":[]}
+{"key":"office|noun","sourceHash":"3dca297c1f45acbe","model":"claude-code","problems":[]}
+{"key":"record|noun","sourceHash":"17ed65cc93c2baca","model":"claude-code","problems":[]}
+{"key":"record|verb","sourceHash":"e2797ace70119334","model":"claude-code","problems":[]}
+{"key":"stay|noun","sourceHash":"0ca33d27bf0c492d","model":"claude-code","problems":[]}
+{"key":"stay|verb","sourceHash":"f61fb499633cb898","model":"claude-code","problems":[]}
+{"key":"force|noun","sourceHash":"9d6d018f1c14c54a","model":"claude-code","problems":[{"key":"force|noun","gloss":"physical strength","kind":"merged","note":"Mixes natural physical power (force of the wind) with violence used against people (police had to use force); learners translate these differently (e.g. 'lực' vs 'vũ lực'). Split into 'physical power' and 'violence', or keep one sense with matching examples."}]}
+{"key":"force|verb","sourceHash":"8604aada3315cb11","model":"claude-code","problems":[]}
+{"key":"stop|noun","sourceHash":"0fb5e3f3abe4544d","model":"claude-code","problems":[{"key":"stop|noun","gloss":"end of movement","kind":"example_mismatch","note":"'put a stop to the fighting' is a fixed phrase meaning 'end', not stopping movement; replace it with a movement example (e.g. 'The train slowly came to a stop.') and drop 'ends' from the definition."}]}
+{"key":"stop|verb","sourceHash":"b54a49fcaed2486e","model":"claude-code","problems":[]}
+{"key":"several|pronoun","sourceHash":"850b65683bda0581","model":"claude-code","problems":[]}
+{"key":"light|adjective","sourceHash":"2fdf29da253ce822","model":"claude-code","problems":[]}
+{"key":"light|noun","sourceHash":"064bb50c2d0c21bf","model":"claude-code","problems":[]}
+{"key":"light|verb","sourceHash":"7418e5ff5d7dde9a","model":"claude-code","problems":[]}
+{"key":"develop|verb","sourceHash":"49e9795178c7887d","model":"claude-code","problems":[]}
+{"key":"remember|verb","sourceHash":"0d37f0e11be85782","model":"claude-code","problems":[]}
+{"key":"bit|noun","sourceHash":"c062f8202539c3ec","model":"claude-code","problems":[]}
+{"key":"share|noun","sourceHash":"47ae6a1eb649c33f","model":"claude-code","problems":[]}
+{"key":"share|verb","sourceHash":"3ad122700802571f","model":"claude-code","problems":[]}
+{"key":"real|adjective","sourceHash":"668d6c479444b7b6","model":"claude-code","problems":[]}
+{"key":"real|adverb","sourceHash":"5ec077142727b964","model":"claude-code","problems":[]}
+{"key":"answer|noun","sourceHash":"11900f7452db56ee","model":"claude-code","problems":[]}
+{"key":"answer|verb","sourceHash":"1caa81a7a8d30dfe","model":"claude-code","problems":[{"key":"answer|verb","gloss":"pick up the phone","kind":"wrong_definition","note":"Gloss covers only the phone, but the definition and the example 'Nobody answered the door' include the door; use a gloss such as 'respond to phone or door'."}]}
+{"key":"sit|verb","sourceHash":"ab38753af593e366","model":"claude-code","problems":[]}
+{"key":"figure|noun","sourceHash":"249bb4d3238b9a30","model":"claude-code","problems":[]}
+{"key":"figure|verb","sourceHash":"7078d000f185ea08","model":"claude-code","problems":[]}
+{"key":"letter|noun","sourceHash":"a638ef6e5e5d95d2","model":"claude-code","problems":[]}
+{"key":"decide|verb","sourceHash":"b8d3c1b8755116e0","model":"claude-code","problems":[]}
+{"key":"language|noun","sourceHash":"84f45f4e98744832","model":"claude-code","problems":[]}
+{"key":"subject|noun","sourceHash":"d5ff10036bb205a8","model":"claude-code","problems":[]}
+{"key":"class|noun","sourceHash":"85ed1935c0079bb9","model":"claude-code","problems":[]}
+{"key":"development|noun","sourceHash":"9497cc622ae540df","model":"claude-code","problems":[]}
+{"key":"town|noun","sourceHash":"c92b65fde77876c1","model":"claude-code","problems":[]}
+{"key":"half|adverb","sourceHash":"212c0fd68e0a50a9","model":"claude-code","problems":[]}
+{"key":"half|noun","sourceHash":"9987793dd2dad0ce","model":"claude-code","problems":[]}
+{"key":"half|pronoun","sourceHash":"4c1f869b4d4b4e63","model":"claude-code","problems":[{"key":"half|pronoun","gloss":"fifty percent","kind":"duplicate","note":"Same core idea and translation as half|noun 'one of two parts' (both 'a half' of an amount); merge into one meaning, keeping the pronoun/determiner pattern (half of the students, half an hour) as examples."}]}
+{"key":"minute|noun","sourceHash":"06179f9d7d433c52","model":"claude-code","problems":[]}
+{"key":"food|noun","sourceHash":"55b18bbfe2eb641d","model":"claude-code","problems":[]}
+{"key":"break|noun","sourceHash":"0ef2f6770d47c6d9","model":"claude-code","problems":[]}
+{"key":"break|verb","sourceHash":"7c94e0c4d81f6edf","model":"claude-code","problems":[]}
+{"key":"clear|adjective","sourceHash":"b781d8c6ac2df68d","model":"claude-code","problems":[]}
+{"key":"clear|verb","sourceHash":"cc6f18943ef90b07","model":"claude-code","problems":[]}
+{"key":"future|adjective","sourceHash":"a023f67576ff4ae9","model":"claude-code","problems":[]}
+{"key":"future|noun","sourceHash":"b529ce85b6a30fd2","model":"claude-code","problems":[]}
+{"key":"either|adverb","sourceHash":"fe03e69e711e1579","model":"claude-code","problems":[]}
+{"key":"either|conjunction","sourceHash":"2fe5252aa900f2cc","model":"claude-code","problems":[]}
+{"key":"either|pronoun","sourceHash":"01b6a9069a6aa99a","model":"claude-code","problems":[]}
+{"key":"ago|adverb","sourceHash":"0d599cf09aa81ed7","model":"claude-code","problems":[]}
+{"key":"per|preposition","sourceHash":"1c7ce211faa63bc0","model":"claude-code","problems":[]}
+{"key":"remain|verb","sourceHash":"f8a25f3306e1336d","model":"claude-code","problems":[]}
+{"key":"top|adjective","sourceHash":"b4d2f62680e0ab15","model":"claude-code","problems":[]}
+{"key":"top|noun","sourceHash":"83bc5a8c96485e7d","model":"claude-code","problems":[]}
+{"key":"among|preposition","sourceHash":"67362bfadaae80cf","model":"claude-code","problems":[]}
+{"key":"win|noun","sourceHash":"440ede2b9b6445b8","model":"claude-code","problems":[]}
+{"key":"win|verb","sourceHash":"23ad57dc97dc336a","model":"claude-code","problems":[]}
+{"key":"color|noun","sourceHash":"b81aede16bb41e61","model":"claude-code","problems":[]}
+{"key":"color|verb","sourceHash":"f92a0792d27373d0","model":"claude-code","problems":[{"key":"color|verb","gloss":"fill with paint","kind":"wrong_definition","note":"Gloss says paint, but both examples use pencils and the usual sense is adding colour with any crayon, pencil or paint; change the gloss to 'add colour to'."}]}
+{"key":"involve|verb","sourceHash":"67a8640548d1d4c8","model":"claude-code","problems":[]}
+{"key":"reach|noun","sourceHash":"943d474459279cc7","model":"claude-code","problems":[]}
+{"key":"reach|verb","sourceHash":"7444885a9d4afd65","model":"claude-code","problems":[]}
+{"key":"social|adjective","sourceHash":"165a7b6a556e382a","model":"claude-code","problems":[]}
+{"key":"period|noun","sourceHash":"4638bf1292f4aa39","model":"claude-code","problems":[]}
+{"key":"in|adverb","sourceHash":"2a546066135f588f","model":"claude-code","problems":[]}
+{"key":"in|preposition","sourceHash":"ce984d3e2f60f52d","model":"claude-code","problems":[]}
+{"key":"you|pronoun","sourceHash":"6a9ee9e943e05771","model":"claude-code","problems":[{"key":"you|pronoun","gloss":"the person or people spoken to","kind":"merged","note":"The definition also covers \"people in general\" (You never know; You can't smoke here), which many languages translate differently (Vietnamese \"người ta\"), yet no example shows it. Drop it from this definition or make it a separate meaning with its own examples, as they|pronoun does."}]}
+{"key":"for|conjunction","sourceHash":"e0fb90b60d22611f","model":"claude-code","problems":[]}
+{"key":"for|preposition","sourceHash":"ae3992db03482b28","model":"claude-code","problems":[]}
+{"key":"they|pronoun","sourceHash":"bc45d08a1fa333ce","model":"claude-code","problems":[]}
+{"key":"go|noun","sourceHash":"4d9bad2dbb664aed","model":"claude-code","problems":[]}
+{"key":"go|verb","sourceHash":"e76410bb693e54a7","model":"claude-code","problems":[]}
+{"key":"so|adverb","sourceHash":"3af41d22485d1d2c","model":"claude-code","problems":[]}
+{"key":"so|conjunction","sourceHash":"376c67a43a49d115","model":"claude-code","problems":[]}
+{"key":"know|verb","sourceHash":"c7d3d3794e72667c","model":"claude-code","problems":[]}
+{"key":"more|adverb","sourceHash":"73145d5aad59cad5","model":"claude-code","problems":[]}
+{"key":"more|pronoun","sourceHash":"e55cc297ef040661","model":"claude-code","problems":[]}
+{"key":"like|conjunction","sourceHash":"28c420fc2df5815f","model":"claude-code","problems":[]}
+{"key":"like|preposition","sourceHash":"433c6190541448b2","model":"claude-code","problems":[]}
+{"key":"like|verb","sourceHash":"a78fbf421e692490","model":"claude-code","problems":[]}
+{"key":"very|adjective","sourceHash":"790aeeb8fbcd2e99","model":"claude-code","problems":[]}
+{"key":"very|adverb","sourceHash":"b38784383297dfc9","model":"claude-code","problems":[]}
+{"key":"than|conjunction","sourceHash":"02f3f037f72b993a","model":"claude-code","problems":[]}
+{"key":"than|preposition","sourceHash":"e2ea5f60f098f581","model":"claude-code","problems":[]}
+{"key":"new|adjective","sourceHash":"6a499d500bf67a7b","model":"claude-code","problems":[]}
+{"key":"find|verb","sourceHash":"97e353f5810212d6","model":"claude-code","problems":[]}
+{"key":"over|adverb","sourceHash":"6428393280d55d4a","model":"claude-code","problems":[]}
+{"key":"over|preposition","sourceHash":"79f1d620b055fe73","model":"claude-code","problems":[]}
+{"key":"after|adverb","sourceHash":"cef94c49fb735257","model":"claude-code","problems":[]}
+{"key":"after|conjunction","sourceHash":"1aeb627492ec85a4","model":"claude-code","problems":[]}
+{"key":"after|preposition","sourceHash":"35ee16ed1c5c35f0","model":"claude-code","problems":[]}
+{"key":"day|noun","sourceHash":"767ba43b1bbc326d","model":"claude-code","problems":[{"key":"day|noun","gloss":"hours of daylight","kind":"example_mismatch","note":"Both examples say almost the same thing (\"... in the day and sleep at night\"), and \"during the day\" is more natural than \"in the day\". Replace one, e.g. \"Owls sleep during the day and hunt at night.\""}]}
+{"key":"where|adverb","sourceHash":"3bfbf7b5dc9727c1","model":"claude-code","problems":[]}
+{"key":"where|conjunction","sourceHash":"ef173d9c8c11f17b","model":"claude-code","problems":[]}
+{"key":"right|adjective","sourceHash":"8fde2dbd99403761","model":"claude-code","problems":[]}
+{"key":"right|adverb","sourceHash":"4c2cfe33fe578a26","model":"claude-code","problems":[]}
+{"key":"right|noun","sourceHash":"693863ce1b692b57","model":"claude-code","problems":[]}
+{"key":"back|adjective","sourceHash":"a7046a7399332cbc","model":"claude-code","problems":[]}
+{"key":"back|adverb","sourceHash":"42721e5c0ea42b74","model":"claude-code","problems":[]}
+{"key":"back|noun","sourceHash":"4a593e60ec5dd3d7","model":"claude-code","problems":[]}
+{"key":"back|verb","sourceHash":"4c467824b82a774b","model":"claude-code","problems":[]}
+{"key":"last|adverb","sourceHash":"59c8d8b675661351","model":"claude-code","problems":[]}
+{"key":"last|pronoun","sourceHash":"07b8fa94d5b3a682","model":"claude-code","problems":[]}
+{"key":"last|verb","sourceHash":"c750a5943e024ede","model":"claude-code","problems":[]}
+{"key":"before|adverb","sourceHash":"13541daa155dc30e","model":"claude-code","problems":[]}
+{"key":"before|conjunction","sourceHash":"7a73cd86178780bb","model":"claude-code","problems":[]}
+{"key":"before|preposition","sourceHash":"66d50c0b8b724ba0","model":"claude-code","problems":[]}
+{"key":"through|adverb","sourceHash":"e99cecd5f7499bd9","model":"claude-code","problems":[]}
+{"key":"through|preposition","sourceHash":"e1fbcdc16676ff24","model":"claude-code","problems":[]}
+{"key":"down|adjective","sourceHash":"2b9148f97d02f6d3","model":"claude-code","problems":[]}
+{"key":"down|adverb","sourceHash":"c96b9fd88930339d","model":"claude-code","problems":[]}
+{"key":"down|preposition","sourceHash":"92526169a8cdf032","model":"claude-code","problems":[]}
+{"key":"long|adjective","sourceHash":"20e6005af7491e19","model":"claude-code","problems":[]}
+{"key":"long|adverb","sourceHash":"cc88839e6da5693e","model":"claude-code","problems":[]}
+{"key":"same|adjective","sourceHash":"801d555a2fe0e40b","model":"claude-code","problems":[]}
+{"key":"same|adverb","sourceHash":"0227d8dd091fab23","model":"claude-code","problems":[]}
+{"key":"same|pronoun","sourceHash":"5686799d3f85db79","model":"claude-code","problems":[]}
+{"key":"little|adjective","sourceHash":"59c9829719fb5d10","model":"claude-code","problems":[]}
+{"key":"little|adverb","sourceHash":"d4fb337cbf67ede7","model":"claude-code","problems":[]}
+{"key":"little|pronoun","sourceHash":"23847387e3cbf66f","model":"claude-code","problems":[]}
+{"key":"put|verb","sourceHash":"7eaeb528667a85f6","model":"claude-code","problems":[]}
+{"key":"late|adjective","sourceHash":"7591707a363ffe72","model":"claude-code","problems":[]}
+{"key":"late|adverb","sourceHash":"4605854130a00efc","model":"claude-code","problems":[]}
+{"key":"high|adjective","sourceHash":"5b545e3d53fd70f9","model":"claude-code","problems":[]}
+{"key":"high|adverb","sourceHash":"6e9ad26515d3dde2","model":"claude-code","problems":[]}
+{"key":"next|adverb","sourceHash":"1f806b1f86106a3e","model":"claude-code","problems":[]}
+{"key":"next|pronoun","sourceHash":"bc44037076631cbc","model":"claude-code","problems":[]}
+{"key":"live|adjective","sourceHash":"1c2200e1b1f3b313","model":"claude-code","problems":[{"key":"live|adjective","gloss":"happening now","kind":"wrong_definition","note":"The definition is limited to TV or radio broadcasts, but the common use \"live music / a live concert\" (played in front of an audience, not recorded) is left out. Widen the definition and add an example such as \"This bar has live music every Friday.\""}]}
+{"key":"live|verb","sourceHash":"000ba5b34bd48400","model":"claude-code","problems":[]}
+{"key":"home|adverb","sourceHash":"0fe0790655dc45b3","model":"claude-code","problems":[]}
+{"key":"home|noun","sourceHash":"b7e9da2dc5d6f858","model":"claude-code","problems":[]}
+{"key":"around|adverb","sourceHash":"b60d1c3a78f3b89d","model":"claude-code","problems":[]}
+{"key":"around|preposition","sourceHash":"b039efadde5dc5d7","model":"claude-code","problems":[]}
+{"key":"during|preposition","sourceHash":"af24cdcf5fae4f14","model":"claude-code","problems":[]}
+{"key":"since|adverb","sourceHash":"2f8a376d0f394721","model":"claude-code","problems":[]}
+{"key":"since|conjunction","sourceHash":"e616ab95de8c9662","model":"claude-code","problems":[]}
+{"key":"since|preposition","sourceHash":"9d740b3aca0a9bf5","model":"claude-code","problems":[]}
+{"key":"move|noun","sourceHash":"c35bc48c85a20846","model":"claude-code","problems":[]}
+{"key":"move|verb","sourceHash":"8e7d6032b650e7ab","model":"claude-code","problems":[]}
+{"key":"month|noun","sourceHash":"f88eb4540365bfb3","model":"claude-code","problems":[]}
+{"key":"large|adjective","sourceHash":"81922485a202ec04","model":"claude-code","problems":[]}
+{"key":"open|adjective","sourceHash":"3f5bff23132569a2","model":"claude-code","problems":[]}
+{"key":"open|verb","sourceHash":"672b4dd7ced1068f","model":"claude-code","problems":[]}
+{"key":"order|noun","sourceHash":"ccc959524fcae87f","model":"claude-code","problems":[]}
+{"key":"order|verb","sourceHash":"74426ff1d56b2095","model":"claude-code","problems":[]}
+{"key":"pay|noun","sourceHash":"e2a6800ff9aad34b","model":"claude-code","problems":[]}
+{"key":"pay|verb","sourceHash":"6b751e506ba1763a","model":"claude-code","problems":[{"key":"pay|verb","gloss":"be worth it","kind":"example_mismatch","note":"\"Hard work always pays in the end\" sounds like it is missing \"off\" (the phrasal verb pays off). Use a single-word example such as \"Crime doesn't pay.\""}]}
+{"key":"hold|noun","sourceHash":"9bd86486f8e3bddf","model":"claude-code","problems":[]}
+{"key":"hold|verb","sourceHash":"e65df4b1d3d5f8e4","model":"claude-code","problems":[]}
+{"key":"close|adjective","sourceHash":"2485ebf21a4ff16a","model":"claude-code","problems":[]}
+{"key":"close|verb","sourceHash":"9c7f43d051c641fe","model":"claude-code","problems":[]}
+{"key":"lead|adjective","sourceHash":"909029ad1cc43157","model":"claude-code","problems":[]}
+{"key":"lead|noun","sourceHash":"72fdc607c33a57ca","model":"claude-code","problems":[{"key":"lead|noun","gloss":"winning position","kind":"duplicate","note":"Same core idea and translation as lead|verb \"be winning\" (in the lead / be leading). Keep one: drop this noun meaning or the verb one."},{"key":"lead|noun","gloss":"heavy grey metal","kind":"merged","note":"The metal is a different word pronounced /led/, not /li:d/. Move it to a separate homograph so audio and cards do not mix the two words."}]}
+{"key":"lead|verb","sourceHash":"5456de85dc743de6","model":"claude-code","problems":[]}
+{"key":"today|adverb","sourceHash":"b0bd0c9b3a004b4a","model":"claude-code","problems":[]}
+{"key":"today|noun","sourceHash":"35aabeeffdc04816","model":"claude-code","problems":[]}
+{"key":"hope|noun","sourceHash":"55e922422ae0b705","model":"claude-code","problems":[]}
+{"key":"hope|verb","sourceHash":"b6056911e0055395","model":"claude-code","problems":[]}
+{"key":"less|adverb","sourceHash":"6580ac000ef7c89a","model":"claude-code","problems":[]}
+{"key":"less|pronoun","sourceHash":"6056c150b62746e5","model":"claude-code","problems":[]}
+{"key":"until|conjunction","sourceHash":"b89c6e590ab62353","model":"claude-code","problems":[]}
+{"key":"until|preposition","sourceHash":"67ae9821d54675d4","model":"claude-code","problems":[]}
+{"key":"enough|adverb","sourceHash":"7f2d066a8b6a6623","model":"claude-code","problems":[]}
+{"key":"enough|pronoun","sourceHash":"4de8974e94c67000","model":"claude-code","problems":[]}
+{"key":"least|adverb","sourceHash":"ba1563408480a6f9","model":"claude-code","problems":[]}
+{"key":"least|pronoun","sourceHash":"dd956a31f6ff79d5","model":"claude-code","problems":[]}
+{"key":"hard|adjective","sourceHash":"d5f575647b2b9780","model":"claude-code","problems":[]}
+{"key":"hard|adverb","sourceHash":"e055e813dc269add","model":"claude-code","problems":[]}
+{"key":"lose|verb","sourceHash":"facfbf81be540dbf","model":"claude-code","problems":[{"key":"lose|verb","gloss":"fail to make a profit","kind":"wrong_definition","note":"The gloss is misleading: losing money is not the same as failing to make a profit (breaking even). Change the gloss to \"lose money\"."}]}
+{"key":"whole|adjective","sourceHash":"86f4630607ffcafd","model":"claude-code","problems":[]}
+{"key":"whole|noun","sourceHash":"1b12ad5756636262","model":"claude-code","problems":[]}
+{"key":"yet|adverb","sourceHash":"37f67abd419ad3c1","model":"claude-code","problems":[]}
+{"key":"yet|conjunction","sourceHash":"0d30aae0cc158b70","model":"claude-code","problems":[]}
+{"key":"base|noun","sourceHash":"27186ab2104461e9","model":"claude-code","problems":[{"key":"base|noun","gloss":"starting point","kind":"example_mismatch","note":"\"His research is the base for the new theory\" is unnatural; English uses \"basis\" here. Replace it with a natural base example, e.g. \"This cream is a good base for your make-up.\""}]}
+{"key":"base|verb","sourceHash":"c90a86497bebbd21","model":"claude-code","problems":[]}
+{"key":"past|adjective","sourceHash":"15c048dc69ac98c0","model":"claude-code","problems":[]}
+{"key":"past|adverb","sourceHash":"5f729b5e7aa1f9af","model":"claude-code","problems":[]}
+{"key":"past|preposition","sourceHash":"4ea4e156347ff899","model":"claude-code","problems":[]}
+{"key":"matter|noun","sourceHash":"bbe25e6b3065fcd5","model":"claude-code","problems":[]}
+{"key":"matter|verb","sourceHash":"18caf14ecde3ad85","model":"claude-code","problems":[]}
+{"key":"force|noun","sourceHash":"e28b47ac05abf011","model":"claude-code","problems":[]}
+{"key":"force|verb","sourceHash":"8604aada3315cb11","model":"claude-code","problems":[]}
+{"key":"stop|noun","sourceHash":"1d91eb384a7ad15a","model":"claude-code","problems":[]}
+{"key":"stop|verb","sourceHash":"b54a49fcaed2486e","model":"claude-code","problems":[]}
+{"key":"answer|noun","sourceHash":"11900f7452db56ee","model":"claude-code","problems":[]}
+{"key":"answer|verb","sourceHash":"450e5783f7cfc733","model":"claude-code","problems":[]}
+{"key":"half|adverb","sourceHash":"212c0fd68e0a50a9","model":"claude-code","problems":[]}
+{"key":"half|noun","sourceHash":"9987793dd2dad0ce","model":"claude-code","problems":[]}
+{"key":"half|pronoun","sourceHash":"b28fea8e0c11f363","model":"claude-code","problems":[]}
+{"key":"color|noun","sourceHash":"b81aede16bb41e61","model":"claude-code","problems":[]}
+{"key":"color|verb","sourceHash":"537657a1e48ad908","model":"claude-code","problems":[]}
+{"key":"you|pronoun","sourceHash":"66f5e1c0bd68bb5e","model":"claude-code","problems":[]}
+{"key":"day|noun","sourceHash":"c1e8c52493748e8f","model":"claude-code","problems":[]}
+{"key":"live|adjective","sourceHash":"04afce6577a5a17a","model":"claude-code","problems":[]}
+{"key":"live|verb","sourceHash":"000ba5b34bd48400","model":"claude-code","problems":[]}
+{"key":"pay|noun","sourceHash":"e2a6800ff9aad34b","model":"claude-code","problems":[]}
+{"key":"pay|verb","sourceHash":"a3d6e9ceb4e28c34","model":"claude-code","problems":[{"key":"pay|verb","gloss":"give attention or visit","kind":"merged","note":"Covers separate collocations (pay attention 'chú ý', pay a visit 'ghé thăm', pay a compliment) that share no one translation; these are fixed phrases, so drop this meaning or keep a single collocation rather than grouping them."}]}
+{"key":"lead|adjective","sourceHash":"909029ad1cc43157","model":"claude-code","problems":[]}
+{"key":"lead|noun","sourceHash":"3b5dea4177b0f553","model":"claude-code","problems":[]}
+{"key":"lead|verb","sourceHash":"5456de85dc743de6","model":"claude-code","problems":[]}
+{"key":"lose|verb","sourceHash":"d24a62a76a380818","model":"claude-code","problems":[{"key":"lose|verb","gloss":null,"kind":"missing_core","note":"Add 'have less of (weight)': lose weight / lose five kilos is very common at A2-B1 and is translated differently from 'stop having'."}]}
+{"key":"base|noun","sourceHash":"897caba70d9a2a3c","model":"claude-code","problems":[{"key":"base|noun","gloss":"starting point","kind":"wrong_definition","note":"Gloss does not match the definition and examples (main ingredient/substance: soup base, make-up base); change gloss to something like 'main ingredient'."}]}
+{"key":"base|verb","sourceHash":"c90a86497bebbd21","model":"claude-code","problems":[]}
+{"key":"in|adverb","sourceHash":"dc2ac08f6b8c8998","model":"claude-code","problems":[{"key":"in|adverb","gloss":null,"kind":"missing_core","note":"Add the A1 meaning 'into a place' (Come in!, Get in the car), translated 'vào', not like 'at home'."}]}
+{"key":"in|preposition","sourceHash":"ce984d3e2f60f52d","model":"claude-code","problems":[]}
+{"key":"on|adverb","sourceHash":"7b43faf8fbe6ddda","model":"claude-code","problems":[]}
+{"key":"on|preposition","sourceHash":"64c62563b98750ff","model":"claude-code","problems":[]}
+{"key":"up|adverb","sourceHash":"b642e3efb2781662","model":"claude-code","problems":[]}
+{"key":"up|preposition","sourceHash":"d7fa095d34a83d12","model":"claude-code","problems":[]}
+{"key":"over|adverb","sourceHash":"bbfd74f11d296486","model":"claude-code","problems":[{"key":"over|adverb","gloss":"to the other side","kind":"wrong_definition","note":"The gloss reads like 'across' (the preposition meaning). The examples mean turning so the other side faces up, so change the gloss to 'so the other side faces up'."}]}
+{"key":"over|preposition","sourceHash":"79f1d620b055fe73","model":"claude-code","problems":[]}
+{"key":"much|adverb","sourceHash":"beeb04f3379784fd","model":"claude-code","problems":[]}
+{"key":"much|pronoun","sourceHash":"81d1fbc36d22cab2","model":"claude-code","problems":[]}
+{"key":"right|adjective","sourceHash":"8fde2dbd99403761","model":"claude-code","problems":[]}
+{"key":"right|adverb","sourceHash":"66faaa440d5e35bf","model":"claude-code","problems":[{"key":"right|adverb","gloss":"correctly","kind":"duplicate","note":"This is the same as adjective 'correct' (both 'đúng'), so drop it. 'Nothing is going right' also shows a different sense (as planned)."}]}
+{"key":"right|noun","sourceHash":"693863ce1b692b57","model":"claude-code","problems":[{"key":"right|noun","gloss":"turn in one direction","kind":"wrong_definition","note":"The gloss is vague, so name the direction: 'a turn to the right'."}]}
+{"key":"here|adverb","sourceHash":"b036deaa213c0306","model":"claude-code","problems":[]}
+{"key":"tell|verb","sourceHash":"be4d8aa3bb78b9af","model":"claude-code","problems":[]}
+{"key":"down|adjective","sourceHash":"2b9148f97d02f6d3","model":"claude-code","problems":[]}
+{"key":"down|adverb","sourceHash":"4fc3ead0b3e61876","model":"claude-code","problems":[]}
+{"key":"down|preposition","sourceHash":"92526169a8cdf032","model":"claude-code","problems":[]}
+{"key":"change|noun","sourceHash":"bda7b8346063c537","model":"claude-code","problems":[]}
+{"key":"change|verb","sourceHash":"93f90a3fc6218a10","model":"claude-code","problems":[]}
+{"key":"place|noun","sourceHash":"7198058084734777","model":"claude-code","problems":[]}
+{"key":"place|verb","sourceHash":"087fa1c674ea8382","model":"claude-code","problems":[]}
+{"key":"long|adjective","sourceHash":"6f5785a2a5f528c5","model":"claude-code","problems":[]}
+{"key":"long|adverb","sourceHash":"cc88839e6da5693e","model":"claude-code","problems":[]}
+{"key":"between|preposition","sourceHash":"6dfe7e0a6fde6aa2","model":"claude-code","problems":[]}
+{"key":"write|verb","sourceHash":"f2f7bbd274f035c2","model":"claude-code","problems":[]}
+{"key":"lot|adverb","sourceHash":"a6ce80fd5818e3a8","model":"claude-code","problems":[]}
+{"key":"lot|noun","sourceHash":"bc01f10d89678b5e","model":"claude-code","problems":[]}
+{"key":"lot|pronoun","sourceHash":"c4ff0587ab8c006f","model":"claude-code","problems":[]}
+{"key":"old|adjective","sourceHash":"db9610efc8a34fe5","model":"claude-code","problems":[]}
+{"key":"late|adjective","sourceHash":"2756fb6c5ce2429e","model":"claude-code","problems":[]}
+{"key":"late|adverb","sourceHash":"4605854130a00efc","model":"claude-code","problems":[]}
+{"key":"high|adjective","sourceHash":"78f70cfc7bcd6702","model":"claude-code","problems":[{"key":"high|adjective","gloss":"important in rank","kind":"duplicate","note":"A 'high position' translates like the first meaning (cao, alto, 高い), so merge it into 'far up or above average'."}]}
+{"key":"high|adverb","sourceHash":"6e9ad26515d3dde2","model":"claude-code","problems":[]}
+{"key":"end|noun","sourceHash":"3117281ac975298c","model":"claude-code","problems":[]}
+{"key":"end|verb","sourceHash":"1719bfd53164e9a9","model":"claude-code","problems":[]}
+{"key":"live|adjective","sourceHash":"04afce6577a5a17a","model":"claude-code","problems":[{"key":"live|adjective","gloss":"broadcast as it happens","kind":"duplicate","note":"This translates like 'performed for an audience' (trực tiếp, en vivo, 生/ライブ), so merge the two into one 'live, not recorded' meaning."}]}
+{"key":"live|verb","sourceHash":"70e8d27d6a74db14","model":"claude-code","problems":[]}
+{"key":"while|conjunction","sourceHash":"a28ed6ae2ce9c51d","model":"claude-code","problems":[]}
+{"key":"while|noun","sourceHash":"261d0a436647159c","model":"claude-code","problems":[]}
+{"key":"play|noun","sourceHash":"6ed725df07385dd1","model":"claude-code","problems":[]}
+{"key":"play|verb","sourceHash":"feb15ad0bbf00bb9","model":"claude-code","problems":[]}
+{"key":"run|noun","sourceHash":"051064c43a182895","model":"claude-code","problems":[]}
+{"key":"run|verb","sourceHash":"20053de80acd5189","model":"claude-code","problems":[]}
+{"key":"under|preposition","sourceHash":"a6d44b71782f6f97","model":"claude-code","problems":[]}
+{"key":"early|adjective","sourceHash":"594702f8d80decd8","model":"claude-code","problems":[]}
+{"key":"early|adverb","sourceHash":"f22fa617558924ab","model":"claude-code","problems":[]}
+{"key":"state|adjective","sourceHash":"57223662b838d132","model":"claude-code","problems":[]}
+{"key":"state|noun","sourceHash":"92b54dbe416d71e1","model":"claude-code","problems":[]}
+{"key":"state|verb","sourceHash":"04d08b490eaf8db4","model":"claude-code","problems":[]}
+{"key":"move|noun","sourceHash":"85115b1a8b92d5b8","model":"claude-code","problems":[]}
+{"key":"move|verb","sourceHash":"91dd81fd58c188e4","model":"claude-code","problems":[]}
+{"key":"area|noun","sourceHash":"6189dc3cca90db7b","model":"claude-code","problems":[]}
+{"key":"open|adjective","sourceHash":"3f5bff23132569a2","model":"claude-code","problems":[]}
+{"key":"open|verb","sourceHash":"4b06764f0138e748","model":"claude-code","problems":[]}
+{"key":"hold|noun","sourceHash":"9bd86486f8e3bddf","model":"claude-code","problems":[]}
+{"key":"hold|verb","sourceHash":"e194d4624b6777a0","model":"claude-code","problems":[]}
+{"key":"believe|verb","sourceHash":"e47626aa13bbc8c4","model":"claude-code","problems":[{"key":"believe|verb","gloss":"accept as true","kind":"example_mismatch","note":"'believe in God' is the phrasal verb 'believe in', so replace the example and remove 'or that a god exists' from the definition."}]}
+{"key":"program|noun","sourceHash":"0c8017530ecd5383","model":"claude-code","problems":[]}
+{"key":"program|verb","sourceHash":"2118b541e64d861c","model":"claude-code","problems":[]}
+{"key":"hour|noun","sourceHash":"363d74e5eb0b1735","model":"claude-code","problems":[]}
+{"key":"face|noun","sourceHash":"21577687ebee25ed","model":"claude-code","problems":[]}
+{"key":"face|verb","sourceHash":"6685711bf7430ab5","model":"claude-code","problems":[]}
+{"key":"room|noun","sourceHash":"51ccc67cf8b8a060","model":"claude-code","problems":[]}
+{"key":"room|verb","sourceHash":"681b7d85112972e4","model":"claude-code","problems":[]}
+{"key":"speak|verb","sourceHash":"3a1e38af3c70e4a7","model":"claude-code","problems":[]}
+{"key":"process|noun","sourceHash":"d9d1ed0fc50b49e2","model":"claude-code","problems":[]}
+{"key":"process|verb","sourceHash":"3c0ba6f7ee84abf3","model":"claude-code","problems":[]}
+{"key":"fall|noun","sourceHash":"1bf579899526a7bd","model":"claude-code","problems":[]}
+{"key":"fall|verb","sourceHash":"49528414a2c89c54","model":"claude-code","problems":[]}
+{"key":"test|noun","sourceHash":"fa4f7f8e04af592b","model":"claude-code","problems":[]}
+{"key":"test|verb","sourceHash":"c931369a21917eb2","model":"claude-code","problems":[]}
+{"key":"value|noun","sourceHash":"c793a0b99bcd0352","model":"claude-code","problems":[]}
+{"key":"value|verb","sourceHash":"367fda254acb37ed","model":"claude-code","problems":[]}
+{"key":"develop|verb","sourceHash":"d2c013b5c4e8661e","model":"claude-code","problems":[{"key":"develop|verb","gloss":"improve a skill","kind":"duplicate","note":"The first meaning already covers growing into something better (phát triển, desarrollar), so merge this one into 'grow or create'."}]}
+{"key":"remember|verb","sourceHash":"aac5acdda717ef36","model":"claude-code","problems":[]}
+{"key":"decide|verb","sourceHash":"3f130411d82e3932","model":"claude-code","problems":[]}
+{"key":"among|preposition","sourceHash":"2b614d94e89f09c9","model":"claude-code","problems":[]}
+{"key":"right|adjective","sourceHash":"8fde2dbd99403761","model":"claude-code","problems":[]}
+{"key":"right|adverb","sourceHash":"66faaa440d5e35bf","model":"claude-code","problems":[{"key":"right|adverb","gloss":null,"kind":"missing_core","note":"Add the common sense \"exactly, directly\" (right here, right in the middle, right behind you); it differs from \"immediately\" and \"all the way\" (e.g. ja ちょうど/すぐ, es justo/enseguida)."}]}
+{"key":"right|noun","sourceHash":"76ab07d9e8929994","model":"claude-code","problems":[]}
+{"key":"high|adjective","sourceHash":"3a7db22d09871466","model":"claude-code","problems":[]}
+{"key":"high|adverb","sourceHash":"6e9ad26515d3dde2","model":"claude-code","problems":[]}
+{"key":"believe|verb","sourceHash":"0b7e0cb49f23aa33","model":"claude-code","problems":[]}
+{"key":"develop|verb","sourceHash":"7a8e38f3187baa06","model":"claude-code","problems":[{"key":"develop|verb","gloss":"grow or create","kind":"merged","note":"Covers two core ideas that several target languages translate differently: grow/become more advanced (children develop; ja 発達する, zh 发育/发展, ko 발달하다) vs make a new product or idea (develop a car; ja 開発する, zh 开发, ko 개발하다). Split into \"grow, change\" and \"create, make over time\"."}]}

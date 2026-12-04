@@ -30,7 +30,8 @@ fetch → lexicon → tasks generate → ingest → tasks review → ingest ⟲ 
 
 Mọi lệnh có dạng `pnpm content <lệnh> [tuỳ chọn]`. Lệnh này build trước rồi chạy `dist/content-pipeline/cli.js`.
 Khi đã build rồi, có thể chạy thẳng `node --env-file=.env dist/content-pipeline/cli.js <lệnh>`.
-Collection mặc định là `essential-english`; collection khác thì thêm `--collection <slug>`.
+Collection mặc định là `essential-english`; collection khác thì thêm `--collection <slug>` (hiện có `business-english`).
+Danh sách collection ở `src/content-pipeline/collections/`; mỗi spec chọn mục từ lexicon (`select`) và thứ tự dạy (`rank`).
 
 ## Chạy từ đầu
 
@@ -156,6 +157,7 @@ thì thêm vào `APP_LOCALES` (kèm ghi chú dịch trong `stages/translate.ts`)
 ```bash
 pnpm content load --dry-run       # chỉ in số liệu sẽ ghi
 pnpm content load --publish       # ghi, duyệt bản dịch và publish
+pnpm content load --publish --prune   # thêm: xoá meaning curated không còn topic nào chứa (sau khi sinh lại)
 ```
 
 Không có `--publish` thì bản dịch được ghi ở trạng thái `draft` để admin duyệt. Chạy lại `load` là an toàn:

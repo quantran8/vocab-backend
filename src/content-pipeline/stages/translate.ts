@@ -45,7 +45,7 @@ export const meaningInstructions = (locales: string[]) => `You translate entries
 For each meaning, return one translation for every one of these locales:
 ${languageList(locales)}
 Each translation has:
-- meaningText: the short equivalent a bilingual learner's dictionary prints for this exact sense and part of speech: one to three words or short phrases separated by ", ", never an explanation or a usage note (a brief parenthetical hint in the target language is fine). It never contains the headword, any of headwordForms or other English words: learners are asked to pick the English word for it, so English in it gives the answer away. Translate a pattern such as "because of" or "used to" instead of quoting it. Choose what a native speaker would actually write when translating the examples; avoid dated, literary or regional words.
+- meaningText: the short equivalent a bilingual learner's dictionary prints for this exact sense and part of speech: one to three words or short phrases separated by ", " (Japanese "、", Chinese "，", Arabic "،"; Chinese and Japanese brackets are full-width "（）"), never an explanation or a usage note (a brief parenthetical hint in the target language is fine). It never contains the headword, any of headwordForms or other English words: learners are asked to pick the English word for it, so English in it gives the answer away. A word of the target language that is spelled like the headword is fine when it is the natural equivalent (Spanish "manual", Indonesian "internet"); do not replace it with a rarer word. Translate a pattern such as "because of" or "used to" instead of quoting it. Choose what a native speaker would actually write when translating the examples; avoid dated, literary or regional words.
 - definitionText: the English definition translated naturally.
 - exampleTranslations: a natural translation of each example, in order, same count, keeping the sense of the headword, names and numbers.
 Meanings with the same headword are separate cards, so give them different equivalents wherever the language has different natural words. otherCards lists, per headword, the word's other meanings that are not in this task, with their current translations (null when there is none yet); keep the new equivalents apart from those too.
@@ -173,4 +173,17 @@ export function localizedCatalog(spec: CollectionSpec, locale: string): Omit<Cat
   if (!existsSync(path)) return null;
   const catalog = JSON.parse(readFileSync(path, 'utf8')) as CatalogTranslation;
   return catalog.sourceHash === catalogSourceHash(spec) ? catalog : null;
+}
+
+// The punctuation each script expects between equivalents; models often fall back to ASCII.
+const SEPARATOR: Record<string, string> = { 'ja-JP': '、', 'zh-TW': '，', 'ar-SA': '، ' };
+const FULL_WIDTH_BRACKETS = new Set(['ja-JP', 'zh-TW']);
+
+/** Separators and brackets in a meaningText as its script writes them. */
+export function normalizeMeaningText(locale: string, text: string): string {
+  let out = text.trim();
+  if (FULL_WIDTH_BRACKETS.has(locale)) out = out.replace(/\(/g, '（').replace(/\)/g, '）');
+  const sep = SEPARATOR[locale];
+  if (sep) out = out.replace(/\s*[,，、;；،]\s*/g, sep).trim();
+  return out;
 }

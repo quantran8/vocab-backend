@@ -5,17 +5,37 @@ import { LEXICON_FILE } from '../paths';
 import { extractedDir, sourcePath } from '../sources';
 import { posForms, regularForms } from './inflect';
 import { Lexicon, LexiconEntry, entryKey } from './lexicon.types';
-import { cmudictIpa, DETERMINER, parseBritfone, parseCmudict, parseNgslForms, parseNgslRanks, parseProfile, parseSenseCounts, parseWordnet, ProfileRow } from './parse';
+import { cmudictIpa, DETERMINER, parseBritfone, parseCmudict, parseNgslForms, parseListRanks, parseProfile, parseSenseCounts, parseWordnet, ProfileRow } from './parse';
 
 const MAX_SENSES = 15;
+// NGSL files "won" (from won't) under will and gives win no past form; "lives" is only under live.
+const NGSL_FORM_FIXES: Record<string, { add?: string[]; remove?: string[] }> = {
+  win: { add: ['won'] }, will: { remove: ['won'] }, life: { add: ['lives'] },
+};
+const VERB_PREFIXES = ['mis', 'out', 'over', 'under', 'with', 'fore', 'up', 're', 'un'];
+
+/** A prefixed verb outside NGSL takes its base's irregular forms (mislead: misled, repay: repaid). */
+export function prefixedFamily(lemma: string, families: Map<string, string[]>): string[] | undefined {
+  for (const prefix of VERB_PREFIXES) {
+    const base = lemma.slice(prefix.length);
+    const family = lemma.startsWith(prefix) && base.length >= 3 ? families.get(base) : undefined;
+    if (family) return family.map((f) => prefix + f);
+  }
+  return undefined;
+}
 const levelIndex = (level: CefrLevel) => CEFR_LEVELS.indexOf(level);
 const lower = (a: CefrLevel, b: CefrLevel | undefined) => (b && levelIndex(b) <= levelIndex(a) ? b : a);
 
 export function buildLexicon(): Lexicon {
   const cefrj = parseProfile(sourcePath('cefrj')).map((r) => ({ ...r, source: 'cefrj' as const }));
   const ovp = parseProfile(sourcePath('ovp')).map((r) => ({ ...r, source: 'ovp' as const }));
-  const ranks = parseNgslRanks(sourcePath('ngsl-stats'));
+  const ranks = parseListRanks(sourcePath('ngsl-stats'));
+  const bslRanks = parseListRanks(sourcePath('bsl-stats'));
   const ngslForms = parseNgslForms(sourcePath('ngsl-forms'));
+  for (const [lemma, fix] of Object.entries(NGSL_FORM_FIXES)) {
+    const forms = (ngslForms.get(lemma) ?? [lemma]).filter((f) => !fix.remove?.includes(f));
+    ngslForms.set(lemma, [...new Set([...forms, ...(fix.add ?? [])])]);
+  }
   const cmu = parseCmudict(sourcePath('cmudict'));
   const britfone = parseBritfone(sourcePath('britfone'));
 
@@ -62,7 +82,8 @@ export function buildLexicon(): Lexicon {
       cefr: row.cefr,
       cefrSource: row.source,
       ngslRank: ranks.get(row.lemma) ?? null,
-      forms: posForms(row.lemma, row.pos!, ngslForms.get(row.lemma)),
+      bslRank: bslRanks.get(row.lemma) ?? null,
+      forms: posForms(row.lemma, row.pos!, ngslForms.get(row.lemma) ?? (row.pos === PART_OF_SPEECH.VERB ? prefixedFamily(row.lemma, ngslForms) : undefined)),
       senses: wordSenses,
       ipaUs: cmudictIpa(cmu.get(row.lemma) ?? []),
       ipaUk: britfone.get(row.lemma) ?? [],

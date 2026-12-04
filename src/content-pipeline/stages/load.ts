@@ -13,7 +13,7 @@ import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore, readJson } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
 import { collectionDir, LEXICON_FILE } from '../paths';
-import { publishSnapshots, writeContent } from './content-load.repository';
+import { pruneUnlinked, publishSnapshots, writeContent } from './content-load.repository';
 import { currentEntries } from './generate';
 import { ranksPath } from './rank';
 import { reviewsPath } from './review';
@@ -31,8 +31,11 @@ export function planFromBuild(spec: CollectionSpec, locales: readonly string[] =
   );
 }
 
-/** Writes the plan in one transaction. With `publish`, localizations are approved and every changed snapshot gets a revision. */
-export async function loadPlan(db: Db, plan: LoadPlan, publish: boolean, now = new Date()) {
+/**
+ * Writes the plan in one transaction. With `publish`, localizations are approved and every changed snapshot gets a revision.
+ * With `prune`, curated Meanings no topic lists any more are then deleted (see pruneUnlinked).
+ */
+export async function loadPlan(db: Db, plan: LoadPlan, publish: boolean, { prune = false, now = new Date() } = {}) {
   const editorialState = publish ? EDITORIAL_STATE.APPROVED : EDITORIAL_STATE.DRAFT;
   const publications = new PublicationRepository(db);
   return db.transaction(async (tx) => {
@@ -55,11 +58,12 @@ export async function loadPlan(db: Db, plan: LoadPlan, publish: boolean, now = n
         published[locale] = await publishSnapshots(tx, locale, snapshots, now);
       }
     }
-    return { ...written, published, rejected };
+    const pruned = prune ? await pruneUnlinked(tx) : { meanings: 0, words: 0 };
+    return { ...written, published, rejected, pruned };
   });
 }
 
-export interface LoadOptions { publish: boolean; dryRun: boolean }
+export interface LoadOptions { publish: boolean; dryRun: boolean; prune: boolean }
 
 export async function load(spec: CollectionSpec, options: LoadOptions) {
   const plan = planFromBuild(spec);
@@ -71,10 +75,10 @@ export async function load(spec: CollectionSpec, options: LoadOptions) {
   if (!url) throw new Error('DATABASE_URL is not set');
   const pool = new Pool({ connectionString: url, max: 2 });
   try {
-    const result = await loadPlan(drizzle(pool, { schema }), plan, options.publish);
+    const result = await loadPlan(drizzle(pool, { schema }), plan, options.publish, { prune: options.prune });
     mkdirSync(collectionDir(spec.slug), { recursive: true });
     writeFileSync(join(collectionDir(spec.slug), 'load-report.json'), `${JSON.stringify({ at: new Date().toISOString(), report: plan.report, ...result }, null, 2)}\n`);
-    console.log(`loaded: ${result.words} new words, published ${JSON.stringify(result.published)}, ${result.rejected.length} rejected by publish rules`);
+    console.log(`loaded: ${result.words} new words, published ${JSON.stringify(result.published)}, ${result.rejected.length} rejected by publish rules, pruned ${JSON.stringify(result.pruned)}`);
   } finally {
     await pool.end();
   }

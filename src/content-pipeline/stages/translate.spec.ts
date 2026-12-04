@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { GeneratedEntry, TranslatedMeaning } from '../build.types';
 import { JsonlStore } from '../jsonl';
 import { entryHash } from './review';
-import { meaningSourceHash, otherCards, PendingMeaning, translationInput } from './translate';
+import { meaningSourceHash, normalizeMeaningText, otherCards, PendingMeaning, translationInput } from './translate';
 
 const entry = (lemma: string, pos: GeneratedEntry['pos'], glosses: string[]): GeneratedEntry => ({
   key: `${lemma}|${pos}`, lemma, pos, promptVersion: 5, model: 'm', generatedAt: '', skipped: null, issues: {},
@@ -33,5 +33,14 @@ describe('translate input', () => {
   it('asks for a fresh entry review when the prompt version changes, even if the text is the same', () => {
     const e = entry('get', 'verb', ['receive']);
     expect(entryHash({ ...e, promptVersion: 6 })).not.toBe(entryHash(e));
+  });
+});
+
+describe('normalizeMeaningText', () => {
+  it('writes separators and brackets the way each script does', () => {
+    expect(normalizeMeaningText('ja-JP', '(犬の)リード, 引き綱；綱')).toBe('（犬の）リード、引き綱、綱');
+    expect(normalizeMeaningText('zh-TW', '古老的, 以前的')).toBe('古老的，以前的');
+    expect(normalizeMeaningText('ar-SA', 'دور, إسهام')).toBe('دور، إسهام');
+    expect(normalizeMeaningText('vi-VN', ' cầm, nắm (bằng tay) ')).toBe('cầm, nắm (bằng tay)');
   });
 });

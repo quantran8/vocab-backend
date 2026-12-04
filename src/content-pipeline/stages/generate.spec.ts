@@ -6,7 +6,7 @@ import { toGeneratedEntry } from './generate';
 
 const spec = { slug: 's', promptVersion: 3, maxLevel: 'B2', examplesPerMeaning: 1, maxMeanings: () => 5, topics: [] } as unknown as CollectionSpec;
 const entry: LexiconEntry = {
-  key: 'get|verb', lemma: 'get', pos: 'verb', cefr: 'A1', cefrSource: 'cefrj', ngslRank: 30, forms: ['get', 'got'],
+  key: 'get|verb', lemma: 'get', pos: 'verb', cefr: 'A1', cefrSource: 'cefrj', ngslRank: 30, bslRank: null, forms: ['get', 'got'],
   senses: [{ key: 'get%2:40:00::', gloss: 'come into possession', lexname: 'verb.possession', homograph: null, pronunciations: [], count: 9 }],
   ipaUs: ['/ɡet/'], ipaUk: [], confusables: { homophones: [], spelling: [] },
 };

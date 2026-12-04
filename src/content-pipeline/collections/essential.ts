@@ -12,6 +12,7 @@ export const ESSENTIAL: CollectionSpec = {
   color: '#2F80ED',
   promptVersion: 5,
   select: (entry) => entry.ngslRank !== null && CEFR_LEVELS.indexOf(entry.cefr) <= B2,
+  rank: (entry) => entry.ngslRank,
   maxLevel: 'B2',
   maxMeanings: (entry) => (entry.ngslRank !== null && entry.ngslRank <= CORE_RANK ? 8 : 4),
   examplesPerMeaning: 2,

@@ -1,0 +1,49 @@
+{
+  "sourceHash": "3e6cdc1965f5e5ec",
+  "collection": {
+    "title": "Tiếng Anh thương mại",
+    "description": "Từ vựng về công việc, tiền bạc, thị trường và thương mại, từ B1 đến C1."
+  },
+  "topics": {
+    "money-finance": {
+      "title": "Tiền tệ & Tài chính",
+      "description": "Tài khoản, đầu tư, ngân hàng và thuế."
+    },
+    "markets-economy": {
+      "title": "Thị trường & Kinh tế",
+      "description": "Nền kinh tế và thị trường tăng trưởng, suy giảm ra sao."
+    },
+    "sales-marketing": {
+      "title": "Bán hàng & Tiếp thị",
+      "description": "Khách hàng, thương hiệu, bán hàng và quảng cáo."
+    },
+    "companies-management": {
+      "title": "Công ty & Quản lý",
+      "description": "Công ty được sở hữu, điều hành và tổ chức như thế nào."
+    },
+    "work-careers": {
+      "title": "Việc làm & Sự nghiệp",
+      "description": "Công việc, tuyển dụng, lương và đời sống công sở."
+    },
+    "law-contracts": {
+      "title": "Luật & Hợp đồng",
+      "description": "Thỏa thuận, quy định, quyền lợi và tranh chấp."
+    },
+    "government-policy": {
+      "title": "Chính phủ & Chính sách",
+      "description": "Chính phủ, chính sách công và tác động đến doanh nghiệp."
+    },
+    "trade-operations": {
+      "title": "Thương mại & Vận hành",
+      "description": "Sản xuất, vận chuyển và giao hàng hóa."
+    },
+    "meetings-communication": {
+      "title": "Họp & Giao tiếp",
+      "description": "Cuộc họp, đàm phán, báo cáo và thuyết trình."
+    },
+    "planning-analysis": {
+      "title": "Lập kế hoạch & Phân tích",
+      "description": "Dữ liệu, rủi ro, mục tiêu và quyết định."
+    }
+  }
+}

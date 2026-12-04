@@ -19,6 +19,10 @@ export interface CollectionSpec {
   /** Bump to regenerate cached AI output after changing prompts or rules. */
   promptVersion: number;
   select(entry: LexiconEntry): boolean;
+  /** Word-list rank: generation picks the lowest first, and topics list them first. */
+  rank(entry: LexiconEntry): number | null;
+  /** Extra guidance for the generator and the reviewer, for a collection narrower than general English. */
+  focus?: string;
   /** Senses above this level are left out. */
   maxLevel: CefrLevel;
   /** A safety ceiling, not a target: which meanings to keep is decided by how often learners meet them. */
