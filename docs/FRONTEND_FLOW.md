@@ -64,7 +64,7 @@ Backend proxy sang Supabase Auth. Mọi route đều public.
 - **Apple:** Sign in with Apple trên iOS lấy `identityToken`, gửi vào `idToken`. Gửi SHA-256 của nonce cho Apple, nonce **gốc** vào `nonce`. Supabase phải bật provider Apple với bundle ID của app làm client ID.
 - **Apple trên Android (web flow):** app mở `https://appleid.apple.com/auth/authorize` trong Custom Tab với client ID là **Services ID**, `response_type=code id_token`, `response_mode=form_post`, `scope=email`, `state` ngẫu nhiên và nonce đã hash. Return URL của Services ID là `…/v1/auth/apple/callback`: Apple post form về đây, backend chỉ giữ `id_token`, `state`, `error` (bỏ `code`, `user`), không xác thực gì và trả `303` tới `intent://callback?…#Intent;package=<APPLE_ANDROID_PACKAGE>;scheme=syll-apple;end`. App kiểm tra `state` rồi gọi `POST /v1/auth/apple` như iOS. Supabase: thêm Services ID vào **Client IDs** của provider Apple.
 - **Quên mật khẩu:** `recover` gửi email chứa mã (template "Reset Password" của Supabase phải có `{{ .Token }}`). Luôn trả `200` dù email có tài khoản hay không. App hỏi mã + mật khẩu mới rồi gọi `recover/verify`: đúng mã thì đặt mật khẩu mới và trả session (đăng nhập luôn). Sai hoặc hết hạn: `400 RESET_CODE_INVALID`.
-- **Đổi mật khẩu:** `PUT /v1/me/password` (bearer) body `{currentPassword, newPassword}` trả `200 {changed: true}`. Sai mật khẩu hiện tại: `403 WRONG_PASSWORD` (không dùng 401 để client không đăng xuất). Tài khoản chỉ đăng nhập bằng Google/Apple chưa có mật khẩu: dùng "Quên mật khẩu" để tạo.
+- **Đổi mật khẩu:** `PUT /v1/me/password` (bearer) body `{currentPassword, newPassword}` trả `200 {changed: true, session}`. **Phải lưu `session` đè lên cặp token cũ:** đổi mật khẩu làm mọi phiên khác hết hiệu lực, kể cả phiên vừa gọi, nên giữ token cũ thì app bị đăng xuất ở lần refresh kế tiếp. Sai mật khẩu hiện tại: `403 WRONG_PASSWORD` (không dùng 401 để client không đăng xuất). Tài khoản chỉ đăng nhập bằng Google/Apple chưa có mật khẩu: dùng "Quên mật khẩu" để tạo.
 - **Lưu token:** Keychain. Refresh token dùng một lần, mỗi lần refresh nhận cặp token mới và phải thay cả hai.
 - **Refresh:** gọi khi `expiresIn` sắp hết, hoặc khi bất kỳ request nào nhận `401 UNAUTHORIZED`: refresh một lần rồi retry request gốc một lần. Nếu refresh cũng `401` thì đăng xuất.
 - Lỗi: `401 UNAUTHORIZED` (sai thông tin/token hỏng), `409 EMAIL_ALREADY_REGISTERED`, `400 VALIDATION_FAILED`, `503 AUTH_PROVIDER_UNAVAILABLE` (retryable).
@@ -153,7 +153,7 @@ App chạy onboarding (level, bài test, collection, topic, lịch học) **trư
 |---|---|---|
 | `GET /v1/public/placement-test?explanationLocale=` | `GET /v1/me/placement-test` | Locale lấy từ query (mặc định `vi-VN`; locale không hỗ trợ: `400`) thay vì settings |
 | `POST /v1/public/placement-test/score` | `POST /v1/me/placement-test`, cùng body và response | **Không lưu level.** Sau khi đăng nhập, app gửi `proficiencyLevel` bằng `PUT /v1/me/levels` |
-| `GET /v1/public/catalog/collections?locale=` | `GET /v1/catalog/collections` | Không có `learnedMeanings`/`totalMeanings`. Locale lấy từ query, locale không hỗ trợ thì dùng `vi-VN` (giống user đã đăng nhập). Thêm `freeLimits: {maxTopics}` (null khi không giới hạn) để bộ chọn topic chặn đúng như `plan.limits.maxTopics` |
+| `GET /v1/public/catalog/collections?locale=` | `GET /v1/catalog/collections` | Không có `learnedMeanings`/`totalMeanings`. Locale lấy từ query, locale không hỗ trợ thì dùng `vi-VN` (giống user đã đăng nhập). Thêm `freeLimits: {maxTopics}` để bộ chọn topic chặn đúng như `plan.limits.maxTopics` |
 
 Sau khi có token (đăng ký, đăng nhập, Google, Apple):
 
@@ -271,7 +271,7 @@ Hiển thị thẻ, người dùng bấm tiếp tục. Chỉ cần ghi nhớ `id
 
 ### 5.2 Thứ tự từ mới (mode daily)
 
-Từ mới được chia thành nhóm 2-3 Meaning (tối đa `introBatchSize` = 3). Mỗi nhóm gồm các `learn` card liên tiếp, rồi mới đến 5 vòng practice, **xen kẽ** giữa các Meaning trong nhóm; nhóm sau bắt đầu khi nhóm trước xong. Từ mới (`new_word`) và nghĩa mới (`expansion`) không bao giờ chung nhóm: xong hết bài của từ mới mới đến `learn` card đầu tiên của nghĩa mới, để app mở mỗi phần bằng một màn riêng:
+Từ mới được chia thành nhóm tối đa 3 Meaning (`introBatchSize`); loại nào chỉ có 1 Meaning thì nhóm của nó chỉ có 1. Mỗi nhóm gồm các `learn` card liên tiếp, rồi mới đến 5 vòng practice, **xen kẽ** giữa các Meaning trong nhóm; nhóm sau bắt đầu khi nhóm trước xong. Từ mới (`new_word`) và nghĩa mới (`expansion`) không bao giờ chung nhóm: xong hết bài của từ mới mới đến `learn` card đầu tiên của nghĩa mới, để app mở mỗi phần bằng một màn riêng:
 
 1. `select/gloss` (sau khi cả nhóm đã có `learn` card)
 2. `select/reverseGloss`
@@ -1228,7 +1228,7 @@ Mảng trong `groups` luôn có mặt (rỗng khi không có), thứ tự theo p
 
 ## 16. Premium và giới hạn free
 
-Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1/me` và gửi giao dịch StoreKit (iOS) hoặc purchase Play Billing (Android) lên. Cờ `FREEMIUM_ENABLED` tắt thì `plan.limits` luôn `null`: không giới hạn gì, app cũ vẫn chạy như trước.
+Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1/me` và gửi giao dịch StoreKit (iOS) hoặc purchase Play Billing (Android) lên. Gói free luôn áp dụng, không có cờ tắt: `plan.limits` chỉ `null` khi user là Premium, `features.freemiumEnabled` luôn `true`.
 
 ### 16.1 `GET /v1/me` trả thêm
 
@@ -1245,7 +1245,7 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 "features": { "freemiumEnabled": true, "redeemEnabled": false, "adEverySessions": 3 }  // 0: no ads
 ```
 
-- `adEverySessions`: user đang bị giới hạn free (`limits != null`) thấy một quảng cáo interstitial sau mỗi N session hoàn thành (commit thành công), không bao giờ giữa session. `0` hoặc thiếu: không quảng cáo. Bằng `0` khi `FREEMIUM_ENABLED` tắt.
+- `adEverySessions`: user đang bị giới hạn free (`limits != null`) thấy một quảng cáo interstitial sau mỗi N session hoàn thành (commit thành công), không bao giờ giữa session. `0` hoặc thiếu: không quảng cáo.
 - Client coi `limits != null` là đang bị giới hạn free. Thiếu `plan` (backend cũ) thì coi như không giới hạn.
 - `newWordsUsed` đếm **từ** (Word) có ít nhất một nghĩa đã có tiến trình, gồm custom word và từ đánh dấu "Tôi biết từ này". Học thêm nghĩa của từ đã biết không làm tăng số này.
 
@@ -1254,7 +1254,7 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 - **Scope:** user free chỉ giữ collection chọn đầu tiên: `PUT /v1/me/scope` với collection khác trả `403 FREE_COLLECTION_LOCKED` (`details.collectionId` là collection đang giữ); vẫn đổi topic trong collection đó được. Với số topic lớn hơn `limits.maxTopics` trả `403 FREE_TOPIC_LIMIT` (`details.maxTopics`). Scope đã lưu lúc còn Premium được giữ nguyên khi hết hạn; giới hạn áp dụng từ lần lưu sau.
 - **Từ mới:** daily chỉ phát hành tối đa `maxNewWords − newWordsUsed` từ mới. Nghĩa mở rộng (gồm "Học nghĩa này") không bị giới hạn này: hết lượt free vẫn có mở rộng. Khi free là giới hạn chặt nhất và thật sự giữ lại từ mới, `newWords.withheldReason` là `free_limit` (§13.3: client không tự plan tiếp). `GET /v1/me/learn-home` có `reviewLoad.newWordReason = "free_limit"` và `freeAllowance: {used, max, remaining}` (null khi không bị giới hạn). Ôn tập không bị giới hạn.
 - **Phát âm:** `POST /sessions/{id}/recording-assess` trả `403 PREMIUM_REQUIRED` cho user free. Client chấm trên máy (event `transcribed`) hoặc gửi `unavailable`. Plan vẫn phát hành task `recording` như cũ.
-- **Phút phát âm (Premium):** chấm trên server không còn vô hạn. Gói năm (`productId` trong `SPEECH_YEARLY_PRODUCT_IDS`) có một tổng số phút cho cả năm đăng ký, tính lại khi gia hạn (`resetsAt` = `premiumUntil`); mọi trường hợp còn lại (gói tháng, redeem code, `FREEMIUM_ENABLED` tắt) có số phút theo tháng dương lịch UTC (`resetsAt` = 00:00 UTC ngày 1 tháng sau). Mỗi lần assess trừ độ dài audio gửi lên, làm tròn lên giây, tối thiểu 1 giây, kể cả khi kết quả `invalid`. Hết phút thì assess trả `429 SPEECH_QUOTA_EXCEEDED` (`details` có dạng như `speechAllowance`): client chuyển sang chấm trên máy (`transcribed`) như user free. Đọc `speechAllowance` trong `GET /v1/me` để hiện số phút còn lại; số này chỉ cập nhật khi gọi lại `/me`.
+- **Phút phát âm (Premium):** chấm trên server không còn vô hạn. Gói năm (`productId` trong `SPEECH_YEARLY_PRODUCT_IDS`) có một tổng số phút cho cả năm đăng ký, tính lại khi gia hạn (`resetsAt` = `premiumUntil`); mọi trường hợp còn lại (gói tháng, redeem code) có số phút theo tháng dương lịch UTC (`resetsAt` = 00:00 UTC ngày 1 tháng sau). Mỗi lần assess trừ độ dài audio gửi lên, làm tròn lên giây, tối thiểu 1 giây, kể cả khi kết quả `invalid`. Hết phút thì assess trả `429 SPEECH_QUOTA_EXCEEDED` (`details` có dạng như `speechAllowance`): client chuyển sang chấm trên máy (`transcribed`) như user free. Đọc `speechAllowance` trong `GET /v1/me` để hiện số phút còn lại; số này chỉ cập nhật khi gọi lại `/me`.
 
 ### 16.3 App Store
 

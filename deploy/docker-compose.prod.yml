@@ -16,6 +16,12 @@ services:
       default:
       edge:
     restart: unless-stopped
+    # Every request and response is logged, and Docker keeps logs without limit by default: the VM is shared.
+    logging:
+      driver: json-file
+      options:
+        max-size: 50m
+        max-file: '5'
     healthcheck:
       test:
         - CMD

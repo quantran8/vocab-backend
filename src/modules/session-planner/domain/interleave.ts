@@ -28,13 +28,13 @@ const pickRecall = (rng: Rng) =>
     ? { template: TEMPLATE.TYPING, variant: VARIANT.MEANING_RECALL }
     : { template: TEMPLATE.FLY_REORDER, variant: VARIANT.SPELLING_RECALL };
 
-// Even batches of at most introBatchSize, so no batch is left with a lone trailing Meaning.
+// Even batches of at most introBatchSize: only a count of 1 gives a batch of one.
 function batchSizes(count: number) {
   const batches = Math.ceil(count / POLICY.newLearning.introBatchSize);
   return Array.from({ length: batches }, (_, i) => Math.floor((count + i) / batches));
 }
 
-/** Per batch of 2-3 Meanings: their learn cards back to back, then the trial cycle interleaved. */
+/** Per batch of up to 3 Meanings: their learn cards back to back, then the trial cycle interleaved. */
 export function planNewMeanings(count: number, rng: Rng, speaking = false): PlanSlot[] {
   const slots: PlanSlot[] = [];
   let offset = 0;

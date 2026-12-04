@@ -182,3 +182,34 @@ describe('New learning kinds', () => {
     }
   });
 });
+
+describe('priming', () => {
+  const seeded = (seed: number) => {
+    let state = (seed + 1) * 7_919_993;
+    return () => ((state = (state * 16807) % 2147483647) / 2147483647);
+  };
+  const recalls = (lemma: string, others: string[]) => Array.from({ length: 40 }, (_, seed) => recallSteps(lemma, others, seeded(seed))).flat();
+  const recallSteps = (lemma: string, others: string[], rng: () => number) => {
+    const steps = buildPlan({
+      mode: SESSION_MODE.DAILY, newTargets: [], reviewTargets: [lemma, ...others].map(snapshot), pool, curated: [], proficiency: null, rng,
+      ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: true, allowPlaceholderAudio: true },
+    }) as PlannedTask[];
+    return steps.filter((s, i) => i > 0 && s.task.targets[0].meaningId === `m-${lemma}` && s.task.serverEvaluation.intent === ASSESSMENT_INTENT.MEANING_RECALL);
+  };
+
+  it.each(['text', 'type', 'question', 'audio', 'on', 'select'])('does not read "%s" out of field names, enum values or URLs', (lemma) => {
+    const found = recalls(lemma, ['clarify', 'borrow']);
+    expect(found.length).toBeGreaterThan(0);
+    expect(found.filter((s) => s.task.serverEvaluation.isPrimed)).toEqual([]);
+  });
+
+  it('still catches an answer the previous task showed as a word', () => {
+    const shown = { ...snapshot('clarify'), meaningText: 'to borrow, then give back' };
+    const steps = Array.from({ length: 60 }, (_, seed) => buildPlan({
+      mode: SESSION_MODE.DAILY, newTargets: [], reviewTargets: [shown, snapshot('borrow')], pool: [], curated: [], proficiency: null, rng: seeded(seed),
+      ctx: { locale: 'vi-VN', accent: 'en-US', audioPlayback: false, allowPlaceholderAudio: true },
+    }) as PlannedTask[]).filter((s) => s.length === 2 && s[1].task.targets[0].meaningId === 'm-borrow');
+    expect(steps.length).toBeGreaterThan(0);
+    expect(steps.every((s) => s[1].task.serverEvaluation.isPrimed)).toBe(true);
+  });
+});

@@ -34,11 +34,11 @@ export class PlayStoreService {
    */
   async syncPurchase(userId: string, purchaseToken: string, productId: string) {
     if (!this.config.playStoreProductIds.includes(productId)) throw new ApiError('PLAYSTORE_PURCHASE_INVALID', 'Unknown product');
+    const now = this.clock.now();
     const sub = await this.play.subscription(this.config.playStorePackageName, purchaseToken);
     if (!sub) throw new ApiError('PLAYSTORE_PURCHASE_INVALID', 'Unknown purchase token');
     const item = ourLineItem(sub, this.config.playStoreProductIds);
     if (!item) throw new ApiError('PLAYSTORE_PURCHASE_INVALID', 'Unknown product');
-    const now = this.clock.now();
     const update = playEntitlementFrom(sub, item, purchaseToken, now);
     // A pending purchase grants nothing yet; its notification or the next sync stores it.
     if (!update) return this.entitlements.plan(userId, now);
@@ -69,9 +69,10 @@ export class PlayStoreService {
     }
     const subscription = notification.subscriptionNotification;
     const token = subscription?.purchaseToken ?? null;
+    const now = this.clock.now();
     // Read before recording the message, so a failure here is retried.
     const sub = token ? await this.play.subscription(this.config.playStorePackageName, token) : null;
-    const eventMs = notification.eventTimeMillis ?? (message.publishTime ? Date.parse(message.publishTime) : this.clock.now().getTime());
+    const eventMs = notification.eventTimeMillis ?? (message.publishTime ? Date.parse(message.publishTime) : now.getTime());
 
     const applied = await this.repository.onceForPlayNotification({
       messageId: message.messageId,
@@ -81,7 +82,6 @@ export class PlayStoreService {
     }, async (db) => {
       if (!token || !sub) return;
       const item = ourLineItem(sub, this.config.playStoreProductIds);
-      const now = this.clock.now();
       const update = item && playEntitlementFrom(sub, item, token, now, subscription?.notificationType ?? null);
       if (!update) return;
       const userId = await this.ownerFor(token, sub, db);

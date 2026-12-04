@@ -50,7 +50,8 @@ export const tierRankSql = (tier: SQL) =>
 
 /**
  * Unlearned Meanings of known Words that Daily may teach as expansions, settled or not:
- * the learner's roadmap always; with `expand`, core/common ones and any in an active topic.
+ * the learner's roadmap always; with `expand`, shared core/common ones and any shared one in an active topic.
+ * The learner's own private Meaning counts only while it is in the roadmap: deleting it must stick.
  */
 export const expansionPoolSql = (userId: string, locale: SQL, expand: SQL) => sql`
   SELECT m_e.id AS meaning_id, kw.word_id, kw.settled, a_e.publication_id, m_e.cefr_level,
@@ -67,7 +68,7 @@ export const expansionPoolSql = (userId: string, locale: SQL, expand: SQL) => sq
       JOIN topics t_a ON t_a.id = tm_a.topic_id AND t_a.status = ${CONTENT_STATUS.PUBLISHED}
       WHERE tm_a.meaning_id = m_e.id) AS topical) f
   WHERE ${unlearnedSql(userId, sql`m_e.id`)}
-    AND (f.roadmap OR (${expand} AND (m_e.sense_tier IS DISTINCT FROM ${SENSE_TIER.PERIPHERAL} OR f.topical)))`;
+    AND (f.roadmap OR (${expand} AND m_e.owner_user_id IS NULL AND (m_e.sense_tier IS DISTINCT FROM ${SENSE_TIER.PERIPHERAL} OR f.topical)))`;
 
 /** Distinct unknown Words among the Meanings of `membership` (rows with a `meaning_id`). */
 const newWordsInSql = (userId: string, membership: SQL) => sql`(
@@ -102,14 +103,20 @@ export const pendingCustomSql = (userId: string, locale: SQL) => sql`(
 
 /**
  * A learned Meaning leaves review only when it is in a paused collection,
- * not in the active collection and not one of the learner's own words (§8).
+ * not in the active collection and not one of the learner's own words (§8),
+ * or when it was learned from the roadmap and then deleted from it (docs/FRONTEND_FLOW.md §11.4).
  */
 export const reviewableSql = (userId: string, meaningId: SQL) => sql`(
-  NOT EXISTS (
+  (NOT EXISTS (
     SELECT 1 FROM topic_meanings tm_p
     JOIN topics t_p ON t_p.id = tm_p.topic_id
     JOIN user_collection_review_pauses rp ON rp.collection_id = t_p.collection_id AND rp.user_id = ${userId}::uuid
     WHERE tm_p.meaning_id = ${meaningId})
+   AND NOT EXISTS (
+    SELECT 1 FROM user_meaning_progress ump_d
+    JOIN topics t_d ON t_d.id = ump_d.learned_via_topic_id AND t_d.owner_user_id = ${userId}::uuid
+    WHERE ump_d.user_id = ${userId}::uuid AND ump_d.meaning_id = ${meaningId}
+      AND NOT EXISTS (SELECT 1 FROM topic_meanings tm_d WHERE tm_d.topic_id = t_d.id AND tm_d.meaning_id = ${meaningId})))
   OR EXISTS (
     SELECT 1 FROM topic_meanings tm_k
     JOIN topics t_k ON t_k.id = tm_k.topic_id

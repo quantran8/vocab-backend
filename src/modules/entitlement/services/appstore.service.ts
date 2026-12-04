@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Clock } from '../../../common/clock';
-import { ENTITLEMENT_SOURCE } from '../../../common/constants/domain';
+import { ENTITLEMENT_SOURCE, ENTITLEMENT_STATUS } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { isUuid } from '../../../common/ids';
 import { AppConfig } from '../../../config/app-config';
@@ -34,7 +34,9 @@ export class AppStoreService {
     this.assertOurs(tx.bundleId, tx.productId);
     const owner = await this.repository.transactionOwner(tx.originalTransactionId);
     if (owner && owner !== userId) throw new ApiError('APPSTORE_TRANSACTION_OWNED');
-    await this.repository.upsertSubscription(userId, ENTITLEMENT_SOURCE.APPSTORE, entitlementFrom(tx, null, null), this.clock.now());
+    const update = entitlementFrom(tx, null, null);
+    if (await this.repository.revokedSince(tx.transactionId, update.signedAt)) update.status = ENTITLEMENT_STATUS.REVOKED;
+    await this.repository.upsertSubscription(userId, ENTITLEMENT_SOURCE.APPSTORE, update, this.clock.now());
     return this.entitlements.plan(userId);
   }
 
@@ -53,6 +55,7 @@ export class AppStoreService {
       subtype: notification.subtype ?? null,
       environment: notification.data?.environment ?? null,
       originalTransactionId: tx?.originalTransactionId ?? null,
+      transactionId: tx?.transactionId ?? null,
       signedAt: new Date(notification.signedDate),
     }, async (db) => {
       if (!tx || !HANDLED_NOTIFICATIONS.has(notification.notificationType)) return;

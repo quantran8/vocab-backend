@@ -39,8 +39,6 @@ const envSchema = z.object({
   ENABLE_CRON: z.stringbool().default(true),
   // Leaderboard launch gate (Ranking spec R14); LP and Tier work either way.
   RANKING_ENABLED: z.stringbool().default(false),
-  // Freemium launch gate: off, every learner has full access (old app builds keep working).
-  FREEMIUM_ENABLED: z.stringbool().default(true),
   FREE_MAX_TOPICS: z.coerce.number().int().positive().default(5),
   FREE_MAX_NEW_WORDS: z.coerce.number().int().nonnegative().default(90),
   REDEEM_ENABLED: z.stringbool().default(false),
@@ -122,7 +120,6 @@ export class AppConfig {
   readonly allowPlaceholderAudio = this.env.ALLOW_PLACEHOLDER_AUDIO;
   readonly enableCron = this.env.ENABLE_CRON;
   readonly rankingEnabled = this.env.RANKING_ENABLED;
-  readonly freemiumEnabled = this.env.FREEMIUM_ENABLED;
   readonly freeMaxTopics = this.env.FREE_MAX_TOPICS;
   readonly freeMaxNewWords = this.env.FREE_MAX_NEW_WORDS;
   readonly redeemEnabled = this.env.REDEEM_ENABLED;

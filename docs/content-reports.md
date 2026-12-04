@@ -18,7 +18,7 @@ A learner flags a problem in what they were shown: a learn card, a practice task
 
 ## Own edits cannot be reported
 
-If the reporter has an edit (`user_meaning_overrides`) on any Meaning the report targets, in their explanation locale, the report is refused with `422 REPORT_TARGET_OVERRIDDEN`. The learn card and tasks they saw were built from their own edit, and edits are never shown to reviewers (see `CLAUDE.md`). The app should hide the action on such Meanings.
+If the reporter has an edit (`user_meaning_overrides`) on any Meaning the report targets, in the language of the plan (the explanation locale for word detail), the report is refused with `422 REPORT_TARGET_OVERRIDDEN`. The learn card and tasks they saw were built from their own edit, and edits are never shown to reviewers (see `CLAUDE.md`). The app should hide the action on such Meanings. An expansion card also shows the Word's other Meanings with the learner's edits (`knownMeanings`); that field is dropped before the report is stored.
 
 Known gap: an edit deleted after the plan was issued is not detected, so that plan's snapshot can still carry the old edited text.
 

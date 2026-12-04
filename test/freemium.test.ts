@@ -14,7 +14,7 @@ const BUNDLE = 'com.visiongroup.syll';
 const b64 = (v: object) => Buffer.from(JSON.stringify(v)).toString('base64url');
 const jws = (payload: object) => `${b64({ alg: 'ES256', typ: 'JWT' })}.${b64(payload)}.c2ln`;
 
-const FLAGS = { FREEMIUM_ENABLED: 'true', REDEEM_ENABLED: 'true', APPSTORE_ALLOW_XCODE: 'true', FREE_MAX_TOPICS: '2', FREE_MAX_NEW_WORDS: '3', SPEECH_MONTHLY_MINUTES: '1' };
+const FLAGS = { REDEEM_ENABLED: 'true', APPSTORE_ALLOW_XCODE: 'true', FREE_MAX_TOPICS: '2', FREE_MAX_NEW_WORDS: '3', SPEECH_MONTHLY_MINUTES: '1' };
 
 describe('freemium', () => {
   let h: Harness;
@@ -38,7 +38,7 @@ describe('freemium', () => {
 
   beforeAll(async () => {
     Object.assign(process.env, FLAGS);
-    h = await createHarness();
+    h = await createHarness({ freePlan: true });
   });
   afterAll(async () => {
     await h.close();
@@ -204,6 +204,58 @@ describe('freemium', () => {
       await notify('EXPIRED', transaction({ signedDate: h.clock.now().getTime() })).expect(200);
       await notify('DID_RENEW', transaction({ signedDate: h.clock.now().getTime() - 3_600_000 })).expect(200);
       expect((await h.first(userEntitlements)).status).toBe('expired');
+    });
+
+    describe('paid periods', () => {
+      const at = (days: number) => h.clock.now().getTime() + days * DAY;
+      const sync = (tx: object, token = auth) => api('post', '/v1/me/subscriptions/appstore', token).send({ signedTransaction: jws(tx) }).expect(200);
+      const tier = async (token = auth) => (await me(token)).plan.tier;
+
+      it('keeps the grace period when the device sends its lapsed transaction again', async () => {
+        const lapsed = { purchaseDate: at(-31), expiresDate: at(-1) };
+        const signedRenewalInfo = jws({ environment: 'Xcode', originalTransactionId: 'orig-1', autoRenewStatus: 1, gracePeriodExpiresDate: at(15), signedDate: at(0) });
+        await notify('DID_FAIL_TO_RENEW', transaction(lapsed), undefined, { signedRenewalInfo }).expect(200);
+        expect(await tier()).toBe('premium');
+        h.clock.advance(1);
+        await sync(transaction(lapsed));
+        expect((await me()).plan).toMatchObject({ tier: 'premium', premiumUntil: new Date(at(15) - 3_600_000).toISOString() });
+        await notify('GRACE_PERIOD_EXPIRED', transaction(lapsed)).expect(200);
+        expect(await tier()).toBe('free');
+      });
+
+      it('a refund of an older period leaves the running one alone', async () => {
+        const first = { transactionId: 't-1', purchaseDate: at(-35), expiresDate: at(-5) };
+        const second = { transactionId: 't-2', purchaseDate: at(-5), expiresDate: at(25) };
+        await notify('DID_RENEW', transaction(second)).expect(200);
+        h.clock.advance(1);
+        await notify('REFUND', transaction({ ...first, revocationDate: at(0), signedDate: at(0) })).expect(200);
+        expect(await tier()).toBe('premium');
+        await notify('REFUND', transaction({ ...second, revocationDate: at(0), signedDate: at(0) })).expect(200);
+        expect(await tier()).toBe('free');
+      });
+
+      it('a newer period wins even when its payload was signed earlier', async () => {
+        const signed = at(0);
+        h.clock.advance(1);
+        await notify('REFUND', transaction({ transactionId: 't-1', purchaseDate: at(-35), expiresDate: at(-5), revocationDate: at(0), signedDate: at(0) })).expect(200);
+        await sync(transaction({ transactionId: 't-2', purchaseDate: at(-5), expiresDate: at(25), signedDate: signed }));
+        expect(await tier()).toBe('premium');
+      });
+
+      it('a payload from before a refund buys nothing on a new account', async () => {
+        const bought = transaction({ purchaseDate: at(0) });
+        await sync(bought);
+        h.clock.advance(1);
+        await notify('REFUND', { ...bought, revocationDate: at(0), signedDate: at(0) }).expect(200);
+        await h.db.delete(userEntitlements);
+        const again = await h.token('free-again');
+        await sync(bought, again);
+        expect(await tier(again)).toBe('free');
+
+        h.clock.advance(1);
+        await notify('REFUND_REVERSED', { ...bought, signedDate: at(0) }).expect(200);
+        expect(await tier(again)).toBe('premium');
+      });
     });
 
     it('records a notification for an account it cannot find', async () => {

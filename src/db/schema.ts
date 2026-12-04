@@ -605,6 +605,8 @@ export const userEntitlements = pgTable('user_entitlements', {
   autoRenew: boolean('auto_renew'),
   /** signedDate of the newest App Store payload (or when Play was last asked) applied; an older one arriving late is ignored. */
   signedAt: ts('signed_at'),
+  /** App Store: start of the paid period the row describes; NULL for Play and redeem codes. */
+  purchasedAt: ts('purchased_at'),
   redeemCode: text('redeem_code'),
   createdAt: createdAt(),
   updatedAt: ts('updated_at').notNull().defaultNow(),
@@ -616,6 +618,7 @@ export const appStoreNotifications = pgTable('appstore_notifications', {
   subtype: varchar('subtype', { length: 64 }),
   environment: varchar('environment', { length: 16 }),
   originalTransactionId: text('original_transaction_id'),
+  transactionId: text('transaction_id'),
   signedAt: ts('signed_at').notNull(),
   receivedAt: ts('received_at').notNull().defaultNow(),
 });

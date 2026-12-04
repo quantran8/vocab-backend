@@ -2,7 +2,7 @@ import {
   ASSESSMENT_INTENT, AssessmentIntent, PROMPT_TYPE, PromptType, TEMPLATE, Template, VARIANT, Variant,
 } from '../../common/constants/domain';
 import { POLICY } from '../../config/policy';
-import { splitGraphemes } from '../practice-evaluator/normalizer';
+import { normalizeAnswer, splitGraphemes } from '../practice-evaluator/normalizer';
 import { Rng, shuffle } from '../session-planner/domain/interleave';
 import { resolveAudioUrl } from './asset-url';
 import { copyFor } from './locale-copy';
@@ -108,7 +108,10 @@ export function buildSelectGloss(target: MeaningSnapshot, pool: DistractorView[]
 }
 
 export function buildSelectReverse(target: MeaningSnapshot, pool: DistractorView[], ctx: ResolveContext, rng: Rng) {
-  const wrong = pickDistractors(othersOf(target, pool).map((d) => d.lemma), target.lemma, rng);
+  // A synonym with the same gloss would be a second right answer.
+  const gloss = normalizeAnswer(target.meaningText);
+  const others = othersOf(target, pool).filter((d) => normalizeAnswer(d.meaningText) !== gloss);
+  const wrong = pickDistractors(others.map((d) => d.lemma), target.lemma, rng);
   if (!wrong) return null;
   const { options, correctOptionId } = buildOptions(target.lemma, wrong, rng);
   return assemble({

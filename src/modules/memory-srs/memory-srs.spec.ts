@@ -137,6 +137,19 @@ describe('FSRS', () => {
     expect(intervalDays(10)).toBeCloseTo(10, 6);
   });
 
+  it('a word answered right every day moves on, even a little earlier each day', () => {
+    let state = initialState({ grade: FSRS_GRADE.AGAIN, weight: 1 }, AT);
+    let reviews = 0;
+    for (let day = 1; day <= 14; day += 1) {
+      const at = new Date(AT.getTime() + day * (24 * 60 - 5) * 60_000);
+      if (state.nextReviewAt > at) continue;
+      state = applyReview(state, { grade: FSRS_GRADE.GOOD, weight: 1 }, at);
+      reviews += 1;
+    }
+    expect(reviews).toBeLessThan(6);
+    expect(state.stability).toBeGreaterThan(7);
+  });
+
   it('first state: a weak success starts between Hard and Good', () => {
     const good = initialState({ grade: FSRS_GRADE.GOOD, weight: 1 }, AT);
     const weak = initialState({ grade: FSRS_GRADE.GOOD, weight: 0.3 }, AT);

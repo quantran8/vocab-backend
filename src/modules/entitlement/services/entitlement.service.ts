@@ -12,10 +12,9 @@ export class EntitlementService {
 
   async plan(userId: string, now = this.clock.now()): Promise<PlanView> {
     const rows = await this.repository.entitlements(userId);
-    const enabled = this.config.freemiumEnabled;
     // The count is only read when the free tier applies.
-    const newWordsUsed = enabled && !currentEntitlement(rows, now) ? await this.repository.learnedCount(userId) : 0;
-    return planView(rows, now, { enabled, maxTopics: this.config.freeMaxTopics, maxNewWords: this.config.freeMaxNewWords, newWordsUsed });
+    const newWordsUsed = !currentEntitlement(rows, now) ? await this.repository.learnedCount(userId) : 0;
+    return planView(rows, now, { maxTopics: this.config.freeMaxTopics, maxNewWords: this.config.freeMaxNewWords, newWordsUsed });
   }
 
   /** New words the free tier still allows this learner, or null when nothing limits them. */
@@ -26,9 +25,10 @@ export class EntitlementService {
   /** Server switches the app follows. Ads only ever apply to a learner the free plan limits (`plan.limits`). */
   features() {
     return {
-      freemiumEnabled: this.config.freemiumEnabled,
+      // Always on; the apps offer Premium only when they see it.
+      freemiumEnabled: true,
       redeemEnabled: this.config.redeemEnabled,
-      adEverySessions: this.config.freemiumEnabled ? this.config.adEverySessions : 0,
+      adEverySessions: this.config.adEverySessions,
     };
   }
 

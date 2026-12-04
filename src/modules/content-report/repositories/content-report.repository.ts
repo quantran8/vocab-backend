@@ -44,12 +44,15 @@ export class ContentReportRepository {
   /** A learn step or task from the reporter's own stored plan; null when missing, foreign or purged. */
   async sessionContext(userId: string, sessionId: string, collection: 'learnSteps' | 'tasks', elementId: string) {
     const { rows: [row] } = await this.db.execute<{ element: Record<string, unknown> | null; locale: string; meanings: ReportedMeaning[]; overridden: boolean }>(sql`
-      WITH cfg AS (
-        SELECT explanation_locale AS locale FROM user_settings WHERE user_id = ${userId}::uuid
-      ), el AS (
-        SELECT e FROM learning_sessions s, jsonb_array_elements(s.plan -> ${collection}::text) e
+      WITH el AS (
+        -- knownMeanings carries the learner's own edits of the Word's other Meanings, which reviewers must never see.
+        SELECT e #- '{clientCard,knownMeanings}' AS e, s.scope_snapshot ->> 'locale' AS locale
+        FROM learning_sessions s, jsonb_array_elements(s.plan -> ${collection}::text) e
         WHERE s.id = ${sessionId}::uuid AND s.user_id = ${userId}::uuid AND s.mode <> ${SESSION_MODE.CHECKPOINT_CHALLENGE}
           AND e ->> 'id' = ${elementId}::text
+      ), cfg AS (
+        -- The plan's language, not today's setting: that is what was shown and what an edit applied to.
+        SELECT COALESCE((SELECT el.locale FROM el), explanation_locale) AS locale FROM user_settings WHERE user_id = ${userId}::uuid
       ), ids AS (
         SELECT (el.e ->> 'meaningId')::uuid AS id FROM el WHERE el.e ->> 'meaningId' IS NOT NULL
         UNION

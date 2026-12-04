@@ -11,6 +11,11 @@ const USER = 'postgres';
 const PASSWORD = 'postgres';
 const BASE_URL = `postgresql://${USER}:${PASSWORD}@localhost:${PORT}`;
 
+// embedded-postgres ends the process with code 0 once it goes idle, which would report failed tests as passed.
+process.prependListener('beforeExit', () => {
+  if (process.exitCode) process.exit(process.exitCode);
+});
+
 export default async function setup() {
   const dir = mkdtempSync(join(tmpdir(), 'vocab-pg-'));
   const pg = new EmbeddedPostgres({

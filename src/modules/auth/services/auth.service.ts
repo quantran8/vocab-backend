@@ -70,7 +70,8 @@ export class AuthService {
       throw error;
     }
     await this.provider.updatePassword(session.access_token, newPassword);
-    return { changed: true };
+    // The provider just ended every other session, the caller's included: the app must switch to this one.
+    return { changed: true, session: toSession(session) };
   }
 
   async refresh(refreshToken: string) {

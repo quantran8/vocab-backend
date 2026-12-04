@@ -12,7 +12,7 @@ import request from 'supertest';
 import { seedTopic, SeedWord } from '../../src/seed/seed-content';
 import { AppModule } from '../../src/app.module';
 import { Clock } from '../../src/common/clock';
-import { VALIDITY } from '../../src/common/constants/domain';
+import { ENTITLEMENT_SOURCE, ENTITLEMENT_STATUS, VALIDITY } from '../../src/common/constants/domain';
 import { addHours } from '../../src/common/constants/time';
 import { configureCors } from '../../src/common/http/cors';
 import { createHttpAdapter } from '../../src/common/http/http-adapter';
@@ -20,9 +20,11 @@ import { DB, Db, QueryStats } from '../../src/db/db';
 import { AdminService } from '../../src/modules/admin/services/admin.service';
 import { AudioStorage } from '../../src/modules/custom-words/providers/audio-storage';
 import { ApiError } from '../../src/common/http/api-error';
+import type { EntitlementRow } from '../../src/modules/entitlement/domain/entitlement';
 import type { PlaySubscription } from '../../src/modules/entitlement/domain/playstore';
 import { GooglePlayClient } from '../../src/modules/entitlement/providers/google-play.client';
 import { PubSubPushVerifier } from '../../src/modules/entitlement/providers/pubsub-push.verifier';
+import { EntitlementRepository } from '../../src/modules/entitlement/repositories/entitlement.repository';
 import { CustomWordsService } from '../../src/modules/custom-words/services/custom-words.service';
 import { GeneratedWord, GenerateRequest, LexicalProvider, SourceMeaning, TranslatedMeaning } from '../../src/modules/custom-words/providers/lexical.provider';
 import { TtsProvider } from '../../src/modules/custom-words/providers/tts.provider';
@@ -198,7 +200,10 @@ export interface Harness {
   countQueries: <T>(run: () => Promise<T>) => Promise<{ result: T; queries: number }>;
 }
 
-export async function createHarness(): Promise<Harness> {
+const PREMIUM: EntitlementRow = { source: ENTITLEMENT_SOURCE.REDEEM, status: ENTITLEMENT_STATUS.ACTIVE, expiresAt: new Date('2100-01-01'), productId: null, autoRenew: null };
+
+/** Learners are Premium unless the test is about the free plan. */
+export async function createHarness({ freePlan = false } = {}): Promise<Harness> {
   const { publicKey, privateKey } = await generateKeyPair('RS256');
   const jwk = { ...(await exportJWK(publicKey)), kid: 'test', alg: 'RS256', use: 'sig' };
   const authUsers: FakeAuthUser[] = [];
@@ -273,8 +278,6 @@ export async function createHarness(): Promise<Harness> {
     ELEVENLABS_VOICE_OPTIONS: 'alt-voice:Alt voice',
     ENABLE_CRON: 'false',
     RANKING_ENABLED: 'true',
-    // Only freemium.test.ts runs with the free plan on.
-    FREEMIUM_ENABLED: process.env.FREEMIUM_ENABLED ?? 'false',
     CORS_ORIGINS: CORS_TEST_ORIGIN,
   });
 
@@ -296,6 +299,12 @@ export async function createHarness(): Promise<Harness> {
   configureCors(app);
   await app.init();
   await app.getHttpAdapter().getInstance().ready();
+
+  if (!freePlan) {
+    const entitlements = app.get(EntitlementRepository);
+    const stored = entitlements.entitlements.bind(entitlements);
+    entitlements.entitlements = async (userId) => [...await stored(userId), PREMIUM];
+  }
 
   const db = app.get<Db>(DB);
   const stats = app.get(QueryStats);

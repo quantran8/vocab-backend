@@ -214,5 +214,5 @@ export const POLICY = {
   },
   // Admin bulk TTS: ElevenLabs allows 2 requests at once on the free plan (more on paid ones).
   audio: { maxBatchSize: 50, defaultBatchSize: 20, ttsConcurrency: 2, maxRefreshBatch: 200, maxUploadBytes: 5 * 1024 * 1024 },
-  customWords: { maxRoadmapWords: 500, dailyLookups: 30, maxTextLength: 64, maxContextLength: 200, maxMeaningsPerWord: 8, maxSensesPerDraft: 3 },
+  customWords: { maxRoadmapWords: 500, dailyLookups: 30, maxTextLength: 64, maxContextLength: 200, maxMeaningsPerWord: 8, maxSensesPerDraft: 3, translationRetry: { baseMs: 5 * 60_000, maxMs: 24 * 3_600_000 } },
 } as const;

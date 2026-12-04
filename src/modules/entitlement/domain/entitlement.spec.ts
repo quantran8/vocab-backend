@@ -8,7 +8,7 @@ const days = (n: number) => new Date(now.getTime() + n * 86_400_000);
 const row = (over: Partial<EntitlementRow> = {}): EntitlementRow => ({
   source: ENTITLEMENT_SOURCE.APPSTORE, status: ENTITLEMENT_STATUS.ACTIVE, expiresAt: days(10), productId: 'syll.premium.monthly', autoRenew: true, ...over,
 });
-const free = { enabled: true, maxTopics: 3, maxNewWords: 150, newWordsUsed: 40 };
+const free = { maxTopics: 3, maxNewWords: 150, newWordsUsed: 40 };
 
 describe('planView', () => {
   it('is Premium while an active or grace entitlement has not expired, keeping the longest', () => {
@@ -22,10 +22,8 @@ describe('planView', () => {
       tier: 'free', premiumUntil: null, source: null, productId: null, autoRenew: null, limits: { maxTopics: 3, maxNewWords: 150, newWordsUsed: 40 },
     });
   });
-  it('sets no limits while freemium is off', () => {
-    const plan = planView([], now, { ...free, enabled: false });
-    expect(plan).toMatchObject({ tier: 'free', limits: null });
-    expect(freeRemaining(plan)).toBeNull();
+  it('sets no limits on Premium', () => {
+    expect(freeRemaining(planView([row()], now, free))).toBeNull();
   });
   it('never reports a negative allowance', () => {
     expect(freeRemaining(planView([], now, { ...free, newWordsUsed: 200 }))).toBe(0);
@@ -50,7 +48,7 @@ describe('entitlementFrom', () => {
   };
   it('is active until the expiry, with auto-renew from the renewal info', () => {
     expect(entitlementFrom(tx, { originalTransactionId: '1', autoRenewStatus: 0, signedDate: now.getTime() + 1 }, NOTIFICATION.DID_CHANGE_RENEWAL_STATUS)).toEqual({
-      productId: 'p', originalTransactionId: '1', environment: 'Sandbox', status: 'active', expiresAt: days(30), autoRenew: false, signedAt: new Date(now.getTime() + 1),
+      productId: 'p', originalTransactionId: '1', environment: 'Sandbox', status: 'active', expiresAt: days(30), autoRenew: false, signedAt: new Date(now.getTime() + 1), purchasedAt: null,
     });
   });
   it('extends into the grace period', () => {
