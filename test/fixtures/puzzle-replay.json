@@ -1274,5 +1274,202 @@
    ],
    "result": null
   }
- ]
+ ],
+ "replay": {
+  "plan": {
+   "explanationLocale": "vi-VN",
+   "rules": {
+    "hearts": 3,
+    "visiblePairs": 4,
+    "heardFirst": 4
+   },
+   "reward": {
+    "pieces": 1,
+    "wagerPieces": 0
+   },
+   "order": [
+    "spelling",
+    "stress",
+    "match"
+   ],
+   "match": [
+    {
+     "id": "q1",
+     "word": "price",
+     "audioUrl": null,
+     "meaning": "giá"
+    },
+    {
+     "id": "q2",
+     "word": "nurse",
+     "audioUrl": null,
+     "meaning": "y tá"
+    },
+    {
+     "id": "q3",
+     "word": "screen",
+     "audioUrl": null,
+     "meaning": "màn hình"
+    }
+   ],
+   "stress": [
+    {
+     "id": "q4",
+     "word": "expensive",
+     "audioUrl": null,
+     "ipa": "/ɪkˈspensɪv/",
+     "syllables": [
+      "ex",
+      "pen",
+      "sive"
+     ],
+     "stressedIndex": 1
+    }
+   ],
+   "spelling": [
+    {
+     "id": "q5",
+     "word": "salary",
+     "audioUrl": null,
+     "meaning": "lương",
+     "shown": "salery",
+     "wrongIndex": 3,
+     "fixes": [
+      "i",
+      "a",
+      "o"
+     ],
+     "correctFix": "a"
+    },
+    {
+     "id": "q6",
+     "word": "profit",
+     "audioUrl": null,
+     "meaning": "lợi nhuận",
+     "shown": "proffit",
+     "wrongIndex": 3,
+     "fixes": [
+      "v",
+      "b",
+      ""
+     ],
+     "correctFix": ""
+    }
+   ],
+   "wager": null,
+   "notice": {
+    "repeatsWords": false,
+    "isShort": true
+   },
+   "startSegment": "stress"
+  },
+  "cases": [
+   {
+    "name": "replay clears from the lost stage",
+    "events": [
+     {
+      "seq": 1,
+      "type": "stress",
+      "questionId": "q4",
+      "syllableIndex": 1
+     },
+     {
+      "seq": 2,
+      "type": "match",
+      "wordQuestionId": "q2",
+      "meaningQuestionId": "q2"
+     },
+     {
+      "seq": 3,
+      "type": "match",
+      "wordQuestionId": "q1",
+      "meaningQuestionId": "q1"
+     },
+     {
+      "seq": 4,
+      "type": "match",
+      "wordQuestionId": "q3",
+      "meaningQuestionId": "q3"
+     }
+    ],
+    "result": {
+     "outcome": "cleared",
+     "heartsLeft": 3,
+     "pieces": 1
+    }
+   },
+   {
+    "name": "replay runs out of hearts again on the board",
+    "events": [
+     {
+      "seq": 1,
+      "type": "stress",
+      "questionId": "q4",
+      "syllableIndex": 0
+     },
+     {
+      "seq": 2,
+      "type": "match",
+      "wordQuestionId": "q1",
+      "meaningQuestionId": "q2"
+     },
+     {
+      "seq": 3,
+      "type": "match",
+      "wordQuestionId": "q2",
+      "meaningQuestionId": "q1"
+     }
+    ],
+    "result": {
+     "outcome": "out_of_hearts",
+     "heartsLeft": 0,
+     "pieces": 0
+    }
+   },
+   {
+    "name": "replay refuses the stages already cleared",
+    "events": [
+     {
+      "seq": 1,
+      "type": "spelling",
+      "questionId": "q5",
+      "letterIndex": 3,
+      "fix": "a"
+     },
+     {
+      "seq": 2,
+      "type": "spelling",
+      "questionId": "q6",
+      "letterIndex": 3,
+      "fix": ""
+     },
+     {
+      "seq": 3,
+      "type": "stress",
+      "questionId": "q4",
+      "syllableIndex": 1
+     },
+     {
+      "seq": 4,
+      "type": "match",
+      "wordQuestionId": "q2",
+      "meaningQuestionId": "q2"
+     },
+     {
+      "seq": 5,
+      "type": "match",
+      "wordQuestionId": "q1",
+      "meaningQuestionId": "q1"
+     },
+     {
+      "seq": 6,
+      "type": "match",
+      "wordQuestionId": "q3",
+      "meaningQuestionId": "q3"
+     }
+    ],
+    "result": null
+   }
+  ]
+ }
 }

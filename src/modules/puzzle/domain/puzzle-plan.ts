@@ -38,6 +38,8 @@ export interface PuzzlePlan extends PuzzleSet {
   rules: { hearts: number; visiblePairs: number; heardFirst: number };
   /** Both 0 when the turn has no piece to win. */
   reward: { pieces: number; wagerPieces: number };
+  /** A replay starts at the stage the first try ran out of hearts in; the stages before it stay cleared. */
+  startStage?: PuzzleStage;
 }
 
 /** What happened to one word in one kind of question. */
@@ -56,5 +58,6 @@ export function planView(plan: PuzzlePlan) {
     spelling: plan.spelling.map(({ misspellingId: _misspellingId, ...question }) => strip(question)),
     wager: plan.wager && strip(plan.wager),
     notice: plan.notice,
+    ...(plan.startStage && { startSegment: plan.startStage }),
   };
 }

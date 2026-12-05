@@ -61,19 +61,23 @@ describe('Puzzle challenge', () => {
     await api('post', `/v1/sessions/${plan.sessionId}/commit`).send(answers(plan)).expect(200);
   }
 
-  /** Plays like the app: `miss` of the first questions wrong, then the wager when asked to. */
-  function play(set: Json, { miss = 0, wager = undefined as 'win' | 'lose' | undefined } = {}) {
+  /** Plays like the app, from the plan's start stage: `miss` of the first questions from stage `missFrom` on wrong, then the wager when asked to. */
+  function play(set: Json, { miss = 0, missFrom = 0, wager = undefined as 'win' | 'lose' | undefined } = {}) {
     const events: Json[] = [];
     let left = miss;
     let hearts = set.rules.hearts;
     const add = (event: Json) => events.push({ seq: events.length + 1, ...event });
+    let stageIndex = 0;
     const wrong = () => {
-      if (left === 0) return false;
+      if (left === 0 || stageIndex < missFrom) return false;
       left -= 1;
       hearts -= 1;
       return true;
     };
-    for (const stage of set.order) {
+    const start = set.startSegment ? set.order.indexOf(set.startSegment) : 0;
+    for (const [s, stage] of set.order.entries()) {
+      stageIndex = s;
+      if (s < start) continue;
       for (const [i, q] of set[stage].entries()) {
         if (hearts === 0) break;
         if (stage === 'stress') add({ type: 'stress', questionId: q.id, syllableIndex: wrong() ? (q.stressedIndex + 1) % 3 : q.stressedIndex });
@@ -403,6 +407,20 @@ describe('Puzzle challenge', () => {
       await replay(set.turnId).expect(409);
       await placeAll();
       await openTurn().expect(201);
+    });
+
+    it('starts at the stage the hearts ran out in, from every entry point', async () => {
+      const { set, result } = await playTurn({ ...LOSE, missFrom: 1 });
+      const lost = set.order[1];
+      expect(result).toMatchObject({ outcome: 'out_of_hearts', canReplay: true, lostStage: lost });
+      expect(await overview()).toMatchObject({ state: 'replay', replaySegment: lost });
+      expect(set.startSegment).toBeUndefined();
+
+      const again = (await replay(set.turnId).expect(201)).body;
+      expect(again).toMatchObject({ kind: 'replay', startSegment: lost, wager: null });
+      expect((await openTurn().expect(200)).body).toEqual(again);
+      expect((await commit(again.attemptId, play(again)).expect(200)).body.result).toMatchObject({ outcome: 'cleared', pieces: 1 });
+      expect((await overview()).replaySegment).toBeNull();
     });
 
     it('needs no ad for Premium or with ads off, whatever the app sends', async () => {

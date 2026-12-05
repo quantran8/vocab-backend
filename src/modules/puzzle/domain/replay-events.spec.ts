@@ -64,6 +64,18 @@ const run = (name: string) => {
   return replay.ok ? replay.result : null;
 };
 
+/** A replay after running out of hearts in stress: spelling stays cleared, no wager. */
+const replayPlan: PuzzlePlan = { ...plan, wager: null, reward: { pieces: 1, wagerPieces: 0 }, startStage: 'stress' };
+const replayCases: Record<string, Draft[]> = {
+  'replay clears from the lost stage': [stress(1), match('q2'), match('q1'), match('q3')],
+  'replay runs out of hearts again on the board': [stress(0), match('q1', 'q2'), match('q2', 'q1')],
+  'replay refuses the stages already cleared': [...SPELLED, stress(1), match('q2'), match('q1'), match('q3')],
+};
+const runReplay = (name: string) => {
+  const replay = replayEvents(replayPlan, seq(replayCases[name]));
+  return replay.ok ? replay.result : null;
+};
+
 describe('replayEvents', () => {
   it.each([
     ['clears and stops', 'cleared', 3, 1],
@@ -94,6 +106,19 @@ describe('replayEvents', () => {
     expect(replayEvents(practice, seq(CLEARED))).toMatchObject({ ok: true, result: { outcome: 'cleared', pieces: 0 } });
   });
 
+  it('names the stage the hearts ran out in', () => {
+    expect(run('runs out of hearts in stress')!.lostStage).toBe('stress');
+    expect(run('runs out of hearts on the board')!.lostStage).toBe('match');
+    expect(run('clears and stops')!.lostStage).toBeNull();
+  });
+
+  it('starts a replay at the lost stage with full hearts', () => {
+    expect(runReplay('replay clears from the lost stage')).toMatchObject({ outcome: 'cleared', heartsLeft: 3, pieces: 1, lostStage: null });
+    expect(runReplay('replay runs out of hearts again on the board')).toMatchObject({ outcome: 'out_of_hearts', pieces: 0, lostStage: 'match' });
+    expect(runReplay('replay refuses the stages already cleared')).toBeNull();
+    expect(replayEvents({ ...replayPlan, order: ['spelling', 'match'] }, seq([match('q1')])).ok).toBe(false);
+  });
+
   it('records only answered words, a wrong pair against its English card', () => {
     const asked = run('runs out of hearts on the board')!.asked;
     expect(asked.map((a) => [a.kind, a.wordId, a.missed])).toEqual([
@@ -107,12 +132,14 @@ describe('replayEvents', () => {
 
   // iOS and Android grade the same file. Regenerate with `pnpm test:unit -u` whenever the rules change, then copy it to the apps.
   it('matches the fixture shared with the apps', async () => {
+    const view = (all: Record<string, Draft[]>, grade: (name: string) => ReturnType<typeof run>) => Object.entries(all).map(([name, events]) => {
+      const result = grade(name);
+      return { name, events: seq(events), result: result && { outcome: result.outcome, heartsLeft: result.heartsLeft, pieces: result.pieces } };
+    });
     const fixture = {
       plan: planView(plan),
-      cases: Object.entries(cases).map(([name, events]) => {
-        const result = run(name);
-        return { name, events: seq(events), result: result && { outcome: result.outcome, heartsLeft: result.heartsLeft, pieces: result.pieces } };
-      }),
+      cases: view(cases, run),
+      replay: { plan: planView(replayPlan), cases: view(replayCases, runReplay) },
     };
     await expect(`${JSON.stringify(fixture, null, 1)}\n`).toMatchFileSnapshot('../../../../test/fixtures/puzzle-replay.json');
   });
