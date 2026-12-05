@@ -219,7 +219,13 @@ describe('composeSet', () => {
       expect(only(long())?.wager?.word).toBe(lemma);
       expect(only(long({ misspellings: mistakes.slice(0, 1) })).wager).toBeNull();
       expect(only(long({ misspellings: [swap(lemma, 5, 'k', ['s', 'g']), swap(lemma, 6, 'l', ['n', 'w'])] })).wager).toBeNull();
-      expect(only(long({ syllables: ['prescrip', 'tion'] })).wager).toBeNull();
+      expect(only(long({ syllables: ['prescription'] })).wager).toBeNull();
+      expect(only(long({ syllables: ['prescrip', 'tion'] })).wager?.word).toBe(lemma);
+      const short = (shortLemma: string, syllables: string[]) => only(long({
+        lemma: shortLemma, syllables, misspellings: [extra(shortLemma, 1, 'r', ['x', 'q']), swap(shortLemma, 4, 'e', ['a', 'o'])],
+      })).wager?.word ?? null;
+      expect(short('profit', ['prof', 'it'])).toBe('profit');
+      expect(short('rapid', ['rap', 'id'])).toBeNull();
       expect(only(long(), { lastWagerLemma: 'information' }).wager).toBeNull();
       expect(only(long(), { lastWagerLemma: 'expensive' }).wager?.word).toBe(lemma);
       const none = only(long(), { offerWager: false });

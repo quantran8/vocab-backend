@@ -21,8 +21,8 @@ describe('Challenge Map (Match Madness)', () => {
   const api = (method: 'get' | 'post' | 'put' | 'delete', path: string, token = auth) =>
     h.http()[method](path).set('Authorization', `Bearer ${token}`);
   const map = async (token = auth) => (await api('get', '/v1/me/challenge-map', token).expect(200)).body;
-  const issue = (chapterNo: number, levelNo: number, token = auth) =>
-    api('post', `/v1/challenge/chapters/${chapterNo}/levels/${levelNo}/runs`, token).send({});
+  const issue = (chapterNo: number, levelNo: number, token = auth, body: object = {}) =>
+    api('post', `/v1/challenge/chapters/${chapterNo}/levels/${levelNo}/runs`, token).send(body);
   const start = (runId: string, token = auth) => api('post', `/v1/challenge/runs/${runId}/start`, token).send({});
   const commit = (runId: string, body: object, token = auth) => api('post', `/v1/challenge/runs/${runId}/commit`, token).send(body);
   const advanceMs = (ms: number) => h.clock.advance(ms / MS_PER_HOUR);
@@ -48,7 +48,7 @@ describe('Challenge Map (Match Madness)', () => {
     const add = (wordTileId: string, meaningTileId: string) =>
       events.push({ seq: events.length + 1, type: 'match', elapsedMs: (events.length + 1) * (opts.stepMs ?? 1000), wordTileId, meaningTileId });
     while (!board.done && board.correctCount < (opts.stop ?? Infinity)) {
-      const [pair, other] = board.active;
+      const [pair, other] = board.matchable;
       if (opts.wrongAt?.includes(board.correctCount) && other) {
         add(pair.wordTileId, other.meaningTileId);
         opts.wrongAt = opts.wrongAt.filter((n) => n !== board.correctCount);
@@ -168,13 +168,25 @@ describe('Challenge Map (Match Madness)', () => {
         status: 'issued', gameMode: 'match_madness', chapterNo: 1, levelNo: 1, policyVersion: challenge.version, contentVersion: 1,
         explanationLocale: 'vi-VN', goalMatches: 8, visiblePairs: 3, timeLimitMs: 90_000,
         starCriteria: { two: { maxElapsedMs: 80_000, maxMistakes: 2 }, three: { maxElapsedMs: 60_000, maxMistakes: 0 } },
-        score: challenge.score,
+        score: challenge.score, refill: 'together',
       });
       expect(run.pairs).toHaveLength(8);
       expect(new Set(run.pairs.map((p: { word: string }) => p.word)).size).toBe(8);
       expect(JSON.stringify(run)).not.toContain('meaningId');
       const stored = await h.first(challengeRuns, eq(challengeRuns.id, run.runId));
       expect(stored.plan!.pairs.map((p) => p.pairId)).toEqual(run.pairs.map((p: { pairId: string }) => p.pairId));
+    });
+
+    it('refills staggered only for a client that lists it, and replays such a run', async () => {
+      const run: IssuedRun = (await issue(1, 1, auth, { boardRefills: ['together', 'staggered'] }).expect(201)).body;
+      expect(run.refill).toBe('staggered');
+      const stored = await h.first(challengeRuns, eq(challengeRuns.id, run.runId));
+      expect(stored.plan!.refill).toBe('staggered');
+      await start(run.runId).expect(200);
+      const body = cleared(play(run, { wrongAt: [2] }));
+      advanceMs(body.endedElapsedMs);
+      expect((await commit(run.runId, body).expect(200)).body).toMatchObject({ result: { outcome: 'cleared', mistakes: 1 } });
+      await issue(1, 1, auth, { boardRefills: ['zigzag'] }).expect(400);
     });
 
     it('allows one open run; quit before start abandons it without an attempt', async () => {

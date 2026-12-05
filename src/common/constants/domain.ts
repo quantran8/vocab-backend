@@ -290,6 +290,9 @@ export const CHALLENGE_NEXT_ACTION = { PLAY_NEXT_LEVEL: 'play_next_level', OPEN_
 export type ChallengeNextAction = (typeof CHALLENGE_NEXT_ACTION)[keyof typeof CHALLENGE_NEXT_ACTION];
 export const TILE_SIDE = { WORD: 'word', MEANING: 'meaning' } as const;
 export type TileSide = (typeof TILE_SIDE)[keyof typeof TILE_SIDE];
+/** How Match Madness refills the board; frozen in each plan (FRONTEND_FLOW 12.3). */
+export const BOARD_REFILL = { TOGETHER: 'together', STAGGERED: 'staggered' } as const;
+export type BoardRefill = (typeof BOARD_REFILL)[keyof typeof BOARD_REFILL];
 
 export const PUZZLE_STAGE = { MATCH: 'match', STRESS: 'stress', SPELLING: 'spelling' } as const;
 export type PuzzleStage = (typeof PUZZLE_STAGE)[keyof typeof PUZZLE_STAGE];

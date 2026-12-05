@@ -1,4 +1,4 @@
-import { EVIDENCE_CLASS, PRONUNCIATION_BAND, TEMPLATE, TIER_KEY } from '../common/constants/domain';
+import { BOARD_REFILL, EVIDENCE_CLASS, PRONUNCIATION_BAND, TEMPLATE, TIER_KEY } from '../common/constants/domain';
 import { HOURS_PER_DAY } from '../common/constants/time';
 
 // Every [TRIAL] value from the spec; tune here, not at call sites.
@@ -141,7 +141,9 @@ export const POLICY = {
   journey: { defaultHistorySegments: 2, maxHistorySegments: 10, defaultFutureSegments: 1, maxFutureSegments: 3 },
   // Match Madness [TRIAL]: recognition practice only, never SRS or speaking progress. Bump `version` when any value changes.
   challenge: {
-    version: 'match-madness-trial-v1',
+    version: 'match-madness-trial-v2',
+    // Issued only to clients that list it in `boardRefills`; the rest get `together`. Needs visiblePairs >= 3.
+    refill: BOARD_REFILL.STAGGERED,
     chapterNewMeaningCount: 12,
     chapterReviewMeaningCount: 3,
     // Bounds one candidate read; dedup by word and gloss only drops a few rows.
@@ -168,7 +170,7 @@ export const POLICY = {
   },
   // Puzzle challenge [TRIAL], docs/daily-challenge.md. hearts and reward are frozen into each plan. Bump `version` when any value changes.
   puzzle: {
-    version: 'puzzle-trial-v2',
+    version: 'puzzle-trial-v3',
     minWords: 6,
     questions: { match: 6, stress: 4, spelling: 3, maxVowelSwaps: 2 },
     hearts: 3,
@@ -177,7 +179,7 @@ export const POLICY = {
     heardFirst: 4,
     reward: { pieces: 1, wagerPieces: 2 },
     // errorWeights: how often a wager word carries 1, 2 or 3 wrong letters.
-    wager: { minSyllables: 3, minLetters: 8, errorWeights: { 1: 45, 2: 45, 3: 10 } },
+    wager: { minSyllables: 2, minLetters: 6, errorWeights: { 1: 25, 2: 50, 3: 25 } },
     traySize: 3,
     maxEvents: 60,
     // Square pictures, sharp enough to save and share.
