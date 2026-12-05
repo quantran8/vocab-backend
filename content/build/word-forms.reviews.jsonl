@@ -1455,3 +1455,5 @@
 {"key":"consent","sourceHash":"75f51fee36baffd3","problems":[{"kind":"missing_misspelling","note":"Add \"conscent\" (extra \"c\" after \"s\", rightFix \"\"), a common misspelling influenced by \"conscience\". Do not use \"concent\": it is an archaic real word."}],"model":"claude-code"}
 {"key":"enthusiasm","sourceHash":"e014aaab3b06cc4a","problems":[],"model":"claude-code"}
 {"key":"consent","sourceHash":"396435d614b9316d","problems":[{"kind":"unnatural_misspelling","note":"\"connsent\" (doubled n) is not a mistake people commonly make with this word. Drop it and use the well-known \"concent\" instead (wrongLetter \"c\", rightFix \"s\", decoys e.g. \"z\", \"t\")."}],"model":"claude-code"}
+{"key":"consent","sourceHash":"d157bc76a0a792d5","problems":[],"model":"human"}
+{"key":"retailer","sourceHash":"566eddf7cf47bd8c","problems":[],"model":"human"}
