@@ -57,7 +57,7 @@ CREATE TABLE word_misspellings (
 { "lemma": "price",     "syllables": ["price"],             "stressedIndex": { "noun": null } }
 { "lemma": "record",    "syllables": ["rec", "ord"],        "stressedIndex": { "noun /ˈrekərd/": 0, "verb /rɪˈkɔːrd/": 1 } }
 
-// word_misspellings, 2–3 dòng mỗi từ; từ 8 chữ cái trở lên thì cố gắng có 3
+// word_misspellings, 2–3 dòng mỗi từ; từ 6 chữ cái trở lên thì cố gắng có 3
 { "lemma": "salary",   "shown": "salery",    "wrongIndex": 3, "correctFix": "a", "decoys": ["i", "o"] }
 { "lemma": "profit",   "shown": "proffit",   "wrongIndex": 3, "correctFix": "",  "decoys": ["v", "b"] }
 { "lemma": "exercise", "shown": "excercise", "wrongIndex": 2, "correctFix": "",  "decoys": ["s", "k"] }
@@ -84,7 +84,7 @@ Dòng không đạt thì không nạp.
 `word_misspellings.id` phải giữ nguyên khi nạp lại, để việc đổi lỗi sai giữa các lần gặp không bị mất.
 
 **Cho câu cược và luật 11:**
-- Từ từ 8 chữ cái và 3 âm tiết trở lên cần ít nhất hai lỗi ở hai chỗ cách nhau ít nhất một chữ, thì mới dùng được ở câu cược.
+- Từ từ 6 chữ cái và 2 âm tiết trở lên cần ít nhất hai lỗi ở hai chỗ cách nhau ít nhất một chữ, thì mới dùng được ở câu cược.
 - Không soạn toàn lỗi đổi nguyên âm. Mỗi từ nên có một lỗi kiểu khác (chữ đôi, phụ âm, chữ thừa) nếu có lỗi tự nhiên.
 
 Từ người học tự thêm, nếu pipeline chưa có dữ liệu, chỉ xuất hiện ở chặng nối.
@@ -220,7 +220,7 @@ Một câu SQL trả về tối đa `poolScanLimit` (500) từ, mỗi từ một
 | Nối | Mọi từ dùng được |
 | Trọng âm | `words.syllables` khác `NULL` và có nghĩa đã học mà `pronunciations.stressed_index` khác `NULL` (của đúng IPA đã publish). Câu hỏi dùng nghĩa đó, chọn theo seed |
 | Chính tả | Có ít nhất một dòng `word_misspellings` |
-| Câu cược | Từ 8 chữ cái và 3 âm tiết, có nghĩa đã học hỏi trọng âm được (và có câu ví dụ, khi các nghĩa của từ nhấn khác nhau), và ghép được ít nhất hai lỗi chính tả (mục "Câu cược") |
+| Câu cược | Từ 6 chữ cái và 2 âm tiết trở lên, có nghĩa đã học hỏi trọng âm được (và có câu ví dụ, khi các nghĩa của từ nhấn khác nhau), và ghép được ít nhất hai lỗi chính tả (mục "Câu cược") |
 
 ### So sánh hai từ (luật 7)
 
@@ -253,12 +253,12 @@ Bước 3 khi chọn 6 từ theo thứ tự ưu tiên có thể mắc kẹt vì 
 
 Một từ, hai bước: sửa hết lỗi chính tả, rồi chạm âm tiết được nhấn. Người chơi không được biết có mấy chữ sai.
 
-- Seed chọn **1, 2 hoặc 3 lỗi** theo `wager.errorWeights` (45/45/10), không quá số lỗi ghép được của từ. Mọi từ cược đều phải ghép được ít nhất hai lỗi, nên không từ nào để lộ là chỉ có một lỗi.
+- Seed chọn **1, 2 hoặc 3 lỗi** theo `wager.errorWeights` (25/50/25), không quá số lỗi ghép được của từ. Mọi từ cược đều phải ghép được ít nhất hai lỗi, nên không từ nào để lộ là chỉ có một lỗi.
 - **Ghép lỗi:** mỗi dòng `word_misspellings` là một chỗ sửa so với lemma. Áp các chỗ đã chọn từ cuối từ về đầu từ, rồi tính lại `wrongIndex` trên từ đã ghép. Hai lỗi ghép được với nhau khi giữa chúng còn ít nhất một chữ đúng.
 - Kiểm tra lại bằng hàm thuần: áp đủ các cách sửa đúng thì phải ra lemma, thiếu một cách thì không.
 - Không có câu cược khi bộ tranh chỉ còn thiếu 1 mảnh, hoặc không còn mảnh nào để giành.
 
-Từ ghép nhiều lỗi không được kiểm tra có trùng từ thật hay không. Từng lỗi đã được kiểm tra lúc nạp, và từ 8 chữ cái trở lên có hai chỗ sai gần như không thể là từ thật.
+Từ ghép nhiều lỗi không được kiểm tra có trùng từ thật hay không. Từng lỗi đã được kiểm tra lúc nạp, và từ 6 chữ cái trở lên có hai chỗ sai hiếm khi là từ thật.
 
 ### Đề của lần chơi lại
 
@@ -507,7 +507,7 @@ puzzle: {
   questions: { match: 6, stress: 4, spelling: 3, maxVowelSwaps: 2 },
   hearts: 3, visiblePairs: 4,
   reward: { pieces: 1, wagerPieces: 2 },
-  wager: { minSyllables: 3, minLetters: 8, errorWeights: { 1: 45, 2: 45, 3: 10 } },
+  wager: { minSyllables: 2, minLetters: 6, errorWeights: { 1: 25, 2: 50, 3: 25 } },
   traySize: 3, maxEvents: 60,
   poolScanLimit: 500, unlockScanLimit: 50, eventsRetentionDays: 90,
 }

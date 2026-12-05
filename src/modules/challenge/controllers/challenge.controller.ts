@@ -1,7 +1,7 @@
 import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post } from '@nestjs/common';
 import { AuthUser, CurrentUser } from '../../../common/auth/auth.decorators';
 import { ZodPipe } from '../../../common/http/zod.pipe';
-import { CommitRunBody, commitRunSchema, LevelParams, levelParamsSchema } from '../dto/challenge.schemas';
+import { CommitRunBody, commitRunSchema, IssueRunBody, issueRunSchema, LevelParams, levelParamsSchema } from '../dto/challenge.schemas';
 import { ChallengeMapService } from '../services/challenge-map.service';
 import { ChallengeRunService } from '../services/challenge-run.service';
 
@@ -15,8 +15,12 @@ export class ChallengeController {
   }
 
   @Post('challenge/chapters/:chapterNo/levels/:levelNo/runs')
-  issue(@CurrentUser() user: AuthUser, @Param(new ZodPipe(levelParamsSchema)) params: LevelParams) {
-    return this.runs.issue(user.id, params.chapterNo, params.levelNo);
+  issue(
+    @CurrentUser() user: AuthUser,
+    @Param(new ZodPipe(levelParamsSchema)) params: LevelParams,
+    @Body(new ZodPipe(issueRunSchema)) body: IssueRunBody,
+  ) {
+    return this.runs.issue(user.id, params.chapterNo, params.levelNo, body?.boardRefills ?? []);
   }
 
   @Post('challenge/runs/:runId/start')

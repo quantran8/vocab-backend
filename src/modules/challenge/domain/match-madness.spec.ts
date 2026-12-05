@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { BOARD_REFILL, BoardRefill } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 import { Board, buildPlan, buildQueue, columnOrder, hashHex, LevelRule, MatchEvent, replay, RunPlan, SlotContent, starsFor } from './match-madness';
 
@@ -7,10 +8,10 @@ const [L1, L2, L3]: readonly LevelRule[] = rules.levels;
 const content = (n: number, prefix = 'm'): SlotContent[] =>
   Array.from({ length: n }, (_, i) => ({ meaningId: `${prefix}${String(i).padStart(2, '0')}`, lemma: `w${prefix}${i}`, gloss: `g${prefix}${i}` }));
 
-function plan(level: LevelRule, core = content(12), review: SlotContent[] = [], seed = 'seed-1'): RunPlan {
+function plan(level: LevelRule, core = content(12), review: SlotContent[] = [], seed = 'seed-1', refill?: BoardRefill): RunPlan {
   let n = 0;
   const queue = buildQueue({ seed, level, rules, core, review })!;
-  return buildPlan({ seed, explanationLocale: 'vi-VN', level, rules, queue, newId: () => `id-${String(n++).padStart(3, '0')}` });
+  return buildPlan({ seed, explanationLocale: 'vi-VN', level, rules, queue, newId: () => `id-${String(n++).padStart(3, '0')}`, refill });
 }
 
 /** Plays the board in on-screen order; `wrongAt` inserts a wrong pair before those correct-match counts. */
@@ -22,10 +23,11 @@ function play(p: RunPlan, opts: { stepMs?: number; wrongAt?: number[]; stopAfter
   const seen: string[][] = [];
   while (!board.done && board.correctCount < (opts.stopAfter ?? Infinity)) {
     const { words } = board.order();
-    seen.push(board.active.map((a) => a.meaningId));
-    const pair = board.active.find((a) => a.wordTileId === words[0])!;
-    if (opts.wrongAt?.includes(board.correctCount) && board.active.length > 1) {
-      const other = board.active.find((a) => a !== pair)!;
+    seen.push(board.matchable.map((a) => a.meaningId));
+    const id = words.find((w) => board.matchable.some((a) => a.wordTileId === w));
+    const pair = board.matchable.find((a) => a.wordTileId === id)!;
+    if (opts.wrongAt?.includes(board.correctCount) && board.matchable.length > 1) {
+      const other = board.matchable.find((a) => a !== pair)!;
       add(pair.wordTileId, other.meaningTileId);
       board.match(pair.wordTileId, other.meaningTileId);
       opts.wrongAt = opts.wrongAt.filter((n) => n !== board.correctCount);
@@ -97,13 +99,13 @@ describe('Board', () => {
   it('shows visiblePairs at a time and refills after each correct match only', () => {
     const p = plan(L2);
     const board = new Board(p, rules.minMatchesBetweenRepeats);
-    expect(board.active).toHaveLength(4);
-    const [a, b] = board.active;
+    expect(board.matchable).toHaveLength(4);
+    const [a, b] = board.matchable;
     expect(board.match(a.wordTileId, b.meaningTileId)).toBe(false);
-    expect(board.active).toHaveLength(4);
+    expect(board.matchable).toHaveLength(4);
     expect(board.match(a.wordTileId, a.meaningTileId)).toBe(true);
-    expect(board.active).toHaveLength(4);
-    expect(board.active).not.toContain(a);
+    expect(board.matchable).toHaveLength(4);
+    expect(board.matchable).not.toContain(a);
     expect(board.match(a.wordTileId, a.meaningTileId)).toBeNull();
   });
 
@@ -114,14 +116,101 @@ describe('Board', () => {
     const board = new Board(p, rules.minMatchesBetweenRepeats);
     const matchedAt = new Map<string, number>();
     while (!board.done) {
-      for (const a of board.active) {
+      for (const a of board.matchable) {
         const last = matchedAt.get(a.meaningId);
         if (last !== undefined) expect(board.correctCount - last).toBeGreaterThanOrEqual(rules.minMatchesBetweenRepeats);
       }
-      const pair = board.active[0];
+      const pair = board.matchable[0];
       board.match(pair.wordTileId, pair.meaningTileId);
       matchedAt.set(pair.meaningId, board.correctCount);
     }
+  });
+});
+
+describe('Board, staggered refill', () => {
+  const staggered = (level: LevelRule, seed = 'seed-1', core = content(12), review: SlotContent[] = []) =>
+    plan(level, core, review, seed, BOARD_REFILL.STAGGERED);
+  const tiles = (board: Board) => ({ words: new Set(board.words), meanings: new Set(board.meanings) });
+
+  it('is frozen in the plan, and only for boards of 3 pairs or more', () => {
+    expect(plan(L2).refill).toBe(BOARD_REFILL.TOGETHER);
+    expect(staggered(L1).refill).toBe(BOARD_REFILL.STAGGERED);
+    expect(staggered({ ...L1, visiblePairs: 2 }).refill).toBe(BOARD_REFILL.TOGETHER);
+  });
+
+  it('brings the next pairs in one half at a time (FRONTEND_FLOW 12.3 example)', () => {
+    const p = staggered(L2);
+    const [A, B, C, D, E, F] = p.pairs;
+    const board = new Board(p, rules.minMatchesBetweenRepeats);
+    expect(board.words).toEqual([A, B, C, D]);
+    expect(board.meanings).toEqual([A, B, C, D]);
+
+    board.match(B.wordTileId, B.meaningTileId);
+    expect(board.words).toEqual([A, C, D, E]);
+    expect(board.meanings).toEqual([A, C, D, F]);
+    expect(board.matchable).toEqual([A, C, D]);
+
+    board.match(A.wordTileId, A.meaningTileId);
+    expect(board.words).toEqual([C, D, E, F]);
+    expect(board.meanings).toEqual([C, D, F, E]);
+    expect(board.matchable).toEqual([C, D, E, F]);
+  });
+
+  it('a tile whose partner is not on the board yet is a wrong match, not an unknown tile', () => {
+    const p = staggered(L2);
+    const [A, B, , , E, F] = p.pairs;
+    const board = new Board(p, rules.minMatchesBetweenRepeats);
+    board.match(B.wordTileId, B.meaningTileId);
+    expect(board.match(E.wordTileId, A.meaningTileId)).toBe(false);
+    expect(board.match(E.wordTileId, F.meaningTileId)).toBe(false);
+    expect(board.match(E.wordTileId, E.meaningTileId)).toBeNull();
+  });
+
+  // Every level, several seeds, matching the first or the last matchable pair in screen order.
+  const cases = [L1, L2, L3].flatMap((level, i) => ['s1', 's2', 's3', 's4'].flatMap((seed) =>
+    ([0, -1] as const).map((pick) => ({ name: `level ${i + 1}, ${seed}, pick ${pick}`, level, seed, pick }))));
+
+  it.each(cases)('$name: new tiles never pair up, the board never stalls, the run ends', ({ level, seed, pick }) => {
+    const p = staggered(level, seed, content(12), level.useReview ? content(3, 'r') : []);
+    const board = new Board(p, rules.minMatchesBetweenRepeats);
+    const matchedAt = new Map<string, number>();
+    // An emptied board takes the head of the queue even inside the repeat gap (rule 1's last resort).
+    const lastResort = new Set<string>();
+    while (!board.done) {
+      const playable = board.matchable;
+      expect(playable.length).toBeGreaterThan(0);
+      const onBoard = [...new Set([...board.words, ...board.meanings])];
+      expect(new Set(onBoard.map((x) => x.meaningId)).size).toBe(onBoard.length);
+      expect(board.words.length).toBeLessThanOrEqual(level.visiblePairs);
+      expect(board.meanings.length).toBeLessThanOrEqual(level.visiblePairs);
+      expect(board.words.filter((x) => !board.meanings.includes(x)).length).toBeLessThanOrEqual(1);
+      expect(board.meanings.filter((x) => !board.words.includes(x)).length).toBeLessThanOrEqual(1);
+      for (const x of onBoard) {
+        const last = matchedAt.get(x.meaningId);
+        if (last !== undefined && !lastResort.has(x.pairId)) expect(board.correctCount - last).toBeGreaterThanOrEqual(rules.minMatchesBetweenRepeats);
+      }
+
+      const { words } = board.order();
+      const inOrder = words.map((id) => playable.find((x) => x.wordTileId === id)).filter((x) => x !== undefined);
+      const pair = inOrder.at(pick)!;
+      const before = tiles(board);
+      expect(board.match(pair.wordTileId, pair.meaningTileId)).toBe(true);
+      matchedAt.set(pair.meaningId, board.correctCount);
+
+      const newWords = board.words.filter((x) => !before.words.has(x));
+      const newMeanings = board.meanings.filter((x) => !before.meanings.has(x));
+      const boardWasEmpty = before.words.size === 1 && before.meanings.size === 1;
+      if (boardWasEmpty) newWords.forEach((x) => lastResort.add(x.pairId));
+      else for (const x of newWords) expect(newMeanings).not.toContain(x);
+    }
+    expect(board.correctCount).toBe(p.goalMatches);
+  });
+
+  it('replays a staggered run to a clear', () => {
+    const p = staggered(L3, 'seed-2', content(12), content(3, 'r'));
+    const { events } = play(p, { wrongAt: [5] });
+    const out = replay(p, rules, { events, endedReason: 'goal_reached', endedElapsedMs: events.at(-1)!.elapsedMs });
+    expect(out.ok && out.result).toMatchObject({ outcome: 'cleared', correctMatches: 16, mistakes: 1 });
   });
 });
 
@@ -170,7 +259,7 @@ describe('replay', () => {
 
   it('clamps a negative score to 0', () => {
     const p = plan(L1);
-    const [a, b] = new Board(p, rules.minMatchesBetweenRepeats).active;
+    const [a, b] = new Board(p, rules.minMatchesBetweenRepeats).matchable;
     const events = [1, 2, 3].map((seq) => ({ seq, type: 'match', elapsedMs: seq * 100, wordTileId: a.wordTileId, meaningTileId: b.meaningTileId }));
     expect(replay(p, rules, { events, endedReason: 'quit', endedElapsedMs: 300 })).toMatchObject({ ok: true, result: { score: 0, mistakes: 3 } });
   });
@@ -198,5 +287,56 @@ describe('replay', () => {
     const { events } = play(p, { stepMs: 11_250 });
     expect(events.at(-1)!.elapsedMs).toBe(90_000);
     expect(replay(p, rules, { events, endedReason: 'goal_reached', endedElapsedMs: 90_000 })).toMatchObject({ ok: true, result: { starsThisRun: 1 } });
+  });
+});
+
+describe('fixture shared with the apps', () => {
+  // iOS and Android replay the same file. Regenerate with `pnpm test:unit -u` whenever the board rules change, then copy it to the apps.
+  it('matches test/fixtures/match-madness-replay.json', async () => {
+    const uuid = (n: number) => `018f0000-0000-7000-8000-${String(n).padStart(12, '0')}`;
+    const seed = '00112233445566778899aabbccddeeff';
+    const caseFor = (refill: BoardRefill) => {
+      let n = 0;
+      const queue = buildQueue({ seed, level: L3, rules, core: content(12), review: content(3, 'r') })!;
+      const p = buildPlan({ seed, explanationLocale: 'vi-VN', level: L3, rules, queue, newId: () => uuid(n++), refill });
+      const board = new Board(p, rules.minMatchesBetweenRepeats);
+      const steps = [board.order()];
+      const events: MatchEvent[] = [];
+      const wrongAt = new Set<number>();
+      const attempt = (wordTileId: string, meaningTileId: string) => {
+        events.push({ seq: events.length + 1, type: 'match', elapsedMs: (events.length + 1) * 1300, wordTileId, meaningTileId });
+        if (board.match(wordTileId, meaningTileId)) steps.push(board.order());
+      };
+      while (!board.done) {
+        const { words, meanings } = board.order();
+        const playable = board.matchable;
+        // Wrong attempts at 3 and 7 matches, with a tile whose partner isn't on the board when there is one.
+        if ((board.correctCount === 3 || board.correctCount === 7) && !wrongAt.has(board.correctCount)) {
+          wrongAt.add(board.correctCount);
+          const lone = board.words.find((x) => !board.meanings.includes(x)) ?? playable[0];
+          attempt(lone.wordTileId, board.meanings.find((x) => x !== lone)!.meaningTileId);
+        }
+        const pick = (board.correctCount % 2 === 0 ? words : [...words].reverse()).find((w) => playable.some((x) => x.wordTileId === w))!;
+        const pair = playable.find((x) => x.wordTileId === pick)!;
+        expect(meanings).toContain(pair.meaningTileId);
+        attempt(pair.wordTileId, pair.meaningTileId);
+      }
+      const replayed = replay(p, rules, { events, endedReason: 'goal_reached', endedElapsedMs: events.at(-1)!.elapsedMs });
+      if (!replayed.ok) throw new Error(replayed.reason);
+      return {
+        name: refill,
+        plan: {
+          runId: uuid(999), gameMode: 'match_madness', chapterNo: 1, levelNo: 3, policyVersion: rules.version,
+          ...p, minMatchesBetweenRepeats: rules.minMatchesBetweenRepeats,
+          pairs: p.pairs.map(({ meaningId: _id, ...pair }) => pair),
+        },
+        steps,
+        events,
+        result: replayed.result,
+      };
+    };
+    const fixture = { cases: [caseFor(BOARD_REFILL.TOGETHER), caseFor(BOARD_REFILL.STAGGERED)] };
+    expect(fixture.cases.map((c) => c.result.mistakes)).toEqual([2, 2]);
+    await expect(`${JSON.stringify(fixture, null, 1)}\n`).toMatchFileSnapshot('../../../../test/fixtures/match-madness-replay.json');
   });
 });

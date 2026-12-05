@@ -863,15 +863,15 @@ Chỉ đọc, không tạo gì.
 
 ### 12.2 Tạo run: `POST /v1/challenge/chapters/{chapterNo}/levels/{levelNo}/runs`
 
-Body `{}`. Response `201`:
+Body `{}` hoặc `{ "boardRefills": ["together", "staggered"] }`: các luật nạp ô (12.3 mục 1) client replay được. Server chỉ phát `staggered` khi client liệt kê nó và level có `visiblePairs >= 3`; còn lại là `together`. Response `201`:
 
 ```jsonc
 { "runId": "...", "status": "issued", "gameMode": "match_madness", "chapterNo": 1, "levelNo": 2,
-  "policyVersion": "match-madness-trial-v1", "contentVersion": 1, "explanationLocale": "vi-VN",
+  "policyVersion": "match-madness-trial-v2", "contentVersion": 1, "explanationLocale": "vi-VN",
   "goalMatches": 12, "visiblePairs": 4, "timeLimitMs": 90000, "minMatchesBetweenRepeats": 3,
   "starCriteria": { "two": { "maxElapsedMs": 80000, "maxMistakes": 3 }, "three": { "maxElapsedMs": 60000, "maxMistakes": 1 } },
   "score": { "match": 100, "streakStep": 10, "maxStreakSteps": 5, "mistake": 20, "perSecondLeft": 5 },
-  "boardSeed": "9f2c...", "expiresAt": "2026-11-10T14:45:00.000Z",
+  "refill": "staggered", "boardSeed": "9f2c...", "expiresAt": "2026-11-10T14:45:00.000Z",
   "pairs": [ { "pairId": "...", "wordTileId": "...", "meaningTileId": "...", "word": "reimburse", "meaning": "hoàn trả chi phí" } ] }
 ```
 
@@ -884,7 +884,17 @@ Body `{}`. Response `201`:
 
 Server chấm lại bằng đúng các luật này, nên client lệch luật sẽ bị `422`.
 
-1. **Thẻ đang hiện:** ban đầu lấy từ hàng đợi tối đa `visiblePairs` cặp. Sau mỗi cặp **đúng**: bỏ cặp đó khỏi bàn, rồi lấp chỗ trống bằng cặp **đầu tiên còn trong hàng đợi** thoả cả hai điều kiện: (a) nghĩa của nó không đang hiện trên bàn, (b) nghĩa đó chưa được nối đúng trong `minMatchesBetweenRepeats` lần nối đúng gần nhất. Cặp không thoả thì giữ nguyên vị trí trong hàng đợi. Nếu không cặp nào thoả và bàn trống thì lấy cặp đầu hàng đợi. "Cùng nghĩa" = cùng `word` (một chapter không có 2 nghĩa trùng `word`).
+1. **Thẻ đang hiện.** Cột từ và cột nghĩa được giữ riêng, mỗi cột tối đa `visiblePairs` thẻ. Một cặp **ghép được** khi cả hai thẻ của nó đang hiện. Cặp **hợp lệ** là cặp trong hàng đợi thoả cả hai điều kiện: (a) nghĩa của nó không đang hiện ở cột nào, (b) nghĩa đó chưa được nối đúng trong `minMatchesBetweenRepeats` lần nối đúng gần nhất. "Cùng nghĩa" = cùng `word` (một chapter không có 2 nghĩa trùng `word`). Cặp không hợp lệ thì giữ nguyên vị trí trong hàng đợi. Luật nạp ô theo `refill` của plan (thiếu = `together`, cho plan cũ):
+   - **Bàn đầu** (cả hai luật): lần lượt lấy cặp hợp lệ đầu tiên, đặt cả hai thẻ, đến khi đủ `visiblePairs` cặp. Không cặp nào hợp lệ mà bàn trống thì lấy cặp đầu hàng đợi.
+   - **`together`:** sau mỗi cặp **đúng**, bỏ cặp đó khỏi bàn rồi nạp như bàn đầu.
+   - **`staggered`:** sau mỗi cặp **đúng**, bỏ hai thẻ của cặp đó, rồi:
+     1. Cặp nào chỉ có một thẻ trên bàn thì đặt nốt thẻ kia (luôn còn chỗ: mỗi cột vừa trống một ô). Sau bước này mọi thẻ đều ghép được.
+     2. Nếu bàn trống: nạp như bàn đầu, rồi dừng.
+     3. Cột từ còn chỗ thì lấy cặp hợp lệ đầu tiên, chỉ đặt **thẻ từ**. Sau đó cột nghĩa còn chỗ thì lấy cặp hợp lệ đầu tiên (đã tính thẻ vừa đặt), chỉ đặt **thẻ nghĩa**. Không có cặp hợp lệ thì để trống ô đó.
+
+     Vì thế hai thẻ vừa hiện không bao giờ là một cặp (trừ bàn đầu và bàn trống), luôn có ít nhất một cặp ghép được, và mỗi cột có tối đa một thẻ chưa có cặp trên bàn. Chọn thẻ đó vẫn được; nối nó với bất kỳ thẻ nào là **sai** (`false`, không phải tile lạ). Ví dụ `visiblePairs` 4, hàng đợi A B C D E F: bàn đầu A B C D | A B C D; nối B → từ A C D E, nghĩa A C D F; nối A → từ C D E F, nghĩa C D F E.
+
+   `test/fixtures/match-madness-replay.json` có một run `together` và một run `staggered` (thứ tự cột sau mỗi cặp đúng, events, kết quả) sinh từ code server: client phải tái tạo đúng từng bước.
 2. **Thứ tự cột** (tính lại lúc đầu và sau mỗi cặp đúng; sai thì không đổi): với mỗi tile đang hiện, `h = lowercase hex SHA256(UTF8(boardSeed + "|" + correctCount + "|" + side + "|" + tileId))`, `side` là `word` hoặc `meaning`; xếp tăng dần theo `h` (trùng thì theo `tileId`). Hai cột xếp độc lập. Test vector (seed `00112233445566778899aabbccddeeff`, tileId `018f0000-0000-7000-8000-000000000001`, count 0, side `word`) → `a1eedcdd4a2b5f8ffd4f2133437cc340a0fcb76214ccc2dd789dbc2aac1a8158`. Có thể animate ≤ 200 ms; reduce-motion thì đổi ngay.
 3. **Nối:** chạm một thẻ word + một thẻ meaning, thứ tự nào cũng được; chạm thẻ khác cùng cột thì đổi lựa chọn. Đúng khi cả hai thẻ cùng `pairId`. Sai: hai thẻ vẫn ở lại, combo về 0. Không có hint, check hay reveal.
 4. **Điểm** (chỉ để vui, không dùng mở khoá), theo `score` của plan: mỗi cặp đúng `match + streakStep × min(combo, maxStreakSteps)` với combo tính cả cặp vừa nối; mỗi lần sai `−mistake`; qua màn cộng `perSecondLeft × floor((timeLimitMs − elapsedMs) / 1000)`; tổng không âm (chỉ kẹp ở cuối, không kẹp từng bước). Luật điểm đóng băng trong plan lúc tạo run. Client hiện điểm tạm thời; điểm chính thức là `result.score` sau commit.
