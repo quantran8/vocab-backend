@@ -166,6 +166,26 @@ export const POLICY = {
         stars: { two: { maxElapsedMs: 80_000, maxMistakes: 3 }, three: { maxElapsedMs: 65_000, maxMistakes: 1 } } },
     ],
   },
+  // Puzzle challenge [TRIAL], docs/daily-challenge.md. hearts and reward are frozen into each plan. Bump `version` when any value changes.
+  puzzle: {
+    version: 'puzzle-trial-v2',
+    minWords: 6,
+    questions: { match: 6, stress: 4, spelling: 3, maxVowelSwaps: 2 },
+    hearts: 3,
+    visiblePairs: 4,
+    // Stress questions heard before answering, from the first: all of them. Only the wager shows the word instead.
+    heardFirst: 4,
+    reward: { pieces: 1, wagerPieces: 2 },
+    // errorWeights: how often a wager word carries 1, 2 or 3 wrong letters.
+    wager: { minSyllables: 3, minLetters: 8, errorWeights: { 1: 45, 2: 45, 3: 10 } },
+    traySize: 3,
+    maxEvents: 60,
+    // Square pictures, sharp enough to save and share.
+    image: { minPixels: 2048, maxBytes: 15 * 1024 * 1024 },
+    poolScanLimit: 500,
+    unlockScanLimit: 50,
+    eventsRetentionDays: 90,
+  },
   // A level passes at this ratio; the result is the highest level with every level below it passed too.
   placement: { questionsPerLevel: 3, minCorrectRatio: 0.6 },
   // Per client IP. Generous because carrier NAT puts many learners behind one address.

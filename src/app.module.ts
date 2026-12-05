@@ -72,6 +72,12 @@ import { ReviewLoadService } from './modules/review-load/services/review-load.se
 import { ChallengeRepository } from './modules/challenge/repositories/challenge.repository';
 import { ChallengeMapService } from './modules/challenge/services/challenge-map.service';
 import { ChallengeRunService } from './modules/challenge/services/challenge-run.service';
+import { PuzzleController } from './modules/puzzle/controllers/puzzle.controller';
+import { PuzzleRepository } from './modules/puzzle/repositories/puzzle.repository';
+import { AdminPuzzleSetsController } from './modules/puzzle/controllers/admin-puzzle-sets.controller';
+import { PuzzleSetsRepository } from './modules/puzzle/repositories/puzzle-sets.repository';
+import { AdminPuzzleSetsService } from './modules/puzzle/services/admin-puzzle-sets.service';
+import { PuzzleService } from './modules/puzzle/services/puzzle.service';
 import { HealthController } from './modules/health/health.controller';
 import { AdminAudioController } from './modules/admin/controllers/admin-audio.controller';
 import { AdminAudioRepository } from './modules/admin/repositories/admin-audio.repository';
@@ -102,7 +108,7 @@ import { PlayStoreService } from './modules/entitlement/services/playstore.servi
   imports: [DbModule, ScheduleModule.forRoot()],
   controllers: [
     AuthController, IdentityController, PlacementController, PublicPlacementController, CatalogController, PublicCatalogController, ProgressController, SessionPlannerController,
-    SessionCommitController, SpeechController, CheckpointController, JourneyController, LearningHistoryController, ContentReportController, AdminContentReportController, ChallengeController, ReviewLoadController, CustomWordsController, AdminController,
+    SessionCommitController, SpeechController, CheckpointController, JourneyController, LearningHistoryController, ContentReportController, AdminContentReportController, ChallengeController, PuzzleController, AdminPuzzleSetsController, ReviewLoadController, CustomWordsController, AdminController,
     AdminWordsController, AdminPracticeItemsController, AdminCatalogController, AdminUsersController, AdminRankingController, AdminAudioController,
     MeRankingController, RankingController, HealthController, MeEntitlementController, AppStoreNotificationsController, PlayStoreNotificationsController,
     AdminRedeemCodesController,
@@ -128,6 +134,7 @@ import { PlayStoreService } from './modules/entitlement/services/playstore.servi
     EffortRepository, RankingRepository, RankingService, AdminRankingService, AdminAudioRepository, AdminAudioService,
     EntitlementRepository, EntitlementService, AppStoreService, LearningHistoryRepository, LearningHistoryService,
     ContentReportRepository, ContentReportService,
+    PuzzleRepository, PuzzleService, PuzzleSetsRepository, AdminPuzzleSetsService,
     EntitlementRepository, EntitlementService, AppStoreService, PlayStoreService,
   ],
 })

@@ -39,6 +39,10 @@ IPA and audio belong to a Meaning (`pronunciations.meaning_id`, one row per acce
 - `GET /admin/audio/missing?q=&limit=&offset=`: pronunciations without audio, per Meaning (`ipa: null` cannot be voiced yet).
 - Publications are immutable, so a live meaning plays new audio only in a new revision. `GET /admin/audio/stale-publications` lists live ones showing an older IPA or playing older audio; `POST /admin/audio/stale-publications/refresh` `{ publications?: [{ meaningId, locale }], limit? }` adds revisions that copy the live snapshot and change only each pronunciation's `ipa` and `audioUrl`, so other unpublished edits stay unpublished. Up to 200 per call; call again until `remaining` is 0.
 
+## Puzzle pictures
+
+One set a year, entered through `/admin/puzzle-sets` (rules: `docs/daily-challenge.md` §6). Create the draft, `PUT` each picture's pieces, order and names, upload each image (multipart field `image`, square JPEG or PNG ≥ 2048 px, ≤ 15 MB, stored on R2), then `PUT .../release` once `problems` is empty. Released sets keep their pieces and order.
+
 ## Tests
 
 ```sh

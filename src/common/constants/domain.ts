@@ -291,6 +291,29 @@ export type ChallengeNextAction = (typeof CHALLENGE_NEXT_ACTION)[keyof typeof CH
 export const TILE_SIDE = { WORD: 'word', MEANING: 'meaning' } as const;
 export type TileSide = (typeof TILE_SIDE)[keyof typeof TILE_SIDE];
 
+export const PUZZLE_STAGE = { MATCH: 'match', STRESS: 'stress', SPELLING: 'spelling' } as const;
+export type PuzzleStage = (typeof PUZZLE_STAGE)[keyof typeof PUZZLE_STAGE];
+export const PUZZLE_KIND = { ...PUZZLE_STAGE, WAGER: 'wager' } as const;
+export type PuzzleKind = (typeof PUZZLE_KIND)[keyof typeof PUZZLE_KIND];
+export const PUZZLE_EVENT_TYPE = {
+  ...PUZZLE_KIND, WAGER_LETTER: 'wager_letter', WAGER_WORD_DONE: 'wager_word_done', WAGER_STRESS: 'wager_stress',
+} as const;
+export const PUZZLE_ATTEMPT_KIND = { FIRST: 'first', REPLAY: 'replay' } as const;
+export type PuzzleAttemptKind = (typeof PUZZLE_ATTEMPT_KIND)[keyof typeof PUZZLE_ATTEMPT_KIND];
+export const PUZZLE_ATTEMPT_STATUS = { ISSUED: 'issued', COMMITTED: 'committed' } as const;
+export type PuzzleAttemptStatus = (typeof PUZZLE_ATTEMPT_STATUS)[keyof typeof PUZZLE_ATTEMPT_STATUS];
+export const PUZZLE_REPLAY_GRANT = { NOT_REQUIRED: 'not_required', AD: 'ad', AD_UNAVAILABLE: 'ad_unavailable' } as const;
+export type PuzzleReplayGrant = (typeof PUZZLE_REPLAY_GRANT)[keyof typeof PUZZLE_REPLAY_GRANT];
+export const PUZZLE_OUTCOME = { OUT_OF_HEARTS: 'out_of_hearts', CLEARED: 'cleared', WAGER_WON: 'wager_won', WAGER_LOST: 'wager_lost' } as const;
+export type PuzzleOutcome = (typeof PUZZLE_OUTCOME)[keyof typeof PUZZLE_OUTCOME];
+export const PUZZLE_STATE = { HIDDEN: 'hidden', PIECE: 'piece', READY: 'ready', REPLAY: 'replay', LOCKED: 'locked', WAITING: 'waiting' } as const;
+export type PuzzleState = (typeof PUZZLE_STATE)[keyof typeof PUZZLE_STATE];
+/** Languages the apps ship in; every puzzle picture is named in each. */
+export const APP_LANGUAGES = ['vi', 'en', 'hi', 'es', 'ja', 'pt', 'ko', 'zh', 'th', 'ar', 'id'] as const;
+export type AppLanguage = (typeof APP_LANGUAGES)[number];
+/** The apps ship one cut template per size. */
+export const PUZZLE_PIECE_COUNTS = [5, 8, 10, 15] as const;
+
 export const ADMIN_ROLE = { EDITOR: 'editor', ADMIN: 'admin' } as const;
 export const ADMIN_ROLES = [ADMIN_ROLE.EDITOR, ADMIN_ROLE.ADMIN] as const;
 export const ASSIGNABLE_ROLES = [ADMIN_ROLE.EDITOR] as const;

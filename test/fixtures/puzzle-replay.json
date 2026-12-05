@@ -1,0 +1,1278 @@
+{
+ "plan": {
+  "explanationLocale": "vi-VN",
+  "rules": {
+   "hearts": 3,
+   "visiblePairs": 4,
+   "heardFirst": 4
+  },
+  "reward": {
+   "pieces": 1,
+   "wagerPieces": 2
+  },
+  "order": [
+   "spelling",
+   "stress",
+   "match"
+  ],
+  "match": [
+   {
+    "id": "q1",
+    "word": "price",
+    "audioUrl": null,
+    "meaning": "giá"
+   },
+   {
+    "id": "q2",
+    "word": "nurse",
+    "audioUrl": null,
+    "meaning": "y tá"
+   },
+   {
+    "id": "q3",
+    "word": "screen",
+    "audioUrl": null,
+    "meaning": "màn hình"
+   }
+  ],
+  "stress": [
+   {
+    "id": "q4",
+    "word": "expensive",
+    "audioUrl": null,
+    "meaning": "đắt",
+    "partOfSpeech": "adjective",
+    "ipa": "/ɪkˈspensɪv/",
+    "syllables": [
+     "ex",
+     "pen",
+     "sive"
+    ],
+    "stressedIndex": 1
+   }
+  ],
+  "spelling": [
+   {
+    "id": "q5",
+    "word": "salary",
+    "audioUrl": null,
+    "meaning": "lương",
+    "shown": "salery",
+    "wrongIndex": 3,
+    "fixes": [
+     "i",
+     "a",
+     "o"
+    ],
+    "correctFix": "a"
+   },
+   {
+    "id": "q6",
+    "word": "profit",
+    "audioUrl": null,
+    "meaning": "lợi nhuận",
+    "shown": "proffit",
+    "wrongIndex": 3,
+    "fixes": [
+     "v",
+     "b",
+     ""
+    ],
+    "correctFix": ""
+   }
+  ],
+  "wager": {
+   "id": "q7",
+   "word": "exercise",
+   "audioUrl": null,
+   "context": {
+    "text": "Swimming is good exercise.",
+    "start": 17,
+    "end": 25
+   },
+   "ipa": "/ˈeksərsaɪz/",
+   "syllables": [
+    "ex",
+    "er",
+    "cise"
+   ],
+   "stressedIndex": 0,
+   "shown": "excersise",
+   "errors": [
+    {
+     "wrongIndex": 2,
+     "fixes": [
+      "s",
+      "k",
+      ""
+     ],
+     "correctFix": ""
+    },
+    {
+     "wrongIndex": 5,
+     "fixes": [
+      "c",
+      "k",
+      "z"
+     ],
+     "correctFix": "c"
+    }
+   ]
+  },
+  "notice": {
+   "repeatsWords": false,
+   "isShort": true
+  }
+ },
+ "cases": [
+  {
+   "name": "clears and stops",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": false
+    }
+   ],
+   "result": {
+    "outcome": "cleared",
+    "heartsLeft": 3,
+    "pieces": 1
+   }
+  },
+  {
+   "name": "clears with two mistakes",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 0
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 4,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 7,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 8,
+     "type": "wager",
+     "accepted": false
+    }
+   ],
+   "result": {
+    "outcome": "cleared",
+    "heartsLeft": 1,
+    "pieces": 1
+   }
+  },
+  {
+   "name": "runs out of hearts in stress",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "i"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 0
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 2
+    }
+   ],
+   "result": {
+    "outcome": "out_of_hearts",
+    "heartsLeft": 0,
+    "pieces": 0
+   }
+  },
+  {
+   "name": "runs out of hearts on the board",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q3"
+    }
+   ],
+   "result": {
+    "outcome": "out_of_hearts",
+    "heartsLeft": 0,
+    "pieces": 0
+   }
+  },
+  {
+   "name": "wins the wager, fixes in any order",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 5,
+     "fix": "c"
+    },
+    {
+     "seq": 9,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": ""
+    },
+    {
+     "seq": 10,
+     "type": "wager_word_done"
+    },
+    {
+     "seq": 11,
+     "type": "wager_stress",
+     "syllableIndex": 0
+    }
+   ],
+   "result": {
+    "outcome": "wager_won",
+    "heartsLeft": 3,
+    "pieces": 2
+   }
+  },
+  {
+   "name": "wins after changing a correct letter and putting it back",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 0,
+     "fix": "a"
+    },
+    {
+     "seq": 9,
+     "type": "wager_letter",
+     "letterIndex": 5,
+     "fix": "k"
+    },
+    {
+     "seq": 10,
+     "type": "wager_letter",
+     "letterIndex": 0,
+     "fix": "e"
+    },
+    {
+     "seq": 11,
+     "type": "wager_letter",
+     "letterIndex": 5,
+     "fix": "c"
+    },
+    {
+     "seq": 12,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": ""
+    },
+    {
+     "seq": 13,
+     "type": "wager_word_done"
+    },
+    {
+     "seq": 14,
+     "type": "wager_stress",
+     "syllableIndex": 0
+    }
+   ],
+   "result": {
+    "outcome": "wager_won",
+    "heartsLeft": 3,
+    "pieces": 2
+   }
+  },
+  {
+   "name": "loses the wager on a changed correct letter",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 5,
+     "fix": "c"
+    },
+    {
+     "seq": 9,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": ""
+    },
+    {
+     "seq": 10,
+     "type": "wager_letter",
+     "letterIndex": 0,
+     "fix": "a"
+    },
+    {
+     "seq": 11,
+     "type": "wager_word_done"
+    }
+   ],
+   "result": {
+    "outcome": "wager_lost",
+    "heartsLeft": 3,
+    "pieces": 0
+   }
+  },
+  {
+   "name": "loses the wager on a wrong fix",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": "s"
+    },
+    {
+     "seq": 9,
+     "type": "wager_letter",
+     "letterIndex": 5,
+     "fix": "c"
+    },
+    {
+     "seq": 10,
+     "type": "wager_word_done"
+    }
+   ],
+   "result": {
+    "outcome": "wager_lost",
+    "heartsLeft": 3,
+    "pieces": 0
+   }
+  },
+  {
+   "name": "loses the wager by stopping early",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": ""
+    },
+    {
+     "seq": 9,
+     "type": "wager_word_done"
+    }
+   ],
+   "result": {
+    "outcome": "wager_lost",
+    "heartsLeft": 3,
+    "pieces": 0
+   }
+  },
+  {
+   "name": "loses the wager without touching a letter",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_word_done"
+    }
+   ],
+   "result": {
+    "outcome": "wager_lost",
+    "heartsLeft": 3,
+    "pieces": 0
+   }
+  },
+  {
+   "name": "loses the wager on the stress",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 5,
+     "fix": "c"
+    },
+    {
+     "seq": 9,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": ""
+    },
+    {
+     "seq": 10,
+     "type": "wager_word_done"
+    },
+    {
+     "seq": 11,
+     "type": "wager_stress",
+     "syllableIndex": 2
+    }
+   ],
+   "result": {
+    "outcome": "wager_lost",
+    "heartsLeft": 3,
+    "pieces": 0
+   }
+  },
+  {
+   "name": "refuses an unfinished attempt",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses a missing wager decision",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses events after the end",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 0
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 0
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 0
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses questions out of order",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses another stage",
+   "events": [
+    {
+     "seq": 1,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses a card already matched",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses a fix on a correct letter",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 0,
+     "fix": "a"
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses a wrong letter without a fix",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses a fix that was not offered",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "u"
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses a syllable that does not exist",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 3
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses a wager letter without a replacement",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 0
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses a replacement that is not a letter",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 0,
+     "fix": "E"
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses tapping a deleted letter",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": ""
+    },
+    {
+     "seq": 9,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": "c"
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "refuses the stress before the word is done",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 5,
+     "fix": "c"
+    },
+    {
+     "seq": 9,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": ""
+    },
+    {
+     "seq": 10,
+     "type": "wager_stress",
+     "syllableIndex": 0
+    }
+   ],
+   "result": null
+  }
+ ]
+}

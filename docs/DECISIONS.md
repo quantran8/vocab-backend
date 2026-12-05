@@ -58,6 +58,21 @@ Built from `SYLL_MATCH_MADNESS_BACKEND_SPEC.md` v1.0 (proposed, not approved). P
 | Retention                             | `plan` and `events` cleared `eventsRetentionDays` (90) after commit or expiry; `result` and `commit_response` kept                                                                                                                                                                                              | Spec §5 default                                                                                                                          |
 | Not implemented                       | `CHALLENGE_RATE_LIMITED` (no rate limiting yet), the start-from-another-device check (the API has no device id), redacting a just-deleted custom word from a live run's `status` payload, the `learn-home` challenge summary (the client calls `/me/challenge-map`), editorial pair blocklist, telemetry events | Out of scope or no infrastructure yet                                                                                                    |
 
+## Puzzle challenge
+
+Design and rules: `docs/daily-challenge.md`. Points it left open:
+
+| Topic | Current behavior | Why |
+| --- | --- | --- |
+| Picture sets | Stored in `puzzle_sets` and `puzzle_pictures` and managed through `/admin/puzzle-sets`. Any number of pictures, usually 12. Until a set is released, the challenge counts as off, whatever `PUZZLE_CHALLENGE_ENABLED` says | One set a year, released without a deploy; turns without pieces would waste study days |
+| Match board | Words are added in priority order by bipartite matching (word to gloss), not greedily. The `wordsNeeded` count uses the same code | `ready` must always mean that six pairs can be built |
+| Third vowel swap | Tries another mistake of the same word, then of a word already picked, then another word | Moves the word order as little as possible |
+| Three wrong letters in a wager | Falls back to the most the word can combine | Most long words have only two misspellings today, so three is rarer than the 10% weight |
+| Study days | The puzzle and the journey's active days share `study-sessions.sql.ts`, so `checkpoint_challenge` sessions count in neither | The two numbers can never disagree |
+| Replay after retention | The plan of a lost first attempt is kept while it can still be replayed | A replay has no deadline until the next turn opens |
+| `segmentSeconds` | Validated and part of the request hash, but not stored: the schema has no column for it | No metric uses it yet |
+| `releasedOn` | UTC day | One moment for everyone |
+
 ## Scope completion and review load
 
 Built from "Syll — Scope Completion & Review Load" v1.0, plus the follow-ups A, C and D from the same review. Every value is `[TRIAL]` in `POLICY.reviewLoad` / `POLICY.newLearning` / `POLICY.srs`.
@@ -257,6 +272,20 @@ Plan: `docs/SPEAKING_PLAN.md`. Supersedes the skill rows of "FSRS and weighted e
 | Random practice **iOS**                | Mixed practice only, from every learned word or a `filter`. The skill choice is gone: `skill`/`skills` are still accepted for one release and ignored, so older clients get mixed practice instead of a 400. Speaking has its own mode; spelling and listening are no longer measured, so choosing them promised progress the app does not track                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | One way to practise each thing: Weak for misses, Speaking for pronunciation, Random for everything else                                 |
 | Receipts                               | With nothing referencing them, consumed receipts are purged with the expired ones                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | `skill_evidence` held the only reference                                                                                                |
 | Open                                   | Does `speaking_practice` earn `extra_practice_completed` LP? Today it earns none: a recording targets a pronunciation, which `attemptedMeanings` does not count. Are the grading defaults right (first take on device, first receipt on Azure)? Is clearing Weak on the latest clean answer, with no wait, acceptable?                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Product decisions left open in the plan                                                                                                 |
+
+## Curated templates
+
+Which templates from "Generated vs curated" get content. Decided, not built: no planner or template code changes, and today only seed and admin items exist.
+
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Authored for sessions **Learning** | The content pipeline will author `cloze_select` (`single_blank`, weight 0.4) and `select` `meaning_clash` (weight 0.3), as `practice_items` | Both ask for the meaning in a sentence, which no generated template does |
+| Not authored for sessions **Learning** | `surgery` `fix_spelling`, `select` `phonetic_choice` and `stress_choice` | They do not test meaning, so they have no FSRS weight, and nothing else has read their results since the skill system was removed. `typing` and `fly_reorder` already train spelling and do feed FSRS |
+| Kept for games | The code and client support for those three stay, for a later game in the style of Match Madness. Their content is authored with that game | A game needs no memory weight. Before authoring: the planner picks any published item as a Random/Weak bonus task, so game items need a way to stay out of sessions |
+| Weights **Learning** | Unchanged. The three are not given a weight to make them useful | Passing them says nothing about remembering the meaning |
+| Practice sentences **Learning** | `cloze_select` and `meaning_clash` use their own sentences, 2–3 per Meaning, never `meaning_examples`. Each sentence serves one template. They live only in `practice_items` | The Learn card and word detail show the examples: a learner would recognise the sentence, and FSRS would count it as remembering the word |
+| `meaning_clash` options | The correct gloss plus glosses of the same Word's other meanings, filled from other words when there are too few. The sentence has no translation | Other senses of the word force reading the sentence; a translation would give the answer away |
+| `meaning_clash` source | Built by the pipeline, not generated by the planner. Changing a gloss means superseding the items that use it, as answer or as distractor | A fitting sentence must be written and reviewed anyway, and stored items need no migration or planner change |
 
 ## Not implemented
 
