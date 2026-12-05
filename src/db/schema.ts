@@ -132,8 +132,6 @@ export const words = pgTable('words', {
   createdAt: createdAt(),
   /** Cut by spelling; NULL when there is no data yet. */
   syllables: jsonb('syllables').$type<string[]>(),
-  /** From 0; NULL for one syllable or no single fixed stress. */
-  stressedIndex: smallint('stressed_index'),
 });
 
 // Daily challenge content: docs/daily-challenge.md §2.
@@ -163,6 +161,8 @@ export const pronunciations = pgTable('pronunciations', {
   accentLocale: varchar('accent_locale', { length: 32 }).notNull(),
   ipa: text('ipa'),
   audioAssetKey: text('audio_asset_key'),
+  /** Stressed syllable of words.syllables, from 0, as this IPA says it; null for one syllable. */
+  stressedIndex: smallint('stressed_index'),
   createdAt: createdAt(),
 }, (t) => [unique('pronunciations_meaning_id_accent_locale_key').on(t.meaningId, t.accentLocale)]);
 

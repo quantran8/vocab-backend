@@ -172,6 +172,8 @@ pnpm content tasks word-forms            # chỉ xuất lại từ bị từ ch�
 
 Dữ liệu cho thử thách mỗi ngày (`docs/daily-challenge.md` mục 2). Lưu theo **từ** ở `content/build/word-forms.jsonl`, dùng chung cho mọi collection.
 AI viết cách chia âm tiết, lỗi chính tả và mồi nhiễu. Code tự tính âm tiết được nhấn (từ IPA), chữ sai và cách sửa.
+`load` ghi âm tiết vào `words.syllables`, âm tiết nhấn của từng nghĩa (đếm từ 0, theo IPA của nghĩa) vào `pronunciations.stressed_index`
+và lỗi chính tả vào `word_misspellings` (giữ id, xoá lỗi không còn trong build).
 Từ chưa có, chưa review hoặc bị từ chối vẫn được nạp, chỉ thiếu phần này; `report` đếm chúng ở `wordForms`.
 Bước này không chặn việc dịch hay nạp nghĩa, nên có thể chạy bất cứ lúc nào sau `ingest` của `tasks generate`.
 

@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { APP_LOCALES, LEARNING_LANGUAGE } from '../src/common/constants/domain';
-import { activeMeaningPublications, appUsers, meaningExamples, meaningPublications, meanings, pronunciations, topicMeanings, userMeaningOverrides, words, wordTypes } from '../src/db/schema';
+import { newId } from '../src/common/ids';
+import { activeMeaningPublications, appUsers, meaningExamples, meaningPublications, meanings, pronunciations, topicMeanings, userMeaningOverrides, wordMisspellings, words, wordTypes } from '../src/db/schema';
 import { EntryReview, GeneratedEntry, RankedLemma, TranslatedMeaning, TranslationReview, WordForm, WordFormReview } from '../src/content-pipeline/build.types';
 import { CollectionSpec } from '../src/content-pipeline/collections/collection.types';
 import { JsonlStore } from '../src/content-pipeline/jsonl';
@@ -12,6 +13,7 @@ import { buildLoadPlan } from '../src/content-pipeline/stages/load-plan';
 import { entryHash } from '../src/content-pipeline/stages/review';
 import { meaningSourceHash, TARGET_LOCALES } from '../src/content-pipeline/stages/translate';
 import { translationHash } from '../src/content-pipeline/stages/translation-review';
+import { wordFormHash } from '../src/content-pipeline/stages/word-forms';
 import { CAPS, createHarness, Harness } from './support/app';
 
 const spec: CollectionSpec = {
@@ -113,6 +115,51 @@ describe('content pipeline load', () => {
     expect(third.published).toEqual({ ...everyLocale(4), 'en-US': 0 });
     expect(await h.count(meaningPublications)).toBe(4 * LOCALES.length + 4 * TARGET_LOCALES.length);
     expect(await h.count(activeMeaningPublications)).toBe(4 * LOCALES.length);
+  });
+
+  it('writes syllables and misspellings to words and each meaning\'s stress to its pronunciation, keeping misspelling ids', async () => {
+    await h.db.insert(words).values({ language: LEARNING_LANGUAGE, lemma: 'Cash' });
+    const entries = generated();
+    const base = planOf(entries, translated(entries), approved(entries));
+    const bankMeaning = entries[0].meanings[0].meaningId;
+    const plan = { ...base, meanings: base.meanings.map((m) => (m.meaningId === bankMeaning ? { ...m, stressedIndex: 1 } : m)) };
+    const mistake = (id: string, shown: string, wrongIndex: number) => ({ id, shown, wrongIndex, correctFix: '', decoys: ['x', 'y'] });
+    const [kept, dropped] = [newId(), newId()];
+    const withForms = (bankMistakes: ReturnType<typeof mistake>[]) => ({
+      ...plan,
+      wordForms: [
+        { lemma: 'bank', syllables: ['ba', 'nk'], misspellings: bankMistakes },
+        { lemma: 'cash', syllables: ['cash'], misspellings: [mistake(newId(), 'cassh', 3)] },
+        { lemma: 'coin', syllables: ['coin'], misspellings: [] },
+      ],
+    });
+    await loadPlan(h.db, withForms([mistake(kept, 'bannk', 3), mistake(dropped, 'banck', 3)]), false);
+    const rows = await h.db.select({ lemma: words.lemma, syllables: words.syllables }).from(words).orderBy(sql`lower(${words.lemma})`);
+    expect(rows).toEqual([
+      { lemma: 'bank', syllables: ['ba', 'nk'] },
+      { lemma: 'Cash', syllables: null },
+      { lemma: 'coin', syllables: ['coin'] },
+      { lemma: 'price', syllables: null },
+    ]);
+    expect(await h.first(pronunciations, eq(pronunciations.meaningId, bankMeaning))).toMatchObject({ ipa: '/bank/', stressedIndex: 1 });
+    expect(await h.count(pronunciations, sql`${pronunciations.stressedIndex} IS NOT NULL`)).toBe(1);
+    expect((await h.db.select({ id: wordMisspellings.id }).from(wordMisspellings)).map((m) => m.id).sort()).toEqual([kept, dropped].sort());
+
+    await loadPlan(h.db, withForms([{ ...mistake(kept, 'bannk', 3), decoys: ['m', 'p'] }]), false);
+    expect(await h.db.select({ id: wordMisspellings.id, decoys: wordMisspellings.decoys }).from(wordMisspellings)).toEqual([{ id: kept, decoys: ['m', 'p'] }]);
+  });
+
+  it('takes each meaning\'s stress from its own IPA and reports IPAs that do not fit the syllables', () => {
+    const entries = generated();
+    const translations = translated(entries);
+    for (const [lemma, syllables] of [['bank', ['bank']], ['coin', ['co', 'in']]] as const) {
+      const form = { key: lemma, syllables: [...syllables], misspellings: [], model: 'test-model' };
+      wordForms.forms.rows.set(lemma, form);
+      wordForms.reviews.rows.set(lemma, { key: lemma, sourceHash: wordFormHash(form), problems: [], model: 'test-model' });
+    }
+    const plan = planOf(entries, translations, approved(entries));
+    expect(plan.meanings.map((m) => m.stressedIndex)).toEqual([null, null, null, null]);
+    expect(plan.report.wordForms).toMatchObject({ loaded: 2, withStress: 0, stressMismatch: ['coin /coin/ co·in'] });
   });
 
   it('prunes meanings no topic lists, with their words, but keeps one a learner edited', async () => {

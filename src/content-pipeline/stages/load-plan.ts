@@ -9,7 +9,7 @@ import { lemmaGroups, senseTiers, tierOrder } from './rank';
 import { isReviewCurrent } from './review';
 import { localizedCatalog, localizedMeaning, SOURCE_LOCALE } from './translate';
 import { isTranslationApproved, isTranslationReviewCurrent } from './translation-review';
-import { PlannedWordForm, plannedWordForms, wordSounds } from './word-forms';
+import { meaningStress, PlannedWordForm, plannedWordForms, wordSounds } from './word-forms';
 
 /** A meaning ships in every app locale or not at all. */
 export const REQUIRED_LOCALES: readonly string[] = APP_LOCALES;
@@ -24,6 +24,8 @@ export interface PlannedMeaning {
   coreDefinition: string;
   senseTier: SenseTier;
   ipaUs: string;
+  /** Stressed syllable of the word's syllables as ipaUs says it; null for one syllable or no syllables yet. */
+  stressedIndex: number | null;
   topic: string;
   examples: GeneratedExample[];
   localizations: PlannedLocalization[];
@@ -42,7 +44,8 @@ export interface LoadPlan {
     missingRequiredLocale: number; untranslated: Record<string, number>;
     /** Translations with no current review, or rejected by it; neither ships. */
     translationUnreviewed: Record<string, number>; translationRejected: Record<string, number>;
-    wordForms: ReturnType<typeof plannedWordForms>['report'];
+    /** withStress counts meanings; stressMismatch lists meanings whose IPA does not fit the word's syllables. */
+    wordForms: ReturnType<typeof plannedWordForms>['report'] & { withStress: number; stressMismatch: string[] };
   };
 }
 
@@ -94,13 +97,20 @@ export function buildLoadPlan(
     if (REQUIRED_LOCALES.some((locale) => !localizations.some((l) => l.locale === locale))) { missingRequiredLocale += 1; return []; }
     return [{
       meaningId: m.meaningId, lemma: entry.lemma, pos: entry.pos, cefrLevel: m.cefrLevel, coreDefinition: m.definition,
-      senseTier: tiers.get(m.meaningId)!, ipaUs: m.ipaUs, topic: m.topic, examples: m.examples, localizations,
+      senseTier: tiers.get(m.meaningId)!, ipaUs: m.ipaUs, stressedIndex: null, topic: m.topic, examples: m.examples, localizations,
     }];
   }));
 
-  // Stress is judged over every meaning of the word, loaded or not.
   const loadedLemmas = new Set(meanings.map((m) => m.lemma));
-  const forms = plannedWordForms(wordSounds(entries, lexicon).filter((w) => loadedLemmas.has(w.lemma)), wordForms.forms, wordForms.reviews);
+  const forms = plannedWordForms(wordSounds(entries).filter((w) => loadedLemmas.has(w.lemma)), wordForms.forms, wordForms.reviews);
+  const syllablesOf = new Map(forms.planned.map((f) => [f.lemma, f.syllables]));
+  const stressMismatch: string[] = [];
+  for (const m of meanings) {
+    const syllables = syllablesOf.get(m.lemma);
+    const stressed = syllables ? meaningStress(m.ipaUs, syllables) : null;
+    if (stressed === undefined) stressMismatch.push(`${m.lemma} ${m.ipaUs} ${syllables!.join('·')}`);
+    m.stressedIndex = stressed ?? null;
+  }
 
   // Easier and more frequent words first inside each topic.
   const rank = (m: PlannedMeaning) => rankOf.get(`${m.lemma}|${m.pos}`) ?? Number.MAX_SAFE_INTEGER;
@@ -116,6 +126,6 @@ export function buildLoadPlan(
     }),
     meanings,
     wordForms: forms.planned,
-    report: { entries: entries.length, meanings: meanings.length, ruleFailures, headwordLeaks, unreviewed, rejectedByReview, translationClashes: clashing, unranked, missingRequiredLocale, untranslated, translationUnreviewed, translationRejected, wordForms: forms.report },
+    report: { entries: entries.length, meanings: meanings.length, ruleFailures, headwordLeaks, unreviewed, rejectedByReview, translationClashes: clashing, unranked, missingRequiredLocale, untranslated, translationUnreviewed, translationRejected, wordForms: { ...forms.report, withStress: meanings.filter((m) => m.stressedIndex !== null).length, stressMismatch } },
   };
 }

@@ -12,6 +12,16 @@ const MAX_SENSES = 15;
 const NGSL_FORM_FIXES: Record<string, { add?: string[]; remove?: string[] }> = {
   win: { add: ['won'] }, will: { remove: ['won'] }, life: { add: ['lives'] },
 };
+/**
+ * CMUdict pronunciations that give the wrong stress for one part of speech, replaced in place so a meaning's chosen
+ * pronunciation keeps its number. Only stress or syllables are corrected here; see docs/content-pipeline.md.
+ */
+export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
+  'upgrade|noun': { 'AH1 P G R EY1 D': 'AH1 P G R EY2 D' },
+  'outside|adjective': { 'AW1 T S AY1 D': 'AW1 T S AY2 D' },
+  'oversee|verb': { 'OW1 V ER0 S IY2': 'OW2 V ER0 S IY1' },
+};
+const fixedCmudict = (key: string, arpabets: string[]) => arpabets.map((a) => CMUDICT_FIXES[key]?.[a] ?? a);
 // Determiner-only, but its main use ("I have no time") is A1 and has no other entry to live in.
 const TAUGHT_DETERMINERS = ['no'];
 const VERB_PREFIXES = ['mis', 'out', 'over', 'under', 'with', 'fore', 'up', 're', 'un'];
@@ -87,7 +97,7 @@ export function buildLexicon(): Lexicon {
       bslRank: bslRanks.get(row.lemma) ?? null,
       forms: posForms(row.lemma, row.pos!, ngslForms.get(row.lemma) ?? (row.pos === PART_OF_SPEECH.VERB ? prefixedFamily(row.lemma, ngslForms) : undefined)),
       senses: wordSenses,
-      ipaUs: cmudictIpa(cmu.get(row.lemma) ?? []),
+      ipaUs: cmudictIpa(fixedCmudict(key, cmu.get(row.lemma) ?? [])),
       ipaUk: britfone.get(row.lemma) ?? [],
       confusables: { homophones: [], spelling: [] },
     };

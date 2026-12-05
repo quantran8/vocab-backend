@@ -60,8 +60,9 @@ dùng chung cho `check` và `ingest`.
   Kết quả lưu ở `translations/<locale>.reviews.jsonl`, gắn với hash của bản dịch. Bản bị từ chối được dịch lại kèm ghi chú
   (`tasks translate`), tối đa `MAX_ATTEMPTS` lần. Bản chưa review hoặc bị từ chối không được nạp.
 - **Âm tiết và lỗi chính tả** (`stages/word-forms.ts`, cho `docs/daily-challenge.md`): một dòng mỗi từ, dùng chung mọi collection. Trọng âm
-  do code tính lúc nạp: chỉ hỏi khi mọi cách đọc của từ (IPA các nghĩa, CMUdict, Britfone) nhấn cùng một âm tiết và reviewer không đánh dấu
-  `stressVaries`. Lỗi chính tả phải lệch đúng một chữ (sai hoặc thừa). Danh sách từ có thật (`spellings.json`) lấy từ OEWN, Britfone và các dạng chia,
+  do code tính lúc nạp **theo từng nghĩa**, từ dấu `ˈ` trong IPA en-US của nghĩa đó (impact: danh từ 0, động từ 1), và ghi vào
+  `pronunciations.stressed_index`. Không bỏ trống chỗ từ điển cho hai cách: IPA của nghĩa là đáp án. CMUdict ghi hai dấu nhấn chính cho từ ghép
+  (`G UH1 D W IH1 L`); lexicon giữ dấu cuối, ngoại lệ và lỗi của CMUdict sửa theo `lemma|pos` ở `CMUDICT_FIXES`. Lỗi chính tả phải lệch đúng một chữ (sai hoặc thừa). Danh sách từ có thật (`spellings.json`) lấy từ OEWN, Britfone và các dạng chia,
   không lấy CMUdict vì ở đó có cả họ người và từ viết sai (*proffit*, *goverment*). Id của lỗi giữ theo chữ hiển thị khi sinh lại. Từ trong DB viết hoa
   khác (custom word "Bank") không nhận phần này.
 - **Đủ mọi ngôn ngữ app hỗ trợ:** `APP_LOCALES` (constants) là danh sách duy nhất. Một task dịch trả về mọi locale còn

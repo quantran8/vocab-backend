@@ -1,10 +1,10 @@
-import { and, eq, inArray, max, sql } from 'drizzle-orm';
+import { and, eq, inArray, max, notInArray, sql } from 'drizzle-orm';
 import { CONTENT_STATUS, DEFAULT_ACCENT, LEARNING_LANGUAGE, MEANING_ORIGIN } from '../../common/constants/domain';
 import { newId } from '../../common/ids';
 import { Executor, Tx } from '../../db/db';
 import {
   activeMeaningPublications, collectionLocalizations, collections, exampleLocalizations, meaningExamples, meaningLocalizations,
-  meaningPublications, meanings, pronunciations, topicLocalizations, topicMeanings, topics, words, wordTypes,
+  meaningPublications, meanings, pronunciations, topicLocalizations, topicMeanings, topics, wordMisspellings, words, wordTypes,
 } from '../../db/schema';
 import { MeaningSnapshot } from '../../modules/practice-resolver/task.types';
 import { chunk } from '../jsonl';
@@ -51,15 +51,40 @@ export async function writeContent(tx: Tx, plan: LoadPlan, editorialState: strin
   // Attach to an existing word (a seed or a learner's custom word) before creating one; unkeyed words win.
   const lemmas = [...new Set(plan.meanings.map((m) => m.lemma))];
   const existing = await tx
-    .select({ id: words.id, lemma: lemmaKey })
+    .select({ id: words.id, lemma: lemmaKey, written: words.lemma })
     .from(words)
     .where(and(eq(words.language, LEARNING_LANGUAGE), inArray(lemmaKey, lemmas)))
     .orderBy(sql`${words.homographKey} NULLS LAST`);
   const wordId = new Map<string, string>();
-  for (const w of existing.toReversed()) wordId.set(w.lemma as string, w.id);
+  const writtenAs = new Map<string, string>();
+  for (const w of existing.toReversed()) { wordId.set(w.lemma as string, w.id); writtenAs.set(w.id, w.written); }
   const newWords = lemmas.filter((l) => !wordId.has(l)).map((lemma) => ({ id: newId(), language: LEARNING_LANGUAGE, lemma }));
   await inChunks(newWords, (part) => tx.insert(words).values(part));
   for (const w of newWords) wordId.set(w.lemma, w.id);
+
+  // Syllables and misspellings spell the lemma, so a word stored in other case ("Bank") gets none.
+  const forms = plan.wordForms.flatMap((f) => {
+    const id = wordId.get(f.lemma);
+    return id && (writtenAs.get(id) ?? f.lemma) === f.lemma ? [{ ...f, wordId: id }] : [];
+  });
+  if (forms.length > 0) {
+    await tx.execute(sql`
+      UPDATE words w SET syllables = f.syllables
+      FROM jsonb_to_recordset(${JSON.stringify(forms.map((f) => ({ id: f.wordId, syllables: f.syllables })))}::jsonb) AS f(id uuid, syllables jsonb)
+      WHERE w.id = f.id`);
+    const misspellings = forms.flatMap((f) => f.misspellings.map((m) => ({
+      id: m.id, wordId: f.wordId, shown: m.shown, wrongIndex: m.wrongIndex, correctFix: m.correctFix, decoys: m.decoys,
+    })));
+    // Ids stay across reloads (docs/daily-challenge.md §2); a mistake the build dropped goes.
+    await tx.delete(wordMisspellings).where(and(
+      inArray(wordMisspellings.wordId, forms.map((f) => f.wordId)),
+      misspellings.length > 0 ? notInArray(wordMisspellings.id, misspellings.map((m) => m.id)) : undefined,
+    ));
+    await inChunks(misspellings, (part) => tx
+      .insert(wordMisspellings)
+      .values(part)
+      .onConflictDoUpdate({ target: wordMisspellings.id, set: { shown: sql`excluded.shown`, wrongIndex: sql`excluded.wrong_index`, correctFix: sql`excluded.correct_fix`, decoys: sql`excluded.decoys` } }));
+  }
 
   const typePairs = [...new Map(plan.meanings.map((m) => [`${m.lemma}|${m.pos}`, { wordId: wordId.get(m.lemma)!, partOfSpeech: m.pos }])).values()];
   const typeRows: { id: string; wordId: string; partOfSpeech: string }[] = [];
@@ -78,11 +103,11 @@ export async function writeContent(tx: Tx, plan: LoadPlan, editorialState: strin
     })))
     .onConflictDoUpdate({ target: meanings.id, set: { cefrLevel: sql`excluded.cefr_level`, coreDefinition: sql`excluded.core_definition`, senseTier: sql`excluded.sense_tier` } }));
 
-  // Audio is set elsewhere; only the IPA comes from the pipeline.
+  // Audio is set elsewhere; the IPA and its stress come from the pipeline.
   await inChunks(plan.meanings, (part) => tx
     .insert(pronunciations)
-    .values(part.map((m) => ({ id: newId(), meaningId: m.meaningId, accentLocale: DEFAULT_ACCENT, ipa: m.ipaUs })))
-    .onConflictDoUpdate({ target: [pronunciations.meaningId, pronunciations.accentLocale], set: { ipa: sql`excluded.ipa` } }));
+    .values(part.map((m) => ({ id: newId(), meaningId: m.meaningId, accentLocale: DEFAULT_ACCENT, ipa: m.ipaUs, stressedIndex: m.stressedIndex })))
+    .onConflictDoUpdate({ target: [pronunciations.meaningId, pronunciations.accentLocale], set: { ipa: sql`excluded.ipa`, stressedIndex: sql`excluded.stressed_index` } }));
 
   const examples = plan.meanings.flatMap((m) => m.examples.map((e) => ({ id: e.exampleId, meaningId: m.meaningId, sourceText: e.text, targetLocator: { start: e.start, end: e.end } })));
   await inChunks(examples, (part) => tx

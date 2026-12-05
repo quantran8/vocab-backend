@@ -1,6 +1,6 @@
 # Thử thách ghép tranh: thiết kế backend
 
-**Trạng thái:** backend đã code xong (`src/modules/puzzle`), cờ đang tắt. Còn thiếu: nạp nội dung mục 2 (bước ghi vào DB nằm ở nhánh `data-pipeline`) và bộ tranh đầu tiên, admin nhập qua `/admin/puzzle-sets` (mục 6). Luật chơi và lý do nằm ở `docs/daily-challenge.md` của repo iOS ("luật N" dưới đây là mục 4 của tài liệu đó). Tên cũ là "Thử thách mỗi ngày"; tên file này giữ nguyên để không gãy link. Mọi con số là giá trị thử nghiệm.
+**Trạng thái:** backend đã code xong (`src/modules/puzzle`), cờ đang tắt. Nội dung mục 2 nạp bằng `pnpm content load`. Còn thiếu bộ tranh đầu tiên, admin nhập qua `/admin/puzzle-sets` (mục 6). Luật chơi và lý do nằm ở `docs/daily-challenge.md` của repo iOS ("luật N" dưới đây là mục 4 của tài liệu đó). Tên cũ là "Thử thách mỗi ngày"; tên file này giữ nguyên để không gãy link. Mọi con số là giá trị thử nghiệm.
 
 Cứ đủ số ngày học thì mở một lượt. Lượt có ba chặng (6 cặp nối, tối đa 4 câu trọng âm, tối đa 3 câu chính tả) với 3 mạng. Qua được thì có 1 mảnh tranh, hoặc cược để lấy 2. Hết mạng thì được chơi lại một lần. Mảnh tranh ghép vào bộ tranh của năm, thường 12 bức.
 
@@ -10,7 +10,7 @@ Cứ đủ số ngày học thì mở một lượt. Lượt có ba chặng (6 c
 |---|---|---|
 | Lượt chơi | **Suy ra khi đọc**, từ các ngày có session đã commit. Không có bảng đếm, không có cron | Commit session không phải biết tới trò chơi, và số ngày không thể lệch với Hành trình |
 | Số ngày mở lượt | Env `PUZZLE_STUDY_DAYS_PER_TURN`, mặc định 2. Chốt vào lượt khi bắt đầu đếm cho lượt sau | Đổi được mà không cần cập nhật app; người đang đếm dở không bị đổi số |
-| Đơn vị | Đếm và chống lặp theo **Word**. Mỗi câu dùng một Meaning đã học của từ đó | Trọng âm và chính tả thuộc về từ; nghĩa chỉ dùng để nối và gợi ý |
+| Đơn vị | Đếm và chống lặp theo **Word**. Mỗi câu dùng một Meaning đã học của từ đó | Chính tả thuộc về từ. Trọng âm thuộc về cách đọc của Meaning (*impact*: danh từ ˈim·pact, động từ im·ˈpact), nên câu trọng âm hỏi đúng nghĩa mà người học nghe audio |
 | Đề | Ghép khi mở màn chính lần đầu của lượt, đóng băng đến hết lượt | Màn này nói lượt có gì, và ⓘ giải thích khi có từ lặp |
 | Chấm | App chấm tại chỗ để phản hồi ngay. Server chấm lại từ events và **quyết định số mảnh** | Giống Match Madness |
 | Chơi dở | Tiến độ trong lượt chỉ nằm trên máy. Đổi máy thì vẫn đúng đề đó, chơi lại từ câu đầu | Không cần gọi API sau mỗi câu. Có thể bị lợi dụng để biết trước đề; chấp nhận vì trò này không có xếp hạng |
@@ -22,7 +22,8 @@ Cứ đủ số ngày học thì mở một lượt. Lượt có ba chặng (6 c
 
 ## 2. Nội dung pipeline cần xuất
 
-- **Âm tiết và trọng âm** là thuộc tính của từ, nên là cột của `words`.
+- **Âm tiết** (cách tách chữ viết) là thuộc tính của từ, nên là cột của `words`.
+- **Trọng âm** là thuộc tính của cách đọc, nên là cột của `pronunciations` (mỗi Meaning × giọng). Mọi nghĩa nhiều âm tiết đều có trọng âm: chỗ từ điển cho hai cách, dùng cách mà IPA en-US của nghĩa đó ghi.
 - **Lỗi chính tả** là nội dung soạn cho trò chơi, không phải thuộc tính của từ, nên có bảng riêng.
 
 Không dùng `practice_items` (template `surgery`) cho lỗi chính tả:
@@ -33,10 +34,11 @@ Không dùng `practice_items` (template `surgery`) cho lỗi chính tả:
 
 ```sql
 ALTER TABLE words
-  ADD COLUMN syllables      JSONB,     -- tách theo chữ viết; NULL = chưa có dữ liệu
-  ADD COLUMN stressed_index SMALLINT,  -- bắt đầu từ 0; NULL = từ một âm tiết hoặc không có một vị trí trọng âm cố định
-  ADD CHECK (jsonb_typeof(syllables) = 'array' AND jsonb_array_length(syllables) >= 1),
-  ADD CHECK (stressed_index IS NULL OR (syllables IS NOT NULL AND stressed_index >= 0 AND stressed_index < jsonb_array_length(syllables)));
+  ADD COLUMN syllables JSONB,  -- tách theo chữ viết; NULL = chưa có dữ liệu
+  ADD CHECK (jsonb_typeof(syllables) = 'array' AND jsonb_array_length(syllables) >= 1);
+
+-- 0036: âm tiết được nhấn, theo words.syllables, bắt đầu từ 0; NULL = một âm tiết
+ALTER TABLE pronunciations ADD COLUMN stressed_index SMALLINT CHECK (stressed_index >= 0);
 
 CREATE TABLE word_misspellings (
   id          UUID PRIMARY KEY,
@@ -50,10 +52,10 @@ CREATE TABLE word_misspellings (
 ```
 
 ```jsonc
-// words.syllables, words.stressed_index
-{ "lemma": "expensive", "syllables": ["ex", "pen", "sive"], "stressedIndex": 1 }
-{ "lemma": "price",     "syllables": ["price"],             "stressedIndex": null }
-{ "lemma": "record",    "syllables": ["rec", "ord"],        "stressedIndex": null }  // danh từ và động từ nhấn khác nhau
+// words.syllables; pronunciations.stressed_index theo từng nghĩa
+{ "lemma": "expensive", "syllables": ["ex", "pen", "sive"], "stressedIndex": { "adjective": 1 } }
+{ "lemma": "price",     "syllables": ["price"],             "stressedIndex": { "noun": null } }
+{ "lemma": "record",    "syllables": ["rec", "ord"],        "stressedIndex": { "noun /ˈrekərd/": 0, "verb /rɪˈkɔːrd/": 1 } }
 
 // word_misspellings, 2–3 dòng mỗi từ; từ 8 chữ cái trở lên thì cố gắng có 3
 { "lemma": "salary",   "shown": "salery",    "wrongIndex": 3, "correctFix": "a", "decoys": ["i", "o"] }
@@ -67,8 +69,9 @@ Dòng không đạt thì không nạp.
 
 **Âm tiết**
 - Ghép các âm tiết lại phải đúng lemma, kể cả hoa thường.
-- `stressedIndex` là `null` khi: từ có một âm tiết; các nghĩa có IPA nhấn khác nhau; từ điển ghi nhiều cách nhấn (*update*, *discount*); hoặc lemma là cụm nhiều từ.
-- Khi có `stressedIndex`: số âm tiết và vị trí dấu `ˈ` phải khớp IPA en-US của mọi nghĩa của từ.
+- `stressed_index` của một nghĩa lấy từ dấu `ˈ` trong IPA en-US của chính nghĩa đó. Chỉ `null` khi từ có một âm tiết (lemma là cụm nhiều từ thì không có `syllables`).
+- IPA nhiều âm tiết phải có đúng một dấu `ˈ`, và số âm tiết phải khớp `syllables`; load liệt kê nghĩa không khớp ở `wordForms.stressMismatch`.
+- Từ điển cho hai cách nhấn (*address*, *detail*) thì dùng cách IPA của nghĩa ghi, không bỏ trống. IPA lấy từ CMUdict; chỗ CMUdict sai được sửa theo từ loại ở `CMUDICT_FIXES` (`src/content-pipeline/lexicon/build-lexicon.ts`).
 
 **Chính tả**
 - Mỗi cách sửa thay một chữ bằng đúng một chữ khác, hoặc xoá chữ đó (`''`). Không có lỗi thiếu chữ như *aford*: không có chữ nào sai để chạm.
@@ -215,9 +218,9 @@ Một câu SQL trả về tối đa `poolScanLimit` (500) từ, mỗi từ một
 | Kiểu | Từ hợp lệ |
 |---|---|
 | Nối | Mọi từ dùng được |
-| Trọng âm | `words.stressed_index` khác `NULL` |
+| Trọng âm | `words.syllables` khác `NULL` và có nghĩa đã học mà `pronunciations.stressed_index` khác `NULL` (của đúng IPA đã publish). Câu hỏi dùng nghĩa đó, chọn theo seed |
 | Chính tả | Có ít nhất một dòng `word_misspellings` |
-| Câu cược | Từ 8 chữ cái và 3 âm tiết, có `stressed_index`, và ghép được ít nhất hai lỗi chính tả (mục "Câu cược") |
+| Câu cược | Từ 8 chữ cái và 3 âm tiết, hỏi trọng âm được, và ghép được ít nhất hai lỗi chính tả (mục "Câu cược") |
 
 ### So sánh hai từ (luật 7)
 
@@ -556,7 +559,7 @@ Thắng cược theo từng số lỗi đọc từ `plan`, nên phải tính tro
 
 ## 11. Thứ tự làm
 
-1. Nội dung: `0034_word_forms.sql` (xong), kiểm tra và bước nạp (nhánh `data-pipeline`). Pipeline chạy song song từ đây.
+1. Nội dung: `0034_word_forms.sql` (xong), kiểm tra và bước nạp (`pnpm content load`, xong). Pipeline chạy song song từ đây.
 2. Migration cho bốn bảng `puzzle_*`: `0035_puzzle.sql` (xong).
 3. `composeSet`, `replaySetOrder`, `replayEvents`, cách tính ngày học, và test (xong).
 4. API, job dọn dữ liệu, `FRONTEND_FLOW.md`, `DECISIONS.md` (xong).

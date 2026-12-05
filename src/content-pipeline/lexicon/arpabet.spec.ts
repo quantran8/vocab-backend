@@ -10,6 +10,8 @@ describe('arpabetToIpa', () => {
     ['P R IH0 S K R IH1 P SH AH0 N', '/prɪˈskrɪpʃən/'],
     ['EH1 K S ER0 S AY2 Z', '/ˈeksərˌsaɪz/'],
     ['R IH0 K AO1 R D', '/rɪˈkɔːrd/'],
+    ['G UH1 D W IH1 L', '/ˌɡʊdˈwɪl/'],
+    ['D UH1 R EY1 SH AH0 N', '/ˌdʊˈreɪʃən/'],
   ])('%s → %s', (arpabet, ipa) => {
     expect(arpabetToIpa(arpabet)).toBe(ipa);
   });

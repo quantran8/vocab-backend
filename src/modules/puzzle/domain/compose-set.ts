@@ -5,14 +5,14 @@ import { PairPicker } from './pairing';
 import { PuzzlePlan, PuzzleSet } from './puzzle-plan';
 import { applyFixes, combinableGroups, combineMisspellings, isVowelSwap, Misspelling } from './spelling';
 
-export interface PoolMeaning { meaningId: string; gloss: string; cefr: string; ipa: string; audioUrl: string | null }
+/** stressedIndex: stressed syllable of the word's syllables as this meaning's IPA says it; null for one syllable or no data. */
+export interface PoolMeaning { meaningId: string; gloss: string; cefr: string; ipa: string; audioUrl: string | null; stressedIndex: number | null }
 /** One learned Word with its learned Meanings and what this game asked about it before. */
 export interface PoolWord {
   wordId: string;
   lemma: string;
   learnedAt: string;
   syllables: string[] | null;
-  stressedIndex: number | null;
   misspellings: Misspelling[];
   meanings: PoolMeaning[];
   history: Partial<Record<PuzzleKind, { turn: number; missed: boolean; misspellingId: string | null }>>;
@@ -23,13 +23,16 @@ export interface SetRules {
   wager: { minSyllables: number; minLetters: number; errorWeights: Readonly<Record<number, number>> };
 }
 
-type Ranked = PoolWord & { key: string; recent: boolean; everMissed: boolean; learnedMs: number; hash: string };
+/** stressMeaning: the meaning a stress question about this word uses; its stressedIndex is copied up for the stage rules. */
+type Ranked = PoolWord & {
+  key: string; recent: boolean; everMissed: boolean; learnedMs: number; hash: string; stressMeaning: PoolMeaning | null; stressedIndex: number | null;
+};
 type Meaning = PoolMeaning & { key: string; glossKey: string; word: Ranked };
 interface SpellingPick { word: Ranked; misspelling: Misspelling }
 
 /** Same word ending as far as a stress trick goes: every "-ation" word is stressed on the "a". */
 const tail = (lemma: string) => lemma.slice(-4).toLowerCase();
-const isStressable = (w: PoolWord) => w.syllables !== null && w.stressedIndex !== null;
+const isStressable = (w: Ranked) => w.syllables !== null && w.stressMeaning !== null;
 
 /** All orders of the stages; the turn number walks through them. */
 const STAGE_ORDERS: PuzzleStage[][] = [
@@ -50,8 +53,12 @@ const deleteLast = (fixes: string[]) => [...fixes.filter((f) => f !== ''), ...fi
 function rankPool(pool: PoolWord[], seed: string, turnNumber: number): Ranked[] {
   return pool.map((w) => {
     const asked = Object.values(w.history);
+    // Nouns and verbs may stress differently (impact): the question asks how one meaning is said.
+    const stressMeaning = seededPick(seed, `stress|${w.wordId}`, w.meanings.filter((m) => m.stressedIndex !== null), (m) => m.meaningId) ?? null;
     return {
       ...w,
+      stressMeaning,
+      stressedIndex: stressMeaning?.stressedIndex ?? null,
       key: normalizeKey(w.lemma),
       misspellings: w.misspellings.filter((m) => applyFixes(m.shown, [m]) === w.lemma),
       recent: asked.some((h) => h.turn === turnNumber - 1),
@@ -201,14 +208,14 @@ export function composeSet(
   };
   const withMeaning = <T extends { word: Ranked }>(item: T) => ({ ...item, meaning: meaningsOf(item.word)[0] ?? item.word.meanings[0] });
   const orderFixes = (m: Misspelling) => deleteLast(seededOrder(seed, `fixes|${m.id}`, [m.correctFix, ...m.decoys], (f) => f));
-  const stressPart = (word: Ranked, meaning: PoolMeaning) => ({ ipa: meaning.ipa, syllables: word.syllables!, stressedIndex: word.stressedIndex! });
+  const stressPart = (word: Ranked, meaning: PoolMeaning) => ({ ipa: meaning.ipa, syllables: word.syllables!, stressedIndex: meaning.stressedIndex! });
 
   const wagerQuestion = (word: Ranked) => {
     const groups = combinableGroups(word.lemma, word.misspellings, maxErrors);
     const size = Math.min(rollErrorCount(seed, rules.wager.errorWeights), Math.max(...groups.keys()));
     const group = seededPick(seed, 'wager', groups.get(size)!, (g) => g.map((m) => m.id).join());
     const { shown, errors } = combineMisspellings(word.lemma, group)!;
-    const { meaning } = withMeaning({ word });
+    const meaning = word.stressMeaning!;
     return {
       ...base(word, meaning), ...stressPart(word, meaning), shown,
       errors: errors.map((e) => ({ wrongIndex: e.wrongIndex, fixes: orderFixes(e.source), correctFix: e.correctFix })),
@@ -218,7 +225,7 @@ export function composeSet(
   return {
     order: order.filter((stage) => counts[stage] > 0),
     match: easiestFirst(match.map((m) => ({ word: m.word, meaning: m }))).map(({ word, meaning }) => ({ ...base(word, meaning), meaning: meaning.gloss })),
-    stress: easiestFirst(stress.map((word) => withMeaning({ word }))).map(({ word, meaning }) => ({ ...base(word, meaning), ...stressPart(word, meaning) })),
+    stress: easiestFirst(stress.map((word) => ({ word, meaning: word.stressMeaning! }))).map(({ word, meaning }) => ({ ...base(word, meaning), ...stressPart(word, meaning) })),
     spelling: easiestFirst(spelling.map(withMeaning)).map(({ word, meaning, misspelling: m }) => ({
       ...base(word, meaning), meaning: meaning.gloss, misspellingId: m.id, shown: m.shown, wrongIndex: m.wrongIndex, fixes: orderFixes(m), correctFix: m.correctFix,
     })),

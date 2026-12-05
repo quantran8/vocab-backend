@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { locateMistake, stressedIndex, stressOf, syllableCount, syllableCounts, wordFormInput, wordFormProblems } from './word-forms';
-
-const word = (meaningIpas: string[], dictionaryIpas = meaningIpas) => ({ meaningIpas, dictionaryIpas });
-const form = (syllables: string[], stressVaries = false) => ({ syllables, stressVaries });
+import { locateMistake, meaningStress, stressOf, syllableCount, syllableCounts, wordFormInput, wordFormProblems } from './word-forms';
 
 describe('stress', () => {
   it('counts vowels, diphthongs as one', () => {
@@ -12,17 +9,17 @@ describe('stress', () => {
 
   it('lets a word be cut as dictionaries do where CMUdict adds a schwa', () => {
     expect(['/ˈaʊər/', '/riˈkwaɪər/', '/ˈterərˌɪzəm/', '/ˈmenʃən/'].map(syllableCounts)).toEqual([[2, 1], [3, 2], [4, 3], [2]]);
-    expect(stressedIndex(word(['/riˈkwaɪər/']), form(['re', 'quire']))).toBe(1);
+    expect(meaningStress('/riˈkwaɪər/', ['re', 'quire'])).toBe(1);
+    expect(meaningStress('/ˈterərˌɪzəm/', ['ter', 'ror', 'ism'])).toBe(0);
   });
 
-  it('is asked only when every pronunciation agrees', () => {
-    expect(stressedIndex(word(['/ɪkˈspensɪv/']), form(['ex', 'pen', 'sive']))).toBe(1);
-    expect(stressedIndex(word(['/ˈfæməli/'], ['/ˈfæməli/', '/ˈfæmli/']), form(['fam', 'i', 'ly']))).toBe(0);
-    expect(stressedIndex(word(['/ˈrekərd/', '/rɪˈkɔːrd/']), form(['rec', 'ord']))).toBeNull();
-    expect(stressedIndex(word(['/əpˈdeɪt/'], ['/əpˈdeɪt/', '/ˈʌpˌdeɪt/']), form(['up', 'date']))).toBeNull();
-    expect(stressedIndex(word(['/ɪkˈspensɪv/']), form(['ex', 'pen', 'sive'], true))).toBeNull();
-    expect(stressedIndex(word(['/praɪs/']), form(['price']))).toBeNull();
-    expect(stressedIndex(word(['/ˈbɪznəs/']), form(['bus', 'i', 'ness']))).toBeNull();
+  it('follows each meaning\'s own pronunciation', () => {
+    expect(meaningStress('/ɪkˈspensɪv/', ['ex', 'pen', 'sive'])).toBe(1);
+    expect(meaningStress('/ˈɪmpækt/', ['im', 'pact'])).toBe(0);
+    expect(meaningStress('/ɪmˈpækt/', ['im', 'pact'])).toBe(1);
+    expect(meaningStress('/praɪs/', ['price'])).toBeNull();
+    expect(meaningStress('/ˈbɪznəs/', ['bus', 'i', 'ness'])).toBeUndefined();
+    expect(meaningStress('/ˈʌpˈɡreɪd/', ['up', 'grade'])).toBeUndefined();
   });
 });
 
@@ -35,9 +32,9 @@ describe('misspellings', () => {
   });
 
   it('rejects real words, bad decoys and wrong syllables', () => {
-    const input = wordFormInput([{ lemma: 'price', meaningIpas: ['/praɪs/'], dictionaryIpas: [], glosses: [] }]);
+    const input = wordFormInput([{ lemma: 'price', meaningIpas: ['/praɪs/'], partsOfSpeech: {}, glosses: [] }]);
     const check = (shown: string, decoys: string[], syllables = ['price']) =>
-      wordFormProblems(input, { words: [{ lemma: 'price', syllables, stressVaries: false, misspellings: [{ shown, decoys }] }] }, new Set(['price', 'prime', 'pride', 'prize']));
+      wordFormProblems(input, { words: [{ lemma: 'price', syllables, misspellings: [{ shown, decoys }] }] }, new Set(['price', 'prime', 'pride', 'prize']));
     expect(check('prise', ['x', ''])).toEqual([]);
     expect(check('prize', ['x', 's'])).toHaveLength(1);
     expect(check('prise', ['d', 'x'])).toEqual(['price: "prise": decoy "d" gives the real word "pride"']);

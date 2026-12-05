@@ -100,8 +100,8 @@ export interface Misspelling {
 export interface WordForm {
   key: string;
   syllables: string[];
-  /** Dictionaries give more than one main stress, so stress is never asked. */
-  stressVaries: boolean;
+  /** Older rows only: stress now comes from each meaning's IPA. Kept so their review hashes still match. */
+  stressVaries?: boolean;
   misspellings: Misspelling[];
   model: string;
   attempts?: number;

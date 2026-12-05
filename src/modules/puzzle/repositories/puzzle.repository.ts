@@ -87,13 +87,17 @@ export class PuzzleRepository {
         FROM puzzle_words WHERE user_id = ${userId}::uuid GROUP BY word_id
       ), learned AS (
         SELECT wt.word_id, min(l.learned_at) AS learned_at, json_agg(json_build_object(
-            'meaningId', l."meaningId", 'gloss', btrim(l.gloss), 'cefr', l.snapshot->>'cefrLevel', 'ipa', sound.value->>'ipa', 'audioUrl', sound.value->>'audioUrl')
+            'meaningId', l."meaningId", 'gloss', btrim(l.gloss), 'cefr', l.snapshot->>'cefrLevel', 'ipa', sound.value->>'ipa', 'audioUrl', sound.value->>'audioUrl',
+            'stressedIndex', stress.stressed_index)
           ORDER BY l."meaningId") AS meanings
         FROM (${learnedContent(userId, sql`${locale}`)}) l
         JOIN word_types wt ON wt.id = l.type_id
         CROSS JOIN LATERAL (
           SELECT value FROM jsonb_array_elements(l.snapshot->'pronunciations')
           ORDER BY value->>'accentLocale' = ${DEFAULT_ACCENT} DESC LIMIT 1) sound
+        -- Stress only for the IPA the learner is shown.
+        LEFT JOIN pronunciations stress ON stress.meaning_id = l."meaningId"
+          AND stress.accent_locale = sound.value->>'accentLocale' AND stress.ipa = sound.value->>'ipa'
         GROUP BY wt.word_id
       ), picked AS (
         SELECT l.*, h.kinds FROM learned l LEFT JOIN history h USING (word_id)
@@ -104,7 +108,7 @@ export class PuzzleRepository {
         (SELECT w.lemma FROM puzzle_words pw JOIN words w ON w.id = pw.word_id
           WHERE pw.user_id = ${userId}::uuid AND pw.kind = ${PUZZLE_KIND.WAGER} ORDER BY pw.last_asked_turn DESC LIMIT 1) AS "lastWagerLemma",
         COALESCE((SELECT json_agg(json_build_object(
-            'wordId', w.id, 'lemma', w.lemma, 'learnedAt', p.learned_at, 'syllables', w.syllables, 'stressedIndex', w.stressed_index,
+            'wordId', w.id, 'lemma', w.lemma, 'learnedAt', p.learned_at, 'syllables', w.syllables,
             'meanings', p.meanings, 'history', COALESCE(p.kinds, '{}'::json), 'misspellings', COALESCE(m.list, '[]'::json)) ORDER BY w.id)
           FROM picked p JOIN words w ON w.id = p.word_id
           LEFT JOIN (

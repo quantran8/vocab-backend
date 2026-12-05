@@ -223,7 +223,7 @@ export function exportTasks(spec: CollectionSpec, kind: ExportKind, options: Exp
   if (kind === 'word-forms' || kind === 'word-forms-review') {
     const waiting = new Set(open.filter((t) => t.kind === kind).flatMap((t) => (t.input as WordFormInput | WordFormReviewInput).words.map((w) => w.lemma)));
     const lexicon = readJson<Lexicon>(LEXICON_FILE);
-    const words = wordSounds(currentEntries(spec, lexicon), lexicon).filter((w) => !options.only || options.only.includes(w.lemma));
+    const words = wordSounds(currentEntries(spec, lexicon)).filter((w) => !options.only || options.only.includes(w.lemma));
     const forms = wordFormStore();
     const reviews = wordFormReviewStore();
     const todo = kind === 'word-forms'
