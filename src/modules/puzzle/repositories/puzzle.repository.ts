@@ -27,7 +27,7 @@ export interface PoolRow { words: (Omit<PoolWord, 'meanings'> & { meanings: Pool
 const boardColumns = (userId: string, now: Date) => sql`
   (SELECT json_build_object(
       'id', t.id, 'number', t.number, 'setId', t.set_id, 'openedOn', t.opened_on, 'firstEndedOn', t.first_ended_on, 'nextTurnDays', t.next_turn_days,
-      'attempts', (SELECT COALESCE(json_agg(json_build_object('id', a.id, 'kind', a.kind, 'status', a.status, 'outcome', a.outcome)), '[]'::json)
+      'attempts', (SELECT COALESCE(json_agg(json_build_object('id', a.id, 'kind', a.kind, 'status', a.status, 'outcome', a.outcome, 'lostStage', a.commit_response->'result'->>'lostStage')), '[]'::json)
         FROM puzzle_attempts a WHERE a.turn_id = t.id))
     FROM puzzle_turns t WHERE t.user_id = ${userId}::uuid ORDER BY t.number DESC LIMIT 1) AS turn,
   (SELECT COALESCE(sum(a.pieces), 0)::int FROM puzzle_attempts a WHERE a.user_id = ${userId}::uuid) AS pieces,

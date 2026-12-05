@@ -1427,13 +1427,14 @@ GET /me/puzzle ──► state
    ├─ ready  ──► POST /puzzle/turns (201 mới, 200 đề đang dở) ──► chơi, chấm tại máy, ghi events
    │                  └─► POST /puzzle/attempts/{id}/commit ──► outcome, pieces, waitingPieces, canReplay
    ├─ piece  ──► POST /puzzle/placements, mỗi mảnh một request, theo thứ tự
-   ├─ replay ──► POST /puzzle/turns/{turnId}/replay (grant khi replayRequiresAd) ──► chơi và commit như trên
+   ├─ replay ──► POST /puzzle/turns/{turnId}/replay (grant khi replayRequiresAd) ──► chơi từ startSegment và commit như trên
    └─ hidden | locked (wordsNeeded) | waiting (studyDaysNeeded, studyTodayCounts)
 GET /me/puzzle/collection ──► màn Bộ sưu tập
 ```
 
 - Gọi `POST /puzzle/turns` khi mở **màn chính** lúc `ready`, không gọi từ card Trang chủ. Đề đóng băng từ lúc đó.
 - Số mạng, số thẻ, phần thưởng và số ngày đọc từ response, không hardcode.
+- Chơi lại bắt đầu từ chặng đã hết mạng: `GET /me/puzzle` gửi `replaySegment` khi `state = replay` (để ghi "chơi lại chặng …"), đề chơi lại gửi `startSegment`. App bắt đầu ở chặng đó với đủ mạng, các chặng trước tính là đã xong. Không có hai trường này (lần đầu commit trước khi có luật) thì chơi lại cả lượt. Fixture có thêm `replay.plan`/`replay.cases` cho luật này.
 - Server chấm lại và quyết định số mảnh. App phải theo đúng luật ở §7 "Server chấm lại"; kiểm tra bằng `test/fixtures/puzzle-replay.json` (mỗi case có `events` và `result`; `result: null` là events không hợp lệ).
 - Commit chỉ khi lần chơi đã kết thúc, kể cả quyết định cược: đề có `wager` mà qua ba chặng thì bắt buộc có event `wager`. Mã hoá body một lần và gửi lại đúng body đó khi retry. Commit không có hạn.
 - `endedAt` là lúc chơi xong, không phải lúc gửi: ngày học tính từ đó.

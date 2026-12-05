@@ -2,7 +2,7 @@
 
 **Trạng thái:** backend đã code xong (`src/modules/puzzle`), cờ đang tắt. Nội dung mục 2 nạp bằng `pnpm content load`. Còn thiếu bộ tranh đầu tiên, admin nhập qua `/admin/puzzle-sets` (mục 6). Luật chơi và lý do nằm ở `docs/daily-challenge.md` của repo iOS ("luật N" dưới đây là mục 4 của tài liệu đó). Tên cũ là "Thử thách mỗi ngày"; tên file này giữ nguyên để không gãy link. Mọi con số là giá trị thử nghiệm.
 
-Cứ đủ số ngày học thì mở một lượt. Lượt có ba chặng (6 cặp nối, tối đa 4 câu trọng âm, tối đa 3 câu chính tả) với 3 mạng. Qua được thì có 1 mảnh tranh, hoặc cược để lấy 2. Hết mạng thì được chơi lại một lần. Mảnh tranh ghép vào bộ tranh của năm, thường 12 bức.
+Cứ đủ số ngày học thì mở một lượt. Lượt có ba chặng (6 cặp nối, tối đa 4 câu trọng âm, tối đa 3 câu chính tả) với 3 mạng. Qua được thì có 1 mảnh tranh, hoặc cược để lấy 2. Hết mạng thì được chơi lại một lần, từ đầu chặng đã hết mạng. Mảnh tranh ghép vào bộ tranh của năm, thường 12 bức.
 
 ## 1. Quyết định chính
 
@@ -264,6 +264,8 @@ Từ ghép nhiều lỗi không được kiểm tra có trùng từ thật hay k
 
 `replaySetOrder(plan, seed)` nhận đề của lần đầu và trả đề mới: cùng câu, đổi thứ tự câu trong từng chặng, vị trí thẻ nối và thứ tự cách sửa (`''` vẫn đứng cuối). Không có câu cược. Thứ tự chặng giữ nguyên, vì đề dùng lại từ phải theo luật 8.
 
+Lần chơi lại **bắt đầu từ chặng lần đầu đã hết mạng** (`plan.startStage`), với đủ mạng; các chặng trước tính là đã qua và không có event. Chặng đó lấy từ `commit_response.result.lostStage` của lần chơi đầu. Lần chơi đầu commit trước khi có trường này thì không có `startStage` và chơi lại từ chặng đầu như cũ. Không hồi mạng để chơi tiếp câu đang dở: muốn có mảnh vẫn phải qua trọn một chặng với đủ mạng.
+
 ### Kết quả mong đợi theo số từ
 
 Giả sử đủ từ hợp trọng âm và chính tả:
@@ -336,6 +338,7 @@ Chỉ đọc. Dùng cho card ở Trang chủ, màn chính và khối xem trướ
   "studyTodayCounts": true,      // hôm nay chưa học, và học hôm nay thì được tính
   "turnId": null,                // lượt đang có lần chơi chưa commit, hoặc lượt được chơi lại
   "replayRequiresAd": null,      // chỉ khác null khi state = "replay"
+  "replaySegment": null,         // state = "replay": chặng lần chơi lại bắt đầu ("match" | "stress" | "spelling"); null nếu chơi lại cả lượt
   "waitingPieces": 0,
   "set": {                       // bộ đang ghép; đã đủ mọi bộ thì là bộ vừa xong gần nhất; null khi chưa bộ nào ra mắt
     "id": "2027", "isComplete": false, "completedPictures": 4,
@@ -383,7 +386,7 @@ Trọng âm theo từng nghĩa (*record*: danh từ ˈrec·ord, động từ re�
 
 ### `POST /v1/puzzle/turns/{turnId}/replay`
 
-Body `{ "grant": "ad" | "ad_unavailable" }`, hoặc `{}` khi `replayRequiresAd = false`. Trả cùng dạng với trên, `kind: "replay"`, `wager: null`. Gọi lại thì nhận đúng đề đã tạo.
+Body `{ "grant": "ad" | "ad_unavailable" }`, hoặc `{}` khi `replayRequiresAd = false`. Trả cùng dạng với trên, `kind: "replay"`, `wager: null`, thêm `startSegment` (chặng bắt đầu, bằng `replaySegment`; không có thì chơi từ chặng đầu). App bắt đầu ở chặng đó, các chặng trước tính là đã xong trên thanh tiến độ. Gọi lại thì nhận đúng đề đã tạo.
 
 - Chỉ được khi `state = replay`. Lượt mới đã mở thì lần chơi lại hết hạn.
 - Đã tạo lần chơi lại thì nó không hết hạn; lượt mới chờ đến khi commit xong.
@@ -415,11 +418,14 @@ Chỉ gửi khi lần chơi đã kết thúc.
   "result": { "outcome": "wager_won", "heartsLeft": 1, "pieces": 2, "waitingPieces": 2, "canReplay": false } }
 ```
 
+Khi `outcome = out_of_hearts`, `result` có thêm `lostStage`: chặng đã hết mạng.
+
 **Server chấm lại** bằng hàm thuần `replayEvents(plan, events)`:
 
 - Câu phải đúng thứ tự trong `plan`, mỗi câu trọng âm và chính tả đúng một event. Nối sai thì được nối lại; cặp đã nối đúng không xuất hiện nữa. Server không kiểm tra thẻ nào đang hiện trên bàn.
 - Lỗi thừa một chữ đôi thì chạm chữ nào trong cặp cũng đúng, ở cả chính tả và câu cược.
 - Sai trừ một mạng. Hết mạng là `out_of_hearts`, và event sau đó không hợp lệ.
+- Đề có `startStage` (lần chơi lại) thì chấm từ chặng đó; event của chặng trước nó là không hợp lệ.
 - Qua ba chặng: không có câu cược hoặc `accepted: false` là `cleared`.
 - **Câu cược:** `wager_letter` thay một chữ bất kỳ, kể cả chữ đúng, bằng một chữ a–z hoặc `''`; thay lại về chữ gốc là được. Không có event nào thua ngay ở bước này: `wager_word_done` mới chấm, từ sau các lần thay phải đúng lemma. Sau đó chạm sai âm tiết là thua. Chạm chữ đã bị xoá là không hợp lệ. Thắng khi cả hai bước đúng.
 - Cách thay cho chữ đúng do app tự sinh (chữ trông hoặc đọc gần giống, cố định theo vị trí), nên server không kiểm tra chữ được chọn có nằm trong 3 lựa chọn đã hiện hay không.
