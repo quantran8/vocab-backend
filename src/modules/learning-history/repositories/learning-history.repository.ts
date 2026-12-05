@@ -6,6 +6,7 @@ import {
 import { POLICY } from '../../../config/policy';
 import { DB, Db } from '../../../db/db';
 import { topicMeaningsSql } from '../../catalog/repositories/topic-meanings.sql';
+import { studyDay, studySessionsFrom } from './study-sessions.sql';
 
 export type HistoryDayRow = { date: string; sessions: number; newWords: number; newMeanings: number };
 export type HistoryPointRow = { date: string; cumulativeWords: number };
@@ -54,11 +55,9 @@ const periodCtes = (userId: string, period: HistoryPeriod, now: Date) => sql`
         -- A Word counts once, when its first Meaning was learned (learned_at is never rewritten), in that Meaning's topic.
         SELECT DISTINCT ON (word_id) word_id, at, day, topic_id FROM learned ORDER BY word_id, at, meaning_id
       ), sess AS (
-        SELECT s.id, (s.committed_at AT TIME ZONE cfg.tz)::date AS day, s.committed_at AS at,
+        SELECT s.id, ${studyDay} AS day, s.committed_at AS at,
           (s.scope_snapshot ->> 'chainsToNewWords')::boolean IS TRUE AS chains
-        FROM cfg, learning_sessions s
-        WHERE s.user_id = ${userId}::uuid AND s.status = ${SESSION_STATUS.COMMITTED}
-          AND s.mode <> ${SESSION_MODE.CHECKPOINT_CHALLENGE} AND s.committed_at <= ${now}::timestamptz
+        ${studySessionsFrom(userId, now)}
       ), origin AS (
         SELECT cfg.*, LEAST((SELECT min(day) FROM firsts), (SELECT min(day) FROM sess)) AS first_day FROM cfg
       ), span AS (

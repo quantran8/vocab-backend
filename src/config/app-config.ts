@@ -44,6 +44,10 @@ const envSchema = z.object({
   REDEEM_ENABLED: z.stringbool().default(false),
   // Free learners see an interstitial ad after every N finished sessions; 0 turns ads off.
   AD_EVERY_SESSIONS: z.coerce.number().int().nonnegative().default(3),
+  // Opens new puzzle turns and replays; turn on once most words have syllables and misspellings. Off never blocks finishing.
+  PUZZLE_CHALLENGE_ENABLED: z.stringbool().default(false),
+  // Study days per puzzle turn; a learner already counting keeps the number they started with.
+  PUZZLE_STUDY_DAYS_PER_TURN: z.coerce.number().int().min(1).max(365).default(2),
   APPSTORE_BUNDLE_ID: z.string().default('com.visiongroup.syll'),
   // Comma-separated product ids that grant Premium.
   APPSTORE_PRODUCT_IDS: z
@@ -124,6 +128,8 @@ export class AppConfig {
   readonly freeMaxNewWords = this.env.FREE_MAX_NEW_WORDS;
   readonly redeemEnabled = this.env.REDEEM_ENABLED;
   readonly adEverySessions = this.env.AD_EVERY_SESSIONS;
+  readonly puzzleChallengeEnabled = this.env.PUZZLE_CHALLENGE_ENABLED;
+  readonly puzzleStudyDaysPerTurn = this.env.PUZZLE_STUDY_DAYS_PER_TURN;
   readonly appStoreBundleId = this.env.APPSTORE_BUNDLE_ID;
   readonly appStoreProductIds = this.env.APPSTORE_PRODUCT_IDS;
   readonly appStoreAllowXcode = this.env.APPSTORE_ALLOW_XCODE;

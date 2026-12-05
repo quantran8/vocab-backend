@@ -7,6 +7,7 @@ import {
 import {
   CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, MEANING_ORIGIN, SESSION_STATUS, CHECKPOINT_STATE, CHALLENGE_RUN_STATUS,
   type ChallengeRole, type ChallengeRunStatus, type GameMode,
+  PUZZLE_ATTEMPT_STATUS, type AppLanguage, type PuzzleAttemptKind, type PuzzleAttemptStatus, type PuzzleKind, type PuzzleOutcome, type PuzzleReplayGrant,
   type LexicalDraftKind, type MeaningOrigin, type SenseTier, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type SessionMode, type SessionStatus, type StoredSpeakingStatus, type Template, type Validity, type Variant, type CheckpointState,
   type AvatarKey, type ContentProvenance,type EntitlementSource, type EntitlementStatus, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
   CONTENT_REPORT_STATUS, type ContentReportReason, type ContentReportSource, type ContentReportStatus,
@@ -15,6 +16,7 @@ import { newId } from '../common/ids';
 import type { MeaningOverride } from '../modules/practice-resolver/meaning-override';
 import type { SessionPlan } from '../modules/session-planner/domain/session-plan';
 import type { RunPlan } from '../modules/challenge/domain/match-madness';
+import type { PuzzlePlan } from '../modules/puzzle/domain/puzzle-plan';
 
 const id = () => uuid('id').primaryKey().$defaultFn(newId);
 const ts = (name: string) => timestamp(name, { withTimezone: true, precision: 6 });
@@ -128,7 +130,22 @@ export const words = pgTable('words', {
   lemma: text('lemma').notNull(),
   homographKey: text('homograph_key'),
   createdAt: createdAt(),
+  /** Cut by spelling; NULL when there is no data yet. */
+  syllables: jsonb('syllables').$type<string[]>(),
+  /** From 0; NULL for one syllable or no single fixed stress. */
+  stressedIndex: smallint('stressed_index'),
 });
+
+// Daily challenge content: docs/daily-challenge.md §2.
+export const wordMisspellings = pgTable('word_misspellings', {
+  id: id(),
+  wordId: uuid('word_id').notNull(),
+  shown: text('shown').notNull(),
+  wrongIndex: smallint('wrong_index').notNull(),
+  /** '' deletes the wrong letter. */
+  correctFix: varchar('correct_fix', { length: 1 }).notNull(),
+  decoys: jsonb('decoys').notNull().$type<string[]>(),
+}, (t) => [unique('word_misspellings_word_id_shown_key').on(t.wordId, t.shown)]);
 
 export const wordTypes = pgTable('word_types', {
   id: id(),
@@ -456,6 +473,78 @@ export const challengeRuns = pgTable('challenge_runs', {
   commitResponse: jsonb('commit_response'),
   result: jsonb('result'),
 });
+
+// Puzzle challenge: docs/daily-challenge.md.
+export const puzzleSets = pgTable('puzzle_sets', {
+  id: varchar('id', { length: 16 }).primaryKey(),
+  /** NULL while a draft. */
+  releasedOn: date('released_on'),
+  createdAt: ts('created_at').notNull(),
+  updatedAt: ts('updated_at').notNull(),
+});
+
+export const puzzlePictures = pgTable('puzzle_pictures', {
+  setId: varchar('set_id', { length: 16 }).notNull(),
+  picture: smallint('picture').notNull(),
+  pieces: smallint('pieces').notNull(),
+  pieceOrder: jsonb('piece_order').notNull().$type<number[]>(),
+  imageUrl: text('image_url'),
+  /** By app language. */
+  names: jsonb('names').notNull().default({}).$type<Partial<Record<AppLanguage, string>>>(),
+}, (t) => [primaryKey({ columns: [t.setId, t.picture] })]);
+
+export const puzzleTurns = pgTable('puzzle_turns', {
+  id: id(),
+  userId: uuid('user_id').notNull(),
+  number: integer('number').notNull(),
+  /** NULL when every picture set is complete: the turn is practice only. */
+  setId: varchar('set_id', { length: 16 }),
+  openedOn: date('opened_on').notNull(),
+  createdAt: ts('created_at').notNull(),
+  firstEndedOn: date('first_ended_on'),
+  nextTurnDays: smallint('next_turn_days'),
+}, (t) => [
+  unique('puzzle_turns_user_id_number_key').on(t.userId, t.number),
+  unique('puzzle_turns_id_user_id_key').on(t.id, t.userId),
+]);
+
+export const puzzleAttempts = pgTable('puzzle_attempts', {
+  id: id(),
+  turnId: uuid('turn_id').notNull(),
+  userId: uuid('user_id').notNull(),
+  kind: varchar('kind', { length: 8 }).$type<PuzzleAttemptKind>().notNull(),
+  replayGrant: varchar('replay_grant', { length: 16 }).$type<PuzzleReplayGrant>(),
+  status: varchar('status', { length: 16 }).$type<PuzzleAttemptStatus>().notNull().default(PUZZLE_ATTEMPT_STATUS.ISSUED),
+  policyVersion: varchar('policy_version', { length: 40 }).notNull(),
+  plan: jsonb('plan').$type<PuzzlePlan>(),
+  issuedAt: ts('issued_at').notNull(),
+  committedAt: ts('committed_at'),
+  events: jsonb('events'),
+  commitRequestSha256: char('commit_request_sha256', { length: 64 }),
+  commitResponse: jsonb('commit_response'),
+  outcome: varchar('outcome', { length: 16 }).$type<PuzzleOutcome>(),
+  pieces: smallint('pieces'),
+}, (t) => [
+  unique('puzzle_attempts_turn_id_kind_key').on(t.turnId, t.kind),
+  index('idx_puzzle_attempts_user').on(t.userId),
+]);
+
+export const puzzlePlacements = pgTable('puzzle_placements', {
+  userId: uuid('user_id').notNull(),
+  setId: varchar('set_id', { length: 16 }).notNull(),
+  picture: smallint('picture').notNull(),
+  piece: smallint('piece').notNull(),
+  placedAt: ts('placed_at').notNull(),
+}, (t) => [primaryKey({ columns: [t.userId, t.setId, t.picture, t.piece] })]);
+
+export const puzzleWords = pgTable('puzzle_words', {
+  userId: uuid('user_id').notNull(),
+  wordId: uuid('word_id').notNull(),
+  kind: varchar('kind', { length: 16 }).$type<PuzzleKind>().notNull(),
+  lastAskedTurn: integer('last_asked_turn').notNull(),
+  lastMisspellingId: uuid('last_misspelling_id'),
+  isMissed: boolean('is_missed').notNull().default(false),
+}, (t) => [primaryKey({ columns: [t.userId, t.wordId, t.kind] })]);
 
 // I. Content reports: learner feedback for admins; never read by learning code.
 export const contentReports = pgTable('content_reports', {
