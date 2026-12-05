@@ -58,6 +58,21 @@ Built from `SYLL_MATCH_MADNESS_BACKEND_SPEC.md` v1.0 (proposed, not approved). P
 | Retention                             | `plan` and `events` cleared `eventsRetentionDays` (90) after commit or expiry; `result` and `commit_response` kept                                                                                                                                                                                              | Spec §5 default                                                                                                                          |
 | Not implemented                       | `CHALLENGE_RATE_LIMITED` (no rate limiting yet), the start-from-another-device check (the API has no device id), redacting a just-deleted custom word from a live run's `status` payload, the `learn-home` challenge summary (the client calls `/me/challenge-map`), editorial pair blocklist, telemetry events | Out of scope or no infrastructure yet                                                                                                    |
 
+## Puzzle challenge
+
+Design and rules: `docs/daily-challenge.md`. Points it left open:
+
+| Topic | Current behavior | Why |
+| --- | --- | --- |
+| Picture sets | Stored in `puzzle_sets` and `puzzle_pictures` and managed through `/admin/puzzle-sets`. Any number of pictures, usually 12. Until a set is released, the challenge counts as off, whatever `PUZZLE_CHALLENGE_ENABLED` says | One set a year, released without a deploy; turns without pieces would waste study days |
+| Match board | Words are added in priority order by bipartite matching (word to gloss), not greedily. The `wordsNeeded` count uses the same code | `ready` must always mean that six pairs can be built |
+| Third vowel swap | Tries another mistake of the same word, then of a word already picked, then another word | Moves the word order as little as possible |
+| Three wrong letters in a wager | Falls back to the most the word can combine | Most long words have only two misspellings today, so three is rarer than the 10% weight |
+| Study days | The puzzle and the journey's active days share `study-sessions.sql.ts`, so `checkpoint_challenge` sessions count in neither | The two numbers can never disagree |
+| Replay after retention | The plan of a lost first attempt is kept while it can still be replayed | A replay has no deadline until the next turn opens |
+| `segmentSeconds` | Validated and part of the request hash, but not stored: the schema has no column for it | No metric uses it yet |
+| `releasedOn` | UTC day | One moment for everyone |
+
 ## Scope completion and review load
 
 Built from "Syll — Scope Completion & Review Load" v1.0, plus the follow-ups A, C and D from the same review. Every value is `[TRIAL]` in `POLICY.reviewLoad` / `POLICY.newLearning` / `POLICY.srs`.

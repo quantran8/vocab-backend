@@ -6,6 +6,7 @@ import { AppConfig } from '../../../config/app-config';
 import { POLICY } from '../../../config/policy';
 import { ChallengeRepository } from '../../challenge/repositories/challenge.repository';
 import { EffortRepository } from '../../learning-points/repositories/effort.repository';
+import { PuzzleRepository } from '../../puzzle/repositories/puzzle.repository';
 import { RankingRepository } from '../../ranking/repositories/ranking.repository';
 import { MaintenanceRepository } from '../repositories/maintenance.repository';
 
@@ -20,6 +21,7 @@ export class MaintenanceService implements OnApplicationBootstrap {
     private readonly challenges: ChallengeRepository,
     private readonly ranking: RankingRepository,
     private readonly effort: EffortRepository,
+    private readonly puzzles: PuzzleRepository,
   ) {}
 
   /** A lowered Tier threshold applies at deploy, not at the next 03:00 run. Idempotent, never lowers a Tier. */
@@ -48,6 +50,7 @@ export class MaintenanceService implements OnApplicationBootstrap {
     await this.repository.purgeDeletedIdentities(addHours(now, -POLICY.account.deletedIdentityRetentionHours));
     await this.challenges.expireRuns(now);
     await this.challenges.purgeRuns(addHours(now, -POLICY.challenge.eventsRetentionDays * HOURS_PER_DAY));
+    await this.puzzles.purge(addDays(now, -POLICY.puzzle.eventsRetentionDays));
     await this.ranking.purgeScores(utcDay(addDays(utcWeekStart(now), -(POLICY.ranking.historyWeeks + 1) * DAYS_PER_WEEK)));
     return expired;
   }
