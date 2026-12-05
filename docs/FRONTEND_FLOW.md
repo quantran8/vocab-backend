@@ -1407,3 +1407,25 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
   - `422 REPORT_TARGET_OVERRIDDEN`.
   - `429 REPORT_LIMIT_REACHED`: quá 20 báo cáo mới trong 24 giờ.
   - `5xx`/mạng: retry với đúng body và `clientReportId` cũ.
+
+## 19. Thử thách ghép tranh
+
+Luật chơi, dạng đầy đủ của từng request/response và bảng lỗi: `docs/daily-challenge.md` §4 và §7. Không ảnh hưởng SRS, LP, tiến độ phát âm hay ngày học.
+
+```
+GET /me/puzzle ──► state
+   ├─ ready  ──► POST /puzzle/turns (201 mới, 200 đề đang dở) ──► chơi, chấm tại máy, ghi events
+   │                  └─► POST /puzzle/attempts/{id}/commit ──► outcome, pieces, waitingPieces, canReplay
+   ├─ piece  ──► POST /puzzle/placements, mỗi mảnh một request, theo thứ tự
+   ├─ replay ──► POST /puzzle/turns/{turnId}/replay (grant khi replayRequiresAd) ──► chơi và commit như trên
+   └─ hidden | locked (wordsNeeded) | waiting (studyDaysNeeded, studyTodayCounts)
+GET /me/puzzle/collection ──► màn Bộ sưu tập
+```
+
+- Gọi `POST /puzzle/turns` khi mở **màn chính** lúc `ready`, không gọi từ card Trang chủ. Đề đóng băng từ lúc đó.
+- Số mạng, số thẻ, phần thưởng và số ngày đọc từ response, không hardcode.
+- Server chấm lại và quyết định số mảnh. App phải theo đúng luật ở §7 "Server chấm lại"; kiểm tra bằng `test/fixtures/puzzle-replay.json` (mỗi case có `events` và `result`; `result: null` là events không hợp lệ).
+- Commit chỉ khi lần chơi đã kết thúc, kể cả quyết định cược: đề có `wager` mà qua ba chặng thì bắt buộc có event `wager`. Mã hoá body một lần và gửi lại đúng body đó khi retry. Commit không có hạn.
+- `endedAt` là lúc chơi xong, không phải lúc gửi: ngày học tính từ đó.
+- `set` là `null` và `state` là `hidden` khi chưa có bộ tranh nào ra mắt.
+- Số bức mỗi bộ không cố định: vẽ theo độ dài `pictures`, không ghi cứng 12.

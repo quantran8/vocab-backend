@@ -4,10 +4,12 @@ import { CHALLENGE_OPEN_STATUSES, CHALLENGE_ROLE, CHALLENGE_RUN_STATUS, Challeng
 import { POLICY } from '../../../config/policy';
 import { DB, Db, toDate, Tx } from '../../../db/db';
 import { challengeChapterMeanings, challengeChapters, challengeLevelProgress, challengeRuns } from '../../../db/schema';
+import { lockLearner } from '../../../db/lock-learner';
 import { newWordsBlockedSql } from '../../review-load/repositories/review-scope.sql';
 import { ChapterSummary } from '../domain/challenge-map';
 import { Slot } from '../domain/chapter-content';
 import { RunPlan, SlotContent } from '../domain/match-madness';
+import { learnedContent, visibleTo } from './learned-content.sql';
 
 const { challenge } = POLICY;
 const OPEN = sql.join(CHALLENGE_OPEN_STATUSES.map((s) => sql`${s}`), sql`, `);
@@ -16,22 +18,6 @@ const LAST_LEVEL = challenge.levels.length;
 export type CandidateRow = SlotContent;
 export type SlotRow = Slot & { id: string; valid: boolean };
 export interface LevelProgressRow { bestStars: number; bestScore: number; bestCompletionMs: number | null; firstClearedAt: string | null }
-
-/** Shared content, or the learner's own private Meaning while it is still in their personal list. */
-const visibleTo = (userId: string, meaning: SQL) => sql`(${meaning}.owner_user_id IS NULL OR (${meaning}.owner_user_id = ${userId}::uuid AND EXISTS (
-  SELECT 1 FROM topic_meanings tm JOIN topics t ON t.id = tm.topic_id
-  WHERE t.owner_user_id = ${userId}::uuid AND tm.meaning_id = ${meaning}.id)))`;
-
-/** Learned Meanings usable on a board in `locale`, oldest first; the learner's own edit replaces the gloss. */
-const learnedContent = (userId: string, locale: SQL) => sql`
-  SELECT ump.meaning_id AS "meaningId", ump.learned_at,
-    p.snapshot->>'lemma' AS lemma, COALESCE(o.content->>'meaningText', p.snapshot->>'meaningText') AS gloss
-  FROM user_meaning_progress ump
-  JOIN meanings m ON m.id = ump.meaning_id
-  JOIN active_meaning_publications a ON a.meaning_id = ump.meaning_id AND a.locale = ${locale} AND a.recalled_at IS NULL
-  JOIN meaning_publications p ON p.id = a.publication_id
-  LEFT JOIN user_meaning_overrides o ON o.user_id = ump.user_id AND o.meaning_id = ump.meaning_id AND o.locale = a.locale
-  WHERE ump.user_id = ${userId}::uuid AND ${visibleTo(userId, sql`m`)}`;
 
 const unallocated = (userId: string, locale: SQL) => sql`
   SELECT l."meaningId", l.lemma, l.gloss FROM (${learnedContent(userId, locale)}) l
@@ -62,11 +48,9 @@ export class ChallengeRepository {
     return this.db.transaction(run);
   }
 
-  /** Serialises a learner's materialisation, repair and commits; the timeout bounds every later statement. */
+  /** Serialises a learner's materialisation, repair and commits. */
   async lockUser(tx: Tx, userId: string) {
-    await tx.execute(sql`
-      SELECT set_config('statement_timeout', ${String(POLICY.session.commitTimeoutMs)}, true),
-             (SELECT id FROM app_user WHERE id = ${userId}::uuid FOR UPDATE)`);
+    await lockLearner(tx, userId);
   }
 
   /**
