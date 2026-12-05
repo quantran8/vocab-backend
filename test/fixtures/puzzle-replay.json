@@ -40,6 +40,8 @@
     "id": "q4",
     "word": "expensive",
     "audioUrl": null,
+    "meaning": "đắt",
+    "partOfSpeech": "adjective",
     "ipa": "/ɪkˈspensɪv/",
     "syllables": [
      "ex",
@@ -83,6 +85,11 @@
    "id": "q7",
    "word": "exercise",
    "audioUrl": null,
+   "context": {
+    "text": "Swimming is good exercise.",
+    "start": 17,
+    "end": 25
+   },
    "ipa": "/ˈeksərsaɪz/",
    "syllables": [
     "ex",

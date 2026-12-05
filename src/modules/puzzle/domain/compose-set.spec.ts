@@ -14,18 +14,21 @@ const swap = (lemma: string, at: number, wrong: string, decoys: string[], id = `
 const extra = (lemma: string, at: number, letter: string, decoys: string[], id = `${lemma}+${at}`): Misspelling =>
   ({ id, shown: lemma.slice(0, at) + letter + lemma.slice(at), wrongIndex: at, correctFix: '', decoys });
 
-const word = (i: number, over: Partial<PoolWord> = {}): PoolWord => {
+/** stressedIndex goes to the word's one meaning. */
+type WordOver = Partial<PoolWord> & { stressedIndex?: number | null };
+const word = (i: number, { stressedIndex = i % 3, ...over }: WordOver = {}): PoolWord => {
   const lemma = over.lemma ?? lemmaOf(i);
   return {
     wordId: `w${i}`, lemma, learnedAt: new Date(Date.UTC(2027, 0, 1, 0, i)).toISOString(),
-    syllables: [lemma.slice(0, 3), lemma.slice(3, 6), lemma.slice(6)], stressedIndex: i % 3,
+    syllables: [lemma.slice(0, 3), lemma.slice(3, 6), lemma.slice(6)], stressVaries: false,
     // A vowel swap and a doubled consonant, far enough apart to combine.
     misspellings: [swap(lemma, 1, lemma[1] === 'a' ? 'e' : 'a', ['o', 'x']), extra(lemma, 5, lemma[5], ['q', 'x'])],
-    meanings: [{ meaningId: `m${i}`, gloss: `nghĩa ${i}`, cefr: 'B1', ipa: `/${lemma}/`, audioUrl: null }],
+    meanings: [{ meaningId: `m${i}`, gloss: `nghĩa ${i}`, partOfSpeech: 'noun', cefr: 'B1', ipa: `/${lemma}/`, audioUrl: null, stressedIndex,
+      example: { text: `I saw ${lemma} today.`, start: 6, end: 6 + lemma.length } }],
     history: {}, ...over,
   };
 };
-const pool = (n: number, over: (i: number) => Partial<PoolWord> = () => ({})) => Array.from({ length: n }, (_, i) => word(i, over(i)));
+const pool = (n: number, over: (i: number) => WordOver = () => ({})) => Array.from({ length: n }, (_, i) => word(i, over(i)));
 const compose = (words: PoolWord[], over: Partial<Parameters<typeof composeSet>[1]> = {}) =>
   composeSet(words, { seed: 'seed', turnNumber: 1, offerWager: true, lastWagerLemma: null, ...over }, puzzle);
 const stageIds = (set: PuzzleSet) => [set.match, set.stress, set.spelling].map((stage) => stage.map((q) => q.wordId));
@@ -34,7 +37,7 @@ const played = (words: PoolWord[], set: PuzzleSet, turn: number) => words.map((w
   const history = { ...w.history };
   for (const kind of ['match', 'stress', 'spelling'] as const) {
     const q = set[kind].find((x) => x.wordId === w.wordId);
-    if (q) history[kind] = { turn, missed: false, misspellingId: 'misspellingId' in q ? q.misspellingId : null };
+    if (q) history[kind] = { turn, missed: false, misspellingId: (q as { misspellingId?: string }).misspellingId ?? null };
   }
   return { ...w, history };
 });
@@ -89,6 +92,32 @@ describe('composeSet', () => {
   it('avoids four stresses on the same syllable when another word fits', () => {
     const set = compose(pool(30, (i) => ({ stressedIndex: i === 3 ? 2 : 1, misspellings: [] })), { offerWager: false })!;
     expect(set.stress.map((q) => q.stressedIndex).sort()).toEqual([1, 1, 1, 2]);
+  });
+
+  it('asks how one meaning is said when parts of speech stress differently', () => {
+    // impact: the noun stresses the first syllable, the verb the second; a meaning of a single syllable has none.
+    const impact = (i: number): WordOver => ({
+      misspellings: [], stressVaries: true,
+      meanings: [
+        { ...word(i).meanings[0], meaningId: `noun${i}`, stressedIndex: 0 },
+        { ...word(i).meanings[0], meaningId: `verb${i}`, gloss: `động từ ${i}`, partOfSpeech: 'verb', stressedIndex: 1 },
+        { ...word(i).meanings[0], meaningId: `none${i}`, gloss: `khác ${i}`, stressedIndex: null },
+      ],
+    });
+    const set = compose(pool(12, impact), { offerWager: false })!;
+    expect(set.stress).toHaveLength(questions.stress);
+    for (const q of set.stress) {
+      const isNoun = q.meaningId.startsWith('noun');
+      // The app shows which meaning is asked, so the answer cannot be the other part of speech's.
+      expect([q.stressedIndex, q.partOfSpeech, q.meaning!.startsWith('nghĩa')]).toEqual(isNoun ? [0, 'noun', true] : [1, 'verb', false]);
+    }
+    expect(set.stress.every((q) => !q.meaningId.startsWith('none'))).toBe(true);
+  });
+
+  it('names no meaning when every meaning of the word stresses the same syllable', () => {
+    const set = compose(pool(30, () => ({ misspellings: [] })), { offerWager: false })!;
+    expect(set.stress).toHaveLength(questions.stress);
+    expect(set.stress.every((q) => q.meaning === null && q.partOfSpeech === null)).toBe(true);
   });
 
   it('asks at most two vowel swaps while another kind of mistake exists', () => {
@@ -164,6 +193,26 @@ describe('composeSet', () => {
         for (const e of wager!.errors) expect(applyFixes(wager!.shown, wager!.errors.filter((x) => x !== e))).not.toBe(lemma);
       }
       expect([...sizes].sort()).toEqual([1, 2, 3]);
+    });
+
+    it('hints at its meaning only through an example of a meaning with stress', () => {
+      const [base] = word(99, { lemma }).meanings;
+      const meanings = [
+        { ...base, meaningId: 'plain', stressedIndex: 1, example: null },
+        { ...base, meaningId: 'flat', stressedIndex: null },
+        { ...base, meaningId: 'hinted', stressedIndex: 1, example: { text: 'Get the prescription.', start: 8, end: 20 } },
+      ];
+      const { wager } = only(long({ meanings, stressVaries: true }));
+      expect(wager).toMatchObject({ meaningId: 'hinted', stressedIndex: 1, context: { text: 'Get the prescription.', start: 8, end: 20 } });
+      expect(wager).not.toHaveProperty('meaning');
+      expect(wager).not.toHaveProperty('partOfSpeech');
+      expect(only(long({ meanings: meanings.slice(0, 2), stressVaries: true })).wager).toBeNull();
+    });
+
+    it('needs no example when every meaning of the word stresses the same syllable', () => {
+      const [base] = word(99, { lemma }).meanings;
+      const { wager } = only(long({ meanings: [{ ...base, meaningId: 'plain', stressedIndex: 1, example: null }] }));
+      expect(wager).toMatchObject({ meaningId: 'plain', stressedIndex: 1, context: null });
     });
 
     it('needs a long word, two mistakes apart, another ending than last time, and room for two pieces', () => {

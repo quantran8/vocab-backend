@@ -44,7 +44,8 @@ describe('Puzzle challenge', () => {
     await api('put', '/v1/me/levels').send({ proficiencyLevel: 'B1' }).expect(200);
     await api('put', '/v1/me/scope').send({ collectionId: seeded.collectionId, topicIds: [seeded.topicId] }).expect(200);
     if (!forms) return;
-    await h.db.execute(sql`UPDATE words SET stressed_index = 1, syllables = jsonb_build_array(substr(lemma, 1, 3), substr(lemma, 4, 3), substr(lemma, 7))`);
+    await h.db.execute(sql`UPDATE words SET syllables = jsonb_build_array(substr(lemma, 1, 3), substr(lemma, 4, 3), substr(lemma, 7))`);
+    await h.db.execute(sql`UPDATE pronunciations SET stressed_index = 1`);
     await h.db.insert(wordMisspellings).values(seeded.wordIds.flatMap((wordId, i) => {
       const l = lemmaOf(i);
       return [

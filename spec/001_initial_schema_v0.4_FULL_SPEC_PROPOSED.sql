@@ -116,9 +116,7 @@ CREATE TABLE words (
     homograph_key TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     syllables JSONB, -- cut by spelling; NULL: no data yet
-    stressed_index SMALLINT, -- from 0; NULL: one syllable, or no single fixed stress
-    CHECK (jsonb_typeof(syllables) = 'array' AND jsonb_array_length(syllables) >= 1),
-    CHECK (stressed_index IS NULL OR (syllables IS NOT NULL AND stressed_index >= 0 AND stressed_index < jsonb_array_length(syllables)))
+    CHECK (jsonb_typeof(syllables) = 'array' AND jsonb_array_length(syllables) >= 1)
 );
 -- A lemma exists once per language, whatever its case; homograph_key separates true homographs.
 CREATE UNIQUE INDEX words_language_lemma_key ON words(language, lower(btrim(lemma)), homograph_key) NULLS NOT DISTINCT;
@@ -152,6 +150,7 @@ CREATE TABLE pronunciations (
     accent_locale VARCHAR(32) NOT NULL,
     ipa TEXT, -- may be NULL in draft; publish validator requires IPA
     audio_asset_key TEXT,
+    stressed_index SMALLINT CHECK (stressed_index >= 0), -- syllable of words.syllables, from 0; NULL: one syllable
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     -- Per Meaning: senses of one spelling can sound different (read /riːd/, /rɛd/).
     meaning_id UUID NOT NULL REFERENCES meanings(id),

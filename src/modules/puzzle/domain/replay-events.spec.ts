@@ -7,13 +7,13 @@ const plan: PuzzlePlan = {
   rules: { hearts: 3, visiblePairs: 4, heardFirst: 4 }, reward: { pieces: 1, wagerPieces: 2 },
   order: ['spelling', 'stress', 'match'],
   match: [{ ...base('q1', 'price'), meaning: 'giá' }, { ...base('q2', 'nurse'), meaning: 'y tá' }, { ...base('q3', 'screen'), meaning: 'màn hình' }],
-  stress: [{ ...base('q4', 'expensive'), ipa: '/ɪkˈspensɪv/', syllables: ['ex', 'pen', 'sive'], stressedIndex: 1 }],
+  stress: [{ ...base('q4', 'expensive'), meaning: 'đắt', partOfSpeech: 'adjective', ipa: '/ɪkˈspensɪv/', syllables: ['ex', 'pen', 'sive'], stressedIndex: 1 }],
   spelling: [
     { ...base('q5', 'salary'), meaning: 'lương', misspellingId: 'x1', shown: 'salery', wrongIndex: 3, fixes: ['i', 'a', 'o'], correctFix: 'a' },
     { ...base('q6', 'profit'), meaning: 'lợi nhuận', misspellingId: 'x2', shown: 'proffit', wrongIndex: 3, fixes: ['v', 'b', ''], correctFix: '' },
   ],
   wager: {
-    ...base('q7', 'exercise'), ipa: '/ˈeksərsaɪz/', syllables: ['ex', 'er', 'cise'], stressedIndex: 0, shown: 'excersise',
+    ...base('q7', 'exercise'), context: { text: 'Swimming is good exercise.', start: 17, end: 25 }, ipa: '/ˈeksərsaɪz/', syllables: ['ex', 'er', 'cise'], stressedIndex: 0, shown: 'excersise',
     errors: [{ wrongIndex: 2, fixes: ['s', 'k', ''], correctFix: '' }, { wrongIndex: 5, fixes: ['c', 'k', 'z'], correctFix: 'c' }],
   },
   notice: { repeatsWords: false, isShort: true },
