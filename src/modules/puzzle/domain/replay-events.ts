@@ -108,7 +108,7 @@ function grade(plan: PuzzlePlan, events: readonly PuzzleEvent[]): PuzzleResult {
     record(PUZZLE_KIND.WAGER, wager.wordId, won);
     return finish(won ? PUZZLE_OUTCOME.WAGER_WON : PUZZLE_OUTCOME.WAGER_LOST);
   };
-  // Any letter can be replaced, a right one too, or put back; nothing is judged until "the word is right".
+  // Any letter can be replaced or deleted, a right one too, and put back (a deleted one too); nothing is judged until "the word is right".
   const letters = [...wager.shown];
   for (;;) {
     const e = take(TYPE.WAGER_LETTER, TYPE.WAGER_WORD_DONE);
@@ -117,7 +117,6 @@ function grade(plan: PuzzlePlan, events: readonly PuzzleEvent[]): PuzzleResult {
       break;
     }
     inRange(e.seq, e.letterIndex, wager.shown.length);
-    if (letters[e.letterIndex] === '') refuse(`seq ${e.seq} taps a deleted letter`);
     if (e.fix === undefined || !/^[a-z]?$/.test(e.fix)) refuse(`seq ${e.seq} must replace the letter with a-z or ''`);
     letters[e.letterIndex] = e.fix!;
   }
