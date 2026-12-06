@@ -13,11 +13,13 @@ export class PuzzleSetsRepository {
     return this.db.transaction(run);
   }
 
-  /** Every set with its pictures and whether a learner already plays it, newest first. */
+  /** Every set with its pictures, whether a learner already plays it and how many do, newest first. */
   async list(setId?: string) {
-    const { rows } = await this.db.execute<{ id: string; releasedOn: string | null; inUse: boolean; pictures: PictureRow[] }>(sql`
+    const { rows } = await this.db.execute<{ id: string; releasedOn: string | null; inUse: boolean; learners: number; pictures: PictureRow[] }>(sql`
       SELECT s.id, s.released_on::text AS "releasedOn",
         EXISTS (SELECT 1 FROM puzzle_turns t WHERE t.set_id = s.id) OR EXISTS (SELECT 1 FROM puzzle_placements p WHERE p.set_id = s.id) AS "inUse",
+        (SELECT count(*)::int FROM (SELECT t.user_id FROM puzzle_turns t WHERE t.set_id = s.id
+          UNION SELECT p.user_id FROM puzzle_placements p WHERE p.set_id = s.id) u) AS learners,
         COALESCE((SELECT json_agg(json_build_object('setId', p.set_id, 'picture', p.picture, 'pieces', p.pieces, 'pieceOrder', p.piece_order,
             'imageUrl', p.image_url, 'names', p.names) ORDER BY p.picture)
           FROM puzzle_pictures p WHERE p.set_id = s.id), '[]'::json) AS pictures

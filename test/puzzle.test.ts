@@ -600,7 +600,7 @@ describe('Puzzle challenge', () => {
       await putPicture(3).expect(200);
       for (let n = 2; n <= 13; n += 1) await upload(n, png(2048)).expect(200);
       const released = (await adminApi('put', '/y2030/release').send({ releasedOn: '2026-11-01' }).expect(200)).body;
-      expect(released).toMatchObject({ releasedOn: '2026-11-01', inUse: false, pieceCount: 65, problems: [] });
+      expect(released).toMatchObject({ releasedOn: '2026-11-01', inUse: false, learners: 0, pieceCount: 65, problems: [] });
       expect(released.pictures).toHaveLength(13);
 
       // Released: names and images may change, nothing else.
@@ -622,7 +622,7 @@ describe('Puzzle challenge', () => {
       await adminApi('delete', '/y2030').expect(204);
       await openTurn().expect(201);
       expect((await adminApi('put', '/2026/release').send({ releasedOn: null }).expect(409)).body.code).toBe('CONTENT_LOCKED');
-      expect((await adminApi('get', '/2026').expect(200)).body).toMatchObject({ inUse: true, releasedOn: '2026-01-01' });
+      expect((await adminApi('get', '/2026').expect(200)).body).toMatchObject({ inUse: true, learners: 1, releasedOn: '2026-01-01' });
     });
   });
 
