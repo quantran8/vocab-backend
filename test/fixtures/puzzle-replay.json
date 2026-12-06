@@ -62,7 +62,9 @@
     "fixes": [
      "i",
      "a",
-     "o"
+     "o",
+     "u",
+     ""
     ],
     "correctFix": "a"
    },
@@ -76,6 +78,8 @@
     "fixes": [
      "v",
      "b",
+     "w",
+     "h",
      ""
     ],
     "correctFix": ""
@@ -104,6 +108,8 @@
      "fixes": [
       "s",
       "k",
+      "q",
+      "x",
       ""
      ],
      "correctFix": ""
@@ -113,7 +119,9 @@
      "fixes": [
       "c",
       "k",
-      "z"
+      "z",
+      "q",
+      ""
      ],
      "correctFix": "c"
     }
@@ -175,6 +183,59 @@
    "result": {
     "outcome": "cleared",
     "heartsLeft": 3,
+    "pieces": 1
+   }
+  },
+  {
+   "name": "clears after deleting a letter that needed replacing",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": false
+    }
+   ],
+   "result": {
+    "outcome": "cleared",
+    "heartsLeft": 2,
     "pieces": 1
    }
   },
@@ -480,6 +541,92 @@
    }
   },
   {
+   "name": "wins after deleting a correct letter and putting it back",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 0,
+     "fix": ""
+    },
+    {
+     "seq": 9,
+     "type": "wager_letter",
+     "letterIndex": 5,
+     "fix": "c"
+    },
+    {
+     "seq": 10,
+     "type": "wager_letter",
+     "letterIndex": 0,
+     "fix": "e"
+    },
+    {
+     "seq": 11,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": ""
+    },
+    {
+     "seq": 12,
+     "type": "wager_word_done"
+    },
+    {
+     "seq": 13,
+     "type": "wager_stress",
+     "syllableIndex": 0
+    }
+   ],
+   "result": {
+    "outcome": "wager_won",
+    "heartsLeft": 3,
+    "pieces": 2
+   }
+  },
+  {
    "name": "loses the wager on a changed correct letter",
    "events": [
     {
@@ -542,6 +689,81 @@
      "type": "wager_letter",
      "letterIndex": 0,
      "fix": "a"
+    },
+    {
+     "seq": 11,
+     "type": "wager_word_done"
+    }
+   ],
+   "result": {
+    "outcome": "wager_lost",
+    "heartsLeft": 3,
+    "pieces": 0
+   }
+  },
+  {
+   "name": "loses the wager on a deleted correct letter",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 5,
+     "fix": "c"
+    },
+    {
+     "seq": 9,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": ""
+    },
+    {
+     "seq": 10,
+     "type": "wager_letter",
+     "letterIndex": 0,
+     "fix": ""
     },
     {
      "seq": 11,
@@ -1148,67 +1370,6 @@
    "result": null
   },
   {
-   "name": "refuses tapping a deleted letter",
-   "events": [
-    {
-     "seq": 1,
-     "type": "spelling",
-     "questionId": "q5",
-     "letterIndex": 3,
-     "fix": "a"
-    },
-    {
-     "seq": 2,
-     "type": "spelling",
-     "questionId": "q6",
-     "letterIndex": 3,
-     "fix": ""
-    },
-    {
-     "seq": 3,
-     "type": "stress",
-     "questionId": "q4",
-     "syllableIndex": 1
-    },
-    {
-     "seq": 4,
-     "type": "match",
-     "wordQuestionId": "q2",
-     "meaningQuestionId": "q2"
-    },
-    {
-     "seq": 5,
-     "type": "match",
-     "wordQuestionId": "q1",
-     "meaningQuestionId": "q1"
-    },
-    {
-     "seq": 6,
-     "type": "match",
-     "wordQuestionId": "q3",
-     "meaningQuestionId": "q3"
-    },
-    {
-     "seq": 7,
-     "type": "wager",
-     "accepted": true
-    },
-    {
-     "seq": 8,
-     "type": "wager_letter",
-     "letterIndex": 2,
-     "fix": ""
-    },
-    {
-     "seq": 9,
-     "type": "wager_letter",
-     "letterIndex": 2,
-     "fix": "c"
-    }
-   ],
-   "result": null
-  },
-  {
    "name": "refuses the stress before the word is done",
    "events": [
     {
@@ -1317,6 +1478,8 @@
      "id": "q4",
      "word": "expensive",
      "audioUrl": null,
+     "meaning": "đắt",
+     "partOfSpeech": "adjective",
      "ipa": "/ɪkˈspensɪv/",
      "syllables": [
       "ex",
@@ -1337,7 +1500,9 @@
      "fixes": [
       "i",
       "a",
-      "o"
+      "o",
+      "u",
+      ""
      ],
      "correctFix": "a"
     },
@@ -1351,6 +1516,8 @@
      "fixes": [
       "v",
       "b",
+      "w",
+      "h",
       ""
      ],
      "correctFix": ""

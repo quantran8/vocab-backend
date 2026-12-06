@@ -57,8 +57,25 @@ const STAGE_ORDERS: PuzzleStage[][] = [
 const REPEATING_ORDER: PuzzleStage[] = [PUZZLE_STAGE.SPELLING, PUZZLE_STAGE.STRESS, PUZZLE_STAGE.MATCH];
 
 const seededPick = <T>(seed: string, label: string, items: readonly T[], key: (item: T) => string) => seededOrder(seed, label, items, key)[0];
-/** Deleting a letter is always the last choice. */
-const deleteLast = (fixes: string[]) => [...fixes.filter((f) => f !== ''), ...fixes.filter((f) => f === '')];
+const LOOKALIKES = ['aeiouy', 'ckqsxz', 'bpdt', 'mn', 'fvwh', 'gjk', 'lr'];
+
+/**
+ * Every question offers four letters, then delete (''), whatever its error. If only an extra letter offered delete, seeing it
+ * would give the answer away; and delete is rarely right, so the letters alone must keep a guess at one in four. The data has
+ * the fix and two decoys (an extra letter: two decoys), so the rest are letters that look or sound like the wrong one. They are
+ * never right: the fix is the only letter that spells the word at that place, and an extra letter leaves the word a letter too
+ * long whatever replaces it.
+ */
+export function fixLetters(m: Misspelling): string[] {
+  const wrong = m.shown[m.wrongIndex];
+  const letters = [...new Set([m.correctFix, ...m.decoys].filter((f) => f !== '' && f !== wrong))];
+  const group = LOOKALIKES.find((g) => g.includes(wrong)) ?? '';
+  for (const f of [...group, ...'eaiostnrl']) {
+    if (letters.length >= 4) break;
+    if (f !== wrong && !letters.includes(f)) letters.push(f);
+  }
+  return letters.slice(0, 4);
+}
 
 function rankPool(pool: PoolWord[], seed: string, turnNumber: number): Ranked[] {
   return pool.map((w) => {
@@ -219,7 +236,7 @@ export function composeSet(
     return items.toSorted((a, b) => level(a) - level(b) || a.word.lemma.length - b.word.lemma.length);
   };
   const withMeaning = <T extends { word: Ranked }>(item: T) => ({ ...item, meaning: meaningsOf(item.word)[0] ?? item.word.meanings[0] });
-  const orderFixes = (m: Misspelling) => deleteLast(seededOrder(seed, `fixes|${m.id}`, [m.correctFix, ...m.decoys], (f) => f));
+  const orderFixes = (m: Misspelling) => [...seededOrder(seed, `fixes|${m.id}`, fixLetters(m), (f) => f), ''];
   const stressPart = (word: Ranked, meaning: PoolMeaning) => ({ ipa: meaning.ipa, syllables: word.syllables!, stressedIndex: meaning.stressedIndex! });
 
   const wagerQuestion = (word: Ranked) => {
