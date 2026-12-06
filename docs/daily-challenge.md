@@ -307,7 +307,7 @@ CREATE TABLE puzzle_pictures (
 4. `GET /admin/puzzle-sets/2027`: `problems` liệt kê những gì còn thiếu (bức đánh số không liền nhau, thiếu ảnh, thiếu tên, `order` sai). Rỗng là ra mắt được.
 5. `PUT /admin/puzzle-sets/2027/release` `{ "releasedOn": "2027-01-01" }`: ra mắt, hoặc hẹn ngày. Còn `problems` thì trả `422 PUBLICATION_INVALID`.
 
-Sau khi ra mắt chỉ được đổi tên và ảnh. Thêm hay xoá bức, đổi `pieces` hay `order` đều trả `409 CONTENT_LOCKED`. Đổi ngày ra mắt hoặc rút về nháp (`releasedOn: null`) chỉ được khi chưa người học nào chơi bộ đó. Chỉ xoá được bộ nháp. `GET /admin/puzzle-sets` liệt kê mọi bộ, kèm `inUse` và `problems`.
+Sau khi ra mắt chỉ được đổi tên và ảnh. Thêm hay xoá bức, đổi `pieces` hay `order` đều trả `409 CONTENT_LOCKED`. Đổi ngày ra mắt hoặc rút về nháp (`releasedOn: null`) chỉ được khi chưa người học nào chơi bộ đó. Chỉ xoá được bộ nháp. `GET /admin/puzzle-sets` liệt kê mọi bộ, kèm `inUse`, `learners` (số người học đang chơi) và `problems`.
 
 - **Ảnh trên R2, không đóng trong app:** bộ mới ra mắt không cần cập nhật app, và app nhẹ hơn. App tải trước ảnh của bức đang ghép và lưu lại.
 - **Số bức, số mảnh mỗi bức và `order` không được đổi sau khi ra mắt.** Mức 5, 8, 10, 15. Bộ 12 bức mỗi mức 3 bức thì tổng 114 mảnh. App lấy số bức từ `pictures`, không ghi cứng 12.
