@@ -1,5 +1,5 @@
 import { POLICY } from '../../../config/policy';
-import { composeSet, PoolWord, replaySetOrder } from './compose-set';
+import { composeSet, fixLetters, PoolWord, replaySetOrder } from './compose-set';
 import { PuzzlePlan, PuzzleSet } from './puzzle-plan';
 import { applyFixes, combineMisspellings, hitsMistake, Misspelling } from './spelling';
 
@@ -168,9 +168,19 @@ describe('composeSet', () => {
     const levels = new Map(pool(30).map((w, i) => [w.wordId, ['A1', 'B1', 'B2'].indexOf(['B2', 'A1', 'B1'][i % 3])]));
     for (const stage of stageIds(set)) expect(stage.map((id) => levels.get(id))).toEqual(stage.map((id) => levels.get(id)!).sort());
     for (const q of [...set.spelling, ...set.wager!.errors]) {
-      expect(q.fixes).toHaveLength(3);
-      if (q.fixes.includes('')) expect(q.fixes[2]).toBe('');
+      // Four letters then delete for every error: delete never tells the answer, and a guess on the letters wins one in four.
+      expect(q.fixes).toHaveLength(5);
+      expect(q.fixes[4]).toBe('');
+      expect(new Set(q.fixes.slice(0, 4)).size).toBe(4);
+      expect(q.fixes.slice(0, 4).every((f) => f !== '')).toBe(true);
+      expect(q.fixes).toContain(q.correctFix);
     }
+  });
+
+  it('fills up to four letters with lookalikes of the wrong one, never the wrong letter itself', () => {
+    expect(fixLetters(extra('profit', 3, 'f', ['v', 'b']))).toEqual(['v', 'b', 'w', 'h']);
+    expect(fixLetters(swap('salary', 3, 'e', ['i', 'o']))).toEqual(['a', 'i', 'o', 'u']);
+    expect(fixLetters(extra('across', 2, 'c', ['k', 'c']))).toEqual(['k', 'q', 's', 'x']);
   });
 
   describe('wager', () => {
@@ -263,7 +273,7 @@ describe('replaySetOrder', () => {
       const before = plan.spelling.find((x) => x.id === q.id)!;
       expect(q.fixes).not.toEqual(before.fixes);
       expect(q.fixes.toSorted()).toEqual(before.fixes.toSorted());
-      if (q.fixes.includes('')) expect(q.fixes[2]).toBe('');
+      expect(q.fixes.at(-1)).toBe('');
     }
   });
 });

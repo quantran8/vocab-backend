@@ -245,7 +245,7 @@ Từ đứng trước thắng ở tiêu chí đầu tiên có khác biệt:
 6. **Trong mỗi chặng** xếp từ dễ đến khó: CEFR của nghĩa, rồi số chữ cái.
 7. **Chi tiết câu:**
    - Từ nhiều nghĩa đã học: seed chọn một nghĩa. Ở chặng nối, chọn nghĩa chưa trùng với cặp khác.
-   - Chính tả: tránh `last_misspelling_id` nếu từ có lỗi khác. Seed trộn thứ tự 3 cách sửa, riêng `''` luôn đứng cuối.
+   - Chính tả: tránh `last_misspelling_id` nếu từ có lỗi khác. Câu nào cũng có 4 chữ rồi `''` (xoá) ở cuối (`fixLetters`). Dữ liệu có chữ đúng và 2 chữ nhiễu (lỗi thừa chữ: 2 chữ nhiễu); phần còn thiếu là chữ trông/đọc gần giống chữ sai do server sinh, luôn sai (chỉ chữ đúng mới ra lemma ở chỗ đó; thay chữ thừa bằng chữ nào thì từ vẫn dài hơn một chữ). Nếu chỉ lỗi thừa chữ mới có "Xoá" thì thấy nó là biết đáp án; "Xoá" lại hiếm khi đúng nên riêng phần chữ phải giữ đoán mò ở 1/4. Seed trộn thứ tự 4 chữ. Câu cược không dùng các cách sửa này: app mở bàn phím a–z và Xoá cho mọi chữ.
 
 Bước 3 khi chọn 6 từ theo thứ tự ưu tiên có thể mắc kẹt vì trùng nghĩa với từ nhiều nghĩa. Lúc đó thử lại với từng nghĩa đã học còn lại. Cách đếm ở mục 4 phải dùng chung hàm này, để `ready` luôn đồng nghĩa với ghép được 6 cặp.
 
@@ -427,7 +427,7 @@ Khi `outcome = out_of_hearts`, `result` có thêm `lostStage`: chặng đã hế
 - Sai trừ một mạng. Hết mạng là `out_of_hearts`, và event sau đó không hợp lệ.
 - Đề có `startStage` (lần chơi lại) thì chấm từ chặng đó; event của chặng trước nó là không hợp lệ.
 - Qua ba chặng: không có câu cược hoặc `accepted: false` là `cleared`.
-- **Câu cược:** `wager_letter` thay một chữ bất kỳ, kể cả chữ đúng, bằng một chữ a–z hoặc `''`; thay lại về chữ gốc là được. Không có event nào thua ngay ở bước này: `wager_word_done` mới chấm, từ sau các lần thay phải đúng lemma. Sau đó chạm sai âm tiết là thua. Chạm chữ đã bị xoá là không hợp lệ. Thắng khi cả hai bước đúng.
+- **Câu cược:** `wager_letter` thay một chữ bất kỳ, kể cả chữ đúng, bằng một chữ a–z hoặc `''`; thay lại về chữ gốc là được. Không có event nào thua ngay ở bước này: `wager_word_done` mới chấm, từ sau các lần thay phải đúng lemma. Sau đó chạm sai âm tiết là thua. Chữ đã xoá vẫn nhận `wager_letter`: nút "Hoàn tác" của app gửi lại chữ trước đó, ở chữ đã xoá cũng vậy. Thắng khi cả hai bước đúng.
 - Cách thay cho chữ đúng do app tự sinh (chữ trông hoặc đọc gần giống, cố định theo vị trí), nên server không kiểm tra chữ được chọn có nằm trong 3 lựa chọn đã hiện hay không.
 - Từ bị tính là sai: trọng âm, chính tả và câu cược là từ của câu đó; nối là từ của thẻ tiếng Anh.
 

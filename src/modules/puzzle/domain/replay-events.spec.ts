@@ -9,12 +9,12 @@ const plan: PuzzlePlan = {
   match: [{ ...base('q1', 'price'), meaning: 'giá' }, { ...base('q2', 'nurse'), meaning: 'y tá' }, { ...base('q3', 'screen'), meaning: 'màn hình' }],
   stress: [{ ...base('q4', 'expensive'), meaning: 'đắt', partOfSpeech: 'adjective', ipa: '/ɪkˈspensɪv/', syllables: ['ex', 'pen', 'sive'], stressedIndex: 1 }],
   spelling: [
-    { ...base('q5', 'salary'), meaning: 'lương', misspellingId: 'x1', shown: 'salery', wrongIndex: 3, fixes: ['i', 'a', 'o'], correctFix: 'a' },
-    { ...base('q6', 'profit'), meaning: 'lợi nhuận', misspellingId: 'x2', shown: 'proffit', wrongIndex: 3, fixes: ['v', 'b', ''], correctFix: '' },
+    { ...base('q5', 'salary'), meaning: 'lương', misspellingId: 'x1', shown: 'salery', wrongIndex: 3, fixes: ['i', 'a', 'o', 'u', ''], correctFix: 'a' },
+    { ...base('q6', 'profit'), meaning: 'lợi nhuận', misspellingId: 'x2', shown: 'proffit', wrongIndex: 3, fixes: ['v', 'b', 'w', 'h', ''], correctFix: '' },
   ],
   wager: {
     ...base('q7', 'exercise'), context: { text: 'Swimming is good exercise.', start: 17, end: 25 }, ipa: '/ˈeksərsaɪz/', syllables: ['ex', 'er', 'cise'], stressedIndex: 0, shown: 'excersise',
-    errors: [{ wrongIndex: 2, fixes: ['s', 'k', ''], correctFix: '' }, { wrongIndex: 5, fixes: ['c', 'k', 'z'], correctFix: 'c' }],
+    errors: [{ wrongIndex: 2, fixes: ['s', 'k', 'q', 'x', ''], correctFix: '' }, { wrongIndex: 5, fixes: ['c', 'k', 'z', 'q', ''], correctFix: 'c' }],
   },
   notice: { repeatsWords: false, isShort: true },
 };
@@ -34,12 +34,15 @@ const FIXED = [...ACCEPTED, letter(5, 'c'), letter(2, '')];
 
 const cases: Record<string, Draft[]> = {
   'clears and stops': [...CLEARED, { type: 'wager', accepted: false }],
+  'clears after deleting a letter that needed replacing': [spell('q5', 3, ''), ...CLEARED.slice(1), { type: 'wager', accepted: false }],
   'clears with two mistakes': [spell('q5', 0), spell('q6', 4, ''), stress(1), match('q1', 'q2'), match('q1'), match('q2'), match('q3'), { type: 'wager', accepted: false }],
   'runs out of hearts in stress': [spell('q5', 3, 'i'), spell('q6', 0), stress(2)],
   'runs out of hearts on the board': [...SPELLED, stress(1), match('q1', 'q2'), match('q2', 'q1'), match('q1', 'q3')],
   'wins the wager, fixes in any order': [...FIXED, done, { type: 'wager_stress', syllableIndex: 0 }],
   'wins after changing a correct letter and putting it back': [...ACCEPTED, letter(0, 'a'), letter(5, 'k'), letter(0, 'e'), letter(5, 'c'), letter(2, ''), done, { type: 'wager_stress', syllableIndex: 0 }],
+  'wins after deleting a correct letter and putting it back': [...ACCEPTED, letter(0, ''), letter(5, 'c'), letter(0, 'e'), letter(2, ''), done, { type: 'wager_stress', syllableIndex: 0 }],
   'loses the wager on a changed correct letter': [...FIXED, letter(0, 'a'), done],
+  'loses the wager on a deleted correct letter': [...FIXED, letter(0, ''), done],
   'loses the wager on a wrong fix': [...ACCEPTED, letter(2, 's'), letter(5, 'c'), done],
   'loses the wager by stopping early': [...ACCEPTED, letter(2, ''), done],
   'loses the wager without touching a letter': [...ACCEPTED, done],
@@ -56,7 +59,6 @@ const cases: Record<string, Draft[]> = {
   'refuses a syllable that does not exist': [...SPELLED, stress(3)],
   'refuses a wager letter without a replacement': [...ACCEPTED, letter(0)],
   'refuses a replacement that is not a letter': [...ACCEPTED, letter(0, 'E')],
-  'refuses tapping a deleted letter': [...ACCEPTED, letter(2, ''), letter(2, 'c')],
   'refuses the stress before the word is done': [...FIXED, { type: 'wager_stress', syllableIndex: 0 }],
 };
 const run = (name: string) => {
@@ -79,12 +81,15 @@ const runReplay = (name: string) => {
 describe('replayEvents', () => {
   it.each([
     ['clears and stops', 'cleared', 3, 1],
+    ['clears after deleting a letter that needed replacing', 'cleared', 2, 1],
     ['clears with two mistakes', 'cleared', 1, 1],
     ['runs out of hearts in stress', 'out_of_hearts', 0, 0],
     ['runs out of hearts on the board', 'out_of_hearts', 0, 0],
     ['wins the wager, fixes in any order', 'wager_won', 3, 2],
     ['wins after changing a correct letter and putting it back', 'wager_won', 3, 2],
+    ['wins after deleting a correct letter and putting it back', 'wager_won', 3, 2],
     ['loses the wager on a changed correct letter', 'wager_lost', 3, 0],
+    ['loses the wager on a deleted correct letter', 'wager_lost', 3, 0],
     ['loses the wager on a wrong fix', 'wager_lost', 3, 0],
     ['loses the wager by stopping early', 'wager_lost', 3, 0],
     ['loses the wager without touching a letter', 'wager_lost', 3, 0],
