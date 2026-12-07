@@ -1,4 +1,4 @@
-import { BOARD_REFILL, EVIDENCE_CLASS, PRONUNCIATION_BAND, TEMPLATE, TIER_KEY } from '../common/constants/domain';
+import { BOARD_REFILL, DAY_PART, DayPart, EVIDENCE_CLASS, PRONUNCIATION_BAND, TEMPLATE, TIER_KEY } from '../common/constants/domain';
 import { HOURS_PER_DAY } from '../common/constants/time';
 
 // Every [TRIAL] value from the spec; tune here, not at call sites.
@@ -119,6 +119,19 @@ export const POLICY = {
   contentReport: { perDay: 20, noteMaxChars: 500, excerptMaxChars: 256 },
   // dailyChainMinutes: how soon after an all-review Daily's commit the app's follow-up new-words Daily is planned.
   learningHistory: { monthlyBucketsUpToMonths: 24, quarterlyBucketsUpToMonths: 120, dailyChainMinutes: 10 },
+  // Year review, docs/FRONTEND_FLOW.md §20. Open from seasonOpensMonth of the year to seasonClosesMonth of the next (local).
+  yearReview: {
+    seasonOpensMonth: 12,
+    seasonClosesMonth: 1,
+    comebackMinForgets: 2,
+    studyHoursMinSessions: 5,
+    topTopics: 6,
+    puzzlePicturesShown: 5,
+    dayPartStartHours: { [DAY_PART.MORNING]: 5, [DAY_PART.AFTERNOON]: 12, [DAY_PART.EVENING]: 18, [DAY_PART.NIGHT]: 23 } as Record<DayPart, number>,
+    // Edition (yearly look) per year; a year not listed uses its own number.
+    editions: {} as Record<number, string>,
+    cacheMaxEntries: 10_000,
+  },
   // Word depth [TRIAL], docs/word-and-meaning.md. A Word is settled when every learned Meaning has stability ≥ senseUnlockStabilityDays,
   // mastered when every counted Meaning has stability ≥ masteryStabilityDays.
   wordProgress: { senseUnlockStabilityDays: 7, masteryStabilityDays: 21, maxExpansionsPerSession: 3 },
