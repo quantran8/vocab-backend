@@ -1,14 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq, inArray, isNotNull, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, SQL, sql } from 'drizzle-orm';
 import {
-  CONTENT_STATUS, DEFAULT_ACCENT, EDITORIAL_STATE, LEARNING_LANGUAGE, LEXICAL_DRAFT_KIND, LexicalDraftKind, MEANING_ORIGIN, PERSONAL_COLLECTION_SLUG, PartOfSpeech,
+  CONTENT_STATUS, DEFAULT_ACCENT, EDITORIAL_STATE, JOB_KIND, JobKind, LEARNING_LANGUAGE, LEXICAL_DRAFT_KIND, LexicalDraftKind, MEANING_ORIGIN, PERSONAL_COLLECTION_SLUG, PartOfSpeech,
 } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { newId } from '../../../common/ids';
 import { POLICY } from '../../../config/policy';
 import { DB, Db, Executor, Tx } from '../../../db/db';
 import {
-  collections, exampleLocalizations, lexicalDrafts, meaningExamples, meaningLocalizations, meanings,
+  collections, exampleLocalizations, jobFailures, lexicalDrafts, meaningExamples, meaningLocalizations, meanings,
   pronunciations, topicMeanings, topics, userActiveTopics, userMeaningOverrides, userSettings, wordTypes, words,
 } from '../../../db/schema';
 import { MeaningOverride } from '../../practice-resolver/meaning-override';
@@ -16,6 +16,14 @@ import { ExampleView, MeaningSnapshot } from '../../practice-resolver/task.types
 import { currentDraft, DraftSense, TranslationDraftPayload, WordDraftPayload } from '../providers/lexical.provider';
 
 const LANGUAGE = LEARNING_LANGUAGE;
+
+// The two must build the same key.
+export const translationJobKey = (meaningId: string, locale: string) => `${meaningId}|${locale}`;
+const translationJobKeySql = (meaningId: SQL, locale: SQL) => sql`${meaningId}::text || '|' || ${locale}`;
+
+const notBackingOff = (kind: JobKind, jobKey: SQL, now: Date) => sql`NOT EXISTS (
+  SELECT 1 FROM job_failures jf WHERE jf.kind = ${kind} AND jf.job_key = ${jobKey}
+    AND (jf.next_attempt_at > ${now}::timestamptz OR jf.attempts >= ${POLICY.customWords.jobRetry.maxAttempts}::int))`;
 const sameLemma = (normalized: string) => sql`${words.language} = ${LANGUAGE} AND lower(btrim(${words.lemma})) = ${normalized}`;
 
 export type WordMatch = {
@@ -346,10 +354,10 @@ export class CustomWordsRepository {
   }
 
   /**
-   * Random so one failing row cannot block the queue; `blocked` holds `meaningId|locale` keys still backing off.
+   * Random so one failing row cannot block the queue; a key in job_failures waits out its backoff.
    * Skips what publish would reject anyway, for example after an unpublished edit: translating it is a wasted AI call.
    */
-  async nextUntranslated(blocked: string[] = []) {
+  async nextUntranslated(now: Date) {
     const { rows: [row] } = await this.db.execute<PendingTranslation>(sql`
       SELECT tm.meaning_id AS "meaningId", s.explanation_locale AS locale, src.snapshot->>'lemma' AS lemma,
         src.snapshot->>'partOfSpeech' AS "partOfSpeech", src.snapshot
@@ -365,7 +373,7 @@ export class CustomWordsRepository {
       WHERE t.owner_user_id IS NOT NULL
         AND NOT EXISTS (SELECT 1 FROM meaning_localizations ml WHERE ml.meaning_id = tm.meaning_id AND ml.locale = s.explanation_locale)
         AND NOT EXISTS (SELECT 1 FROM active_meaning_publications r WHERE r.meaning_id = tm.meaning_id AND r.recalled_at IS NOT NULL)
-        AND (tm.meaning_id::text || '|' || s.explanation_locale) NOT IN (SELECT jsonb_array_elements_text(${JSON.stringify(blocked)}::jsonb))
+        AND ${notBackingOff(JOB_KIND.TRANSLATION, translationJobKeySql(sql`tm.meaning_id`, sql`s.explanation_locale`), now)}
         AND EXISTS (SELECT 1 FROM meanings m WHERE m.id = tm.meaning_id AND m.cefr_level IS NOT NULL)
         AND EXISTS (SELECT 1 FROM pronunciations pr WHERE pr.meaning_id = tm.meaning_id)
         AND NOT EXISTS (SELECT 1 FROM pronunciations pr WHERE pr.meaning_id = tm.meaning_id AND COALESCE(btrim(pr.ipa), '') = '')
@@ -390,15 +398,35 @@ export class CustomWordsRepository {
     return row;
   }
 
-  async nextMissingAudio() {
+  async nextMissingAudio(now: Date) {
     const { rows: [row] } = await this.db.execute<{ id: string; ipa: string }>(sql`
       SELECT pr.id, pr.ipa
       FROM pronunciations pr
       JOIN meanings m ON m.id = pr.meaning_id
       WHERE pr.accent_locale = ${DEFAULT_ACCENT} AND pr.audio_asset_key IS NULL AND pr.ipa IS NOT NULL
         AND m.origin = ${MEANING_ORIGIN.AI_GENERATED}
+        AND ${notBackingOff(JOB_KIND.AUDIO, sql`pr.id::text`, now)}
       ORDER BY random() LIMIT 1`);
     return row;
+  }
+
+  /** Exponential backoff per job; past maxAttempts the job waits for someone to delete its row. */
+  async recordJobFailure(kind: JobKind, jobKey: string, error: string, now: Date) {
+    const { baseMs, maxMs, maxErrorLength } = POLICY.customWords.jobRetry;
+    const lastError = error.slice(0, maxErrorLength);
+    await this.db.execute(sql`
+      INSERT INTO job_failures (kind, job_key, attempts, next_attempt_at, last_error, failed_at)
+      VALUES (${kind}, ${jobKey}, 1, ${now}::timestamptz + ${baseMs}::int * interval '1 millisecond', ${lastError}, ${now}::timestamptz)
+      ON CONFLICT (kind, job_key) DO UPDATE SET
+        attempts = job_failures.attempts + 1,
+        next_attempt_at = EXCLUDED.failed_at
+          + least(${baseMs}::float8 * power(2, job_failures.attempts), ${maxMs}::float8) * interval '1 millisecond',
+        last_error = EXCLUDED.last_error,
+        failed_at = EXCLUDED.failed_at`);
+  }
+
+  async clearJobFailure(kind: JobKind, jobKey: string) {
+    await this.db.delete(jobFailures).where(and(eq(jobFailures.kind, kind), eq(jobFailures.jobKey, jobKey)));
   }
 
   async setAudio(pronunciationId: string, audioUrl: string) {

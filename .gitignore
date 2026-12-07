@@ -13,3 +13,6 @@ content/sources/oewn-index/
 content/build/lexicon.json
 content/build/*/load-report.json
 content/build/*/tasks/
+
+# Benchmark output (pnpm bench)
+bench/results/

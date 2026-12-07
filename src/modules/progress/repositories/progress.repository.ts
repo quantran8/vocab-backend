@@ -6,7 +6,7 @@ import { MeaningOverride } from '../../practice-resolver/meaning-override';
 import { MeaningSnapshot } from '../../practice-resolver/task.types';
 import { needPracticeWordsSql, weakMeaningsSql, weakSince } from '../../review-load/repositories/weak-scope.sql';
 import {
-  backlogSql, expansionsReadySql, knownWordSql, pendingCustomSql, pendingCustomWordsSql, remainingExpansionsSql, remainingNewSql, remainingNewWordsSql, scopeMembershipSql, tierRankSql, unlearnedSql,
+  backlogSql, expansionCountsSql, knownWordSql, pendingCustomSql, pendingCustomWordsSql, remainingNewSql, remainingNewWordsSql, scopeMembershipSql, tierRankSql, unlearnedSql,
 } from '../../review-load/repositories/review-scope.sql';
 
 export type LearnHomeRow = {
@@ -82,8 +82,8 @@ export class ProgressRepository {
         ${pendingCustomSql(userId, locale)} AS "pendingCustom",
         ${remainingNewWordsSql(userId, locale)} AS "remainingNewWords",
         ${pendingCustomWordsSql(userId, locale)} AS "pendingCustomWords",
-        ${remainingExpansionsSql(userId, locale, sql`us.expand_known_words`)} AS "remainingExpansions",
-        ${expansionsReadySql(userId, locale, sql`us.expand_known_words`)} AS "expansionsReady",
+        ex.remaining AS "remainingExpansions",
+        ex.ready AS "expansionsReady",
         (SELECT COALESCE(json_agg(json_build_object('topicId', x.topic_id, 'remainingNewMeanings', x.remaining, 'remainingNewWords', x.new_words,
             'remainingExpansions', x.expansions, 'totalMeanings', x.total) ORDER BY x.topic_id), '[]'::json)
          FROM (
@@ -102,6 +102,7 @@ export class ProgressRepository {
         us.new_word_override::int AS "overrideValue", us.new_word_override_mode AS "overrideMode", us.new_word_override_until AS "overrideUntil",
         (SELECT last_prompted_backlog FROM user_review_load_prompts WHERE user_id = ${userId}::uuid) AS "lastPromptedBacklog"
       FROM user_settings us
+      CROSS JOIN LATERAL (${expansionCountsSql(userId, locale, sql`us.expand_known_words`)}) ex
       WHERE us.user_id = ${userId}::uuid`);
     return row;
   }
