@@ -209,7 +209,6 @@ describe('composeSet', () => {
       const early = [extra(lemma, 1, 'r', ['x', 'q']), swap(lemma, 2, 'i', ['a', 'o'])];
       for (let i = 0; i < 30; i += 1) {
         const { wager } = only(long({ misspellings: [...early, ...mistakes] }), { seed: `s${i}` });
-        expect(wager).toMatchObject({ lockedLetters: 3 });
         expect(wager!.shown.startsWith('pre')).toBe(true);
       }
       expect(only(long({ misspellings: [...early, mistakes[0]] })).wager).toBeNull();

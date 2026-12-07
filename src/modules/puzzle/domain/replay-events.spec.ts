@@ -13,7 +13,7 @@ const plan: PuzzlePlan = {
     { ...base('q6', 'profit'), meaning: 'lợi nhuận', misspellingId: 'x2', shown: 'proffit', wrongIndex: 3, fixes: ['v', 'b', 'w', 'h', ''], correctFix: '' },
   ],
   wager: {
-    ...base('q7', 'exercise'), context: { text: 'Swimming is good exercise.', start: 17, end: 25 }, ipa: '/ˈeksərsaɪz/', syllables: ['ex', 'er', 'cise'], stressedIndex: 0, shown: 'excersise', lockedLetters: 2,
+    ...base('q7', 'exercise'), context: { text: 'Swimming is good exercise.', start: 17, end: 25 }, ipa: '/ˈeksərsaɪz/', syllables: ['ex', 'er', 'cise'], stressedIndex: 0, shown: 'excersise',
     errors: [{ wrongIndex: 2, fixes: ['s', 'k', 'q', 'x', ''], correctFix: '' }, { wrongIndex: 5, fixes: ['c', 'k', 'z', 'q', ''], correctFix: 'c' }],
   },
   notice: { repeatsWords: false, isShort: true },
@@ -42,6 +42,7 @@ const cases: Record<string, Draft[]> = {
   'wins after changing a correct letter and putting it back': [...ACCEPTED, letter(3, 'a'), letter(5, 'k'), letter(3, 'e'), letter(5, 'c'), letter(2, ''), done, { type: 'wager_stress', syllableIndex: 0 }],
   'wins after deleting a correct letter and putting it back': [...ACCEPTED, letter(3, ''), letter(5, 'c'), letter(3, 'e'), letter(2, ''), done, { type: 'wager_stress', syllableIndex: 0 }],
   'loses the wager on a changed correct letter': [...FIXED, letter(3, 'a'), done],
+  'loses the wager on a changed letter of the first syllable': [...FIXED, letter(1, 'a'), done],
   'loses the wager on a deleted correct letter': [...FIXED, letter(3, ''), done],
   'loses the wager on a wrong fix': [...ACCEPTED, letter(2, 's'), letter(5, 'c'), done],
   'loses the wager by stopping early': [...ACCEPTED, letter(2, ''), done],
@@ -59,7 +60,6 @@ const cases: Record<string, Draft[]> = {
   'refuses a syllable that does not exist': [...SPELLED, stress(3)],
   'refuses a wager letter without a replacement': [...ACCEPTED, letter(3)],
   'refuses a replacement that is not a letter': [...ACCEPTED, letter(3, 'E')],
-  'refuses a change in the first syllable': [...ACCEPTED, letter(1, 'a'), letter(1, 'x')],
   'refuses the stress before the word is done': [...FIXED, { type: 'wager_stress', syllableIndex: 0 }],
 };
 const run = (name: string) => {
@@ -90,6 +90,7 @@ describe('replayEvents', () => {
     ['wins after changing a correct letter and putting it back', 'wager_won', 3, 2],
     ['wins after deleting a correct letter and putting it back', 'wager_won', 3, 2],
     ['loses the wager on a changed correct letter', 'wager_lost', 3, 0],
+    ['loses the wager on a changed letter of the first syllable', 'wager_lost', 3, 0],
     ['loses the wager on a deleted correct letter', 'wager_lost', 3, 0],
     ['loses the wager on a wrong fix', 'wager_lost', 3, 0],
     ['loses the wager by stopping early', 'wager_lost', 3, 0],

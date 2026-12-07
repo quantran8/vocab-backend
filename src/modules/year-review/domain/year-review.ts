@@ -50,6 +50,25 @@ export const isYearOpen = (year: number, today: string) =>
 
 export const editionOf = (year: number) => editions[year] ?? String(year);
 
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/**
+ * What the year counts: 1/12 of the year before to 30/11, both days included, the same for every learner. It closes
+ * the day before its season opens, so the numbers never change once they can be seen.
+ */
+export function periodOf(year: number) {
+  const last = new Date(Date.UTC(year, seasonOpensMonth - 1, 0));
+  return { start: `${year - 1}-${pad(seasonOpensMonth)}-01`, end: last.toISOString().slice(0, 10) };
+}
+
+/** "2026-12", "2027-01" … "2027-11": the period's months in order. */
+export function periodMonths(year: number) {
+  return Array.from({ length: 12 }, (_, i) => {
+    const month = new Date(Date.UTC(year - 1, seasonOpensMonth - 1 + i, 1));
+    return `${month.getUTCFullYear()}-${pad(month.getUTCMonth() + 1)}`;
+  });
+}
+
 const PARTS_BY_START = (Object.entries(dayPartStartHours) as [DayPart, number][]).sort((a, b) => a[1] - b[1]);
 
 /** The part of day an hour (0–23) falls in; hours before the earliest start belong to the latest part. */
@@ -77,7 +96,8 @@ export function studyHours(startHours: number[]) {
 }
 
 function vocabulary(row: YearReviewRow, year: number) {
-  const months = row.monthlyNewWords.map((newWords, i) => ({ month: `${year}-${String(i + 1).padStart(2, '0')}`, newWords }));
+  const labels = periodMonths(year);
+  const months = row.monthlyNewWords.map((newWords, i) => ({ month: labels[i], newWords }));
   // Ties go to the later month.
   const peakMonth = months.reduce((best, m) => (m.newWords >= best.newWords ? m : best));
   return {
@@ -159,8 +179,9 @@ export function yearReviewView(row: YearReviewRow, now: Date) {
     review: open ? {
       year,
       edition: editionOf(year),
-      /** False in December: the figures run to today and still change. */
-      complete: year < yearOf(row.today),
+      period: periodOf(year),
+      /** Always true: a year opens only once its period has closed. Kept for apps that still read it. */
+      complete: true,
       pages: yearReviewPages(row, year),
     } : null,
   };

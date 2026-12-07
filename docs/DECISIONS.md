@@ -206,10 +206,11 @@ Built from "Syll — Ranking & Tier" v1.2, whose LP formula (§2) stands in for 
 | Topic | Decision | Reason |
 | ----- | -------- | ------ |
 | Counting | Same CTEs as the journey (`learning-history/repositories/history.sql.ts`): new words, sessions, study sessions, reviews, goal weeks and mastery cannot disagree with Journey | One rule per figure |
-| Season | Open from 1 December (local) to 31 January for that year; a year stays readable in the album after. December shows the year up to today | No cut-off job; one rule |
+| Period | Year Y counts 1 December of Y−1 to 30 November of Y (local days), the same for every learner (`periodOf`, sent as `review.period`); December goes to the next year | The period closes before its season opens, so the figures never change once seen and a shared image never turns wrong. Freezing at a learner's first view would give everyone a different cut-off; counting to today made the review shift after it was shared. Nothing is dropped, unlike a mid-December cut-off |
+| Season | Open from 1 December (local) to 31 January for that year; a year stays readable in the album after | No cut-off job; one rule |
 | Pages | Each page is a nullable field; null means the app skips it. No hidden thresholds except study hours, which needs 5 sessions (`POLICY.yearReview.studyHoursMinSessions`) | A share of 2 sessions says nothing |
 | No new storage | Speaking uses `user_speaking_progress` as is: practised = `last_assessed_at` in the year, fluent = `fluent_at` in the year, best score is all time. Rank comes from `weekly_rank_snapshots` (kept forever); `listedCount` counts that week's listed snapshots | One figure seen once a year is no reason to store more |
-| LP | Summed over UTC `scoring_day`s of the calendar year, as LP is scored | LP has no local day |
+| LP | Summed over UTC `scoring_day`s of the period, as LP is scored | LP has no local day |
 | Puzzle | Pieces placed in the year (`puzzle_placements.placed_at`, never purged) and pictures whose last piece was placed in the year | — |
 | Cache | One statement per request, cached in process per learner and `year` until the learner's next local midnight | The comeback and study-hour figures scan a year of observations; the spec accepts day-old figures |
 | Edition | `POLICY.yearReview.editions[year]`, else the year's number. The app maps it to its preset look | The yearly look is configuration, not code |
