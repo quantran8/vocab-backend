@@ -43,6 +43,8 @@ interface SpellingPick { word: Ranked; misspelling: Misspelling }
 /** Same word ending as far as a stress trick goes: every "-ation" word is stressed on the "a". */
 const tail = (lemma: string) => lemma.slice(-4).toLowerCase();
 const isStressable = (w: Ranked) => w.syllables !== null && w.stressMeaning !== null;
+/** The wager leaves the first syllable whole: with two or three mistakes, the start is what lets a player recognise the word. */
+const wagerMisspellings = (w: Ranked) => w.misspellings.filter((m) => m.wrongIndex >= w.syllables![0].length);
 
 /** All orders of the stages; the turn number walks through them. */
 const STAGE_ORDERS: PuzzleStage[][] = [
@@ -190,7 +192,7 @@ export function composeSet(
   const wagerWords = input.offerWager
     ? words.filter((w) => isStressable(w) && w.wagerMeaning !== null && w.syllables!.length >= rules.wager.minSyllables && w.lemma.length >= rules.wager.minLetters
       && !used.has(w.key) && (input.lastWagerLemma === null || tail(w.lemma) !== tail(input.lastWagerLemma))
-      && combinableGroups(w.lemma, w.misspellings, 2).has(2))
+      && combinableGroups(w.lemma, wagerMisspellings(w), 2).has(2))
     : [];
   let wager = next(PUZZLE_KIND.WAGER, wagerWords, []);
 
@@ -240,13 +242,13 @@ export function composeSet(
   const stressPart = (word: Ranked, meaning: PoolMeaning) => ({ ipa: meaning.ipa, syllables: word.syllables!, stressedIndex: meaning.stressedIndex! });
 
   const wagerQuestion = (word: Ranked) => {
-    const groups = combinableGroups(word.lemma, word.misspellings, maxErrors);
+    const groups = combinableGroups(word.lemma, wagerMisspellings(word), maxErrors);
     const size = Math.min(rollErrorCount(seed, rules.wager.errorWeights), Math.max(...groups.keys()));
     const group = seededPick(seed, 'wager', groups.get(size)!, (g) => g.map((m) => m.id).join());
     const { shown, errors } = combineMisspellings(word.lemma, group)!;
     const meaning = word.wagerMeaning!;
     return {
-      ...base(word, meaning), ...stressPart(word, meaning), context: word.stressVaries ? meaning.example! : null, shown,
+      ...base(word, meaning), ...stressPart(word, meaning), context: word.stressVaries ? meaning.example! : null, shown, lockedLetters: word.syllables![0].length,
       errors: errors.map((e) => ({ wrongIndex: e.wrongIndex, fixes: orderFixes(e.source), correctFix: e.correctFix })),
     };
   };

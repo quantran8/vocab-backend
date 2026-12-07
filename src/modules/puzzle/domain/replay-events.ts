@@ -117,6 +117,7 @@ function grade(plan: PuzzlePlan, events: readonly PuzzleEvent[]): PuzzleResult {
       break;
     }
     inRange(e.seq, e.letterIndex, wager.shown.length);
+    if (e.letterIndex < wager.lockedLetters) refuse(`seq ${e.seq} changes the first syllable`);
     if (e.fix === undefined || !/^[a-z]?$/.test(e.fix)) refuse(`seq ${e.seq} must replace the letter with a-z or ''`);
     letters[e.letterIndex] = e.fix!;
   }
