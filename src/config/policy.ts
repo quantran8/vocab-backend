@@ -126,7 +126,6 @@ export const POLICY = {
     comebackMinForgets: 2,
     studyHoursMinSessions: 5,
     topTopics: 6,
-    puzzlePicturesShown: 5,
     dayPartStartHours: { [DAY_PART.MORNING]: 5, [DAY_PART.AFTERNOON]: 12, [DAY_PART.EVENING]: 18, [DAY_PART.NIGHT]: 23 } as Record<DayPart, number>,
     // Edition (yearly look) per year; a year not listed uses its own number.
     editions: {} as Record<number, string>,
