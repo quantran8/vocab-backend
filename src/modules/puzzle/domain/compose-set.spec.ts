@@ -21,8 +21,8 @@ const word = (i: number, { stressedIndex = i % 3, ...over }: WordOver = {}): Poo
   return {
     wordId: `w${i}`, lemma, learnedAt: new Date(Date.UTC(2027, 0, 1, 0, i)).toISOString(),
     syllables: [lemma.slice(0, 3), lemma.slice(3, 6), lemma.slice(6)],
-    // A vowel swap and a doubled consonant, far enough apart to combine.
-    misspellings: [swap(lemma, 1, lemma[1] === 'a' ? 'e' : 'a', ['o', 'x']), extra(lemma, 5, lemma[5], ['q', 'x'])],
+    // A vowel swap and a doubled consonant past the first syllable, far enough apart to combine.
+    misspellings: [swap(lemma, 4, lemma[4] === 'a' ? 'e' : 'a', ['o', 'x']), extra(lemma, 6, lemma[6], ['q', 'x'])],
     meanings: [{ meaningId: `m${i}`, gloss: `nghĩa ${i}`, cefr: 'B1', ipa: `/${lemma}/`, audioUrl: null, stressedIndex }],
     history: {}, ...over,
   };
@@ -164,7 +164,7 @@ describe('composeSet', () => {
 
   describe('wager', () => {
     const lemma = 'prescription';
-    const mistakes = [extra(lemma, 1, 'r', ['x', 'q']), swap(lemma, 5, 'k', ['s', 'g']), swap(lemma, 7, 'e', ['a', 'o'])];
+    const mistakes = [swap(lemma, 5, 'k', ['s', 'g']), swap(lemma, 7, 'e', ['a', 'o']), extra(lemma, 9, 't', ['d', 'p'])];
     const long = (over: Partial<PoolWord> = {}) => [
       ...pool(16, () => ({ misspellings: [] })),
       word(99, { lemma, syllables: ['pre', 'scrip', 'tion'], stressedIndex: 1, misspellings: mistakes, learnedAt: '2020-01-01T00:00:00Z', ...over }),
@@ -182,6 +182,16 @@ describe('composeSet', () => {
         for (const e of wager!.errors) expect(applyFixes(wager!.shown, wager!.errors.filter((x) => x !== e))).not.toBe(lemma);
       }
       expect([...sizes].sort()).toEqual([1, 2, 3]);
+    });
+
+    it('never puts a mistake in the first syllable', () => {
+      const early = [extra(lemma, 1, 'r', ['x', 'q']), swap(lemma, 2, 'i', ['a', 'o'])];
+      for (let i = 0; i < 30; i += 1) {
+        const { wager } = only(long({ misspellings: [...early, ...mistakes] }), { seed: `s${i}` });
+        expect(wager).toMatchObject({ lockedLetters: 3 });
+        expect(wager!.shown.startsWith('pre')).toBe(true);
+      }
+      expect(only(long({ misspellings: [...early, mistakes[0]] })).wager).toBeNull();
     });
 
     it('needs a long word, two mistakes apart, another ending than last time, and room for two pieces', () => {

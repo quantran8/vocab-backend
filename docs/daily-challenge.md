@@ -84,7 +84,7 @@ Dòng không đạt thì không nạp.
 `word_misspellings.id` phải giữ nguyên khi nạp lại, để việc đổi lỗi sai giữa các lần gặp không bị mất.
 
 **Cho câu cược và luật 11:**
-- Từ từ 8 chữ cái và 3 âm tiết trở lên cần ít nhất hai lỗi ở hai chỗ cách nhau ít nhất một chữ, thì mới dùng được ở câu cược.
+- Từ từ 8 chữ cái và 3 âm tiết trở lên cần ít nhất hai lỗi nằm sau âm tiết đầu, ở hai chỗ cách nhau ít nhất một chữ, thì mới dùng được ở câu cược. Lỗi ở âm tiết đầu vẫn dùng được cho chặng chính tả.
 - Không soạn toàn lỗi đổi nguyên âm. Mỗi từ nên có một lỗi kiểu khác (chữ đôi, phụ âm, chữ thừa) nếu có lỗi tự nhiên.
 
 Từ người học tự thêm, nếu pipeline chưa có dữ liệu, chỉ xuất hiện ở chặng nối.
@@ -255,6 +255,7 @@ Một từ, hai bước: sửa hết lỗi chính tả, rồi chạm âm tiết 
 
 - Seed chọn **1, 2 hoặc 3 lỗi** theo `wager.errorWeights` (45/45/10), không quá số lỗi ghép được của từ. Mọi từ cược đều phải ghép được ít nhất hai lỗi, nên không từ nào để lộ là chỉ có một lỗi.
 - **Ghép lỗi:** mỗi dòng `word_misspellings` là một chỗ sửa so với lemma. Áp các chỗ đã chọn từ cuối từ về đầu từ, rồi tính lại `wrongIndex` trên từ đã ghép. Hai lỗi ghép được với nhau khi giữa chúng còn ít nhất một chữ đúng.
+- **Giữ nguyên âm tiết đầu:** câu cược chỉ ghép các lỗi có `wrongIndex` từ độ dài `syllables[0]` trở đi (lỗi thừa chữ ở đầu âm tiết thứ hai vẫn được). Luật này được nói thẳng trên màn hình (`lockedLetters`), để người mới và người chơi lâu biết như nhau; nó giống nhau cho mọi từ nên không phải gợi ý. Không có gợi ý nào khác, nên người chơi phải tự nhận ra từ; nhận ra từ dựa chủ yếu vào phần đầu từ, nên làm méo âm tiết đầu (*cummunety*) biến câu cược thành đoán từ, độ khó khi đó theo từ chứ không theo trình độ. Giữ nó (*communety*) thì câu cược chỉ còn đo chính tả và trọng âm.
 - Kiểm tra lại bằng hàm thuần: áp đủ các cách sửa đúng thì phải ra lemma, thiếu một cách thì không.
 - Không có câu cược khi bộ tranh chỉ còn thiếu 1 mảnh, hoặc không còn mảnh nào để giành.
 
@@ -362,14 +363,14 @@ Gọi khi mở màn chính lúc `state = ready`, body `{}`. `201` khi tạo mớ
   "spelling": [{ "id": "q11", "word": "salary", "meaning": "lương", "audioUrl": null,
                  "shown": "salery", "wrongIndex": 3, "fixes": ["i", "a", "o"], "correctFix": "a" }],
   "wager": { "id": "q14", "word": "prescription", "ipa": "/prɪˈskrɪpʃn/", "audioUrl": null,   // null: không có câu cược
-             "shown": "priscribtion",
-             "errors": [{ "wrongIndex": 2, "fixes": ["a", "e", "o"], "correctFix": "e" },
-                        { "wrongIndex": 7, "fixes": ["d", "p", "t"], "correctFix": "p" }],
+             "shown": "preskripsion", "lockedLetters": 3,
+             "errors": [{ "wrongIndex": 4, "fixes": ["c", "s", "g"], "correctFix": "c" },
+                        { "wrongIndex": 8, "fixes": ["c", "t", "z"], "correctFix": "t" }],
              "syllables": ["pre", "scrip", "tion"], "stressedIndex": 1 },
   "notice": { "repeatsWords": true, "isShort": true } }
 ```
 
-`wordId`, `meaningId` và id lỗi chính tả chỉ nằm trong `plan` lưu ở server. `audioUrl` là `null` thì app dùng giọng của máy. App không được hiện số phần tử của `errors`, kể cả qua VoiceOver. `wrongIndex` luôn tính trên `shown` ban đầu, không đổi khi một chữ khác bị xoá.
+`wordId`, `meaningId` và id lỗi chính tả chỉ nằm trong `plan` lưu ở server. `audioUrl` là `null` thì app dùng giọng của máy. App không được hiện số phần tử của `errors`, kể cả qua VoiceOver. `wrongIndex` luôn tính trên `shown` ban đầu, không đổi khi một chữ khác bị xoá. `lockedLetters` chữ đầu (âm tiết đầu) luôn đúng: app hiện chúng ở dạng khoá, không sửa được, và lần cược đầu tiên nói rõ "Âm tiết đầu luôn đúng". Đề đóng băng trước luật này không có trường đó, coi là 0.
 
 **`notice`** là dữ liệu cho popover ⓘ. App viết câu chữ bằng ngôn ngữ giao diện:
 
@@ -416,7 +417,7 @@ Chỉ gửi khi lần chơi đã kết thúc.
 - Lỗi thừa một chữ đôi thì chạm chữ nào trong cặp cũng đúng, ở cả chính tả và câu cược.
 - Sai trừ một mạng. Hết mạng là `out_of_hearts`, và event sau đó không hợp lệ.
 - Qua ba chặng: không có câu cược hoặc `accepted: false` là `cleared`.
-- **Câu cược:** `wager_letter` thay một chữ bất kỳ, kể cả chữ đúng, bằng một chữ a–z hoặc `''`; thay lại về chữ gốc là được. Không có event nào thua ngay ở bước này: `wager_word_done` mới chấm, từ sau các lần thay phải đúng lemma. Sau đó chạm sai âm tiết là thua. Chạm chữ đã bị xoá là không hợp lệ. Thắng khi cả hai bước đúng.
+- **Câu cược:** `wager_letter` thay một chữ bất kỳ, kể cả chữ đúng, bằng một chữ a–z hoặc `''`; thay lại về chữ gốc là được. Không có event nào thua ngay ở bước này: `wager_word_done` mới chấm, từ sau các lần thay phải đúng lemma. Sau đó chạm sai âm tiết là thua. Chạm chữ đã bị xoá, hoặc chữ trong `lockedLetters`, là không hợp lệ. Thắng khi cả hai bước đúng.
 - Cách thay cho chữ đúng do app tự sinh (chữ trông hoặc đọc gần giống, cố định theo vị trí), nên server không kiểm tra chữ được chọn có nằm trong 3 lựa chọn đã hiện hay không.
 - Từ bị tính là sai: trọng âm, chính tả và câu cược là từ của câu đó; nối là từ của thẻ tiếng Anh.
 

@@ -49,8 +49,9 @@ describe('Puzzle challenge', () => {
     await h.db.insert(wordMisspellings).values(seeded.wordIds.flatMap((wordId, i) => {
       const l = lemmaOf(i);
       return [
-        { wordId, shown: `b${'e'}${l.slice(2)}`, wrongIndex: 1, correctFix: 'a', decoys: ['o', 'u'] },
-        { wordId, shown: `${l.slice(0, 4)}r${l.slice(4)}`, wrongIndex: 4, correctFix: '', decoys: ['l', 'n'] },
+        // Past the first syllable, which the wager leaves whole.
+        { wordId, shown: `${l.slice(0, 3)}e${l.slice(4)}`, wrongIndex: 3, correctFix: 'o', decoys: ['a', 'u'] },
+        { wordId, shown: `${l.slice(0, 5)}r${l.slice(5)}`, wrongIndex: 5, correctFix: '', decoys: ['l', 'n'] },
       ];
     }));
   }

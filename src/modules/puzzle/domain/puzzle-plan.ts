@@ -5,8 +5,11 @@ export interface MatchQuestion extends QuestionBase { meaning: string }
 export interface StressQuestion extends QuestionBase { ipa: string; syllables: string[]; stressedIndex: number }
 export interface SpellingError { wrongIndex: number; fixes: string[]; correctFix: string }
 export interface SpellingQuestion extends QuestionBase, SpellingError { meaning: string; misspellingId: string; shown: string }
-/** Every `wrongIndex` counts on the original `shown`, whatever was fixed before. */
-export interface WagerQuestion extends StressQuestion { shown: string; errors: SpellingError[] }
+/**
+ * Every `wrongIndex` counts on the original `shown`, whatever was fixed before. The first `lockedLetters` letters (the
+ * first syllable) are always right and cannot be changed; absent in plans frozen before the rule, where it is 0.
+ */
+export interface WagerQuestion extends StressQuestion { shown: string; errors: SpellingError[]; lockedLetters?: number }
 
 export interface PuzzleSet {
   /** Stages with at least one question, in playing order. */
