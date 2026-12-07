@@ -5,6 +5,8 @@ export interface BenchScale {
   templateWords: number;
   /** Clone topics; catalog size is templateWords × (clones + 1). */
   clones: number;
+  /** Percent of Words that get a second Meaning, outside every topic: what Daily can expand into. */
+  siblingShare: number;
   learned: number;
   sessions: number;
   due: number;
@@ -17,6 +19,7 @@ const int = (name: string, fallback: number) => Number(process.env[name] ?? fall
 export const scaleFromEnv = (): BenchScale => ({
   templateWords: int('BENCH_TEMPLATE_WORDS', 200),
   clones: int('BENCH_CLONES', 99),
+  siblingShare: int('BENCH_SIBLING_SHARE', 50),
   learned: int('BENCH_LEARNED', 5000),
   sessions: int('BENCH_SESSIONS', 2000),
   due: int('BENCH_DUE', 1500),
@@ -83,6 +86,50 @@ export async function cloneCatalog(client: Client, collectionId: string, templat
      FROM cmap JOIN meaning_publications p ON p.id = cmap.pub`,
     `INSERT INTO active_meaning_publications (meaning_id, locale, publication_id) SELECT n_meaning, locale, n_pub FROM cmap`,
     `INSERT INTO topic_meanings (topic_id, meaning_id, curated_rank) SELECT topic_id, n_meaning, curated_rank FROM cmap`,
+  ];
+  for (const step of steps) await client.query(step);
+}
+
+/**
+ * A second Meaning on the same word type for `share` percent of the catalog's Words, in no topic, alternating common
+ * and peripheral: the expansion pool then holds both Meanings Daily may teach and ones it must skip.
+ */
+export async function addSiblingMeanings(client: Client, share: number) {
+  await client.query(`
+    CREATE TEMP TABLE sib AS
+    SELECT m.id AS meaning, pr.id AS pron, me.id AS ex, a.publication_id AS pub, a.locale, w.lemma,
+      gen_random_uuid() AS n_meaning, gen_random_uuid() AS n_pron, gen_random_uuid() AS n_ex, gen_random_uuid() AS n_pub,
+      CASE WHEN row_number() OVER (ORDER BY w.lemma) % 2 = 0 THEN 'common' ELSE 'peripheral' END AS tier
+    FROM topic_meanings tm
+    JOIN meanings m ON m.id = tm.meaning_id
+    JOIN word_types wt ON wt.id = m.type_id
+    JOIN words w ON w.id = wt.word_id
+    JOIN pronunciations pr ON pr.meaning_id = m.id
+    JOIN meaning_examples me ON me.meaning_id = m.id
+    JOIN active_meaning_publications a ON a.meaning_id = m.id
+    WHERE abs(hashtext(w.id::text)) % 100 < $1`, [share]);
+  const second = `'nghĩa ' || lemma || ' (2)'`;
+  const steps = [
+    `INSERT INTO meanings (id, type_id, cefr_level, core_definition, origin, reviewed_at, popularity, sense_tier, created_at)
+     SELECT n_meaning, m.type_id, m.cefr_level, m.core_definition || ' (2)', m.origin, m.reviewed_at, m.popularity, tier, m.created_at
+     FROM sib JOIN meanings m ON m.id = sib.meaning`,
+    `INSERT INTO pronunciations (id, meaning_id, accent_locale, ipa, audio_asset_key, stressed_index, created_at)
+     SELECT n_pron, n_meaning, p.accent_locale, p.ipa, replace(p.audio_asset_key, '.mp3', '-2.mp3'), p.stressed_index, p.created_at
+     FROM sib JOIN pronunciations p ON p.id = sib.pron`,
+    `INSERT INTO meaning_examples (id, meaning_id, source_text, target_locator)
+     SELECT n_ex, n_meaning, e.source_text, e.target_locator FROM sib JOIN meaning_examples e ON e.id = sib.ex`,
+    `INSERT INTO meaning_localizations (meaning_id, locale, meaning_text, definition_text, editorial_state, origin, updated_at)
+     SELECT n_meaning, l.locale, ${second}, l.definition_text || ' (2)', l.editorial_state, l.origin, l.updated_at
+     FROM sib JOIN meaning_localizations l ON l.meaning_id = sib.meaning`,
+    `INSERT INTO example_localizations (example_id, locale, translation_text)
+     SELECT n_ex, x.locale, x.translation_text FROM sib JOIN example_localizations x ON x.example_id = sib.ex`,
+    `INSERT INTO meaning_publications (id, meaning_id, locale, revision, snapshot, approved_at, published_at)
+     SELECT n_pub, n_meaning, p.locale, p.revision,
+       jsonb_set(replace(replace(replace(p.snapshot::text, meaning::text, n_meaning::text), pron::text, n_pron::text), '.mp3', '-2.mp3')::jsonb,
+         '{meaningText}', to_jsonb(${second})),
+       p.approved_at, p.published_at
+     FROM sib JOIN meaning_publications p ON p.id = sib.pub`,
+    `INSERT INTO active_meaning_publications (meaning_id, locale, publication_id) SELECT n_meaning, locale, n_pub FROM sib`,
   ];
   for (const step of steps) await client.query(step);
 }

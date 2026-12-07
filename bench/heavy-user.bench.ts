@@ -10,7 +10,7 @@ import { PlannerRepository } from '../src/modules/session-planner/repositories/p
 import { YearReviewService } from '../src/modules/year-review/services/year-review.service';
 import { CAPS, createHarness, Harness, seedWord } from '../test/support/app';
 import { answers } from '../test/support/driver';
-import { cloneCatalog, scaleFromEnv, seedHeavyHistory, seedLedger, templateLemma } from './seed';
+import { addSiblingMeanings, cloneCatalog, scaleFromEnv, seedHeavyHistory, seedLedger, templateLemma } from './seed';
 import { assertLocal } from './global-setup';
 
 type Json = any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -31,6 +31,7 @@ describe('heavy-user benchmark', () => {
   let explain: Client;
   const results: Result[] = [];
   const plans: { name: string; plan: string }[] = [];
+  let poolNote = '';
   const scale = scaleFromEnv();
 
   beforeAll(async () => {
@@ -115,6 +116,7 @@ describe('heavy-user benchmark', () => {
     const seeder = new Client({ connectionString: process.env.TEST_DATABASE_URL });
     await seeder.connect();
     await cloneCatalog(seeder, seeded.collectionId, seeded.topicId, scale.clones);
+    await addSiblingMeanings(seeder, scale.siblingShare);
     const { rows: topicRows } = await seeder.query<{ id: string }>(
       `SELECT id FROM ctopic WHERE k IN (1, 2) ORDER BY k`);
     const activeTopics = [seeded.topicId, ...topicRows.map((r) => r.id)];
@@ -132,6 +134,8 @@ describe('heavy-user benchmark', () => {
     await seeder.end();
     const seedSeconds = (performance.now() - t0) / 1000;
 
+    const home = (await api('get', '/v1/me/learn-home', heavy).expect(200)).body;
+    poolNote = `heavy user: remainingExpansions ${home.scope.remainingExpansions}, expansionsReady ${home.scope.expansionsReady ?? '?'}`;
     const yearReview = h.app.get(YearReviewService);
     for (const [user, token] of [['heavy', heavy], ['light', light]] as const) {
       await measure('POST /v1/sessions/plan (daily)', user, () =>
@@ -176,6 +180,7 @@ describe('heavy-user benchmark', () => {
     lines.push(`# Benchmark heavy user, ${new Date().toISOString()}`, '');
     const { rows: [{ jit }] } = await h.db.execute<{ jit: string }>(sql`SELECT current_setting('jit') AS jit`);
     lines.push(`Scale: \`${JSON.stringify(scale)}\`, runs: ${RUNS}, seed: ${seedSeconds.toFixed(0)}s, jit: ${jit}`, '');
+    lines.push(poolNote, '');
     lines.push('| Table | Rows |', '|---|---:|', ...(await counts()).map((c) => `| ${c.t} | ${c.n} |`), '');
     lines.push('| Scenario | User | Median ms | Max ms | Queries |', '|---|---|---:|---:|---:|');
     for (const r of results) {
