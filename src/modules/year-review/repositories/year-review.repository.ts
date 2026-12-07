@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { sql } from 'drizzle-orm';
+import { SQL, sql } from 'drizzle-orm';
 import { MEMORY_SIGNAL } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 import { DB, Db } from '../../../db/db';
@@ -13,6 +13,9 @@ const { seasonOpensMonth, seasonClosesMonth, comebackMinForgets } = POLICY.yearR
 const FAILED = [MEMORY_SIGNAL.FAILED_RECALL, MEMORY_SIGNAL.FAILED_RECOGNITION];
 const REMEMBERED = [MEMORY_SIGNAL.UNAIDED_RECALL, MEMORY_SIGNAL.ASSISTED_RECALL, MEMORY_SIGNAL.RECOGNITION_SUCCESS];
 const signals = (list: string[]) => sql.join(list.map((s) => sql`${s}::text`), sql`, `);
+/** The year whose period holds local day `day`: December counts toward the next year. */
+const periodYear = (day: SQL) =>
+  sql`(extract(year FROM ${day})::int + CASE WHEN extract(month FROM ${day}) >= ${seasonOpensMonth}::int THEN 1 ELSE 0 END)`;
 
 /** A first learning (`f`, a row of `firsts`) with its Word (`w`), as the first and latest word pages show it. */
 const firstWordJson = (userId: string) => sql`json_build_object('wordId', f.word_id, 'lemma', w.lemma,
@@ -25,6 +28,7 @@ export class YearReviewRepository {
   /**
    * One statement for every page of the year review and the list of years. `year` null means the open season's
    * year (null outside the season). Same counting as the learning journey; dates are the learner's local days.
+   * The year Y counts 1/12 of Y−1 to 30/11 of Y (`periodOf`): closed before its season opens, so it never changes.
    */
   async review(userId: string, year: number | null, now: Date) {
     const { rows: [row] } = await this.db.execute<YearReviewRow>(sql`
@@ -35,7 +39,8 @@ export class YearReviewRepository {
           LEAST((SELECT min(day) FROM firsts), (SELECT min(day) FROM sess)) AS first_day
         FROM cfg
       ), span AS (
-        SELECT t.*, make_date(t.year, 1, 1) AS period_start, LEAST(make_date(t.year + 1, 1, 1), t.today + 1) AS period_end FROM target t
+        SELECT t.*, make_date(t.year - 1, ${seasonOpensMonth}::int, 1) AS period_start,
+          LEAST(make_date(t.year, ${seasonOpensMonth}::int, 1), t.today + 1) AS period_end FROM target t
       ), year_firsts AS (
         SELECT f.* FROM firsts f, span WHERE f.day >= span.period_start AND f.day < span.period_end
       ), year_sess AS (
@@ -66,7 +71,7 @@ export class YearReviewRepository {
       ), lp_days AS (
         -- scoring_day is a UTC day, as LP is scored.
         SELECT e.scoring_day, e.earned_lp FROM user_effort_days e, span
-        WHERE e.user_id = ${userId}::uuid AND e.scoring_day >= span.period_start AND e.scoring_day < make_date(span.year + 1, 1, 1)
+        WHERE e.user_id = ${userId}::uuid AND e.scoring_day >= span.period_start AND e.scoring_day < span.period_end
       ), best_rank AS (
         SELECT r.week_start, r.rank FROM weekly_rank_snapshots r, span
         WHERE r.user_id = ${userId}::uuid AND r.rank IS NOT NULL AND r.listed_at_close
@@ -86,8 +91,8 @@ export class YearReviewRepository {
         y.tz AS "timeZone", ${iso(sql`y.today`)} AS today, y.year,
         (extract(epoch FROM (y.today + 1)::timestamp AT TIME ZONE y.tz) * 1000)::float8 AS "validUntilMs",
         (SELECT COALESCE(json_agg(json_build_object('year', a.year, 'activeDays', a.days, 'newWords', COALESCE(b.words, 0)) ORDER BY a.year DESC), '[]'::json)
-         FROM (SELECT extract(year FROM day)::int AS year, count(DISTINCT day)::int AS days FROM sess GROUP BY 1) a
-         LEFT JOIN (SELECT extract(year FROM day)::int AS year, count(*)::int AS words FROM firsts GROUP BY 1) b ON b.year = a.year) AS years,
+         FROM (SELECT ${periodYear(sql`day`)} AS year, count(DISTINCT day)::int AS days FROM sess GROUP BY 1) a
+         LEFT JOIN (SELECT ${periodYear(sql`day`)} AS year, count(*)::int AS words FROM firsts GROUP BY 1) b ON b.year = a.year) AS years,
         (SELECT ${iso(sql`min(day)`)} FROM year_sess) AS "firstStudyDay",
         (SELECT count(DISTINCT day)::int FROM year_sess) AS "activeDays",
         (SELECT count(*)::int FROM year_sess) AS "completedSessions",
@@ -100,8 +105,10 @@ export class YearReviewRepository {
          FROM goal_weeks) AS "goalWeeks",
         (SELECT count(*)::int FROM year_firsts) AS "newWords",
         (SELECT count(*)::int FROM learned l WHERE l.day >= y.period_start AND l.day < y.period_end) AS "newMeanings",
-        (SELECT json_agg((SELECT count(*) FROM year_firsts f WHERE extract(month FROM f.day) = mo)::int ORDER BY mo)
-         FROM generate_series(1, 12) mo) AS "monthlyNewWords",
+        -- The period's twelve months in order, its first (December) first.
+        (SELECT json_agg((SELECT count(*) FROM year_firsts f
+            WHERE date_trunc('month', f.day)::date = (y.period_start + make_interval(months => mo))::date)::int ORDER BY mo)
+         FROM generate_series(0, 11) mo) AS "monthlyNewWords",
         (SELECT ${firstWordJson(userId)} FROM year_firsts f JOIN words w ON w.id = f.word_id ORDER BY f.at, f.word_id LIMIT 1) AS "firstWord",
         (SELECT ${firstWordJson(userId)} FROM year_firsts f JOIN words w ON w.id = f.word_id ORDER BY f.at DESC, f.word_id DESC LIMIT 1) AS "latestWord",
         (SELECT COALESCE(json_agg(json_build_object(

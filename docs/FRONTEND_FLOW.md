@@ -1445,8 +1445,9 @@ GET /me/puzzle/collection ──► màn Bộ sưu tập
 
 `GET /v1/me/year-review[?year=2027]`. Chỉ đọc lịch sử, không đổi tiến độ, SRS hay LP. Cách đếm giống hệt §17 (cùng múi giờ, cùng định nghĩa từ mới, buổi học, lượt ôn, tuần đạt mục tiêu). Số liệu cache theo người học tới nửa đêm local: trong một ngày gọi lại trả cùng kết quả.
 
+- **Kỳ:** năm Y đếm từ 1/12 năm Y−1 đến hết 30/11 năm Y (ngày local), giống nhau cho mọi người học, trả trong `review.period`. Các kỳ nối liền nhau: tháng 12 vào năm sau. Kỳ đóng ngay trước khi mùa mở, nên số liệu của một năm không bao giờ đổi. App in kỳ dưới năm (bìa, ảnh chia sẻ, Album tem).
 - **Mùa:** từ 1/12 tới 31/1 năm sau (ngày local). Trong mùa, bỏ `year` thì lấy năm của mùa; ngoài mùa bỏ `year` thì `review` null.
-- **Năm mở được:** mọi năm trước năm nay, và năm nay từ 1/12. Năm có ít nhất một ngày học mới có `review`. Năm khác (tương lai, năm nay trước 1/12, năm không học) trả `review: null`, không phải lỗi.
+- **Năm mở được:** mọi năm trước năm nay, và năm nay từ 1/12. Năm có ít nhất một ngày học trong kỳ mới có `review`. Năm khác (tương lai, năm nay trước 1/12, năm không học) trả `review: null`, không phải lỗi.
 - **Home:** hiện card khi `season` khác null và `years` có `season.year`. Lỗi request thì bỏ card, không hiện 0.
 - **Album tem:** `years`, mới nhất trước, mỗi năm một dòng; mở một năm bằng `?year=`.
 
@@ -1454,20 +1455,21 @@ GET /me/puzzle/collection ──► màn Bộ sưu tập
 {
   "asOf": "2027-12-05T04:00:00.000Z", "timezone": "Asia/Ho_Chi_Minh", "today": "2027-12-05",
   "season": { "year": 2027 },                 // null ngoài mùa
-  "years": [ { "year": 2027, "edition": "2027", "activeDays": 120, "newWords": 812 } ],
+  "years": [ { "year": 2027, "edition": "2027", "activeDays": 120, "newWords": 812 } ],   // theo kỳ của từng năm
   "review": {                                  // null khi năm không mở hoặc không có ngày học
     "year": 2027, "edition": "2027",           // edition: khoá đợt phát hành, app chọn diện mạo theo nó
-    "complete": false,                         // false trong tháng 12: số liệu tới hôm nay, còn đổi
+    "period": { "start": "2026-12-01", "end": "2027-11-30" },   // cả hai ngày đều tính
+    "complete": true,                          // luôn true (kỳ đã đóng khi năm mở); giữ cho app cũ
     "pages": {
       "opening": { "firstStudyDay": "2027-01-03" },
       "vocabulary": {                          // null khi năm không có từ mới
         "newWords": 812, "newMeanings": 901, "newMeaningsOfKnownWords": 89,
-        "months": [ { "month": "2027-01", "newWords": 64 } /* đủ 12 tháng */ ],
+        "months": [ { "month": "2026-12", "newWords": 64 } /* đủ 12 tháng của kỳ, từ 2026-12 đến 2027-11 */ ],
         "peakMonth": { "month": "2027-03", "newWords": 120 }      // hoà thì tháng muộn hơn
       },
       "firstAndLatestWord": {                  // null khi năm không có từ mới
         "first":  { "wordId": "...", "lemma": "apple", "meaningText": "quả táo", "learnedOn": "2027-01-03" },
-        "latest": { "wordId": "...", "lemma": "resilient", "meaningText": "kiên cường", "learnedOn": "2027-12-04" }, // null khi chỉ có 1 từ
+        "latest": { "wordId": "...", "lemma": "resilient", "meaningText": "kiên cường", "learnedOn": "2027-11-28" }, // null khi chỉ có 1 từ
         "wordsBetween": 810
       },
       "topics": {                              // null khi không có từ nào học qua Topic
@@ -1515,9 +1517,9 @@ GET /me/puzzle/collection ──► màn Bộ sưu tập
 - **`newMeaningsOfKnownWords`** = `newMeanings − newWords`: nghĩa mới của từ đã biết từ trước.
 - **`comeback`:** Meaning bị quên (`failed_recall`, `failed_recognition`) ít nhất 2 lần trong năm, mà lần quan sát cuối cùng trong năm là nhớ (`unaided_recall`, `assisted_recall`, `recognition_success`). Nhiều lần quên nhất; hoà thì lần nhớ muộn hơn. `rememberedOn` là ngày lần nhớ đó.
 - **`masteredWordsNow`:** như `masteredWords` của §17, giá trị hôm nay, không phải cuối năm.
-- **`weeks`:** tuần T2–CN có học, như `goalWeeks`. Tuần chạm vào năm đều tính, kể cả tuần bắc qua 1/1 (đếm cả tuần). `goal` là mục tiêu của tuần đó.
+- **`weeks`:** tuần T2–CN có học, như `goalWeeks`. Tuần chạm vào kỳ đều tính, kể cả tuần bắc qua 1/12 (đếm cả tuần). `goal` là mục tiêu của tuần đó.
 - **`studyHours`:** theo giờ bắt đầu (`issued_at`) local. Sáng 5–12, chiều 12–18, tối 18–23, khuya 23–5. Hoà giữa hai khung thì theo thứ tự sáng, chiều, tối, khuya; `peakStartHour` hoà thì giờ sớm hơn.
-- **`speaking`:** `practicedWords` = số từ có lần đọc cuối trong năm (đầu năm sau có thể thiếu vài từ đã đọc lại sau 1/1), `fluentWords` = số từ đạt fluent trong năm, `bestEver` là điểm cao nhất mọi thời gian. Không đổi tiến độ.
+- **`speaking`:** `practicedWords` = số từ có lần đọc cuối trong năm (xem trong mùa có thể thiếu vài từ đã đọc lại sau 30/11), `fluentWords` = số từ đạt fluent trong năm, `bestEver` là điểm cao nhất mọi thời gian. Không đổi tiến độ.
 - **`effort`:** LP cộng theo ngày UTC như cách tính LP. `bestRank`: hạng nhỏ nhất trong các tuần của năm mà người học đang hiện trên bảng lúc chốt, hoà thì tuần muộn hơn; luôn hiện kèm `listedCount`.
 - **`puzzle`:** mảnh đặt trong năm; bức hoàn thành trong năm là bức có mảnh cuối đặt trong năm. `names` theo ngôn ngữ app như bộ sưu tập tranh.
 - Xoá tài khoản rồi tạo lại: chỉ tính từ tài khoản mới.

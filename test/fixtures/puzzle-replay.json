@@ -102,7 +102,6 @@
    ],
    "stressedIndex": 0,
    "shown": "excersise",
-   "lockedLetters": 2,
    "errors": [
     {
      "wrongIndex": 2,
@@ -689,6 +688,81 @@
      "seq": 10,
      "type": "wager_letter",
      "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 11,
+     "type": "wager_word_done"
+    }
+   ],
+   "result": {
+    "outcome": "wager_lost",
+    "heartsLeft": 3,
+    "pieces": 0
+   }
+  },
+  {
+   "name": "loses the wager on a changed letter of the first syllable",
+   "events": [
+    {
+     "seq": 1,
+     "type": "spelling",
+     "questionId": "q5",
+     "letterIndex": 3,
+     "fix": "a"
+    },
+    {
+     "seq": 2,
+     "type": "spelling",
+     "questionId": "q6",
+     "letterIndex": 3,
+     "fix": ""
+    },
+    {
+     "seq": 3,
+     "type": "stress",
+     "questionId": "q4",
+     "syllableIndex": 1
+    },
+    {
+     "seq": 4,
+     "type": "match",
+     "wordQuestionId": "q2",
+     "meaningQuestionId": "q2"
+    },
+    {
+     "seq": 5,
+     "type": "match",
+     "wordQuestionId": "q1",
+     "meaningQuestionId": "q1"
+    },
+    {
+     "seq": 6,
+     "type": "match",
+     "wordQuestionId": "q3",
+     "meaningQuestionId": "q3"
+    },
+    {
+     "seq": 7,
+     "type": "wager",
+     "accepted": true
+    },
+    {
+     "seq": 8,
+     "type": "wager_letter",
+     "letterIndex": 5,
+     "fix": "c"
+    },
+    {
+     "seq": 9,
+     "type": "wager_letter",
+     "letterIndex": 2,
+     "fix": ""
+    },
+    {
+     "seq": 10,
+     "type": "wager_letter",
+     "letterIndex": 1,
      "fix": "a"
     },
     {
@@ -1366,67 +1440,6 @@
      "type": "wager_letter",
      "letterIndex": 3,
      "fix": "E"
-    }
-   ],
-   "result": null
-  },
-  {
-   "name": "refuses a change in the first syllable",
-   "events": [
-    {
-     "seq": 1,
-     "type": "spelling",
-     "questionId": "q5",
-     "letterIndex": 3,
-     "fix": "a"
-    },
-    {
-     "seq": 2,
-     "type": "spelling",
-     "questionId": "q6",
-     "letterIndex": 3,
-     "fix": ""
-    },
-    {
-     "seq": 3,
-     "type": "stress",
-     "questionId": "q4",
-     "syllableIndex": 1
-    },
-    {
-     "seq": 4,
-     "type": "match",
-     "wordQuestionId": "q2",
-     "meaningQuestionId": "q2"
-    },
-    {
-     "seq": 5,
-     "type": "match",
-     "wordQuestionId": "q1",
-     "meaningQuestionId": "q1"
-    },
-    {
-     "seq": 6,
-     "type": "match",
-     "wordQuestionId": "q3",
-     "meaningQuestionId": "q3"
-    },
-    {
-     "seq": 7,
-     "type": "wager",
-     "accepted": true
-    },
-    {
-     "seq": 8,
-     "type": "wager_letter",
-     "letterIndex": 1,
-     "fix": "a"
-    },
-    {
-     "seq": 9,
-     "type": "wager_letter",
-     "letterIndex": 1,
-     "fix": "x"
     }
    ],
    "result": null

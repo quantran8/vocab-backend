@@ -248,7 +248,7 @@ export function composeSet(
     const { shown, errors } = combineMisspellings(word.lemma, group)!;
     const meaning = word.wagerMeaning!;
     return {
-      ...base(word, meaning), ...stressPart(word, meaning), context: word.stressVaries ? meaning.example! : null, shown, lockedLetters: word.syllables![0].length,
+      ...base(word, meaning), ...stressPart(word, meaning), context: word.stressVaries ? meaning.example! : null, shown,
       errors: errors.map((e) => ({ wrongIndex: e.wrongIndex, fixes: orderFixes(e.source), correctFix: e.correctFix })),
     };
   };
