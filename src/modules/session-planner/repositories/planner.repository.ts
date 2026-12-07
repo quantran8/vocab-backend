@@ -305,15 +305,19 @@ export class PlannerRepository {
   }
 
   // Unreviewed AI text stays out, including AI translations of curated meanings: it reaches only learners who chose it.
+  // Sample on the narrow tables first: reading every snapshot of the catalog is the cost (docs/scalability-review.md §4).
   distractorPool(locale: string, limit: number) {
     return this.db.execute<DistractorView>(sql`
       SELECT p.snapshot->>'wordId' AS "wordId", p.snapshot->>'lemma' AS lemma, p.snapshot->>'meaningText' AS "meaningText"
-      FROM active_meaning_publications a
-      JOIN meaning_publications p ON p.id = a.publication_id
-      JOIN meaning_localizations ml ON ml.meaning_id = a.meaning_id AND ml.locale = a.locale
-      WHERE a.locale = ${locale} AND a.recalled_at IS NULL AND ml.origin = ${MEANING_ORIGIN.CURATED}
-      ORDER BY random()
-      LIMIT ${limit}`).then((r) => r.rows);
+      FROM (
+        SELECT a.publication_id
+        FROM active_meaning_publications a
+        JOIN meaning_localizations ml ON ml.meaning_id = a.meaning_id AND ml.locale = a.locale
+        WHERE a.locale = ${locale} AND a.recalled_at IS NULL AND ml.origin = ${MEANING_ORIGIN.CURATED}
+        ORDER BY random()
+        LIMIT ${limit}
+      ) s
+      JOIN meaning_publications p ON p.id = s.publication_id`).then((r) => r.rows);
   }
 
   overrides(userId: string, meaningIds: string[], locale: string) {

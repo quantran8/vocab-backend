@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Clock } from '../../../common/clock';
 import {
-  CUSTOM_MEANING_STATUS, CUSTOM_WORD_LOOKUP_RESULT, CustomMeaningStatus, DEFAULT_ACCENT, LEXICAL_DRAFT_KIND, LexicalDraftKind, SENSE_TIERS, SenseTier,
+  CUSTOM_MEANING_STATUS, CUSTOM_WORD_LOOKUP_RESULT, CustomMeaningStatus, DEFAULT_ACCENT, JOB_KIND, JobKind, LEXICAL_DRAFT_KIND, LexicalDraftKind, SENSE_TIERS, SenseTier,
 } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { POLICY } from '../../../config/policy';
@@ -9,9 +9,8 @@ import { hasValidHighlight, PublicationService } from '../../admin/services/publ
 import { MeaningOverride } from '../../practice-resolver/meaning-override';
 import { ExampleView, MeaningSnapshot } from '../../practice-resolver/task.types';
 import { bareIpa, cleanLemma, contextKey, locateTarget, normalizeText, translationKey } from '../domain/custom-word-text';
-import { Backoff } from '../domain/backoff';
 import { AddRequest, LookupRequest, OverrideRequest } from '../dto/custom-words.schemas';
-import { CustomWordsRepository, DraftKey, PendingTranslation, WordMatch } from '../repositories/custom-words.repository';
+import { CustomWordsRepository, DraftKey, PendingTranslation, translationJobKey, WordMatch } from '../repositories/custom-words.repository';
 import { PronunciationAudio } from './pronunciation-audio.service';
 import { GeneratedWord, LexicalProvider, SourceMeaning, TranslationDraftPayload, WordDraftPayload } from '../providers/lexical.provider';
 
@@ -67,8 +66,6 @@ function assertEdits(edits: MeaningOverride) {
 @Injectable()
 export class CustomWordsService {
   private readonly logger = new Logger(CustomWordsService.name);
-  // In memory: one instance runs the worker, and a restart costs one extra try per Meaning.
-  private readonly translationBackoff = new Backoff(POLICY.customWords.translationRetry);
 
   constructor(
     private readonly repository: CustomWordsRepository,
@@ -286,16 +283,9 @@ export class CustomWordsService {
 
   /** One meaning per call. Returns false when nothing was pending. A failure backs off, as every try is a paid AI call. */
   async translateNextPending() {
-    const next = await this.repository.nextUntranslated(this.translationBackoff.blocked(this.clock.now()));
+    const next = await this.repository.nextUntranslated(this.clock.now());
     if (!next) return false;
-    const key = `${next.meaningId}|${next.locale}`;
-    try {
-      await this.translatePending(next);
-    } catch (error) {
-      this.translationBackoff.failed(key, this.clock.now());
-      throw error;
-    }
-    this.translationBackoff.succeeded(key);
+    await this.tracked(JOB_KIND.TRANSLATION, translationJobKey(next.meaningId, next.locale), () => this.translatePending(next));
     return true;
   }
 
@@ -315,9 +305,20 @@ export class CustomWordsService {
       await this.publications.publish(stale.meaningId, stale.locale);
       return true;
     }
-    const missing = await this.repository.nextMissingAudio();
+    const missing = await this.repository.nextMissingAudio(this.clock.now());
     if (!missing) return false;
-    await this.repository.setAudio(missing.id, await this.audio.create(missing.ipa));
+    await this.tracked(JOB_KIND.AUDIO, missing.id, async () => this.repository.setAudio(missing.id, await this.audio.create(missing.ipa)));
     return true;
+  }
+
+  /** Records a failure so the job backs off across restarts, clears it on success, and rethrows. */
+  private async tracked(kind: JobKind, jobKey: string, job: () => Promise<void>) {
+    try {
+      await job();
+    } catch (error) {
+      await this.repository.recordJobFailure(kind, jobKey, String(error), this.clock.now());
+      throw error;
+    }
+    await this.repository.clearJobFailure(kind, jobKey);
   }
 }

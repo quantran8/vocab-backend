@@ -1,9 +1,9 @@
 import { and, eq, isNotNull, sql } from 'drizzle-orm';
-import { CUSTOM_MEANING_STATUS, CUSTOM_WORD_LOOKUP_RESULT, MEANING_ORIGIN, PERSONAL_COLLECTION_SLUG } from '../src/common/constants/domain';
+import { CUSTOM_MEANING_STATUS, CUSTOM_WORD_LOOKUP_RESULT, JOB_KIND, MEANING_ORIGIN, PERSONAL_COLLECTION_SLUG } from '../src/common/constants/domain';
 import { ApiError } from '../src/common/http/api-error';
 import { POLICY } from '../src/config/policy';
 import {
-  customWordUsage, lexicalDrafts, meaningExamples, meaningLocalizations, meaningPublications, meanings, pronunciations, userActiveTopics, userMeaningOverrides, words, wordTypes,
+  customWordUsage, jobFailures, lexicalDrafts, meaningExamples, meaningLocalizations, meaningPublications, meanings, pronunciations, userActiveTopics, userMeaningOverrides, words, wordTypes,
 } from '../src/db/schema';
 import { PublicationService } from '../src/modules/admin/services/publication.service';
 import { PlannerRepository } from '../src/modules/session-planner/repositories/planner.repository';
@@ -659,6 +659,27 @@ describe('custom words', () => {
       h.lexical.error = undefined;
       h.clock.advance(1);
       await expect(h.customWords.translateNextPending()).resolves.toBe(true);
+      expect(await h.count(jobFailures)).toBe(0);
+    });
+
+    it('keeps the backoff across restarts and gives up after the last attempt', async () => {
+      await onboard();
+      await addWord('serendipity');
+      await setLocale(EN);
+      const { maxAttempts, maxMs } = POLICY.customWords.jobRetry;
+      h.lexical.error = new Error('down');
+      for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+        await expect(h.customWords.translateNextPending()).rejects.toThrow('down');
+        await expect(h.customWords.translateNextPending()).resolves.toBe(false);
+        h.clock.advance(maxMs / 3_600_000);
+      }
+      expect(await h.first(jobFailures)).toMatchObject({ kind: JOB_KIND.TRANSLATION, attempts: maxAttempts, lastError: 'Error: down' });
+      h.lexical.error = undefined;
+      await expect(h.customWords.translateNextPending()).resolves.toBe(false);
+      expect(h.lexical.translated).toHaveLength(maxAttempts);
+
+      await h.db.delete(jobFailures);
+      await expect(h.customWords.translateNextPending()).resolves.toBe(true);
     });
 
     it('translates again when the source was republished after the draft', async () => {
@@ -821,7 +842,10 @@ describe('custom words', () => {
 
       await expect(h.customWords.repairNextAudio()).rejects.toMatchObject({ status: 503 });
       h.tts.error = undefined;
+      await expect(h.customWords.repairNextAudio()).resolves.toBe(false);
+      h.clock.advance(1);
       await expect(h.customWords.repairNextAudio()).resolves.toBe(true);
+      expect(await h.count(jobFailures)).toBe(0);
       expect(await h.count(meaningPublications, eq(meaningPublications.meaningId, meaningId))).toBe(1);
       await expect(h.customWords.repairNextAudio()).resolves.toBe(true);
       expect(await h.count(meaningPublications, eq(meaningPublications.meaningId, meaningId))).toBe(2);

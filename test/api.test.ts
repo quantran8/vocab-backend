@@ -8,6 +8,7 @@ import {
 } from '../src/db/schema';
 import { AdminService } from '../src/modules/admin/services/admin.service';
 import { PublicationService } from '../src/modules/admin/services/publication.service';
+import { MaintenanceRepository } from '../src/modules/maintenance/repositories/maintenance.repository';
 import { MaintenanceService } from '../src/modules/maintenance/services/maintenance.service';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers, correctEvents, learnIds, tasksOf, wrongEvents } from './support/driver';
@@ -1166,6 +1167,19 @@ describe('Vocab Flow API', () => {
       expect(committed).toMatchObject({ plan: null, rawEvents: null, status: 'committed' });
       expect(committed.result).toMatchObject({ tasks: expect.any(Array) });
       await commit(kept, answers(kept)).expect(200);
+    });
+
+    it('runs the later cleanup steps when an earlier one fails', async () => {
+      await onboard(words(4));
+      const stale = await plan();
+      const service = h.app.get(MaintenanceService);
+      const repository = h.app.get(MaintenanceRepository);
+      vi.spyOn(repository, 'expireIssuedSessions').mockRejectedValueOnce(new Error('down'));
+      await h.db.update(learningSessions).set({ status: 'expired' }).where(eq(learningSessions.id, stale.sessionId));
+
+      h.clock.advance(POLICY.session.ttlHours + POLICY.session.retentionHours);
+      expect(await service.cleanup()).toBe(0);
+      expect((await h.first(learningSessions, eq(learningSessions.id, stale.sessionId))).plan).toBeNull();
     });
   });
 

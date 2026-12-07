@@ -18,7 +18,8 @@ export class MaintenanceRepository {
 
   async purge(now: Date, cutoff: Date) {
     const expiredBeforeCutoff = and(eq(learningSessions.status, SESSION_STATUS.EXPIRED), lte(learningSessions.expiresAt, cutoff));
-    const purged = this.db.select({ id: learningSessions.id }).from(learningSessions).where(expiredBeforeCutoff);
+    // plan IS NOT NULL keeps both statements on the partial indexes of unpurged sessions; purged ones lost their receipts already.
+    const purged = this.db.select({ id: learningSessions.id }).from(learningSessions).where(and(isNotNull(learningSessions.plan), expiredBeforeCutoff));
     await this.db.transaction(async (tx) => {
       // Nothing references a receipt once its commit is written, consumed or not.
       await tx.delete(speechAssessmentReceipts).where(or(
