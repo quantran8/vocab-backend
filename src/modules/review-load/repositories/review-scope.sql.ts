@@ -55,20 +55,20 @@ export const tierRankSql = (tier: SQL) =>
  */
 export const expansionPoolSql = (userId: string, locale: SQL, expand: SQL) => sql`
   SELECT m_e.id AS meaning_id, kw.word_id, kw.settled, a_e.publication_id, m_e.cefr_level,
-    ${tierRankSql(sql`m_e.sense_tier`)} AS tier_rank, f.roadmap
+    ${tierRankSql(sql`m_e.sense_tier`)} AS tier_rank, rm.meaning_id IS NOT NULL AS roadmap
   FROM (${knownWordsSql(userId)}) kw
   JOIN word_types wt_e ON wt_e.word_id = kw.word_id
   JOIN meanings m_e ON m_e.type_id = wt_e.id AND (m_e.owner_user_id IS NULL OR m_e.owner_user_id = ${userId}::uuid)
   JOIN active_meaning_publications a_e ON a_e.meaning_id = m_e.id AND a_e.locale = ${locale} AND a_e.recalled_at IS NULL
-  CROSS JOIN LATERAL (SELECT
-    EXISTS (SELECT 1 FROM topic_meanings tm_r JOIN topics t_r ON t_r.id = tm_r.topic_id
-      WHERE tm_r.meaning_id = m_e.id AND t_r.owner_user_id = ${userId}::uuid) AS roadmap,
-    EXISTS (SELECT 1 FROM topic_meanings tm_a
-      JOIN user_active_topics uat_a ON uat_a.topic_id = tm_a.topic_id AND uat_a.user_id = ${userId}::uuid
-      JOIN topics t_a ON t_a.id = tm_a.topic_id AND t_a.status = ${CONTENT_STATUS.PUBLISHED}
-      WHERE tm_a.meaning_id = m_e.id) AS topical) f
+  -- Both sets are small: joined once instead of an EXISTS per known Word's Meaning (docs/scalability-review.md, item 4).
+  LEFT JOIN (SELECT DISTINCT tm_r.meaning_id FROM topic_meanings tm_r JOIN topics t_r ON t_r.id = tm_r.topic_id
+    WHERE t_r.owner_user_id = ${userId}::uuid) rm ON rm.meaning_id = m_e.id
+  LEFT JOIN (SELECT DISTINCT tm_a.meaning_id FROM topic_meanings tm_a
+    JOIN user_active_topics uat_a ON uat_a.topic_id = tm_a.topic_id AND uat_a.user_id = ${userId}::uuid
+    JOIN topics t_a ON t_a.id = tm_a.topic_id AND t_a.status = ${CONTENT_STATUS.PUBLISHED}) tp ON tp.meaning_id = m_e.id
   WHERE ${unlearnedSql(userId, sql`m_e.id`)}
-    AND (f.roadmap OR (${expand} AND m_e.owner_user_id IS NULL AND (m_e.sense_tier IS DISTINCT FROM ${SENSE_TIER.PERIPHERAL} OR f.topical)))`;
+    AND (rm.meaning_id IS NOT NULL OR (${expand} AND m_e.owner_user_id IS NULL
+      AND (m_e.sense_tier IS DISTINCT FROM ${SENSE_TIER.PERIPHERAL} OR tp.meaning_id IS NOT NULL)))`;
 
 /** Distinct unknown Words among the Meanings of `membership` (rows with a `meaning_id`). */
 const newWordsInSql = (userId: string, membership: SQL) => sql`(

@@ -20,8 +20,8 @@ Mức: **Cao** = cần sửa trước khi tăng tải; **Vừa** = sửa khi có
 |---|---|---|---|---|---|
 | 1 | `session-planner`: distractor | Cao | `distractorPool` sắp xếp ngẫu nhiên **mọi** publication curated của một locale và đọc `snapshot` từng dòng; chạy ở mọi session và placement | Chọn ngẫu nhiên trên bảng nhỏ trước, chỉ đọc `snapshot` cho các dòng được chọn | Xong |
 | 2 | `learning-history`, journey, year-review | Vừa | Tính lại toàn bộ lịch sử mỗi request. Đo (§3, JIT tắt): journey `period=all` 74 ms, year-review 48 ms với user 3 năm; `goalWeeksCte` đếm lại `sess` cho từng tuần (158 vòng, khoảng 12 ms) | Hạ từ Cao xuống Vừa sau khi đo. Cộng dồn theo ngày hoặc cache khi lịch sử dài hơn | Chưa làm |
-| 3 | `session-planner`: ôn tập | Vừa | Câu lấy từ đến hạn tính `power(...)`, `reviewableSql` và LATERAL tìm topic nguồn cho mọi dòng đến hạn rồi mới sort. Đo: LATERAL chạy 1.500 vòng (khoảng 22 ms); cả plan 73 ms với user nặng, 24 ms với user mới | Sort và `LIMIT` trước, chỉ tìm topic cho các dòng được chọn. Đã đo: câu này 40 → 10 ms. Plan vẫn khoảng 76 ms vì `dueTargets` chạy song song với `newTargets` (45 ms), nên `newTargets` là giới hạn tiếp theo | Xong |
-| 4 | `session-planner`: R/C/B, expansion | Vừa | `knownWordsSql`, `expansionPoolSql`, `backlogSql` gom toàn bộ progress của user mỗi lần lập plan. Đo: learn-home 88 ms với user nặng (14 ms user mới); `expansionPoolSql` bị tính **hai lần** (`remainingExpansionsSql` và `expansionsReadySql`), mỗi lần khoảng 20 ms | Tính pool một lần (`expansionCountsSql`) rồi đếm hai kiểu. Đã đo: learn-home 88 → 44 ms. Còn lại: `newTargets` của planner cũng quét pool, 45 ms | Xong một phần |
+| 3 | `session-planner`: ôn tập | Vừa | Câu lấy từ đến hạn tính `power(...)`, `reviewableSql` và LATERAL tìm topic nguồn cho mọi dòng đến hạn rồi mới sort. Đo: LATERAL chạy 1.500 vòng (khoảng 22 ms); cả plan 73 ms với user nặng, 24 ms với user mới | Sort và `LIMIT` trước, chỉ tìm topic cho các dòng được chọn. Đã đo: câu này 40 → 10 ms (chạy song song với `newTargets`, xem mục 4) | Xong |
+| 4 | `session-planner`: R/C/B, expansion | Vừa | `knownWordsSql`, `expansionPoolSql`, `backlogSql` gom toàn bộ progress của user mỗi lần lập plan. Đo: learn-home 88 ms với user nặng (14 ms user mới); `expansionPoolSql` bị tính **hai lần** (`remainingExpansionsSql` và `expansionsReadySql`), mỗi lần khoảng 20 ms | Tính pool một lần (`expansionCountsSql`) rồi đếm hai kiểu; trong `expansionPoolSql`, hai cờ `roadmap`/`topical` từ `EXISTS` theo từng dòng thành `LEFT JOIN` vào hai tập nhỏ tính một lần. Đã đo: learn-home 88 → 37 ms, `newTargets` 45 → 17 ms, plan 76 → 45 ms. Dữ liệu bench mỗi từ một Meaning nên pool rỗng; khi từ có nhiều Meaning, pool lớn hơn và cần đo lại | Xong |
 | 5 | `session-commit` | Thấp | Khóa theo từng user (`app_user FOR UPDATE`), có `statement_timeout`; user khác nhau không chặn nhau. Chi phí thật là câu đọc lớn trong transaction giữ connection | Theo dõi thời gian commit | Chấp nhận |
 | 6 | `user_meaning_progress` | Thấp | PK `(user_id, meaning_id)`, index theo user; mỗi user bị chặn bởi catalog | Không cần | Chấp nhận |
 | 7 | `learning_sessions` | Vừa | `plan`/`raw_events` đã được cron dọn, nhưng câu dọn **quét cả bảng mỗi giờ** vì không có index cho các dòng chưa dọn. `result`, `commit_response`, `scope_snapshot` giữ mãi | Partial index chỉ chứa các dòng còn `plan` (nhỏ, tự co lại sau khi dọn) | Xong |
@@ -46,9 +46,9 @@ Kết quả ngày 2026-12-07, median ms, máy dev:
 
 | Kịch bản | Nặng, JIT bật | Nặng, JIT tắt | Nặng, JIT tắt, sau mục 3–4 | User mới, JIT tắt |
 |---|---:|---:|---:|---:|
-| `POST /v1/sessions/plan` (daily) | 111 | 73 | 76 | 24 |
+| `POST /v1/sessions/plan` (daily) | 111 | 73 | 45 | 24 |
 | commit | 80 | 47 | 52 | 30 |
-| `GET /v1/me/learn-home` | 174 | 88 | 44 | 14 |
+| `GET /v1/me/learn-home` | 174 | 88 | 37 | 14 |
 | `GET /v1/me/learning-journey?period=all` | 1084 | 74 | 78 | 6 |
 | `GET /v1/me/learning-journey?period=month` | 999 | 28 | 30 | 6 |
 | `GET /v1/me/journey` | 10 | 9 | 8 | 4 |
