@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import {
-  CHALLENGE_ENDED_REASON, CHALLENGE_OUTCOME, ChallengeEndedReason, ChallengeOutcome, TILE_SIDE, TileSide,
+  BOARD_REFILL, BoardRefill, CHALLENGE_ENDED_REASON, CHALLENGE_OUTCOME, ChallengeEndedReason, ChallengeOutcome, TILE_SIDE, TileSide,
 } from '../../../common/constants/domain';
 
 export const MAX_STARS = 3;
@@ -33,6 +33,8 @@ export interface RunPlan {
   starCriteria: LevelRule['stars'];
   /** Frozen at issue; plans issued before it existed fall back to the policy. */
   score?: ScoreRule;
+  /** Frozen at issue; absent on older plans, which refill `together`. */
+  refill?: BoardRefill;
   /** Reveal queue, exactly goalMatches occurrences. */
   pairs: PlanPair[];
 }
@@ -82,9 +84,11 @@ export function buildQueue(input: { seed: string; level: LevelRule; rules: Engin
 }
 
 export function buildPlan(input: {
-  seed: string; explanationLocale: string; level: LevelRule; rules: EngineRules; queue: SlotContent[]; newId: () => string;
+  seed: string; explanationLocale: string; level: LevelRule; rules: EngineRules; queue: SlotContent[]; newId: () => string; refill?: BoardRefill;
 }): RunPlan {
   const { seed, level, rules, queue } = input;
+  // With fewer than 3 pairs a staggered board would often hold no matchable pair.
+  const refill = input.refill === BOARD_REFILL.STAGGERED && level.visiblePairs >= 3 ? BOARD_REFILL.STAGGERED : BOARD_REFILL.TOGETHER;
   return {
     boardSeed: seed,
     explanationLocale: input.explanationLocale,
@@ -93,6 +97,7 @@ export function buildPlan(input: {
     timeLimitMs: rules.timeLimitMs,
     starCriteria: level.stars,
     score: rules.score,
+    refill,
     pairs: queue.map((c) => ({
       pairId: input.newId(), wordTileId: input.newId(), meaningTileId: input.newId(), meaningId: c.meaningId, word: c.lemma, meaning: c.gloss,
     })),
@@ -108,55 +113,91 @@ export function columnOrder(seed: string, correctCount: number, side: TileSide, 
 }
 
 /**
- * Board state shared by client and server replay. After each correct match the next queued pair whose Meaning is
- * neither on the board nor matched in the last `minMatchesBetweenRepeats` matches is shown; if none qualifies and
- * the board is empty, the first queued pair is shown anyway.
+ * Board state shared by client and server replay (FRONTEND_FLOW 12.3). The word and meaning columns are kept apart:
+ * with `staggered` refill a pair's two tiles never come on in the same refill (except the first board and a board left
+ * empty), so the tiles that just appeared never pair with each other.
  */
 export class Board {
-  readonly active: PlanPair[] = [];
+  /** Pairs whose word tile is on the board, in the order they came on. */
+  readonly words: PlanPair[] = [];
+  /** Pairs whose meaning tile is on the board, in the order they came on. */
+  readonly meanings: PlanPair[] = [];
   private readonly pending: PlanPair[];
   private readonly matchedAt = new Map<string, number>();
   correctCount = 0;
 
   constructor(private readonly plan: RunPlan, private readonly minGap: number) {
     this.pending = [...plan.pairs];
-    this.fill();
+    this.fillTogether();
   }
 
   get done() { return this.correctCount === this.plan.goalMatches; }
 
+  /** Pairs with both tiles on the board: the only ones that can be matched. */
+  get matchable() { return this.words.filter((p) => this.meanings.includes(p)); }
+
   order() {
     const seed = this.plan.boardSeed;
     return {
-      words: columnOrder(seed, this.correctCount, TILE_SIDE.WORD, this.active.map((p) => p.wordTileId)),
-      meanings: columnOrder(seed, this.correctCount, TILE_SIDE.MEANING, this.active.map((p) => p.meaningTileId)),
+      words: columnOrder(seed, this.correctCount, TILE_SIDE.WORD, this.words.map((p) => p.wordTileId)),
+      meanings: columnOrder(seed, this.correctCount, TILE_SIDE.MEANING, this.meanings.map((p) => p.meaningTileId)),
     };
   }
 
   /** null when either tile is not on the board. */
   match(wordTileId: string, meaningTileId: string): boolean | null {
-    const word = this.active.find((p) => p.wordTileId === wordTileId);
-    const meaning = this.active.find((p) => p.meaningTileId === meaningTileId);
+    const word = this.words.find((p) => p.wordTileId === wordTileId);
+    const meaning = this.meanings.find((p) => p.meaningTileId === meaningTileId);
     if (!word || !meaning) return null;
     if (word !== meaning) return false;
-    this.active.splice(this.active.indexOf(word), 1);
+    this.words.splice(this.words.indexOf(word), 1);
+    this.meanings.splice(this.meanings.indexOf(word), 1);
     this.correctCount += 1;
     this.matchedAt.set(word.meaningId, this.correctCount);
-    this.fill();
+    if (this.plan.refill === BOARD_REFILL.STAGGERED) this.fillStaggered();
+    else this.fillTogether();
     return true;
   }
 
-  private fill() {
-    while (this.active.length < this.plan.visiblePairs && this.pending.length > 0) {
+  /** Both tiles of each new pair; if none qualifies and the board is empty, the first queued pair anyway. */
+  private fillTogether() {
+    while (this.words.length < this.plan.visiblePairs && this.pending.length > 0) {
       let index = this.pending.findIndex((p) => this.canShow(p));
-      if (index < 0 && this.active.length === 0) index = 0;
+      if (index < 0 && this.words.length === 0 && this.meanings.length === 0) index = 0;
       if (index < 0) return;
-      this.active.push(...this.pending.splice(index, 1));
+      const [pair] = this.pending.splice(index, 1);
+      this.words.push(pair);
+      this.meanings.push(pair);
     }
   }
 
+  private fillStaggered() {
+    const room = this.plan.visiblePairs;
+    // 1. A pair with one tile on the board gets the other one. Each column just freed a slot, so this always fits.
+    const wordOnly = this.words.filter((p) => !this.meanings.includes(p));
+    const meaningOnly = this.meanings.filter((p) => !this.words.includes(p));
+    this.meanings.push(...wordOnly);
+    this.words.push(...meaningOnly);
+    // An empty board starts over like the first one, or it would hold only unmatchable tiles.
+    if (this.words.length === 0) return this.fillTogether();
+    // 2. Each column with a free slot takes one tile of a different new pair: the word column first.
+    if (this.words.length < room) {
+      const pair = this.take();
+      if (pair) this.words.push(pair);
+    }
+    if (this.meanings.length < room) {
+      const pair = this.take();
+      if (pair) this.meanings.push(pair);
+    }
+  }
+
+  private take() {
+    const index = this.pending.findIndex((p) => this.canShow(p));
+    return index < 0 ? undefined : this.pending.splice(index, 1)[0];
+  }
+
   private canShow(pair: PlanPair) {
-    if (this.active.some((p) => p.meaningId === pair.meaningId)) return false;
+    if (this.words.some((p) => p.meaningId === pair.meaningId) || this.meanings.some((p) => p.meaningId === pair.meaningId)) return false;
     const last = this.matchedAt.get(pair.meaningId);
     return last === undefined || this.correctCount - last >= this.minGap;
   }

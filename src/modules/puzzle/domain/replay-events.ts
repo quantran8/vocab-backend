@@ -1,4 +1,4 @@
-import { PUZZLE_EVENT_TYPE, PUZZLE_KIND, PUZZLE_OUTCOME, PUZZLE_STAGE, PuzzleKind, PuzzleOutcome } from '../../../common/constants/domain';
+import { PUZZLE_EVENT_TYPE, PUZZLE_KIND, PUZZLE_OUTCOME, PUZZLE_STAGE, PuzzleKind, PuzzleOutcome, PuzzleStage } from '../../../common/constants/domain';
 import { AskedWord, PuzzlePlan } from './puzzle-plan';
 import { hitsMistake } from './spelling';
 
@@ -13,7 +13,8 @@ export type PuzzleEvent = { seq: number } & (
   | { type: typeof TYPE.WAGER_STRESS; syllableIndex: number }
 );
 
-export interface PuzzleResult { outcome: PuzzleOutcome; heartsLeft: number; pieces: number; asked: AskedWord[] }
+/** `lostStage`: where the hearts ran out, so a replay starts there. */
+export interface PuzzleResult { outcome: PuzzleOutcome; heartsLeft: number; pieces: number; asked: AskedWord[]; lostStage: PuzzleStage | null }
 export type PuzzleReplay = { ok: true; result: PuzzleResult } | { ok: false; reason: string };
 
 class InvalidEvents extends Error {}
@@ -46,10 +47,10 @@ function grade(plan: PuzzlePlan, events: readonly PuzzleEvent[]): PuzzleResult {
     asked.set(key, { wordId, kind, missed: !correct || (asked.get(key)?.missed ?? false), misspellingId });
     if (!correct && kind !== PUZZLE_KIND.WAGER) hearts -= 1;
   };
-  const finish = (outcome: PuzzleOutcome): PuzzleResult => {
+  const finish = (outcome: PuzzleOutcome, lostStage: PuzzleStage | null = null): PuzzleResult => {
     if (at < events.length) refuse(`seq ${events[at].seq} after the end`);
     const pieces = outcome === PUZZLE_OUTCOME.CLEARED ? plan.reward.pieces : outcome === PUZZLE_OUTCOME.WAGER_WON ? plan.reward.wagerPieces : 0;
-    return { outcome, heartsLeft: hearts, pieces, asked: [...asked.values()] };
+    return { outcome, heartsLeft: hearts, pieces, asked: [...asked.values()], lostStage };
   };
   const inRange = (seq: number, index: number, length: number) => { if (index >= length) refuse(`seq ${seq} index out of range`); };
   /** Whether the right letter got the right fix. A wrong letter ends the question before any fix is offered. */
@@ -93,9 +94,11 @@ function grade(plan: PuzzlePlan, events: readonly PuzzleEvent[]): PuzzleResult {
   };
   const play = { [PUZZLE_STAGE.MATCH]: playMatch, [PUZZLE_STAGE.STRESS]: playStress, [PUZZLE_STAGE.SPELLING]: playSpelling };
 
-  for (const stage of plan.order) {
+  const start = plan.startStage ? plan.order.indexOf(plan.startStage) : 0;
+  if (start < 0) refuse(`the plan starts at ${plan.startStage}, which it does not have`);
+  for (const stage of plan.order.slice(start)) {
     play[stage]();
-    if (hearts === 0) return finish(PUZZLE_OUTCOME.OUT_OF_HEARTS);
+    if (hearts === 0) return finish(PUZZLE_OUTCOME.OUT_OF_HEARTS, stage);
   }
 
   const { wager } = plan;
@@ -105,7 +108,7 @@ function grade(plan: PuzzlePlan, events: readonly PuzzleEvent[]): PuzzleResult {
     record(PUZZLE_KIND.WAGER, wager.wordId, won);
     return finish(won ? PUZZLE_OUTCOME.WAGER_WON : PUZZLE_OUTCOME.WAGER_LOST);
   };
-  // Any letter can be replaced, a right one too, or put back; nothing is judged until "the word is right".
+  // Any letter can be replaced or deleted, a right one too, and put back (a deleted one too); nothing is judged until "the word is right".
   const letters = [...wager.shown];
   for (;;) {
     const e = take(TYPE.WAGER_LETTER, TYPE.WAGER_WORD_DONE);
@@ -115,7 +118,6 @@ function grade(plan: PuzzlePlan, events: readonly PuzzleEvent[]): PuzzleResult {
     }
     inRange(e.seq, e.letterIndex, wager.shown.length);
     if (e.letterIndex < (wager.lockedLetters ?? 0)) refuse(`seq ${e.seq} changes the first syllable`);
-    if (letters[e.letterIndex] === '') refuse(`seq ${e.seq} taps a deleted letter`);
     if (e.fix === undefined || !/^[a-z]?$/.test(e.fix)) refuse(`seq ${e.seq} must replace the letter with a-z or ''`);
     letters[e.letterIndex] = e.fix!;
   }

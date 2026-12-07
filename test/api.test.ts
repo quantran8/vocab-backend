@@ -8,6 +8,7 @@ import {
 } from '../src/db/schema';
 import { AdminService } from '../src/modules/admin/services/admin.service';
 import { PublicationService } from '../src/modules/admin/services/publication.service';
+import { MaintenanceRepository } from '../src/modules/maintenance/repositories/maintenance.repository';
 import { MaintenanceService } from '../src/modules/maintenance/services/maintenance.service';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers, correctEvents, learnIds, tasksOf, wrongEvents } from './support/driver';
@@ -1167,6 +1168,19 @@ describe('Vocab Flow API', () => {
       expect(committed.result).toMatchObject({ tasks: expect.any(Array) });
       await commit(kept, answers(kept)).expect(200);
     });
+
+    it('runs the later cleanup steps when an earlier one fails', async () => {
+      await onboard(words(4));
+      const stale = await plan();
+      const service = h.app.get(MaintenanceService);
+      const repository = h.app.get(MaintenanceRepository);
+      vi.spyOn(repository, 'expireIssuedSessions').mockRejectedValueOnce(new Error('down'));
+      await h.db.update(learningSessions).set({ status: 'expired' }).where(eq(learningSessions.id, stale.sessionId));
+
+      h.clock.advance(POLICY.session.ttlHours + POLICY.session.retentionHours);
+      expect(await service.cleanup()).toBe(0);
+      expect((await h.first(learningSessions, eq(learningSessions.id, stale.sessionId))).plan).toBeNull();
+    });
   });
 
   describe('performance: query count does not grow with data (no N+1)', () => {
@@ -1183,6 +1197,7 @@ describe('Vocab Flow API', () => {
       const path = await h.countQueries(() => api('get', '/v1/me/journey').expect(200));
       const history = await h.countQueries(() => api('get', '/v1/me/learning-journey?period=all').expect(200));
       const historyWords = await h.countQueries(() => api('get', '/v1/me/learning-journey/words?period=all').expect(200));
+      const yearReview = await h.countQueries(() => api('get', '/v1/me/year-review?year=2026').expect(200));
       await api('put', '/v1/me/settings').send({ leaderboardVisible: true }).expect(200);
       const ranking = await h.countQueries(() => api('get', '/v1/me/ranking').expect(200));
       const tier = await h.countQueries(() => api('get', '/v1/me/tier').expect(200));
@@ -1204,7 +1219,7 @@ describe('Vocab Flow API', () => {
       const detail = await h.countQueries(() => api('get', `/v1/words/${wordId}`).expect(200));
       const stats = await h.countQueries(() => api('get', '/v1/me/words/stats').expect(200));
       return {
-        plan: planned.queries, commit: committed.queries, home: home.queries, words: list.queries, journey: path.queries, learningJourney: history.queries, learningJourneyWords: historyWords.queries,
+        plan: planned.queries, commit: committed.queries, home: home.queries, words: list.queries, journey: path.queries, learningJourney: history.queries, learningJourneyWords: historyWords.queries, yearReview: yearReview.queries,
         ranking: ranking.queries, tier: tier.queries, top: top.queries, around: around.queries, me: me.queries,
         reviewCommit: reviewed.queries, practiceCommit: practiced.queries,
         speakingPlan: spoken.queries, speakingCommit: speakingCommit.queries, wordDetail: detail.queries, wordStats: stats.queries,

@@ -7,14 +7,14 @@ const plan: PuzzlePlan = {
   rules: { hearts: 3, visiblePairs: 4, heardFirst: 4 }, reward: { pieces: 1, wagerPieces: 2 },
   order: ['spelling', 'stress', 'match'],
   match: [{ ...base('q1', 'price'), meaning: 'giá' }, { ...base('q2', 'nurse'), meaning: 'y tá' }, { ...base('q3', 'screen'), meaning: 'màn hình' }],
-  stress: [{ ...base('q4', 'expensive'), ipa: '/ɪkˈspensɪv/', syllables: ['ex', 'pen', 'sive'], stressedIndex: 1 }],
+  stress: [{ ...base('q4', 'expensive'), meaning: 'đắt', partOfSpeech: 'adjective', ipa: '/ɪkˈspensɪv/', syllables: ['ex', 'pen', 'sive'], stressedIndex: 1 }],
   spelling: [
-    { ...base('q5', 'salary'), meaning: 'lương', misspellingId: 'x1', shown: 'salery', wrongIndex: 3, fixes: ['i', 'a', 'o'], correctFix: 'a' },
-    { ...base('q6', 'profit'), meaning: 'lợi nhuận', misspellingId: 'x2', shown: 'proffit', wrongIndex: 3, fixes: ['v', 'b', ''], correctFix: '' },
+    { ...base('q5', 'salary'), meaning: 'lương', misspellingId: 'x1', shown: 'salery', wrongIndex: 3, fixes: ['i', 'a', 'o', 'u', ''], correctFix: 'a' },
+    { ...base('q6', 'profit'), meaning: 'lợi nhuận', misspellingId: 'x2', shown: 'proffit', wrongIndex: 3, fixes: ['v', 'b', 'w', 'h', ''], correctFix: '' },
   ],
   wager: {
-    ...base('q7', 'exercise'), ipa: '/ˈeksərsaɪz/', syllables: ['ex', 'er', 'cise'], stressedIndex: 0, shown: 'excersise', lockedLetters: 2,
-    errors: [{ wrongIndex: 2, fixes: ['s', 'k', ''], correctFix: '' }, { wrongIndex: 5, fixes: ['c', 'k', 'z'], correctFix: 'c' }],
+    ...base('q7', 'exercise'), context: { text: 'Swimming is good exercise.', start: 17, end: 25 }, ipa: '/ˈeksərsaɪz/', syllables: ['ex', 'er', 'cise'], stressedIndex: 0, shown: 'excersise', lockedLetters: 2,
+    errors: [{ wrongIndex: 2, fixes: ['s', 'k', 'q', 'x', ''], correctFix: '' }, { wrongIndex: 5, fixes: ['c', 'k', 'z', 'q', ''], correctFix: 'c' }],
   },
   notice: { repeatsWords: false, isShort: true },
 };
@@ -34,12 +34,15 @@ const FIXED = [...ACCEPTED, letter(5, 'c'), letter(2, '')];
 
 const cases: Record<string, Draft[]> = {
   'clears and stops': [...CLEARED, { type: 'wager', accepted: false }],
+  'clears after deleting a letter that needed replacing': [spell('q5', 3, ''), ...CLEARED.slice(1), { type: 'wager', accepted: false }],
   'clears with two mistakes': [spell('q5', 0), spell('q6', 4, ''), stress(1), match('q1', 'q2'), match('q1'), match('q2'), match('q3'), { type: 'wager', accepted: false }],
   'runs out of hearts in stress': [spell('q5', 3, 'i'), spell('q6', 0), stress(2)],
   'runs out of hearts on the board': [...SPELLED, stress(1), match('q1', 'q2'), match('q2', 'q1'), match('q1', 'q3')],
   'wins the wager, fixes in any order': [...FIXED, done, { type: 'wager_stress', syllableIndex: 0 }],
   'wins after changing a correct letter and putting it back': [...ACCEPTED, letter(3, 'a'), letter(5, 'k'), letter(3, 'e'), letter(5, 'c'), letter(2, ''), done, { type: 'wager_stress', syllableIndex: 0 }],
+  'wins after deleting a correct letter and putting it back': [...ACCEPTED, letter(3, ''), letter(5, 'c'), letter(3, 'e'), letter(2, ''), done, { type: 'wager_stress', syllableIndex: 0 }],
   'loses the wager on a changed correct letter': [...FIXED, letter(3, 'a'), done],
+  'loses the wager on a deleted correct letter': [...FIXED, letter(3, ''), done],
   'loses the wager on a wrong fix': [...ACCEPTED, letter(2, 's'), letter(5, 'c'), done],
   'loses the wager by stopping early': [...ACCEPTED, letter(2, ''), done],
   'loses the wager without touching a letter': [...ACCEPTED, done],
@@ -57,7 +60,6 @@ const cases: Record<string, Draft[]> = {
   'refuses a wager letter without a replacement': [...ACCEPTED, letter(3)],
   'refuses a replacement that is not a letter': [...ACCEPTED, letter(3, 'E')],
   'refuses a change in the first syllable': [...ACCEPTED, letter(1, 'a'), letter(1, 'x')],
-  'refuses tapping a deleted letter': [...ACCEPTED, letter(2, ''), letter(2, 'c')],
   'refuses the stress before the word is done': [...FIXED, { type: 'wager_stress', syllableIndex: 0 }],
 };
 const run = (name: string) => {
@@ -65,15 +67,30 @@ const run = (name: string) => {
   return replay.ok ? replay.result : null;
 };
 
+/** A replay after running out of hearts in stress: spelling stays cleared, no wager. */
+const replayPlan: PuzzlePlan = { ...plan, wager: null, reward: { pieces: 1, wagerPieces: 0 }, startStage: 'stress' };
+const replayCases: Record<string, Draft[]> = {
+  'replay clears from the lost stage': [stress(1), match('q2'), match('q1'), match('q3')],
+  'replay runs out of hearts again on the board': [stress(0), match('q1', 'q2'), match('q2', 'q1')],
+  'replay refuses the stages already cleared': [...SPELLED, stress(1), match('q2'), match('q1'), match('q3')],
+};
+const runReplay = (name: string) => {
+  const replay = replayEvents(replayPlan, seq(replayCases[name]));
+  return replay.ok ? replay.result : null;
+};
+
 describe('replayEvents', () => {
   it.each([
     ['clears and stops', 'cleared', 3, 1],
+    ['clears after deleting a letter that needed replacing', 'cleared', 2, 1],
     ['clears with two mistakes', 'cleared', 1, 1],
     ['runs out of hearts in stress', 'out_of_hearts', 0, 0],
     ['runs out of hearts on the board', 'out_of_hearts', 0, 0],
     ['wins the wager, fixes in any order', 'wager_won', 3, 2],
     ['wins after changing a correct letter and putting it back', 'wager_won', 3, 2],
+    ['wins after deleting a correct letter and putting it back', 'wager_won', 3, 2],
     ['loses the wager on a changed correct letter', 'wager_lost', 3, 0],
+    ['loses the wager on a deleted correct letter', 'wager_lost', 3, 0],
     ['loses the wager on a wrong fix', 'wager_lost', 3, 0],
     ['loses the wager by stopping early', 'wager_lost', 3, 0],
     ['loses the wager without touching a letter', 'wager_lost', 3, 0],
@@ -95,6 +112,19 @@ describe('replayEvents', () => {
     expect(replayEvents(practice, seq(CLEARED))).toMatchObject({ ok: true, result: { outcome: 'cleared', pieces: 0 } });
   });
 
+  it('names the stage the hearts ran out in', () => {
+    expect(run('runs out of hearts in stress')!.lostStage).toBe('stress');
+    expect(run('runs out of hearts on the board')!.lostStage).toBe('match');
+    expect(run('clears and stops')!.lostStage).toBeNull();
+  });
+
+  it('starts a replay at the lost stage with full hearts', () => {
+    expect(runReplay('replay clears from the lost stage')).toMatchObject({ outcome: 'cleared', heartsLeft: 3, pieces: 1, lostStage: null });
+    expect(runReplay('replay runs out of hearts again on the board')).toMatchObject({ outcome: 'out_of_hearts', pieces: 0, lostStage: 'match' });
+    expect(runReplay('replay refuses the stages already cleared')).toBeNull();
+    expect(replayEvents({ ...replayPlan, order: ['spelling', 'match'] }, seq([match('q1')])).ok).toBe(false);
+  });
+
   it('records only answered words, a wrong pair against its English card', () => {
     const asked = run('runs out of hearts on the board')!.asked;
     expect(asked.map((a) => [a.kind, a.wordId, a.missed])).toEqual([
@@ -108,12 +138,14 @@ describe('replayEvents', () => {
 
   // iOS and Android grade the same file. Regenerate with `pnpm test:unit -u` whenever the rules change, then copy it to the apps.
   it('matches the fixture shared with the apps', async () => {
+    const view = (all: Record<string, Draft[]>, grade: (name: string) => ReturnType<typeof run>) => Object.entries(all).map(([name, events]) => {
+      const result = grade(name);
+      return { name, events: seq(events), result: result && { outcome: result.outcome, heartsLeft: result.heartsLeft, pieces: result.pieces } };
+    });
     const fixture = {
       plan: planView(plan),
-      cases: Object.entries(cases).map(([name, events]) => {
-        const result = run(name);
-        return { name, events: seq(events), result: result && { outcome: result.outcome, heartsLeft: result.heartsLeft, pieces: result.pieces } };
-      }),
+      cases: view(cases, run),
+      replay: { plan: planView(replayPlan), cases: view(replayCases, runReplay) },
     };
     await expect(`${JSON.stringify(fixture, null, 1)}\n`).toMatchFileSnapshot('../../../../test/fixtures/puzzle-replay.json');
   });

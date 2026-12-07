@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { Clock } from '../../../common/clock';
 import {
-  CHALLENGE_LEVEL_STATE, CHALLENGE_NEXT_ACTION, CHALLENGE_OUTCOME, CHALLENGE_ROLE, CHALLENGE_RUN_STATUS, CHALLENGE_UNLOCK, GAME_MODE,
+  BOARD_REFILL, BoardRefill, CHALLENGE_LEVEL_STATE, CHALLENGE_NEXT_ACTION, CHALLENGE_OUTCOME, CHALLENGE_ROLE, CHALLENGE_RUN_STATUS, CHALLENGE_UNLOCK, GAME_MODE,
 } from '../../../common/constants/domain';
 import { addMinutes } from '../../../common/constants/time';
 import { ApiError } from '../../../common/http/api-error';
@@ -38,6 +38,7 @@ const runView = (runId: string, run: { status: string; chapterNo: number; levelN
   starCriteria: plan.starCriteria,
   minMatchesBetweenRepeats: challenge.minMatchesBetweenRepeats,
   score: plan.score ?? challenge.score,
+  refill: plan.refill ?? BOARD_REFILL.TOGETHER,
   boardSeed: plan.boardSeed,
   pairs: plan.pairs.map(({ meaningId: _meaningId, ...pair }) => pair),
   expiresAt: run.expiresAt.toISOString(),
@@ -47,7 +48,7 @@ const runView = (runId: string, run: { status: string; chapterNo: number; levelN
 export class ChallengeRunService {
   constructor(private readonly repository: ChallengeRepository, private readonly clock: Clock) {}
 
-  issue(userId: string, chapterNo: number, levelNo: number) {
+  issue(userId: string, chapterNo: number, levelNo: number, boardRefills: readonly BoardRefill[] = []) {
     const level = LEVELS[levelNo - 1];
     if (!level) throw new ApiError('CHALLENGE_LEVEL_LOCKED', 'No such level');
     return this.repository.transaction(async (tx) => {
@@ -66,7 +67,8 @@ export class ChallengeRunService {
       const seed = randomBytes(16).toString('hex');
       const queue = buildQueue({ seed, level, rules: challenge, core, review });
       if (!queue) throw new ApiError('CHALLENGE_CONTENT_UNAVAILABLE', 'The chapter cannot fill this level');
-      const plan = buildPlan({ seed, explanationLocale: chapter.explanationLocale, level, rules: challenge, queue, newId });
+      const refill = boardRefills.includes(challenge.refill) ? challenge.refill : BOARD_REFILL.TOGETHER;
+      const plan = buildPlan({ seed, explanationLocale: chapter.explanationLocale, level, rules: challenge, queue, newId, refill });
 
       const runId = newId();
       const expiresAt = addMinutes(now, challenge.issuedRunTtlMinutes);

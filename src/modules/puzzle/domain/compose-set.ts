@@ -2,17 +2,23 @@ import { CEFR_LEVELS, CefrLevel, PUZZLE_KIND, PUZZLE_STAGE, PuzzleKind, PuzzleSt
 import { normalizeKey } from '../../challenge/domain/chapter-content';
 import { hashHex, seededOrder } from '../../challenge/domain/match-madness';
 import { PairPicker } from './pairing';
-import { PuzzlePlan, PuzzleSet } from './puzzle-plan';
+import { PuzzlePlan, PuzzleSet, WagerContext } from './puzzle-plan';
 import { applyFixes, combinableGroups, combineMisspellings, isVowelSwap, Misspelling } from './spelling';
 
 /** stressedIndex: stressed syllable of the word's syllables as this meaning's IPA says it; null for one syllable or no data. */
-export interface PoolMeaning { meaningId: string; gloss: string; cefr: string; ipa: string; audioUrl: string | null; stressedIndex: number | null }
+export interface PoolMeaning {
+  meaningId: string; gloss: string; partOfSpeech: string; cefr: string; ipa: string; audioUrl: string | null; stressedIndex: number | null;
+  /** First published example; null when the Meaning has none. */
+  example: WagerContext | null;
+}
 /** One learned Word with its learned Meanings and what this game asked about it before. */
 export interface PoolWord {
   wordId: string;
   lemma: string;
   learnedAt: string;
   syllables: string[] | null;
+  /** The word's meanings (all of them, not only the learned ones) stress different syllables: record, impact. */
+  stressVaries: boolean;
   misspellings: Misspelling[];
   meanings: PoolMeaning[];
   history: Partial<Record<PuzzleKind, { turn: number; missed: boolean; misspellingId: string | null }>>;
@@ -23,9 +29,13 @@ export interface SetRules {
   wager: { minSyllables: number; minLetters: number; errorWeights: Readonly<Record<number, number>> };
 }
 
-/** stressMeaning: the meaning a stress question about this word uses; its stressedIndex is copied up for the stage rules. */
+/**
+ * stressMeaning: the meaning a stress question about this word uses; its stressedIndex is copied up for the stage rules.
+ * wagerMeaning: the same for the wager, which also needs an example to hint at the meaning when the stress varies.
+ */
 type Ranked = PoolWord & {
-  key: string; recent: boolean; everMissed: boolean; learnedMs: number; hash: string; stressMeaning: PoolMeaning | null; stressedIndex: number | null;
+  key: string; recent: boolean; everMissed: boolean; learnedMs: number; hash: string;
+  stressMeaning: PoolMeaning | null; stressedIndex: number | null; wagerMeaning: PoolMeaning | null;
 };
 type Meaning = PoolMeaning & { key: string; glossKey: string; word: Ranked };
 interface SpellingPick { word: Ranked; misspelling: Misspelling }
@@ -49,17 +59,36 @@ const STAGE_ORDERS: PuzzleStage[][] = [
 const REPEATING_ORDER: PuzzleStage[] = [PUZZLE_STAGE.SPELLING, PUZZLE_STAGE.STRESS, PUZZLE_STAGE.MATCH];
 
 const seededPick = <T>(seed: string, label: string, items: readonly T[], key: (item: T) => string) => seededOrder(seed, label, items, key)[0];
-/** Deleting a letter is always the last choice. */
-const deleteLast = (fixes: string[]) => [...fixes.filter((f) => f !== ''), ...fixes.filter((f) => f === '')];
+const LOOKALIKES = ['aeiouy', 'ckqsxz', 'bpdt', 'mn', 'fvwh', 'gjk', 'lr'];
+
+/**
+ * Every question offers four letters, then delete (''), whatever its error. If only an extra letter offered delete, seeing it
+ * would give the answer away; and delete is rarely right, so the letters alone must keep a guess at one in four. The data has
+ * the fix and two decoys (an extra letter: two decoys), so the rest are letters that look or sound like the wrong one. They are
+ * never right: the fix is the only letter that spells the word at that place, and an extra letter leaves the word a letter too
+ * long whatever replaces it.
+ */
+export function fixLetters(m: Misspelling): string[] {
+  const wrong = m.shown[m.wrongIndex];
+  const letters = [...new Set([m.correctFix, ...m.decoys].filter((f) => f !== '' && f !== wrong))];
+  const group = LOOKALIKES.find((g) => g.includes(wrong)) ?? '';
+  for (const f of [...group, ...'eaiostnrl']) {
+    if (letters.length >= 4) break;
+    if (f !== wrong && !letters.includes(f)) letters.push(f);
+  }
+  return letters.slice(0, 4);
+}
 
 function rankPool(pool: PoolWord[], seed: string, turnNumber: number): Ranked[] {
   return pool.map((w) => {
     const asked = Object.values(w.history);
     // Nouns and verbs may stress differently (impact): the question asks how one meaning is said.
-    const stressMeaning = seededPick(seed, `stress|${w.wordId}`, w.meanings.filter((m) => m.stressedIndex !== null), (m) => m.meaningId) ?? null;
+    const stressable = w.meanings.filter((m) => m.stressedIndex !== null);
+    const stressMeaning = seededPick(seed, `stress|${w.wordId}`, stressable, (m) => m.meaningId) ?? null;
     return {
       ...w,
       stressMeaning,
+      wagerMeaning: seededPick(seed, `wager|${w.wordId}`, w.stressVaries ? stressable.filter((m) => m.example !== null) : stressable, (m) => m.meaningId) ?? null,
       stressedIndex: stressMeaning?.stressedIndex ?? null,
       key: normalizeKey(w.lemma),
       misspellings: w.misspellings.filter((m) => applyFixes(m.shown, [m]) === w.lemma),
@@ -161,7 +190,7 @@ export function composeSet(
 
   const maxErrors = Math.max(...Object.keys(rules.wager.errorWeights).map(Number));
   const wagerWords = input.offerWager
-    ? words.filter((w) => isStressable(w) && w.syllables!.length >= rules.wager.minSyllables && w.lemma.length >= rules.wager.minLetters
+    ? words.filter((w) => isStressable(w) && w.wagerMeaning !== null && w.syllables!.length >= rules.wager.minSyllables && w.lemma.length >= rules.wager.minLetters
       && !used.has(w.key) && (input.lastWagerLemma === null || tail(w.lemma) !== tail(input.lastWagerLemma))
       && combinableGroups(w.lemma, wagerMisspellings(w), 2).has(2))
     : [];
@@ -209,7 +238,7 @@ export function composeSet(
     return items.toSorted((a, b) => level(a) - level(b) || a.word.lemma.length - b.word.lemma.length);
   };
   const withMeaning = <T extends { word: Ranked }>(item: T) => ({ ...item, meaning: meaningsOf(item.word)[0] ?? item.word.meanings[0] });
-  const orderFixes = (m: Misspelling) => deleteLast(seededOrder(seed, `fixes|${m.id}`, [m.correctFix, ...m.decoys], (f) => f));
+  const orderFixes = (m: Misspelling) => [...seededOrder(seed, `fixes|${m.id}`, fixLetters(m), (f) => f), ''];
   const stressPart = (word: Ranked, meaning: PoolMeaning) => ({ ipa: meaning.ipa, syllables: word.syllables!, stressedIndex: meaning.stressedIndex! });
 
   const wagerQuestion = (word: Ranked) => {
@@ -217,9 +246,9 @@ export function composeSet(
     const size = Math.min(rollErrorCount(seed, rules.wager.errorWeights), Math.max(...groups.keys()));
     const group = seededPick(seed, 'wager', groups.get(size)!, (g) => g.map((m) => m.id).join());
     const { shown, errors } = combineMisspellings(word.lemma, group)!;
-    const meaning = word.stressMeaning!;
+    const meaning = word.wagerMeaning!;
     return {
-      ...base(word, meaning), ...stressPart(word, meaning), shown, lockedLetters: word.syllables![0].length,
+      ...base(word, meaning), ...stressPart(word, meaning), context: word.stressVaries ? meaning.example! : null, shown, lockedLetters: word.syllables![0].length,
       errors: errors.map((e) => ({ wrongIndex: e.wrongIndex, fixes: orderFixes(e.source), correctFix: e.correctFix })),
     };
   };
@@ -227,7 +256,11 @@ export function composeSet(
   return {
     order: order.filter((stage) => counts[stage] > 0),
     match: easiestFirst(match.map((m) => ({ word: m.word, meaning: m }))).map(({ word, meaning }) => ({ ...base(word, meaning), meaning: meaning.gloss })),
-    stress: easiestFirst(stress.map((word) => ({ word, meaning: word.stressMeaning! }))).map(({ word, meaning }) => ({ ...base(word, meaning), ...stressPart(word, meaning) })),
+    stress: easiestFirst(stress.map((word) => ({ word, meaning: word.stressMeaning! }))).map(({ word, meaning }) => ({
+      // Which meaning is asked matters only when the meanings stress differently.
+      ...base(word, meaning), meaning: word.stressVaries ? meaning.gloss : null, partOfSpeech: word.stressVaries ? meaning.partOfSpeech : null,
+      ...stressPart(word, meaning),
+    })),
     spelling: easiestFirst(spelling.map(withMeaning)).map(({ word, meaning, misspelling: m }) => ({
       ...base(word, meaning), meaning: meaning.gloss, misspellingId: m.id, shown: m.shown, wrongIndex: m.wrongIndex, fixes: orderFixes(m), correctFix: m.correctFix,
     })),

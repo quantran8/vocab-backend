@@ -50,6 +50,15 @@ CREATE TABLE user_settings (
     CHECK ((new_word_override_until IS NOT NULL) = (new_word_override_mode IS NOT DISTINCT FROM 'until_date'))
 );
 
+-- Each change of weekly_session_goal, written by a trigger on user_settings.
+CREATE TABLE weekly_goal_changes (
+    user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+    changed_at TIMESTAMPTZ NOT NULL,
+    from_goal SMALLINT NOT NULL,
+    to_goal SMALLINT NOT NULL,
+    PRIMARY KEY (user_id, changed_at)
+);
+
 CREATE TABLE collections (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     slug TEXT NOT NULL UNIQUE,
@@ -348,6 +357,8 @@ CREATE TABLE learning_sessions (
 CREATE INDEX idx_sessions_user_issued ON learning_sessions(user_id, issued_at DESC);
 CREATE INDEX idx_sessions_expiry ON learning_sessions(expires_at) WHERE status = 'issued';
 CREATE INDEX idx_sessions_user_committed ON learning_sessions(user_id, committed_at) WHERE status = 'committed';
+CREATE INDEX idx_sessions_unpurged_committed ON learning_sessions(committed_at) WHERE plan IS NOT NULL AND status = 'committed';
+CREATE INDEX idx_sessions_unpurged_expired ON learning_sessions(expires_at) WHERE plan IS NOT NULL AND status = 'expired';
 
 -- Azure result receipt is temporary technical staging, not learned progress.
 CREATE TABLE speech_assessment_receipts (
@@ -376,6 +387,15 @@ CREATE TABLE speech_usage (
     used_at TIMESTAMPTZ NOT NULL
 );
 CREATE INDEX idx_speech_usage_user ON speech_usage (user_id, used_at);
+CREATE TABLE job_failures (
+    kind VARCHAR(24) NOT NULL CHECK (kind IN ('translation', 'audio')),
+    job_key TEXT NOT NULL,
+    attempts INTEGER NOT NULL CHECK (attempts > 0),
+    next_attempt_at TIMESTAMPTZ NOT NULL,
+    last_error TEXT NOT NULL,
+    failed_at TIMESTAMPTZ NOT NULL,
+    PRIMARY KEY (kind, job_key)
+);
 
 -- E. Committed practice and normalized evidence. No records before Finish commit.
 CREATE TABLE user_meaning_progress (

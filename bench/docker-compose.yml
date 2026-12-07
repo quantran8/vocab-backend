@@ -1,0 +1,16 @@
+# Local Postgres for `pnpm bench` only; never point the benchmark at Supabase.
+name: vocab-bench
+services:
+  postgres:
+    image: postgres:17
+    container_name: vocab-bench-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: vocab_bench
+    ports:
+      - "54330:5432"
+    volumes:
+      - vocab-bench-pgdata:/var/lib/postgresql/data
+volumes:
+  vocab-bench-pgdata:

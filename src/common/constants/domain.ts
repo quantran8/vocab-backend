@@ -245,6 +245,9 @@ export const HISTORY_BUCKET = { DAY: 'day', MONTH: 'month', QUARTER: 'quarter', 
 export type HistoryBucket = (typeof HISTORY_BUCKET)[keyof typeof HISTORY_BUCKET];
 /** `topicId` filter of the journey's word list for words learned outside any Topic. */
 export const JOURNEY_TOPIC_FILTER = { NONE: 'none' } as const;
+/** Year review study-hours buckets; their start hours are POLICY.yearReview.dayPartStartHours. */
+export const DAY_PART = { MORNING: 'morning', AFTERNOON: 'afternoon', EVENING: 'evening', NIGHT: 'night' } as const;
+export type DayPart = (typeof DAY_PART)[keyof typeof DAY_PART];
 
 export const CONTENT_REPORT_SOURCE = { LEARN_CARD: 'learn_card', PRACTICE_TASK: 'practice_task', WORD_DETAIL: 'word_detail' } as const;
 export type ContentReportSource = (typeof CONTENT_REPORT_SOURCE)[keyof typeof CONTENT_REPORT_SOURCE];
@@ -290,6 +293,9 @@ export const CHALLENGE_NEXT_ACTION = { PLAY_NEXT_LEVEL: 'play_next_level', OPEN_
 export type ChallengeNextAction = (typeof CHALLENGE_NEXT_ACTION)[keyof typeof CHALLENGE_NEXT_ACTION];
 export const TILE_SIDE = { WORD: 'word', MEANING: 'meaning' } as const;
 export type TileSide = (typeof TILE_SIDE)[keyof typeof TILE_SIDE];
+/** How Match Madness refills the board; frozen in each plan (FRONTEND_FLOW 12.3). */
+export const BOARD_REFILL = { TOGETHER: 'together', STAGGERED: 'staggered' } as const;
+export type BoardRefill = (typeof BOARD_REFILL)[keyof typeof BOARD_REFILL];
 
 export const PUZZLE_STAGE = { MATCH: 'match', STRESS: 'stress', SPELLING: 'spelling' } as const;
 export type PuzzleStage = (typeof PUZZLE_STAGE)[keyof typeof PUZZLE_STAGE];
@@ -465,3 +471,7 @@ export type SpeechTier = (typeof SPEECH_TIER)[keyof typeof SPEECH_TIER];
 
 export const PLAN_TIER = { FREE: 'free', PREMIUM: 'premium' } as const;
 export type PlanTier = (typeof PLAN_TIER)[keyof typeof PLAN_TIER];
+
+/** Background jobs whose failures are kept in job_failures. */
+export const JOB_KIND = { TRANSLATION: 'translation', AUDIO: 'audio' } as const;
+export type JobKind = (typeof JOB_KIND)[keyof typeof JOB_KIND];

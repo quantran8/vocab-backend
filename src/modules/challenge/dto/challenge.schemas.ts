@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CHALLENGE_ENDED_REASON, CHALLENGE_EVENT_TYPE } from '../../../common/constants/domain';
+import { BOARD_REFILL, CHALLENGE_ENDED_REASON, CHALLENGE_EVENT_TYPE } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 
 const { challenge } = POLICY;
@@ -17,6 +17,12 @@ export const commitRunSchema = z.object({
   endedElapsedMs: elapsed,
 }).strict();
 export type CommitRunBody = z.infer<typeof commitRunSchema>;
+
+/** `boardRefills`: the refill rules the client can replay; without the policy's, the plan refills `together`. */
+export const issueRunSchema = z.object({
+  boardRefills: z.array(z.enum(Object.values(BOARD_REFILL))).max(Object.values(BOARD_REFILL).length).optional(),
+}).strict().optional();
+export type IssueRunBody = z.infer<typeof issueRunSchema>;
 
 export const levelParamsSchema = z.object({
   chapterNo: z.coerce.number().int().min(1),

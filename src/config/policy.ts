@@ -1,4 +1,4 @@
-import { EVIDENCE_CLASS, PRONUNCIATION_BAND, TEMPLATE, TIER_KEY } from '../common/constants/domain';
+import { BOARD_REFILL, DAY_PART, DayPart, EVIDENCE_CLASS, PRONUNCIATION_BAND, TEMPLATE, TIER_KEY } from '../common/constants/domain';
 import { HOURS_PER_DAY } from '../common/constants/time';
 
 // Every [TRIAL] value from the spec; tune here, not at call sites.
@@ -119,6 +119,18 @@ export const POLICY = {
   contentReport: { perDay: 20, noteMaxChars: 500, excerptMaxChars: 256 },
   // dailyChainMinutes: how soon after an all-review Daily's commit the app's follow-up new-words Daily is planned.
   learningHistory: { monthlyBucketsUpToMonths: 24, quarterlyBucketsUpToMonths: 120, dailyChainMinutes: 10 },
+  // Year review, docs/FRONTEND_FLOW.md §20. Open from seasonOpensMonth of the year to seasonClosesMonth of the next (local).
+  yearReview: {
+    seasonOpensMonth: 12,
+    seasonClosesMonth: 1,
+    comebackMinForgets: 2,
+    studyHoursMinSessions: 5,
+    topTopics: 6,
+    dayPartStartHours: { [DAY_PART.MORNING]: 5, [DAY_PART.AFTERNOON]: 12, [DAY_PART.EVENING]: 18, [DAY_PART.NIGHT]: 23 } as Record<DayPart, number>,
+    // Edition (yearly look) per year; a year not listed uses its own number.
+    editions: {} as Record<number, string>,
+    cacheMaxEntries: 10_000,
+  },
   // Word depth [TRIAL], docs/word-and-meaning.md. A Word is settled when every learned Meaning has stability ≥ senseUnlockStabilityDays,
   // mastered when every counted Meaning has stability ≥ masteryStabilityDays.
   wordProgress: { senseUnlockStabilityDays: 7, masteryStabilityDays: 21, maxExpansionsPerSession: 3 },
@@ -141,7 +153,9 @@ export const POLICY = {
   journey: { defaultHistorySegments: 2, maxHistorySegments: 10, defaultFutureSegments: 1, maxFutureSegments: 3 },
   // Match Madness [TRIAL]: recognition practice only, never SRS or speaking progress. Bump `version` when any value changes.
   challenge: {
-    version: 'match-madness-trial-v1',
+    version: 'match-madness-trial-v2',
+    // Issued only to clients that list it in `boardRefills`; the rest get `together`. Needs visiblePairs >= 3.
+    refill: BOARD_REFILL.STAGGERED,
     chapterNewMeaningCount: 12,
     chapterReviewMeaningCount: 3,
     // Bounds one candidate read; dedup by word and gloss only drops a few rows.
@@ -168,7 +182,7 @@ export const POLICY = {
   },
   // Puzzle challenge [TRIAL], docs/daily-challenge.md. hearts and reward are frozen into each plan. Bump `version` when any value changes.
   puzzle: {
-    version: 'puzzle-trial-v2',
+    version: 'puzzle-trial-v3',
     minWords: 6,
     questions: { match: 6, stress: 4, spelling: 3, maxVowelSwaps: 2 },
     hearts: 3,
@@ -177,7 +191,7 @@ export const POLICY = {
     heardFirst: 4,
     reward: { pieces: 1, wagerPieces: 2 },
     // errorWeights: how often a wager word carries 1, 2 or 3 wrong letters.
-    wager: { minSyllables: 3, minLetters: 8, errorWeights: { 1: 45, 2: 45, 3: 10 } },
+    wager: { minSyllables: 2, minLetters: 6, errorWeights: { 1: 25, 2: 50, 3: 25 } },
     traySize: 3,
     maxEvents: 60,
     // Square pictures, sharp enough to save and share.
@@ -234,5 +248,5 @@ export const POLICY = {
   },
   // Admin bulk TTS: ElevenLabs allows 2 requests at once on the free plan (more on paid ones).
   audio: { maxBatchSize: 50, defaultBatchSize: 20, ttsConcurrency: 2, maxRefreshBatch: 200, maxUploadBytes: 5 * 1024 * 1024 },
-  customWords: { maxRoadmapWords: 500, dailyLookups: 30, maxTextLength: 64, maxContextLength: 200, maxMeaningsPerWord: 8, maxSensesPerDraft: 3, translationRetry: { baseMs: 5 * 60_000, maxMs: 24 * 3_600_000 } },
+  customWords: { maxRoadmapWords: 500, dailyLookups: 30, maxTextLength: 64, maxContextLength: 200, maxMeaningsPerWord: 8, maxSensesPerDraft: 3, jobRetry: { baseMs: 5 * 60_000, maxMs: 24 * 3_600_000, maxAttempts: 10, maxErrorLength: 500 } },
 } as const;

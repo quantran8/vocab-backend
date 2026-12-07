@@ -1,12 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { sql, SQL } from 'drizzle-orm';
-import {
-  HISTORY_BUCKET, HISTORY_PERIOD, HistoryBucket, HistoryPeriod, JOURNEY_TOPIC_FILTER, SENSE_TIER, SESSION_MODE, SESSION_STATUS,
-} from '../../../common/constants/domain';
+import { sql } from 'drizzle-orm';
+import { HISTORY_BUCKET, HISTORY_PERIOD, HistoryBucket, HistoryPeriod, JOURNEY_TOPIC_FILTER } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 import { DB, Db } from '../../../db/db';
 import { topicMeaningsSql } from '../../catalog/repositories/topic-meanings.sql';
-import { studyDay, studySessionsFrom } from './study-sessions.sql';
+import {
+  goalWeeksCte, historyBaseCtes, iso, reviewsCte, topicDoneCte, tripDaysCte, wordMasteryCte,
+} from './history.sql';
 
 export type HistoryDayRow = { date: string; sessions: number; newWords: number; newMeanings: number };
 export type HistoryPointRow = { date: string; cumulativeWords: number };
@@ -33,32 +33,11 @@ export type JourneyWordRow = {
 /** Home names this many of the week's newest words; each topic row names as many of its own. */
 const RECENT_WORDS = 3;
 
-const { monthlyBucketsUpToMonths, quarterlyBucketsUpToMonths, dailyChainMinutes } = POLICY.learningHistory;
-const { masteryStabilityDays } = POLICY.wordProgress;
-const iso = (column: ReturnType<typeof sql>) => sql`to_char(${column}, 'YYYY-MM-DD')`;
+const { monthlyBucketsUpToMonths, quarterlyBucketsUpToMonths } = POLICY.learningHistory;
 
-/**
- * The learner's zone and goal (`cfg`), each learned Meaning (`learned`), each Word's first learning (`firsts`),
- * committed sessions (`sess`) and the period's local-day bounds (`span`). Shared so every journey figure counts the same way.
- */
+/** `historyBaseCtes` and the period's local-day bounds (`span`). */
 const periodCtes = (userId: string, period: HistoryPeriod, now: Date) => sql`
-      cfg AS (
-        SELECT time_zone AS tz, ui_locale, explanation_locale, weekly_session_goal::int AS goal,
-          (${now}::timestamptz AT TIME ZONE time_zone)::date AS today
-        FROM user_settings WHERE user_id = ${userId}::uuid
-      ), learned AS (
-        SELECT p.meaning_id, wt.word_id, p.learned_at AS at, (p.learned_at AT TIME ZONE cfg.tz)::date AS day,
-          p.learned_via_topic_id AS topic_id
-        FROM cfg, user_meaning_progress p JOIN meanings m ON m.id = p.meaning_id JOIN word_types wt ON wt.id = m.type_id
-        WHERE p.user_id = ${userId}::uuid AND p.learned_at <= ${now}::timestamptz
-      ), firsts AS (
-        -- A Word counts once, when its first Meaning was learned (learned_at is never rewritten), in that Meaning's topic.
-        SELECT DISTINCT ON (word_id) word_id, at, day, topic_id FROM learned ORDER BY word_id, at, meaning_id
-      ), sess AS (
-        SELECT s.id, ${studyDay} AS day, s.committed_at AS at,
-          (s.scope_snapshot ->> 'chainsToNewWords')::boolean IS TRUE AS chains
-        ${studySessionsFrom(userId, now)}
-      ), origin AS (
+      ${historyBaseCtes(userId, now)}, origin AS (
         SELECT cfg.*, LEAST((SELECT min(day) FROM firsts), (SELECT min(day) FROM sess)) AS first_day FROM cfg
       ), span AS (
         SELECT o.*, date_trunc('week', o.today)::date AS week_start,
@@ -75,40 +54,6 @@ const periodCtes = (userId: string, period: HistoryPeriod, now: Date) => sql`
             WHEN ${HISTORY_PERIOD.MONTH} THEN (date_trunc('month', o.today) + interval '1 month')::date
             ELSE o.today + 1 END AS period_end
         FROM origin o
-      )`;
-
-/**
- * Per Word in `source` (a CTE with `word_id`, after `periodCtes`): the mastery denominator, how many of it are learned,
- * and whether every one is learned with stability ≥ masteryStabilityDays. The denominator is the Word's core/common
- * (NULL = common) Meanings, learned or visible to the learner; a Word with none falls back to its learned Meanings.
- * Peripheral Meanings never count otherwise, so learning one cannot take mastery away. See docs/word-and-meaning.md.
- */
-const wordMasteryCte = (userId: string, now: Date, source: SQL) => sql`
-      word_mastery AS (
-        SELECT c.word_id,
-          CASE WHEN c.main_total > 0 THEN c.main_learned ELSE c.all_learned END AS learned,
-          CASE WHEN c.main_total > 0 THEN c.main_total ELSE c.all_learned END AS total,
-          CASE WHEN c.main_total > 0 THEN c.main_stable ELSE c.all_stable END AS mastered
-        FROM (
-          SELECT s.word_id,
-            count(*) FILTER (WHERE r.main)::int AS main_total,
-            count(*) FILTER (WHERE r.main AND r.learned)::int AS main_learned,
-            COALESCE(bool_and(r.stable) FILTER (WHERE r.main), false) AS main_stable,
-            count(*) FILTER (WHERE r.learned)::int AS all_learned,
-            COALESCE(bool_and(r.stable) FILTER (WHERE r.learned), false) AS all_stable
-          FROM cfg, ${source} s
-          JOIN word_types wt ON wt.word_id = s.word_id
-          JOIN meanings m ON m.type_id = wt.id AND (m.owner_user_id IS NULL OR m.owner_user_id = ${userId}::uuid)
-          LEFT JOIN user_meaning_progress p ON p.user_id = ${userId}::uuid AND p.meaning_id = m.id AND p.learned_at <= ${now}::timestamptz
-          CROSS JOIN LATERAL (SELECT
-            p.meaning_id IS NOT NULL AS learned,
-            COALESCE(p.stability >= ${masteryStabilityDays}::numeric, false) AS stable,
-            COALESCE(m.sense_tier, ${SENSE_TIER.COMMON}) IN (${SENSE_TIER.CORE}, ${SENSE_TIER.COMMON})
-              AND (p.meaning_id IS NOT NULL OR m.owner_user_id IS NOT NULL OR EXISTS (SELECT 1 FROM active_meaning_publications a
-                WHERE a.meaning_id = m.id AND a.locale = cfg.explanation_locale AND a.recalled_at IS NULL)) AS main) r
-          WHERE r.learned OR r.main
-          GROUP BY s.word_id
-        ) c
       )`;
 
 @Injectable()
@@ -133,40 +78,7 @@ export class LearningHistoryRepository {
         SELECT ip.topic_id, count(*)::int AS count,
           COALESCE(json_agg(w.lemma ORDER BY ip.at DESC, ip.word_id) FILTER (WHERE ip.rank <= ${RECENT_WORDS}::int), '[]'::json) AS recent
         FROM in_period ip JOIN words w ON w.id = ip.word_id GROUP BY ip.topic_id
-      ), reviews AS (
-        -- A review is a Meaning with evidence in a session that did not learn it; one per session.
-        SELECT mo.session_id, wt.word_id
-        FROM memory_observations mo JOIN sess ON sess.id = mo.session_id CROSS JOIN span
-        JOIN meanings m ON m.id = mo.meaning_id JOIN word_types wt ON wt.id = m.type_id
-        WHERE mo.user_id = ${userId}::uuid AND sess.day >= span.period_start AND sess.day < span.period_end
-          AND NOT EXISTS (SELECT 1 FROM user_meaning_progress p
-            WHERE p.user_id = mo.user_id AND p.meaning_id = mo.meaning_id AND p.learned_session_id = mo.session_id)
-      ), trip_days AS (
-        -- One per trip to a results screen: an all-review Daily that the app continued into new words merges into the next one.
-        SELECT s.day, count(*)::int AS sessions FROM sess s, span
-        WHERE s.day >= span.period_start AND s.day < span.period_end
-          AND NOT (s.chains AND COALESCE((
-            SELECT n.mode = ${SESSION_MODE.DAILY} AND n.status = ${SESSION_STATUS.COMMITTED} AND n.committed_at <= ${now}::timestamptz
-              AND n.scope_snapshot ->> 'reviewOnly' IS NULL
-              AND n.issued_at <= s.at + make_interval(mins => ${dailyChainMinutes}::int)
-            FROM learning_sessions n
-            WHERE n.user_id = ${userId}::uuid AND n.issued_at >= s.at
-            ORDER BY n.issued_at, n.id LIMIT 1), false))
-        GROUP BY s.day
-      ), goal_weeks AS (
-        -- Mon–Sun weeks from the period's first studied week; the current one counts only once reached.
-        SELECT wk::date + 7 <= g.today AS finished,
-          (SELECT count(DISTINCT day) FROM sess WHERE sess.day >= wk::date AND sess.day < wk::date + 7) >= g.goal AS reached
-        FROM grain g, generate_series(date_trunc('week', GREATEST(g.period_start, g.first_day)::timestamp),
-          LEAST(g.period_end - 1, g.today)::timestamp, interval '1 week') wk
-      ), topic_done AS (
-        -- Finished as the catalog counts it (learned = total), stamped with the Topic's last learning.
-        SELECT x.topic_id, count(DISTINCT x.meaning_id) FILTER (WHERE x.learned_at IS NOT NULL) = count(DISTINCT x.meaning_id) AS complete,
-          max(x.learned_at) AS last_at
-        FROM (${topicMeaningsSql(userId)}) x
-        WHERE x.topic_id IN (SELECT topic_id FROM topic_groups WHERE topic_id IS NOT NULL)
-        GROUP BY x.topic_id
-      )
+      ), ${reviewsCte(userId)}, ${tripDaysCte(userId, now)}, ${goalWeeksCte(userId)}, ${topicDoneCte(topicMeaningsSql(userId))}
       SELECT
         g.tz AS "timeZone", g.goal AS "weeklySessionGoal", ${iso(sql`g.today`)} AS today, ${iso(sql`g.first_day`)} AS "firstDay",
         ${iso(sql`g.week_start`)} AS "weekStart", ${iso(sql`g.week_start + 7`)} AS "weekEnd",

@@ -76,6 +76,31 @@ An unset optional value is left out of the VM's `.env`, so the defaults in
 `OCI_CLI_*`, `OCI_COMPARTMENT_ID` secrets and `OCI_CLI_REGION` variable as
 money-space. It only touches the repository named by `OCIR_REPOSITORY`.
 
+## Database at launch: self-hosted Postgres
+
+Decided 2026-12-07: at launch the database moves off Supabase cloud to a Postgres
+we host ourselves. Checklist for that server:
+
+- **`jit = off`** for the API's role (`ALTER ROLE <api role> SET jit = off;`) or in
+  `postgresql.conf`. With JIT on, Postgres spends up to ~1 s compiling the large
+  CTE queries that run in ~30 ms (docs/scalability-review.md, item 17 and §3).
+- **`timezone = 'UTC'`** for the database, as the tests and the benchmark use.
+- **RLS:** every table has RLS enabled and no policies. The API must connect as
+  the tables' owner (or a role with `BYPASSRLS`), otherwise every query returns
+  no rows.
+- **`pg_stat_statements`** in `shared_preload_libraries`, to rank the costliest
+  statements under real load.
+- **Connections:** `max_connections` must cover `DB_POOL_SIZE` per API instance
+  plus migrations and admin sessions. Without a transaction pooler in front,
+  session `SET` is safe again, but keep using `SET LOCAL` inside transactions.
+- **Backups:** base backups plus WAL archiving (point-in-time restore), and a
+  tested restore; Supabase did this for us.
+- **Auth:** the API also uses Supabase Auth (`SUPABASE_URL`, JWKS, admin API).
+  Whether Auth stays on Supabase is a separate decision.
+
+Before switching, run `pnpm bench` (local Docker Postgres, see
+docs/scalability-review.md §3) with the server's settings to compare.
+
 ## Operations
 
 - Logs: Actions → *Fetch backend logs*.

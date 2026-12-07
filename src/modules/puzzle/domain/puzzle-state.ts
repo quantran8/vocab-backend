@@ -1,8 +1,9 @@
 import {
-  PUZZLE_ATTEMPT_KIND, PUZZLE_ATTEMPT_STATUS, PUZZLE_OUTCOME, PUZZLE_STATE, PuzzleAttemptKind, PuzzleAttemptStatus, PuzzleOutcome, PuzzleState,
+  PUZZLE_ATTEMPT_KIND, PUZZLE_ATTEMPT_STATUS, PUZZLE_OUTCOME, PUZZLE_STATE, PuzzleAttemptKind, PuzzleAttemptStatus, PuzzleOutcome, PuzzleStage, PuzzleState,
 } from '../../../common/constants/domain';
 
-export interface AttemptSummary { id: string; kind: PuzzleAttemptKind; status: PuzzleAttemptStatus; outcome: PuzzleOutcome | null }
+/** `lostStage`: where an out-of-hearts attempt ended; null for older commits, whose replay starts at the beginning. */
+export interface AttemptSummary { id: string; kind: PuzzleAttemptKind; status: PuzzleAttemptStatus; outcome: PuzzleOutcome | null; lostStage?: PuzzleStage | null }
 /** The learner's latest turn; days are local `YYYY-MM-DD`. */
 export interface TurnSummary {
   id: string; number: number; setId: string | null; openedOn: string; firstEndedOn: string | null; nextTurnDays: number | null; attempts: AttemptSummary[];

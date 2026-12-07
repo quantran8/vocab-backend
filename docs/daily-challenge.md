@@ -2,7 +2,7 @@
 
 **Trạng thái:** backend đã code xong (`src/modules/puzzle`), cờ đang tắt. Nội dung mục 2 nạp bằng `pnpm content load`. Còn thiếu bộ tranh đầu tiên, admin nhập qua `/admin/puzzle-sets` (mục 6). Luật chơi và lý do nằm ở `docs/daily-challenge.md` của repo iOS ("luật N" dưới đây là mục 4 của tài liệu đó). Tên cũ là "Thử thách mỗi ngày"; tên file này giữ nguyên để không gãy link. Mọi con số là giá trị thử nghiệm.
 
-Cứ đủ số ngày học thì mở một lượt. Lượt có ba chặng (6 cặp nối, tối đa 4 câu trọng âm, tối đa 3 câu chính tả) với 3 mạng. Qua được thì có 1 mảnh tranh, hoặc cược để lấy 2. Hết mạng thì được chơi lại một lần. Mảnh tranh ghép vào bộ tranh của năm, thường 12 bức.
+Cứ đủ số ngày học thì mở một lượt. Lượt có ba chặng (6 cặp nối, tối đa 4 câu trọng âm, tối đa 3 câu chính tả) với 3 mạng. Qua được thì có 1 mảnh tranh, hoặc cược để lấy 2. Hết mạng thì được chơi lại một lần, từ đầu chặng đã hết mạng. Mảnh tranh ghép vào bộ tranh của năm, thường 12 bức.
 
 ## 1. Quyết định chính
 
@@ -57,7 +57,7 @@ CREATE TABLE word_misspellings (
 { "lemma": "price",     "syllables": ["price"],             "stressedIndex": { "noun": null } }
 { "lemma": "record",    "syllables": ["rec", "ord"],        "stressedIndex": { "noun /ˈrekərd/": 0, "verb /rɪˈkɔːrd/": 1 } }
 
-// word_misspellings, 2–3 dòng mỗi từ; từ 8 chữ cái trở lên thì cố gắng có 3
+// word_misspellings, 2–3 dòng mỗi từ; từ 6 chữ cái trở lên thì cố gắng có 3
 { "lemma": "salary",   "shown": "salery",    "wrongIndex": 3, "correctFix": "a", "decoys": ["i", "o"] }
 { "lemma": "profit",   "shown": "proffit",   "wrongIndex": 3, "correctFix": "",  "decoys": ["v", "b"] }
 { "lemma": "exercise", "shown": "excercise", "wrongIndex": 2, "correctFix": "",  "decoys": ["s", "k"] }
@@ -84,7 +84,7 @@ Dòng không đạt thì không nạp.
 `word_misspellings.id` phải giữ nguyên khi nạp lại, để việc đổi lỗi sai giữa các lần gặp không bị mất.
 
 **Cho câu cược và luật 11:**
-- Từ từ 8 chữ cái và 3 âm tiết trở lên cần ít nhất hai lỗi nằm sau âm tiết đầu, ở hai chỗ cách nhau ít nhất một chữ, thì mới dùng được ở câu cược. Lỗi ở âm tiết đầu vẫn dùng được cho chặng chính tả.
+- Từ từ 6 chữ cái và 2 âm tiết trở lên cần ít nhất hai lỗi nằm sau âm tiết đầu, ở hai chỗ cách nhau ít nhất một chữ, thì mới dùng được ở câu cược. Lỗi ở âm tiết đầu vẫn dùng được cho chặng chính tả.
 - Không soạn toàn lỗi đổi nguyên âm. Mỗi từ nên có một lỗi kiểu khác (chữ đôi, phụ âm, chữ thừa) nếu có lỗi tự nhiên.
 
 Từ người học tự thêm, nếu pipeline chưa có dữ liệu, chỉ xuất hiện ở chặng nối.
@@ -220,7 +220,7 @@ Một câu SQL trả về tối đa `poolScanLimit` (500) từ, mỗi từ một
 | Nối | Mọi từ dùng được |
 | Trọng âm | `words.syllables` khác `NULL` và có nghĩa đã học mà `pronunciations.stressed_index` khác `NULL` (của đúng IPA đã publish). Câu hỏi dùng nghĩa đó, chọn theo seed |
 | Chính tả | Có ít nhất một dòng `word_misspellings` |
-| Câu cược | Từ 8 chữ cái và 3 âm tiết, hỏi trọng âm được, và ghép được ít nhất hai lỗi chính tả (mục "Câu cược") |
+| Câu cược | Từ 6 chữ cái và 2 âm tiết trở lên, có nghĩa đã học hỏi trọng âm được (và có câu ví dụ, khi các nghĩa của từ nhấn khác nhau), và ghép được ít nhất hai lỗi chính tả nằm sau âm tiết đầu (mục "Câu cược") |
 
 ### So sánh hai từ (luật 7)
 
@@ -245,7 +245,7 @@ Từ đứng trước thắng ở tiêu chí đầu tiên có khác biệt:
 6. **Trong mỗi chặng** xếp từ dễ đến khó: CEFR của nghĩa, rồi số chữ cái.
 7. **Chi tiết câu:**
    - Từ nhiều nghĩa đã học: seed chọn một nghĩa. Ở chặng nối, chọn nghĩa chưa trùng với cặp khác.
-   - Chính tả: tránh `last_misspelling_id` nếu từ có lỗi khác. Seed trộn thứ tự 3 cách sửa, riêng `''` luôn đứng cuối.
+   - Chính tả: tránh `last_misspelling_id` nếu từ có lỗi khác. Câu nào cũng có 4 chữ rồi `''` (xoá) ở cuối (`fixLetters`). Dữ liệu có chữ đúng và 2 chữ nhiễu (lỗi thừa chữ: 2 chữ nhiễu); phần còn thiếu là chữ trông/đọc gần giống chữ sai do server sinh, luôn sai (chỉ chữ đúng mới ra lemma ở chỗ đó; thay chữ thừa bằng chữ nào thì từ vẫn dài hơn một chữ). Nếu chỉ lỗi thừa chữ mới có "Xoá" thì thấy nó là biết đáp án; "Xoá" lại hiếm khi đúng nên riêng phần chữ phải giữ đoán mò ở 1/4. Seed trộn thứ tự 4 chữ. Câu cược không dùng các cách sửa này: app mở bàn phím a–z và Xoá cho mọi chữ.
 
 Bước 3 khi chọn 6 từ theo thứ tự ưu tiên có thể mắc kẹt vì trùng nghĩa với từ nhiều nghĩa. Lúc đó thử lại với từng nghĩa đã học còn lại. Cách đếm ở mục 4 phải dùng chung hàm này, để `ready` luôn đồng nghĩa với ghép được 6 cặp.
 
@@ -253,17 +253,19 @@ Bước 3 khi chọn 6 từ theo thứ tự ưu tiên có thể mắc kẹt vì 
 
 Một từ, hai bước: sửa hết lỗi chính tả, rồi chạm âm tiết được nhấn. Người chơi không được biết có mấy chữ sai.
 
-- Seed chọn **1, 2 hoặc 3 lỗi** theo `wager.errorWeights` (45/45/10), không quá số lỗi ghép được của từ. Mọi từ cược đều phải ghép được ít nhất hai lỗi, nên không từ nào để lộ là chỉ có một lỗi.
+- Seed chọn **1, 2 hoặc 3 lỗi** theo `wager.errorWeights` (25/50/25), không quá số lỗi ghép được của từ. Mọi từ cược đều phải ghép được ít nhất hai lỗi, nên không từ nào để lộ là chỉ có một lỗi.
 - **Ghép lỗi:** mỗi dòng `word_misspellings` là một chỗ sửa so với lemma. Áp các chỗ đã chọn từ cuối từ về đầu từ, rồi tính lại `wrongIndex` trên từ đã ghép. Hai lỗi ghép được với nhau khi giữa chúng còn ít nhất một chữ đúng.
 - **Giữ nguyên âm tiết đầu:** câu cược chỉ ghép các lỗi có `wrongIndex` từ độ dài `syllables[0]` trở đi (lỗi thừa chữ ở đầu âm tiết thứ hai vẫn được). Luật này được nói thẳng trên màn hình (`lockedLetters`), để người mới và người chơi lâu biết như nhau; nó giống nhau cho mọi từ nên không phải gợi ý. Không có gợi ý nào khác, nên người chơi phải tự nhận ra từ; nhận ra từ dựa chủ yếu vào phần đầu từ, nên làm méo âm tiết đầu (*cummunety*) biến câu cược thành đoán từ, độ khó khi đó theo từ chứ không theo trình độ. Giữ nó (*communety*) thì câu cược chỉ còn đo chính tả và trọng âm.
 - Kiểm tra lại bằng hàm thuần: áp đủ các cách sửa đúng thì phải ra lemma, thiếu một cách thì không.
 - Không có câu cược khi bộ tranh chỉ còn thiếu 1 mảnh, hoặc không còn mảnh nào để giành.
 
-Từ ghép nhiều lỗi không được kiểm tra có trùng từ thật hay không. Từng lỗi đã được kiểm tra lúc nạp, và từ 8 chữ cái trở lên có hai chỗ sai gần như không thể là từ thật.
+Từ ghép nhiều lỗi không được kiểm tra có trùng từ thật hay không. Từng lỗi đã được kiểm tra lúc nạp, và từ 6 chữ cái trở lên có hai chỗ sai hiếm khi là từ thật.
 
 ### Đề của lần chơi lại
 
 `replaySetOrder(plan, seed)` nhận đề của lần đầu và trả đề mới: cùng câu, đổi thứ tự câu trong từng chặng, vị trí thẻ nối và thứ tự cách sửa (`''` vẫn đứng cuối). Không có câu cược. Thứ tự chặng giữ nguyên, vì đề dùng lại từ phải theo luật 8.
+
+Lần chơi lại **bắt đầu từ chặng lần đầu đã hết mạng** (`plan.startStage`), với đủ mạng; các chặng trước tính là đã qua và không có event. Chặng đó lấy từ `commit_response.result.lostStage` của lần chơi đầu. Lần chơi đầu commit trước khi có trường này thì không có `startStage` và chơi lại từ chặng đầu như cũ. Không hồi mạng để chơi tiếp câu đang dở: muốn có mảnh vẫn phải qua trọn một chặng với đủ mạng.
 
 ### Kết quả mong đợi theo số từ
 
@@ -306,7 +308,7 @@ CREATE TABLE puzzle_pictures (
 4. `GET /admin/puzzle-sets/2027`: `problems` liệt kê những gì còn thiếu (bức đánh số không liền nhau, thiếu ảnh, thiếu tên, `order` sai). Rỗng là ra mắt được.
 5. `PUT /admin/puzzle-sets/2027/release` `{ "releasedOn": "2027-01-01" }`: ra mắt, hoặc hẹn ngày. Còn `problems` thì trả `422 PUBLICATION_INVALID`.
 
-Sau khi ra mắt chỉ được đổi tên và ảnh. Thêm hay xoá bức, đổi `pieces` hay `order` đều trả `409 CONTENT_LOCKED`. Đổi ngày ra mắt hoặc rút về nháp (`releasedOn: null`) chỉ được khi chưa người học nào chơi bộ đó. Chỉ xoá được bộ nháp. `GET /admin/puzzle-sets` liệt kê mọi bộ, kèm `inUse` và `problems`.
+Sau khi ra mắt chỉ được đổi tên và ảnh. Thêm hay xoá bức, đổi `pieces` hay `order` đều trả `409 CONTENT_LOCKED`. Đổi ngày ra mắt hoặc rút về nháp (`releasedOn: null`) chỉ được khi chưa người học nào chơi bộ đó. Chỉ xoá được bộ nháp. `GET /admin/puzzle-sets` liệt kê mọi bộ, kèm `inUse`, `learners` (số người học đang chơi) và `problems`.
 
 - **Ảnh trên R2, không đóng trong app:** bộ mới ra mắt không cần cập nhật app, và app nhẹ hơn. App tải trước ảnh của bức đang ghép và lưu lại.
 - **Số bức, số mảnh mỗi bức và `order` không được đổi sau khi ra mắt.** Mức 5, 8, 10, 15. Bộ 12 bức mỗi mức 3 bức thì tổng 114 mảnh. App lấy số bức từ `pictures`, không ghi cứng 12.
@@ -337,6 +339,7 @@ Chỉ đọc. Dùng cho card ở Trang chủ, màn chính và khối xem trướ
   "studyTodayCounts": true,      // hôm nay chưa học, và học hôm nay thì được tính
   "turnId": null,                // lượt đang có lần chơi chưa commit, hoặc lượt được chơi lại
   "replayRequiresAd": null,      // chỉ khác null khi state = "replay"
+  "replaySegment": null,         // state = "replay": chặng lần chơi lại bắt đầu ("match" | "stress" | "spelling"); null nếu chơi lại cả lượt
   "waitingPieces": 0,
   "set": {                       // bộ đang ghép; đã đủ mọi bộ thì là bộ vừa xong gần nhất; null khi chưa bộ nào ra mắt
     "id": "2027", "isComplete": false, "completedPictures": 4,
@@ -358,17 +361,22 @@ Gọi khi mở màn chính lúc `state = ready`, body `{}`. `201` khi tạo mớ
   "reward": { "pieces": 1, "wagerPieces": 2 },   // { 0, 0 } khi không còn mảnh để giành
   "order": ["spelling", "stress", "match"],
   "match":    [{ "id": "q1", "word": "salary", "meaning": "lương", "audioUrl": null }],
-  "stress":   [{ "id": "q7", "word": "expensive", "ipa": "/ɪkˈspensɪv/", "audioUrl": null,
+  "stress":   [{ "id": "q7", "word": "record", "meaning": "thu âm", "partOfSpeech": "verb", "ipa": "/rɪˈkɔːrd/", "audioUrl": null,
+                 "syllables": ["rec", "ord"], "stressedIndex": 1 },
+               { "id": "q8", "word": "expensive", "meaning": null, "partOfSpeech": null, "ipa": "/ɪkˈspensɪv/", "audioUrl": null,   // mọi nghĩa nhấn như nhau
                  "syllables": ["ex", "pen", "sive"], "stressedIndex": 1 }],
   "spelling": [{ "id": "q11", "word": "salary", "meaning": "lương", "audioUrl": null,
                  "shown": "salery", "wrongIndex": 3, "fixes": ["i", "a", "o"], "correctFix": "a" }],
   "wager": { "id": "q14", "word": "prescription", "ipa": "/prɪˈskrɪpʃn/", "audioUrl": null,   // null: không có câu cược
+             "context": null,   // { "text", "start", "end" } khi các nghĩa của từ nhấn khác nhau
              "shown": "preskripsion", "lockedLetters": 3,
-             "errors": [{ "wrongIndex": 4, "fixes": ["c", "s", "g"], "correctFix": "c" },
-                        { "wrongIndex": 8, "fixes": ["c", "t", "z"], "correctFix": "t" }],
+             "errors": [{ "wrongIndex": 4, "fixes": ["s", "c", "g", "q", ""], "correctFix": "c" },
+                        { "wrongIndex": 8, "fixes": ["c", "t", "z", "x", ""], "correctFix": "t" }],
              "syllables": ["pre", "scrip", "tion"], "stressedIndex": 1 },
   "notice": { "repeatsWords": true, "isShort": true } }
 ```
+
+Trọng âm theo từng nghĩa (*record*: danh từ ˈrec·ord, động từ re·ˈcord). Khi các nghĩa của từ nhấn khác nhau (tính trên mọi nghĩa người học thấy được, kể cả nghĩa chưa học, IPA en-US), câu trọng âm ghi rõ nghĩa đang hỏi: `meaning` (gloss theo ngôn ngữ giải thích) và `partOfSpeech`. Mọi nghĩa nhấn cùng một chỗ thì hai trường này là `null` và app không hiện gì, vì nêu nghĩa không giúp gì. Câu cược thì không ghi thẳng ra mà đưa `context` (cũng `null` khi trọng âm không đổi theo nghĩa), một câu ví dụ của đúng nghĩa đó, để người học tự đoán. App chỉ hiện câu này ở bước trọng âm, khi từ đã viết đúng, và tô đoạn `text[start, end)` (offset UTF-16). Bước sửa chính tả không hiện nó: chính tả không phụ thuộc nghĩa, và câu ví dụ sẽ gợi ra từ. Khi cần `context`, câu cược chỉ chọn nghĩa nào có ví dụ.
 
 `wordId`, `meaningId` và id lỗi chính tả chỉ nằm trong `plan` lưu ở server. `audioUrl` là `null` thì app dùng giọng của máy. App không được hiện số phần tử của `errors`, kể cả qua VoiceOver. `wrongIndex` luôn tính trên `shown` ban đầu, không đổi khi một chữ khác bị xoá. `lockedLetters` chữ đầu (âm tiết đầu) luôn đúng: app hiện chúng ở dạng khoá, không sửa được, và lần cược đầu tiên nói rõ "Âm tiết đầu luôn đúng". Đề đóng băng trước luật này không có trường đó, coi là 0.
 
@@ -379,7 +387,7 @@ Gọi khi mở màn chính lúc `state = ready`, body `{}`. `201` khi tạo mớ
 
 ### `POST /v1/puzzle/turns/{turnId}/replay`
 
-Body `{ "grant": "ad" | "ad_unavailable" }`, hoặc `{}` khi `replayRequiresAd = false`. Trả cùng dạng với trên, `kind: "replay"`, `wager: null`. Gọi lại thì nhận đúng đề đã tạo.
+Body `{ "grant": "ad" | "ad_unavailable" }`, hoặc `{}` khi `replayRequiresAd = false`. Trả cùng dạng với trên, `kind: "replay"`, `wager: null`, thêm `startSegment` (chặng bắt đầu, bằng `replaySegment`; không có thì chơi từ chặng đầu). App bắt đầu ở chặng đó, các chặng trước tính là đã xong trên thanh tiến độ. Gọi lại thì nhận đúng đề đã tạo.
 
 - Chỉ được khi `state = replay`. Lượt mới đã mở thì lần chơi lại hết hạn.
 - Đã tạo lần chơi lại thì nó không hết hạn; lượt mới chờ đến khi commit xong.
@@ -411,13 +419,16 @@ Chỉ gửi khi lần chơi đã kết thúc.
   "result": { "outcome": "wager_won", "heartsLeft": 1, "pieces": 2, "waitingPieces": 2, "canReplay": false } }
 ```
 
+Khi `outcome = out_of_hearts`, `result` có thêm `lostStage`: chặng đã hết mạng.
+
 **Server chấm lại** bằng hàm thuần `replayEvents(plan, events)`:
 
 - Câu phải đúng thứ tự trong `plan`, mỗi câu trọng âm và chính tả đúng một event. Nối sai thì được nối lại; cặp đã nối đúng không xuất hiện nữa. Server không kiểm tra thẻ nào đang hiện trên bàn.
 - Lỗi thừa một chữ đôi thì chạm chữ nào trong cặp cũng đúng, ở cả chính tả và câu cược.
 - Sai trừ một mạng. Hết mạng là `out_of_hearts`, và event sau đó không hợp lệ.
+- Đề có `startStage` (lần chơi lại) thì chấm từ chặng đó; event của chặng trước nó là không hợp lệ.
 - Qua ba chặng: không có câu cược hoặc `accepted: false` là `cleared`.
-- **Câu cược:** `wager_letter` thay một chữ bất kỳ, kể cả chữ đúng, bằng một chữ a–z hoặc `''`; thay lại về chữ gốc là được. Không có event nào thua ngay ở bước này: `wager_word_done` mới chấm, từ sau các lần thay phải đúng lemma. Sau đó chạm sai âm tiết là thua. Chạm chữ đã bị xoá, hoặc chữ trong `lockedLetters`, là không hợp lệ. Thắng khi cả hai bước đúng.
+- **Câu cược:** `wager_letter` thay một chữ bất kỳ, kể cả chữ đúng, bằng một chữ a–z hoặc `''`; thay lại về chữ gốc là được. Không có event nào thua ngay ở bước này: `wager_word_done` mới chấm, từ sau các lần thay phải đúng lemma. Sau đó chạm sai âm tiết là thua. Chữ đã xoá vẫn nhận `wager_letter`: nút "Hoàn tác" của app gửi lại chữ trước đó, ở chữ đã xoá cũng vậy. Sửa chữ trong `lockedLetters` là không hợp lệ. Thắng khi cả hai bước đúng.
 - Cách thay cho chữ đúng do app tự sinh (chữ trông hoặc đọc gần giống, cố định theo vị trí), nên server không kiểm tra chữ được chọn có nằm trong 3 lựa chọn đã hiện hay không.
 - Từ bị tính là sai: trọng âm, chính tả và câu cược là từ của câu đó; nối là từ của thẻ tiếng Anh.
 
@@ -503,7 +514,7 @@ puzzle: {
   questions: { match: 6, stress: 4, spelling: 3, maxVowelSwaps: 2 },
   hearts: 3, visiblePairs: 4,
   reward: { pieces: 1, wagerPieces: 2 },
-  wager: { minSyllables: 3, minLetters: 8, errorWeights: { 1: 45, 2: 45, 3: 10 } },
+  wager: { minSyllables: 2, minLetters: 6, errorWeights: { 1: 25, 2: 50, 3: 25 } },
   traySize: 3, maxEvents: 60,
   poolScanLimit: 500, unlockScanLimit: 50, eventsRetentionDays: 90,
 }

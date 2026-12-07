@@ -9,7 +9,7 @@ import {
   type ChallengeRole, type ChallengeRunStatus, type GameMode,
   PUZZLE_ATTEMPT_STATUS, type AppLanguage, type PuzzleAttemptKind, type PuzzleAttemptStatus, type PuzzleKind, type PuzzleOutcome, type PuzzleReplayGrant,
   type LexicalDraftKind, type MeaningOrigin, type SenseTier, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type SessionMode, type SessionStatus, type StoredSpeakingStatus, type Template, type Validity, type Variant, type CheckpointState,
-  type AvatarKey, type ContentProvenance,type EntitlementSource, type EntitlementStatus, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
+  type AvatarKey, type ContentProvenance, type JobKind,type EntitlementSource, type EntitlementStatus, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
   CONTENT_REPORT_STATUS, type ContentReportReason, type ContentReportSource, type ContentReportStatus,
 } from '../common/constants/domain';
 import { newId } from '../common/ids';
@@ -64,6 +64,14 @@ export const userSettings = pgTable('user_settings', {
   /** Daily may teach further meanings of words already known and settled. */
   expandKnownWords: boolean('expand_known_words').notNull().default(true),
 });
+
+// Written by a trigger on user_settings (drizzle/0034_weekly_goal_changes.sql).
+export const weeklyGoalChanges = pgTable('weekly_goal_changes', {
+  userId: uuid('user_id').notNull(),
+  changedAt: ts('changed_at').notNull(),
+  fromGoal: smallint('from_goal').notNull(),
+  toGoal: smallint('to_goal').notNull(),
+}, (t) => [primaryKey({ columns: [t.userId, t.changedAt] })]);
 
 export const collections = pgTable('collections', {
   id: id(),
@@ -340,6 +348,15 @@ export const speechUsage = pgTable('speech_usage', {
   seconds: integer('seconds').notNull(),
   usedAt: ts('used_at').notNull(),
 }, (t) => [index('idx_speech_usage_user').on(t.userId, t.usedAt)]);
+
+export const jobFailures = pgTable('job_failures', {
+  kind: varchar('kind', { length: 24 }).$type<JobKind>().notNull(),
+  jobKey: text('job_key').notNull(),
+  attempts: integer('attempts').notNull(),
+  nextAttemptAt: ts('next_attempt_at').notNull(),
+  lastError: text('last_error').notNull(),
+  failedAt: ts('failed_at').notNull(),
+}, (t) => [primaryKey({ columns: [t.kind, t.jobKey] })]);
 
 // E. Cross-session learning state and evidence
 export const userMeaningProgress = pgTable('user_meaning_progress', {

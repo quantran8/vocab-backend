@@ -1,5 +1,5 @@
 import { POLICY } from '../../../config/policy';
-import { composeSet, PoolWord, replaySetOrder } from './compose-set';
+import { composeSet, fixLetters, PoolWord, replaySetOrder } from './compose-set';
 import { PuzzlePlan, PuzzleSet } from './puzzle-plan';
 import { applyFixes, combineMisspellings, hitsMistake, Misspelling } from './spelling';
 
@@ -20,10 +20,11 @@ const word = (i: number, { stressedIndex = i % 3, ...over }: WordOver = {}): Poo
   const lemma = over.lemma ?? lemmaOf(i);
   return {
     wordId: `w${i}`, lemma, learnedAt: new Date(Date.UTC(2027, 0, 1, 0, i)).toISOString(),
-    syllables: [lemma.slice(0, 3), lemma.slice(3, 6), lemma.slice(6)],
+    syllables: [lemma.slice(0, 3), lemma.slice(3, 6), lemma.slice(6)], stressVaries: false,
     // A vowel swap and a doubled consonant past the first syllable, far enough apart to combine.
     misspellings: [swap(lemma, 4, lemma[4] === 'a' ? 'e' : 'a', ['o', 'x']), extra(lemma, 6, lemma[6], ['q', 'x'])],
-    meanings: [{ meaningId: `m${i}`, gloss: `nghĩa ${i}`, cefr: 'B1', ipa: `/${lemma}/`, audioUrl: null, stressedIndex }],
+    meanings: [{ meaningId: `m${i}`, gloss: `nghĩa ${i}`, partOfSpeech: 'noun', cefr: 'B1', ipa: `/${lemma}/`, audioUrl: null, stressedIndex,
+      example: { text: `I saw ${lemma} today.`, start: 6, end: 6 + lemma.length } }],
     history: {}, ...over,
   };
 };
@@ -36,7 +37,7 @@ const played = (words: PoolWord[], set: PuzzleSet, turn: number) => words.map((w
   const history = { ...w.history };
   for (const kind of ['match', 'stress', 'spelling'] as const) {
     const q = set[kind].find((x) => x.wordId === w.wordId);
-    if (q) history[kind] = { turn, missed: false, misspellingId: 'misspellingId' in q ? q.misspellingId : null };
+    if (q) history[kind] = { turn, missed: false, misspellingId: (q as { misspellingId?: string }).misspellingId ?? null };
   }
   return { ...w, history };
 });
@@ -96,17 +97,27 @@ describe('composeSet', () => {
   it('asks how one meaning is said when parts of speech stress differently', () => {
     // impact: the noun stresses the first syllable, the verb the second; a meaning of a single syllable has none.
     const impact = (i: number): WordOver => ({
-      misspellings: [],
+      misspellings: [], stressVaries: true,
       meanings: [
         { ...word(i).meanings[0], meaningId: `noun${i}`, stressedIndex: 0 },
-        { ...word(i).meanings[0], meaningId: `verb${i}`, gloss: `động từ ${i}`, stressedIndex: 1 },
+        { ...word(i).meanings[0], meaningId: `verb${i}`, gloss: `động từ ${i}`, partOfSpeech: 'verb', stressedIndex: 1 },
         { ...word(i).meanings[0], meaningId: `none${i}`, gloss: `khác ${i}`, stressedIndex: null },
       ],
     });
     const set = compose(pool(12, impact), { offerWager: false })!;
     expect(set.stress).toHaveLength(questions.stress);
-    for (const q of set.stress) expect(q.stressedIndex).toBe(q.meaningId.startsWith('noun') ? 0 : 1);
+    for (const q of set.stress) {
+      const isNoun = q.meaningId.startsWith('noun');
+      // The app shows which meaning is asked, so the answer cannot be the other part of speech's.
+      expect([q.stressedIndex, q.partOfSpeech, q.meaning!.startsWith('nghĩa')]).toEqual(isNoun ? [0, 'noun', true] : [1, 'verb', false]);
+    }
     expect(set.stress.every((q) => !q.meaningId.startsWith('none'))).toBe(true);
+  });
+
+  it('names no meaning when every meaning of the word stresses the same syllable', () => {
+    const set = compose(pool(30, () => ({ misspellings: [] })), { offerWager: false })!;
+    expect(set.stress).toHaveLength(questions.stress);
+    expect(set.stress.every((q) => q.meaning === null && q.partOfSpeech === null)).toBe(true);
   });
 
   it('asks at most two vowel swaps while another kind of mistake exists', () => {
@@ -157,9 +168,19 @@ describe('composeSet', () => {
     const levels = new Map(pool(30).map((w, i) => [w.wordId, ['A1', 'B1', 'B2'].indexOf(['B2', 'A1', 'B1'][i % 3])]));
     for (const stage of stageIds(set)) expect(stage.map((id) => levels.get(id))).toEqual(stage.map((id) => levels.get(id)!).sort());
     for (const q of [...set.spelling, ...set.wager!.errors]) {
-      expect(q.fixes).toHaveLength(3);
-      if (q.fixes.includes('')) expect(q.fixes[2]).toBe('');
+      // Four letters then delete for every error: delete never tells the answer, and a guess on the letters wins one in four.
+      expect(q.fixes).toHaveLength(5);
+      expect(q.fixes[4]).toBe('');
+      expect(new Set(q.fixes.slice(0, 4)).size).toBe(4);
+      expect(q.fixes.slice(0, 4).every((f) => f !== '')).toBe(true);
+      expect(q.fixes).toContain(q.correctFix);
     }
+  });
+
+  it('fills up to four letters with lookalikes of the wrong one, never the wrong letter itself', () => {
+    expect(fixLetters(extra('profit', 3, 'f', ['v', 'b']))).toEqual(['v', 'b', 'w', 'h']);
+    expect(fixLetters(swap('salary', 3, 'e', ['i', 'o']))).toEqual(['a', 'i', 'o', 'u']);
+    expect(fixLetters(extra('across', 2, 'c', ['k', 'c']))).toEqual(['k', 'q', 's', 'x']);
   });
 
   describe('wager', () => {
@@ -194,11 +215,40 @@ describe('composeSet', () => {
       expect(only(long({ misspellings: [...early, mistakes[0]] })).wager).toBeNull();
     });
 
+    it('hints at its meaning only through an example of a meaning with stress', () => {
+      const [base] = word(99, { lemma }).meanings;
+      const meanings = [
+        { ...base, meaningId: 'plain', stressedIndex: 1, example: null },
+        { ...base, meaningId: 'flat', stressedIndex: null },
+        { ...base, meaningId: 'hinted', stressedIndex: 1, example: { text: 'Get the prescription.', start: 8, end: 20 } },
+      ];
+      const { wager } = only(long({ meanings, stressVaries: true }));
+      expect(wager).toMatchObject({ meaningId: 'hinted', stressedIndex: 1, context: { text: 'Get the prescription.', start: 8, end: 20 } });
+      expect(wager).not.toHaveProperty('meaning');
+      expect(wager).not.toHaveProperty('partOfSpeech');
+      expect(only(long({ meanings: meanings.slice(0, 2), stressVaries: true })).wager).toBeNull();
+    });
+
+    it('needs no example when every meaning of the word stresses the same syllable', () => {
+      const [base] = word(99, { lemma }).meanings;
+      const { wager } = only(long({ meanings: [{ ...base, meaningId: 'plain', stressedIndex: 1, example: null }] }));
+      expect(wager).toMatchObject({ meaningId: 'plain', stressedIndex: 1, context: null });
+    });
+
     it('needs a long word, two mistakes apart, another ending than last time, and room for two pieces', () => {
       expect(only(long())?.wager?.word).toBe(lemma);
       expect(only(long({ misspellings: mistakes.slice(0, 1) })).wager).toBeNull();
       expect(only(long({ misspellings: [swap(lemma, 5, 'k', ['s', 'g']), swap(lemma, 6, 'l', ['n', 'w'])] })).wager).toBeNull();
+      expect(only(long({ syllables: ['prescription'] })).wager).toBeNull();
+      expect(only(long({ syllables: ['pre', 'scription'] })).wager?.word).toBe(lemma);
       expect(only(long({ syllables: ['prescrip', 'tion'] })).wager).toBeNull();
+      // Two mistakes past a first syllable of three letters.
+      const short = (shortLemma: string, syllables: string[]) => only(long({
+        lemma: shortLemma, syllables, misspellings: [extra(shortLemma, 3, shortLemma[3], ['x', 'q']), swap(shortLemma, 4, 'e', ['a', 'o'])],
+      })).wager?.word ?? null;
+      expect(short('profit', ['pro', 'fit'])).toBe('profit');
+      expect(short('rapids', ['rap', 'ids'])).toBe('rapids');
+      expect(short('rapid', ['rap', 'id'])).toBeNull();
       expect(only(long(), { lastWagerLemma: 'information' }).wager).toBeNull();
       expect(only(long(), { lastWagerLemma: 'expensive' }).wager?.word).toBe(lemma);
       const none = only(long(), { offerWager: false });
@@ -236,7 +286,7 @@ describe('replaySetOrder', () => {
       const before = plan.spelling.find((x) => x.id === q.id)!;
       expect(q.fixes).not.toEqual(before.fixes);
       expect(q.fixes.toSorted()).toEqual(before.fixes.toSorted());
-      if (q.fixes.includes('')) expect(q.fixes[2]).toBe('');
+      expect(q.fixes.at(-1)).toBe('');
     }
   });
 });

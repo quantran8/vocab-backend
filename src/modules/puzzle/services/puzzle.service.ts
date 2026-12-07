@@ -23,6 +23,8 @@ import { BoardRow, PuzzleRepository, StateRow } from '../repositories/puzzle.rep
 const { puzzle } = POLICY;
 const newSeed = () => randomBytes(16).toString('hex');
 const waitingPieces = (board: BoardRow) => board.pieces - board.placements.length;
+/** The stage a replay starts at: where the first try ran out of hearts. */
+const lostStage = (board: BoardRow) => board.turn?.attempts.find((a) => a.kind === PUZZLE_ATTEMPT_KIND.FIRST)?.lostStage ?? null;
 
 const attemptView = (a: { id: string; turnId: string; kind: PuzzleAttemptKind; policyVersion: string; plan: PuzzlePlan | null }) => ({
   turnId: a.turnId, attemptId: a.id, kind: a.kind, policyVersion: a.policyVersion, ...planView(a.plan!),
@@ -51,6 +53,7 @@ export class PuzzleService {
       studyTodayCounts: status.studyTodayCounts,
       turnId: status.openAttempt || isReplay ? row.turn!.id : null,
       replayRequiresAd: isReplay ? await this.replayRequiresAd(userId, now) : null,
+      replaySegment: isReplay ? lostStage(row) : null,
       waitingPieces: waitingPieces(row),
       set: shown && { ...setView(shown), current: currentPicture(shown, puzzle.traySize) },
     };
@@ -109,7 +112,8 @@ export class PuzzleService {
       if (requiresAd && !body.grant) throw new ApiError('PUZZLE_AD_REQUIRED', 'Watch an ad to replay');
 
       const first = await this.repository.attempt(tx, userId, turn.attempts[0].id);
-      const plan = replaySetOrder(first.plan!, newSeed());
+      const startStage = lostStage(row);
+      const plan = { ...replaySetOrder(first.plan!, newSeed()), ...(startStage && { startStage }) };
       const grant = requiresAd ? body.grant! : PUZZLE_REPLAY_GRANT.NOT_REQUIRED;
       return { created: true, attempt: await this.issue(tx, userId, turnId, plan, now, grant) };
     });
@@ -148,6 +152,7 @@ export class PuzzleService {
         status: PUZZLE_ATTEMPT_STATUS.COMMITTED,
         result: {
           outcome, heartsLeft, pieces, waitingPieces: waitingPieces(after), canReplay: this.status(after).state === PUZZLE_STATE.REPLAY,
+          ...(replayed.result.lostStage && { lostStage: replayed.result.lostStage }),
         },
       };
       await this.repository.commitAttempt(tx, attemptId, {

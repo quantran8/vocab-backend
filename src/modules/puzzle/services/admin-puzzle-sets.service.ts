@@ -118,6 +118,8 @@ export class AdminPuzzleSetsService {
       id: set.id,
       releasedOn: set.releasedOn,
       inUse: set.inUse,
+      /** Learners with a turn or a piece in the set. */
+      learners: set.learners,
       pieceCount: set.pictures.reduce((sum, p) => sum + p.pieces, 0),
       pictures: set.pictures.map(({ setId: _setId, pieceOrder, ...p }) => ({ ...p, order: pieceOrder })),
       /** Empty when the set can be released. */

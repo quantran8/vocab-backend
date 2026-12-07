@@ -863,15 +863,15 @@ Chỉ đọc, không tạo gì.
 
 ### 12.2 Tạo run: `POST /v1/challenge/chapters/{chapterNo}/levels/{levelNo}/runs`
 
-Body `{}`. Response `201`:
+Body `{}` hoặc `{ "boardRefills": ["together", "staggered"] }`: các luật nạp ô (12.3 mục 1) client replay được. Server chỉ phát `staggered` khi client liệt kê nó và level có `visiblePairs >= 3`; còn lại là `together`. Response `201`:
 
 ```jsonc
 { "runId": "...", "status": "issued", "gameMode": "match_madness", "chapterNo": 1, "levelNo": 2,
-  "policyVersion": "match-madness-trial-v1", "contentVersion": 1, "explanationLocale": "vi-VN",
+  "policyVersion": "match-madness-trial-v2", "contentVersion": 1, "explanationLocale": "vi-VN",
   "goalMatches": 12, "visiblePairs": 4, "timeLimitMs": 90000, "minMatchesBetweenRepeats": 3,
   "starCriteria": { "two": { "maxElapsedMs": 80000, "maxMistakes": 3 }, "three": { "maxElapsedMs": 60000, "maxMistakes": 1 } },
   "score": { "match": 100, "streakStep": 10, "maxStreakSteps": 5, "mistake": 20, "perSecondLeft": 5 },
-  "boardSeed": "9f2c...", "expiresAt": "2026-11-10T14:45:00.000Z",
+  "refill": "staggered", "boardSeed": "9f2c...", "expiresAt": "2026-11-10T14:45:00.000Z",
   "pairs": [ { "pairId": "...", "wordTileId": "...", "meaningTileId": "...", "word": "reimburse", "meaning": "hoàn trả chi phí" } ] }
 ```
 
@@ -884,7 +884,17 @@ Body `{}`. Response `201`:
 
 Server chấm lại bằng đúng các luật này, nên client lệch luật sẽ bị `422`.
 
-1. **Thẻ đang hiện:** ban đầu lấy từ hàng đợi tối đa `visiblePairs` cặp. Sau mỗi cặp **đúng**: bỏ cặp đó khỏi bàn, rồi lấp chỗ trống bằng cặp **đầu tiên còn trong hàng đợi** thoả cả hai điều kiện: (a) nghĩa của nó không đang hiện trên bàn, (b) nghĩa đó chưa được nối đúng trong `minMatchesBetweenRepeats` lần nối đúng gần nhất. Cặp không thoả thì giữ nguyên vị trí trong hàng đợi. Nếu không cặp nào thoả và bàn trống thì lấy cặp đầu hàng đợi. "Cùng nghĩa" = cùng `word` (một chapter không có 2 nghĩa trùng `word`).
+1. **Thẻ đang hiện.** Cột từ và cột nghĩa được giữ riêng, mỗi cột tối đa `visiblePairs` thẻ. Một cặp **ghép được** khi cả hai thẻ của nó đang hiện. Cặp **hợp lệ** là cặp trong hàng đợi thoả cả hai điều kiện: (a) nghĩa của nó không đang hiện ở cột nào, (b) nghĩa đó chưa được nối đúng trong `minMatchesBetweenRepeats` lần nối đúng gần nhất. "Cùng nghĩa" = cùng `word` (một chapter không có 2 nghĩa trùng `word`). Cặp không hợp lệ thì giữ nguyên vị trí trong hàng đợi. Luật nạp ô theo `refill` của plan (thiếu = `together`, cho plan cũ):
+   - **Bàn đầu** (cả hai luật): lần lượt lấy cặp hợp lệ đầu tiên, đặt cả hai thẻ, đến khi đủ `visiblePairs` cặp. Không cặp nào hợp lệ mà bàn trống thì lấy cặp đầu hàng đợi.
+   - **`together`:** sau mỗi cặp **đúng**, bỏ cặp đó khỏi bàn rồi nạp như bàn đầu.
+   - **`staggered`:** sau mỗi cặp **đúng**, bỏ hai thẻ của cặp đó, rồi:
+     1. Cặp nào chỉ có một thẻ trên bàn thì đặt nốt thẻ kia (luôn còn chỗ: mỗi cột vừa trống một ô). Sau bước này mọi thẻ đều ghép được.
+     2. Nếu bàn trống: nạp như bàn đầu, rồi dừng.
+     3. Cột từ còn chỗ thì lấy cặp hợp lệ đầu tiên, chỉ đặt **thẻ từ**. Sau đó cột nghĩa còn chỗ thì lấy cặp hợp lệ đầu tiên (đã tính thẻ vừa đặt), chỉ đặt **thẻ nghĩa**. Không có cặp hợp lệ thì để trống ô đó.
+
+     Vì thế hai thẻ vừa hiện không bao giờ là một cặp (trừ bàn đầu và bàn trống), luôn có ít nhất một cặp ghép được, và mỗi cột có tối đa một thẻ chưa có cặp trên bàn. Chọn thẻ đó vẫn được; nối nó với bất kỳ thẻ nào là **sai** (`false`, không phải tile lạ). Ví dụ `visiblePairs` 4, hàng đợi A B C D E F: bàn đầu A B C D | A B C D; nối B → từ A C D E, nghĩa A C D F; nối A → từ C D E F, nghĩa C D F E.
+
+   `test/fixtures/match-madness-replay.json` có một run `together` và một run `staggered` (thứ tự cột sau mỗi cặp đúng, events, kết quả) sinh từ code server: client phải tái tạo đúng từng bước.
 2. **Thứ tự cột** (tính lại lúc đầu và sau mỗi cặp đúng; sai thì không đổi): với mỗi tile đang hiện, `h = lowercase hex SHA256(UTF8(boardSeed + "|" + correctCount + "|" + side + "|" + tileId))`, `side` là `word` hoặc `meaning`; xếp tăng dần theo `h` (trùng thì theo `tileId`). Hai cột xếp độc lập. Test vector (seed `00112233445566778899aabbccddeeff`, tileId `018f0000-0000-7000-8000-000000000001`, count 0, side `word`) → `a1eedcdd4a2b5f8ffd4f2133437cc340a0fcb76214ccc2dd789dbc2aac1a8158`. Có thể animate ≤ 200 ms; reduce-motion thì đổi ngay.
 3. **Nối:** chạm một thẻ word + một thẻ meaning, thứ tự nào cũng được; chạm thẻ khác cùng cột thì đổi lựa chọn. Đúng khi cả hai thẻ cùng `pairId`. Sai: hai thẻ vẫn ở lại, combo về 0. Không có hint, check hay reveal.
 4. **Điểm** (chỉ để vui, không dùng mở khoá), theo `score` của plan: mỗi cặp đúng `match + streakStep × min(combo, maxStreakSteps)` với combo tính cả cặp vừa nối; mỗi lần sai `−mistake`; qua màn cộng `perSecondLeft × floor((timeLimitMs − elapsedMs) / 1000)`; tổng không âm (chỉ kẹp ở cuối, không kẹp từng bước). Luật điểm đóng băng trong plan lúc tạo run. Client hiện điểm tạm thời; điểm chính thức là `result.score` sau commit.
@@ -1351,7 +1361,7 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 - **`studySessions`:** số buổi người học thấy, mỗi lần tới màn kết quả là một buổi. Cùng quy tắc mode với `completedSessions`, trừ một điều: khi app tự đi tiếp từ một daily toàn ôn sang daily từ mới (§13.3), hai session đó tính một buổi, vào ngày của session từ mới. Backend nhận ra chuỗi này chính xác: lúc plan, daily (không `reviewOnly`) không có từ mới và `withheldReason == null` (đúng điều kiện app đi tiếp) được đánh dấu `scope_snapshot.chainsToNewWords`; session đầu tiên được plan sau lúc commit nó, nếu là daily (không `reviewOnly`) đã commit và được plan trong vòng 10 phút (`POLICY.learningHistory.dailyChainMinutes`), là phần tiếp theo. Với planner hiện tại (goal từ mới ≥ 1) daily toàn ôn luôn có `withheldReason`, nên trên thực tế `studySessions` = `completedSessions`.
 - **`peakDay`:** ngày local trong kỳ có nhiều `studySessions` nhất (hoà thì ngày muộn nhất), kèm số buổi. null khi kỳ chưa có buổi nào. App chỉ hiện khi `peakDay.sessions > typicalDaySessions`.
 - **`typicalDaySessions`:** số `studySessions` gặp nhiều nhất trong các ngày học của kỳ (hoà thì số nhỏ hơn). null khi kỳ chưa có ngày học.
-- **`goalWeeks`:** các tuần T2–CN (theo `timeZone`, như `week`) chạm vào kỳ, tính từ tuần chứa max(`startDate`, `historyAvailableFrom`) tới tuần hiện tại. Mỗi tuần đếm cả tuần (kể cả ngày nằm ngoài kỳ): `activeDays` ≥ goal thì đạt. `reached` = số tuần đạt; `total` = mọi tuần đã kết thúc, cộng tuần hiện tại chỉ khi đã đạt (tuần chưa hết chưa phải trượt). Goal là `week.weeklySessionGoal` hiện tại: lịch sử dùng goal của hôm nay, không lưu goal cũ. null khi chưa có lịch sử. `period=week` cũng trả (0/0 hoặc 1/1); app bỏ qua.
+- **`goalWeeks`:** các tuần T2–CN (theo `timeZone`, như `week`) chạm vào kỳ, tính từ tuần chứa max(`startDate`, `historyAvailableFrom`) tới tuần hiện tại. Mỗi tuần đếm cả tuần (kể cả ngày nằm ngoài kỳ): `activeDays` ≥ goal thì đạt. `reached` = số tuần đạt; `total` = mọi tuần đã kết thúc, cộng tuần hiện tại chỉ khi đã đạt (tuần chưa hết chưa phải trượt). Mỗi tuần so với goal của chính tuần đó: goal đặt lần cuối trước khi tuần kết thúc (đổi giữa tuần thì áp cho cả tuần đó), nên tăng goal hôm nay không làm các tuần cũ thành trượt. null khi chưa có lịch sử. `period=week` cũng trả (0/0 hoặc 1/1); app bỏ qua.
 - **`points`:** mỗi bucket một điểm, `date` là ngày cuối bucket (bucket hiện tại kết thúc hôm nay), không có điểm tương lai. Client tự thêm điểm đầu kỳ `wordsAtStart` tại `startDate`. `all` bắt đầu từ `historyAvailableFrom`, gộp theo tháng tới 24 tháng, theo quý tới 10 năm, sau đó theo năm.
 - **`newWordsByTopic`:** từ mới của kỳ theo Topic. Mỗi Word thuộc đúng một Topic: Topic mà nghĩa đầu tiên của từ được học qua (`learned_via_topic_id` của Meaning có `learned_at` sớm nhất, hoà thì theo meaning id). Vì vậy tổng `count` = `period.newWords`. Mảng rỗng khi kỳ không có từ mới.
   - `topicId: null`: từ không học qua Topic nào (từ tự thêm, dữ liệu cũ). `title`, `iosIcon`, `color` đều null; app tự localize nhãn (vd. "Từ của bạn").
@@ -1417,15 +1427,97 @@ GET /me/puzzle ──► state
    ├─ ready  ──► POST /puzzle/turns (201 mới, 200 đề đang dở) ──► chơi, chấm tại máy, ghi events
    │                  └─► POST /puzzle/attempts/{id}/commit ──► outcome, pieces, waitingPieces, canReplay
    ├─ piece  ──► POST /puzzle/placements, mỗi mảnh một request, theo thứ tự
-   ├─ replay ──► POST /puzzle/turns/{turnId}/replay (grant khi replayRequiresAd) ──► chơi và commit như trên
+   ├─ replay ──► POST /puzzle/turns/{turnId}/replay (grant khi replayRequiresAd) ──► chơi từ startSegment và commit như trên
    └─ hidden | locked (wordsNeeded) | waiting (studyDaysNeeded, studyTodayCounts)
 GET /me/puzzle/collection ──► màn Bộ sưu tập
 ```
 
 - Gọi `POST /puzzle/turns` khi mở **màn chính** lúc `ready`, không gọi từ card Trang chủ. Đề đóng băng từ lúc đó.
 - Số mạng, số thẻ, phần thưởng và số ngày đọc từ response, không hardcode.
+- Chơi lại bắt đầu từ chặng đã hết mạng: `GET /me/puzzle` gửi `replaySegment` khi `state = replay` (để ghi "chơi lại chặng …"), đề chơi lại gửi `startSegment`. App bắt đầu ở chặng đó với đủ mạng, các chặng trước tính là đã xong. Không có hai trường này (lần đầu commit trước khi có luật) thì chơi lại cả lượt. Fixture có thêm `replay.plan`/`replay.cases` cho luật này.
 - Server chấm lại và quyết định số mảnh. App phải theo đúng luật ở §7 "Server chấm lại"; kiểm tra bằng `test/fixtures/puzzle-replay.json` (mỗi case có `events` và `result`; `result: null` là events không hợp lệ).
 - Commit chỉ khi lần chơi đã kết thúc, kể cả quyết định cược: đề có `wager` mà qua ba chặng thì bắt buộc có event `wager`. Mã hoá body một lần và gửi lại đúng body đó khi retry. Commit không có hạn.
 - `endedAt` là lúc chơi xong, không phải lúc gửi: ngày học tính từ đó.
 - `set` là `null` và `state` là `hidden` khi chưa có bộ tranh nào ra mắt.
 - Số bức mỗi bộ không cố định: vẽ theo độ dài `pictures`, không ghi cứng 12.
+
+## 20. Năm học của bạn (Year in Review)
+
+`GET /v1/me/year-review[?year=2027]`. Chỉ đọc lịch sử, không đổi tiến độ, SRS hay LP. Cách đếm giống hệt §17 (cùng múi giờ, cùng định nghĩa từ mới, buổi học, lượt ôn, tuần đạt mục tiêu). Số liệu cache theo người học tới nửa đêm local: trong một ngày gọi lại trả cùng kết quả.
+
+- **Mùa:** từ 1/12 tới 31/1 năm sau (ngày local). Trong mùa, bỏ `year` thì lấy năm của mùa; ngoài mùa bỏ `year` thì `review` null.
+- **Năm mở được:** mọi năm trước năm nay, và năm nay từ 1/12. Năm có ít nhất một ngày học mới có `review`. Năm khác (tương lai, năm nay trước 1/12, năm không học) trả `review: null`, không phải lỗi.
+- **Home:** hiện card khi `season` khác null và `years` có `season.year`. Lỗi request thì bỏ card, không hiện 0.
+- **Album tem:** `years`, mới nhất trước, mỗi năm một dòng; mở một năm bằng `?year=`.
+
+```jsonc
+{
+  "asOf": "2027-12-05T04:00:00.000Z", "timezone": "Asia/Ho_Chi_Minh", "today": "2027-12-05",
+  "season": { "year": 2027 },                 // null ngoài mùa
+  "years": [ { "year": 2027, "edition": "2027", "activeDays": 120, "newWords": 812 } ],
+  "review": {                                  // null khi năm không mở hoặc không có ngày học
+    "year": 2027, "edition": "2027",           // edition: khoá đợt phát hành, app chọn diện mạo theo nó
+    "complete": false,                         // false trong tháng 12: số liệu tới hôm nay, còn đổi
+    "pages": {
+      "opening": { "firstStudyDay": "2027-01-03" },
+      "vocabulary": {                          // null khi năm không có từ mới
+        "newWords": 812, "newMeanings": 901, "newMeaningsOfKnownWords": 89,
+        "months": [ { "month": "2027-01", "newWords": 64 } /* đủ 12 tháng */ ],
+        "peakMonth": { "month": "2027-03", "newWords": 120 }      // hoà thì tháng muộn hơn
+      },
+      "firstAndLatestWord": {                  // null khi năm không có từ mới
+        "first":  { "wordId": "...", "lemma": "apple", "meaningText": "quả táo", "learnedOn": "2027-01-03" },
+        "latest": { "wordId": "...", "lemma": "resilient", "meaningText": "kiên cường", "learnedOn": "2027-12-04" }, // null khi chỉ có 1 từ
+        "wordsBetween": 810
+      },
+      "topics": {                              // null khi không có từ nào học qua Topic
+        "topicCount": 14,
+        "top": [ { "topicId": "...", "title": "Du lịch", "iosIcon": "airplane", "color": "#2F9BF4", "count": 120 } ], // tối đa 6
+        "others": { "topics": 8, "words": 140 },   // null khi không quá 6 Topic
+        "wordsWithoutTopic": 12,                   // từ tự thêm, không thuộc Topic nào
+        "finished": [ { "topicId": "...", "title": "...", "iosIcon": "...", "color": "...", "finishedOn": "2027-05-02" } ]
+      },
+      "comeback": {                            // null khi không có
+        "wordId": "...", "lemma": "ambiguous", "meaningText": "mơ hồ",
+        "forgottenOn": ["2027-02-03", "2027-04-10"], "rememberedOn": "2027-06-01"
+      },
+      "reviews": { "reviewedWords": 640, "reviewedMeanings": 3100, "masteredWordsNow": 210 }, // null khi không có lượt ôn
+      "rhythm": {
+        "activeDays": 120, "studySessions": 150, "peakDay": { "date": "2027-03-14", "sessions": 4 },
+        "goalWeeks": { "reached": 30, "total": 48 }, "studiedWeeks": 41,
+        "weeks": [ { "weekStart": "2027-01-04", "activeDays": 3, "goal": 3, "reached": true } ] // chỉ tuần có học
+      },
+      "studyHours": {                          // null khi dưới 5 buổi
+        "sessions": 160, "startHours": [0, 0, /* 24 số: số buổi bắt đầu ở từng giờ local */],
+        "dayParts": { "morning": 20, "afternoon": 30, "evening": 100, "night": 10 },
+        "topDayPart": { "dayPart": "evening", "sessions": 100, "percent": 63 },
+        "peakStartHour": 21
+      },
+      "speaking": {                            // null khi không luyện nói trong năm
+        "practicedWords": 80, "fluentWords": 25,
+        "bestEver": { "wordId": "...", "lemma": "through", "score": 98.5 }   // mọi thời gian, ghi rõ trên màn
+      },
+      "effort": {                              // null khi LP của năm = 0
+        "earnedLp": 9200, "bestWeek": { "weekStart": "2027-03-08", "lp": 640 },
+        "highestTierUnlocked": { "level": 4, "key": "...", "unlockedOn": "2027-09-01" },   // null khi không mở Tier nào trong năm
+        "bestRank": { "weekStart": "2027-05-10", "rank": 3, "listedCount": 41 }           // null khi chưa được xếp hạng tuần nào
+      },
+      "puzzle": {                              // null khi không đặt mảnh nào trong năm
+        "piecesPlaced": 60, "completedPictures": 7,
+        "pictures": [ { "setId": "2027", "picture": 3, "imageUrl": "https://...", "names": { "vi": "..." }, "completedOn": "2027-06-01" } ] // mọi bức hoàn thành trong năm, cũ trước
+      }
+    }
+  }
+}
+```
+
+- Trang null thì bỏ. Bộ ngắn nhất: `opening`, `vocabulary`, `firstAndLatestWord`, `topics`, `rhythm`, rồi trang chia sẻ (app tự dựng).
+- **`newMeaningsOfKnownWords`** = `newMeanings − newWords`: nghĩa mới của từ đã biết từ trước.
+- **`comeback`:** Meaning bị quên (`failed_recall`, `failed_recognition`) ít nhất 2 lần trong năm, mà lần quan sát cuối cùng trong năm là nhớ (`unaided_recall`, `assisted_recall`, `recognition_success`). Nhiều lần quên nhất; hoà thì lần nhớ muộn hơn. `rememberedOn` là ngày lần nhớ đó.
+- **`masteredWordsNow`:** như `masteredWords` của §17, giá trị hôm nay, không phải cuối năm.
+- **`weeks`:** tuần T2–CN có học, như `goalWeeks`. Tuần chạm vào năm đều tính, kể cả tuần bắc qua 1/1 (đếm cả tuần). `goal` là mục tiêu của tuần đó.
+- **`studyHours`:** theo giờ bắt đầu (`issued_at`) local. Sáng 5–12, chiều 12–18, tối 18–23, khuya 23–5. Hoà giữa hai khung thì theo thứ tự sáng, chiều, tối, khuya; `peakStartHour` hoà thì giờ sớm hơn.
+- **`speaking`:** `practicedWords` = số từ có lần đọc cuối trong năm (đầu năm sau có thể thiếu vài từ đã đọc lại sau 1/1), `fluentWords` = số từ đạt fluent trong năm, `bestEver` là điểm cao nhất mọi thời gian. Không đổi tiến độ.
+- **`effort`:** LP cộng theo ngày UTC như cách tính LP. `bestRank`: hạng nhỏ nhất trong các tuần của năm mà người học đang hiện trên bảng lúc chốt, hoà thì tuần muộn hơn; luôn hiện kèm `listedCount`.
+- **`puzzle`:** mảnh đặt trong năm; bức hoàn thành trong năm là bức có mảnh cuối đặt trong năm. `names` theo ngôn ngữ app như bộ sưu tập tranh.
+- Xoá tài khoản rồi tạo lại: chỉ tính từ tài khoản mới.

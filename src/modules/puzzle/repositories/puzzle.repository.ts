@@ -27,7 +27,7 @@ export interface PoolRow { words: (Omit<PoolWord, 'meanings'> & { meanings: Pool
 const boardColumns = (userId: string, now: Date) => sql`
   (SELECT json_build_object(
       'id', t.id, 'number', t.number, 'setId', t.set_id, 'openedOn', t.opened_on, 'firstEndedOn', t.first_ended_on, 'nextTurnDays', t.next_turn_days,
-      'attempts', (SELECT COALESCE(json_agg(json_build_object('id', a.id, 'kind', a.kind, 'status', a.status, 'outcome', a.outcome)), '[]'::json)
+      'attempts', (SELECT COALESCE(json_agg(json_build_object('id', a.id, 'kind', a.kind, 'status', a.status, 'outcome', a.outcome, 'lostStage', a.commit_response->'result'->>'lostStage')), '[]'::json)
         FROM puzzle_attempts a WHERE a.turn_id = t.id))
     FROM puzzle_turns t WHERE t.user_id = ${userId}::uuid ORDER BY t.number DESC LIMIT 1) AS turn,
   (SELECT COALESCE(sum(a.pieces), 0)::int FROM puzzle_attempts a WHERE a.user_id = ${userId}::uuid) AS pieces,
@@ -87,8 +87,10 @@ export class PuzzleRepository {
         FROM puzzle_words WHERE user_id = ${userId}::uuid GROUP BY word_id
       ), learned AS (
         SELECT wt.word_id, min(l.learned_at) AS learned_at, json_agg(json_build_object(
-            'meaningId', l."meaningId", 'gloss', btrim(l.gloss), 'cefr', l.snapshot->>'cefrLevel', 'ipa', sound.value->>'ipa', 'audioUrl', sound.value->>'audioUrl',
-            'stressedIndex', stress.stressed_index)
+            'meaningId', l."meaningId", 'gloss', btrim(l.gloss), 'partOfSpeech', wt.part_of_speech, 'cefr', l.snapshot->>'cefrLevel', 'ipa', sound.value->>'ipa', 'audioUrl', sound.value->>'audioUrl',
+            'stressedIndex', stress.stressed_index,
+            'example', (SELECT json_build_object('text', e->>'text', 'start', (e->'targetLocator'->>'start')::int, 'end', (e->'targetLocator'->>'end')::int)
+              FROM jsonb_array_elements(l.snapshot->'examples') e WHERE e->'targetLocator' ? 'start' LIMIT 1))
           ORDER BY l."meaningId") AS meanings
         FROM (${learnedContent(userId, sql`${locale}`)}) l
         JOIN word_types wt ON wt.id = l.type_id
@@ -109,6 +111,11 @@ export class PuzzleRepository {
           WHERE pw.user_id = ${userId}::uuid AND pw.kind = ${PUZZLE_KIND.WAGER} ORDER BY pw.last_asked_turn DESC LIMIT 1) AS "lastWagerLemma",
         COALESCE((SELECT json_agg(json_build_object(
             'wordId', w.id, 'lemma', w.lemma, 'learnedAt', p.learned_at, 'syllables', w.syllables,
+            -- Over every meaning the learner can see, learned or not: they may know the other one (record: ˈrec·ord, re·ˈcord).
+            'stressVaries', (SELECT count(DISTINCT pr.stressed_index) > 1 FROM word_types swt
+              JOIN meanings sm ON sm.type_id = swt.id AND (sm.owner_user_id IS NULL OR sm.owner_user_id = ${userId}::uuid)
+              JOIN pronunciations pr ON pr.meaning_id = sm.id AND pr.accent_locale = ${DEFAULT_ACCENT}
+              WHERE swt.word_id = w.id),
             'meanings', p.meanings, 'history', COALESCE(p.kinds, '{}'::json), 'misspellings', COALESCE(m.list, '[]'::json)) ORDER BY w.id)
           FROM picked p JOIN words w ON w.id = p.word_id
           LEFT JOIN (

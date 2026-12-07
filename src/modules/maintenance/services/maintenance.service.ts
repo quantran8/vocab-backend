@@ -42,17 +42,30 @@ export class MaintenanceService implements OnApplicationBootstrap {
     this.logger.log(`expired=${expired}`);
   }
 
+  /** Each step runs even when an earlier one failed; a failed step retries next hour. */
   async cleanup() {
     const now = this.clock.now();
-    const expired = await this.repository.expireIssuedSessions(now);
-    await this.repository.purge(now, addHours(now, -POLICY.session.retentionHours));
-    await this.repository.purgeSpeechUsage(addDays(now, -POLICY.speech.usageRetentionDays));
-    await this.repository.purgeDeletedIdentities(addHours(now, -POLICY.account.deletedIdentityRetentionHours));
-    await this.challenges.expireRuns(now);
-    await this.challenges.purgeRuns(addHours(now, -POLICY.challenge.eventsRetentionDays * HOURS_PER_DAY));
-    await this.puzzles.purge(addDays(now, -POLICY.puzzle.eventsRetentionDays));
-    await this.ranking.purgeScores(utcDay(addDays(utcWeekStart(now), -(POLICY.ranking.historyWeeks + 1) * DAYS_PER_WEEK)));
-    return expired;
+    const expired = await this.step('expireIssuedSessions', () => this.repository.expireIssuedSessions(now));
+    await this.step('purgeSessions', () => this.repository.purge(now, addHours(now, -POLICY.session.retentionHours)));
+    await this.step('purgeSpeechUsage', () => this.repository.purgeSpeechUsage(addDays(now, -POLICY.speech.usageRetentionDays)));
+    await this.step('purgeDeletedIdentities', () =>
+      this.repository.purgeDeletedIdentities(addHours(now, -POLICY.account.deletedIdentityRetentionHours)));
+    await this.step('expireChallengeRuns', () => this.challenges.expireRuns(now));
+    await this.step('purgeChallengeRuns', () =>
+      this.challenges.purgeRuns(addHours(now, -POLICY.challenge.eventsRetentionDays * HOURS_PER_DAY)));
+    await this.step('purgePuzzles', () => this.puzzles.purge(addDays(now, -POLICY.puzzle.eventsRetentionDays)));
+    await this.step('purgeRankingScores', () =>
+      this.ranking.purgeScores(utcDay(addDays(utcWeekStart(now), -(POLICY.ranking.historyWeeks + 1) * DAYS_PER_WEEK))));
+    return expired ?? 0;
+  }
+
+  private async step<T>(name: string, run: () => Promise<T>): Promise<T | undefined> {
+    try {
+      return await run();
+    } catch (error) {
+      this.logger.error(`cleanup step ${name} failed: ${error}`);
+      return undefined;
+    }
   }
 
   @Cron(CronExpression.EVERY_5_MINUTES)
