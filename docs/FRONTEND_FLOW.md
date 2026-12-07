@@ -1504,7 +1504,7 @@ GET /me/puzzle/collection ──► màn Bộ sưu tập
       },
       "puzzle": {                              // null khi không đặt mảnh nào trong năm
         "piecesPlaced": 60, "completedPictures": 7,
-        "pictures": [ { "setId": "2027", "picture": 3, "imageUrl": "https://...", "names": { "vi": "..." }, "completedOn": "2027-06-01" } ] // tối đa 5 bức mới nhất, cũ trước
+        "pictures": [ { "setId": "2027", "picture": 3, "imageUrl": "https://...", "names": { "vi": "..." }, "completedOn": "2027-06-01" } ] // mọi bức hoàn thành trong năm, cũ trước
       }
     }
   }

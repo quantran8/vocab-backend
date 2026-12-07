@@ -32,7 +32,7 @@ export type YearPictureRow = {
   setId: string; picture: number; imageUrl: string | null; names: Partial<Record<AppLanguage, string>>; completedOn: string;
 };
 
-const { seasonOpensMonth, seasonClosesMonth, studyHoursMinSessions, topTopics, puzzlePicturesShown, dayPartStartHours, editions } = POLICY.yearReview;
+const { seasonOpensMonth, seasonClosesMonth, studyHoursMinSessions, topTopics, dayPartStartHours, editions } = POLICY.yearReview;
 
 const yearOf = (day: string) => Number(day.slice(0, 4));
 const monthOf = (day: string) => Number(day.slice(5, 7));
@@ -140,8 +140,8 @@ export function yearReviewPages(row: YearReviewRow, year: number) {
     puzzle: row.puzzlePiecesPlaced > 0 ? {
       piecesPlaced: row.puzzlePiecesPlaced,
       completedPictures: row.puzzlePictures.length,
-      /** The latest few, oldest first; the app adds "+N" for the rest. */
-      pictures: row.puzzlePictures.slice(-puzzlePicturesShown),
+      /** Every picture finished in the year, oldest first: a set is about 12, so the app hangs them all. */
+      pictures: row.puzzlePictures,
     } : null,
   };
 }

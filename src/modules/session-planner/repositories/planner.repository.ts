@@ -133,31 +133,38 @@ export class PlannerRepository {
     const { rows } = await this.db.execute<{
       snapshot: MeaningSnapshot; topicId: string | null; topicName: string | null; personal: boolean | null; speakingOrder: string;
     }>(sql`
+      WITH due AS (
+        SELECT ump.meaning_id, ump.user_id, ump.learned_via_topic_id, a.publication_id,
+          power(1 + ${FACTOR}::float8 * ${elapsedDays} / ump.stability, ${DECAY}::float8) AS retrievability
+        FROM user_meaning_progress ump
+        JOIN active_meaning_publications a ON a.meaning_id = ump.meaning_id AND a.locale = ${locale} AND a.recalled_at IS NULL
+        WHERE ump.user_id = ${userId}::uuid AND ump.next_review_at <= ${now}::timestamptz
+          AND ${reviewableSql(userId, sql`ump.meaning_id`)}
+        ORDER BY retrievability, ump.meaning_id
+        LIMIT ${limit}
+      )
+      -- Labels and speaking order only for the picked rows; callers compare speakingOrder among them alone.
       SELECT p.snapshot, st.id AS "topicId", st.name AS "topicName", st.personal,
-        row_number() OVER (ORDER BY ${speakingRankSql}, sp.last_assessed_at NULLS FIRST, ump.meaning_id) AS "speakingOrder"
-      FROM user_meaning_progress ump
-      JOIN active_meaning_publications a ON a.meaning_id = ump.meaning_id AND a.locale = ${locale} AND a.recalled_at IS NULL
-      JOIN meaning_publications p ON p.id = a.publication_id
+        row_number() OVER (ORDER BY ${speakingRankSql}, sp.last_assessed_at NULLS FIRST, d.meaning_id) AS "speakingOrder"
+      FROM due d
+      JOIN meaning_publications p ON p.id = d.publication_id
       LEFT JOIN LATERAL (
         SELECT t.id, COALESCE(tl.title, t.title) AS name, t.owner_user_id IS NOT NULL AS personal
         FROM topic_meanings tm
         JOIN topics t ON t.id = tm.topic_id
         JOIN collections c ON c.id = t.collection_id
-        LEFT JOIN user_learning_scope s ON s.user_id = ump.user_id AND s.collection_id = t.collection_id
-        LEFT JOIN user_active_topics uat ON uat.user_id = ump.user_id AND uat.topic_id = t.id
+        LEFT JOIN user_learning_scope s ON s.user_id = d.user_id AND s.collection_id = t.collection_id
+        LEFT JOIN user_active_topics uat ON uat.user_id = d.user_id AND uat.topic_id = t.id
         LEFT JOIN topic_localizations tl ON tl.topic_id = t.id AND tl.locale = ${uiLocale}
-        WHERE tm.meaning_id = ump.meaning_id
-          AND (t.owner_user_id = ump.user_id OR (t.owner_user_id IS NULL AND t.status = ${CONTENT_STATUS.PUBLISHED}))
+        WHERE tm.meaning_id = d.meaning_id
+          AND (t.owner_user_id = d.user_id OR (t.owner_user_id IS NULL AND t.status = ${CONTENT_STATUS.PUBLISHED}))
         ORDER BY (t.owner_user_id IS NULL AND s.user_id IS NOT NULL AND uat.topic_id IS NOT NULL) DESC,
-          (t.id = ump.learned_via_topic_id) IS TRUE DESC,
+          (t.id = d.learned_via_topic_id) IS TRUE DESC,
           t.owner_user_id IS NOT NULL, c.slug, t.slug, tm.curated_rank
         LIMIT 1) st ON true
-      LEFT JOIN (${learnedFormsSql(userId)}) f ON f.meaning_id = ump.meaning_id
+      LEFT JOIN (${learnedFormsSql(userId)}) f ON f.meaning_id = d.meaning_id
       LEFT JOIN (${formStateSql(userId)}) sp ON sp.form = f.form
-      WHERE ump.user_id = ${userId}::uuid AND ump.next_review_at <= ${now}::timestamptz
-        AND ${reviewableSql(userId, sql`ump.meaning_id`)}
-      ORDER BY power(1 + ${FACTOR}::float8 * ${elapsedDays} / ump.stability, ${DECAY}::float8), ump.meaning_id
-      LIMIT ${limit}`);
+      ORDER BY d.retrievability, d.meaning_id`);
     return rows.map((r) => ({
       snapshot: r.snapshot,
       sourceTopic: r.topicId ? { id: r.topicId, name: r.topicName!, personal: r.personal! } : null,
@@ -305,15 +312,19 @@ export class PlannerRepository {
   }
 
   // Unreviewed AI text stays out, including AI translations of curated meanings: it reaches only learners who chose it.
+  // Sample on the narrow tables first: reading every snapshot of the catalog is the cost (docs/scalability-review.md §4).
   distractorPool(locale: string, limit: number) {
     return this.db.execute<DistractorView>(sql`
       SELECT p.snapshot->>'wordId' AS "wordId", p.snapshot->>'lemma' AS lemma, p.snapshot->>'meaningText' AS "meaningText"
-      FROM active_meaning_publications a
-      JOIN meaning_publications p ON p.id = a.publication_id
-      JOIN meaning_localizations ml ON ml.meaning_id = a.meaning_id AND ml.locale = a.locale
-      WHERE a.locale = ${locale} AND a.recalled_at IS NULL AND ml.origin = ${MEANING_ORIGIN.CURATED}
-      ORDER BY random()
-      LIMIT ${limit}`).then((r) => r.rows);
+      FROM (
+        SELECT a.publication_id
+        FROM active_meaning_publications a
+        JOIN meaning_localizations ml ON ml.meaning_id = a.meaning_id AND ml.locale = a.locale
+        WHERE a.locale = ${locale} AND a.recalled_at IS NULL AND ml.origin = ${MEANING_ORIGIN.CURATED}
+        ORDER BY random()
+        LIMIT ${limit}
+      ) s
+      JOIN meaning_publications p ON p.id = s.publication_id`).then((r) => r.rows);
   }
 
   overrides(userId: string, meaningIds: string[], locale: string) {

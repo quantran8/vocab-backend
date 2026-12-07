@@ -126,7 +126,6 @@ export const POLICY = {
     comebackMinForgets: 2,
     studyHoursMinSessions: 5,
     topTopics: 6,
-    puzzlePicturesShown: 5,
     dayPartStartHours: { [DAY_PART.MORNING]: 5, [DAY_PART.AFTERNOON]: 12, [DAY_PART.EVENING]: 18, [DAY_PART.NIGHT]: 23 } as Record<DayPart, number>,
     // Edition (yearly look) per year; a year not listed uses its own number.
     editions: {} as Record<number, string>,
@@ -249,5 +248,5 @@ export const POLICY = {
   },
   // Admin bulk TTS: ElevenLabs allows 2 requests at once on the free plan (more on paid ones).
   audio: { maxBatchSize: 50, defaultBatchSize: 20, ttsConcurrency: 2, maxRefreshBatch: 200, maxUploadBytes: 5 * 1024 * 1024 },
-  customWords: { maxRoadmapWords: 500, dailyLookups: 30, maxTextLength: 64, maxContextLength: 200, maxMeaningsPerWord: 8, maxSensesPerDraft: 3, translationRetry: { baseMs: 5 * 60_000, maxMs: 24 * 3_600_000 } },
+  customWords: { maxRoadmapWords: 500, dailyLookups: 30, maxTextLength: 64, maxContextLength: 200, maxMeaningsPerWord: 8, maxSensesPerDraft: 3, jobRetry: { baseMs: 5 * 60_000, maxMs: 24 * 3_600_000, maxAttempts: 10, maxErrorLength: 500 } },
 } as const;

@@ -20,6 +20,6 @@
     "incremental": true,
     "types": ["vitest/globals", "node"]
   },
-  "include": ["src", "test"],
+  "include": ["src", "test", "bench", "vitest.bench.config.ts"],
   "exclude": ["node_modules", "dist"]
 }

@@ -469,3 +469,7 @@ export type SpeechTier = (typeof SPEECH_TIER)[keyof typeof SPEECH_TIER];
 
 export const PLAN_TIER = { FREE: 'free', PREMIUM: 'premium' } as const;
 export type PlanTier = (typeof PLAN_TIER)[keyof typeof PLAN_TIER];
+
+/** Background jobs whose failures are kept in job_failures. */
+export const JOB_KIND = { TRANSLATION: 'translation', AUDIO: 'audio' } as const;
+export type JobKind = (typeof JOB_KIND)[keyof typeof JOB_KIND];
