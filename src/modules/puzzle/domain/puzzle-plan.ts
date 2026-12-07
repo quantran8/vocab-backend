@@ -16,10 +16,11 @@ export interface SpellingQuestion extends QuestionBase, SpellingError { meaning:
 export interface WagerContext { text: string; start: number; end: number }
 /**
  * Names its Meaning only through `context`, for the learner to work out; `context` is null when every meaning of the word
- * stresses the same syllable. Every `wrongIndex` counts on the original
- * `shown`, whatever was fixed before.
+ * stresses the same syllable. Every `wrongIndex` counts on the original `shown`, whatever was fixed before.
  */
-export interface WagerQuestion extends Omit<StressQuestion, 'meaning' | 'partOfSpeech'> { context: WagerContext | null; shown: string; errors: SpellingError[] }
+export interface WagerQuestion extends Omit<StressQuestion, 'meaning' | 'partOfSpeech'> {
+  context: WagerContext | null; shown: string; errors: SpellingError[];
+}
 
 export interface PuzzleSet {
   /** Stages with at least one question, in playing order. */

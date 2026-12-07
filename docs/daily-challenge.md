@@ -84,7 +84,7 @@ Dòng không đạt thì không nạp.
 `word_misspellings.id` phải giữ nguyên khi nạp lại, để việc đổi lỗi sai giữa các lần gặp không bị mất.
 
 **Cho câu cược và luật 11:**
-- Từ từ 6 chữ cái và 2 âm tiết trở lên cần ít nhất hai lỗi ở hai chỗ cách nhau ít nhất một chữ, thì mới dùng được ở câu cược.
+- Từ từ 6 chữ cái và 2 âm tiết trở lên cần ít nhất hai lỗi nằm sau âm tiết đầu, ở hai chỗ cách nhau ít nhất một chữ, thì mới dùng được ở câu cược. Lỗi ở âm tiết đầu vẫn dùng được cho chặng chính tả.
 - Không soạn toàn lỗi đổi nguyên âm. Mỗi từ nên có một lỗi kiểu khác (chữ đôi, phụ âm, chữ thừa) nếu có lỗi tự nhiên.
 
 Từ người học tự thêm, nếu pipeline chưa có dữ liệu, chỉ xuất hiện ở chặng nối.
@@ -220,7 +220,7 @@ Một câu SQL trả về tối đa `poolScanLimit` (500) từ, mỗi từ một
 | Nối | Mọi từ dùng được |
 | Trọng âm | `words.syllables` khác `NULL` và có nghĩa đã học mà `pronunciations.stressed_index` khác `NULL` (của đúng IPA đã publish). Câu hỏi dùng nghĩa đó, chọn theo seed |
 | Chính tả | Có ít nhất một dòng `word_misspellings` |
-| Câu cược | Từ 6 chữ cái và 2 âm tiết trở lên, có nghĩa đã học hỏi trọng âm được (và có câu ví dụ, khi các nghĩa của từ nhấn khác nhau), và ghép được ít nhất hai lỗi chính tả (mục "Câu cược") |
+| Câu cược | Từ 6 chữ cái và 2 âm tiết trở lên, có nghĩa đã học hỏi trọng âm được (và có câu ví dụ, khi các nghĩa của từ nhấn khác nhau), và ghép được ít nhất hai lỗi chính tả nằm sau âm tiết đầu (mục "Câu cược") |
 
 ### So sánh hai từ (luật 7)
 
@@ -255,6 +255,7 @@ Một từ, hai bước: sửa hết lỗi chính tả, rồi chạm âm tiết 
 
 - Seed chọn **1, 2 hoặc 3 lỗi** theo `wager.errorWeights` (25/50/25), không quá số lỗi ghép được của từ. Mọi từ cược đều phải ghép được ít nhất hai lỗi, nên không từ nào để lộ là chỉ có một lỗi.
 - **Ghép lỗi:** mỗi dòng `word_misspellings` là một chỗ sửa so với lemma. Áp các chỗ đã chọn từ cuối từ về đầu từ, rồi tính lại `wrongIndex` trên từ đã ghép. Hai lỗi ghép được với nhau khi giữa chúng còn ít nhất một chữ đúng.
+- **Giữ nguyên âm tiết đầu:** câu cược chỉ ghép các lỗi có `wrongIndex` từ độ dài `syllables[0]` trở đi (lỗi thừa chữ ở đầu âm tiết thứ hai vẫn được). App không đánh dấu gì: các chữ đó chạm và sửa được như mọi chữ khác, sửa thì từ sai. Không có gợi ý nào, nên người chơi phải tự nhận ra từ; nhận ra từ dựa chủ yếu vào phần đầu từ, nên làm méo âm tiết đầu (*cummunety*) biến câu cược thành đoán từ, độ khó khi đó theo từ chứ không theo trình độ. Giữ nó (*communety*) thì câu cược chỉ còn đo chính tả và trọng âm.
 - Kiểm tra lại bằng hàm thuần: áp đủ các cách sửa đúng thì phải ra lemma, thiếu một cách thì không.
 - Không có câu cược khi bộ tranh chỉ còn thiếu 1 mảnh, hoặc không còn mảnh nào để giành.
 
@@ -368,9 +369,9 @@ Gọi khi mở màn chính lúc `state = ready`, body `{}`. `201` khi tạo mớ
                  "shown": "salery", "wrongIndex": 3, "fixes": ["i", "a", "o"], "correctFix": "a" }],
   "wager": { "id": "q14", "word": "prescription", "ipa": "/prɪˈskrɪpʃn/", "audioUrl": null,   // null: không có câu cược
              "context": null,   // { "text", "start", "end" } khi các nghĩa của từ nhấn khác nhau
-             "shown": "priscribtion",
-             "errors": [{ "wrongIndex": 2, "fixes": ["a", "e", "o"], "correctFix": "e" },
-                        { "wrongIndex": 7, "fixes": ["d", "p", "t"], "correctFix": "p" }],
+             "shown": "preskripsion",
+             "errors": [{ "wrongIndex": 4, "fixes": ["s", "c", "g", "q", ""], "correctFix": "c" },
+                        { "wrongIndex": 8, "fixes": ["c", "t", "z", "x", ""], "correctFix": "t" }],
              "syllables": ["pre", "scrip", "tion"], "stressedIndex": 1 },
   "notice": { "repeatsWords": true, "isShort": true } }
 ```

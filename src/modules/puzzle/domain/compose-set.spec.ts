@@ -21,8 +21,8 @@ const word = (i: number, { stressedIndex = i % 3, ...over }: WordOver = {}): Poo
   return {
     wordId: `w${i}`, lemma, learnedAt: new Date(Date.UTC(2027, 0, 1, 0, i)).toISOString(),
     syllables: [lemma.slice(0, 3), lemma.slice(3, 6), lemma.slice(6)], stressVaries: false,
-    // A vowel swap and a doubled consonant, far enough apart to combine.
-    misspellings: [swap(lemma, 1, lemma[1] === 'a' ? 'e' : 'a', ['o', 'x']), extra(lemma, 5, lemma[5], ['q', 'x'])],
+    // A vowel swap and a doubled consonant past the first syllable, far enough apart to combine.
+    misspellings: [swap(lemma, 4, lemma[4] === 'a' ? 'e' : 'a', ['o', 'x']), extra(lemma, 6, lemma[6], ['q', 'x'])],
     meanings: [{ meaningId: `m${i}`, gloss: `nghĩa ${i}`, partOfSpeech: 'noun', cefr: 'B1', ipa: `/${lemma}/`, audioUrl: null, stressedIndex,
       example: { text: `I saw ${lemma} today.`, start: 6, end: 6 + lemma.length } }],
     history: {}, ...over,
@@ -185,7 +185,7 @@ describe('composeSet', () => {
 
   describe('wager', () => {
     const lemma = 'prescription';
-    const mistakes = [extra(lemma, 1, 'r', ['x', 'q']), swap(lemma, 5, 'k', ['s', 'g']), swap(lemma, 7, 'e', ['a', 'o'])];
+    const mistakes = [swap(lemma, 5, 'k', ['s', 'g']), swap(lemma, 7, 'e', ['a', 'o']), extra(lemma, 9, 't', ['d', 'p'])];
     const long = (over: Partial<PoolWord> = {}) => [
       ...pool(16, () => ({ misspellings: [] })),
       word(99, { lemma, syllables: ['pre', 'scrip', 'tion'], stressedIndex: 1, misspellings: mistakes, learnedAt: '2020-01-01T00:00:00Z', ...over }),
@@ -203,6 +203,15 @@ describe('composeSet', () => {
         for (const e of wager!.errors) expect(applyFixes(wager!.shown, wager!.errors.filter((x) => x !== e))).not.toBe(lemma);
       }
       expect([...sizes].sort()).toEqual([1, 2, 3]);
+    });
+
+    it('never puts a mistake in the first syllable', () => {
+      const early = [extra(lemma, 1, 'r', ['x', 'q']), swap(lemma, 2, 'i', ['a', 'o'])];
+      for (let i = 0; i < 30; i += 1) {
+        const { wager } = only(long({ misspellings: [...early, ...mistakes] }), { seed: `s${i}` });
+        expect(wager!.shown.startsWith('pre')).toBe(true);
+      }
+      expect(only(long({ misspellings: [...early, mistakes[0]] })).wager).toBeNull();
     });
 
     it('hints at its meaning only through an example of a meaning with stress', () => {
@@ -230,11 +239,14 @@ describe('composeSet', () => {
       expect(only(long({ misspellings: mistakes.slice(0, 1) })).wager).toBeNull();
       expect(only(long({ misspellings: [swap(lemma, 5, 'k', ['s', 'g']), swap(lemma, 6, 'l', ['n', 'w'])] })).wager).toBeNull();
       expect(only(long({ syllables: ['prescription'] })).wager).toBeNull();
-      expect(only(long({ syllables: ['prescrip', 'tion'] })).wager?.word).toBe(lemma);
+      expect(only(long({ syllables: ['pre', 'scription'] })).wager?.word).toBe(lemma);
+      expect(only(long({ syllables: ['prescrip', 'tion'] })).wager).toBeNull();
+      // Two mistakes past a first syllable of three letters.
       const short = (shortLemma: string, syllables: string[]) => only(long({
-        lemma: shortLemma, syllables, misspellings: [extra(shortLemma, 1, 'r', ['x', 'q']), swap(shortLemma, 4, 'e', ['a', 'o'])],
+        lemma: shortLemma, syllables, misspellings: [extra(shortLemma, 3, shortLemma[3], ['x', 'q']), swap(shortLemma, 4, 'e', ['a', 'o'])],
       })).wager?.word ?? null;
-      expect(short('profit', ['prof', 'it'])).toBe('profit');
+      expect(short('profit', ['pro', 'fit'])).toBe('profit');
+      expect(short('rapids', ['rap', 'ids'])).toBe('rapids');
       expect(short('rapid', ['rap', 'id'])).toBeNull();
       expect(only(long(), { lastWagerLemma: 'information' }).wager).toBeNull();
       expect(only(long(), { lastWagerLemma: 'expensive' }).wager?.word).toBe(lemma);

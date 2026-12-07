@@ -52,22 +52,40 @@ describe('year review', () => {
     expect(await review()).toMatchObject({ season: null, years: [], review: null });
   });
 
-  it('opens on 1 December with the year so far, and the shortest set of pages', async () => {
+  it('opens on 1 December with the closed period, and the shortest set of pages', async () => {
     const seeded = await onboard(3);
     await learn(2);
     toDecember();
     const body = await review();
     expect(body).toMatchObject({ today: '2026-12-01', season: { year: 2026 }, years: [{ year: 2026, edition: '2026', activeDays: 1, newWords: 2 }] });
-    expect(body.review).toMatchObject({ year: 2026, edition: '2026', complete: false });
+    expect(body.review).toMatchObject({ year: 2026, edition: '2026', complete: true, period: { start: '2025-12-01', end: '2026-11-30' } });
     const { pages } = body.review;
     expect(pages.opening).toEqual({ firstStudyDay: '2026-11-02' });
     expect(pages.vocabulary).toMatchObject({ newWords: 2, newMeanings: 2, newMeaningsOfKnownWords: 0, peakMonth: { month: '2026-11', newWords: 2 } });
-    expect(pages.vocabulary.months).toHaveLength(12);
+    expect(pages.vocabulary.months.map((m: { month: string }) => m.month)).toEqual(['2025-12', '2026-01', '2026-02', '2026-03',
+      '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11']);
     expect(pages.firstAndLatestWord).toMatchObject({ first: { learnedOn: '2026-11-02' }, latest: { learnedOn: '2026-11-02' }, wordsBetween: 0 });
     expect(pages.firstAndLatestWord.first.meaningText).toEqual(expect.any(String));
     expect(pages.topics).toMatchObject({ topicCount: 1, top: [{ topicId: seeded.topicId, count: 2 }], others: null, finished: [] });
     expect(pages.rhythm).toMatchObject({ activeDays: 1, studySessions: 1, peakDay: { date: '2026-11-02', sessions: 1 }, studiedWeeks: 1 });
     expect(pages).toMatchObject({ comeback: null, reviews: null, studyHours: null, speaking: null, puzzle: null });
+  });
+
+  it('never changes once open: December counts toward the next year', async () => {
+    await onboard(4);
+    await learn(1);
+    toDecember(); // 2026-12-01
+    const before = (await review()).review;
+    await learn(2);
+    const after = await review(2026);
+    expect(after.review.pages.vocabulary.newWords).toBe(before.pages.vocabulary.newWords);
+    expect(after.review.pages.rhythm.activeDays).toBe(before.pages.rhythm.activeDays);
+    expect(after.years).toEqual([{ year: 2026, edition: '2026', activeDays: 1, newWords: 1 }]);
+    h.clock.advance(366 * DAY); // 2027-12-02: the 2027 set holds the December 2026 words
+    const next = (await review()).review;
+    expect(next).toMatchObject({ year: 2027, period: { start: '2026-12-01', end: '2027-11-30' } });
+    expect(next.pages.vocabulary.months[0]).toEqual({ month: '2026-12', newWords: 2 });
+    expect(next.pages.opening).toEqual({ firstStudyDay: '2026-12-01' });
   });
 
   it('reads the closed year all of January, and past years from the album after', async () => {

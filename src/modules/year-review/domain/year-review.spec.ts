@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayPartOf, isYearOpen, seasonYear, studyHours, YearReviewRow, yearReviewView } from './year-review';
+import { dayPartOf, isYearOpen, periodMonths, periodOf, seasonYear, studyHours, YearReviewRow, yearReviewView } from './year-review';
 
 const hours = (at: Record<number, number>) => Array.from({ length: 24 }, (_, h) => at[h] ?? 0);
 
@@ -9,7 +9,7 @@ const row = (over: Partial<YearReviewRow> = {}): YearReviewRow => ({
   firstStudyDay: '2027-03-01', activeDays: 1, completedSessions: 1, studySessions: 1,
   peakDay: { date: '2027-03-01', sessions: 1 }, weeks: [{ weekStart: '2027-03-01', activeDays: 1, goal: 3, reached: false }],
   goalWeeks: { reached: 0, total: 1 },
-  newWords: 3, newMeanings: 4, monthlyNewWords: hours({}).slice(0, 12).map((_, i) => (i === 2 ? 3 : 0)),
+  newWords: 3, newMeanings: 4, monthlyNewWords: hours({}).slice(0, 12).map((_, i) => (i === 3 ? 3 : 0)),
   firstWord: { wordId: 'w1', lemma: 'apple', meaningText: 'táo', learnedOn: '2027-03-01' },
   latestWord: { wordId: 'w3', lemma: 'cherry', meaningText: 'anh đào', learnedOn: '2027-03-01' },
   topics: [{ topicId: 't1', title: 'Food', iosIcon: null, color: null, count: 3, finishedOn: null }],
@@ -32,6 +32,13 @@ describe('year review season', () => {
     expect(isYearOpen(2027, '2027-12-01')).toBe(true);
     expect(isYearOpen(2026, '2027-06-01')).toBe(true);
     expect(isYearOpen(2028, '2027-12-31')).toBe(false);
+  });
+
+  it('counts 1 December of the year before to 30 November, closed the day before its season opens', () => {
+    expect(periodOf(2027)).toEqual({ start: '2026-12-01', end: '2027-11-30' });
+    expect(periodOf(2028)).toEqual({ start: '2027-12-01', end: '2028-11-30' });
+    expect(periodMonths(2027)).toEqual(['2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06',
+      '2027-07', '2027-08', '2027-09', '2027-10', '2027-11']);
   });
 });
 
@@ -62,7 +69,7 @@ describe('year review pages', () => {
 
   it('drops pages with nothing to say: the shortest set is opening, words, topics and rhythm', () => {
     const { review } = yearReviewView(row(), new Date());
-    expect(review).toMatchObject({ year: 2027, edition: '2027', complete: false });
+    expect(review).toMatchObject({ year: 2027, edition: '2027', complete: true, period: { start: '2026-12-01', end: '2027-11-30' } });
     const pages = review!.pages;
     expect(Object.entries(pages).filter(([, v]) => v !== null).map(([k]) => k))
       .toEqual(['opening', 'vocabulary', 'firstAndLatestWord', 'topics', 'rhythm']);
