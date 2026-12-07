@@ -37,7 +37,10 @@ class PoolShutdown implements OnApplicationShutdown {
       provide: DB,
       inject: [PG_POOL, QueryStats],
       useFactory: (pool: Pool, stats: QueryStats) =>
-        drizzle(pool, { schema, logger: { logQuery: () => { stats.count += 1; } } }),
+        drizzle(pool, { schema, logger: { logQuery: (query, params) => {
+          stats.count += 1;
+          stats.onQuery?.(query, params);
+        } } }),
     },
     PoolShutdown,
   ],

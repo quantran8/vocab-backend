@@ -12,6 +12,8 @@ export type Executor = Db | Tx;
 /** Counts statements issued through Drizzle; tests use it to assert query counts do not grow with data. */
 export class QueryStats {
   count = 0;
+  /** Set by `pnpm bench` to replay each statement under EXPLAIN. */
+  onQuery?: (query: string, params: unknown[]) => void;
 }
 
 /** Raw `sql` results return timestamptz as text, unlike the query builder. */
