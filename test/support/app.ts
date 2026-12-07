@@ -12,6 +12,7 @@ import request from 'supertest';
 import { seedTopic, SeedWord } from '../../src/seed/seed-content';
 import { AppModule } from '../../src/app.module';
 import { Clock } from '../../src/common/clock';
+import { YearReviewService } from '../../src/modules/year-review/services/year-review.service';
 import { ENTITLEMENT_SOURCE, ENTITLEMENT_STATUS, VALIDITY } from '../../src/common/constants/domain';
 import { addHours } from '../../src/common/constants/time';
 import { configureCors } from '../../src/common/http/cors';
@@ -330,6 +331,7 @@ export async function createHarness({ freePlan = false } = {}): Promise<Harness>
       clock.current = START;
       authUsers.length = 0;
       app.get(UserIdCache).clear();
+      app.get(YearReviewService).clear();
       app.get(RateLimiter).clear();
       Object.assign(lexical, { generated: [], translated: [], duplicateOf: null, ipa: undefined, error: undefined });
       lexical.lemmas.clear();

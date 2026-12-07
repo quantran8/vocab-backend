@@ -50,6 +50,15 @@ CREATE TABLE user_settings (
     CHECK ((new_word_override_until IS NOT NULL) = (new_word_override_mode IS NOT DISTINCT FROM 'until_date'))
 );
 
+-- Each change of weekly_session_goal, written by a trigger on user_settings.
+CREATE TABLE weekly_goal_changes (
+    user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+    changed_at TIMESTAMPTZ NOT NULL,
+    from_goal SMALLINT NOT NULL,
+    to_goal SMALLINT NOT NULL,
+    PRIMARY KEY (user_id, changed_at)
+);
+
 CREATE TABLE collections (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     slug TEXT NOT NULL UNIQUE,
