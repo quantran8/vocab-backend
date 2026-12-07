@@ -83,13 +83,14 @@ export const remainingNewWordsSql = (userId: string, locale: SQL) => newWordsInS
 /** Unknown Words in the learner's own roadmap. */
 export const pendingCustomWordsSql = (userId: string, locale: SQL) => newWordsInSql(userId, customMembershipSql(userId, locale));
 
-/** Meanings Daily may still teach as expansions (`expansionPoolSql`), before the settled check. */
-export const remainingExpansionsSql = (userId: string, locale: SQL, expand: SQL) => sql`(
-  SELECT count(*)::int FROM (${expansionPoolSql(userId, locale, expand)}) ep)`;
-
-/** Known Words Daily can expand now: one Meaning each, roadmap or settled, as `newTargets` picks them. */
-export const expansionsReadySql = (userId: string, locale: SQL, expand: SQL) => sql`(
-  SELECT count(DISTINCT ep.word_id)::int FROM (${expansionPoolSql(userId, locale, expand)}) ep WHERE ep.roadmap OR ep.settled)`;
+/**
+ * Both expansion counts from one pass over `expansionPoolSql`: `remaining`, the Meanings Daily may still teach as
+ * expansions before the settled check, and `ready`, the known Words Daily can expand now (roadmap or settled), as
+ * `newTargets` picks them.
+ */
+export const expansionCountsSql = (userId: string, locale: SQL, expand: SQL) => sql`
+  SELECT count(*)::int AS remaining, (count(DISTINCT ep.word_id) FILTER (WHERE ep.roadmap OR ep.settled))::int AS ready
+  FROM (${expansionPoolSql(userId, locale, expand)}) ep`;
 
 /** R: distinct scope Meanings not learned yet. */
 export const remainingNewSql = (userId: string, locale: SQL) => sql`(
