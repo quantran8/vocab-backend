@@ -65,6 +65,14 @@ export const userSettings = pgTable('user_settings', {
   expandKnownWords: boolean('expand_known_words').notNull().default(true),
 });
 
+// Written by a trigger on user_settings (drizzle/0034_weekly_goal_changes.sql).
+export const weeklyGoalChanges = pgTable('weekly_goal_changes', {
+  userId: uuid('user_id').notNull(),
+  changedAt: ts('changed_at').notNull(),
+  fromGoal: smallint('from_goal').notNull(),
+  toGoal: smallint('to_goal').notNull(),
+}, (t) => [primaryKey({ columns: [t.userId, t.changedAt] })]);
+
 export const collections = pgTable('collections', {
   id: id(),
   slug: text('slug').notNull().unique('collections_slug_key'),

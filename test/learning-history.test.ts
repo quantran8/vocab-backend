@@ -314,6 +314,17 @@ describe('learning journey history', () => {
       expect((await journey('week')).period.goalWeeks).toEqual({ reached: 1, total: 1 });
     });
 
+    it('judges a past week by the goal it had, not by today\'s', async () => {
+      await onboard(3);
+      await settings({ weeklySessionGoal: 1 });
+      await learn(1); // week of 11-02 reached with goal 1
+      h.clock.advance(24 * 7);
+      await settings({ weeklySessionGoal: 3 }); // from the week of 11-09
+      await practice();
+      h.clock.advance(24 * 7); // 11-09 missed (1 of 3), now Monday 11-16
+      expect((await journey('all')).period.goalWeeks).toEqual({ reached: 1, total: 2 });
+    });
+
     it('counts a reviewed Word once across Meanings and sessions', async () => {
       const seeded = await onboard(2);
       await learn(2);
