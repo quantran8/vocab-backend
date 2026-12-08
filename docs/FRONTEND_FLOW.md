@@ -273,11 +273,11 @@ Hiển thị thẻ, người dùng bấm tiếp tục. Chỉ cần ghi nhớ `id
 
 Từ mới được chia thành nhóm tối đa 3 Meaning (`introBatchSize`); loại nào chỉ có 1 Meaning thì nhóm của nó chỉ có 1. Mỗi nhóm gồm các `learn` card liên tiếp, rồi mới đến 5 vòng practice, **xen kẽ** giữa các Meaning trong nhóm; nhóm sau bắt đầu khi nhóm trước xong. Từ mới (`new_word`) và nghĩa mới (`expansion`) không bao giờ chung nhóm: xong hết bài của từ mới mới đến `learn` card đầu tiên của nghĩa mới, để app mở mỗi phần bằng một màn riêng:
 
-1. `select/gloss` (sau khi cả nhóm đã có `learn` card)
+1. `select/gloss`, luôn với prompt text (sau khi cả nhóm đã có `learn` card)
 2. `select/reverseGloss`
 3. Recall: `typing/meaningRecall` hoặc `flyReorder/spellingRecall` (task này là "first recall", **bắt buộc có ít nhất một lần submit**). `flyReorder` chỉ dùng cho từ ≤ 8 grapheme (`POLICY.practice.flyReorderMaxTiles`), từ dài hơn luôn ra `typing` vì tile quá nhỏ trên UI
 4. `recording/scriptedPronunciation`
-5. `select/gloss` lần nữa
+5. `select/gloss` lần nữa, luôn với prompt audio (nghe từ rồi chọn nghĩa); từ không có audio thì dùng prompt text
 
 Task ôn tập (due review) đứng trước phần từ mới.
 

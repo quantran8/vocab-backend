@@ -200,9 +200,10 @@ function withRecordings(tasks: ResolvedTask[], input: PlanInput) {
   return result;
 }
 
-function buildGloss(target: MeaningSnapshot, { pool, ctx, rng }: PlanInput) {
+// Falls back to text when the word has no playable audio.
+function buildGloss(target: MeaningSnapshot, { pool, ctx, rng }: PlanInput, prompt: PromptType = pickModality(rng)) {
   return (
-    buildSelectGloss(target, pool, pickModality(rng), ctx, rng) ?? buildSelectGloss(target, pool, PROMPT_TYPE.TEXT, ctx, rng)
+    buildSelectGloss(target, pool, prompt, ctx, rng) ?? buildSelectGloss(target, pool, PROMPT_TYPE.TEXT, ctx, rng)
   );
 }
 
@@ -216,7 +217,7 @@ function buildNewSlot(slot: TaskSlot, target: MeaningSnapshot, input: PlanInput)
     const fly = slot.template === TEMPLATE.FLY_REORDER ? buildFlyReorder(target, ctx, rng) : null;
     return fly ?? buildTypingRecall(target, ctx);
   }
-  return slot.variant === VARIANT.REVERSE_GLOSS ? buildSelectReverse(target, pool, ctx, rng) : buildGloss(target, input);
+  return slot.variant === VARIANT.REVERSE_GLOSS ? buildSelectReverse(target, pool, ctx, rng) : buildGloss(target, input, slot.prompt);
 }
 
 // C29/C30: a Meaning lacking any mandatory group is dropped before issue. Recording is optional, so it is not one.

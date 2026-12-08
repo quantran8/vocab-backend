@@ -29,7 +29,11 @@ export const POLICY = {
     // Daily with speaking on: at most this many due words also get a recording [TRIAL].
     dailySpeakingCap: 5,
   },
-  newLearning: { introBatchSize: 3, selectOptionCount: 4, recallTypingWeight: 0.5, matchPairCount: 4 },
+  newLearning: {
+    introBatchSize: 3, selectOptionCount: 4, recallTypingWeight: 0.5, matchPairCount: 4,
+    // Wrong options are drawn at random from candidates within this shape distance of the closest ones.
+    distractorShapeSlack: 0.35,
+  },
   practice: {
     // Speaking mode: recordings per session [TRIAL].
     speakingTaskCap: 10,
