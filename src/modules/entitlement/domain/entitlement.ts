@@ -17,9 +17,14 @@ export interface FreeLimits {
   newWordsUsed: number;
 }
 
+/** The expiry stored for a purchase that never ends (a non-consumable). */
+export const LIFETIME_EXPIRES_AT = new Date('9999-12-31T00:00:00.000Z');
+
 export interface PlanView {
   tier: PlanTier;
   premiumUntil: Date | null;
+  /** Premium for life: `premiumUntil` is then `LIFETIME_EXPIRES_AT`, not a date to show. */
+  lifetime: boolean;
   source: EntitlementSource | null;
   productId: string | null;
   autoRenew: boolean | null;
@@ -38,10 +43,22 @@ export function currentEntitlement(rows: EntitlementRow[], now: Date): Entitleme
 export function planView(rows: EntitlementRow[], now: Date, free: FreeLimits): PlanView {
   const current = currentEntitlement(rows, now);
   if (current) {
-    return { tier: PLAN_TIER.PREMIUM, premiumUntil: current.expiresAt, source: current.source, productId: current.productId, autoRenew: current.autoRenew, limits: null };
+    return {
+      tier: PLAN_TIER.PREMIUM, premiumUntil: current.expiresAt, lifetime: current.expiresAt >= LIFETIME_EXPIRES_AT,
+      source: current.source, productId: current.productId, autoRenew: current.autoRenew, limits: null,
+    };
   }
-  return { tier: PLAN_TIER.FREE, premiumUntil: null, source: null, productId: null, autoRenew: null, limits: free };
+  return { tier: PLAN_TIER.FREE, premiumUntil: null, lifetime: false, source: null, productId: null, autoRenew: null, limits: free };
 }
+
+export interface LimitOffer {
+  productId: string;
+  expiresAt: Date;
+}
+
+/** The limit offer goes to a free learner out of new words who never had Premium. Rules: docs/DECISIONS.md (Limit offer). */
+export const limitOfferEligible = (rows: EntitlementRow[], plan: PlanView) =>
+  rows.length === 0 && !!plan.limits && plan.limits.newWordsUsed >= plan.limits.maxNewWords;
 
 /** New words the free tier still allows, or null when nothing limits them. */
 export const freeRemaining = (plan: PlanView): number | null =>

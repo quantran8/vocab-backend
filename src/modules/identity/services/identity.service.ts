@@ -19,7 +19,7 @@ export class IdentityService {
   ) {}
 
   async getMe(userId: string) {
-    const [user, plan] = await Promise.all([this.repository.findProfile(userId), this.entitlements.plan(userId)]);
+    const [user, { plan, limitOffer }] = await Promise.all([this.repository.findProfile(userId), this.entitlements.planAndOffer(userId)]);
     if (!user) throw new ApiError('NOT_FOUND', 'User not found');
     const speechAllowance = await this.speechQuota.allowance(userId, plan);
     const { learningScope, activeTopics, effortTotals, usernameGenerated, usernameChangedAt, ...profile } = user;
@@ -32,6 +32,7 @@ export class IdentityService {
       },
       scope: learningScope && { collectionId: learningScope.collectionId, topicIds: activeTopics.map((t) => t.topicId) },
       plan,
+      limitOffer,
       speechAllowance,
       features: this.entitlements.features(),
     };

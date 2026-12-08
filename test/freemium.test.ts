@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { CONTENT_STATUS, TEMPLATE } from '../src/common/constants/domain';
-import { appStoreNotifications, redeemCodes, speechUsage, topics, userEntitlements } from '../src/db/schema';
+import { appStoreNotifications, limitOffers, redeemCodes, speechUsage, topics, userEntitlements } from '../src/db/schema';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers, tasksOf } from './support/driver';
 import { seedSenses } from './support/senses';
@@ -59,8 +59,37 @@ describe('freemium', () => {
   it('reports the free plan and the flags on /me', async () => {
     expect(await me()).toMatchObject({
       plan: { tier: 'free', premiumUntil: null, limits: { maxTopics: 2, maxNewWords: 3, newWordsUsed: 0 } },
-      features: { freemiumEnabled: true, redeemEnabled: true, adEverySessions: 3 },
+      features: {
+        freemiumEnabled: true, redeemEnabled: true, adEverySessions: 3,
+        appStorePaywall: ['syll.premium.yearly', 'syll.premium.halfyear', 'syll.premium.monthly', 'syll.premium.lifetime'],
+      },
+      limitOffer: null,
     });
+  });
+
+  it('opens the limit offer for 48 hours once the free words run out, and only once', async () => {
+    const [a] = await onboard();
+    await api('put', '/v1/me/scope').send({ collectionId: a.collectionId, topicIds: [a.topicId] }).expect(200);
+    const first = await plan();
+    await api('post', `/v1/sessions/${first.sessionId}/commit`).send(answers(first)).expect(200);
+
+    const startedAt = h.clock.now().getTime();
+    const offer = { productId: 'syll.premium.yearly.welcome', expiresAt: new Date(startedAt + 48 * 3_600_000).toISOString() };
+    expect((await me()).limitOffer).toEqual(offer);
+    h.clock.advance(47);
+    expect((await me()).limitOffer).toEqual(offer);
+    h.clock.advance(1);
+    expect((await me()).limitOffer).toBeNull();
+    expect(await h.count(limitOffers)).toBe(1);
+  });
+
+  it('gives no limit offer to a learner who had Premium before', async () => {
+    const [a] = await onboard();
+    await api('put', '/v1/me/scope').send({ collectionId: a.collectionId, topicIds: [a.topicId] }).expect(200);
+    await api('post', '/v1/me/subscriptions/appstore').send({ signedTransaction: jws(transaction({ expiresDate: h.clock.now().getTime() - DAY })) }).expect(200);
+    const first = await plan();
+    await api('post', `/v1/sessions/${first.sessionId}/commit`).send(answers(first)).expect(200);
+    expect(await me()).toMatchObject({ plan: { tier: 'free', limits: { newWordsUsed: 3 } }, limitOffer: null });
   });
 
   it('tells onboarding before sign-up the free topic cap', async () => {
@@ -172,6 +201,15 @@ describe('freemium', () => {
       const other = await h.token('free-2');
       const res = await api('post', '/v1/me/subscriptions/appstore', other).send({ signedTransaction: jws(transaction()) }).expect(409);
       expect(res.body.code).toBe('APPSTORE_TRANSACTION_OWNED');
+    });
+
+    it('grants Premium for life from a non-consumable, until a refund', async () => {
+      const once = transaction({ productId: 'syll.premium.lifetime', type: 'Non-Consumable', expiresDate: undefined, purchaseDate: h.clock.now().getTime() });
+      const { body } = await api('post', '/v1/me/subscriptions/appstore').send({ signedTransaction: jws(once) }).expect(200);
+      expect(body).toMatchObject({ tier: 'premium', lifetime: true, productId: 'syll.premium.lifetime', premiumUntil: '9999-12-31T00:00:00.000Z' });
+      h.clock.advance(1);
+      await notify('REFUND', { ...once, revocationDate: h.clock.now().getTime(), signedDate: h.clock.now().getTime() }).expect(200);
+      expect((await me()).plan).toMatchObject({ tier: 'free', lifetime: false });
     });
 
     it('refuses other bundles, unknown products and unsigned production payloads', async () => {

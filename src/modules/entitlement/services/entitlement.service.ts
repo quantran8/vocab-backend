@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Clock } from '../../../common/clock';
 import { ApiError } from '../../../common/http/api-error';
 import { AppConfig } from '../../../config/app-config';
-import { currentEntitlement, freeRemaining, normalizeCode, planView, type PlanView } from '../domain/entitlement';
+import { currentEntitlement, freeRemaining, limitOfferEligible, normalizeCode, planView, type EntitlementRow, type LimitOffer, type PlanView } from '../domain/entitlement';
 import { EntitlementRepository, type NewRedeemCode } from '../repositories/entitlement.repository';
 
 /** The server decides who is Premium; every limit below reads this, never the client. */
@@ -11,7 +11,20 @@ export class EntitlementService {
   constructor(private readonly repository: EntitlementRepository, private readonly config: AppConfig, private readonly clock: Clock) {}
 
   async plan(userId: string, now = this.clock.now()): Promise<PlanView> {
+    return this.planFrom(userId, await this.repository.entitlements(userId), now);
+  }
+
+  /** `plan` plus the limit offer still open to the learner, which the first read out of free words starts. */
+  async planAndOffer(userId: string, now = this.clock.now()): Promise<{ plan: PlanView; limitOffer: LimitOffer | null }> {
     const rows = await this.repository.entitlements(userId);
+    const plan = await this.planFrom(userId, rows, now);
+    const productId = this.config.appStoreLimitOfferProductId;
+    if (!productId || this.config.limitOfferHours === 0 || !limitOfferEligible(rows, plan)) return { plan, limitOffer: null };
+    const expiresAt = await this.repository.startLimitOffer(userId, now, new Date(now.getTime() + this.config.limitOfferHours * 3_600_000));
+    return { plan, limitOffer: expiresAt > now ? { productId, expiresAt } : null };
+  }
+
+  private async planFrom(userId: string, rows: EntitlementRow[], now: Date) {
     // The count is only read when the free tier applies.
     const newWordsUsed = !currentEntitlement(rows, now) ? await this.repository.learnedCount(userId) : 0;
     return planView(rows, now, { maxTopics: this.config.freeMaxTopics, maxNewWords: this.config.freeMaxNewWords, newWordsUsed });
@@ -29,6 +42,7 @@ export class EntitlementService {
       freemiumEnabled: true,
       redeemEnabled: this.config.redeemEnabled,
       adEverySessions: this.config.adEverySessions,
+      appStorePaywall: this.config.appStorePaywallProductIds,
     };
   }
 

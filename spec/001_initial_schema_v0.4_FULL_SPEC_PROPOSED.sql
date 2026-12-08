@@ -715,6 +715,11 @@ CREATE TABLE redeem_code_uses (
     redeemed_at TIMESTAMPTZ NOT NULL,
     PRIMARY KEY (code, user_id)
 );
+CREATE TABLE limit_offers (
+    user_id UUID PRIMARY KEY REFERENCES app_user(id) ON DELETE CASCADE,
+    started_at TIMESTAMPTZ NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL CHECK (expires_at >= started_at)
+);
 
 -- Content reports: learner feedback on catalog content, reviewed by admins; never touches learning state.
 CREATE TABLE content_reports (
