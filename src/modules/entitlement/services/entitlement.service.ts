@@ -43,6 +43,7 @@ export class EntitlementService {
       redeemEnabled: this.config.redeemEnabled,
       adEverySessions: this.config.adEverySessions,
       appStorePaywall: this.config.appStorePaywallProductIds,
+      playStorePaywall: this.config.playStorePaywallProductIds,
     };
   }
 

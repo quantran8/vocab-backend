@@ -22,7 +22,7 @@ import { AdminService } from '../../src/modules/admin/services/admin.service';
 import { AudioStorage } from '../../src/modules/custom-words/providers/audio-storage';
 import { ApiError } from '../../src/common/http/api-error';
 import type { EntitlementRow } from '../../src/modules/entitlement/domain/entitlement';
-import type { PlaySubscription } from '../../src/modules/entitlement/domain/playstore';
+import type { PlayProductPurchase, PlaySubscription } from '../../src/modules/entitlement/domain/playstore';
 import { GooglePlayClient } from '../../src/modules/entitlement/providers/google-play.client';
 import { PubSubPushVerifier } from '../../src/modules/entitlement/providers/pubsub-push.verifier';
 import { EntitlementRepository } from '../../src/modules/entitlement/repositories/entitlement.repository';
@@ -147,12 +147,19 @@ export class FakeAudioStorage extends AudioStorage {
 /** Subscriptions by purchase token for `PLAY_PACKAGE`; `error` stands for Google failing. */
 export class FakeGooglePlay extends GooglePlayClient {
   subscriptions = new Map<string, PlaySubscription>();
+  /** One-time purchases by `productId|purchaseToken`, as Google keys them. */
+  products = new Map<string, PlayProductPurchase>();
   calls: string[] = [];
   error?: Error;
   async subscription(packageName: string, purchaseToken: string) {
     this.calls.push(purchaseToken);
     if (this.error) throw this.error;
     return packageName === PLAY_PACKAGE ? this.subscriptions.get(purchaseToken) ?? null : null;
+  }
+  async product(packageName: string, productId: string, purchaseToken: string) {
+    this.calls.push(purchaseToken);
+    if (this.error) throw this.error;
+    return packageName === PLAY_PACKAGE ? this.products.get(`${productId}|${purchaseToken}`) ?? null : null;
   }
 }
 

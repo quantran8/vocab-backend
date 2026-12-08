@@ -1256,12 +1256,14 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 "speechAllowance": { "usedSeconds": 754, "limitSeconds": 3600, "remainingSeconds": 2846, "resetsAt": "2026-12-01T00:00:00.000Z" },  // null với user free
 "features": {
   "freemiumEnabled": true, "redeemEnabled": false, "adEverySessions": 3,  // 0: no ads
-  "appStorePaywall": ["syll.premium.yearly", "syll.premium.halfyear", "syll.premium.monthly", "syll.premium.lifetime"]
+  "appStorePaywall": ["syll.premium.yearly", "syll.premium.halfyear", "syll.premium.monthly", "syll.premium.lifetime"],
+  "playStorePaywall": ["syll.premium.yearly", "syll.premium.halfyear", "syll.premium.monthly", "syll.premium.lifetime"]
 }
 ```
 
 - `features.appStorePaywall`: các gói paywall iOS hiện, theo thứ tự này (`APPSTORE_PAYWALL_PRODUCT_IDS`). App chỉ hiện gói vừa có trong danh sách vừa tải được từ StoreKit. Thiếu (backend cũ): năm và tháng.
-- `limitOffer` (ưu đãi khi chạm giới hạn): lần đầu `/me` thấy user free đã dùng hết `maxNewWords` và **chưa từng có Premium** (không có dòng entitlement nào), server mở ưu đãi `LIMIT_OFFER_HOURS` giờ (mặc định 48) và trả `productId` + `expiresAt` tới khi hết hạn; sau đó `null`, không mở lại. `productId` là một gói năm riêng có introductory offer "trả trước năm đầu" (App Store Connect), gia hạn theo giá năm thường; không dùng promotional offer vì Apple chỉ cho nó tới người đã/đang đăng ký. App hiện ưu đãi thay bước so sánh của paywall khi user đủ điều kiện intro offer (`isEligibleForIntroOffer`).
+- `features.playStorePaywall`: như trên cho paywall Android (`PLAYSTORE_PAYWALL_PRODUCT_IDS`, lọc theo `PLAYSTORE_PRODUCT_IDS` và `PLAYSTORE_LIFETIME_PRODUCT_IDS`). App chỉ hiện gói vừa có trong danh sách vừa tải được từ Play. Thiếu (backend cũ): năm, 6 tháng, tháng.
+- `limitOffer` (ưu đãi khi chạm giới hạn, chung cho iOS và Android; Play có subscription cùng id với offer "trả một lần cho năm đầu"): lần đầu `/me` thấy user free đã dùng hết `maxNewWords` và **chưa từng có Premium** (không có dòng entitlement nào), server mở ưu đãi `LIMIT_OFFER_HOURS` giờ (mặc định 48) và trả `productId` + `expiresAt` tới khi hết hạn; sau đó `null`, không mở lại. `productId` là một gói năm riêng có introductory offer "trả trước năm đầu" (App Store Connect), gia hạn theo giá năm thường; không dùng promotional offer vì Apple chỉ cho nó tới người đã/đang đăng ký. App hiện ưu đãi thay bước so sánh của paywall khi user đủ điều kiện intro offer (`isEligibleForIntroOffer`).
 
 - `adEverySessions`: user đang bị giới hạn free (`limits != null`) thấy một quảng cáo interstitial sau mỗi N session hoàn thành (commit thành công), không bao giờ giữa session. `0` hoặc thiếu: không quảng cáo.
 - Client coi `limits != null` là đang bị giới hạn free. Thiếu `plan` (backend cũ) thì coi như không giới hạn.
@@ -1295,11 +1297,12 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 | `POST /v1/playstore/notifications` | Pub/Sub push của Real-time Developer Notifications (public, xác thực bằng OIDC token của Pub/Sub) | `200 {applied}` |
 
 - App gắn `obfuscatedAccountId = user id` (UUID trong `GET /me`) khi mở billing flow (`BillingFlowParams.setObfuscatedAccountId`).
-- Sau khi profile đã tải, gửi mỗi purchase `PURCHASED` từ `PurchasesUpdatedListener` và từ `queryPurchasesAsync(SUBS)` (khôi phục, gia hạn thấy trên máy). Purchase `PENDING` chưa gửi; nếu có gửi, server trả `200 plan` không cấp gì.
+- Sau khi profile đã tải, gửi mỗi purchase `PURCHASED` từ `PurchasesUpdatedListener` và từ `queryPurchasesAsync` với cả `SUBS` và `INAPP` (khôi phục, gia hạn thấy trên máy). Purchase `PENDING` chưa gửi; nếu có gửi, server trả `200 plan` không cấp gì.
 - Server tự hỏi Google Play Developer API, không acknowledge. App chỉ `acknowledgePurchase` sau khi server trả 200 (Play hoàn tiền purchase không được acknowledge trong 3 ngày).
 - Lỗi: `422 PLAYSTORE_PURCHASE_INVALID` (token không tồn tại, package hoặc product sai): token đó không bao giờ hợp lệ, app bỏ nó và không acknowledge. `409 PLAYSTORE_PURCHASE_OWNED` (gói đang thuộc tài khoản khác): app hiện thông báo và vẫn acknowledge, như `finish()` trên iOS. `503 PLAYSTORE_UNAVAILABLE` (`retryable`): thử lại sau, chưa acknowledge.
+- Gói trọn đời (`syll.premium.lifetime`, `PLAYSTORE_LIFETIME_PRODUCT_IDS`) là sản phẩm mua một lần (`INAPP`, không consume): server đọc `purchases.products`, lưu hạn `9999-12-31` và trả `plan.lifetime = true`, như App Store. App gửi lên và acknowledge như subscription. Đang chờ thanh toán (`purchaseState` 2) thì chưa cấp gì; bị huỷ hoặc hoàn tiền (`purchaseState` 1, hay RTDN `voidedPurchaseNotification` với `productType` 2) thì thu lại Premium.
 - Nâng/hạ gói hoặc đăng ký lại: purchase mới có `linkedPurchaseToken`, server cho gói cũ hết hạn khi nhận purchase mới.
-- RTDN: topic Pub/Sub trong Play Console, subscription kiểu push trỏ về `https://<api>/v1/playstore/notifications`, bật authentication với audience = `PLAYSTORE_PUSH_AUDIENCE`. Gia hạn, grace period, on hold, huỷ, hết hạn và thu hồi (`revoked`) đều cập nhật `plan`.
+- RTDN: topic Pub/Sub trong Play Console, subscription kiểu push trỏ về `https://<api>/v1/playstore/notifications`, bật authentication với audience = `PLAYSTORE_PUSH_AUDIENCE`. Gia hạn, grace period, on hold, huỷ, hết hạn và thu hồi (`revoked`) đều cập nhật `plan`. `oneTimeProductNotification` (mua gói trọn đời) đọc lại purchase từ Google; `voidedPurchaseNotification` của sản phẩm mua một lần thu lại Premium ngay. Để nhận thông báo hoàn tiền, bật "Voided purchases" cho topic trong Play Console.
 
 ### 16.5 Redeem code
 
