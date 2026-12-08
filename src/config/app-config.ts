@@ -73,7 +73,17 @@ const envSchema = z.object({
   // Comma-separated subscription product ids that grant Premium.
   PLAYSTORE_PRODUCT_IDS: z
     .string()
-    .default('syll.premium.monthly,syll.premium.yearly')
+    .default('syll.premium.monthly,syll.premium.halfyear,syll.premium.yearly,syll.premium.yearly.welcome')
+    .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
+  // Comma-separated one-time product ids that grant Premium for life.
+  PLAYSTORE_LIFETIME_PRODUCT_IDS: z
+    .string()
+    .default('syll.premium.lifetime')
+    .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
+  // The plans the Android paywall lists, in order; leave one out to hide it. Ids Play doesn't sell here are dropped.
+  PLAYSTORE_PAYWALL_PRODUCT_IDS: z
+    .string()
+    .default('syll.premium.yearly,syll.premium.halfyear,syll.premium.monthly,syll.premium.lifetime')
     .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
   // Service account key with access to the Play Developer API: the JSON file's content, raw or base64.
   PLAYSTORE_SERVICE_ACCOUNT_JSON: z.preprocess((v) => (v === '' ? undefined : v), z.string().transform(parseServiceAccount).optional()),
@@ -147,6 +157,9 @@ export class AppConfig {
   readonly appStoreRootFingerprints = this.env.APPSTORE_ROOT_FINGERPRINTS;
   readonly playStorePackageName = this.env.PLAYSTORE_PACKAGE_NAME;
   readonly playStoreProductIds = this.env.PLAYSTORE_PRODUCT_IDS;
+  readonly playStoreLifetimeProductIds = this.env.PLAYSTORE_LIFETIME_PRODUCT_IDS;
+  readonly playStorePaywallProductIds = this.env.PLAYSTORE_PAYWALL_PRODUCT_IDS
+    .filter((id) => this.env.PLAYSTORE_PRODUCT_IDS.includes(id) || this.env.PLAYSTORE_LIFETIME_PRODUCT_IDS.includes(id));
   readonly playStoreServiceAccount = this.env.PLAYSTORE_SERVICE_ACCOUNT_JSON;
   readonly playStorePushAudience = this.env.PLAYSTORE_PUSH_AUDIENCE;
   readonly playStorePushServiceAccount = this.env.PLAYSTORE_PUSH_SERVICE_ACCOUNT;

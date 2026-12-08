@@ -131,6 +131,12 @@ export class EntitlementRepository {
       .where(and(eq(userEntitlements.originalTransactionId, replacedToken), eq(userEntitlements.source, ENTITLEMENT_SOURCE.PLAYSTORE)));
   }
 
+  /** A refunded or voided one-time Play purchase: its Premium ends now. */
+  async revokePlayStore(purchaseToken: string, now: Date, db: Executor = this.db) {
+    await db.update(userEntitlements).set({ status: ENTITLEMENT_STATUS.REVOKED, signedAt: now, updatedAt: now })
+      .where(and(eq(userEntitlements.originalTransactionId, purchaseToken), eq(userEntitlements.source, ENTITLEMENT_SOURCE.PLAYSTORE)));
+  }
+
   /** Runs `apply` once per notification UUID: a redelivery finds the row and skips it. */
   async onceForNotification(record: NotificationRecord, apply: (tx: Executor) => Promise<void>) {
     return this.db.transaction(async (tx) => {

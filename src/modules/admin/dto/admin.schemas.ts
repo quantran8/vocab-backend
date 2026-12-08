@@ -75,7 +75,10 @@ const slug = z.string().regex(SLUG, 'Use lowercase letters, digits and hyphens')
 const page = { limit: z.coerce.number().int().min(1).max(100).default(50), offset: z.coerce.number().int().min(0).default(0) };
 const searchText = z.string().trim().min(1).max(100).optional();
 
-export const listWordsSchema = z.object({ ...page, q: searchText, language: z.string().max(16).optional() });
+export const listWordsSchema = z.object({
+  ...page, q: searchText, language: z.string().max(16).optional(), partOfSpeech: z.enum(PARTS_OF_SPEECH).optional(),
+  sort: z.enum(['lemma', 'createdAt']).default('lemma'), order: z.enum(['asc', 'desc']).default('asc'),
+});
 export type ListWords = z.infer<typeof listWordsSchema>;
 export const patchWordSchema = z.strictObject({ lemma: lemma.optional(), homographKey: z.string().trim().min(1).nullable().optional() })
   .refine(notEmpty, NOTHING_TO_UPDATE);
