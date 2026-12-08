@@ -32,7 +32,7 @@ fetch → lexicon → tasks generate → ingest → tasks review → ingest ⟲ 
 
 Mọi lệnh có dạng `pnpm content <lệnh> [tuỳ chọn]`. Lệnh này build trước rồi chạy `dist/content-pipeline/cli.js`.
 Khi đã build rồi, có thể chạy thẳng `node --env-file=.env dist/content-pipeline/cli.js <lệnh>`.
-Collection mặc định là `essential-english`; collection khác thì thêm `--collection <slug>` (hiện có `business-english`).
+Collection mặc định là `essential-english`; collection khác thì thêm `--collection <slug>` (hiện có `business-english`, `advanced-english`).
 Danh sách collection ở `src/content-pipeline/collections/`; mỗi spec chọn mục từ lexicon (`select`) và thứ tự dạy (`rank`).
 
 ## Chạy từ đầu
@@ -94,6 +94,9 @@ Sửa nội dung một mục, hoặc tăng `promptVersion`, thì review cũ hế
 **Review phải độc lập:** agent review không được là agent (hoặc phiên chính) đã viết hay sửa mục đó, và không ai sửa tay
 `reviews.jsonl`. Nếu thấy reviewer sai luật, sửa hướng dẫn review rồi review lại bằng một agent khác.
 Sau `MAX_ATTEMPTS` lần sinh lại mà vẫn bị từ chối, `report` liệt kê mục đó để người quyết định.
+
+Đã chốt: nghĩa dịch trùng tiếng Việt với nghĩa đã có thì không thêm, kể cả khi ngôn ngữ khác tách hai từ. *synthesis* chỉ dạy
+nghĩa "tổng hợp ý tưởng, thông tin" (vi "sự tổng hợp"); nghĩa hoá học cũng là "sự tổng hợp" nên không đòi thêm.
 
 ## Bước AI: sense tier
 

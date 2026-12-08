@@ -75,10 +75,12 @@ mục tiêu học chọn theo thị trường, không suy ngược từ kho từ
 | 2 | TOEIC | TSL | ~1.2k từ | JP, KR, TW, VN, TH, ID |
 | 2 | Business English (B1→C1, `business-english`) | BSL ∩ CEFR-J/OVP | ~950 từ tới C1 | IN, MX, BR, SA, ES |
 | 3 | Academic | NAWL | ~960 từ | IN, VN, SA, KR |
-| 3 | Advanced C1–C2 | OVP | tuỳ chọn | JP, KR |
+| 3 | Advanced English (C1→C2, `advanced-english`) | OVP, trừ từ Essential/Business đã dạy | ~930 mục | JP, KR |
 
 TSL, BSL, NAWL loại sẵn các từ đã có trong NGSL, nên giả định người học biết từ cơ bản. Nghĩa NGSL mang nghĩa riêng
 trong ngữ cảnh chuyên đề (*bill* = hoá đơn) có thể thêm vào topic của collection đó.
+OVP không có thứ hạng tần suất, nên Advanced xếp từ có hạng NGSL trước, rồi tới tổng số đếm SemCor của các nghĩa (cao trước).
+Topic dùng lại danh sách của Essential, bỏ `linking-words`.
 Collection chuyên đề đặt `focus` trong spec: generator chỉ giữ nghĩa thuộc chuyên đề, reviewer không đòi nghĩa đời thường.
 
 ## 5. Kiểm tra đầu ra AI bằng code
