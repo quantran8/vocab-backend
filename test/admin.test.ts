@@ -144,6 +144,28 @@ describe('admin API', () => {
       expect((await api('get', '/admin/words?offset=99').expect(200)).body).toEqual({ total: 3, items: [] });
     });
 
+    it('filters by part of speech, keeping every type of a matched word', async () => {
+      const { wordId } = await createWord('apple');
+      await createWord('banana');
+      await api('post', `/admin/words/${wordId}/types`).send({ partOfSpeech: 'noun' }).expect(201);
+      const { body } = await api('get', '/admin/words?partOfSpeech=noun').expect(200);
+      expect(body.total).toBe(1);
+      expect(body.items[0]).toMatchObject({ lemma: 'apple', partsOfSpeech: ['noun', 'verb'] });
+      await api('get', '/admin/words?partOfSpeech=nope').expect(400);
+    });
+
+    it('sorts by lemma or creation time in either direction, across pages', async () => {
+      await createWord('banana');
+      await createWord('apple');
+      await createWord('cherry');
+      const lemmas = async (query: string) => (await api('get', `/admin/words?${query}`).expect(200)).body.items.map((w: Json) => w.lemma);
+      expect(await lemmas('')).toEqual(['apple', 'banana', 'cherry']);
+      expect(await lemmas('order=desc')).toEqual(['cherry', 'banana', 'apple']);
+      expect(await lemmas('sort=createdAt')).toEqual(['banana', 'apple', 'cherry']);
+      expect(await lemmas('sort=createdAt&order=desc&limit=2&offset=1')).toEqual(['apple', 'banana']);
+      await api('get', '/admin/words?sort=id').expect(400);
+    });
+
     it('returns ids and publication state on detail, without snapshots', async () => {
       const { wordId, meaningId } = await publishWord();
       const { body } = await api('get', `/admin/words/${wordId}`).expect(200);
