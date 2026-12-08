@@ -1245,15 +1245,23 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 ```jsonc
 "plan": {
   "tier": "free",              // free | premium
-  "premiumUntil": null,        // ISO, khi premium
+  "premiumUntil": null,        // ISO, khi premium; gói trọn đời: 9999-12-31
+  "lifetime": false,           // true: Premium trọn đời (không hiện premiumUntil)
   "source": null,              // appstore | playstore | redeem
   "productId": null,           // vd. syll.premium.yearly
   "autoRenew": null,           // chỉ với appstore / playstore, khi đã biết
   "limits": { "maxTopics": 3, "maxNewWords": 150, "newWordsUsed": 42 }  // null khi không bị giới hạn
 },
+"limitOffer": null,            // hoặc { "productId": "syll.premium.yearly.welcome", "expiresAt": "2026-12-10T14:30:00.000Z" }
 "speechAllowance": { "usedSeconds": 754, "limitSeconds": 3600, "remainingSeconds": 2846, "resetsAt": "2026-12-01T00:00:00.000Z" },  // null với user free
-"features": { "freemiumEnabled": true, "redeemEnabled": false, "adEverySessions": 3 }  // 0: no ads
+"features": {
+  "freemiumEnabled": true, "redeemEnabled": false, "adEverySessions": 3,  // 0: no ads
+  "appStorePaywall": ["syll.premium.yearly", "syll.premium.halfyear", "syll.premium.monthly", "syll.premium.lifetime"]
+}
 ```
+
+- `features.appStorePaywall`: các gói paywall iOS hiện, theo thứ tự này (`APPSTORE_PAYWALL_PRODUCT_IDS`). App chỉ hiện gói vừa có trong danh sách vừa tải được từ StoreKit. Thiếu (backend cũ): năm và tháng.
+- `limitOffer` (ưu đãi khi chạm giới hạn): lần đầu `/me` thấy user free đã dùng hết `maxNewWords` và **chưa từng có Premium** (không có dòng entitlement nào), server mở ưu đãi `LIMIT_OFFER_HOURS` giờ (mặc định 48) và trả `productId` + `expiresAt` tới khi hết hạn; sau đó `null`, không mở lại. `productId` là một gói năm riêng có introductory offer "trả trước năm đầu" (App Store Connect), gia hạn theo giá năm thường; không dùng promotional offer vì Apple chỉ cho nó tới người đã/đang đăng ký. App hiện ưu đãi thay bước so sánh của paywall khi user đủ điều kiện intro offer (`isEligibleForIntroOffer`).
 
 - `adEverySessions`: user đang bị giới hạn free (`limits != null`) thấy một quảng cáo interstitial sau mỗi N session hoàn thành (commit thành công), không bao giờ giữa session. `0` hoặc thiếu: không quảng cáo.
 - Client coi `limits != null` là đang bị giới hạn free. Thiếu `plan` (backend cũ) thì coi như không giới hạn.
@@ -1277,6 +1285,7 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 - Gửi mỗi giao dịch xác minh được từ `Transaction.updates`, `Transaction.currentEntitlements` và sau khi mua. Chỉ `finish()` giao dịch sau khi server trả 200.
 - Lỗi: `422 APPSTORE_TRANSACTION_INVALID` (chữ ký, bundle, product sai), `409 APPSTORE_TRANSACTION_OWNED` (gói đang thuộc tài khoản khác). Với 409, app hiện thông báo và vẫn `finish()`.
 - Notification URL (production và sandbox) trỏ về `/v1/appstore/notifications`. Gia hạn, grace period, hết hạn, hoàn tiền và thu hồi đều cập nhật `plan`.
+- Gói trọn đời (`syll.premium.lifetime`) là non-consumable: giao dịch không có `expiresDate`, server lưu hạn `9999-12-31` và trả `plan.lifetime = true`. Gửi lên như mọi giao dịch khác (`Transaction.currentEntitlements` có cả non-consumable). Hoàn tiền (`REFUND`) thu lại Premium. Phút phát âm của gói trọn đời và gói 6 tháng tính theo tháng như gói tháng; gói năm ưu đãi (`syll.premium.yearly.welcome`) tính như gói năm.
 
 ### 16.4 Google Play
 

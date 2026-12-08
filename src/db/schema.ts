@@ -755,6 +755,13 @@ export const redeemCodeUses = pgTable('redeem_code_uses', {
   redeemedAt: ts('redeemed_at').notNull(),
 }, (t) => [primaryKey({ columns: [t.code, t.userId] })]);
 
+/** One limit offer per learner, started the first time `/me` finds them out of free words. */
+export const limitOffers = pgTable('limit_offers', {
+  userId: uuid('user_id').primaryKey(),
+  startedAt: ts('started_at').notNull(),
+  expiresAt: ts('expires_at').notNull(),
+});
+
 export const appUsersRelations = relations(appUsers, ({ one, many }) => ({
   settings: one(userSettings, { fields: [appUsers.id], references: [userSettings.userId] }),
   learningScope: one(userLearningScope, { fields: [appUsers.id], references: [userLearningScope.userId] }),

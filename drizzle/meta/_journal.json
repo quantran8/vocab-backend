@@ -40,6 +40,7 @@
     { "idx": 35, "version": "7", "when": 1761868800035, "tag": "0035_puzzle", "breakpoints": true },
     { "idx": 36, "version": "7", "when": 1761868800036, "tag": "0036_meaning_stress", "breakpoints": true },
     { "idx": 37, "version": "7", "when": 1761868800037, "tag": "0037_weekly_goal_changes", "breakpoints": true },
-    { "idx": 38, "version": "7", "when": 1761868800038, "tag": "0038_scalability", "breakpoints": true }
+    { "idx": 38, "version": "7", "when": 1761868800038, "tag": "0038_scalability", "breakpoints": true },
+    { "idx": 39, "version": "7", "when": 1761868800039, "tag": "0039_limit_offers", "breakpoints": true }
   ]
 }

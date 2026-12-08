@@ -3,7 +3,7 @@ import { and, countDistinct, desc, eq, gt, inArray, isNull, lte, max, or, sql } 
 import { ENTITLEMENT_SOURCE, ENTITLEMENT_STATUS } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { DB, Db, Executor } from '../../../db/db';
-import { appStoreNotifications, appUsers, meanings, playStoreNotifications, redeemCodeUses, redeemCodes, userEntitlements, userLearningScope, userMeaningProgress, wordTypes } from '../../../db/schema';
+import { appStoreNotifications, appUsers, limitOffers, meanings, playStoreNotifications, redeemCodeUses, redeemCodes, userEntitlements, userLearningScope, userMeaningProgress, wordTypes } from '../../../db/schema';
 import { NOTIFICATION, REVOCATION_NOTIFICATIONS, type EntitlementUpdate } from '../domain/appstore';
 import type { EntitlementRow } from '../domain/entitlement';
 import { redeemExpiry } from '../domain/entitlement';
@@ -62,6 +62,14 @@ export class EntitlementRepository {
       .innerJoin(wordTypes, eq(wordTypes.id, meanings.typeId))
       .where(eq(userMeaningProgress.userId, userId));
     return n;
+  }
+
+  /** Starts the learner's limit offer, or keeps the one already started; returns its expiry. */
+  async startLimitOffer(userId: string, now: Date, expiresAt: Date): Promise<Date> {
+    const [row] = await this.db.insert(limitOffers).values({ userId, startedAt: now, expiresAt })
+      .onConflictDoUpdate({ target: limitOffers.userId, set: { userId: sql`excluded.user_id` } })
+      .returning({ expiresAt: limitOffers.expiresAt });
+    return row.expiresAt;
   }
 
   async transactionOwner(originalTransactionId: string, db: Executor = this.db) {
