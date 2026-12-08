@@ -403,6 +403,17 @@ describe('learning journey history', () => {
       expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 2, meaningsTotal: 2, mastered: true });
     });
 
+    it('drops an unlearned shared Meaning below the learner\'s level from the denominator until it is learned', async () => {
+      const { learnedId, otherId } = await setup();
+      await setStability(learnedId, 30);
+      await moveInto(learnedId, otherId);
+      expect(await mastery()).toMatchObject({ meaningsTotal: 2, mastered: false });
+      await api('put', '/v1/me/levels').send({ proficiencyLevel: 'C1' }).expect(200);
+      expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 1, meaningsTotal: 1, mastered: true });
+      await learnAlso(learnedId, otherId, 3);
+      expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 2, meaningsTotal: 2, mastered: false });
+    });
+
     it('never counts a peripheral Meaning, learned or not, so learning one keeps mastery', async () => {
       const { learnedId, otherId } = await setup();
       await setStability(learnedId, 30);

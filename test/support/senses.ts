@@ -1,11 +1,11 @@
 import { eq, max } from 'drizzle-orm';
-import { SenseTier } from '../../src/common/constants/domain';
+import { CefrLevel, SenseTier } from '../../src/common/constants/domain';
 import { meanings, topicMeanings } from '../../src/db/schema';
 import { AdminService } from '../../src/modules/admin/services/admin.service';
 import { PublicationService } from '../../src/modules/admin/services/publication.service';
 import { Harness } from './app';
 
-export interface SenseSpec { text: string; tier?: SenseTier; inTopic?: boolean }
+export interface SenseSpec { text: string; tier?: SenseTier; inTopic?: boolean; cefr?: CefrLevel }
 
 /** One Word with several published Meanings; those marked `inTopic` join `topicId` in order. */
 export async function seedSenses(h: Harness, lemma: string, senses: SenseSpec[], topicId?: string) {
@@ -15,7 +15,7 @@ export async function seedSenses(h: Harness, lemma: string, senses: SenseSpec[],
     language: 'en', lemma,
     types: [{
       partOfSpeech: 'verb',
-      meanings: senses.map(() => ({ cefrLevel: 'B1' as const, pronunciations: [{ accentLocale: 'en-US', ipa: `/${lemma}/` }], examples: [example] })),
+      meanings: senses.map((sense) => ({ cefrLevel: sense.cefr ?? 'B1', pronunciations: [{ accentLocale: 'en-US', ipa: `/${lemma}/` }], examples: [example] })),
     }],
   });
   const ids = created.types[0].meanings.map((m) => m.id);

@@ -110,6 +110,31 @@ describe('new words and expansions', () => {
     expect((await plan()).newWords).toMatchObject({ expansions: 1 });
   });
 
+  it('skips expansions below the learner\'s level unless the learner adds them', async () => {
+    const seeded = await onboard();
+    const word = await seedSenses(h, 'level', [
+      { text: 'gốc', tier: SENSE_TIER.CORE, inTopic: true },
+      { text: 'dễ', tier: SENSE_TIER.CORE },
+      { text: 'khó', tier: SENSE_TIER.COMMON, cefr: 'C1' },
+    ], seeded.topicId);
+    await settings({ dailyNewWordGoal: 5 });
+    await commit(await plan());
+    await settle();
+    expect((await home()).scope.remainingExpansions).toBe(2);
+
+    await api('put', '/v1/me/levels').send({ proficiencyLevel: 'C1' }).expect(200);
+    expect((await home()).scope.remainingExpansions).toBe(1);
+    const p = await plan();
+    expect(learnSteps(p).map((s: Json) => s.card.meaningId)).toEqual([word.meaningIds[2]]);
+    await commit(p);
+    await settle();
+    expect((await home()).scope.remainingExpansions).toBe(0);
+    expect((await plan()).newWords).toMatchObject({ expansions: 0 });
+
+    await api('post', '/v1/custom-words').send({ meaningId: word.meaningIds[1] }).expect(201);
+    expect(learnSteps(await plan()).map((s: Json) => s.card.meaningId)).toEqual([word.meaningIds[1]]);
+  });
+
   it('caps expansions per session, one Meaning per Word, core before common, and none in a review-only session', async () => {
     const seeded = await onboard(1);
     const polysemous = [];

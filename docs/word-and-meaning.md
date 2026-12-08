@@ -50,7 +50,7 @@ Hệ quả: user chọn 5 từ nhưng có buổi chỉ nhận 3 từ mới; "+5 
 - **Đã biết:** học ít nhất một nghĩa (`learned_at` có giá trị). Journey đang đếm đúng như vậy.
 - **Chín:** mọi nghĩa đã học có FSRS stability ≥ `senseUnlockStabilityDays`. Chỉ từ chín mới được mở rộng nghĩa.
 - **Thành thạo:** mọi nghĩa trong mẫu số đã học và có S ≥ `masteryStabilityDays`.
-  - Mẫu số = nghĩa `core` + `common` đã học hoặc user thấy được (đã publish và chung, hoặc riêng của user). `peripheral` không tính, kể cả khi đã học: học thêm nghĩa hiếm qua "Học nghĩa này" không bao giờ làm mất thành thạo, nếu không user sẽ ngại học. Từ không có nghĩa `core`/`common` nào (thuật ngữ chuyên ngành) thì mẫu số là các nghĩa đã học.
+  - Mẫu số = nghĩa `core` + `common` đã học hoặc user thấy được (đã publish và chung, hoặc riêng của user). Nghĩa chung chưa học có CEFR dưới level user không tính (coi như đã biết, Daily không dạy); học rồi thì tính lại. `peripheral` không tính, kể cả khi đã học: học thêm nghĩa hiếm qua "Học nghĩa này" không bao giờ làm mất thành thạo, nếu không user sẽ ngại học. Từ không có nghĩa `core`/`common` nào (thuật ngữ chuyên ngành) thì mẫu số là các nghĩa đã học.
   - FSRS không có khái niệm "mastered". Quy ước "mature" của Anki là interval ≥ 21 ngày; với `desiredRetention` 0.9 thì interval ≈ S, và S không bị chặn bởi `maxIntervalDays` nên dùng S. Không dùng retrievability vì nó giảm mỗi ngày làm trạng thái bật tắt.
   - Thành thạo có thể mất: quên làm S giảm. "Tôi biết từ này" bắt đầu ở `knownInitialDays` (7) nên chưa thành thạo ngay.
 
@@ -64,6 +64,7 @@ Hệ quả: user chọn 5 từ nhưng có buổi chỉ nhận 3 từ mới; "+5 
 - Từ mới chọn nghĩa đầu tiên theo tier: `core` → `common` → `peripheral`. Một từ chưa biết luôn là "từ mới", kể cả khi nghĩa đầu tiên gặp là nghĩa phụ (Topic Business chỉ có *run = vận hành*); UI gắn nhãn ngữ cảnh "nghĩa trong chủ đề Business".
 - Mở rộng đi **đủ luồng học mới** (thẻ học, luyện, recall bắt buộc, `learned_at`, FSRS khởi tạo, known-check). Dòng "bạn đã biết" chỉ là ngữ cảnh, không tính là một lần ôn.
 - Mở rộng chọn nghĩa `core` trước `common`; `peripheral` chỉ khi nằm trong Topic đang học hoặc lộ trình riêng.
+- **Level:** nghĩa chung có CEFR thấp hơn level user (`proficiency_level`) không được tự mở rộng, coi như user đã biết; vẫn dạy nếu nằm trong Topic đang học hoặc lộ trình riêng ("Học nghĩa này"). Đổi B1 → C1 thì Daily thôi dạy nghĩa B1 của từ cũ. Từ mới không bị lọc: level chỉ xếp thứ tự, vì Topic đang học có thể toàn nghĩa dưới level. Cách làm giống Vocabulary.com (người trình độ cao được dạy nghĩa nâng cao, nghĩa dễ coi như đã quen) và bài xếp lớp của Busuu (từ vựng level dưới tính là đã thuộc).
 - Tối đa một nghĩa mới mỗi Word mỗi session (đã có), áp dụng cho cả hai loại.
 
 ## Buổi học
@@ -87,7 +88,7 @@ Hệ quả: user chọn 5 từ nhưng có buổi chỉ nhận 3 từ mới; "+5 
 > **Học thêm nghĩa khác của từ đã biết** · bật (mặc định)
 > *Mỗi buổi thêm vài nghĩa mới cho những từ bạn đã nhớ chắc.*
 
-- Bật: mọi từ đã biết được xếp hàng mở rộng tới khi hết nghĩa `core`/`common`, mỗi buổi một nghĩa cho một từ, chỉ khi từ đã chín. Bật toggle thì từ nào rồi cũng đi tới thành thạo.
+- Bật: mọi từ đã biết được xếp hàng mở rộng tới khi hết nghĩa `core`/`common` từ level user trở lên, mỗi buổi một nghĩa cho một từ, chỉ khi từ đã chín. Bật toggle thì từ nào rồi cũng đi tới thành thạo.
 - Tắt: Daily không có item mở rộng, trừ nghĩa user tự chọn qua "Học nghĩa này".
 - Mặc định bật để nghĩa lõi của *get*, *make* không bị bỏ sót với user không bao giờ mở Cài đặt.
 

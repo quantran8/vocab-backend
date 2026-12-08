@@ -3,7 +3,7 @@ import { and, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 import { MEANING_ORIGIN } from '../../../common/constants/domain';
 import { DB, Db } from '../../../db/db';
 import { meanings, userSettings, wordTypes } from '../../../db/schema';
-import { CEFR_ARRAY } from '../../session-planner/repositories/planner.repository';
+import { CEFR_ARRAY } from '../../review-load/repositories/review-scope.sql';
 import { PlacementCandidate } from '../domain/placement';
 
 @Injectable()
