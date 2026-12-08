@@ -1927,3 +1927,182 @@
 {"key":"attend","sourceHash":"14300c8a10a67d19","problems":[],"model":"claude-code"}
 {"key":"brother","sourceHash":"852e513a13e505d7","problems":[],"model":"claude-code"}
 {"key":"beyond","sourceHash":"b6e139f43b434ef4","problems":[],"model":"claude-code"}
+{"key":"fish","sourceHash":"2368cd3038612d24","problems":[],"model":"claude-code"}
+{"key":"promise","sourceHash":"55a6ea34e0bd5a29","problems":[],"model":"claude-code"}
+{"key":"potential","sourceHash":"8d01df06e8d7ae39","problems":[],"model":"claude-code"}
+{"key":"energy","sourceHash":"487600f9d5b7d3fe","problems":[],"model":"claude-code"}
+{"key":"trouble","sourceHash":"1bc81d3f6fda9f30","problems":[],"model":"claude-code"}
+{"key":"relation","sourceHash":"4ba2894a9b61e23e","problems":[],"model":"claude-code"}
+{"key":"touch","sourceHash":"521e782002ffd888","problems":[],"model":"claude-code"}
+{"key":"file","sourceHash":"d1b93bf394c09dd0","problems":[],"model":"claude-code"}
+{"key":"middle","sourceHash":"a42b27fc2f59ed7e","problems":[],"model":"claude-code"}
+{"key":"bar","sourceHash":"b5d98061b458a42d","problems":[],"model":"claude-code"}
+{"key":"suffer","sourceHash":"8015fbdb7bddd8a7","problems":[{"kind":"unnatural_misspelling","note":"Drop \"sufferr\": a doubled final r looks like a random typo (its decoy \"s\" also gives the real form \"suffers\"). Keep \"suffar\"."}],"model":"claude-code"}
+{"key":"strategy","sourceHash":"1d737c9ee68daddf","problems":[],"model":"claude-code"}
+{"key":"deep","sourceHash":"28a3e359d9416656","problems":[],"model":"claude-code"}
+{"key":"except","sourceHash":"98da86c1c4956ee3","problems":[],"model":"claude-code"}
+{"key":"clean","sourceHash":"7e3f5a0a0cd48ab9","problems":[],"model":"claude-code"}
+{"key":"tend","sourceHash":"863a20e399db9243","problems":[],"model":"claude-code"}
+{"key":"advance","sourceHash":"16c8af05532f458b","problems":[],"model":"claude-code"}
+{"key":"fill","sourceHash":"518a83f6b0dc46de","problems":[],"model":"claude-code"}
+{"key":"star","sourceHash":"4450bd3309f1fa5b","problems":[],"model":"claude-code"}
+{"key":"network","sourceHash":"9b049130206b450b","problems":[],"model":"claude-code"}
+{"key":"generally","sourceHash":"5e4c60207546f812","problems":[],"model":"claude-code"}
+{"key":"operation","sourceHash":"ccd0b6eb7d35e80a","problems":[],"model":"claude-code"}
+{"key":"match","sourceHash":"456d0b2530a040e1","problems":[],"model":"claude-code"}
+{"key":"avoid","sourceHash":"76cd0fca9c9fdf76","problems":[],"model":"claude-code"}
+{"key":"seat","sourceHash":"fdd970b0651f4cb6","problems":[],"model":"claude-code"}
+{"key":"throw","sourceHash":"2715b11cdb28b520","problems":[],"model":"claude-code"}
+{"key":"task","sourceHash":"c696199fdfc6dadd","problems":[],"model":"claude-code"}
+{"key":"normal","sourceHash":"a543de2927393b2f","problems":[],"model":"claude-code"}
+{"key":"goal","sourceHash":"20dd5bd5addcb60a","problems":[],"model":"claude-code"}
+{"key":"associate","sourceHash":"9e8f853b178eb8c0","problems":[],"model":"claude-code"}
+{"key":"blue","sourceHash":"4445007a9cb05b00","problems":[],"model":"claude-code"}
+{"key":"positive","sourceHash":"488bf5bac8b4035e","problems":[],"model":"claude-code"}
+{"key":"option","sourceHash":"dc1f3fc36b2c6dd1","problems":[],"model":"claude-code"}
+{"key":"box","sourceHash":"6e9d1e38594b8d39","problems":[],"model":"claude-code"}
+{"key":"huge","sourceHash":"3fc7797bbdae7fed","problems":[],"model":"claude-code"}
+{"key":"message","sourceHash":"c3d6d87d8baf5e35","problems":[],"model":"claude-code"}
+{"key":"instance","sourceHash":"2adc68d077706c70","problems":[],"model":"claude-code"}
+{"key":"style","sourceHash":"9cce2b788fa32c89","problems":[],"model":"claude-code"}
+{"key":"refer","sourceHash":"c58ef953d2984590","problems":[],"model":"claude-code"}
+{"key":"cold","sourceHash":"37136deaf122f936","problems":[],"model":"claude-code"}
+{"key":"push","sourceHash":"7054b78034c829fb","problems":[],"model":"claude-code"}
+{"key":"quarter","sourceHash":"7317dd51327e115b","problems":[{"kind":"unnatural_misspelling","note":"Drop \"quarrter\": doubling the r here is not a mistake people make. Keep \"quorter\" and \"quartar\"."}],"model":"claude-code"}
+{"key":"assume","sourceHash":"ea050d6bd9a1ea67","problems":[{"kind":"unnatural_misspelling","note":"Drop \"acsume\": writing c for the first s looks like a random typo."}],"model":"claude-code"}
+{"key":"baby","sourceHash":"719dbc4c96be18fc","problems":[{"kind":"real_word","note":"Drop \"babby\": it is a dictionary word (British dialect for \"baby\"). Keep \"babey\"."}],"model":"claude-code"}
+{"key":"successful","sourceHash":"f7c75c128d52bb51","problems":[],"model":"claude-code"}
+{"key":"sing","sourceHash":"2ecaf1dbb77e260b","problems":[],"model":"claude-code"}
+{"key":"doubt","sourceHash":"7f9e3a4637850c77","problems":[],"model":"claude-code"}
+{"key":"competition","sourceHash":"d91e9088a384c73a","problems":[],"model":"claude-code"}
+{"key":"theory","sourceHash":"f80aeca1ed6af999","problems":[],"model":"claude-code"}
+{"key":"propose","sourceHash":"35abe7d1e5eb154a","problems":[],"model":"claude-code"}
+{"key":"reference","sourceHash":"ca15a41ba577982d","problems":[],"model":"claude-code"}
+{"key":"argument","sourceHash":"2a4d5cd12c6ec656","problems":[],"model":"claude-code"}
+{"key":"adult","sourceHash":"67cff276042d5efe","problems":[],"model":"claude-code"}
+{"key":"fly","sourceHash":"b5110ee42736ee99","problems":[],"model":"claude-code"}
+{"key":"document","sourceHash":"796364680907dd5b","problems":[],"model":"claude-code"}
+{"key":"pattern","sourceHash":"696fdbfedf28a3a4","problems":[],"model":"claude-code"}
+{"key":"application","sourceHash":"5d27ea319c7d8bab","problems":[],"model":"claude-code"}
+{"key":"hot","sourceHash":"5b59ffb399a07110","problems":[],"model":"claude-code"}
+{"key":"obviously","sourceHash":"52c696de048ee8c1","problems":[],"model":"claude-code"}
+{"key":"unclear","sourceHash":"c1b6d799ec94c9f0","problems":[],"model":"claude-code"}
+{"key":"bill","sourceHash":"73ba4076d868458f","problems":[],"model":"claude-code"}
+{"key":"search","sourceHash":"a8ec3476936f7444","problems":[],"model":"claude-code"}
+{"key":"separate","sourceHash":"453fc8f5d31ef42a","problems":[],"model":"claude-code"}
+{"key":"central","sourceHash":"33ee88ac4c12d19f","problems":[],"model":"claude-code"}
+{"key":"career","sourceHash":"e5e50fc2d92e86d2","problems":[{"kind":"missing_misspelling","note":"Add \"carrer\" (wrongLetter \"r\", the second r; rightFix \"e\"; decoys \"a\", \"i\"), a very common misspelling."}],"model":"claude-code"}
+{"key":"anyway","sourceHash":"9b88362d96a6c021","problems":[],"model":"claude-code"}
+{"key":"speech","sourceHash":"94915327f201d187","problems":[],"model":"claude-code"}
+{"key":"dog","sourceHash":"d1c13ea2eb5e1be2","problems":[],"model":"claude-code"}
+{"key":"officer","sourceHash":"33f96644277e30c4","problems":[],"model":"claude-code"}
+{"key":"throughout","sourceHash":"ced606cc92fb4ba5","problems":[{"kind":"unnatural_misspelling","note":"Drop \"throughowt\": people do not write \"owt\" for \"out\" here. Keep \"throughtout\" and \"thraughout\"."}],"model":"claude-code"}
+{"key":"oil","sourceHash":"9c29abc5e6045649","problems":[],"model":"claude-code"}
+{"key":"dress","sourceHash":"3983b3fb31ca9b08","problems":[],"model":"claude-code"}
+{"key":"profit","sourceHash":"494cdfb5e1a0c1b0","problems":[],"model":"claude-code"}
+{"key":"guess","sourceHash":"80090528537cb6d3","problems":[],"model":"claude-code"}
+{"key":"suffer","sourceHash":"8e0f40ccfc4803e1","problems":[],"model":"claude-code"}
+{"key":"quarter","sourceHash":"25404800efda1ca0","problems":[],"model":"claude-code"}
+{"key":"assume","sourceHash":"1d1f251a9f360681","problems":[],"model":"claude-code"}
+{"key":"baby","sourceHash":"d236ee71635f4548","problems":[],"model":"claude-code"}
+{"key":"career","sourceHash":"aa7ae2d9c23ee1af","problems":[],"model":"claude-code"}
+{"key":"throughout","sourceHash":"1e5e05b4b948f27a","problems":[{"kind":"unnatural_misspelling","note":"Drop \"thraughout\": the vowel in \"through\" sounds /uː/, so writing \"a\" for \"o\" has no sound or spelling-pattern reason and looks like a random typo."}],"model":"claude-code"}
+{"key":"throughout","sourceHash":"84d9debf79a62611","problems":[{"kind":"unnatural_misspelling","note":"Drop 'throughowt': writing 'ow' for the final 'ou' is not a mistake people typically make in 'throughout'; it reads as a random typo. Keep 'throughtout'."}],"model":"claude-code"}
+{"key":"fun","sourceHash":"112ff262598ebd75","problems":[],"model":"claude-code"}
+{"key":"protect","sourceHash":"a78f14d1f10e72d1","problems":[],"model":"claude-code"}
+{"key":"resource","sourceHash":"a2303f693c42a146","problems":[],"model":"claude-code"}
+{"key":"science","sourceHash":"dae1c2e57e1a2d5b","problems":[],"model":"claude-code"}
+{"key":"disease","sourceHash":"3b24ecc9617366e8","problems":[{"kind":"missing_misspelling","note":"Add \"dissease\" (extra s after dis-)."}],"model":"claude-code"}
+{"key":"balance","sourceHash":"8151f200d4c1b2bb","problems":[],"model":"claude-code"}
+{"key":"damage","sourceHash":"4c0adad82a8db1e1","problems":[{"kind":"missing_misspelling","note":"Add \"damadge\" (extra d before g)."}],"model":"claude-code"}
+{"key":"basis","sourceHash":"42d52e07690d9859","problems":[{"kind":"unnatural_misspelling","note":"Drop \"basas\"; the second vowel sounds /ɪ/ and people do not write a there."}],"model":"claude-code"}
+{"key":"author","sourceHash":"02f68b71218825aa","problems":[],"model":"claude-code"}
+{"key":"basic","sourceHash":"2a24a980bfb8be96","problems":[],"model":"claude-code"}
+{"key":"encourage","sourceHash":"8fdb951d7810273e","problems":[],"model":"claude-code"}
+{"key":"hair","sourceHash":"251fb8c508c2e9ee","problems":[],"model":"claude-code"}
+{"key":"male","sourceHash":"a9e918c1f8e3313b","problems":[],"model":"claude-code"}
+{"key":"operate","sourceHash":"43b81f15eb986fae","problems":[],"model":"claude-code"}
+{"key":"reflect","sourceHash":"8ea9bea9dacfbaf5","problems":[],"model":"claude-code"}
+{"key":"exercise","sourceHash":"e9a9030020b62434","problems":[],"model":"claude-code"}
+{"key":"useful","sourceHash":"2991a89554dbfb26","problems":[],"model":"claude-code"}
+{"key":"restaurant","sourceHash":"8b36aafc8a9644ac","problems":[],"model":"claude-code"}
+{"key":"income","sourceHash":"bac0556e353acc0b","problems":[],"model":"claude-code"}
+{"key":"property","sourceHash":"af4c8bbd1ff1c345","problems":[],"model":"claude-code"}
+{"key":"previous","sourceHash":"dcebf3f7ac093526","problems":[{"kind":"missing_misspelling","note":"Add \"preveous\" (e for i)."}],"model":"claude-code"}
+{"key":"dark","sourceHash":"55741fefe423c806","problems":[],"model":"claude-code"}
+{"key":"imagine","sourceHash":"a63f42ac5a8282ad","problems":[],"model":"claude-code"}
+{"key":"earn","sourceHash":"cbdc6e7ca41cda89","problems":[],"model":"claude-code"}
+{"key":"daughter","sourceHash":"58c29fd697497731","problems":[{"kind":"unnatural_misspelling","note":"Drop \"dauchter\"; people do not write ch for gh here."},{"kind":"missing_misspelling","note":"Add \"doughter\" (o for a)."}],"model":"claude-code"}
+{"key":"post","sourceHash":"5811ba860319946f","problems":[],"model":"claude-code"}
+{"key":"newspaper","sourceHash":"541822d8118d416f","problems":[],"model":"claude-code"}
+{"key":"define","sourceHash":"94eb8fb7fab25859","problems":[],"model":"claude-code"}
+{"key":"conclusion","sourceHash":"9eb9861115b3a775","problems":[],"model":"claude-code"}
+{"key":"clock","sourceHash":"cd460eeecc086900","problems":[],"model":"claude-code"}
+{"key":"everybody","sourceHash":"6b2e7219e699b5fa","problems":[],"model":"claude-code"}
+{"key":"weekend","sourceHash":"fd96d4bbfdfc2ee3","problems":[{"kind":"missing_misspelling","note":"Add \"weakend\" (a for the second e)."}],"model":"claude-code"}
+{"key":"perform","sourceHash":"38a328afc8100863","problems":[],"model":"claude-code"}
+{"key":"professional","sourceHash":"bf6ff180fa19a00f","problems":[],"model":"claude-code"}
+{"key":"mine","sourceHash":"9e075d451c786df4","problems":[],"model":"claude-code"}
+{"key":"debate","sourceHash":"0204f9b61237c90f","problems":[],"model":"claude-code"}
+{"key":"memory","sourceHash":"702e370855f61c50","problems":[],"model":"claude-code"}
+{"key":"green","sourceHash":"d9d650f67170019a","problems":[],"model":"claude-code"}
+{"key":"song","sourceHash":"ea1c632011623076","problems":[],"model":"claude-code"}
+{"key":"object","sourceHash":"41eb8981c9ca1681","problems":[],"model":"claude-code"}
+{"key":"maintain","sourceHash":"abdde4cdd270659f","problems":[],"model":"claude-code"}
+{"key":"credit","sourceHash":"30ed317afa6f6851","problems":[],"model":"claude-code"}
+{"key":"ring","sourceHash":"ec013ecebba04a8d","problems":[],"model":"claude-code"}
+{"key":"discover","sourceHash":"3babcf57d65edeab","problems":[],"model":"claude-code"}
+{"key":"dead","sourceHash":"39d51d21e6f215d2","problems":[],"model":"claude-code"}
+{"key":"afternoon","sourceHash":"9a3221dea0da2b27","problems":[],"model":"claude-code"}
+{"key":"prefer","sourceHash":"7f20a060116ace83","problems":[{"kind":"missing_misspelling","note":"Add \"prifer\" (i for the first e)."}],"model":"claude-code"}
+{"key":"extend","sourceHash":"18fbba1adefde52d","problems":[{"kind":"unnatural_misspelling","note":"Drop \"axtend\"; people do not write a for the e of ex-."}],"model":"claude-code"}
+{"key":"possibility","sourceHash":"6dbb478a2e958bfd","problems":[],"model":"claude-code"}
+{"key":"direction","sourceHash":"5eb8518e7dce9758","problems":[{"kind":"missing_misspelling","note":"Add \"directian\" (a for o); \"direcsion\" and \"direccion\" are the same spot, so there is only one error position after the first syllable."}],"model":"claude-code"}
+{"key":"facility","sourceHash":"87d3431d1ee6c794","problems":[],"model":"claude-code"}
+{"key":"variety","sourceHash":"a877070978e40eaa","problems":[{"kind":"unnatural_misspelling","note":"Replace \"varaety\" with \"variaty\" (a for e)."}],"model":"claude-code"}
+{"key":"daily","sourceHash":"ab7fd998ae96ad16","problems":[{"kind":"real_word","note":"\"dailey\" is a surname (Dailey); replace it with \"dailly\"."}],"model":"claude-code"}
+{"key":"clothes","sourceHash":"7551c19aaae10b24","problems":[],"model":"claude-code"}
+{"key":"screen","sourceHash":"f8cad696d9aa9861","problems":[],"model":"claude-code"}
+{"key":"track","sourceHash":"70b38c8da59062d2","problems":[],"model":"claude-code"}
+{"key":"dance","sourceHash":"af80a5fd8755f4aa","problems":[],"model":"claude-code"}
+{"key":"completely","sourceHash":"c8cde1ec7d41b2c5","problems":[],"model":"claude-code"}
+{"key":"female","sourceHash":"4fe470768e2ef5ea","problems":[{"kind":"missing_misspelling","note":"Add \"famale\" (a for the first e)."}],"model":"claude-code"}
+{"key":"responsibility","sourceHash":"5157f331a2093081","problems":[],"model":"claude-code"}
+{"key":"original","sourceHash":"b0034b1efa86cd6d","problems":[],"model":"claude-code"}
+{"key":"sister","sourceHash":"3ff17ca28c315a10","problems":[],"model":"claude-code"}
+{"key":"rock","sourceHash":"d15e684e0ad78b9b","problems":[],"model":"claude-code"}
+{"key":"dream","sourceHash":"2cc0da449530f41c","problems":[],"model":"claude-code"}
+{"key":"nor","sourceHash":"2e004b366a58c92c","problems":[],"model":"claude-code"}
+{"key":"university","sourceHash":"19b516ace33c87c2","problems":[],"model":"claude-code"}
+{"key":"easily","sourceHash":"42a53bbda4835564","problems":[{"kind":"missing_misspelling","note":"Add \"easyly\" (y for i, from easy)."}],"model":"claude-code"}
+{"key":"agency","sourceHash":"79691dd86eca48ce","problems":[],"model":"claude-code"}
+{"key":"dollar","sourceHash":"e9273cc1c16664e0","problems":[],"model":"claude-code"}
+{"key":"garden","sourceHash":"0448589ecaffab20","problems":[{"kind":"missing_misspelling","note":"Add \"guarden\" (extra u, as in guard)."}],"model":"claude-code"}
+{"key":"fix","sourceHash":"b0c8e158f33b6e96","problems":[],"model":"claude-code"}
+{"key":"ahead","sourceHash":"95c1901db2e2db6e","problems":[{"kind":"unnatural_misspelling","note":"Drop \"ahhead\"; people do not double h."}],"model":"claude-code"}
+{"key":"cross","sourceHash":"69ef0b2cfe0ee079","problems":[],"model":"claude-code"}
+{"key":"yeah","sourceHash":"c00feca90cf11924","problems":[],"model":"claude-code"}
+{"key":"candidate","sourceHash":"443da4b5ae282857","problems":[],"model":"claude-code"}
+{"key":"weight","sourceHash":"c97a5d588e9869cc","problems":[{"kind":"missing_misspelling","note":"Add \"wheight\" (extra h, as in height)."}],"model":"claude-code"}
+{"key":"legal","sourceHash":"9922b92401dbc1aa","problems":[],"model":"claude-code"}
+{"key":"proposal","sourceHash":"cbef7fceaf45fefc","problems":[],"model":"claude-code"}
+{"key":"version","sourceHash":"fa94764dfca13805","problems":[{"kind":"missing_misspelling","note":"Add \"versian\" (a for o)."}],"model":"claude-code"}
+{"key":"disease","sourceHash":"e04e672eae893ecd","problems":[],"model":"claude-code"}
+{"key":"damage","sourceHash":"d67e68be6bd501c8","problems":[],"model":"claude-code"}
+{"key":"basis","sourceHash":"3201fd3d5aeac7f5","problems":[],"model":"claude-code"}
+{"key":"previous","sourceHash":"ce2c943a2f01d8db","problems":[],"model":"claude-code"}
+{"key":"daughter","sourceHash":"3589ff07ecbe8230","problems":[{"kind":"missing_misspelling","note":"Add \"daughther\" (extra h after t; wrongLetter h, rightFix \"\")."}],"model":"claude-code"}
+{"key":"weekend","sourceHash":"a38fb087d5e273f9","problems":[],"model":"claude-code"}
+{"key":"prefer","sourceHash":"199c3a04a0597961","problems":[],"model":"claude-code"}
+{"key":"extend","sourceHash":"3a334fa1c2b3b680","problems":[],"model":"claude-code"}
+{"key":"direction","sourceHash":"603e9676352650bf","problems":[],"model":"claude-code"}
+{"key":"variety","sourceHash":"5cef557a0ac86aef","problems":[],"model":"claude-code"}
+{"key":"daily","sourceHash":"6df0c74d7e457c9b","problems":[],"model":"claude-code"}
+{"key":"female","sourceHash":"6e3d2033f6663fb6","problems":[{"kind":"missing_misspelling","note":"Add \"femele\" (wrongLetter e in place of a, rightFix a)."}],"model":"claude-code"}
+{"key":"easily","sourceHash":"cc0103c7d81f9fd2","problems":[],"model":"claude-code"}
+{"key":"garden","sourceHash":"3a63b1db1ea9b122","problems":[],"model":"claude-code"}
+{"key":"ahead","sourceHash":"d85a11c3af6da0ab","problems":[],"model":"claude-code"}
+{"key":"weight","sourceHash":"bdd403f2727f2378","problems":[],"model":"claude-code"}
+{"key":"version","sourceHash":"8569e72f597d4884","problems":[],"model":"claude-code"}
+{"key":"daughter","sourceHash":"deaee40321afb442","problems":[],"model":"claude-code"}
+{"key":"female","sourceHash":"0efb310147023927","problems":[],"model":"claude-code"}
