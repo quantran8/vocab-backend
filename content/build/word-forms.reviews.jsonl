@@ -1823,3 +1823,107 @@
 {"key":"window","sourceHash":"8c01b1564cac6165","problems":[{"kind":"missing_misspelling","note":"Add the natural misspelling \"wendow\" (wrongLetter \"e\", rightFix \"i\", decoys \"a\", \"u\"): a 6-letter word should have 3, and short i written as e is a common mistake."}],"model":"claude-code"}
 {"key":"purpose","sourceHash":"5b1831f0b82affd2","problems":[],"model":"claude-code"}
 {"key":"window","sourceHash":"953fa4393a8798d1","problems":[],"model":"claude-code"}
+{"key":"church","sourceHash":"29b185102e7714f5","problems":[{"kind":"missing_misspelling","note":"Add \"chirch\" (wrong or extra letter \"i\", fix \"u\")."}],"model":"claude-code"}
+{"key":"machine","sourceHash":"93db521d839069ab","problems":[],"model":"claude-code"}
+{"key":"achieve","sourceHash":"49bbe53d50c73da9","problems":[{"kind":"missing_misspelling","note":"Add \"acchieve\" (wrong or extra letter \"c\", fix \"\")."}],"model":"claude-code"}
+{"key":"item","sourceHash":"2c4c11c1ba645518","problems":[],"model":"claude-code"}
+{"key":"prove","sourceHash":"1c8f8c9f11ec4cd1","problems":[],"model":"claude-code"}
+{"key":"cent","sourceHash":"a9a086a7eb943174","problems":[],"model":"claude-code"}
+{"key":"season","sourceHash":"74ebc917dec670c7","problems":[{"kind":"missing_misspelling","note":"Add \"seasson\" (wrong or extra letter \"s\", fix \"\")."}],"model":"claude-code"}
+{"key":"floor","sourceHash":"988f9f15957bd537","problems":[],"model":"claude-code"}
+{"key":"stuff","sourceHash":"76808057046701f7","problems":[],"model":"claude-code"}
+{"key":"wide","sourceHash":"74a51b6835cd8a5d","problems":[],"model":"claude-code"}
+{"key":"anyone","sourceHash":"44559066fa9ef20b","problems":[{"kind":"missing_misspelling","note":"Add \"anione\" (wrong or extra letter \"i\", fix \"y\")."}],"model":"claude-code"}
+{"key":"method","sourceHash":"9cb8d8952cbbc037","problems":[{"kind":"missing_misspelling","note":"Add \"methode\" (wrong or extra letter \"e\", fix \"\")."}],"model":"claude-code"}
+{"key":"analysis","sourceHash":"63d02c7a02eca275","problems":[],"model":"claude-code"}
+{"key":"election","sourceHash":"642501cd4966d918","problems":[],"model":"claude-code"}
+{"key":"military","sourceHash":"adc4b64a95426eb3","problems":[],"model":"claude-code"}
+{"key":"hotel","sourceHash":"b706a6bc59952d2e","problems":[],"model":"claude-code"}
+{"key":"club","sourceHash":"6cb6403bb44cd5cf","problems":[],"model":"claude-code"}
+{"key":"below","sourceHash":"f131e5994e8662e3","problems":[],"model":"claude-code"}
+{"key":"movie","sourceHash":"e56c7431f3b8cd77","problems":[],"model":"claude-code"}
+{"key":"doctor","sourceHash":"50f0f9a977f47648","problems":[{"kind":"missing_misspelling","note":"Add \"docktor\" (wrong or extra letter \"k\", fix \"\")."}],"model":"claude-code"}
+{"key":"discussion","sourceHash":"755e4d09139c11ec","problems":[],"model":"claude-code"}
+{"key":"sorry","sourceHash":"aa5eb4deec96f8cf","problems":[],"model":"claude-code"}
+{"key":"challenge","sourceHash":"dd578aa2e1819711","problems":[],"model":"claude-code"}
+{"key":"nation","sourceHash":"e2eb2e3f07d5a7fe","problems":[{"kind":"missing_misspelling","note":"Add \"nacion\" (wrong or extra letter \"c\", fix \"t\")."}],"model":"claude-code"}
+{"key":"nearly","sourceHash":"0e37a3d1223ac848","problems":[{"kind":"missing_misspelling","note":"Add \"nearlly\" (wrong or extra letter \"l\", fix \"\")."}],"model":"claude-code"}
+{"key":"statement","sourceHash":"bf202acb9637f43e","problems":[],"model":"claude-code"}
+{"key":"link","sourceHash":"266f1f32d798f1ef","problems":[],"model":"claude-code"}
+{"key":"despite","sourceHash":"b04fac439f12b769","problems":[{"kind":"missing_misspelling","note":"Add \"desspite\" (extra \"s\") and \"despitte\" (extra \"t\")."}],"model":"claude-code"}
+{"key":"introduce","sourceHash":"2eabc1ea10271f6d","problems":[],"model":"claude-code"}
+{"key":"advantage","sourceHash":"01446f7536418997","problems":[],"model":"claude-code"}
+{"key":"ready","sourceHash":"05d2d6744262b39e","problems":[],"model":"claude-code"}
+{"key":"marry","sourceHash":"6b9434e2e336c325","problems":[],"model":"claude-code"}
+{"key":"strike","sourceHash":"eac209f1a4849640","problems":[],"model":"claude-code"}
+{"key":"mile","sourceHash":"185b0d8e0666b996","problems":[],"model":"claude-code"}
+{"key":"seek","sourceHash":"2d710814db935b7d","problems":[],"model":"claude-code"}
+{"key":"ability","sourceHash":"e73cca639a9e8d43","problems":[],"model":"claude-code"}
+{"key":"unit","sourceHash":"0b6f8c20eb6bbae4","problems":[],"model":"claude-code"}
+{"key":"card","sourceHash":"faf3315cdde168b6","problems":[],"model":"claude-code"}
+{"key":"hospital","sourceHash":"07a5f7ff86558877","problems":[],"model":"claude-code"}
+{"key":"quickly","sourceHash":"3c3147fb20d1dc18","problems":[{"kind":"missing_misspelling","note":"Add \"quickely\" (wrong or extra letter \"e\", fix \"\")."}],"model":"claude-code"}
+{"key":"interview","sourceHash":"75494d2c2ff01237","problems":[{"kind":"unnatural_misspelling","note":"Replace \"intervieuw\" with \"interviewe\" (extra final \"e\", fix \"\")."}],"model":"claude-code"}
+{"key":"agreement","sourceHash":"4052662dbab56215","problems":[],"model":"claude-code"}
+{"key":"release","sourceHash":"dd481b0f48161c69","problems":[],"model":"claude-code"}
+{"key":"tax","sourceHash":"d33655324ec8f46f","problems":[],"model":"claude-code"}
+{"key":"solution","sourceHash":"7f67b964ef8db2d4","problems":[],"model":"claude-code"}
+{"key":"capital","sourceHash":"37fa4909255c971d","problems":[],"model":"claude-code"}
+{"key":"popular","sourceHash":"1583bd444e85c882","problems":[],"model":"claude-code"}
+{"key":"specific","sourceHash":"95d1a8de03d9ff66","problems":[],"model":"claude-code"}
+{"key":"beautiful","sourceHash":"214026a45a404a71","problems":[],"model":"claude-code"}
+{"key":"fear","sourceHash":"f92be74d0b5a2ddd","problems":[],"model":"claude-code"}
+{"key":"aim","sourceHash":"2b3c140ebf624008","problems":[],"model":"claude-code"}
+{"key":"television","sourceHash":"c80ec9429a6c8719","problems":[],"model":"claude-code"}
+{"key":"serious","sourceHash":"d4617705fb7ab790","problems":[{"kind":"unnatural_misspelling","note":"Replace \"seriuus\" with \"sereous\" (wrong \"e\", fix \"i\")."}],"model":"claude-code"}
+{"key":"target","sourceHash":"a6c9ead07409bc8a","problems":[],"model":"claude-code"}
+{"key":"degree","sourceHash":"bd7d2535ae1f5d13","problems":[{"kind":"missing_misspelling","note":"Add \"degrie\" (wrong or extra letter \"i\", fix \"e\")."}],"model":"claude-code"}
+{"key":"pull","sourceHash":"4b3e6aec0275b445","problems":[],"model":"claude-code"}
+{"key":"red","sourceHash":"fbdace5e1d50fcfb","problems":[],"model":"claude-code"}
+{"key":"husband","sourceHash":"29b1f416473d4e55","problems":[],"model":"claude-code"}
+{"key":"access","sourceHash":"c2463e2251443e6d","problems":[{"kind":"missing_misspelling","note":"Add \"ascess\" (wrong or extra letter \"s\", fix \"c\")."}],"model":"claude-code"}
+{"key":"movement","sourceHash":"93e60cdeff05d127","problems":[],"model":"claude-code"}
+{"key":"treat","sourceHash":"2561c890c602cb36","problems":[],"model":"claude-code"}
+{"key":"identify","sourceHash":"f9ffe0104cb17295","problems":[],"model":"claude-code"}
+{"key":"loss","sourceHash":"7e7dbd920a344162","problems":[],"model":"claude-code"}
+{"key":"modern","sourceHash":"89cc86ebe8d3d9f7","problems":[],"model":"claude-code"}
+{"key":"pressure","sourceHash":"39e6c7d352b33112","problems":[{"kind":"unnatural_misspelling","note":"Replace \"pressura\" with \"preshure\" (wrong \"h\", fix \"s\")."}],"model":"claude-code"}
+{"key":"bus","sourceHash":"8da12f03b021752f","problems":[],"model":"claude-code"}
+{"key":"treatment","sourceHash":"cf94cc9f69eee610","problems":[],"model":"claude-code"}
+{"key":"conference","sourceHash":"105b3f921c7bbf11","problems":[],"model":"claude-code"}
+{"key":"yourself","sourceHash":"fbf177e4adaec491","problems":[{"kind":"missing_misspelling","note":"Add \"yoursellf\" (extra \"l\") and \"yourcelf\" (wrong \"c\", fix \"s\")."}],"model":"claude-code"}
+{"key":"supply","sourceHash":"ee756b427a15ed09","problems":[{"kind":"missing_misspelling","note":"Add \"suppli\" (wrong or extra letter \"i\", fix \"y\")."}],"model":"claude-code"}
+{"key":"village","sourceHash":"ce01d2d44c34ae9c","problems":[],"model":"claude-code"}
+{"key":"worth","sourceHash":"f82a23346bdca1e2","problems":[],"model":"claude-code"}
+{"key":"natural","sourceHash":"bf942200509955a7","problems":[],"model":"claude-code"}
+{"key":"express","sourceHash":"5651f8a7c5b8552f","problems":[{"kind":"missing_misspelling","note":"Add \"espress\" (wrong or extra letter \"s\", fix \"x\")."}],"model":"claude-code"}
+{"key":"indicate","sourceHash":"bfc887f5c1f74c3f","problems":[],"model":"claude-code"}
+{"key":"attend","sourceHash":"467b1593cd2a9541","problems":[{"kind":"unnatural_misspelling","note":"Replace \"attendd\" with \"attende\" (extra final \"e\", fix \"\")."}],"model":"claude-code"}
+{"key":"brother","sourceHash":"39fb96941e7165f3","problems":[{"kind":"missing_misspelling","note":"Add \"bruther\" (wrong \"u\", fix \"o\") and \"brothar\" (wrong \"a\", fix \"e\")."}],"model":"claude-code"}
+{"key":"investment","sourceHash":"c24c6f946f8109e7","problems":[],"model":"claude-code"}
+{"key":"score","sourceHash":"4b54a2b70c183530","problems":[],"model":"claude-code"}
+{"key":"organize","sourceHash":"52372562aa63369f","problems":[],"model":"claude-code"}
+{"key":"trip","sourceHash":"97aefd3999954214","problems":[],"model":"claude-code"}
+{"key":"beyond","sourceHash":"b436f739cd6ab082","problems":[{"kind":"missing_misspelling","note":"Add \"beyand\" (wrong or extra letter \"a\", fix \"o\")."}],"model":"claude-code"}
+{"key":"sleep","sourceHash":"0a3b3fe35a72d866","problems":[],"model":"claude-code"}
+{"key":"church","sourceHash":"709899ed30623a82","problems":[],"model":"claude-code"}
+{"key":"achieve","sourceHash":"da3affffd331c7bb","problems":[],"model":"claude-code"}
+{"key":"season","sourceHash":"d582547cd75afdac","problems":[],"model":"claude-code"}
+{"key":"anyone","sourceHash":"83df529e89483ba8","problems":[],"model":"claude-code"}
+{"key":"method","sourceHash":"a1acbf42d983f41d","problems":[],"model":"claude-code"}
+{"key":"doctor","sourceHash":"e34c8cdae0663510","problems":[],"model":"claude-code"}
+{"key":"nation","sourceHash":"f5cc670726db8a6c","problems":[],"model":"claude-code"}
+{"key":"nearly","sourceHash":"f345983ca899cef7","problems":[],"model":"claude-code"}
+{"key":"despite","sourceHash":"e0a90f5ef2f0b1d4","problems":[],"model":"claude-code"}
+{"key":"quickly","sourceHash":"3e5612ddb2156a30","problems":[],"model":"claude-code"}
+{"key":"interview","sourceHash":"24a60eb634fd7e27","problems":[],"model":"claude-code"}
+{"key":"serious","sourceHash":"399cb515d8d94bd7","problems":[],"model":"claude-code"}
+{"key":"degree","sourceHash":"e3e932f887690b26","problems":[],"model":"claude-code"}
+{"key":"access","sourceHash":"040efde73fcf4dc8","problems":[],"model":"claude-code"}
+{"key":"pressure","sourceHash":"203020147dd109da","problems":[],"model":"claude-code"}
+{"key":"yourself","sourceHash":"243698c757423dae","problems":[],"model":"claude-code"}
+{"key":"supply","sourceHash":"65026f42654f5169","problems":[],"model":"claude-code"}
+{"key":"express","sourceHash":"f157d350dcabb55d","problems":[],"model":"claude-code"}
+{"key":"attend","sourceHash":"14300c8a10a67d19","problems":[],"model":"claude-code"}
+{"key":"brother","sourceHash":"852e513a13e505d7","problems":[],"model":"claude-code"}
+{"key":"beyond","sourceHash":"b6e139f43b434ef4","problems":[],"model":"claude-code"}

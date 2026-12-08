@@ -1799,3 +1799,133 @@
 {"key":"base|verb","sourceHash":"a7aa3aade78948c4","model":"claude-code","problems":[]}
 {"key":"base|noun","sourceHash":"91830c9de0d12bb1","model":"claude-code","problems":[]}
 {"key":"base|verb","sourceHash":"a7aa3aade78948c4","model":"claude-code","problems":[]}
+{"key":"church|noun","sourceHash":"93e56791c571d180","model":"claude-code","problems":[]}
+{"key":"machine|noun","sourceHash":"55db26e44c2e500c","model":"claude-code","problems":[]}
+{"key":"achieve|verb","sourceHash":"99624f96088a85fd","model":"claude-code","problems":[]}
+{"key":"item|noun","sourceHash":"aaa1dda7ab230a09","model":"claude-code","problems":[]}
+{"key":"prove|verb","sourceHash":"cbf346e58f29af7f","model":"claude-code","problems":[]}
+{"key":"cent|noun","sourceHash":"2e6d9ed43e9e58fc","model":"claude-code","problems":[]}
+{"key":"season|noun","sourceHash":"13a37c1a2ba7e4dd","model":"claude-code","problems":[]}
+{"key":"floor|noun","sourceHash":"fb733e19590da4c4","model":"claude-code","problems":[{"key":"floor|noun","gloss":"bottom of the sea","kind":"merged","note":"One card covers the sea bed and the ground of a forest, which need different words (vi 'đáy biển' vs 'mặt đất trong rừng'), and the gloss names only the sea. Limit the definition to the bottom of the sea and replace the forest floor example with another sea example."}]}
+{"key":"stuff|noun","sourceHash":"0166e31fede58067","model":"claude-code","problems":[]}
+{"key":"stuff|verb","sourceHash":"f21832eec81eb396","model":"claude-code","problems":[]}
+{"key":"wide|adjective","sourceHash":"c8ad78fc923daab1","model":"claude-code","problems":[]}
+{"key":"wide|adverb","sourceHash":"d64248a37dc738d5","model":"claude-code","problems":[]}
+{"key":"anyone|pronoun","sourceHash":"f3fe905812cb0d84","model":"claude-code","problems":[]}
+{"key":"method|noun","sourceHash":"5f98bbc9c4202f15","model":"claude-code","problems":[]}
+{"key":"analysis|noun","sourceHash":"ded533a823b2b5d0","model":"claude-code","problems":[]}
+{"key":"election|noun","sourceHash":"911fcac7c86931f4","model":"claude-code","problems":[]}
+{"key":"military|adjective","sourceHash":"12b9a108cc7a4935","model":"claude-code","problems":[]}
+{"key":"hotel|noun","sourceHash":"f1222dc4b52ca8e9","model":"claude-code","problems":[]}
+{"key":"club|noun","sourceHash":"5e963bb68ccb1198","model":"claude-code","problems":[]}
+{"key":"below|adverb","sourceHash":"e73db527f49bd63b","model":"claude-code","problems":[{"key":"below|adverb","gloss":"in a lower place","kind":"duplicate","note":"Same core idea and translation as below|preposition 'lower than something' (only the object is left out). Drop this adverb meaning and keep the preposition one."},{"key":"below|adverb","gloss":"less than that number","kind":"duplicate","note":"Same core idea and translation as below|preposition 'less than a level' (five and below / below zero). Drop this adverb meaning and keep the preposition one; the adverb entry keeps 'later in the text'."}]}
+{"key":"below|preposition","sourceHash":"2e45d92014287b12","model":"claude-code","problems":[]}
+{"key":"movie|noun","sourceHash":"deb805e4ac12bada","model":"claude-code","problems":[]}
+{"key":"doctor|noun","sourceHash":"ca382447b56676e4","model":"claude-code","problems":[]}
+{"key":"discussion|noun","sourceHash":"c7893b65ca4ce933","model":"claude-code","problems":[]}
+{"key":"sorry|adjective","sourceHash":"0e8b22c3e1ddad4d","model":"claude-code","problems":[{"key":"sorry|adjective","gloss":"sad about another's trouble","kind":"wrong_definition","note":"'Feeling sad or sympathy' is ungrammatical. Rewrite, e.g. 'Feeling sad for someone because something bad happened to them.'"}]}
+{"key":"challenge|noun","sourceHash":"6c6f96768ee63052","model":"claude-code","problems":[]}
+{"key":"challenge|verb","sourceHash":"63c6bf4f45090249","model":"claude-code","problems":[]}
+{"key":"nation|noun","sourceHash":"c8fb8c1d980f6738","model":"claude-code","problems":[]}
+{"key":"nearly|adverb","sourceHash":"34e580584b8908d6","model":"claude-code","problems":[]}
+{"key":"statement|noun","sourceHash":"3999829eb04ece09","model":"claude-code","problems":[]}
+{"key":"link|noun","sourceHash":"f0892e040eb38b6f","model":"claude-code","problems":[]}
+{"key":"link|verb","sourceHash":"ee4722f71e02f677","model":"claude-code","problems":[]}
+{"key":"despite|preposition","sourceHash":"2bc4e992a67bebd2","model":"claude-code","problems":[]}
+{"key":"introduce|verb","sourceHash":"5dd648359796a1c5","model":"claude-code","problems":[{"key":"introduce|verb","gloss":"present a show or speaker","kind":"duplicate","note":"Same core idea and translation as 'tell people someone's name' (vi 'giới thiệu', ja '紹介する'); 'introduced the guest speaker to the audience' is that same act. Drop this meaning, moving the guest speaker example to the first meaning if wanted."}]}
+{"key":"advantage|noun","sourceHash":"27679c47c2f57af8","model":"claude-code","problems":[]}
+{"key":"ready|adjective","sourceHash":"124fd9f98d45384c","model":"claude-code","problems":[{"key":"ready|adjective","gloss":"willing to do something","kind":"example_mismatch","note":"'I am not ready to forgive him' means not yet prepared (the first meaning), not unwilling to help when asked; replace it with a clear 'willing' example such as being ready to lend money or listen to a friend."}]}
+{"key":"marry|verb","sourceHash":"f824a68e1c68cbfb","model":"claude-code","problems":[]}
+{"key":"strike|noun","sourceHash":"70c6468153a74bc9","model":"claude-code","problems":[]}
+{"key":"strike|verb","sourceHash":"043abea8d91f925e","model":"claude-code","problems":[]}
+{"key":"mile|noun","sourceHash":"3ff8257d44322afd","model":"claude-code","problems":[]}
+{"key":"seek|verb","sourceHash":"e0cc9d8b6231e830","model":"claude-code","problems":[{"key":"seek|verb","gloss":"try to get something","kind":"duplicate","note":"Same core idea as 'try to find' ('seek work' is looking for a job; both are 'tìm kiếm'). Merge the two into one meaning, 'try to find or get', and keep 'attempt to do' separate."}]}
+{"key":"ability|noun","sourceHash":"3d87da57bfb0664c","model":"claude-code","problems":[]}
+{"key":"unit|noun","sourceHash":"9c8cbd12db694f9f","model":"claude-code","problems":[]}
+{"key":"card|noun","sourceHash":"43937389a59060a1","model":"claude-code","problems":[]}
+{"key":"hospital|noun","sourceHash":"228d15548fa51d35","model":"claude-code","problems":[]}
+{"key":"quickly|adverb","sourceHash":"0de0b1fd9d15ce66","model":"claude-code","problems":[{"key":"quickly|adverb","gloss":"soon, without waiting","kind":"duplicate","note":"Same translation as 'at a fast speed' ('nhanh'): 'answered very quickly' and 'came quickly' cannot be told apart from it. Merge into one meaning."}]}
+{"key":"interview|noun","sourceHash":"d2eee2860b687213","model":"claude-code","problems":[]}
+{"key":"interview|verb","sourceHash":"d4aadf20b9c56025","model":"claude-code","problems":[]}
+{"key":"agreement|noun","sourceHash":"ac0c6f952b0458c5","model":"claude-code","problems":[]}
+{"key":"release|noun","sourceHash":"b5843897441f8a12","model":"claude-code","problems":[]}
+{"key":"release|verb","sourceHash":"b720c7415d935821","model":"claude-code","problems":[]}
+{"key":"tax|noun","sourceHash":"112782a1a60375c8","model":"claude-code","problems":[]}
+{"key":"solution|noun","sourceHash":"2730d6d69bf7cf74","model":"claude-code","problems":[]}
+{"key":"capital|noun","sourceHash":"66add7e338958d01","model":"claude-code","problems":[]}
+{"key":"popular|adjective","sourceHash":"9eee3e5f730c2e49","model":"claude-code","problems":[]}
+{"key":"specific|adjective","sourceHash":"e570c16678c8b8dd","model":"claude-code","problems":[]}
+{"key":"beautiful|adjective","sourceHash":"e98e0e5aa53f50a0","model":"claude-code","problems":[{"key":"beautiful|adjective","gloss":"very pleasant, of weather","kind":"duplicate","note":"Same core idea and translation as 'very nice to look at' ('đẹp': váy đẹp, trời đẹp). Merge into one meaning and keep one weather example."}]}
+{"key":"fear|noun","sourceHash":"ed87681c3a05dfe5","model":"claude-code","problems":[]}
+{"key":"fear|verb","sourceHash":"a0065785803f93f6","model":"claude-code","problems":[]}
+{"key":"aim|noun","sourceHash":"d7c82dff877278ed","model":"claude-code","problems":[]}
+{"key":"aim|verb","sourceHash":"3a8c0eac9aecafa6","model":"claude-code","problems":[]}
+{"key":"television|noun","sourceHash":"09251c980239eabf","model":"claude-code","problems":[]}
+{"key":"serious|adjective","sourceHash":"e321ea6d365df4ab","model":"claude-code","problems":[]}
+{"key":"target|noun","sourceHash":"aca70fd92fa95ded","model":"claude-code","problems":[]}
+{"key":"degree|noun","sourceHash":"ae91ca35ae30bddc","model":"claude-code","problems":[{"key":"degree|noun","gloss":"measure of an angle","kind":"duplicate","note":"Gets the same translation as 'measure of temperature' ('độ'). Merge into one meaning, a unit for measuring temperature or angles."}]}
+{"key":"pull|verb","sourceHash":"35b92e97c70e833b","model":"claude-code","problems":[]}
+{"key":"red|adjective","sourceHash":"e5de1c145f99ca55","model":"claude-code","problems":[{"key":"red|adjective","gloss":"pink in the face","kind":"duplicate","note":"This is the ordinary colour sense, translated with the same word ('đỏ': mặt đỏ). Merge into 'having the colour of blood'."},{"key":"red|adjective","gloss":"orange-brown, of hair","kind":"duplicate","note":"Same colour word as the main meaning ('tóc đỏ'). Merge into 'having the colour of blood', at most keeping a hair example."}]}
+{"key":"red|noun","sourceHash":"dbd3768c55328510","model":"claude-code","problems":[]}
+{"key":"husband|noun","sourceHash":"90689760f6beadbe","model":"claude-code","problems":[]}
+{"key":"access|noun","sourceHash":"d4f38b503852752e","model":"claude-code","problems":[{"key":"access|noun","gloss":"way to reach a place","kind":"merged","note":"Covers both a physical way in ('along a narrow road') and permission to enter ('did not allow reporters access'). Limit this meaning to the way in, and move the permission use to 'chance or right to use' (or replace that example)."}]}
+{"key":"access|verb","sourceHash":"ce5735ff1ddc74dd","model":"claude-code","problems":[]}
+{"key":"movement|noun","sourceHash":"ac510aa0f6840325","model":"claude-code","problems":[]}
+{"key":"treat|noun","sourceHash":"b13b6d3ff168f6e2","model":"claude-code","problems":[]}
+{"key":"treat|verb","sourceHash":"e3d12f57c17ce4f7","model":"claude-code","problems":[]}
+{"key":"identify|verb","sourceHash":"a42b271754267066","model":"claude-code","problems":[{"key":"identify|verb","gloss":"feel you are like someone","kind":"wrong_definition","note":"This sense exists only as the phrasal verb \"identify with\" (both examples use it), which belongs in a phrase entry. Drop this meaning."}]}
+{"key":"loss|noun","sourceHash":"cde64f04282eaf44","model":"claude-code","problems":[]}
+{"key":"modern|adjective","sourceHash":"471f3ee58209b410","model":"claude-code","problems":[{"key":"modern|adjective","gloss":"of the present period","kind":"duplicate","note":"Same core idea and translation as \"new in style or design\" (hiện đại, moderno, 现代): \"modern life/history\" and \"a modern flat\". Merge into one meaning, e.g. \"of the present time; new in style\", keeping one example of each use."}]}
+{"key":"pressure|noun","sourceHash":"7ad7526409f48b5e","model":"claude-code","problems":[{"key":"pressure|noun","gloss":"effort to make someone act","kind":"duplicate","note":"Gets the same translation as \"worry from demands\" (áp lực, presión, 压力): \"put pressure on him\" and \"under a lot of pressure\" are one idea of being pushed by demands. Merge into one meaning, e.g. \"stress from demands or persuasion\", keeping one example of each use."}]}
+{"key":"bus|noun","sourceHash":"823ce3a6cd7ad448","model":"claude-code","problems":[]}
+{"key":"treatment|noun","sourceHash":"d8f863fb0699b77b","model":"claude-code","problems":[]}
+{"key":"conference|noun","sourceHash":"f24c209f8cb6d8a8","model":"claude-code","problems":[]}
+{"key":"yourself|pronoun","sourceHash":"898a61b394f2503b","model":"claude-code","problems":[]}
+{"key":"supply|noun","sourceHash":"e208b00446b187c6","model":"claude-code","problems":[]}
+{"key":"supply|verb","sourceHash":"11c50425018cec01","model":"claude-code","problems":[]}
+{"key":"village|noun","sourceHash":"6fdd12cbaff8037f","model":"claude-code","problems":[]}
+{"key":"worth|adjective","sourceHash":"d506cd7a6d975a60","model":"claude-code","problems":[]}
+{"key":"natural|adjective","sourceHash":"fc7b549545cea7af","model":"claude-code","problems":[]}
+{"key":"express|noun","sourceHash":"a5be68cb7f7e5830","model":"claude-code","problems":[]}
+{"key":"express|verb","sourceHash":"6d6ba9e11d33f8ec","model":"claude-code","problems":[]}
+{"key":"indicate|verb","sourceHash":"ca034ce59c72aaec","model":"claude-code","problems":[]}
+{"key":"attend|verb","sourceHash":"7239bb26c7b77441","model":"claude-code","problems":[]}
+{"key":"brother|noun","sourceHash":"5a0b59c8b0a2bcb6","model":"claude-code","problems":[{"key":"brother|noun","gloss":"boy with your parents","kind":"wrong_definition","note":"The gloss is misleading: it reads as a boy who is together with your parents, and excludes grown men. Change it to e.g. \"male with the same parents\"."}]}
+{"key":"investment|noun","sourceHash":"e4ace2fff8e799db","model":"claude-code","problems":[]}
+{"key":"score|noun","sourceHash":"2715122268e08971","model":"claude-code","problems":[]}
+{"key":"score|verb","sourceHash":"1184a13ff53afdc4","model":"claude-code","problems":[]}
+{"key":"organize|verb","sourceHash":"1756826edba3f37e","model":"claude-code","problems":[]}
+{"key":"trip|noun","sourceHash":"f33d2b5b06a96cc7","model":"claude-code","problems":[]}
+{"key":"trip|verb","sourceHash":"d9b4fde9521ce3d9","model":"claude-code","problems":[]}
+{"key":"beyond|preposition","sourceHash":"57c23ce23ff16101","model":"claude-code","problems":[]}
+{"key":"sleep|noun","sourceHash":"8c7228acd8f7faa9","model":"claude-code","problems":[]}
+{"key":"sleep|verb","sourceHash":"40b946041969e987","model":"claude-code","problems":[]}
+{"key":"floor|noun","sourceHash":"201c3ab986262ac6","model":"claude-code","problems":[]}
+{"key":"below|adverb","sourceHash":"521a0481e857a3bb","model":"claude-code","problems":[]}
+{"key":"below|preposition","sourceHash":"2e45d92014287b12","model":"claude-code","problems":[]}
+{"key":"sorry|adjective","sourceHash":"31ec3d17255a8156","model":"claude-code","problems":[]}
+{"key":"introduce|verb","sourceHash":"48e0aed67042006c","model":"claude-code","problems":[{"key":"introduce|verb","gloss":"let someone try something first","kind":"wrong_definition","note":"The gloss reads as 'let someone try before others'. Change it to something like 'show someone something new'."}]}
+{"key":"ready|adjective","sourceHash":"46879f00ffe0a18b","model":"claude-code","problems":[]}
+{"key":"seek|verb","sourceHash":"ad3f3d82e09853a2","model":"claude-code","problems":[]}
+{"key":"quickly|adverb","sourceHash":"e0c48e8eb9eb4337","model":"claude-code","problems":[]}
+{"key":"beautiful|adjective","sourceHash":"8780c7b35771a8d6","model":"claude-code","problems":[]}
+{"key":"degree|noun","sourceHash":"5a2cd6677b41400f","model":"claude-code","problems":[]}
+{"key":"red|adjective","sourceHash":"55c8377db22da6bd","model":"claude-code","problems":[]}
+{"key":"red|noun","sourceHash":"dbd3768c55328510","model":"claude-code","problems":[{"key":"red|noun","gloss":"colour of blood","kind":"duplicate","note":"Same core idea and translation (đỏ) as red|adjective 'having the colour of blood'. Skip the noun entry, as done for black|noun."}]}
+{"key":"access|noun","sourceHash":"0d7fc0955e660afb","model":"claude-code","problems":[]}
+{"key":"access|verb","sourceHash":"ce5735ff1ddc74dd","model":"claude-code","problems":[{"key":"access|verb","gloss":"reach or enter","kind":"wrong_definition","note":"'To be able to get into' is wrong: the verb means to get into or use, not to be able to (see 'can only be accessed', 'cannot access'). Use 'To get into a place, or to get and use a service.'"}]}
+{"key":"identify|verb","sourceHash":"4c41c38420b4c2ea","model":"claude-code","problems":[]}
+{"key":"modern|adjective","sourceHash":"54150d2ad52eac4b","model":"claude-code","problems":[]}
+{"key":"pressure|noun","sourceHash":"2a69ce7eb2cfe0b0","model":"claude-code","problems":[{"key":"pressure|noun","gloss":"force of pushing","kind":"duplicate","note":"Same core idea as 'force of air or liquid' (physical force on a surface; es presión, zh 压力 for both). Merge into one physical-force meaning."}]}
+{"key":"brother|noun","sourceHash":"d52298092f585d35","model":"claude-code","problems":[]}
+{"key":"introduce|verb","sourceHash":"953ac6fc6c9efb2f","model":"claude-code","problems":[{"key":"introduce|verb","gloss":"show someone something new","kind":"duplicate","note":"Same core idea as \"tell people someone's name\" (make someone acquainted with a person or thing) and the same translation (vi \"giới thiệu\", zh 介绍, ja 紹介する). Merge into one A1 meaning that covers introducing a person or a thing to someone."}]}
+{"key":"red|adjective","sourceHash":"55c8377db22da6bd","model":"claude-code","problems":[]}
+{"key":"red|noun","sourceHash":"05257e86bc353be8","model":"claude-code","problems":[]}
+{"key":"access|noun","sourceHash":"0d7fc0955e660afb","model":"claude-code","problems":[]}
+{"key":"access|verb","sourceHash":"f9c2db6ca575b24c","model":"claude-code","problems":[]}
+{"key":"pressure|noun","sourceHash":"d1c1c5e7339f4378","model":"claude-code","problems":[]}
+{"key":"wide|adjective","sourceHash":"1fada170f9f76ddc","model":"claude-code","problems":[]}
+{"key":"wide|adverb","sourceHash":"d64248a37dc738d5","model":"claude-code","problems":[]}
+{"key":"below|adverb","sourceHash":"ca5694ef3be4b530","model":"claude-code","problems":[]}
+{"key":"below|preposition","sourceHash":"2e45d92014287b12","model":"claude-code","problems":[]}
+{"key":"introduce|verb","sourceHash":"71d1daa9440e4218","model":"claude-code","problems":[]}

@@ -10,7 +10,9 @@ export function regularForms(lemma: string, pos: PartOfSpeech): string[] {
   const stem = lemma.slice(0, -1);
   const sibilant = /(s|x|z|ch|sh)$/.test(lemma);
   const consonantY = last === 'y' && !VOWEL.test(lemma.at(-2) ?? '');
-  const plural = consonantY ? `${stem}ies` : sibilant ? `${lemma}es` : `${lemma}s`;
+  // analysis: analyses, axis: axes.
+  const plural = pos === PART_OF_SPEECH.NOUN && /[sx]is$/.test(lemma) ? `${lemma.slice(0, -2)}es`
+    : consonantY ? `${stem}ies` : sibilant ? `${lemma}es` : `${lemma}s`;
 
   if (pos === PART_OF_SPEECH.NOUN || pos === PART_OF_SPEECH.VERB) forms.add(plural);
   if (pos === PART_OF_SPEECH.VERB) {

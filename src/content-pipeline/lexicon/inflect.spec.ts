@@ -34,6 +34,11 @@ describe('posForms', () => {
     expect(posForms('behavior', 'noun', ['behavior', 'behaviors', 'behaviour', 'behaviours'])).toContain('behaviour');
   });
 
+  it('pluralises -sis and -xis nouns', () => {
+    expect(posForms('analysis', 'noun', ['analysis', 'analyses'])).toEqual(['analysis', 'analyses']);
+    expect(posForms('axis', 'noun')).toEqual(['axis', 'axes']);
+  });
+
   it('gives pronouns and other closed classes only the headword', () => {
     expect(posForms('i', 'pronoun', ['i', 'me', 'my', 'mine'])).toEqual(['i']);
     expect(posForms('who', 'pronoun', ['who', 'whom', 'whose'])).toEqual(['who']);

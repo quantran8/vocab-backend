@@ -47,7 +47,7 @@ dùng chung cho `check` và `ingest`.
   `alsoTaughtAs` để AI không viết nghĩa thuộc từ loại khác của cùng từ.
   Dạng đoán theo quy tắc bị bỏ khi họ từ NGSL cho thấy nó sai: động từ có dạng -ing trong NGSL thì -ed/-ing theo NGSL (caught,
   occurred, entered), danh từ có số nhiều bất quy tắc thì không thêm -s (wives), tính từ có trong NGSL chỉ so sánh hơn khi NGSL
-  liệt kê cả -er lẫn -est. Sửa `inflect.ts` thì chạy lại `pnpm content lexicon`.
+  liệt kê cả -er lẫn -est. Danh từ đuôi -sis/-xis có số nhiều -ses/-xes (analyses, axes). Sửa `inflect.ts` thì chạy lại `pnpm content lexicon`.
 - **Sense WordNet:** nghĩa nên map về sense WordNet, nhưng nghĩa phổ biến mà WordNet thiếu ("there is", look "tìm", take "quan điểm")
   được thêm với `senses: []`. Reviewer chịu trách nhiệm bắt nghĩa bịa.
 - **Sense tier** (`stages/rank.ts`): mỗi nghĩa nhận `core`, `common` hoặc `peripheral` (`docs/word-and-meaning.md`), xét theo từ
