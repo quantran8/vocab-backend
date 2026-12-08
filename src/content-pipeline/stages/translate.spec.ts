@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { GeneratedEntry, TranslatedMeaning } from '../build.types';
 import { JsonlStore } from '../jsonl';
 import { entryHash } from './review';
-import { meaningSourceHash, normalizeMeaningText, otherCards, PendingMeaning, translationInput } from './translate';
+import { meaningSourceHash, normalizeMeaningText, otherCards, PendingMeaning, referencesFor, translationInput } from './translate';
 
 const entry = (lemma: string, pos: GeneratedEntry['pos'], glosses: string[]): GeneratedEntry => ({
   key: `${lemma}|${pos}`, lemma, pos, promptVersion: 5, model: 'm', generatedAt: '', skipped: null, issues: {},
@@ -28,6 +28,15 @@ describe('translate input', () => {
       ],
     });
     expect(translationInput(['vi-VN'], batch, new Map(), others).otherCards).toBe(others);
+  });
+
+  it('gives each asked locale the word list glosses of the batch headwords only', () => {
+    const run = entry('Run', 'verb', ['move fast']);
+    const batch: PendingMeaning[] = [{ entry: run, m: run.meanings[0], forms: ['run'], sourceHash: '', missing: ['vi-VN', 'ja-JP'] }];
+    const lists = new Map([['vi-VN', new Map([['run', [{ pos: ['verb'], text: 'chạy' }]], ['walk', [{ pos: ['verb'], text: 'đi bộ' }]]])]]);
+    const refs = referencesFor(['vi-VN', 'ja-JP'], batch, lists);
+    expect(refs).toEqual({ 'vi-VN': { Run: [{ pos: ['verb'], text: 'chạy' }] } });
+    expect(translationInput(['vi-VN'], batch, new Map(), {}, refs).references).toBe(refs);
   });
 
   it('asks for a fresh entry review when the prompt version changes, even if the text is the same', () => {

@@ -14,7 +14,7 @@ import { CLASH_LOCALE, clashProblems, translationClashes } from './clashes';
 import { glossLeakProblems, leakedForms, translationLeakProblem } from './leaks';
 import { LemmaGroup, lemmaGroups, pendingRanks, rankInput, rankInstructions, rankProblems, ranksPath, rankSchema } from './rank';
 import {
-  catalogInput, catalogInstructions, catalogSchema, meaningInstructions, meaningSchema, PendingMeaning, pendingTranslations, RedoCheck, staleCatalogLocales,
+  catalogInput, catalogInstructions, catalogSchema, loadReferences, meaningInstructions, referencesFor, meaningSchema, PendingMeaning, pendingTranslations, RedoCheck, staleCatalogLocales,
   normalizeMeaningText, otherCards, TARGET_LOCALES, TranslationFix, translationInput, translationsPath, translationStores, writeCatalogs,
 } from './translate';
 import {
@@ -253,6 +253,7 @@ export function exportTasks(spec: CollectionSpec, kind: ExportKind, options: Exp
   const pending = pendingTranslations(spec, stores, translationRedo(spec)).filter(({ m }) => !waiting.has(m.meaningId)).slice(0, options.limit);
   const fixes = translationFixes(spec, stores, pending);
   const entries = currentEntries(spec, readJson<Lexicon>(LEXICON_FILE));
+  const references = loadReferences();
   // Meanings missing the same locales share a task, so finished locales are not translated again.
   const groups = new Map<string, PendingMeaning[]>();
   for (const p of pending) groups.set(p.missing.join(','), [...(groups.get(p.missing.join(',')) ?? []), p]);
@@ -260,7 +261,7 @@ export function exportTasks(spec: CollectionSpec, kind: ExportKind, options: Exp
     const locales = key.split(',');
     return {
       kind: 'translate' as const, collection: spec.slug, locales, promptVersion: spec.promptVersion,
-      instructions: meaningInstructions(locales), outputSchema: z.toJSONSchema(meaningSchema), input: translationInput(locales, batch, fixes, otherCards(entries, stores, locales, batch)),
+      instructions: meaningInstructions(locales), outputSchema: z.toJSONSchema(meaningSchema), input: translationInput(locales, batch, fixes, otherCards(entries, stores, locales, batch), referencesFor(locales, batch, references)),
     };
   }));
   const ids = writeTasks(spec, 'tr', tasks);

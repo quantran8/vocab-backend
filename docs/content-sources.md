@@ -23,6 +23,11 @@ Cần đọc lại văn bản gốc trước khi phát hành: điều khoản tr
 của các kỳ thi riêng từng nước (Eiken, GEPT, 수능), và mọi repo scrape lại các nguồn này. CEFRLex/EFLLex nghi là
 license phi thương mại, chưa dùng.
 
+**Ngoại lệ:** `content/reference/vi-VN.oxford3000.json` là bản Việt hóa Oxford 3000 của Effortless English Club
+(tách từ PDF trên english4u.com.vn, không ghi license). File này chỉ được đưa vào task `tasks translate` (mục `references`)
+để AI dịch `vi-VN` tham khảo. Không dùng để chọn từ, không chép nguyên văn, và không có gì trong file được gửi xuống app.
+Nhiều nghĩa trong file đã cũ hoặc thuộc nghĩa khác, nên reviewer bản dịch vẫn soát như mọi bản dịch khác.
+
 **ShareAlike:** dữ liệu CC BY-SA (OVP, NGSL, wordfreq) nếu gửi nguyên văn xuống app thì phần đó phải giữ CC BY-SA.
 Lấy A1–B2 từ CEFR-J, chỉ dùng OVP cho C1–C2, và dùng thứ hạng NGSL/wordfreq để sắp xếp nội bộ.
 

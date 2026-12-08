@@ -7,7 +7,7 @@ import { CatalogTranslation, GeneratedEntry, GeneratedMeaning, TranslatedMeaning
 import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore, readJson } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
-import { collectionDir, LEXICON_FILE } from '../paths';
+import { collectionDir, CONTENT_DIR, LEXICON_FILE } from '../paths';
 import { currentEntries } from './generate';
 import { headwordForms } from './leaks';
 
@@ -48,6 +48,7 @@ Each translation has:
 - meaningText: the short equivalent a bilingual learner's dictionary prints for this exact sense and part of speech: one to three words or short phrases separated by ", " (Japanese "、", Chinese "，", Arabic "،"; Chinese and Japanese brackets are full-width "（）"), never an explanation or a usage note (a brief parenthetical hint in the target language is fine). It never contains the headword, any of headwordForms or other English words: learners are asked to pick the English word for it, so English in it gives the answer away. A word of the target language that is spelled like the headword is fine when it is the natural equivalent (Spanish "manual", Indonesian "internet"); do not replace it with a rarer word. Translate a pattern such as "because of" or "used to" instead of quoting it. Choose what a native speaker would actually write when translating the examples; avoid dated, literary or regional words.
 - definitionText: the English definition translated naturally.
 - exampleTranslations: a natural translation of each example, in order, same count, keeping the sense of the headword, names and numbers.
+references gives, per locale and headword, glosses from a published bilingual word list; use them only as a hint for the target word, since many are dated or fit another sense, and never copy one that does not fit this meaning.
 Meanings with the same headword are separate cards, so give them different equivalents wherever the language has different natural words. otherCards lists, per headword, the word's other meanings that are not in this task, with their current translations (null when there is none yet); keep the new equivalents apart from those too.
 When a meaning has fix for a locale, a reviewer found these problems in the previous translation into that locale; write that translation again so none of them remain.
 Return every input meaning with the same id.`;
@@ -114,6 +115,36 @@ export function otherCards(entries: GeneratedEntry[], stores: Map<string, JsonlS
   return out;
 }
 
+// Bilingual word lists a translator may consult; see docs/content-sources.md.
+const REFERENCE_FILES: Record<string, string> = {
+  'vi-VN': join(CONTENT_DIR, 'reference', 'vi-VN.oxford3000.json'),
+};
+
+export interface ReferenceGloss { pos: string[]; text: string }
+export type References = Record<string, Record<string, ReferenceGloss[]>>;
+interface ReferenceFile { entries: Record<string, { pos: string[]; vi: string }[]> }
+
+export function loadReferences(): Map<string, Map<string, ReferenceGloss[]>> {
+  return new Map(Object.entries(REFERENCE_FILES).filter(([, file]) => existsSync(file)).map(([locale, file]) => [
+    locale,
+    new Map(Object.entries(readJson<ReferenceFile>(file).entries).map(([word, rows]) => [word, rows.map((r) => ({ pos: r.pos, text: r.vi }))])),
+  ]));
+}
+
+/** The batch's headwords that each asked locale's word list has. */
+export function referencesFor(locales: string[], batch: PendingMeaning[], all: Map<string, Map<string, ReferenceGloss[]>>): References {
+  const out: References = {};
+  for (const locale of locales) {
+    const list = all.get(locale);
+    if (!list) continue;
+    for (const { entry } of batch) {
+      const glosses = list.get(entry.lemma.toLowerCase());
+      if (glosses) (out[locale] ??= {})[entry.lemma] = glosses;
+    }
+  }
+  return out;
+}
+
 export interface TranslationFix { previous: { meaningText: string; definitionText: string; exampleTranslations: string[] }; problems: string[] }
 
 export const translationStores = (spec: CollectionSpec) =>
@@ -121,9 +152,11 @@ export const translationStores = (spec: CollectionSpec) =>
 
 export const translationInput = (
   locales: string[], batch: PendingMeaning[], fixes: Map<string, Record<string, TranslationFix>> = new Map(), others: Record<string, OtherCard[]> = {},
+  references: References = {},
 ) => ({
   locales,
   otherCards: others,
+  references,
   meanings: batch.map(({ entry, m, forms }) => ({
     id: m.meaningId, headword: entry.lemma, headwordForms: forms, partOfSpeech: entry.pos, gloss: m.gloss, definition: m.definition, examples: m.examples.map((e) => e.text),
     ...(fixes.has(m.meaningId) ? { fix: fixes.get(m.meaningId) } : {}),
