@@ -1739,3 +1739,87 @@
 {"key":"knowledge","sourceHash":"41f55b5a6ccdafaa","problems":[],"model":"claude-code"}
 {"key":"manage","sourceHash":"349f2b50d6c6c9b1","problems":[],"model":"claude-code"}
 {"key":"opinion","sourceHash":"50fc58ae6850ed32","problems":[],"model":"claude-code"}
+{"key":"structure","sourceHash":"59f112efc086bd85","problems":[{"kind":"unnatural_misspelling","note":"Drop \"structurre\": people do not double the r before the final e."}],"model":"claude-code"}
+{"key":"section","sourceHash":"1c5cc6ab86b66c97","problems":[],"model":"claude-code"}
+{"key":"myself","sourceHash":"77ec60a7673986ee","problems":[],"model":"claude-code"}
+{"key":"exactly","sourceHash":"da0da4de4e10c5a1","problems":[],"model":"claude-code"}
+{"key":"plant","sourceHash":"4c3669d441871930","problems":[],"model":"claude-code"}
+{"key":"paint","sourceHash":"ab0c692e0c89caf0","problems":[],"model":"claude-code"}
+{"key":"worker","sourceHash":"917e7144b6956548","problems":[],"model":"claude-code"}
+{"key":"press","sourceHash":"3a5885bf593b1453","problems":[],"model":"claude-code"}
+{"key":"whatever","sourceHash":"621c9f458651f5df","problems":[],"model":"claude-code"}
+{"key":"necessary","sourceHash":"b9074ca70526f0ef","problems":[],"model":"claude-code"}
+{"key":"region","sourceHash":"502a296b53695011","problems":[],"model":"claude-code"}
+{"key":"growth","sourceHash":"e466faac993db39a","problems":[],"model":"claude-code"}
+{"key":"evening","sourceHash":"8e75cee9df89f311","problems":[{"kind":"missing_misspelling","note":"Add \"eavening\" (extra a, delete it), a common learner spelling."}],"model":"claude-code"}
+{"key":"influence","sourceHash":"f17ddceaaeabb985","problems":[],"model":"claude-code"}
+{"key":"respect","sourceHash":"c00091ee7da586a0","problems":[],"model":"claude-code"}
+{"key":"various","sourceHash":"f359e6409005187c","problems":[],"model":"claude-code"}
+{"key":"catch","sourceHash":"94bd4c207c7d79c5","problems":[],"model":"claude-code"}
+{"key":"thus","sourceHash":"1cf9655845e2282c","problems":[],"model":"claude-code"}
+{"key":"skill","sourceHash":"9fcb5f2f12484e20","problems":[],"model":"claude-code"}
+{"key":"attempt","sourceHash":"2fb6f6663c492e6c","problems":[],"model":"claude-code"}
+{"key":"son","sourceHash":"93d24c612b873bf3","problems":[],"model":"claude-code"}
+{"key":"simple","sourceHash":"0873175767dac380","problems":[],"model":"claude-code"}
+{"key":"medium","sourceHash":"e77cd27c903576fc","problems":[],"model":"claude-code"}
+{"key":"average","sourceHash":"3fe386c2b9ab81b7","problems":[],"model":"claude-code"}
+{"key":"stock","sourceHash":"fcb7a3c49633ac33","problems":[],"model":"claude-code"}
+{"key":"management","sourceHash":"c1fce1c4c93f336c","problems":[],"model":"claude-code"}
+{"key":"character","sourceHash":"81b95f6523f1e418","problems":[],"model":"claude-code"}
+{"key":"bed","sourceHash":"1a5ebb7d18e8ccab","problems":[],"model":"claude-code"}
+{"key":"hit","sourceHash":"130c8d8e0b8dca9b","problems":[],"model":"claude-code"}
+{"key":"establish","sourceHash":"3a7eb874f6119987","problems":[],"model":"claude-code"}
+{"key":"indeed","sourceHash":"e32e2479a81f57b8","problems":[],"model":"claude-code"}
+{"key":"final","sourceHash":"0e39940cf48fc0c6","problems":[],"model":"claude-code"}
+{"key":"economy","sourceHash":"0986ac6cc6640551","problems":[],"model":"claude-code"}
+{"key":"fit","sourceHash":"1ad715fc89b85492","problems":[],"model":"claude-code"}
+{"key":"guy","sourceHash":"404f4e94d7611867","problems":[],"model":"claude-code"}
+{"key":"function","sourceHash":"0ac370211cde6f4b","problems":[],"model":"claude-code"}
+{"key":"yesterday","sourceHash":"b4c1f462ed6ab117","problems":[],"model":"claude-code"}
+{"key":"image","sourceHash":"7db89606bb7eb6ee","problems":[],"model":"claude-code"}
+{"key":"size","sourceHash":"529b4401a99aa025","problems":[],"model":"claude-code"}
+{"key":"behavior","sourceHash":"8fab71eabcf069ea","problems":[],"model":"claude-code"}
+{"key":"addition","sourceHash":"a47d73e502859103","problems":[],"model":"claude-code"}
+{"key":"determine","sourceHash":"1c7081aa6c8359bb","problems":[],"model":"claude-code"}
+{"key":"station","sourceHash":"00e57c61f56d5257","problems":[],"model":"claude-code"}
+{"key":"population","sourceHash":"7989d9f0a7f88f78","problems":[],"model":"claude-code"}
+{"key":"fail","sourceHash":"203b88ca74e96619","problems":[],"model":"claude-code"}
+{"key":"environment","sourceHash":"a9e3d3336b8dbcd7","problems":[],"model":"claude-code"}
+{"key":"production","sourceHash":"d1bba7840a5bdcce","problems":[],"model":"claude-code"}
+{"key":"contract","sourceHash":"88904c2664781b74","problems":[],"model":"claude-code"}
+{"key":"player","sourceHash":"e2fbc0c4da3e9115","problems":[],"model":"claude-code"}
+{"key":"comment","sourceHash":"aee84328ba360354","problems":[{"kind":"missing_misspelling","note":"Add \"conment\" (n should be m), a very common learner spelling."}],"model":"claude-code"}
+{"key":"enter","sourceHash":"49665281e5a99826","problems":[{"kind":"unnatural_misspelling","note":"Drop \"enterr\": people do not double the final r of enter."}],"model":"claude-code"}
+{"key":"occur","sourceHash":"6dbe67716b7786db","problems":[],"model":"claude-code"}
+{"key":"alone","sourceHash":"54241ed83026e0d7","problems":[],"model":"claude-code"}
+{"key":"significant","sourceHash":"b5ee2dbefdd652f7","problems":[],"model":"claude-code"}
+{"key":"drug","sourceHash":"ea727b9ef72cdb4f","problems":[],"model":"claude-code"}
+{"key":"wall","sourceHash":"7a761fbaa8fbc8bb","problems":[],"model":"claude-code"}
+{"key":"series","sourceHash":"3e02f36e573a74fc","problems":[],"model":"claude-code"}
+{"key":"direct","sourceHash":"8cf3758bba9be6c4","problems":[],"model":"claude-code"}
+{"key":"success","sourceHash":"26e302d07a676c67","problems":[],"model":"claude-code"}
+{"key":"tomorrow","sourceHash":"2ad5428471a9462d","problems":[],"model":"claude-code"}
+{"key":"director","sourceHash":"55935f5350e0b4e0","problems":[],"model":"claude-code"}
+{"key":"clearly","sourceHash":"ad14c81a2cd096b6","problems":[],"model":"claude-code"}
+{"key":"lack","sourceHash":"a28069dcc89f325f","problems":[],"model":"claude-code"}
+{"key":"review","sourceHash":"070b3b5e482be37b","problems":[],"model":"claude-code"}
+{"key":"depend","sourceHash":"588cb1de8d2fb3ab","problems":[],"model":"claude-code"}
+{"key":"race","sourceHash":"d672cd0f11720e18","problems":[],"model":"claude-code"}
+{"key":"recognize","sourceHash":"cdd0ff39df463740","problems":[],"model":"claude-code"}
+{"key":"window","sourceHash":"617752a57f73d65f","problems":[{"kind":"unnatural_misspelling","note":"Drop \"wimdow\" (looks like a random typo, m before d). Use \"windou\" (u should be w) instead."}],"model":"claude-code"}
+{"key":"purpose","sourceHash":"40578e4efba2234a","problems":[{"kind":"missing_misspelling","note":"Add \"perpose\" (e should be u), a well-known misspelling."}],"model":"claude-code"}
+{"key":"department","sourceHash":"28309865eb85f6ea","problems":[],"model":"claude-code"}
+{"key":"gain","sourceHash":"9dc87d321281b814","problems":[],"model":"claude-code"}
+{"key":"tree","sourceHash":"ccc4a12a5b3aa5a8","problems":[],"model":"claude-code"}
+{"key":"college","sourceHash":"dc47ccfd1b311ce3","problems":[],"model":"claude-code"}
+{"key":"argue","sourceHash":"0ed0d845d807070e","problems":[],"model":"claude-code"}
+{"key":"board","sourceHash":"4649bfd448401af3","problems":[],"model":"claude-code"}
+{"key":"holiday","sourceHash":"cdda15520d7d6900","problems":[],"model":"claude-code"}
+{"key":"mark","sourceHash":"60da4bef6c0321d7","problems":[],"model":"claude-code"}
+{"key":"structure","sourceHash":"bd3288b03262051b","problems":[],"model":"claude-code"}
+{"key":"evening","sourceHash":"99a439285c69b421","problems":[],"model":"claude-code"}
+{"key":"comment","sourceHash":"a8e339b2ce867c5b","problems":[],"model":"claude-code"}
+{"key":"enter","sourceHash":"a6aad423a6633f79","problems":[],"model":"claude-code"}
+{"key":"window","sourceHash":"8c01b1564cac6165","problems":[{"kind":"missing_misspelling","note":"Add the natural misspelling \"wendow\" (wrongLetter \"e\", rightFix \"i\", decoys \"a\", \"u\"): a 6-letter word should have 3, and short i written as e is a common mistake."}],"model":"claude-code"}
+{"key":"purpose","sourceHash":"5b1831f0b82affd2","problems":[],"model":"claude-code"}
+{"key":"window","sourceHash":"953fa4393a8798d1","problems":[],"model":"claude-code"}

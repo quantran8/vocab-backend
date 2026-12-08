@@ -14,13 +14,24 @@ describe('posForms', () => {
     expect(posForms('time', 'noun', ['time', 'times', 'timed', 'timing'])).toEqual(['time', 'times']);
     expect(posForms('go', 'verb', ['go', 'goes', 'went', 'going', 'gone', 'goin', 'gonna'])).toEqual(expect.arrayContaining(['went', 'gone']));
     expect(posForms('go', 'verb', ['go', 'gonna'])).not.toContain('gonna');
-    expect(posForms('child', 'noun', ['child', 'children'])).toEqual(['child', 'childs', 'children']);
+    expect(posForms('child', 'noun', ['child', 'children'])).toEqual(['child', 'children']);
     expect(posForms('life', 'noun', ['life', 'lives', 'lifestyle'])).toContain('lives');
     expect(posForms('half', 'noun', ['half', 'halves'])).toContain('halves');
     expect(posForms('good', 'adjective', ['good', 'better', 'best'])).toEqual(expect.arrayContaining(['better', 'best']));
     expect(posForms('record', 'verb', ['record', 'records', 'recorded', 'recording', 'recordings'])).not.toContain('recordings');
     expect(posForms('think', 'verb', ['think', 'thinks', 'thought', 'thinking', 'thoughts'])).not.toContain('thoughts');
     expect(posForms('think', 'verb', ['think', 'thinks', 'thought', 'thinking', 'thoughts'])).toContain('thought');
+  });
+
+  it('drops guessed forms the family contradicts', () => {
+    expect(posForms('catch', 'verb', ['catch', 'catches', 'caught', 'catching'])).toEqual(['catch', 'catches', 'catching', 'caught']);
+    expect(posForms('occur', 'verb', ['occur', 'occurs', 'occurred', 'occurring'])).toEqual(['occur', 'occurs', 'occurred', 'occurring']);
+    expect(posForms('enter', 'verb', ['enter', 'enters', 'entered', 'entering'])).toEqual(['enter', 'enters', 'entered', 'entering']);
+    expect(posForms('wife', 'noun', ['wife', 'wives'])).toEqual(['wife', 'wives']);
+    expect(posForms('key', 'adjective', ['key', 'keys', 'keyed'])).toEqual(['key']);
+    expect(posForms('inside', 'adjective', ['inside', 'insides', 'insider'])).toEqual(['inside']);
+    expect(posForms('big', 'adjective', ['big', 'bigger', 'biggest'])).toEqual(['big', 'bigger', 'biggest']);
+    expect(posForms('behavior', 'noun', ['behavior', 'behaviors', 'behaviour', 'behaviours'])).toContain('behaviour');
   });
 
   it('gives pronouns and other closed classes only the headword', () => {

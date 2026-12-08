@@ -45,6 +45,9 @@ dùng chung cho `check` và `ingest`.
 - **Dạng từ theo từ loại** (`lexicon/inflect.ts`, `posForms`): NGSL gộp cả họ từ (time: timing; I: me, my), nên mỗi mục chỉ nhận
   dạng chia đúng từ loại của nó. Đại từ, giới từ, liên từ chỉ nhận chính từ đó: "me", "my", "whose" là mục riêng. Đầu vào có
   `alsoTaughtAs` để AI không viết nghĩa thuộc từ loại khác của cùng từ.
+  Dạng đoán theo quy tắc bị bỏ khi họ từ NGSL cho thấy nó sai: động từ có dạng -ing trong NGSL thì -ed/-ing theo NGSL (caught,
+  occurred, entered), danh từ có số nhiều bất quy tắc thì không thêm -s (wives), tính từ có trong NGSL chỉ so sánh hơn khi NGSL
+  liệt kê cả -er lẫn -est. Sửa `inflect.ts` thì chạy lại `pnpm content lexicon`.
 - **Sense WordNet:** nghĩa nên map về sense WordNet, nhưng nghĩa phổ biến mà WordNet thiếu ("there is", look "tìm", take "quan điểm")
   được thêm với `senses: []`. Reviewer chịu trách nhiệm bắt nghĩa bịa.
 - **Sense tier** (`stages/rank.ts`): mỗi nghĩa nhận `core`, `common` hoặc `peripheral` (`docs/word-and-meaning.md`), xét theo từ

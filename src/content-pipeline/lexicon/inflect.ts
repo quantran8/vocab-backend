@@ -36,23 +36,53 @@ const VERB_S_FORMS = new Set(['has', 'does', 'is', 'goes']);
 const INFORMAL = new Set(['gonna', 'wanna', 'gotta', 'goin', 'im']);
 const DERIVED = /(ings|ers?|ness|ments?|tions?|ly|ful|able)$/;
 
+const PARTICIPLE = /(ed|ing)$/;
+const DEGREE = /(er|est)$/;
+
+/** Guessed forms the family contradicts (catched, occured, wifes, keyer) — see docs/content-pipeline.md. */
+function guessedForms(lemma: string, pos: PartOfSpeech, others: string[], graded: boolean): string[] {
+  const regular = regularForms(lemma, pos);
+  if (others.length === 0) return regular;
+  const listed = (f: string) => f === lemma || others.includes(f);
+  switch (pos) {
+    case PART_OF_SPEECH.NOUN: {
+      const irregular = others.some((f) => IRREGULAR_PLURALS.has(f) || f === lemma.replace(/fe?$/, 'ves'));
+      return irregular ? regular.filter(listed) : regular;
+    }
+    case PART_OF_SPEECH.VERB:
+      return others.some((f) => f.endsWith('ing')) ? regular.filter((f) => !PARTICIPLE.test(f) || listed(f)) : regular;
+    case PART_OF_SPEECH.ADJECTIVE: return graded ? regular.filter(listed) : [lemma];
+    default: return regular;
+  }
+}
+
+/** behavior: behaviour, center: centre. */
+const spellingVariants = (lemma: string) =>
+  [[/or$/, 'our'], [/our$/, 'or'], [/er$/, 're'], [/re$/, 'er']].flatMap(([end, other]) => {
+    const variant = lemma.replace(end as RegExp, other as string);
+    return variant === lemma ? [] : [variant];
+  });
+
 /**
  * Forms that count as this headword in this part of speech. NGSL lists one word family for every part of speech
  * (time: timing; I: me, my), so its forms are narrowed here.
  */
 export function posForms(lemma: string, pos: PartOfSpeech, family: string[] = []): string[] {
-  const regular = regularForms(lemma, pos);
   const others = family.filter((f) => f !== lemma && !INFORMAL.has(f));
+  // insider alone is a noun, not a comparative of inside.
+  const graded = others.some((f) => f.endsWith('er')) && others.some((f) => f.endsWith('est'));
+  const regular = guessedForms(lemma, pos, others, graded);
   const kept = (() => {
     switch (pos) {
       // life: lives, half: halves.
       case PART_OF_SPEECH.NOUN: return others.filter((f) => IRREGULAR_PLURALS.has(f) || f === lemma.replace(/fe?$/, 'ves')
+        || spellingVariants(lemma).includes(f)
         || (f.endsWith('s') && !f.endsWith('ings') && f.startsWith(lemma.slice(0, -1))));
       // A verb form ending in -s is its third person (goes, has); anything else in -s is a noun (thoughts).
       case PART_OF_SPEECH.VERB: return others.filter((f) => regular.includes(f) || (!DERIVED.test(f) && (!f.endsWith('s') || VERB_S_FORMS.has(f))));
       case PART_OF_SPEECH.PRONOUN: return others.filter((f) => f === `${lemma}s`);
       case PART_OF_SPEECH.ADJECTIVE:
-      case PART_OF_SPEECH.ADVERB: return others.filter((f) => IRREGULAR_DEGREES.has(f) || (/(er|est)$/.test(f) && f.startsWith(lemma.slice(0, -1))));
+      case PART_OF_SPEECH.ADVERB: return others.filter((f) => IRREGULAR_DEGREES.has(f) || (graded && DEGREE.test(f) && f.startsWith(lemma.slice(0, -1))));
       default: return [];
     }
   })();
