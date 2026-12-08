@@ -102,7 +102,8 @@ export class ProgressRepository {
         us.new_word_override::int AS "overrideValue", us.new_word_override_mode AS "overrideMode", us.new_word_override_until AS "overrideUntil",
         (SELECT last_prompted_backlog FROM user_review_load_prompts WHERE user_id = ${userId}::uuid) AS "lastPromptedBacklog"
       FROM user_settings us
-      CROSS JOIN LATERAL (${expansionCountsSql(userId, locale, sql`us.expand_known_words`)}) ex
+      CROSS JOIN LATERAL (${expansionCountsSql(userId, locale, sql`us.expand_known_words`,
+        sql`(SELECT proficiency_level FROM app_user WHERE id = ${userId}::uuid)`)}) ex
       WHERE us.user_id = ${userId}::uuid`);
     return row;
   }

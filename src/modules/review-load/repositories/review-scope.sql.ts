@@ -1,5 +1,5 @@
 import { SQL, sql } from 'drizzle-orm';
-import { CONTENT_STATUS, NEW_WORDS_BLOCKED_REASON, SENSE_TIER } from '../../../common/constants/domain';
+import { CEFR_LEVELS, CONTENT_STATUS, NEW_WORDS_BLOCKED_REASON, SENSE_TIER } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 
 // Fragments shared by planner, learn-home, commit and the journey screens so R, C and B mean the same everywhere.
@@ -44,16 +44,22 @@ export const knownWordsSql = (userId: string) => sql`
   WHERE ump_k.user_id = ${userId}::uuid
   GROUP BY wt_k.word_id`;
 
+export const CEFR_ARRAY = sql`ARRAY[${sql.join(CEFR_LEVELS.map((l) => sql`${l}`), sql`, `)}]::text[]`;
+
+/** True when `cefr` is below the learner's `level`; false when either is NULL. */
+export const belowLevelSql = (cefr: SQL, level: SQL) =>
+  sql`COALESCE(array_position(${CEFR_ARRAY}, ${cefr}) < array_position(${CEFR_ARRAY}, ${level}), false)`;
+
 /** 0 core, 1 common (NULL counts as common), 2 peripheral. */
 export const tierRankSql = (tier: SQL) =>
   sql`CASE COALESCE(${tier}, ${SENSE_TIER.COMMON}) WHEN ${SENSE_TIER.CORE} THEN 0 WHEN ${SENSE_TIER.COMMON} THEN 1 ELSE 2 END`;
 
 /**
  * Unlearned Meanings of known Words that Daily may teach as expansions, settled or not:
- * the learner's roadmap always; with `expand`, shared core/common ones and any shared one in an active topic.
- * The learner's own private Meaning counts only while it is in the roadmap: deleting it must stick.
+ * the learner's roadmap always; with `expand`, any shared one in an active topic and shared core/common ones
+ * not below `level` (docs/word-and-meaning.md). The learner's own private Meaning counts only while it is in the roadmap.
  */
-export const expansionPoolSql = (userId: string, locale: SQL, expand: SQL) => sql`
+export const expansionPoolSql = (userId: string, locale: SQL, expand: SQL, level: SQL) => sql`
   SELECT m_e.id AS meaning_id, kw.word_id, kw.settled, a_e.publication_id, m_e.cefr_level,
     ${tierRankSql(sql`m_e.sense_tier`)} AS tier_rank, rm.meaning_id IS NOT NULL AS roadmap
   FROM (${knownWordsSql(userId)}) kw
@@ -68,7 +74,8 @@ export const expansionPoolSql = (userId: string, locale: SQL, expand: SQL) => sq
     JOIN topics t_a ON t_a.id = tm_a.topic_id AND t_a.status = ${CONTENT_STATUS.PUBLISHED}) tp ON tp.meaning_id = m_e.id
   WHERE ${unlearnedSql(userId, sql`m_e.id`)}
     AND (rm.meaning_id IS NOT NULL OR (${expand} AND m_e.owner_user_id IS NULL
-      AND (m_e.sense_tier IS DISTINCT FROM ${SENSE_TIER.PERIPHERAL} OR tp.meaning_id IS NOT NULL)))`;
+      AND (tp.meaning_id IS NOT NULL OR (m_e.sense_tier IS DISTINCT FROM ${SENSE_TIER.PERIPHERAL}
+        AND NOT ${belowLevelSql(sql`m_e.cefr_level`, level)}))))`;
 
 /** Distinct unknown Words among the Meanings of `membership` (rows with a `meaning_id`). */
 const newWordsInSql = (userId: string, membership: SQL) => sql`(
@@ -88,9 +95,9 @@ export const pendingCustomWordsSql = (userId: string, locale: SQL) => newWordsIn
  * expansions before the settled check, and `ready`, the known Words Daily can expand now (roadmap or settled), as
  * `newTargets` picks them.
  */
-export const expansionCountsSql = (userId: string, locale: SQL, expand: SQL) => sql`
+export const expansionCountsSql = (userId: string, locale: SQL, expand: SQL, level: SQL) => sql`
   SELECT count(*)::int AS remaining, (count(DISTINCT ep.word_id) FILTER (WHERE ep.roadmap OR ep.settled))::int AS ready
-  FROM (${expansionPoolSql(userId, locale, expand)}) ep`;
+  FROM (${expansionPoolSql(userId, locale, expand, level)}) ep`;
 
 /** R: distinct scope Meanings not learned yet. */
 export const remainingNewSql = (userId: string, locale: SQL) => sql`(

@@ -284,7 +284,7 @@ Task ôn tập (due review) đứng trước phần từ mới.
 Phần học mới gồm **từ mới** trước, rồi **mở rộng**. Step practice (`new_practice`, `known_check`) của phần này có `newItemKind` như learn step của nghĩa đó.
 
 - Từ mới: đúng `dailyNewWordGoal` từ (trừ khi scope cạn hoặc free limit), mỗi từ một nghĩa, ưu tiên nghĩa lõi của từ.
-- Mở rộng: tối đa 3 mỗi buổi, thêm ngoài goal. Nghĩa user chọn "Học nghĩa này" đi trước và luôn được học (kể cả toggle tắt). Ngoài ra, khi `expandKnownWords` bật, chỉ từ đã nhớ chắc (mọi nghĩa đã học có độ ổn định ≥ 7 ngày) mới được mở rộng. Scope hết từ mới thì vẫn có mở rộng.
+- Mở rộng: tối đa 3 mỗi buổi, thêm ngoài goal. Nghĩa user chọn "Học nghĩa này" đi trước và luôn được học (kể cả toggle tắt). Ngoài ra, khi `expandKnownWords` bật, chỉ từ đã nhớ chắc (mọi nghĩa đã học có độ ổn định ≥ 7 ngày) mới được mở rộng, và không mở rộng sang nghĩa có level thấp hơn level user (trừ nghĩa trong topic đang học). Scope hết từ mới thì vẫn có mở rộng.
 - Mỗi buổi tối đa một nghĩa mới cho một từ, tính cả hai loại.
 
 Từ user tự thêm (mục 11) luôn được xếp trước các từ từ topic đã chọn.
@@ -973,7 +973,7 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 - `sessionSize.estimatedMinutes` là thời lượng ước tính của buổi daily kế tiếp (theo `content` và `dailySpeaking`). Tự chọn: hiện "≈ 12 phút". Tự động: hiện "Khoảng 10 phút" theo `sessionMinutes`; `estimatedMinutes` có thể nhỏ hơn khi không còn đủ nội dung. 0 khi không có gì để học.
 - Ở Tự động, `dueCap` và `effectiveNewPerSession` là phần chia của thời lượng (§13.7), `newWordReason: "goal"` nghĩa là theo thời lượng, `override` luôn `null`, `autoBalance` và `promptChoice` luôn `false`.
 - `dueCount` bằng `reviewLoad.backlog`: chỉ đếm nghĩa thuộc diện ôn.
-- Đếm theo **từ** (dùng để hiển thị "Còn 12 từ mới · 3 nghĩa mở rộng"): `remainingNewWords` = số từ chưa biết còn nghĩa trong scope; `pendingCustomWords` = số từ chưa biết trong lộ trình riêng; `remainingExpansions` = số nghĩa chưa học của từ đã biết mà Daily có thể mở rộng (lộ trình riêng luôn tính; khi `expandKnownWords` bật thêm nghĩa lõi/thông dụng và nghĩa trong topic đang học), chưa xét từ đã nhớ chắc hay chưa. Theo từng topic: mở rộng là nghĩa chưa học của từ đã biết trong topic, bằng 0 khi toggle tắt. `remainingNewMeanings` / `pendingCustomMeanings` vẫn đếm theo nghĩa như cũ.
+- Đếm theo **từ** (dùng để hiển thị "Còn 12 từ mới · 3 nghĩa mở rộng"): `remainingNewWords` = số từ chưa biết còn nghĩa trong scope; `pendingCustomWords` = số từ chưa biết trong lộ trình riêng; `remainingExpansions` = số nghĩa chưa học của từ đã biết mà Daily có thể mở rộng (lộ trình riêng luôn tính; khi `expandKnownWords` bật thêm nghĩa lõi/thông dụng từ level user trở lên và nghĩa trong topic đang học), chưa xét từ đã nhớ chắc hay chưa. Theo từng topic: mở rộng là nghĩa chưa học của từ đã biết trong topic, bằng 0 khi toggle tắt. `remainingNewMeanings` / `pendingCustomMeanings` vẫn đếm theo nghĩa như cũ.
 - `status = exhausted` khi scope không còn nghĩa nào chưa học (`remainingNewMeanings = 0`). `low` và `sessionsLeftEstimate` tính theo `remainingNewWords`. `effectiveNewPerSession` / `newWordReason` chỉ nói về từ mới; mở rộng không tính vào.
 - `low` nghĩa là còn ít hơn một chặng (`weeklySessionGoal` buổi). `sessionsLeftEstimate` chỉ là ước lượng, null khi không có từ mới mỗi buổi.
 - `promptChoice: true` thì hiện màn Review Load Choice, nhưng **không** hiện giữa session và tối đa một lần mỗi lần mở app. Chọn bất kỳ lựa chọn nào thì gọi `POST /v1/me/review-load/ack {backlog}` (trả `{backlog}`), sau đó `promptChoice` thành false trên mọi thiết bị.
@@ -1384,7 +1384,7 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 ```
 
 - `meaningTexts`: các nghĩa của từ đó học trong kỳ, theo thứ tự học, đúng chữ người học thấy (gồm bản tự sửa). App nối bằng "; ".
-- `meaningsLearned` / `meaningsTotal`: số nghĩa đã học (đến nay, không chỉ trong kỳ) trên mẫu số thành thạo, như `masteredWords`; app vẽ thanh "get ●●○". `meaningsTotal` ≥ 1; học một nghĩa `peripheral` không đổi hai số này (trừ từ không có nghĩa `core`/`common`).
+- `meaningsLearned` / `meaningsTotal`: số nghĩa đã học (đến nay, không chỉ trong kỳ) trên mẫu số thành thạo, như `masteredWords`; app vẽ thanh "get ●●○". `meaningsTotal` ≥ 1; nghĩa chưa học dưới level user không tính vào mẫu số, nên đổi level có thể làm `meaningsTotal` thay đổi; học một nghĩa `peripheral` không đổi hai số này (trừ từ không có nghĩa `core`/`common`).
 - `mastered`: Word đang thành thạo, cùng quy tắc với `masteredWords`.
 - `learnedOn`: ngày local học từ đó lần đầu. App gom các từ theo ngày này thành dòng thời gian; "Xem thêm" tải trang tiếp và nối vào ngày đang dở.
 

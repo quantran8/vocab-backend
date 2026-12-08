@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, asc, eq, exists, inArray, or, SQL, sql } from 'drizzle-orm';
 import {
-  CEFR_LEVELS, CONTENT_STATUS, NewWordOverrideMode, EDITORIAL_STATE, ITEM_STATUS, MEANING_ORIGIN, CHECKPOINT_STATE, NEW_ITEM_KIND, NewItemKind, SPEAKING_STATUS,
+  CONTENT_STATUS, NewWordOverrideMode, EDITORIAL_STATE, ITEM_STATUS, MEANING_ORIGIN, CHECKPOINT_STATE, NEW_ITEM_KIND, NewItemKind, SPEAKING_STATUS,
 } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { DB, Db, toDate } from '../../../db/db';
@@ -13,7 +13,7 @@ import { weakMeaningsSql } from '../../review-load/repositories/weak-scope.sql';
 import { NewWordOverride } from '../../review-load/domain/review-load';
 import { formStateSql, learnedFormsSql } from '../../speaking/spoken-form.sql';
 import {
-  backlogSql, expansionPoolSql, knownWordSql, pendingCustomWordsSql, remainingNewWordsSql, reviewableSql, tierRankSql,
+  backlogSql, CEFR_ARRAY, expansionPoolSql, knownWordSql, pendingCustomWordsSql, remainingNewWordsSql, reviewableSql, tierRankSql,
 } from '../../review-load/repositories/review-scope.sql';
 
 type SnapshotRow = { snapshot: MeaningSnapshot };
@@ -47,7 +47,6 @@ export interface Learner {
   budget: { remaining: number; pendingCustom: number; backlog: number } | null;
 }
 
-export const CEFR_ARRAY = sql`ARRAY[${sql.join(CEFR_LEVELS.map((l) => sql`${l}`), sql`, `)}]::text[]`;
 
 const uuidList = (ids: string[]) => sql.join(ids.map((id) => sql`${id}::uuid`), sql`, `);
 
@@ -173,7 +172,7 @@ export class PlannerRepository {
   }
 
   // Goal is per session, not per day: a finished session never blocks the next one.
-  // Level only orders: at or above it first, nearest first, then easier ones; it never empties the pool.
+  // For new words level only orders: at or above it first, nearest first, then easier ones. Expansions below it are skipped.
   // Words the learner added come first: they asked for them, and CEFR gap could bury them.
   // New words: one Meaning per unknown Word, its most central tier first. Expansions: one unlearned Meaning per known Word,
   // the roadmap's first (settled or not), else a settled Word's by tier (docs/word-and-meaning.md).
@@ -201,7 +200,7 @@ export class PlannerRepository {
       ), expansions AS (
         SELECT DISTINCT ON (e.word_id) e.word_id, e.meaning_id, e.publication_id, e.roadmap AS personal, r.via_topic_id, r.curated_rank,
           e.tier_rank, COALESCE(lv.d < 0, false) AS below, COALESCE(abs(lv.d), 0) AS gap
-        FROM (${expansionPoolSql(userId, sql`${locale}`, sql`${expansions.expand}::boolean`)}) e
+        FROM (${expansionPoolSql(userId, sql`${locale}`, sql`${expansions.expand}::boolean`, sql`${level}::text`)}) e
         LEFT JOIN ranked r ON r.meaning_id = e.meaning_id
         CROSS JOIN LATERAL (SELECT ${cefrGap(sql`e.cefr_level`)} AS d) lv
         WHERE ${expansions.limit}::int > 0 AND (e.roadmap OR e.settled)
