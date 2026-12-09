@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, count, eq, inArray, sql } from 'drizzle-orm';
-import { AI_MEANING_SCOPE, AiMeaningScope, DEFAULT_ACCENT, MEANING_ORIGIN } from '../../../common/constants/domain';
+import { AI_MEANING_SCOPE, AiMeaningScope, CEFR_LEVELS, DEFAULT_ACCENT, FSRS_GRADE, MEANING_ORIGIN } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { DB, Db, toDate } from '../../../db/db';
 import { exampleLocalizations, meaningExamples, meaningLocalizations, meanings, pronunciations, words, wordTypes } from '../../../db/schema';
@@ -118,6 +118,36 @@ export class AdminRepository {
       if (exampleIds.length === 0) return;
       await tx.delete(exampleLocalizations).where(and(eq(exampleLocalizations.locale, locale), inArray(exampleLocalizations.exampleId, exampleIds)));
       await tx.insert(exampleLocalizations).values(exampleTranslations.map((t) => ({ ...t, locale })));
+    });
+  }
+
+  /**
+   * "Is the chosen level right?" (scope-and-level-proposal §5.2), per level new words were ordered by, for Meanings learned
+   * since `since`: how many were marked "I know this meaning", how those did at their first review (graded, outside the
+   * learning session), and how often a normally learned one went back to learning there.
+   */
+  async levelFit(since: Date) {
+    const { rows } = await this.db.execute<{
+      level: string; learned: number; declaredKnown: number;
+      declaredFirstReviews: number; declaredFirstReviewsRecalled: number; normalFirstReviews: number; normalFirstReviewsAgain: number;
+    }>(sql`
+      SELECT p.learned_level AS level, count(*)::int AS learned,
+        (count(*) FILTER (WHERE p.declared_known))::int AS "declaredKnown",
+        (count(f.grade) FILTER (WHERE p.declared_known))::int AS "declaredFirstReviews",
+        (count(*) FILTER (WHERE p.declared_known AND f.grade <> ${FSRS_GRADE.AGAIN}))::int AS "declaredFirstReviewsRecalled",
+        (count(f.grade) FILTER (WHERE NOT p.declared_known))::int AS "normalFirstReviews",
+        (count(*) FILTER (WHERE NOT p.declared_known AND f.grade = ${FSRS_GRADE.AGAIN}))::int AS "normalFirstReviewsAgain"
+      FROM user_meaning_progress p
+      LEFT JOIN LATERAL (
+        SELECT mo.grade FROM memory_observations mo
+        WHERE mo.user_id = p.user_id AND mo.meaning_id = p.meaning_id AND mo.grade IS NOT NULL
+          AND mo.session_id IS DISTINCT FROM p.learned_session_id
+        ORDER BY mo.observed_at LIMIT 1) f ON true
+      WHERE p.learned_level IS NOT NULL AND p.learned_at >= ${since}::timestamptz
+      GROUP BY p.learned_level`);
+    const byLevel = new Map(rows.map((r) => [r.level, r]));
+    return CEFR_LEVELS.map((level) => byLevel.get(level) ?? {
+      level, learned: 0, declaredKnown: 0, declaredFirstReviews: 0, declaredFirstReviewsRecalled: 0, normalFirstReviews: 0, normalFirstReviewsAgain: 0,
     });
   }
 }

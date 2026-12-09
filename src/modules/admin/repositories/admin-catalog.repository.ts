@@ -20,11 +20,11 @@ export class AdminCatalogRepository {
 
   async listCollections(limit: number, offset: number) {
     const { rows: [page] } = await this.db.execute<{ total: number; items: object[] }>(sql`
-      WITH filtered AS (SELECT id, slug, title, status, color FROM collections WHERE slug <> ${PERSONAL_COLLECTION_SLUG}),
+      WITH filtered AS (SELECT id, slug, title, status, color, organized_by FROM collections WHERE slug <> ${PERSONAL_COLLECTION_SLUG}),
       page AS (SELECT * FROM filtered ORDER BY slug LIMIT ${limit} OFFSET ${offset})
       SELECT (SELECT count(*)::int FROM filtered) AS total, COALESCE(jsonb_agg(row ORDER BY row.slug), '[]') AS items
       FROM (
-        SELECT p.id, p.slug, p.title, p.status, p.color,
+        SELECT p.id, p.slug, p.title, p.status, p.color, p.organized_by AS "organizedBy",
           (SELECT count(*)::int FROM topics t WHERE t.collection_id = p.id AND t.owner_user_id IS NULL) AS "topicCount",
           COALESCE((SELECT jsonb_agg(l.locale ORDER BY l.locale) FROM collection_localizations l WHERE l.collection_id = p.id), '[]') AS locales
         FROM page p
@@ -34,7 +34,7 @@ export class AdminCatalogRepository {
 
   async findCollection(id: string) {
     const { rows: [collection] } = await this.db.execute(sql`
-      SELECT c.id, c.slug, c.title, c.status, c.color,
+      SELECT c.id, c.slug, c.title, c.status, c.color, c.organized_by AS "organizedBy",
         COALESCE((SELECT jsonb_agg(jsonb_build_object('locale', l.locale, 'title', l.title, 'description', l.description) ORDER BY l.locale)
                   FROM collection_localizations l WHERE l.collection_id = c.id), '[]') AS localizations,
         COALESCE((SELECT jsonb_agg(jsonb_build_object(

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CEFR_LEVELS, CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, PARTS_OF_SPEECH, SENSE_TIERS, TEMPLATES, VARIANTS, ASSIGNABLE_ROLES } from '../../../common/constants/domain';
+import { CEFR_LEVELS, CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, ORGANIZED_BY_VALUES, PARTS_OF_SPEECH, SENSE_TIERS, TEMPLATES, VARIANTS, ASSIGNABLE_ROLES } from '../../../common/constants/domain';
 import { ZodPipe } from '../../../common/http/zod.pipe';
 import { POLICY } from '../../../config/policy';
 import { cleanLemma } from '../../custom-words/domain/custom-word-text';
@@ -143,9 +143,10 @@ const catalogEntry = { slug, title: z.string().trim().min(1), status: contentSta
 const patchEntry = { slug: slug.optional(), title: z.string().trim().min(1).optional(), status: contentStatus.optional() };
 const color = z.string().regex(/^#[0-9a-f]{6}$/i, 'Use #RRGGBB').transform((v) => v.toUpperCase()).nullable();
 const iosIcon = z.string().max(100).regex(/^[a-z0-9]+(\.[a-z0-9]+)*$/, 'Use an SF Symbol name, e.g. airplane.departure').nullable();
-export const createCollectionSchema = z.strictObject({ ...catalogEntry, color: color.optional() });
+const organizedBy = z.enum(ORGANIZED_BY_VALUES);
+export const createCollectionSchema = z.strictObject({ ...catalogEntry, color: color.optional(), organizedBy: organizedBy.optional() });
 export type CreateCollection = z.infer<typeof createCollectionSchema>;
-export const patchCollectionSchema = z.strictObject({ ...patchEntry, color: color.optional() }).refine(notEmpty, NOTHING_TO_UPDATE);
+export const patchCollectionSchema = z.strictObject({ ...patchEntry, color: color.optional(), organizedBy: organizedBy.optional() }).refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchCollection = z.infer<typeof patchCollectionSchema>;
 export const createTopicSchema = z.strictObject({ ...catalogEntry, iosIcon: iosIcon.optional(), color: color.optional() });
 export type CreateTopic = z.infer<typeof createTopicSchema>;

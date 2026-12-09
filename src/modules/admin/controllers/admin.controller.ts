@@ -15,6 +15,8 @@ const aiMeaningsSchema = z.object({
   offset: z.coerce.number().int().min(0).default(0),
 });
 
+const levelFitSchema = z.object({ days: z.coerce.number().int().min(1).max(365).default(90) });
+
 @AdminOnly()
 @Controller('admin')
 export class AdminController {
@@ -28,6 +30,11 @@ export class AdminController {
   @Get('ai-meanings')
   aiMeanings(@Query(new ZodPipe(aiMeaningsSchema)) query: z.infer<typeof aiMeaningsSchema>) {
     return this.admin.aiMeanings(query.scope, query.limit, query.offset);
+  }
+
+  @Get('metrics/level-fit')
+  levelFit(@Query(new ZodPipe(levelFitSchema)) query: z.infer<typeof levelFitSchema>) {
+    return this.admin.levelFit(query.days);
   }
 
   @Post('ai-meanings/:id/approve')

@@ -1,21 +1,40 @@
 import { SQL, sql } from 'drizzle-orm';
-import { CEFR_LEVELS, CONTENT_STATUS, NEW_WORDS_BLOCKED_REASON, SENSE_TIER } from '../../../common/constants/domain';
+import { CEFR_LEVELS, CONTENT_STATUS, NEW_WORDS_BLOCKED_REASON, ORGANIZED_BY, SENSE_TIER } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 
 // Fragments shared by planner, learn-home, commit and the journey screens so R, C and B mean the same everywhere.
 // `userId` is a bound uuid string; `locale` and column refs are SQL so callers can pass a column or a parameter.
 
-/** (topic_id, meaning_id) of shared Meanings with a live publication in the learner's active topics of the active collection. */
+/**
+ * Catalog topics in the learner's scope, with `grp`, the order their new words come in (lower first).
+ * A level collection's scope is the whole collection, `user_priority_topics` first; a topic collection's is the chosen topics,
+ * in the learner's order when `sequential` is on.
+ */
+export const scopeTopicsSql = (userId: string) => sql`
+  SELECT t_st.id AS topic_id,
+    CASE WHEN c_st.organized_by = ${ORGANIZED_BY.LEVEL} THEN (pt_st.topic_id IS NULL)::int
+      WHEN s_st.sequential THEN COALESCE(uat_st.position, 0) ELSE 0 END AS grp
+  FROM user_learning_scope s_st
+  JOIN collections c_st ON c_st.id = s_st.collection_id
+  JOIN topics t_st ON t_st.collection_id = s_st.collection_id AND t_st.owner_user_id IS NULL AND t_st.status = ${CONTENT_STATUS.PUBLISHED}
+  LEFT JOIN user_active_topics uat_st ON uat_st.user_id = s_st.user_id AND uat_st.topic_id = t_st.id
+  LEFT JOIN user_priority_topics pt_st ON pt_st.user_id = s_st.user_id AND pt_st.topic_id = t_st.id
+  WHERE s_st.user_id = ${userId}::uuid AND (c_st.organized_by = ${ORGANIZED_BY.LEVEL} OR uat_st.topic_id IS NOT NULL)`;
+
+/** The level new words are ordered by: the learner's, but only in a level collection; a topic collection ignores it. */
+export const scopeLevelSql = (userId: string) => sql`(
+  SELECT u_lv.proficiency_level FROM app_user u_lv
+  JOIN user_learning_scope s_lv ON s_lv.user_id = u_lv.id
+  JOIN collections c_lv ON c_lv.id = s_lv.collection_id AND c_lv.organized_by = ${ORGANIZED_BY.LEVEL}
+  WHERE u_lv.id = ${userId}::uuid)`;
+
+/** (topic_id, meaning_id) of shared Meanings with a live publication in the learner's scope topics. */
 export const scopeMembershipSql = (userId: string, locale: SQL) => sql`
-  SELECT tm.topic_id, tm.meaning_id
-  FROM user_learning_scope s
-  JOIN user_active_topics uat ON uat.user_id = s.user_id
-  JOIN topics t ON t.id = uat.topic_id AND t.collection_id = s.collection_id
-    AND t.owner_user_id IS NULL AND t.status = ${CONTENT_STATUS.PUBLISHED}
-  JOIN topic_meanings tm ON tm.topic_id = t.id
+  SELECT st.topic_id, tm.meaning_id
+  FROM (${scopeTopicsSql(userId)}) st
+  JOIN topic_meanings tm ON tm.topic_id = st.topic_id
   JOIN meanings m ON m.id = tm.meaning_id AND m.owner_user_id IS NULL
-  JOIN active_meaning_publications a ON a.meaning_id = tm.meaning_id AND a.locale = ${locale} AND a.recalled_at IS NULL
-  WHERE s.user_id = ${userId}::uuid`;
+  JOIN active_meaning_publications a ON a.meaning_id = tm.meaning_id AND a.locale = ${locale} AND a.recalled_at IS NULL`;
 
 /** Meanings in the learner's own roadmap topic with a live publication. */
 export const customMembershipSql = (userId: string, locale: SQL) => sql`
@@ -56,8 +75,8 @@ export const tierRankSql = (tier: SQL) =>
 
 /**
  * Unlearned Meanings of known Words that Daily may teach as expansions, settled or not:
- * the learner's roadmap always; with `expand`, any shared one in an active topic and shared core/common ones
- * not below `level` (docs/word-and-meaning.md). The learner's own private Meaning counts only while it is in the roadmap.
+ * the learner's roadmap always; with `expand`, any shared one in a scope topic and shared core/common ones
+ * not below `level` (`scopeLevelSql`; NULL keeps them all) (docs/word-and-meaning.md). The learner's own private Meaning counts only while it is in the roadmap.
  */
 export const expansionPoolSql = (userId: string, locale: SQL, expand: SQL, level: SQL) => sql`
   SELECT m_e.id AS meaning_id, kw.word_id, kw.settled, a_e.publication_id, m_e.cefr_level,
@@ -70,8 +89,7 @@ export const expansionPoolSql = (userId: string, locale: SQL, expand: SQL, level
   LEFT JOIN (SELECT DISTINCT tm_r.meaning_id FROM topic_meanings tm_r JOIN topics t_r ON t_r.id = tm_r.topic_id
     WHERE t_r.owner_user_id = ${userId}::uuid) rm ON rm.meaning_id = m_e.id
   LEFT JOIN (SELECT DISTINCT tm_a.meaning_id FROM topic_meanings tm_a
-    JOIN user_active_topics uat_a ON uat_a.topic_id = tm_a.topic_id AND uat_a.user_id = ${userId}::uuid
-    JOIN topics t_a ON t_a.id = tm_a.topic_id AND t_a.status = ${CONTENT_STATUS.PUBLISHED}) tp ON tp.meaning_id = m_e.id
+    JOIN (${scopeTopicsSql(userId)}) st_a ON st_a.topic_id = tm_a.topic_id) tp ON tp.meaning_id = m_e.id
   WHERE ${unlearnedSql(userId, sql`m_e.id`)}
     AND (rm.meaning_id IS NOT NULL OR (${expand} AND m_e.owner_user_id IS NULL
       AND (tp.meaning_id IS NOT NULL OR (m_e.sense_tier IS DISTINCT FROM ${SENSE_TIER.PERIPHERAL}

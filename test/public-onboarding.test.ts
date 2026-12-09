@@ -1,5 +1,6 @@
-import { appUsers, userSettings } from '../src/db/schema';
-import { CEFR_LEVELS } from '../src/common/constants/domain';
+import { eq } from 'drizzle-orm';
+import { appUsers, collections, userSettings } from '../src/db/schema';
+import { CEFR_LEVELS, ORGANIZED_BY } from '../src/common/constants/domain';
 import { POLICY } from '../src/config/policy';
 import { createHarness, Harness, seedWord } from './support/app';
 
@@ -65,11 +66,32 @@ describe('onboarding before sign-up', () => {
     it('lists published content without progress and creates no user', async () => {
       const { body } = await h.http().get('/v1/public/catalog/collections?locale=vi-VN').expect(200);
       const collection = body.collections.find((c: { id: string }) => c.id === seeded.collectionId);
-      expect(collection).toMatchObject({ color: null, description: null });
-      expect(collection).not.toHaveProperty('totalMeanings');
-      expect(collection.topics[0]).toMatchObject({ id: seeded.topicId, iosIcon: null, color: null });
+      const total = CEFR_LEVELS.length * WORDS_PER_LEVEL;
+      expect(collection).toMatchObject({
+        color: null, description: null, organizedBy: ORGANIZED_BY.TOPIC, totalWords: total, totalMeanings: total, levelRange: null, levels: [],
+      });
+      expect(collection).not.toHaveProperty('learnedWords');
+      expect(collection.topics[0]).toMatchObject({ id: seeded.topicId, iosIcon: null, color: null, totalWords: total });
+      expect(collection.topics[0]).not.toHaveProperty('lastLearnedAt');
       expect(body.freeLimits).toEqual({ maxTopics: 9999 });
       expect(await h.count(appUsers)).toBe(0);
+    });
+
+    it('splits a level collection by level, each with the topics that have words there', async () => {
+      await h.db.update(collections).set({ organizedBy: ORGANIZED_BY.LEVEL }).where(eq(collections.id, seeded.collectionId));
+      const { body } = await h.http().get('/v1/public/catalog/collections').expect(200);
+      const collection = body.collections.find((c: { id: string }) => c.id === seeded.collectionId);
+      expect(collection).toMatchObject({ organizedBy: ORGANIZED_BY.LEVEL, levelRange: { from: 'A1', to: 'C2' }, unleveledWords: 0 });
+      expect(collection.levels.map((l: { level: string; totalWords: number; topicCount: number }) => [l.level, l.totalWords, l.topicCount]))
+        .toEqual(CEFR_LEVELS.map((level) => [level, WORDS_PER_LEVEL, 1]));
+      // Too few words in the level to call the topic typical of it.
+      expect(collection.levels[0]).toMatchObject({ featuredTopicIds: [], topics: [{ topicId: seeded.topicId, totalWords: WORDS_PER_LEVEL }] });
+    });
+
+    it('counts the distinct words of some topics', async () => {
+      const { body } = await h.http().get(`/v1/public/catalog/collections/${seeded.collectionId}/word-count?topicIds=${seeded.topicId}`).expect(200);
+      expect(body).toEqual({ totalWords: CEFR_LEVELS.length * WORDS_PER_LEVEL });
+      await h.http().get(`/v1/public/catalog/collections/${seeded.collectionId}/word-count?topicIds=nope`).expect(400);
     });
 
     it('falls back to the default locale like a signed-in learner', async () => {

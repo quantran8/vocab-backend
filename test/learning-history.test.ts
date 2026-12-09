@@ -1,8 +1,8 @@
 import { eq, inArray } from 'drizzle-orm';
-import { SENSE_TIER, SESSION_MODE, SESSION_STATUS } from '../src/common/constants/domain';
+import { ORGANIZED_BY, SENSE_TIER, SESSION_MODE, SESSION_STATUS } from '../src/common/constants/domain';
 import { POLICY } from '../src/config/policy';
 import { newId } from '../src/common/ids';
-import { activeMeaningPublications, appUsers, learningSessions, meanings, topicLocalizations, topics, userMeaningOverrides, userMeaningProgress } from '../src/db/schema';
+import { activeMeaningPublications, appUsers, collections, learningSessions, meanings, topicLocalizations, topics, userMeaningOverrides, userMeaningProgress } from '../src/db/schema';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers } from './support/driver';
 
@@ -409,6 +409,9 @@ describe('learning journey history', () => {
       await moveInto(learnedId, otherId);
       expect(await mastery()).toMatchObject({ meaningsTotal: 2, mastered: false });
       await api('put', '/v1/me/levels').send({ proficiencyLevel: 'C1' }).expect(200);
+      // A topic collection ignores the level.
+      expect(await mastery()).toMatchObject({ meaningsTotal: 2, mastered: false });
+      await h.db.update(collections).set({ organizedBy: ORGANIZED_BY.LEVEL });
       expect(await mastery()).toEqual({ masteredWords: 1, meaningsLearned: 1, meaningsTotal: 1, mastered: true });
       await learnAlso(learnedId, otherId, 3);
       expect(await mastery()).toEqual({ masteredWords: 0, meaningsLearned: 2, meaningsTotal: 2, mastered: false });

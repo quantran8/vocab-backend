@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { z } from 'zod';
 import { Clock } from '../../../common/clock';
-import { DEFAULT_ACCENT, EVALUATOR_VERSION, NEW_ITEM_KIND, PLAN_VERSION, SESSION_MODE, SESSION_MODES, SCHEDULER_VERSION, TASK_PHASE, WithheldReason } from '../../../common/constants/domain';
+import { DEFAULT_ACCENT, EVALUATOR_VERSION, NEW_ITEM_KIND, ORGANIZED_BY, PLAN_VERSION, SESSION_MODE, SESSION_MODES, SCHEDULER_VERSION, TASK_PHASE, WithheldReason } from '../../../common/constants/domain';
 import { addHours } from '../../../common/constants/time';
 import { ApiError } from '../../../common/http/api-error';
 import { newId } from '../../../common/ids';
@@ -104,6 +104,7 @@ export class PlannerService {
       pool,
       curated,
       proficiency: learner.proficiencyLevel,
+      contextByMeaning: learner.organizedBy === ORGANIZED_BY.TOPIC,
       knownCheck: request.knownCheck,
       speaking: settings.dailySpeaking && request.capabilities.microphone,
       speakingOrder: new Map(selected.reviewTargets.flatMap((t) => (t.speakingOrder === undefined ? [] : [[t.snapshot.meaningId, t.speakingOrder] as const]))),
@@ -192,7 +193,7 @@ export class PlannerService {
       });
       const [reviewTargets, newTargets] = await Promise.all([
         this.repository.dueTargets(userId, locale, settings.uiLocale, now, reviewsPerSession(settings.reviewsPerSession, settings.dailyNewWordGoal)),
-        this.repository.newTargets(userId, locale, learner.proficiencyLevel, budget.value, {
+        this.repository.newTargets(userId, locale, learner.scopeLevel, budget.value, {
           // Auto mode sizes expansions by time; a roadmap pick still comes with the toggle off.
           limit: reviewOnly ? 0 : settings.sessionBudget && settings.expandKnownWords ? settings.sessionBudget.expansions : POLICY.wordProgress.maxExpansionsPerSession,
           expand: settings.expandKnownWords,
