@@ -9,6 +9,7 @@ import { lemmaGroups, senseTiers, tierOrder } from './rank';
 import { isReviewCurrent } from './review';
 import { localizedCatalog, localizedMeaning, SOURCE_LOCALE } from './translate';
 import { isTranslationApproved, isTranslationReviewCurrent } from './translation-review';
+import { translationRuleProblems } from './translation-rules';
 import { meaningStress, PlannedWordForm, plannedWordForms, wordSounds } from './word-forms';
 
 /** A meaning ships in every app locale or not at all. */
@@ -39,7 +40,7 @@ export interface LoadPlan {
   wordForms: PlannedWordForm[];
   report: {
     entries: number; meanings: number; ruleFailures: number; unreviewed: number;
-    /** Meanings whose English gloss shows the headword; translations that do are counted in translationRejected. */
+    /** Meanings whose English gloss shows the headword; translations that break a code rule are counted in translationRejected. */
     headwordLeaks: number; rejectedByReview: number; translationClashes: number; unranked: number;
     missingRequiredLocale: number; untranslated: Record<string, number>;
     /** Translations with no current review, or rejected by it; neither ships. */
@@ -86,7 +87,7 @@ export function buildLoadPlan(
     const localizations = locales.flatMap((locale) => {
       const text = localizedMeaning(locale, entry, m, translations.get(locale) ?? null);
       if (!text) { untranslated[locale] += 1; return []; }
-      if (locale !== SOURCE_LOCALE && leakedForms(text.meaningText, forms).length) { translationRejected[locale] += 1; return []; }
+      if (locale !== SOURCE_LOCALE && translationRuleProblems(locale, text, forms).length) { translationRejected[locale] += 1; return []; }
       if (locale !== SOURCE_LOCALE && !isTranslationApproved(text as TranslatedMeaning, translationReviews.get(locale))) {
         if (isTranslationReviewCurrent(text as TranslatedMeaning, translationReviews.get(locale))) translationRejected[locale] += 1;
         else translationUnreviewed[locale] += 1;

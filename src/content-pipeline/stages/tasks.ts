@@ -11,7 +11,7 @@ import {
   fixRequests, pendingReviews, rejectedKeys, ReviewGroup, reviewGroups, reviewInput, reviewInstructions, reviewProblems, reviewSchema, reviewsPath, toReviews,
 } from './review';
 import { CLASH_LOCALE, clashProblems, translationClashes } from './clashes';
-import { glossLeakProblems, leakedForms, translationLeakProblem } from './leaks';
+import { glossLeakProblems } from './leaks';
 import { LemmaGroup, lemmaGroups, pendingRanks, rankInput, rankInstructions, rankProblems, ranksPath, rankSchema } from './rank';
 import {
   catalogInput, catalogInstructions, catalogSchema, loadReferences, meaningInstructions, referencesFor, meaningSchema, PendingMeaning, pendingTranslations, RedoCheck, staleCatalogLocales,
@@ -21,6 +21,7 @@ import {
   canRetranslate, isTranslationRejected, isTranslationReviewCurrent, reviewableWords, toTranslationReviews, translationReviewInput, translationReviewInstructions,
   translationReviewProblems, translationReviewSchema, translationReviewsPath, translationReviewStores,
 } from './translation-review';
+import { translationRuleProblems } from './translation-rules';
 import {
   isWordFormReviewed, pendingWordForms, toWordForm, toWordFormReviews, wordFormFixes, WordFormInput, wordFormInput, wordFormInstructions, wordFormProblems, WordFormReviewInput,
   wordFormReviewInput, wordFormReviewInstructions, wordFormReviewProblems, wordFormReviewSchema, wordFormReviewStore, wordFormSchema, wordFormStore, wordSounds,
@@ -103,10 +104,10 @@ function mergeProblems(...maps: Map<string, string[]>[]) {
   return out;
 }
 
-/** Rejected or headword-leaking translations a model may still redo; after MAX_ATTEMPTS they wait for a human. */
+/** Rejected or rule-breaking translations a model may still redo; after MAX_ATTEMPTS they wait for a human. */
 function translationRedo(spec: CollectionSpec): RedoCheck {
   const reviews = translationReviewStores(spec);
-  return (locale, t, forms) => (isTranslationRejected(t, reviews.get(locale)) || leakedForms(t.meaningText, forms).length > 0) && canRetranslate(t);
+  return (locale, t, forms) => (isTranslationRejected(t, reviews.get(locale)) || translationRuleProblems(locale, t, forms).length > 0) && canRetranslate(t);
 }
 
 /** The rejected previous translation and the reviewer's notes, per meaning and locale. */
@@ -117,14 +118,14 @@ function translationFixes(spec: CollectionSpec, stores: Map<string, JsonlStore<T
     for (const locale of missing) {
       const t = stores.get(locale)?.rows.get(m.meaningId);
       if (!t || t.sourceHash !== sourceHash) continue;
-      const leaked = leakedForms(t.meaningText, forms);
+      const broken = translationRuleProblems(locale, t, forms);
       const rejected = isTranslationRejected(t, reviews.get(locale));
-      if (!rejected && !leaked.length) continue;
+      if (!rejected && !broken.length) continue;
       const fix = {
         previous: { meaningText: t.meaningText, definitionText: t.definitionText, exampleTranslations: t.exampleTranslations },
         problems: [
           ...(rejected ? reviews.get(locale)!.rows.get(m.meaningId)!.problems.map((p) => `${p.kind}: ${p.note}`) : []),
-          ...(leaked.length ? [translationLeakProblem(leaked)] : []),
+          ...broken,
         ],
       };
       out.set(m.meaningId, { ...out.get(m.meaningId), [locale]: fix });
@@ -279,8 +280,8 @@ function translateProblems(task: TaskFile, out: z.infer<typeof meaningSchema>) {
       if (!t) return [`${asked.id} ${locale}: missing`];
       if (!t.meaningText.trim() || !t.definitionText.trim()) return [`${asked.id} ${locale}: empty text`];
       // Tasks written before headwordForms existed fall back to the headword.
-      const leaked = leakedForms(t.meaningText, asked.headwordForms ?? [asked.headword.toLowerCase()]);
-      if (leaked.length) return [`${asked.id} ${locale}: "${t.meaningText}" ${translationLeakProblem(leaked)}`];
+      const broken = translationRuleProblems(locale, t, asked.headwordForms ?? [asked.headword.toLowerCase()]);
+      if (broken.length) return [`${asked.id} ${locale}: "${t.meaningText}" ${broken.join('; ')}`];
       if (t.exampleTranslations.length !== asked.examples.length || t.exampleTranslations.some((x) => !x.trim())) {
         return [`${asked.id} ${locale}: ${t.exampleTranslations.length} example translations for ${asked.examples.length} examples`];
       }

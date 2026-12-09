@@ -59,6 +59,9 @@ dùng chung cho `check` và `ingest`.
 - **Kiểm tra bằng code** (`rules.ts`): target của ví dụ phải là một dạng của từ, từ trong ví dụ không vượt level (cho
   lệch 2 từ), level không thấp hơn level nền và không vượt `maxLevel`, IPA hợp lệ và lấy từ CMUdict, sense có thật.
   Meaning lỗi luật **không được nạp**; xem bằng `report --verbose`, sửa bằng `tasks generate --retry-issues`.
+- **Chữ lạc hệ chữ** (`stages/translation-rules.ts`): bản dịch có chữ cái của ngôn ngữ khác (chữ Việt "sẽ" trong câu tiếng Thái,
+  Hiragana trong tiếng Hàn) thì `check` từ chối và không được nạp. Chữ Latin thường vẫn được phép (tên riêng, "can", "Bluetooth"),
+  nên một từ tiếng Anh sót lại vẫn phải do reviewer bắt.
 - **Review bản dịch** (`stages/translation-review.ts`): một lượt AI khác soát bản dịch theo từng từ, mỗi task một locale.
   Kết quả lưu ở `translations/<locale>.reviews.jsonl`, gắn với hash của bản dịch. Bản bị từ chối được dịch lại kèm ghi chú
   (`tasks translate`), tối đa `MAX_ATTEMPTS` lần. Bản chưa review hoặc bị từ chối không được nạp.

@@ -78,7 +78,7 @@ function translated(entries: GeneratedEntry[], options: { skip?: string[]; missi
       const m = e.meanings[0];
       store.rows.set(m.meaningId, {
         key: m.meaningId, meaningId: m.meaningId, sourceHash: meaningSourceHash(e, m),
-        meaningText: `${options.prefix ?? 'nghĩa'} ${i + 1} ${locale}`, definitionText: 'Một thứ dùng làm tiền.', exampleTranslations: ['Tôi có một thứ trong túi.'], model: 'test-model',
+        meaningText: `${options.prefix ?? 'sense'} ${i + 1} ${locale}`, definitionText: 'A stub definition.', exampleTranslations: ['A stub example.'], model: 'test-model',
       });
     }
     return [locale, store];
@@ -111,7 +111,7 @@ describe('content pipeline load', () => {
     expect(await h.count(meanings)).toBe(4);
 
     // New translated text: one revision per meaning in each translated locale; English is unchanged.
-    const third = await loadPlan(h.db, planOf(entries, translated(entries, { prefix: 'từ' }), approved(entries)), true);
+    const third = await loadPlan(h.db, planOf(entries, translated(entries, { prefix: 'word' }), approved(entries)), true);
     expect(third.published).toEqual({ ...everyLocale(4), 'en-US': 0 });
     expect(await h.count(meaningPublications)).toBe(4 * LOCALES.length + 4 * TARGET_LOCALES.length);
     expect(await h.count(activeMeaningPublications)).toBe(4 * LOCALES.length);
