@@ -5475,3 +5475,303 @@
 {"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"ff53d63fcf76e620","problems":[],"model":"claude-code"}
 {"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"cef2b530ad896b28","problems":[],"model":"claude-code"}
 {"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"0584508fd1b586f9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e68-7296-afac-e0659ce200d2","sourceHash":"427b29e29596e0c0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6a-72d4-82b8-b0b1886f554c","sourceHash":"438685177168441a","problems":[{"kind":"example","note":"Câu “Giáo viên lắng nghe công bằng ý kiến...” đặt trạng từ không tự nhiên; sửa thành “Giáo viên lắng nghe ý kiến của cả hai học sinh một cách công bằng trước khi chọn người thắng cuộc.”"}],"model":"claude-code"}
+{"key":"01a259e4-9e6a-72d4-82b8-b0b488953cbb","sourceHash":"834700dc7bd29ba5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6b-70d8-88fb-6ca810c8747f","sourceHash":"f866dee73838a7e6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6c-7d1b-a5f4-53224262b6b9","sourceHash":"288ca99b3df6eee1","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6d-7375-a804-9da30ebe9039","sourceHash":"df174ad6d473888c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6f-728d-b0ea-a589a5b35eba","sourceHash":"97fec0c6b37c1178","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4ca8-7c98-9c33-a18d7aca8fb2","sourceHash":"6f6a3a3124e7eff2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e70-7cbb-8850-1bc9680d1c94","sourceHash":"3e5b81e816cb0152","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e70-7cbb-8850-1bcfaeb838de","sourceHash":"ac3bc65b56c1da66","problems":[{"kind":"definition","note":"“Kéo một vật ra để nó bị rách” diễn đạt sai ý; sửa thành “Xé một vật ra hoặc làm thủng vật đó.”"}],"model":"claude-code"}
+{"key":"01a259e4-9e70-7cbb-8850-1bd2273ee551","sourceHash":"9503bca94f4f7497","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e71-7bb3-8255-6b1110a54935","sourceHash":"226cc6b420e24387","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e72-7913-abd6-f7ae3346f5cc","sourceHash":"782ba8b525be6d5a","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e72-7913-abd6-f7b19503346b","sourceHash":"6d7205fe34ec6046","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e73-752c-83f3-0cecadd6b157","sourceHash":"fcad821bfe1806ff","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e74-7552-9261-3eaa16636879","sourceHash":"0b948cffb152f8e8","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e75-7461-98c9-09346996df73","sourceHash":"1b507f2df80bab0d","problems":[{"kind":"example","note":"“Nhà máy tăng năng suất hằng ngày” không diễn đạt tự nhiên công suất sản xuất; sửa thành “Nhà máy tăng công suất sản xuất hằng ngày sau khi mua máy móc mới.”"}],"model":"claude-code"}
+{"key":"01a259e4-9e75-7461-98c9-09376e9045ae","sourceHash":"e38ac7fd0c99c831","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e76-720b-b259-17eea6801076","sourceHash":"bbc7e2d60fd5fda9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e76-720b-b259-17f18924d752","sourceHash":"f59f2b89ec0e8e6c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e77-7d75-8cce-9a10224aa93c","sourceHash":"32c5893aabb1cfe7","problems":[{"kind":"example","note":"“Một cú rung đột ngột của chiếc bàn” không tự nhiên; sửa thành “Chiếc bàn bỗng rung lên, làm nước đổ lên ghi chú của tôi.”"}],"model":"claude-code"}
+{"key":"01a259e4-9e79-7bca-837f-32d129be4bda","sourceHash":"e1806f488276bfdb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7a-7969-8ba4-01fa1e6924a4","sourceHash":"e52f90f6fea60661","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cac-7ee4-9bef-87f9150b55bc","sourceHash":"4636f5e788f683f9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7b-72a5-8ec7-943452c8bae4","sourceHash":"2798eb1681c0899c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7b-72a5-8ec7-943a6df8c8f8","sourceHash":"7bd456bc6630195b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7c-73b5-b3ff-0f170481bf14","sourceHash":"22e19921b18e155f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7d-77a6-9095-756423489c1d","sourceHash":"3cd7b89c6e530f97","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7e-729e-8a74-930770c49cf2","sourceHash":"4ab75475221eecb6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7f-7ea7-8b17-7ac9093a3cfc","sourceHash":"ec79bd8bb0b48bea","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e80-785d-8233-da6ddec2abe1","sourceHash":"4f308920c7be4b38","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cad-7002-9ec8-fe722d95c10f","sourceHash":"c079635e95026bfa","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e81-7330-9e66-58f48b62c300","sourceHash":"4e20680574e145f6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e81-7330-9e66-58f75504e48c","sourceHash":"bec47ca4b2925bdc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e82-7c1e-b3eb-6528cde15195","sourceHash":"8446c85775c622c5","problems":[{"kind":"example","note":"“Sự quản lý của chính phủ bằng quy định” là cách diễn đạt gượng; sửa thành “Quy định của chính phủ giúp ngăn một số sản phẩm có hại được bày bán.”"}],"model":"claude-code"}
+{"key":"01a259e4-9e82-7c1e-b3eb-652bfe54f2c5","sourceHash":"9ad6815fd08a5019","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e83-7d85-8a92-09b26f871b01","sourceHash":"5410742d0d26a8cd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e84-79d6-9a01-7ce0bf02db53","sourceHash":"a4dd78cb2b662669","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e84-79d6-9a01-7ce3ea9a6e00","sourceHash":"a2075a5bf9f47ceb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e85-71cd-9dae-5dda42437f0d","sourceHash":"a428910ed05c4946","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e85-71cd-9dae-5ddda459d757","sourceHash":"b0e4a9111632159f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e85-71cd-9dae-5de0cc56e20a","sourceHash":"32a2aa9a9fb2496a","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e86-7000-ab68-238dcfb36db3","sourceHash":"3b57cc091a4977df","problems":[{"kind":"definition","note":"Định nghĩa bị lẫn tiếng Indonesia (“Tempat tinggal nhỏ”); sửa thành “Nơi ở nhỏ gồm một phòng chính và một phòng tắm riêng.”"}],"model":"claude-code"}
+{"key":"01a259e4-9e87-7ea2-8793-667e1c7d3d35","sourceHash":"217920bf5b7de02c","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4caf-7ed5-b8f0-06d11464ce75","sourceHash":"c7fdbbb178705fc1","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e88-710b-93f9-94c73f2ff32e","sourceHash":"63d2b0fc9519800a","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e89-7ab8-82dc-01388a1d5d89","sourceHash":"0ba2acab9b7cefbb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8a-7551-9605-8799e64a30ea","sourceHash":"ae2bc23a6ef6bfed","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8c-7f60-9ebe-104f4cde0c4d","sourceHash":"48d25896646acce7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8d-7128-8ffe-9d500b0db02d","sourceHash":"a31f6ba7395bbec2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8d-7128-8ffe-9d5317ac9c24","sourceHash":"99f90028f2d1c75d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8e-7190-b402-2de49f37aab5","sourceHash":"41011ab9c1cc753b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8f-788d-9e27-dc298aad3d49","sourceHash":"08d9fe8dd9ad0c83","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e90-77e9-9598-4544f158a823","sourceHash":"fbe2ba69fa5884ec","problems":[{"kind":"example","note":"“Tạo cho học sinh một nơi để học” là cách nói gượng; sửa thành “Căn phòng yên tĩnh này mang đến cho học sinh một không gian học tập.”"}],"model":"claude-code"}
+{"key":"01a259e4-9e91-7678-b1e8-62d52e1a6307","sourceHash":"80c03449454f2495","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e92-7302-9c67-59b66b9b2ec7","sourceHash":"95d19466a42420b2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e93-71ab-ac6b-4eb6d79dadc2","sourceHash":"a075b798bb9ccf4f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e95-7711-939e-96bdb37db504","sourceHash":"e6e4f30accae64cc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e95-7711-939e-96c0694614b6","sourceHash":"476e4648975543ce","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e96-7103-a9d3-56f99c411179","sourceHash":"5f7c0bf893ede2ad","problems":[{"kind":"not_an_equivalent","note":"“Lượng một cốc, đơn vị cốc” là lời giải thích chứ chưa phải từ tương đương gọn; sửa thành “một cốc (đong)”."}],"model":"claude-code"}
+{"key":"01a259e4-9e96-7103-a9d3-56fcd066bd77","sourceHash":"2c16c8750ce3317c","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb3-713b-a2c9-0d0209d47ed8","sourceHash":"67fa20ba139c4614","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e97-7c78-b72d-fcb307293fdf","sourceHash":"dcd719f543ac39d6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e99-7500-b485-2b35b0770d5a","sourceHash":"b5f833f2b4b00b30","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9a-7565-8fe4-0fa7fee5304f","sourceHash":"4ae6dda6dfb20196","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb4-7c8d-ac9c-5ce248acd11e","sourceHash":"ffdfbd5f5e216a14","problems":[{"kind":"example","note":"“Nói với niềm tin chắc chắn rằng” bị rườm rà, không tự nhiên; sửa thành “Cô ấy quả quyết rằng kế hoạch sẽ thành công.”"}],"model":"claude-code"}
+{"key":"01a259e4-9e9b-715a-a5bc-ca546cc5f0e5","sourceHash":"08beaa1d64ade7ee","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9c-7c66-a351-a53324f3b0e8","sourceHash":"a605de460a9a72ba","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9d-7b5f-8a4d-29567fd87df1","sourceHash":"49fda16457d258ea","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9e-7cd3-84ed-5f74dad8dec2","sourceHash":"1b2188771c1e639f","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb5-7208-b01f-1e3e2f4c434c","sourceHash":"2cfa2b8aaa2827d2","problems":[{"kind":"unnatural","note":"“Óc cân nhắc đúng mức” không phải cách nói tự nhiên cho nghĩa này; dùng “khả năng nhìn nhận đúng mức” hoặc “biết nhìn nhận đúng tương quan”."},{"kind":"example","note":"Cả “nhìn nhận một bài kiểm tra kém đúng mức” và “đặt chi phí vào đúng tương quan” đều gượng; sửa lần lượt thành “Hãy nhìn nhận một bài kiểm tra kém một cách khách quan; nó không quyết định tương lai của bạn.” và “Hãy đánh giá chi phí trong tương quan với toàn bộ ngân sách.”"}],"model":"claude-code"}
+{"key":"01a259e4-9e9f-785d-a2f8-5beb32e6ed40","sourceHash":"3788fdf62e3f4256","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea0-7294-bb3f-0f6da0cd0ce5","sourceHash":"40a95b0b45df68d3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea0-7294-bb3f-0f70f73c01c0","sourceHash":"de9dd2b33fed01dd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea1-744e-94a4-f8e3743ffae1","sourceHash":"d06483a91a1a1006","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea3-7484-95b2-188dbaaa584c","sourceHash":"10df3ce94c4afe41","problems":[{"kind":"example","note":"“Làm gián đoạn chuyến đi” chưa thể hiện rõ cơn bão khiến chuyến đi phải dừng lại; sửa thành “Một cơn bão bất ngờ khiến chuyến đi của họ qua hồ phải dừng lại.”"}],"model":"claude-code"}
+{"key":"01a259e4-9ea3-7484-95b2-1890a135c0af","sourceHash":"474f071cbcfb64d5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea5-73be-a0c6-7ce3c32bf432","sourceHash":"447d066fd6b0e2cd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea6-7817-b7b6-ec61f8f6504b","sourceHash":"0a25d2a96f1692f9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea7-7e3b-a249-fc836fd045db","sourceHash":"6b099c6ac03077ad","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea7-7e3b-a249-fc86c7c505e6","sourceHash":"8a27e3cab6bad519","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea8-739d-abd1-ea8c083a35ac","sourceHash":"218a54356c58ed1a","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea8-739d-abd1-ea8fe3168d78","sourceHash":"45371698f4b0ae83","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eaa-74b6-a08f-772b4cd986f2","sourceHash":"3eedd5cc12ed4dd1","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eab-7a96-9bed-322ea96c488b","sourceHash":"c27a9506b2af12cf","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eac-7d84-bff8-f786fc2b5758","sourceHash":"f6c6912037136b66","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ead-7e2c-8281-1a32825659bf","sourceHash":"3c591f33e19affaf","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eae-7bc7-b187-cc5007c18d5d","sourceHash":"23e6fd0222acb860","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eaf-7dbf-b49a-8d77ae66225d","sourceHash":"96eb6cd1a7b8a728","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb0-72fe-9d38-e6fbc69b022b","sourceHash":"83e010dfed840282","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb7-78bd-b7b4-eade080daeb0","sourceHash":"67f2ba580410c588","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb1-7f04-842f-b62a415bea4a","sourceHash":"1edc5f0af01e53a7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb2-7d77-b638-3ca5fc30c4b2","sourceHash":"03d9768817d0065b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb2-7d77-b638-3ca842bfe484","sourceHash":"20a7462b84848352","problems":[{"kind":"not_an_equivalent","note":"“Luồng sóng phía sau thuyền” là lời mô tả dài; dùng từ tương đương gọn “sóng đuôi thuyền” (hoặc “sóng đuôi tàu”)."}],"model":"claude-code"}
+{"key":"01a259e4-9eb3-786d-b0e4-4040a7b8016d","sourceHash":"90a2221396be2625","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb6-739a-b00f-b7a72ee8d8a0","sourceHash":"28a102a3e9af137a","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb7-7c5f-844d-79c03e16942b","sourceHash":"5177289349bc7221","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb7-7c5f-844d-79c327599530","sourceHash":"81499966b2615948","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb8-7c6b-8073-f7074ab7ce9e","sourceHash":"f640a55dc7bc131b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb9-7746-91b9-1c59812588bb","sourceHash":"5e2c8de8a57c8a37","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cbd-7118-9156-bbe7890c9a54","sourceHash":"54a9077998038ffc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eba-7335-843e-7bcf719d9322","sourceHash":"8a179f58e772a0e5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebb-7b44-8193-a36405ce03f2","sourceHash":"495a7886c984d94e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebc-7cae-a356-dfa274c23331","sourceHash":"7606092d4c6ae417","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebc-7cae-a356-dfa5a9d7fdc9","sourceHash":"bbe28b97f810e1b2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebc-7cae-a356-dfa82e231581","sourceHash":"56c8540e1015a23e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebd-7b83-aa14-b294d4bfc8c9","sourceHash":"52e8b6d5ec8827f7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebd-7b83-aa14-b2972ec84623","sourceHash":"daa16601a8a408d2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebd-7b83-aa14-b29af3244682","sourceHash":"b645d7d031b8a77b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebe-76c0-a6de-76f8e46c3012","sourceHash":"d7c70679b4671354","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebf-7deb-857a-7cdaf81070aa","sourceHash":"cd1e74b5a3e44cf7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebf-7deb-857a-7cdd782123a1","sourceHash":"44cc738fe917bfb1","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebf-7deb-857a-7ce046f85810","sourceHash":"6215d14529b0a483","problems":[{"kind":"example","note":"“Đầu bếp ... nhiều năm kinh nghiệm trong bếp” lặp từ và gượng; sửa thành “Họ đã tuyển một đầu bếp có nhiều năm kinh nghiệm trong nghề.”"}],"model":"claude-code"}
+{"key":"01a259e4-9ec1-7253-9aaa-3fb8827791f8","sourceHash":"beac3c08a8f15297","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec2-7fa4-92dc-c0841057d027","sourceHash":"dddb98f17b3f45e5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec3-7edb-bb48-6d154b2c96dd","sourceHash":"62479bfa1755b9af","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec3-7edb-bb48-6d18d1d15017","sourceHash":"0140f30b6d8adb27","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec3-7edb-bb48-6d1b5c01c88c","sourceHash":"065cdf43febf1a84","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec4-7fd4-8513-d3baa5715b8f","sourceHash":"43a60cb9ddcc04df","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f630896f495b","sourceHash":"eb87cc436ec9082d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6335b9e5468","sourceHash":"fdf06efa4292a566","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6367b4e7048","sourceHash":"021ba140620f404d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55f776f303a7","sourceHash":"e2ef0d6af37a36dd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fa3dfb8ae7","sourceHash":"a67df8dd3cd5eaab","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fd7a77c930","sourceHash":"773b1dc0f79f8d68","problems":[{"kind":"example","note":"“Nghiên cứu liên hệ việc ngủ không đủ với điểm số...” không tự nhiên; sửa thành “Nghiên cứu cho thấy mối liên hệ giữa việc thiếu ngủ và điểm số thấp hơn ở trường.”"}],"model":"claude-code"}
+{"key":"01a259e4-9ec7-7e1b-a793-8c94cd5ae048","sourceHash":"1450bfad73893ea9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec7-7e1b-a793-8c978e7b8fd3","sourceHash":"ef1346b70d6172db","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec8-7956-a993-cbf775ba9c56","sourceHash":"56c6b54b01d0f87f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec9-746d-ab49-28b9b41c2fef","sourceHash":"d1e019040f1ef3aa","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eca-744c-bb57-b280ba63d2e5","sourceHash":"220a78bbc9336473","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecc-706c-9b12-4ff9f3717dff","sourceHash":"60f3e233eebaf46f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecc-706c-9b12-4ffc7b173a2b","sourceHash":"1ae137ea202b0a88","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecd-7fd7-8fee-bda2898c4230","sourceHash":"2900150b0a711fc0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ece-79f3-84f6-43dda375dec0","sourceHash":"8ebabd4798769983","problems":[{"kind":"not_an_equivalent","note":"“Tỏ ra sắp, có dấu hiệu sẽ” là lời giải thích chứ không phải từ tương đương gọn; dùng “báo hiệu (điều không hay sắp xảy ra)”."}],"model":"claude-code"}
+{"key":"01a259e4-9ecf-726b-a63a-d70baf948590","sourceHash":"d2a86bed8edb3360","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecf-726b-a63a-d70efa337a10","sourceHash":"e357e59150e18fc7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed0-71dc-83f0-aab93d94cced","sourceHash":"7050e2509d4cf2ee","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed1-7ab0-8dcc-597ea2edb41a","sourceHash":"3f9baa6630dee230","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed1-7ab0-8dcc-598182f9b514","sourceHash":"4f40cff7fc468002","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed1-7ab0-8dcc-59845d616679","sourceHash":"96f8b2c0f0f1f7ff","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05cbb22706e2","sourceHash":"df848552f936d786","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05cebb21f1bf","sourceHash":"0a5dfa5809ab77b9","problems":[{"kind":"unnatural","note":"“Kokoh” là từ tiếng Indonesia, không dùng trong tiếng Việt; sửa “kokoh, terpasang kuat” thành “vững chắc, được lắp chắc chắn”."}],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05d142eb669b","sourceHash":"5260909e9e3e0d90","problems":[{"kind":"unnatural","note":"“Mapan secara finansial” là tiếng Indonesia, không phải tiếng Việt; sửa thành “ổn định về tài chính” hoặc “vững vàng về tài chính”."}],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05d4999333c0","sourceHash":"99eb5bd28ff4df7e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed3-7347-98c6-80157323f7b2","sourceHash":"5bac57ed8c23c13f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed4-7617-b166-8012f3bb58ae","sourceHash":"a94a39a5234fff25","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed5-7d3e-877c-c4771b2791cf","sourceHash":"9db3d77e4c8ad7bf","problems":[{"kind":"unnatural","note":"“Sự sinh” không tự nhiên trong tiếng Việt phổ thông ở nghĩa này; dùng “sự ra đời, lúc chào đời”."}],"model":"claude-code"}
+{"key":"01a259e4-9ed6-799f-9a93-5cef56b0406e","sourceHash":"dbe418e1b1f9cee4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed6-799f-9a93-5cf2ffa12072","sourceHash":"3ff81e40ab6e0808","problems":[{"kind":"unnatural","note":"“Asal-usul, keturunan” là tiếng Indonesia, không phải từ tương đương tiếng Việt; sửa thành “xuất thân, dòng dõi”."},{"kind":"definition","note":"Định nghĩa đang viết bằng tiếng Indonesia; sửa thành “Xuất thân từ gia đình nào và thuộc tầng lớp xã hội nào.”"},{"kind":"example","note":"Cả hai câu ví dụ đang viết bằng tiếng Indonesia; sửa thành “Người có dòng dõi hoàng gia thường có ít quyền lựa chọn trong cuộc sống.” và “Xuất thân khiêm tốn không ngăn cản ông ấy trở thành một nhà lãnh đạo.”"}],"model":"claude-code"}
+{"key":"01a259e4-9ed6-799f-9a93-5cf55662b3a6","sourceHash":"8878a5f7b03021d9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed7-71fe-be54-aa05d4ceb383","sourceHash":"cb5a767e51be5644","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed8-78fa-bc53-067e35c19fcd","sourceHash":"3cf37a9af2296b8e","problems":[{"kind":"unnatural","note":"“Sebutan” là tiếng Indonesia, không phải tiếng Việt; sửa “sebutan, cap” thành “cách gọi, cái mác”."},{"kind":"definition","note":"Định nghĩa viết bằng tiếng Indonesia; sửa thành “Từ hoặc cụm từ dùng để mô tả hay phân loại một người hoặc sự vật.”"},{"kind":"example","note":"Ví dụ đầu bị lẫn tiếng Indonesia; ví dụ sau đổi thành người tự gọi mình là “chuyên gia”, không có trong câu gốc. Sửa lần lượt thành “Anh ấy không thích bị gán mác ‘lười biếng’ vì anh ấy làm việc chăm chỉ.” và “Một số người quá dễ dàng gắn mác ‘chuyên gia’ cho người khác.”"}],"model":"claude-code"}
+{"key":"01a259e4-9ed8-78fa-bc53-0681e1c98ecc","sourceHash":"7714a1edf4ba167f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eda-7b31-95a8-8b79fa0bd4ea","sourceHash":"199b5261761addd0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edb-75b6-b70e-a7f63f5009ab","sourceHash":"a6547b824bdd59e4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edb-75b6-b70e-a7f907d969ac","sourceHash":"124cdeeab2644ee2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edb-75b6-b70e-a7fcd7c7aa73","sourceHash":"b95371d9952041c4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edc-71f7-abc2-01e71c644993","sourceHash":"c9f1da7197c66256","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edd-7b02-8309-9be2a32383f9","sourceHash":"ee366d3c8d646bd3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ede-7b8e-886c-e6b6300f3416","sourceHash":"914f49e807c64882","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edf-7ae9-be0f-8fcc2b46741d","sourceHash":"93b9241d8cd0af9c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edf-7ae9-be0f-8fcfe2c5bc82","sourceHash":"4f7a9b952a07a0d6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee0-74b0-aa8d-71e05d069b35","sourceHash":"e0bd459cd0f0db10","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee1-7871-8c91-0f75a1adb5cc","sourceHash":"60da8decffda33cc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee2-755e-9d8a-6fbf1021e545","sourceHash":"9181e2fda2009874","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee3-7df8-ba51-649d50f92ada","sourceHash":"4433e6e599bd8e47","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee3-7df8-ba51-64a06f755545","sourceHash":"ca280c800c52f6dc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee4-7576-bd14-42c58d6f711b","sourceHash":"2e97263de502dddf","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee5-7b0f-932b-def859296277","sourceHash":"9d2da197a631fef4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee6-7a34-b595-d1fc33ee5cb0","sourceHash":"1dda62be4e0fac59","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee7-7c99-82ae-154918a1447e","sourceHash":"3ab8ff4aedac27de","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee8-7354-9cd0-35e357e3ce70","sourceHash":"339f62eb1b7c9d5f","problems":[{"kind":"example","note":"“Miền tây đất nước” thiếu quan hệ từ và không tự nhiên; sửa thành “Phía tây đất nước có khí hậu ấm và khô.”"}],"model":"claude-code"}
+{"key":"01a259e4-9ee8-7354-9cd0-35e6716f909a","sourceHash":"20492e25e1246592","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee9-7411-95d9-738668d7be87","sourceHash":"bfe3c48132520cec","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eea-7946-b416-54022ae867fe","sourceHash":"81042fdd6bba73b1","problems":[{"kind":"example","note":"“Bác sĩ làm việc thường xuyên tại bệnh viện thăm bệnh nhân...” bị gượng và thiếu liên kết; sửa thành “Bác sĩ thường trực thăm bệnh nhân mỗi sáng.”"}],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abcb417a3482","sourceHash":"f6f7995f4e40b659","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abce1720194d","sourceHash":"21b2a71718b98d82","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eec-7201-9345-56b5ecee79ee","sourceHash":"6712303f2c486939","problems":[{"kind":"definition","note":"“Đưa ... hoặc làm cho mọi người có thể sử dụng” không diễn đạt tự nhiên ý làm cho thứ gì sẵn có; sửa thành “Việc cung cấp hoặc làm cho thứ gì đó sẵn có để mọi người sử dụng.”"},{"kind":"example","note":"“Việc cung cấp bữa ăn của họ” gượng và mơ hồ chủ thể; sửa thành “Việc họ cung cấp bữa ăn đã giúp những gia đình gặp khó khăn.”"}],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe3fc352e074","sourceHash":"c285a2dd708948c7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe42f96afc4d","sourceHash":"e083f6bbf6ac8905","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe450d48fbe6","sourceHash":"a40e6d913e2f3472","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eee-7eb7-8271-dfd1814b14fa","sourceHash":"cf6387f2b532f091","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eef-7da7-8bb2-6f2feaa44586","sourceHash":"fe5d811c5ece2fee","problems":[{"kind":"example","note":"“Cô đặc món súp” gượng trong ngữ cảnh nấu ăn; sửa thành “Đầu bếp đun cho súp cô lại để hương vị đậm hơn.”"}],"model":"claude-code"}
+{"key":"01a259e4-9ef0-7730-8dfd-49ac9d5eef72","sourceHash":"6ee7493be8b5e347","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef1-747b-a6f4-d1b680a6854c","sourceHash":"4e3673f78805ce8c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef2-7d1c-a97c-d186327da6f0","sourceHash":"ea203772d80e4680","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef4-7da4-a80a-24f2e426f45f","sourceHash":"67162701aee8705e","problems":[{"kind":"not_an_equivalent","note":"“Lưu sang định dạng khác” không phải từ tương đương chính xác và hàm ý luôn đổi định dạng; dùng “xuất dữ liệu”."}],"model":"claude-code"}
+{"key":"01a259e4-9ef6-74c4-b334-111f68746e90","sourceHash":"db05a5f8e05e590d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef6-74c4-b334-112295ba7c07","sourceHash":"a50d31871881ec3b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef6-74c4-b334-112528d5e589","sourceHash":"92fa9a5c095b977d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef7-7f46-a91b-de7c11600e9d","sourceHash":"f28734bd865707c2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef8-7dad-98dc-b145be8d04a9","sourceHash":"d199ac9e6cc82bb6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef8-7dad-98dc-b14855bcfa69","sourceHash":"ed233f823d19f0e1","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef8-7dad-98dc-b14bb919b1b7","sourceHash":"f35275931d3dca95","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efa-77b7-926b-c1d80cd7a9d1","sourceHash":"0f7c21e8fe89a225","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efb-7700-87ef-9f7e2ca5ac7d","sourceHash":"c8735cb7e39fdb72","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efc-7649-923a-ab3a8d45d324","sourceHash":"998379a8e3b50d3c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efd-7da4-a34a-7a49380b8cdb","sourceHash":"541c4828f2d1e8c8","problems":[{"kind":"example","note":"Ở câu thứ hai, “đào tạo y tá” diễn đạt nghĩa giáo dục/huấn luyện chứ không phải trường cấp bằng; sửa thành “Trường cao đẳng của cô ấy cấp bằng cho các y tá làm việc tại các bệnh viện trên khắp tiểu bang.”"}],"model":"claude-code"}
+{"key":"01a259e4-9efe-73a5-bd9f-2b199d685499","sourceHash":"c51955c7c314e1dc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eff-797d-80fe-63d29e0c58f4","sourceHash":"0a9cf9bd25684d2d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eff-797d-80fe-63d567c619f3","sourceHash":"142b77c84f5fe935","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9f00-7e24-a709-f8afbae36d12","sourceHash":"bebe4b10f68eb97d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9f00-7e24-a709-f8b269f94b1b","sourceHash":"120afdb20993b94f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9f01-74d3-9beb-c0c01a853ffe","sourceHash":"49a7b5773ce865fc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9f01-74d3-9beb-c0c354e3a02e","sourceHash":"2a3acb12aa164ee6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e68-7296-afac-e0659ce200d2","sourceHash":"427b29e29596e0c0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6a-72d4-82b8-b0b1886f554c","sourceHash":"dc1d0e562387afaf","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e70-7cbb-8850-1bcfaeb838de","sourceHash":"1025440607c2d0e3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e70-7cbb-8850-1bd2273ee551","sourceHash":"9503bca94f4f7497","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e71-7bb3-8255-6b1110a54935","sourceHash":"226cc6b420e24387","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e72-7913-abd6-f7ae3346f5cc","sourceHash":"782ba8b525be6d5a","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e73-752c-83f3-0cecadd6b157","sourceHash":"fcad821bfe1806ff","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e74-7552-9261-3eaa16636879","sourceHash":"0b948cffb152f8e8","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e75-7461-98c9-09346996df73","sourceHash":"ae28f3e3a812dd69","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e76-720b-b259-17f18924d752","sourceHash":"f59f2b89ec0e8e6c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e77-7d75-8cce-9a10224aa93c","sourceHash":"64cf64af5d646a7d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e79-7bca-837f-32d129be4bda","sourceHash":"e1806f488276bfdb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7a-7969-8ba4-01fa1e6924a4","sourceHash":"e52f90f6fea60661","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cac-7ee4-9bef-87f9150b55bc","sourceHash":"4636f5e788f683f9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7b-72a5-8ec7-943452c8bae4","sourceHash":"2798eb1681c0899c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e81-7330-9e66-58f75504e48c","sourceHash":"bec47ca4b2925bdc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e82-7c1e-b3eb-6528cde15195","sourceHash":"22a77e680fff8754","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e85-71cd-9dae-5de0cc56e20a","sourceHash":"32a2aa9a9fb2496a","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e86-7000-ab68-238dcfb36db3","sourceHash":"0b4d333f3550bb9f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e87-7ea2-8793-667e1c7d3d35","sourceHash":"217920bf5b7de02c","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4caf-7ed5-b8f0-06d11464ce75","sourceHash":"c7fdbbb178705fc1","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8f-788d-9e27-dc298aad3d49","sourceHash":"08d9fe8dd9ad0c83","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e90-77e9-9598-4544f158a823","sourceHash":"61c1bee4a5fc942e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e95-7711-939e-96c0694614b6","sourceHash":"476e4648975543ce","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e96-7103-a9d3-56f99c411179","sourceHash":"54fcf67440a75827","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e96-7103-a9d3-56fcd066bd77","sourceHash":"2c16c8750ce3317c","problems":[{"kind":"definition","note":"“Chiếc cốc lớn” dễ bị hiểu là đồ đựng uống nước, không phải phần thưởng; sửa thành “Chiếc cúp lớn được trao cho người chiến thắng trong một cuộc thi.”"}],"model":"claude-code"}
+{"key":"01a259eb-4cb3-713b-a2c9-0d0209d47ed8","sourceHash":"67fa20ba139c4614","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e99-7500-b485-2b35b0770d5a","sourceHash":"b5f833f2b4b00b30","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9a-7565-8fe4-0fa7fee5304f","sourceHash":"4ae6dda6dfb20196","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb4-7c8d-ac9c-5ce248acd11e","sourceHash":"1fdcb8785b599051","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9d-7b5f-8a4d-29567fd87df1","sourceHash":"49fda16457d258ea","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9e-7cd3-84ed-5f74dad8dec2","sourceHash":"1b2188771c1e639f","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb5-7208-b01f-1e3e2f4c434c","sourceHash":"ccbeb5caa2847d22","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea0-7294-bb3f-0f70f73c01c0","sourceHash":"de9dd2b33fed01dd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea1-744e-94a4-f8e3743ffae1","sourceHash":"d06483a91a1a1006","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea3-7484-95b2-188dbaaa584c","sourceHash":"9c8fd3a7d97744a1","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb2-7d77-b638-3ca842bfe484","sourceHash":"ef7f82ee4bf88101","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb3-786d-b0e4-4040a7b8016d","sourceHash":"90a2221396be2625","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebf-7deb-857a-7ce046f85810","sourceHash":"d8d92ef1ce79d047","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec1-7253-9aaa-3fb8827791f8","sourceHash":"beac3c08a8f15297","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec3-7edb-bb48-6d1b5c01c88c","sourceHash":"065cdf43febf1a84","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec4-7fd4-8513-d3baa5715b8f","sourceHash":"43a60cb9ddcc04df","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f630896f495b","sourceHash":"eb87cc436ec9082d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6335b9e5468","sourceHash":"fdf06efa4292a566","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6367b4e7048","sourceHash":"021ba140620f404d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55f776f303a7","sourceHash":"e2ef0d6af37a36dd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fa3dfb8ae7","sourceHash":"a67df8dd3cd5eaab","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fd7a77c930","sourceHash":"b16f4865c402bd7d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecd-7fd7-8fee-bda2898c4230","sourceHash":"2900150b0a711fc0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ece-79f3-84f6-43dda375dec0","sourceHash":"b8aa94171102d847","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecf-726b-a63a-d70baf948590","sourceHash":"d2a86bed8edb3360","problems":[{"kind":"not_an_equivalent","note":"“Tỏ ra sắp, có dấu hiệu sẽ” là lời giải thích chứ chưa phải từ tương đương gọn; dùng “báo hiệu (điều không hay sắp xảy ra)”."}],"model":"claude-code"}
+{"key":"01a259e4-9ed1-7ab0-8dcc-59845d616679","sourceHash":"96f8b2c0f0f1f7ff","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05cbb22706e2","sourceHash":"df848552f936d786","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05cebb21f1bf","sourceHash":"578eb2cb7d09f9fb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05d142eb669b","sourceHash":"287f25df0b1ed9fd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed5-7d3e-877c-c4771b2791cf","sourceHash":"80c70717ff38882c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed6-799f-9a93-5cef56b0406e","sourceHash":"dbe418e1b1f9cee4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed6-799f-9a93-5cf2ffa12072","sourceHash":"5a6c82b81cd6367b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed7-71fe-be54-aa05d4ceb383","sourceHash":"cb5a767e51be5644","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed8-78fa-bc53-067e35c19fcd","sourceHash":"f1a6555bf5eb23d6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed8-78fa-bc53-0681e1c98ecc","sourceHash":"7714a1edf4ba167f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee5-7b0f-932b-def859296277","sourceHash":"9d2da197a631fef4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee6-7a34-b595-d1fc33ee5cb0","sourceHash":"1dda62be4e0fac59","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee7-7c99-82ae-154918a1447e","sourceHash":"3ab8ff4aedac27de","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee8-7354-9cd0-35e357e3ce70","sourceHash":"4909f1becf09cc51","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eea-7946-b416-54022ae867fe","sourceHash":"a23083691fdbb267","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abcb417a3482","sourceHash":"f6f7995f4e40b659","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abce1720194d","sourceHash":"21b2a71718b98d82","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eec-7201-9345-56b5ecee79ee","sourceHash":"a7806acb6fd0fea7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe3fc352e074","sourceHash":"c285a2dd708948c7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe42f96afc4d","sourceHash":"e083f6bbf6ac8905","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe450d48fbe6","sourceHash":"a40e6d913e2f3472","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eee-7eb7-8271-dfd1814b14fa","sourceHash":"cf6387f2b532f091","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eef-7da7-8bb2-6f2feaa44586","sourceHash":"f14f0be1a3be16d6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef1-747b-a6f4-d1b680a6854c","sourceHash":"4e3673f78805ce8c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef2-7d1c-a97c-d186327da6f0","sourceHash":"ea203772d80e4680","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef4-7da4-a80a-24f2e426f45f","sourceHash":"e5c5d0725a0de787","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efb-7700-87ef-9f7e2ca5ac7d","sourceHash":"c8735cb7e39fdb72","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efc-7649-923a-ab3a8d45d324","sourceHash":"998379a8e3b50d3c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efd-7da4-a34a-7a49380b8cdb","sourceHash":"84c7d5d455554d98","problems":[{"kind":"example","note":"“Các y tá làm việc tại các bệnh viện” có thể hiểu là họ đang làm việc ở đó, còn “for hospitals” nói đến mục đích/đầu ra cho bệnh viện; sửa thành “Trường cao đẳng của cô ấy cấp bằng tốt nghiệp cho sinh viên ngành điều dưỡng để họ làm việc tại các bệnh viện trên khắp tiểu bang.”"}],"model":"claude-code"}
+{"key":"01a259e4-9e95-7711-939e-96c0694614b6","sourceHash":"476e4648975543ce","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e96-7103-a9d3-56f99c411179","sourceHash":"54fcf67440a75827","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e96-7103-a9d3-56fcd066bd77","sourceHash":"4a2b49bfaca206fa","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb3-713b-a2c9-0d0209d47ed8","sourceHash":"67fa20ba139c4614","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecd-7fd7-8fee-bda2898c4230","sourceHash":"2900150b0a711fc0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ece-79f3-84f6-43dda375dec0","sourceHash":"b8aa94171102d847","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecf-726b-a63a-d70baf948590","sourceHash":"12646dc477d7bf3a","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efb-7700-87ef-9f7e2ca5ac7d","sourceHash":"c8735cb7e39fdb72","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efc-7649-923a-ab3a8d45d324","sourceHash":"998379a8e3b50d3c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efd-7da4-a34a-7a49380b8cdb","sourceHash":"01ffa969b1f0852b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee5-7b0f-932b-def859296277","sourceHash":"9d2da197a631fef4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee6-7a34-b595-d1fc33ee5cb0","sourceHash":"1dda62be4e0fac59","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee7-7c99-82ae-154918a1447e","sourceHash":"3ab8ff4aedac27de","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee8-7354-9cd0-35e357e3ce70","sourceHash":"b91db917302047ac","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05d4999333c0","sourceHash":"4baeedbab2b8d648","problems":[],"model":"claude-code"}

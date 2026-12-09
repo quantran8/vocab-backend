@@ -2989,3 +2989,124 @@
 {"key":"technical|adjective","sourceHash":"8b22ecfe45de7a13","model":"claude-code","problems":[{"key":"technical|adjective","gloss":"strictly according to rules","kind":"example_mismatch","note":"\"won on a technical point after a review\" is vague and unnatural; use a clear rules sense, e.g. \"The goal did not count for a technical reason: the player was offside.\""}]}
 {"key":"technical|adjective","sourceHash":"02645bb6b2a0eb8a","model":"claude-code","problems":[]}
 {"key":"comfortable|adjective","sourceHash":"3d2471f23481e0c7","model":"claude-code","problems":[]}
+{"key":"fairly|adverb","sourceHash":"240125024f3546a5","model":"claude-code","problems":[]}
+{"key":"wood|noun","sourceHash":"27e7807c6888833b","model":"claude-code","problems":[]}
+{"key":"participate|verb","sourceHash":"ffa779ff7eceb1b4","model":"claude-code","problems":[]}
+{"key":"tough|adjective","sourceHash":"c674da1d8f022bc7","model":"claude-code","problems":[{"key":"tough|adjective","gloss":"hard to bear","kind":"duplicate","note":"These examples are the general difficult sense (a tough experience/week); combine them with 'difficult to do' rather than teach a separate card."},{"key":"tough|adjective","gloss":null,"kind":"missing_core","note":"Add the common strict/demanding sense (tough rules, tough on crime); combine 'hard to bear' with 'difficult to do' to free a slot."}]}
+{"key":"tear|noun","sourceHash":"01882480f90df656","model":"claude-code","problems":[]}
+{"key":"tear|verb","sourceHash":"738223da556952bb","model":"claude-code","problems":[]}
+{"key":"representative|noun","sourceHash":"03b63f9f605fdc01","model":"claude-code","problems":[]}
+{"key":"capacity|noun","sourceHash":"c3000b63c2b3d1ff","model":"claude-code","problems":[]}
+{"key":"border|noun","sourceHash":"f63b620042692318","model":"claude-code","problems":[]}
+{"key":"shake|noun","sourceHash":"13a9c96867cf3ef0","model":"claude-code","problems":[]}
+{"key":"shake|verb","sourceHash":"a1bc4474d4a81ba0","model":"claude-code","problems":[{"key":"shake|verb","gloss":"seriously disturb confidence","kind":"merged","note":"Shocking/upsetting a person or group and making a belief less certain are separate senses; split the town/news use from the confidence use."}]}
+{"key":"assessment|noun","sourceHash":"5ac36a64133b6be8","model":"claude-code","problems":[]}
+{"key":"shoe|noun","sourceHash":"c514674d17afddfc","model":"claude-code","problems":[]}
+{"key":"ad|noun","sourceHash":"15a4d6f2e887f952","model":"claude-code","problems":[]}
+{"key":"fee|noun","sourceHash":"c874cd17a49936c9","model":"claude-code","problems":[]}
+{"key":"hall|noun","sourceHash":"192759a01e8a887a","model":"claude-code","problems":[{"key":"hall|noun","gloss":"passage inside a building","kind":"merged","note":"The front-door hall where shoes are left is an entrance hall; the narrow space connecting rooms is a corridor/hallway. Separate these senses."}]}
+{"key":"regulation|noun","sourceHash":"56357692109a6bf3","model":"claude-code","problems":[]}
+{"key":"escape|noun","sourceHash":"82317510426c06ac","model":"claude-code","problems":[]}
+{"key":"escape|verb","sourceHash":"98312a954a68528b","model":"claude-code","problems":[]}
+{"key":"studio|noun","sourceHash":"646be43c330052a1","model":"claude-code","problems":[{"key":"studio|noun","gloss":"place for art practice","kind":"example_mismatch","note":"'The band recorded its first song' uses a recording studio, not an artist's or dance practice studio; move it to the recording sense and include music there."},{"key":"studio|noun","gloss":"place for recording shows","kind":"example_mismatch","note":"'The film studio hired new actors' uses studio for a film-making company, not the room/building where a program is made."},{"key":"studio|noun","gloss":null,"kind":"missing_core","note":"Add the common sense 'a company that makes films' (as in 'works for a major Hollywood studio'); the current recording-place sense is distinct."}]}
+{"key":"proper|adjective","sourceHash":"91a6321b0f164a18","model":"claude-code","problems":[]}
+{"key":"relax|verb","sourceHash":"ee1112f2f0f56911","model":"claude-code","problems":[{"key":"relax|verb","gloss":"make or become less tight","kind":"example_mismatch","note":"'The rope relaxed' is unnatural for this sense; learner-dictionary examples use muscles, the body, or a grip becoming less tight."}]}
+{"key":"tourist|noun","sourceHash":"0fccbb13d466c3ca","model":"claude-code","problems":[]}
+{"key":"component|noun","sourceHash":"a745caf8271aff3a","model":"claude-code","problems":[]}
+{"key":"afford|verb","sourceHash":"537003348deafc4d","model":"claude-code","problems":[]}
+{"key":"lawyer|noun","sourceHash":"b053b13f7c215ff6","model":"claude-code","problems":[]}
+{"key":"suspect|noun","sourceHash":"7cc06d01adc418e1","model":"claude-code","problems":[]}
+{"key":"suspect|verb","sourceHash":"755651efb64c74e1","model":"claude-code","problems":[]}
+{"key":"cup|noun","sourceHash":"6fbb6059392d8597","model":"claude-code","problems":[{"key":"cup|noun","gloss":"prize for a competition","kind":"merged","note":"The lifted cup is the physical trophy, but 'Brazil won the cup' refers to the competition; give the competition its own sense."}]}
+{"key":"description|noun","sourceHash":"e092f2acc4c68930","model":"claude-code","problems":[]}
+{"key":"confidence|noun","sourceHash":"4201375695cf46a7","model":"claude-code","problems":[{"key":"confidence|noun","gloss":null,"kind":"missing_core","note":"Add the common sense 'certainty that something is true or will happen' (confidence that they would win), distinct from trust in someone."}]}
+{"key":"industrial|adjective","sourceHash":"9108b1e642737d75","model":"claude-code","problems":[]}
+{"key":"complain|verb","sourceHash":"6ba8129eab6c56b9","model":"claude-code","problems":[]}
+{"key":"perspective|noun","sourceHash":"3f579e0bcc7eda87","model":"claude-code","problems":[{"key":"perspective|noun","gloss":null,"kind":"missing_core","note":"Add the common sense of judging a problem in proportion (keep things in perspective); it is distinct from a viewpoint and drawing depth."}]}
+{"key":"error|noun","sourceHash":"e11cd2baa23a416f","model":"claude-code","problems":[]}
+{"key":"arrest|noun","sourceHash":"8edf900690f26acd","model":"claude-code","problems":[]}
+{"key":"arrest|verb","sourceHash":"6e53d5fa98a1af15","model":"claude-code","problems":[]}
+{"key":"assess|verb","sourceHash":"e26524c75093daa7","model":"claude-code","problems":[]}
+{"key":"register|noun","sourceHash":"401dd50b3f831bba","model":"claude-code","problems":[]}
+{"key":"register|verb","sourceHash":"cb97002d8988068b","model":"claude-code","problems":[]}
+{"key":"signal|noun","sourceHash":"9bc6b2249336cfae","model":"claude-code","problems":[]}
+{"key":"finger|noun","sourceHash":"51f9fbf7e469bb7b","model":"claude-code","problems":[]}
+{"key":"relevant|adjective","sourceHash":"b87512d23998eeed","model":"claude-code","problems":[]}
+{"key":"explore|verb","sourceHash":"c3f5e01b63bc1bd6","model":"claude-code","problems":[]}
+{"key":"leadership|noun","sourceHash":"cf88e7b3b3b71463","model":"claude-code","problems":[{"key":"leadership|noun","gloss":null,"kind":"missing_core","note":"Add the common sense 'the state or position of being a leader' (take over the leadership); ability/qualities and the group of leaders are already separate."}]}
+{"key":"commitment|noun","sourceHash":"a6777a0be501cb0f","model":"claude-code","problems":[]}
+{"key":"wake|noun","sourceHash":"fc79ee6fa70ddced","model":"claude-code","problems":[]}
+{"key":"wake|verb","sourceHash":"81ffa71ceeed522a","model":"claude-code","problems":[{"key":"wake|verb","gloss":"make someone stop sleeping","kind":"duplicate","note":"The learner dictionary groups waking and causing someone to wake under one sense; combine this with 'stop sleeping' as transitive/intransitive uses."}]}
+{"key":"necessarily|adverb","sourceHash":"b3da2a2a6a99f1ef","model":"claude-code","problems":[]}
+{"key":"bright|adjective","sourceHash":"ec3baf01cbf59174","model":"claude-code","problems":[{"key":"bright|adjective","gloss":null,"kind":"missing_core","note":"Add the common 'cheerful and lively' sense (a bright smile); at maxMeanings, replace 'likely to succeed' if a slot is needed."}]}
+{"key":"frame|noun","sourceHash":"f7d4594469b84b60","model":"claude-code","problems":[]}
+{"key":"frame|verb","sourceHash":"8f2587ac39efbede","model":"claude-code","problems":[]}
+{"key":"slowly|adverb","sourceHash":"0f6fa783e4079b46","model":"claude-code","problems":[]}
+{"key":"bond|noun","sourceHash":"bebd16833d1b3a75","model":"claude-code","problems":[]}
+{"key":"hire|verb","sourceHash":"6b8606852a7f5cf6","model":"claude-code","problems":[]}
+{"key":"hole|noun","sourceHash":"343d337330c86705","model":"claude-code","problems":[{"key":"hole|noun","gloss":"an empty space","kind":"example_mismatch","note":"'A hole in the fence wide enough for a dog' is the through-opening sense; use an example of a missing place/position here, such as a gap in a schedule."}]}
+{"key":"tie|noun","sourceHash":"abfcf05c3332a28c","model":"claude-code","problems":[]}
+{"key":"tie|verb","sourceHash":"56292719dcbea814","model":"claude-code","problems":[{"key":"tie|verb","gloss":"finish with equal scores","kind":"wrong_definition","note":"Tie means to have the same number of points, not only to finish level; the first example describes making the score level before the game ends."}]}
+{"key":"internal|adjective","sourceHash":"4c7cddef5df26c52","model":"claude-code","problems":[]}
+{"key":"chain|noun","sourceHash":"0461e78b6ad29235","model":"claude-code","problems":[]}
+{"key":"literature|noun","sourceHash":"cd66ac210be17872","model":"claude-code","problems":[{"key":"literature|noun","gloss":"study of written works","kind":"duplicate","note":"This overlaps with “creative writing”: both refer to literature as written works/a school subject and do not form distinguishable learner-facing meanings. Merge them."}]}
+{"key":"victim|noun","sourceHash":"a5c64d44ebc2adec","model":"claude-code","problems":[]}
+{"key":"threaten|verb","sourceHash":"c16807b7bfd8c73d","model":"claude-code","problems":[]}
+{"key":"division|noun","sourceHash":"bf351fa731cde47f","model":"claude-code","problems":[]}
+{"key":"secure|adjective","sourceHash":"fd78fb043a9b90ca","model":"claude-code","problems":[]}
+{"key":"amaze|verb","sourceHash":"99e55de978fbeba4","model":"claude-code","problems":[]}
+{"key":"device|noun","sourceHash":"e5c145e598885782","model":"claude-code","problems":[]}
+{"key":"birth|noun","sourceHash":"e454616a5dc56443","model":"claude-code","problems":[{"key":"birth|noun","gloss":"beginning of something","kind":"example_mismatch","note":"“The birth of the idea came during lunch” is unnatural; rewrite it, e.g. “The idea was born during lunch.”"}]}
+{"key":"forest|noun","sourceHash":"fb8a7b61b049ceaf","model":"claude-code","problems":[]}
+{"key":"label|noun","sourceHash":"e16403256ba336b7","model":"claude-code","problems":[]}
+{"key":"root|noun","sourceHash":"25e324180f1a9644","model":"claude-code","problems":[]}
+{"key":"factory|noun","sourceHash":"aac1b13a3f14fbb8","model":"claude-code","problems":[]}
+{"key":"expense|noun","sourceHash":"106ea3393d4d3120","model":"claude-code","problems":[]}
+{"key":"channel|noun","sourceHash":"55ae3b78566e342f","model":"claude-code","problems":[]}
+{"key":"investigate|verb","sourceHash":"9f9e4c55ec1b6153","model":"claude-code","problems":[]}
+{"key":"recommendation|noun","sourceHash":"08da95bac5255aa2","model":"claude-code","problems":[]}
+{"key":"rank|noun","sourceHash":"a7370d9f0fe15b78","model":"claude-code","problems":[]}
+{"key":"typical|adjective","sourceHash":"98a7159bffb00a10","model":"claude-code","problems":[]}
+{"key":"west|adjective","sourceHash":"50b843d0fbfb9396","model":"claude-code","problems":[]}
+{"key":"west|adverb","sourceHash":"ab1608b80d569e35","model":"claude-code","problems":[]}
+{"key":"west|noun","sourceHash":"504f807911159e55","model":"claude-code","problems":[]}
+{"key":"friendly|adjective","sourceHash":"9d5d7872f7eec0c1","model":"claude-code","problems":[{"key":"friendly|adjective","gloss":"easy to use or understand","kind":"example_mismatch","note":"“The website is friendly for people who are new to computers” is unnatural, and “friendly guide” can mean kind rather than easy to use. Use natural examples with “user-friendly” or “friendly to”."}]}
+{"key":"resident|adjective","sourceHash":"21bbd7cf7ca3c539","model":"claude-code","problems":[]}
+{"key":"resident|noun","sourceHash":"87b8b3f72771e5ba","model":"claude-code","problems":[]}
+{"key":"provision|noun","sourceHash":"6beb8a3e4b8a6e48","model":"claude-code","problems":[]}
+{"key":"concentrate|verb","sourceHash":"7639a9b19d12cc96","model":"claude-code","problems":[]}
+{"key":"plenty|noun","sourceHash":"90fee5feb081130c","model":"claude-code","problems":[]}
+{"key":"plenty|pronoun","sourceHash":"5fb18c5c1c575d50","model":"claude-code","problems":[{"key":"plenty|pronoun","gloss":"more than enough","kind":"duplicate","note":"This has the same core meaning as the noun entry “a large enough supply” (a large amount, more than is needed). Merge the duplicate learner-facing meaning."}]}
+{"key":"export|noun","sourceHash":"0caf01cf63e6c620","model":"claude-code","problems":[]}
+{"key":"export|verb","sourceHash":"cb90de06fafedb56","model":"claude-code","problems":[]}
+{"key":"entirely|adverb","sourceHash":"a7883a5702ad7287","model":"claude-code","problems":[]}
+{"key":"strongly|adverb","sourceHash":"14cd87ec5281d919","model":"claude-code","problems":[]}
+{"key":"bridge|noun","sourceHash":"8d8745d6b0bb49e2","model":"claude-code","problems":[]}
+{"key":"consist|verb","sourceHash":"4b9ac9a073df9257","model":"claude-code","problems":[]}
+{"key":"graduate|noun","sourceHash":"f425ef73e6650fc2","model":"claude-code","problems":[]}
+{"key":"graduate|verb","sourceHash":"7df26d8f7a509529","model":"claude-code","problems":[]}
+{"key":"brand|noun","sourceHash":"aa41282d24757f69","model":"claude-code","problems":[]}
+{"key":"moral|adjective","sourceHash":"838ad47bcfe34610","model":"claude-code","problems":[]}
+{"key":"moral|noun","sourceHash":"08d97ccfbc8c4ea4","model":"claude-code","problems":[]}
+{"key":"insist|verb","sourceHash":"87013871373f0a7e","model":"claude-code","problems":[]}
+{"key":"tough|adjective","sourceHash":"3a614505c49b9dd1","model":"claude-code","problems":[]}
+{"key":"shake|noun","sourceHash":"13a9c96867cf3ef0","model":"claude-code","problems":[]}
+{"key":"shake|verb","sourceHash":"ca933eec0c93a260","model":"claude-code","problems":[]}
+{"key":"hall|noun","sourceHash":"c3e1ecc22ca93aea","model":"claude-code","problems":[]}
+{"key":"studio|noun","sourceHash":"f286bc344f67a575","model":"claude-code","problems":[]}
+{"key":"relax|verb","sourceHash":"2bd08b40a23585a8","model":"claude-code","problems":[]}
+{"key":"cup|noun","sourceHash":"0ef3105e1e5dec87","model":"claude-code","problems":[]}
+{"key":"confidence|noun","sourceHash":"f4ca168a9e1599dc","model":"claude-code","problems":[]}
+{"key":"perspective|noun","sourceHash":"7f7e4336005cc77d","model":"claude-code","problems":[]}
+{"key":"leadership|noun","sourceHash":"a598dcf9a5953659","model":"claude-code","problems":[]}
+{"key":"wake|noun","sourceHash":"fc79ee6fa70ddced","model":"claude-code","problems":[]}
+{"key":"wake|verb","sourceHash":"b22c96aaa11ea55c","model":"claude-code","problems":[]}
+{"key":"bright|adjective","sourceHash":"fbaafcda647d6a13","model":"claude-code","problems":[]}
+{"key":"hole|noun","sourceHash":"129bfa2eda56052f","model":"claude-code","problems":[]}
+{"key":"tie|noun","sourceHash":"abfcf05c3332a28c","model":"claude-code","problems":[]}
+{"key":"tie|verb","sourceHash":"9a69b2bbace46262","model":"claude-code","problems":[]}
+{"key":"literature|noun","sourceHash":"26d7ba69afc992a4","model":"claude-code","problems":[]}
+{"key":"birth|noun","sourceHash":"a7f5a2034e888c34","model":"claude-code","problems":[]}
+{"key":"friendly|adjective","sourceHash":"b553fe7930c9d739","model":"claude-code","problems":[]}
+{"key":"plenty|noun","sourceHash":"90fee5feb081130c","model":"claude-code","problems":[]}
+{"key":"plenty|pronoun","sourceHash":"03abbe8ceb7f5609","model":"claude-code","problems":[]}

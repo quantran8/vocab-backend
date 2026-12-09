@@ -5707,3 +5707,305 @@
 {"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"60cf9354f23437dd","problems":[],"model":"claude-code"}
 {"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"4f55d76f5379adfc","problems":[],"model":"claude-code"}
 {"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"853d9a1dbfc52040","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e68-7296-afac-e0659ce200d2","sourceHash":"fb322809245ecba4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6a-72d4-82b8-b0b1886f554c","sourceHash":"055ab23646f791fa","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6a-72d4-82b8-b0b488953cbb","sourceHash":"2c5a0d748052f731","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6b-70d8-88fb-6ca810c8747f","sourceHash":"a67e15dcd48e15b4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6c-7d1b-a5f4-53224262b6b9","sourceHash":"a32d91db7e79f07c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6d-7375-a804-9da30ebe9039","sourceHash":"cd7ae420ac91cbb0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e6f-728d-b0ea-a589a5b35eba","sourceHash":"fd78ecd1dd80f36a","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4ca8-7c98-9c33-a18d7aca8fb2","sourceHash":"7a140c9acbef9c1c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e70-7cbb-8850-1bc9680d1c94","sourceHash":"ca4a75e56f4158fb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e70-7cbb-8850-1bcfaeb838de","sourceHash":"8327cd418765f501","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e70-7cbb-8850-1bd2273ee551","sourceHash":"85110be12dc045dc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e71-7bb3-8255-6b1110a54935","sourceHash":"cd1fa5496e04fc03","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e72-7913-abd6-f7ae3346f5cc","sourceHash":"a12872a9c98ce0fb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e72-7913-abd6-f7b19503346b","sourceHash":"cf1d6e8ad5a6937f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e73-752c-83f3-0cecadd6b157","sourceHash":"0c56e97b5a7617e5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e74-7552-9261-3eaa16636879","sourceHash":"f7e5899f16ab9ddf","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e75-7461-98c9-09346996df73","sourceHash":"19520a0c355ff11b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e75-7461-98c9-09376e9045ae","sourceHash":"da20853bcaf37cb7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e76-720b-b259-17eea6801076","sourceHash":"37495772dd558cab","problems":[{"kind":"example","note":"“सीमा बना दी” is awkward for a flower border. Use “बगीचे के रास्ते के किनारे फूलों की एक कतार थी।”"}],"model":"claude-code"}
+{"key":"01a259e4-9e76-720b-b259-17f18924d752","sourceHash":"f3c7ee1a82f65e1d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e77-7d75-8cce-9a10224aa93c","sourceHash":"e63454c568add1e9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e79-7bca-837f-32d129be4bda","sourceHash":"7cb61bf1acd579cc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7a-7969-8ba4-01fa1e6924a4","sourceHash":"8a7d74ba8ac80c8f","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cac-7ee4-9bef-87f9150b55bc","sourceHash":"b871646a1c0d0e4d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7b-72a5-8ec7-943452c8bae4","sourceHash":"eef87a7d3e5eca9f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7b-72a5-8ec7-943a6df8c8f8","sourceHash":"2dc7f93daeb4e0b7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7c-73b5-b3ff-0f170481bf14","sourceHash":"196ba08e8ec5c27c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7d-77a6-9095-756423489c1d","sourceHash":"481680f2e52e804e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7e-729e-8a74-930770c49cf2","sourceHash":"054554e95f1b595b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e7f-7ea7-8b17-7ac9093a3cfc","sourceHash":"92b5aa67ce7da417","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e80-785d-8233-da6ddec2abe1","sourceHash":"b361d3dc95a83936","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cad-7002-9ec8-fe722d95c10f","sourceHash":"99c643280677f0fb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e81-7330-9e66-58f48b62c300","sourceHash":"89b2274ec25939c9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e81-7330-9e66-58f75504e48c","sourceHash":"b2519efa3709da94","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e82-7c1e-b3eb-6528cde15195","sourceHash":"6e19f47050325b24","problems":[{"kind":"not_an_equivalent","note":"“नियमों के ज़रिए नियंत्रण” is explanatory rather than a concise equivalent. Use “विनियमन” or “नियमन”."},{"kind":"example","note":"The sentence is unnatural. Use “सरकारी विनियमन कुछ हानिकारक उत्पादों को दुकानों में आने से रोकता है।”"}],"model":"claude-code"}
+{"key":"01a259e4-9e82-7c1e-b3eb-652bfe54f2c5","sourceHash":"c9e06f04d8305c64","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e83-7d85-8a92-09b26f871b01","sourceHash":"fa8458a1beec8a5c","problems":[{"kind":"unnatural","note":"“पलायन” suggests fleeing and is too stark for an enjoyable break from daily worries. Use “मन बहलाव” or “रोज़मर्रा से राहत”."}],"model":"claude-code"}
+{"key":"01a259e4-9e84-79d6-9a01-7ce0bf02db53","sourceHash":"7ae83374d9781a4f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e84-79d6-9a01-7ce3ea9a6e00","sourceHash":"b866b39b21775f9e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e85-71cd-9dae-5dda42437f0d","sourceHash":"be2df2ec277b3bd3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e85-71cd-9dae-5ddda459d757","sourceHash":"0a931891e24de552","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e85-71cd-9dae-5de0cc56e20a","sourceHash":"a321b40395fac45b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e86-7000-ab68-238dcfb36db3","sourceHash":"eaf1c40b747538d9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e87-7ea2-8793-667e1c7d3d35","sourceHash":"0e48738aa7d0a660","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4caf-7ed5-b8f0-06d11464ce75","sourceHash":"00f2ff0b4dc43062","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e88-710b-93f9-94c73f2ff32e","sourceHash":"fc65ae252cfdc60e","problems":[{"kind":"example","note":"“स्वागत महसूस होता है” is an English calque. Use “एक उचित अभिवादन स्कूल आने वाले मेहमानों को सहज महसूस कराता है।”"}],"model":"claude-code"}
+{"key":"01a259e4-9e89-7ab8-82dc-01388a1d5d89","sourceHash":"9a18d89a9a97cf7f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8a-7551-9605-8799e64a30ea","sourceHash":"d4dbbeb84a14493a","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8c-7f60-9ebe-104f4cde0c4d","sourceHash":"48741dffd6bf67c1","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8d-7128-8ffe-9d500b0db02d","sourceHash":"101cc09ad3f28da8","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8d-7128-8ffe-9d5317ac9c24","sourceHash":"36b4f41a40073eef","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8e-7190-b402-2de49f37aab5","sourceHash":"66aeddd7b1186403","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e8f-788d-9e27-dc298aad3d49","sourceHash":"caf152490150c263","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e90-77e9-9598-4544f158a823","sourceHash":"335ac2c60e8f5e09","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e91-7678-b1e8-62d52e1a6307","sourceHash":"1a83736f59b0d338","problems":[{"kind":"example","note":"The first example is missing “पर” after “किसी चीज़.” Use “हमारे किसी भी चीज़ पर हस्ताक्षर करने से पहले वकील ने कागज़ात समझाए।”"}],"model":"claude-code"}
+{"key":"01a259e4-9e92-7302-9c67-59b66b9b2ec7","sourceHash":"8a203dd91db985c0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e93-71ab-ac6b-4eb6d79dadc2","sourceHash":"588fc2d0856e51af","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e95-7711-939e-96bdb37db504","sourceHash":"8d89ef5695742ec9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e95-7711-939e-96c0694614b6","sourceHash":"2d0f1d6d628077eb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e96-7103-a9d3-56f99c411179","sourceHash":"93dfdcff5ceee4c3","problems":[{"kind":"unnatural","note":"“कप माप” is not a natural Hindi equivalent. Use “कप की मात्रा” or “खाना पकाने में माप की इकाई”."}],"model":"claude-code"}
+{"key":"01a259e4-9e96-7103-a9d3-56fcd066bd77","sourceHash":"e6e1646eb6c64f4b","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb3-713b-a2c9-0d0209d47ed8","sourceHash":"0ab3ede46c58a149","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e97-7c78-b72d-fcb307293fdf","sourceHash":"dd408fbe51196c74","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e99-7500-b485-2b35b0770d5a","sourceHash":"79254d198e474e97","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9a-7565-8fe4-0fa7fee5304f","sourceHash":"e731a44725633d6b","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb4-7c8d-ac9c-5ce248acd11e","sourceHash":"f6473736276305f6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9b-715a-a5bc-ca546cc5f0e5","sourceHash":"188581d811dfb950","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9c-7c66-a351-a53324f3b0e8","sourceHash":"3da20d0a77b8cf68","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9d-7b5f-8a4d-29567fd87df1","sourceHash":"36ed22868bb82c28","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9e-7cd3-84ed-5f74dad8dec2","sourceHash":"e8aa53f2d478ad32","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb5-7208-b01f-1e3e2f4c434c","sourceHash":"7fa978eabcfa02e0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e9f-785d-a2f8-5beb32e6ed40","sourceHash":"e119a18f9dbfbad3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea0-7294-bb3f-0f6da0cd0ce5","sourceHash":"aa9376cbad37f6d9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea0-7294-bb3f-0f70f73c01c0","sourceHash":"0e09de6171417fa3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea1-744e-94a4-f8e3743ffae1","sourceHash":"d0704b2614d2d5cc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea3-7484-95b2-188dbaaa584c","sourceHash":"2ae3783b453b9bc7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea3-7484-95b2-1890a135c0af","sourceHash":"3100cf2c3b18adc7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea5-73be-a0c6-7ce3c32bf432","sourceHash":"124630533681ff82","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea6-7817-b7b6-ec61f8f6504b","sourceHash":"c84f596962de5cdb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea7-7e3b-a249-fc836fd045db","sourceHash":"5176a22a1a1b1a7f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea7-7e3b-a249-fc86c7c505e6","sourceHash":"f292c7f5b2d8461d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea8-739d-abd1-ea8c083a35ac","sourceHash":"6ccbbe9f20c31af2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ea8-739d-abd1-ea8fe3168d78","sourceHash":"b0adef43c9ec3385","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eaa-74b6-a08f-772b4cd986f2","sourceHash":"59a4a8f49d3036ea","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eab-7a96-9bed-322ea96c488b","sourceHash":"5c259fe4252e8dcd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eac-7d84-bff8-f786fc2b5758","sourceHash":"92cc4a7dec0b3deb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ead-7e2c-8281-1a32825659bf","sourceHash":"13f643aa7a23f7ce","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eae-7bc7-b187-cc5007c18d5d","sourceHash":"84e27c282facddbd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eaf-7dbf-b49a-8d77ae66225d","sourceHash":"1b69ee6fd11f6d18","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb0-72fe-9d38-e6fbc69b022b","sourceHash":"02fbd3f85438a5b0","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb7-78bd-b7b4-eade080daeb0","sourceHash":"b9e66bc489851aea","problems":[{"kind":"unnatural","note":"The word order in “पद नेतृत्व” is unnatural. Use “नेतृत्व का पद”."},{"kind":"example","note":"“पार्टी का नेतृत्व पद जीता” is unidiomatic. Use “कड़े मुकाबले वाले चुनाव के बाद उन्होंने पार्टी का नेतृत्व हासिल किया।”"}],"model":"claude-code"}
+{"key":"01a259e4-9eb1-7f04-842f-b62a415bea4a","sourceHash":"71951d57a13af522","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb2-7d77-b638-3ca5fc30c4b2","sourceHash":"9b9df5cf96cffea6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb2-7d77-b638-3ca842bfe484","sourceHash":"a5cd943edde58b08","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb3-786d-b0e4-4040a7b8016d","sourceHash":"68d8aa38e437e058","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb6-739a-b00f-b7a72ee8d8a0","sourceHash":"20e90a2782ea9d88","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb7-7c5f-844d-79c03e16942b","sourceHash":"2d6424018405d840","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb7-7c5f-844d-79c327599530","sourceHash":"eac243d2c6f4d44d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb8-7c6b-8073-f7074ab7ce9e","sourceHash":"2a701cd42b821a39","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb9-7746-91b9-1c59812588bb","sourceHash":"2f6c94879d4036dd","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cbd-7118-9156-bbe7890c9a54","sourceHash":"fc3f3862e4d92e19","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eba-7335-843e-7bcf719d9322","sourceHash":"940df54a61af69b9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebb-7b44-8193-a36405ce03f2","sourceHash":"b0b28472a93fd905","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebc-7cae-a356-dfa274c23331","sourceHash":"4a03314af7348110","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebc-7cae-a356-dfa5a9d7fdc9","sourceHash":"7cffa8d75f2675a5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebc-7cae-a356-dfa82e231581","sourceHash":"40b67663bbc27653","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebd-7b83-aa14-b294d4bfc8c9","sourceHash":"2fbf82c5934b5ffb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebd-7b83-aa14-b2972ec84623","sourceHash":"03586d9d80a0a187","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebd-7b83-aa14-b29af3244682","sourceHash":"e5203af743b5b8ea","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebe-76c0-a6de-76f8e46c3012","sourceHash":"0432745b79b8e151","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebf-7deb-857a-7cdaf81070aa","sourceHash":"68b4d3405eaea527","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebf-7deb-857a-7cdd782123a1","sourceHash":"b1d4a44ef5868a0c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ebf-7deb-857a-7ce046f85810","sourceHash":"f14cdfc1dbfef1e4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec1-7253-9aaa-3fb8827791f8","sourceHash":"dcdf2508630cb21b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec2-7fa4-92dc-c0841057d027","sourceHash":"690400aadf1551df","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec3-7edb-bb48-6d154b2c96dd","sourceHash":"b70e95e1ac270b07","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec3-7edb-bb48-6d18d1d15017","sourceHash":"6e6e81637a4a77b5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec3-7edb-bb48-6d1b5c01c88c","sourceHash":"c16e07d2a628e4b5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec4-7fd4-8513-d3baa5715b8f","sourceHash":"e3b993d1369ed52c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f630896f495b","sourceHash":"bac2f7e31567701f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6335b9e5468","sourceHash":"a78ad55a094a731f","problems":[{"kind":"example","note":"Recast the sentence for natural Hindi: “पैकेट डिब्बे के चारों ओर बँधी एक छोटी डोरी के साथ आया।”"}],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6367b4e7048","sourceHash":"e286bc2d22071930","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55f776f303a7","sourceHash":"423b176829e9f1cc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fa3dfb8ae7","sourceHash":"94646caac389cd78","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fd7a77c930","sourceHash":"5a9030800051047f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec7-7e1b-a793-8c94cd5ae048","sourceHash":"535d97d5bdbe473e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec7-7e1b-a793-8c978e7b8fd3","sourceHash":"263063791e371c5f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec8-7956-a993-cbf775ba9c56","sourceHash":"49f93bb158332b52","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec9-746d-ab49-28b9b41c2fef","sourceHash":"e7fbc49be71d4f6f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eca-744c-bb57-b280ba63d2e5","sourceHash":"6100b45895db8d40","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecc-706c-9b12-4ff9f3717dff","sourceHash":"619f2f4c7b7910ec","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecc-706c-9b12-4ffc7b173a2b","sourceHash":"3db7d43773d7e01c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecd-7fd7-8fee-bda2898c4230","sourceHash":"6d866e3e01742727","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ece-79f3-84f6-43dda375dec0","sourceHash":"0d1de664d853afee","problems":[{"kind":"example","note":"“असर पड़ता है” weakens the threat to the baby's sleep. Use “बहुत ज़्यादा शोर बच्चे की नींद बिगाड़ सकता है।”"}],"model":"claude-code"}
+{"key":"01a259e4-9ecf-726b-a63a-d70baf948590","sourceHash":"999502ad306c103a","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecf-726b-a63a-d70efa337a10","sourceHash":"f70f832aa1299bcd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed0-71dc-83f0-aab93d94cced","sourceHash":"1b74570096ac5aa2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed1-7ab0-8dcc-597ea2edb41a","sourceHash":"3600fcfa99da60f2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed1-7ab0-8dcc-598182f9b514","sourceHash":"0d1cd092a7aae29b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed1-7ab0-8dcc-59845d616679","sourceHash":"8b4001ac28ac5848","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05cbb22706e2","sourceHash":"f1cfbd4da0b5a64f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05cebb21f1bf","sourceHash":"1c4f50a53150c9e3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05d142eb669b","sourceHash":"c541e088a9a62c3c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed2-77bc-8923-05d4999333c0","sourceHash":"a8a4f9fedd6f92fd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed3-7347-98c6-80157323f7b2","sourceHash":"b8f9513bdba9bdd1","problems":[{"kind":"example","note":"Both examples are unrelated and duplicate the “amaze” translations. Replace them with “यह छोटा उपकरण कमरे का तापमान जाँचता है।” and “वह दरवाज़े की घंटी सुनने के लिए एक उपकरण इस्तेमाल करती है।”"}],"model":"claude-code"}
+{"key":"01a259e4-9ed4-7617-b166-8012f3bb58ae","sourceHash":"42fe5a3586c70eb7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed5-7d3e-877c-c4771b2791cf","sourceHash":"3dffc6388540e91d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed6-799f-9a93-5cef56b0406e","sourceHash":"244256afa92b1377","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed6-799f-9a93-5cf2ffa12072","sourceHash":"40ff39be6bbcbab1","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed6-799f-9a93-5cf55662b3a6","sourceHash":"594a67f35481d9ba","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed7-71fe-be54-aa05d4ceb383","sourceHash":"818a209261adc78f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed8-78fa-bc53-067e35c19fcd","sourceHash":"d2d4553e277d1e24","problems":[{"kind":"wrong_sense","note":"“विशेषण” means an adjective, not a descriptive or classifying label. Use “लेबल” (or “ठप्पा” when derogatory)."}],"model":"claude-code"}
+{"key":"01a259e4-9ed8-78fa-bc53-0681e1c98ecc","sourceHash":"03cf33bb18400622","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eda-7b31-95a8-8b79fa0bd4ea","sourceHash":"b61b915e3f271a47","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edb-75b6-b70e-a7f63f5009ab","sourceHash":"aeb94bba6e502db2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edb-75b6-b70e-a7f907d969ac","sourceHash":"67f822a18e6889cc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edb-75b6-b70e-a7fcd7c7aa73","sourceHash":"b590b8a17df93d95","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edc-71f7-abc2-01e71c644993","sourceHash":"ceb2319e80dc0b97","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edd-7b02-8309-9be2a32383f9","sourceHash":"c509de081ffff3b9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ede-7b8e-886c-e6b6300f3416","sourceHash":"4843d5969c307977","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edf-7ae9-be0f-8fcc2b46741d","sourceHash":"4e2d495ea9096f25","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9edf-7ae9-be0f-8fcfe2c5bc82","sourceHash":"9e5b9cb1ccb7e771","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee0-74b0-aa8d-71e05d069b35","sourceHash":"ea3149814ba9a3e5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee1-7871-8c91-0f75a1adb5cc","sourceHash":"eb9587f08a3d04e4","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee2-755e-9d8a-6fbf1021e545","sourceHash":"cebfa048c91c40c0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee3-7df8-ba51-649d50f92ada","sourceHash":"ec539d52e54cb4d0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee3-7df8-ba51-64a06f755545","sourceHash":"c120c32d6a33142c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee4-7576-bd14-42c58d6f711b","sourceHash":"bc90bf4a860c91f5","problems":[{"kind":"wrong_sense","note":"“विशिष्ट” usually means specific or distinct, not usual/typical. Use “सामान्य, आम”."}],"model":"claude-code"}
+{"key":"01a259e4-9ee5-7b0f-932b-def859296277","sourceHash":"bf330187ce4f32f6","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee6-7a34-b595-d1fc33ee5cb0","sourceHash":"9dd3e2fe5785f046","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee7-7c99-82ae-154918a1447e","sourceHash":"634524e277f5ae99","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee8-7354-9cd0-35e357e3ce70","sourceHash":"0ec2d1bfbf7cd5e0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee8-7354-9cd0-35e6716f909a","sourceHash":"d5f27432f3224db0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee9-7411-95d9-738668d7be87","sourceHash":"dd8e181f2c1ed6cd","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eea-7946-b416-54022ae867fe","sourceHash":"da2d34f4fe0f40c0","problems":[{"kind":"example","note":"For this medical collocation, “resident doctor” is “रेज़िडेंट डॉक्टर,” not a permanently employed doctor. Use “रेज़िडेंट डॉक्टर हर सुबह मरीजों की जाँच करता है।”"}],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abcb417a3482","sourceHash":"cc08df96f0572a20","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abce1720194d","sourceHash":"d4ee15481b1dc7e7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eec-7201-9345-56b5ecee79ee","sourceHash":"8e6176e5e59b72b8","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe3fc352e074","sourceHash":"a2bddf26b012ed7e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe42f96afc4d","sourceHash":"d805cf495de79a08","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe450d48fbe6","sourceHash":"87a2f5dd0b682e89","problems":[{"kind":"example","note":"“बाँधी” means tied/bundled rather than packed. Use “पहाड़ी यात्रा पर निकले लोगों ने एक हफ़्ते के लिए खाने-पीने का सामान पैक किया।”"}],"model":"claude-code"}
+{"key":"01a259e4-9eee-7eb7-8271-dfd1814b14fa","sourceHash":"c56fdf27b4e9e848","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eef-7da7-8bb2-6f2feaa44586","sourceHash":"d114bd4d77452af0","problems":[{"kind":"example","note":"“स्वाद को अधिक गाढ़ा” is an unnatural collocation. Use “स्वाद को और गहरा करने के लिए रसोइए ने सूप को पकाकर उसका पानी कम किया।”"}],"model":"claude-code"}
+{"key":"01a259e4-9ef0-7730-8dfd-49ac9d5eef72","sourceHash":"93e24f8be2398e75","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef1-747b-a6f4-d1b680a6854c","sourceHash":"1756daf275b7f6cc","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef2-7d1c-a97c-d186327da6f0","sourceHash":"f06b0383f769f8a7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef4-7da4-a80a-24f2e426f45f","sourceHash":"54258fdf6051ee82","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef6-74c4-b334-111f68746e90","sourceHash":"1fcba3bb1eae40ec","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef6-74c4-b334-112295ba7c07","sourceHash":"7c8625e4ec2efc2c","problems":[{"kind":"wrong_sense","note":"“केवल के लिए” means “only for,” not “only and no one else.” Use “केवल, सिर्फ़” or “सिर्फ़ उसी के द्वारा/उसी का” as context requires."}],"model":"claude-code"}
+{"key":"01a259e4-9ef6-74c4-b334-112528d5e589","sourceHash":"cff9ba0ee982af1f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef7-7f46-a91b-de7c11600e9d","sourceHash":"a89376b256140a02","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef8-7dad-98dc-b145be8d04a9","sourceHash":"3a85e7dba4145597","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef8-7dad-98dc-b14855bcfa69","sourceHash":"8a0072d287bd809c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef8-7dad-98dc-b14bb919b1b7","sourceHash":"1eb46e984d3e147d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efa-77b7-926b-c1d80cd7a9d1","sourceHash":"60205be55e996e0c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efb-7700-87ef-9f7e2ca5ac7d","sourceHash":"164ff4443475f76e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efc-7649-923a-ab3a8d45d324","sourceHash":"b547ee2d9e0b2195","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efd-7da4-a34a-7a49380b8cdb","sourceHash":"bfb65c63c2135973","problems":[{"kind":"example","note":"“नर्सें तैयार करता है” says the college trains/prepares nurses, not that it awards them degrees. Use “उसका कॉलेज पूरे राज्य के अस्पतालों के लिए नर्सों को डिग्री देता है।”"}],"model":"claude-code"}
+{"key":"01a259e4-9efe-73a5-bd9f-2b199d685499","sourceHash":"df50bbf92d338aaa","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eff-797d-80fe-63d29e0c58f4","sourceHash":"fd130f48b70e389b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eff-797d-80fe-63d567c619f3","sourceHash":"6a95c1a66f34868d","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9f00-7e24-a709-f8afbae36d12","sourceHash":"1082a7931dacb252","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9f00-7e24-a709-f8b269f94b1b","sourceHash":"14aaa0fecbf03fac","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9f01-74d3-9beb-c0c01a853ffe","sourceHash":"d9ef8ff7d19acc10","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9f01-74d3-9beb-c0c354e3a02e","sourceHash":"af176a78877e447b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e75-7461-98c9-09376e9045ae","sourceHash":"da20853bcaf37cb7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e76-720b-b259-17eea6801076","sourceHash":"dd97dd7538fb27b5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e81-7330-9e66-58f75504e48c","sourceHash":"b2519efa3709da94","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e82-7c1e-b3eb-6528cde15195","sourceHash":"f0819c67e9b54b70","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e82-7c1e-b3eb-652bfe54f2c5","sourceHash":"c9e06f04d8305c64","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e83-7d85-8a92-09b26f871b01","sourceHash":"c1a8acb4a94c55f0","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e84-79d6-9a01-7ce0bf02db53","sourceHash":"7ae83374d9781a4f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e84-79d6-9a01-7ce3ea9a6e00","sourceHash":"b866b39b21775f9e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e85-71cd-9dae-5dda42437f0d","sourceHash":"be2df2ec277b3bd3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e85-71cd-9dae-5ddda459d757","sourceHash":"0a931891e24de552","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e88-710b-93f9-94c73f2ff32e","sourceHash":"4347e9d1be8eb7d3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e89-7ab8-82dc-01388a1d5d89","sourceHash":"9a18d89a9a97cf7f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e91-7678-b1e8-62d52e1a6307","sourceHash":"04a4958599302577","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e95-7711-939e-96c0694614b6","sourceHash":"2d0f1d6d628077eb","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e96-7103-a9d3-56f99c411179","sourceHash":"943d3b2e05cb54ca","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9e96-7103-a9d3-56fcd066bd77","sourceHash":"e6e1646eb6c64f4b","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb3-713b-a2c9-0d0209d47ed8","sourceHash":"0ab3ede46c58a149","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eaf-7dbf-b49a-8d77ae66225d","sourceHash":"1b69ee6fd11f6d18","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb0-72fe-9d38-e6fbc69b022b","sourceHash":"02fbd3f85438a5b0","problems":[{"kind":"wrong_sense","note":"“वरिष्ठ अधिकारी” narrows this to senior officials, but the sense is the people who lead a group or organization. Use “नेतृत्व” (as in “कंपनी का नेतृत्व”) or “नेतागण”."}],"model":"claude-code"}
+{"key":"01a259eb-4cb7-78bd-b7b4-eade080daeb0","sourceHash":"90e25ea7edfbd615","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec3-7edb-bb48-6d1b5c01c88c","sourceHash":"c16e07d2a628e4b5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec4-7fd4-8513-d3baa5715b8f","sourceHash":"e3b993d1369ed52c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f630896f495b","sourceHash":"bac2f7e31567701f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6335b9e5468","sourceHash":"61c74db19694ff59","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6367b4e7048","sourceHash":"e286bc2d22071930","problems":[{"kind":"example","note":"“पैकेट के डिब्बे पर” is awkward and obscures the tie around the box. Use “डिब्बे के चारों ओर एक छोटी डोरी बँधी थी।”"}],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55f776f303a7","sourceHash":"423b176829e9f1cc","problems":[{"kind":"definition","note":"“किसी खेल को दूसरी टीम के समान अंक के साथ समाप्त करना” is awkward and sounds causative. Use “किसी खेल का दूसरी टीम के बराबर स्कोर पर समाप्त होना।”"}],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fa3dfb8ae7","sourceHash":"94646caac389cd78","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fd7a77c930","sourceHash":"5a9030800051047f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecd-7fd7-8fee-bda2898c4230","sourceHash":"6d866e3e01742727","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ece-79f3-84f6-43dda375dec0","sourceHash":"805b91def51ff21c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecf-726b-a63a-d70baf948590","sourceHash":"999502ad306c103a","problems":[{"kind":"definition","note":"“होने वाला है” makes the outcome sound certain, while this sense only shows that it may happen. Use “संकेत देना कि कुछ अप्रिय हो सकता है।”"}],"model":"claude-code"}
+{"key":"01a259e4-9ed3-7347-98c6-80157323f7b2","sourceHash":"95022ff973da6935","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed4-7617-b166-8012f3bb58ae","sourceHash":"42fe5a3586c70eb7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed7-71fe-be54-aa05d4ceb383","sourceHash":"818a209261adc78f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed8-78fa-bc53-067e35c19fcd","sourceHash":"5fbb593a40fcf804","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ed8-78fa-bc53-0681e1c98ecc","sourceHash":"03cf33bb18400622","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ee4-7576-bd14-42c58d6f711b","sourceHash":"db0aff63d61344c3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eea-7946-b416-54022ae867fe","sourceHash":"c9908efc2af1aa38","problems":[{"kind":"example","note":"“यहाँ रहने वाले ... पूरे साल यहीं रहते हैं” repeats the same idea. Use “कई पक्षी यहाँ पूरे साल रहते हैं।”"}],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abcb417a3482","sourceHash":"cc08df96f0572a20","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abce1720194d","sourceHash":"d4ee15481b1dc7e7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eec-7201-9345-56b5ecee79ee","sourceHash":"8e6176e5e59b72b8","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe3fc352e074","sourceHash":"a2bddf26b012ed7e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe42f96afc4d","sourceHash":"d805cf495de79a08","problems":[{"kind":"example","note":"“मुफ़्त स्कूल भोजन” is an unnatural calque. Use “कानून में स्कूलों में मुफ़्त भोजन देने का प्रावधान है।”"}],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe450d48fbe6","sourceHash":"3ef44216d7312776","problems":[{"kind":"example","note":"“भोजन-आपूर्ति” is an unnatural compound here. Use “उनकी ओर से भोजन उपलब्ध कराने से ज़रूरतमंद परिवारों को मदद मिली।”"}],"model":"claude-code"}
+{"key":"01a259e4-9eee-7eb7-8271-dfd1814b14fa","sourceHash":"c56fdf27b4e9e848","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eef-7da7-8bb2-6f2feaa44586","sourceHash":"a0ec7eb98cab99a8","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef6-74c4-b334-111f68746e90","sourceHash":"1fcba3bb1eae40ec","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ef6-74c4-b334-112295ba7c07","sourceHash":"fc9f845cb3627356","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efb-7700-87ef-9f7e2ca5ac7d","sourceHash":"164ff4443475f76e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efc-7649-923a-ab3a8d45d324","sourceHash":"b547ee2d9e0b2195","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9efd-7da4-a34a-7a49380b8cdb","sourceHash":"8f07f62900fe7c23","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eaf-7dbf-b49a-8d77ae66225d","sourceHash":"1b69ee6fd11f6d18","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eb0-72fe-9d38-e6fbc69b022b","sourceHash":"b9eb8b9b7943ba8a","problems":[],"model":"claude-code"}
+{"key":"01a259eb-4cb7-78bd-b7b4-eade080daeb0","sourceHash":"90e25ea7edfbd615","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec3-7edb-bb48-6d1b5c01c88c","sourceHash":"c16e07d2a628e4b5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec4-7fd4-8513-d3baa5715b8f","sourceHash":"e3b993d1369ed52c","problems":[{"kind":"example","note":"The translation omits the school as the one having the ties. Use “स्कूल के पास स्थित कला केंद्र से स्कूल के घनिष्ठ संबंध हैं।”"}],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f630896f495b","sourceHash":"bac2f7e31567701f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6335b9e5468","sourceHash":"61c74db19694ff59","problems":[{"kind":"example","note":"“पैकेट के डिब्बे पर” is awkward and does not clearly say the tie is around the box. Use “डिब्बे के चारों ओर एक छोटी डोरी बँधी थी।”"}],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6367b4e7048","sourceHash":"b9087890a302ac8f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55f776f303a7","sourceHash":"faf6a50f8b527628","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fa3dfb8ae7","sourceHash":"94646caac389cd78","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fd7a77c930","sourceHash":"5a9030800051047f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecd-7fd7-8fee-bda2898c4230","sourceHash":"6d866e3e01742727","problems":[{"kind":"example","note":"“उसका बैग लेने के बाद उसने उसे धमकी दी” leaves unclear who took the bag and who threatened whom. Use “जब उस आदमी ने महिला का बैग लिया, तो महिला ने उसे धमकी दी।”"}],"model":"claude-code"}
+{"key":"01a259e4-9ece-79f3-84f6-43dda375dec0","sourceHash":"805b91def51ff21c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecf-726b-a63a-d70baf948590","sourceHash":"55fa28daf6a0dff5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eea-7946-b416-54022ae867fe","sourceHash":"a52db39f65397af9","problems":[{"kind":"example","note":"“स्थानीय डॉक्टर” means a local doctor, not a doctor in a hospital training post. Use “रेज़िडेंट डॉक्टर हर सुबह मरीजों की जाँच करते हैं।”"}],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abcb417a3482","sourceHash":"cc08df96f0572a20","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abce1720194d","sourceHash":"d4ee15481b1dc7e7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eec-7201-9345-56b5ecee79ee","sourceHash":"8e6176e5e59b72b8","problems":[{"kind":"example","note":"“उनकी भोजन-आपूर्ति” is an unnatural compound for providing meals. Use “उनकी ओर से भोजन उपलब्ध कराने से ज़रूरतमंद परिवारों को मदद मिली।”"}],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe3fc352e074","sourceHash":"a2bddf26b012ed7e","problems":[{"kind":"example","note":"“मुफ़्त स्कूल भोजन” is an unnatural calque. Use “कानून में स्कूलों में मुफ़्त भोजन देने का प्रावधान है।”"}],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe42f96afc4d","sourceHash":"546b29497e1bc2b9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe450d48fbe6","sourceHash":"c93ea881d82b3bc3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec3-7edb-bb48-6d1b5c01c88c","sourceHash":"c16e07d2a628e4b5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec4-7fd4-8513-d3baa5715b8f","sourceHash":"eb83c1eea973169e","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f630896f495b","sourceHash":"bac2f7e31567701f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6335b9e5468","sourceHash":"d34fb920b9665d84","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec5-7c71-877d-f6367b4e7048","sourceHash":"b9087890a302ac8f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55f776f303a7","sourceHash":"faf6a50f8b527628","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fa3dfb8ae7","sourceHash":"94646caac389cd78","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ec6-7334-ad75-55fd7a77c930","sourceHash":"5a9030800051047f","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecd-7fd7-8fee-bda2898c4230","sourceHash":"8d395d57623e5efa","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ece-79f3-84f6-43dda375dec0","sourceHash":"805b91def51ff21c","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9ecf-726b-a63a-d70baf948590","sourceHash":"55fa28daf6a0dff5","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eea-7946-b416-54022ae867fe","sourceHash":"56d8ecdd8de18b4e","problems":[{"kind":"example","note":"“अस्पताल में रहने वाले डॉक्टर” reads as a doctor who lives at the hospital, not the medical resident in this collocation. Use “रेज़िडेंट डॉक्टर हर सुबह मरीजों की जाँच करते हैं।”"}],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abcb417a3482","sourceHash":"cc08df96f0572a20","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abce1720194d","sourceHash":"d4ee15481b1dc7e7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eec-7201-9345-56b5ecee79ee","sourceHash":"a9a13a39e4ceb00f","problems":[{"kind":"wrong_sense","note":"“उपलब्ध कराना, मुहैया कराना” are verb phrases, but this card is the noun meaning the act of supplying. Use the noun “आपूर्ति”."}],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe3fc352e074","sourceHash":"df8efb4459d2709b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe42f96afc4d","sourceHash":"546b29497e1bc2b9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe450d48fbe6","sourceHash":"c93ea881d82b3bc3","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eea-7946-b416-54022ae867fe","sourceHash":"e3db0ce3ae7e64d2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abcb417a3482","sourceHash":"cc08df96f0572a20","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eeb-72d6-9f6f-abce1720194d","sourceHash":"d4ee15481b1dc7e7","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eec-7201-9345-56b5ecee79ee","sourceHash":"ba1a9c02293431b2","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe3fc352e074","sourceHash":"df8efb4459d2709b","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe42f96afc4d","sourceHash":"546b29497e1bc2b9","problems":[],"model":"claude-code"}
+{"key":"01a259e4-9eed-77a6-bb2a-fe450d48fbe6","sourceHash":"c93ea881d82b3bc3","problems":[],"model":"claude-code"}
