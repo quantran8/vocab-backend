@@ -2657,3 +2657,130 @@
 {"key":"busy|adjective","sourceHash":"a384ddafe63e3b78","model":"claude-code","problems":[]}
 {"key":"mountain|noun","sourceHash":"227c320a6e2eb377","model":"claude-code","problems":[]}
 {"key":"reaction|noun","sourceHash":"51c90cb1db5a8123","model":"claude-code","problems":[]}
+{"key":"burn|noun","sourceHash":"d7d464e2ecb27eca","model":"claude-code","problems":[]}
+{"key":"burn|verb","sourceHash":"fb1a6404f72d03cf","model":"claude-code","problems":[]}
+{"key":"trend|noun","sourceHash":"7a41486b4d200afa","model":"claude-code","problems":[{"key":"trend|noun","gloss":"popular fashion","kind":"duplicate","note":"Both senses get 'xu hướng' (es tendencia): a trend towards online shopping and the latest fashion trend. The two cards cannot be told apart; merge into one B1 meaning, e.g. 'a general direction of change, also in fashion', keeping one example of each."}]}
+{"key":"initial|adjective","sourceHash":"f99d2614ff120b85","model":"claude-code","problems":[]}
+{"key":"initial|noun","sourceHash":"4a31e0116f1d0bae","model":"claude-code","problems":[]}
+{"key":"pleasure|noun","sourceHash":"fb2f38437b248859","model":"claude-code","problems":[{"key":"pleasure|noun","gloss":"enjoyable thing or activity","kind":"duplicate","note":"A feeling of enjoyment and something that gives it both translate as 'niềm vui' (es placer), so the two cards cannot be told apart. Merge them into one meaning, e.g. 'enjoyment, or something that gives enjoyment', keeping one example of each use."}]}
+{"key":"suggestion|noun","sourceHash":"07bd91229520c198","model":"claude-code","problems":[]}
+{"key":"critical|adjective","sourceHash":"3fa580ea02b5dbeb","model":"claude-code","problems":[]}
+{"key":"gather|verb","sourceHash":"a0322529dd271c44","model":"claude-code","problems":[]}
+{"key":"mostly|adverb","sourceHash":"0241dfd4415f3627","model":"claude-code","problems":[]}
+{"key":"earth|noun","sourceHash":"444765a94f723626","model":"claude-code","problems":[]}
+{"key":"pop|noun","sourceHash":"220c2117c365fe42","model":"claude-code","problems":[]}
+{"key":"pop|verb","sourceHash":"8cf400d74f2a22f4","model":"claude-code","problems":[]}
+{"key":"essential|adjective","sourceHash":"ae46b95e88cbe713","model":"claude-code","problems":[]}
+{"key":"desire|noun","sourceHash":"cb4ada825a7495ed","model":"claude-code","problems":[{"key":"desire|noun","gloss":"something you want","kind":"duplicate","note":"'His greatest desire is to own a small farm' is a wish, the same idea as 'strong feeling of wanting', and both get 'mong muốn / khao khát' (es deseo). Merge the two noun meanings into one 'a strong wish', keeping one example of each pattern."}]}
+{"key":"desire|verb","sourceHash":"b5b940f7233c356e","model":"claude-code","problems":[]}
+{"key":"promote|verb","sourceHash":"dda984913261b97f","model":"claude-code","problems":[]}
+{"key":"currently|adverb","sourceHash":"edfe1b39c99ae0b3","model":"claude-code","problems":[]}
+{"key":"employ|verb","sourceHash":"b78656e59d286834","model":"claude-code","problems":[]}
+{"key":"path|noun","sourceHash":"429b55f8266557a1","model":"claude-code","problems":[]}
+{"key":"topic|noun","sourceHash":"de17e0a345ed3224","model":"claude-code","problems":[]}
+{"key":"beach|noun","sourceHash":"362116e743d86ed1","model":"claude-code","problems":[]}
+{"key":"attract|verb","sourceHash":"04007957717a0200","model":"claude-code","problems":[]}
+{"key":"engage|verb","sourceHash":"dd6b50a6265593d6","model":"claude-code","problems":[]}
+{"key":"powerful|adjective","sourceHash":"c477c12ceccbc06c","model":"claude-code","problems":[]}
+{"key":"flower|noun","sourceHash":"6df4755f4e4d79d4","model":"claude-code","problems":[]}
+{"key":"crisis|noun","sourceHash":"a90a5694a99acd1a","model":"claude-code","problems":[]}
+{"key":"settle|verb","sourceHash":"9e07255be6e4bd31","model":"claude-code","problems":[]}
+{"key":"boat|noun","sourceHash":"3ecbba968963c2be","model":"claude-code","problems":[]}
+{"key":"aid|noun","sourceHash":"cd36bfc061d4442c","model":"claude-code","problems":[]}
+{"key":"aid|verb","sourceHash":"811821b914c67d32","model":"claude-code","problems":[]}
+{"key":"fan|noun","sourceHash":"3ba5747e6eca2ea7","model":"claude-code","problems":[]}
+{"key":"kitchen|noun","sourceHash":"b1142612b7bf56f4","model":"claude-code","problems":[]}
+{"key":"twice|adverb","sourceHash":"8cd6e9d0b5e6f58f","model":"claude-code","problems":[]}
+{"key":"fresh|adjective","sourceHash":"d86e537a774acfb3","model":"claude-code","problems":[]}
+{"key":"delay|noun","sourceHash":"b95b58ca3179d46a","model":"claude-code","problems":[]}
+{"key":"delay|verb","sourceHash":"0867103ad788eaf5","model":"claude-code","problems":[]}
+{"key":"safety|noun","sourceHash":"6d34728295d36813","model":"claude-code","problems":[]}
+{"key":"engineer|noun","sourceHash":"cd0d8e452d41c976","model":"claude-code","problems":[{"key":"engineer|noun","gloss":"person who designs machines","kind":"wrong_definition","note":"The gloss covers only machines, but the definition and the bridge example include roads and bridges. Use a broader gloss such as 'person who designs or builds machines and structures'."}]}
+{"key":"quiet|adjective","sourceHash":"44834a762489fa17","model":"claude-code","problems":[]}
+{"key":"quiet|noun","sourceHash":"5e583ce239d24577","model":"claude-code","problems":[]}
+{"key":"insurance|noun","sourceHash":"fb5a855e9c1f9cf3","model":"claude-code","problems":[]}
+{"key":"nurse|noun","sourceHash":"33242676cafaab04","model":"claude-code","problems":[]}
+{"key":"nurse|verb","sourceHash":"7b6a533e84df5dc9","model":"claude-code","problems":[{"key":"nurse|verb","gloss":"care for sick people","kind":"wrong_definition","note":"The gloss and definition say people ('someone who is ill'), but 'My aunt nurses sick animals at a shelter' shows the sense also covers animals. Say 'care for sick people or animals' or replace that example."}]}
+{"key":"divide|noun","sourceHash":"565df71bd41102ae","model":"claude-code","problems":[]}
+{"key":"divide|verb","sourceHash":"ffdd8ebe6297aa75","model":"claude-code","problems":[]}
+{"key":"length|noun","sourceHash":"db785b06d132f7e4","model":"claude-code","problems":[]}
+{"key":"investigation|noun","sourceHash":"3157606ef935ea14","model":"claude-code","problems":[]}
+{"key":"package|noun","sourceHash":"147acf035272a2a9","model":"claude-code","problems":[]}
+{"key":"somewhere|adverb","sourceHash":"bfc953e0b1588964","model":"claude-code","problems":[]}
+{"key":"expand|verb","sourceHash":"f6e2f42949bd6415","model":"claude-code","problems":[]}
+{"key":"commit|verb","sourceHash":"064fbc14dd64e352","model":"claude-code","problems":[]}
+{"key":"obvious|adjective","sourceHash":"66b5b4c263b8c81b","model":"claude-code","problems":[]}
+{"key":"jump|noun","sourceHash":"086bf1d5293d1c58","model":"claude-code","problems":[]}
+{"key":"jump|verb","sourceHash":"2b40a3cfbebe3458","model":"claude-code","problems":[]}
+{"key":"weapon|noun","sourceHash":"a30861f2dfa872f2","model":"claude-code","problems":[]}
+{"key":"relatively|adverb","sourceHash":"c6a5e9369de52ae1","model":"claude-code","problems":[]}
+{"key":"host|noun","sourceHash":"f2d2427cf5628644","model":"claude-code","problems":[]}
+{"key":"winter|noun","sourceHash":"9223a37132d7d148","model":"claude-code","problems":[]}
+{"key":"district|noun","sourceHash":"7332edd6f23a1af8","model":"claude-code","problems":[]}
+{"key":"broad|adjective","sourceHash":"b520630a2dcd6ff2","model":"claude-code","problems":[]}
+{"key":"tire|verb","sourceHash":"d197f4da00927f04","model":"claude-code","problems":[{"key":"tire|verb","gloss":"lose energy and need rest","kind":"example_mismatch","note":"'Long walks tire the children' is the transitive use (make somebody tired), which the gloss and definition ('to become unable to go on') do not cover. Widen them to 'to become tired, or to make somebody tired', or replace the example with an intransitive one (e.g. 'The children tire quickly on long walks.')."}]}
+{"key":"spring|noun","sourceHash":"c079ad497587c997","model":"claude-code","problems":[]}
+{"key":"spirit|noun","sourceHash":"d8e486e936606a82","model":"claude-code","problems":[{"key":"spirit|noun","gloss":"mind and inner self","kind":"example_mismatch","note":"'his spirit was still strong' shows courage/determination and 'Music lifts my spirit' shows mood (the next meaning), not the mind/inner self. Replace them with examples of that sense, e.g. 'She has a gentle spirit.' / 'The body dies but the spirit lives on.'"},{"key":"spirit|noun","gloss":"person's mood","kind":"wrong_definition","note":"This sense is only used in the plural 'spirits' (both examples are 'in good/low spirits'), so the gloss and definition are misleading as they stand. Say so, e.g. 'spirits: the way somebody feels at a particular time, happy or sad.'"}]}
+{"key":"lunch|noun","sourceHash":"da1d65cd4ac29a6a","model":"claude-code","problems":[]}
+{"key":"actual|adjective","sourceHash":"0ca14b5caee75a78","model":"claude-code","problems":[]}
+{"key":"pool|noun","sourceHash":"cf01dcbaafedb2e6","model":"claude-code","problems":[]}
+{"key":"battle|noun","sourceHash":"5c1ae07ce6dfc085","model":"claude-code","problems":[]}
+{"key":"tradition|noun","sourceHash":"ac87a525ed0aea6e","model":"claude-code","problems":[]}
+{"key":"cash|noun","sourceHash":"b13dbf497aedc66e","model":"claude-code","problems":[]}
+{"key":"hardly|adverb","sourceHash":"855f8675d3560ee4","model":"claude-code","problems":[]}
+{"key":"award|noun","sourceHash":"7ac60b2a4c860db8","model":"claude-code","problems":[]}
+{"key":"award|verb","sourceHash":"d939e7bbbe1c9616","model":"claude-code","problems":[]}
+{"key":"coach|noun","sourceHash":"7ac72781d3f15996","model":"claude-code","problems":[]}
+{"key":"coach|verb","sourceHash":"bfd108ab4c1687dd","model":"claude-code","problems":[]}
+{"key":"experiment|noun","sourceHash":"c53b49ff88d5ba6e","model":"claude-code","problems":[]}
+{"key":"experiment|verb","sourceHash":"1e208f166b85e42b","model":"claude-code","problems":[]}
+{"key":"consideration|noun","sourceHash":"0700a50ab1b5843e","model":"claude-code","problems":[]}
+{"key":"strange|adjective","sourceHash":"c020c6d2d0df4bf3","model":"claude-code","problems":[]}
+{"key":"code|noun","sourceHash":"bae0cab93aa50a92","model":"claude-code","problems":[]}
+{"key":"possibly|adverb","sourceHash":"dde0936542b5a60f","model":"claude-code","problems":[]}
+{"key":"threat|noun","sourceHash":"cc94fa44297717ac","model":"claude-code","problems":[]}
+{"key":"accident|noun","sourceHash":"2788398ee3f03310","model":"claude-code","problems":[]}
+{"key":"impossible|adjective","sourceHash":"2a84ba728d1eb9c4","model":"claude-code","problems":[]}
+{"key":"revenue|noun","sourceHash":"c25de0e10c2f1bce","model":"claude-code","problems":[]}
+{"key":"enable|verb","sourceHash":"d577b0bd9a4a5426","model":"claude-code","problems":[]}
+{"key":"afraid|adjective","sourceHash":"596a257215ef86e9","model":"claude-code","problems":[]}
+{"key":"active|adjective","sourceHash":"3e934ae7678643ff","model":"claude-code","problems":[]}
+{"key":"conclude|verb","sourceHash":"25376b3b0959288e","model":"claude-code","problems":[]}
+{"key":"religious|adjective","sourceHash":"7a1ed777dc19d377","model":"claude-code","problems":[]}
+{"key":"cancer|noun","sourceHash":"607a15d1a9fc4327","model":"claude-code","problems":[]}
+{"key":"convince|verb","sourceHash":"f5cd2013c404def9","model":"claude-code","problems":[{"key":"convince|verb","gloss":"persuade someone to act","kind":"duplicate","note":"Both meanings are 'thuyết phục' in Vietnamese (and 'convencer' in Spanish/Portuguese), so as two cards a learner cannot tell them apart. Merge them into one meaning, e.g. 'make someone believe or agree', keeping one that-clause example and one to-infinitive example."}]}
+{"key":"vary|verb","sourceHash":"93fe9d0e1473375a","model":"claude-code","problems":[]}
+{"key":"environmental|adjective","sourceHash":"7272cd9383796b82","model":"claude-code","problems":[]}
+{"key":"sun|noun","sourceHash":"bd10722fb5fe0603","model":"claude-code","problems":[]}
+{"key":"healthy|adjective","sourceHash":"d0fba5fa8e539a96","model":"claude-code","problems":[]}
+{"key":"blow|noun","sourceHash":"b81e96a2a6c1162e","model":"claude-code","problems":[]}
+{"key":"blow|verb","sourceHash":"3d9a66bdd7af388a","model":"claude-code","problems":[{"key":"blow|verb","gloss":"used about moving air","kind":"wrong_definition","note":"The gloss is a usage note, not a meaning; say what the verb means, e.g. \"(of wind) to move air, or to move something\"."}]}
+{"key":"volume|noun","sourceHash":"bed3da9f5157a05f","model":"claude-code","problems":[]}
+{"key":"location|noun","sourceHash":"ccda3bf790ef5bc6","model":"claude-code","problems":[]}
+{"key":"trend|noun","sourceHash":"5c1a12c39cca7ce6","model":"claude-code","problems":[]}
+{"key":"pleasure|noun","sourceHash":"b6689133767d901a","model":"claude-code","problems":[]}
+{"key":"desire|noun","sourceHash":"6b92c5ed53470658","model":"claude-code","problems":[{"key":"desire|noun","gloss":"strong wish for something","kind":"wrong_definition","note":"The definition covers 'want to have something' and 'want something to happen' but not 'want to do something', which the travel example shows. Add 'do', e.g. 'A strong feeling that you want to have, do or achieve something'."}]}
+{"key":"desire|verb","sourceHash":"b5b940f7233c356e","model":"claude-code","problems":[]}
+{"key":"engineer|noun","sourceHash":"bc3c65a9dda1ca09","model":"claude-code","problems":[]}
+{"key":"nurse|noun","sourceHash":"33242676cafaab04","model":"claude-code","problems":[]}
+{"key":"nurse|verb","sourceHash":"97f7e8aceb2ff2ec","model":"claude-code","problems":[]}
+{"key":"tire|verb","sourceHash":"adffe85c0205637e","model":"claude-code","problems":[{"key":"tire|verb","gloss":"lose energy and need rest","kind":"wrong_definition","note":"The definition says you 'become unable to go on', which describes exhaustion, not ordinary tiring. Say 'to become tired and need rest', as the examples ('tire quickly') show."}]}
+{"key":"spirit|noun","sourceHash":"4eeb479843f047df","model":"claude-code","problems":[]}
+{"key":"convince|verb","sourceHash":"e4059f47dc07f64c","model":"claude-code","problems":[]}
+{"key":"blow|noun","sourceHash":"b81e96a2a6c1162e","model":"claude-code","problems":[]}
+{"key":"blow|verb","sourceHash":"58a09bfa35c1c855","model":"claude-code","problems":[]}
+{"key":"desire|noun","sourceHash":"51c0baf3d0adf998","model":"claude-code","problems":[]}
+{"key":"desire|verb","sourceHash":"b5b940f7233c356e","model":"claude-code","problems":[]}
+{"key":"tire|verb","sourceHash":"deb1bced676e883c","model":"claude-code","problems":[]}
+{"key":"weapon|noun","sourceHash":"7c0957b5f08238cd","model":"claude-code","problems":[]}
+{"key":"host|noun","sourceHash":"8181b27eb895a55d","model":"claude-code","problems":[]}
+{"key":"blow|noun","sourceHash":"b81e96a2a6c1162e","model":"claude-code","problems":[]}
+{"key":"blow|verb","sourceHash":"1eefaaddb938bb11","model":"claude-code","problems":[]}
+{"key":"critical|adjective","sourceHash":"fa25e63b937bb8d0","model":"claude-code","problems":[]}
+{"key":"attract|verb","sourceHash":"4378e59db6468fb4","model":"claude-code","problems":[]}
+{"key":"possibly|adverb","sourceHash":"92cfa94226c457ba","model":"claude-code","problems":[]}
+{"key":"sun|noun","sourceHash":"556fbb761371368c","model":"claude-code","problems":[]}
+{"key":"blow|noun","sourceHash":"5e8b00d690f644e8","model":"claude-code","problems":[]}
+{"key":"blow|verb","sourceHash":"1eefaaddb938bb11","model":"claude-code","problems":[{"key":"blow|verb","gloss":null,"kind":"missing_core","note":"Add 'clear your nose' (blow your nose: to force air through your nose to clear it, usually into a tissue), about B1. It is common, listed in learner's dictionaries, and translated differently from 'move air' (vi 'xì mũi', not 'thổi'). The entry has room for it."}]}
+{"key":"blow|noun","sourceHash":"5e8b00d690f644e8","model":"claude-code","problems":[]}
+{"key":"blow|verb","sourceHash":"bc0e9752baaabcd2","model":"claude-code","problems":[]}
