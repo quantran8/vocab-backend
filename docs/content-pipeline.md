@@ -81,7 +81,7 @@ dùng chung cho `check` và `ingest`.
 - **Publish:** `--publish` duyệt bản dịch và publish qua cùng hàm `toMeaningSnapshot` mà API admin dùng. Chạy lại
   không tạo revision nếu snapshot không đổi. Không có `--publish` thì bản dịch ở trạng thái `draft` để admin duyệt.
 - **Từ đồng tự:** không dùng `homograph_key`; IPA gắn theo meaning (lead /liːd/ và /led/), AI chọn trong các cách đọc
-  của CMUdict, có cách đọc theo homograph của OEWN làm gợi ý.
+  của CMUdict, có cách đọc theo homograph của OEWN làm gợi ý. Ngoại lệ `row|noun` thêm /ɹaʊ/ vì CMUdict chỉ có /roʊ/, không phân biệt được nghĩa “cuộc cãi vã” với “hàng”.
 
 ## Chưa làm
 

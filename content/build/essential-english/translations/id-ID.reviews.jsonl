@@ -5894,3 +5894,199 @@
 {"key":"01a259e4-9e9d-7b5f-8a4d-29567fd87df1","sourceHash":"43650d855b80e4d6","problems":[],"model":"claude-code"}
 {"key":"01a259e4-9e9e-7cd3-84ed-5f74dad8dec2","sourceHash":"f9a7bc8a555d8507","problems":[],"model":"claude-code"}
 {"key":"01a259eb-4cb5-7208-b01f-1e3e2f4c434c","sourceHash":"084b194d639d7c7a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87ef-7730-bd9d-9a35214e219e","sourceHash":"8322bf37a58ebed6","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f1-7719-8b91-98993b35f868","sourceHash":"50b0485e6df3df5c","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f2-7436-9439-a0a6feeffc90","sourceHash":"a57e30dc2f774b04","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f2-7436-9439-a0a9afd4fbb6","sourceHash":"34bb89e2621ab895","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f3-75e0-888d-70b91af9ee27","sourceHash":"7d80868d8fa1ce9e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f4-7166-8a33-5804793210d5","sourceHash":"3153fcda8008377d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f5-7187-88ea-0326ccb59e39","sourceHash":"c32c9f9b61a8bfa0","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f5-7187-88ea-0329de4a5479","sourceHash":"6e4d7fbbb0164e10","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f6-7a7e-bd39-174a302a81d6","sourceHash":"0bd7bf7117784f11","problems":[{"kind":"example","note":"In example 2, 'tuan rumah' means a host, not the person in control of the household; use 'Dia menjadi kepala rumah tangga setelah ayahnya pergi.'"}],"model":"claude-code"}
+{"key":"01a25a16-87f6-7a7e-bd39-174d8410abda","sourceHash":"24fb28349c939e33","problems":[{"kind":"definition","note":"'Dengan cara yang yakin dan jelas' describes acting confidently; translate the adverb as 'dengan pasti, tanpa keraguan.'"}],"model":"claude-code"}
+{"key":"01a25a16-87f7-70f0-a193-b6c3a949b6c7","sourceHash":"1ddf451aba60f74f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f8-76a1-b8fe-9c02820fb3a9","sourceHash":"40b0527f89010744","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f8-76a1-b8fe-9c05278446be","sourceHash":"b9a4e3ee7c1b4903","problems":[{"kind":"example","note":"'Seluruh tingkat kelas' is unnatural Indonesian; use 'Semua siswa kelas itu pergi ke museum hari ini.'"}],"model":"claude-code"}
+{"key":"01a25a16-87f9-711a-bfc3-c988d7baac27","sourceHash":"83a84a45fd71e524","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87fa-7182-8f39-ddabc5edb2ba","sourceHash":"8e0028b5810ffd96","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87fc-7a3d-8ec6-ae6a528a5c31","sourceHash":"259d7265eafa1e68","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87fd-74c7-939d-3d2fbd22e3cb","sourceHash":"4abd11b079847b98","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87fe-7122-b6f2-5a011a60be94","sourceHash":"e36d6b3507d6a0fd","problems":[{"kind":"example","note":"'Kakak perempuan' specifies an older sister, while English 'sister' does not; use the neutral 'saudara perempuan saya.'"}],"model":"claude-code"}
+{"key":"01a25a16-87ff-7909-b1be-cff2281c8d0b","sourceHash":"26fb9fa1201e8613","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8800-77c7-860f-3100121c612f","sourceHash":"1e40e045f5f8af4f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8801-76ac-b466-0639d64d774f","sourceHash":"5169d66289507d68","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8801-76ac-b466-063c3d764e63","sourceHash":"205c00c743876b1f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8803-7c32-a94a-7a2fbef77886","sourceHash":"79ca27bd9b7f89dd","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8804-7c4d-b40c-456d02240986","sourceHash":"0e6bf1853e75bb15","problems":[{"kind":"example","note":"For Standard Indonesian, replace 'flat' in both examples with 'apartemen': 'apartemen kecil' / 'apartemennya.'"}],"model":"claude-code"}
+{"key":"01a25a35-3beb-7092-8e75-b962ab5f4920","sourceHash":"41da49b3edc604d5","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8805-7ce3-9052-fd8e81ccd9f3","sourceHash":"d2f426978a80dd96","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8806-70dd-842c-8859fd1d2158","sourceHash":"f46a7f86526abaac","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8806-70dd-842c-885ce7d77ae7","sourceHash":"e64699080690b20b","problems":[],"model":"claude-code"}
+{"key":"01a25a35-3bee-7f28-9685-845c34c0754e","sourceHash":"af4595f6c89aeff4","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8806-70dd-842c-885f4db5cd3f","sourceHash":"4aa9e4147c0e819c","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8807-7d79-8575-9f0490a7bb93","sourceHash":"628055779bf0c8d9","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880a-7cfc-a77b-dfa83cd033b1","sourceHash":"78551dd6d9906dd9","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880b-73d6-acca-976f8b63a972","sourceHash":"d75074218d028ec8","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880b-73d6-acca-9772dd719a70","sourceHash":"0a47a7e6bb28526c","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880c-7545-9a5a-eba8d6b75e47","sourceHash":"c304f21174e679d4","problems":[{"kind":"unnatural","note":"'Janji pasti' is not an idiomatic equivalent here; use 'janji, jaminan.'"}],"model":"claude-code"}
+{"key":"01a25a16-880d-7a65-bd3b-db138a441731","sourceHash":"3fb69ef098d25914","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880e-74c5-941d-e4c9205b0c0f","sourceHash":"ab6845f8148bc3b0","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880f-7609-8f8d-fc44b634a2e2","sourceHash":"ae152a57bee11ecf","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8810-7290-b7d6-516cd390ce53","sourceHash":"05f68aad833d4066","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8811-729e-a749-497f160cd36a","sourceHash":"d8ae6c125d1c8784","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8812-7abc-b401-4b8de8299c24","sourceHash":"3a22ce1eb2e0707b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8813-73f9-9bf4-6d58148ea5df","sourceHash":"1fba35ebc590face","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8814-7dd0-b9f5-db772ecc28de","sourceHash":"40c57e7bc1d995e3","problems":[{"kind":"example","note":"'Mengesahkan' suggests ratifying or formalizing; for approving a request/plan, use 'menyetujui' in both examples."}],"model":"claude-code"}
+{"key":"01a25a16-8815-7e4c-a649-be049221f422","sourceHash":"a794e924be026cfb","problems":[{"kind":"example","note":"In example 2, 'menyukai peraturan' means liking the rules, not approving them; use 'menyetujui' or 'mendukung peraturan baru.'"}],"model":"claude-code"}
+{"key":"01a25a16-8816-7c6c-9a05-dc5a07604532","sourceHash":"03376f2cfda1d547","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8818-7b42-8037-fad4b3c2928d","sourceHash":"6f56c938f1e41e77","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8819-7627-9dbc-cbbe71922702","sourceHash":"69242f3decc194ae","problems":[{"kind":"not_an_equivalent","note":"'Memilih melalui pemungutan suara' reads as an explanation; use the concise equivalent 'memilih' (or 'memilih dalam pemungutan suara' as a brief hint)."}],"model":"claude-code"}
+{"key":"01a25a16-881b-7f4f-a16b-cea8f79e4dd9","sourceHash":"4aeb5150f044c879","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881b-7f4f-a16b-ceab929032f0","sourceHash":"9917157a5e66310f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881c-7729-ae63-cf935d14e012","sourceHash":"55ef6ad0b879b37e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881d-7e84-9965-55290e848a91","sourceHash":"cacddabffdee5ffc","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881e-78f6-b8f4-c2d4aa6a6f62","sourceHash":"09dcb41f59c60d37","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881e-78f6-b8f4-c2d74ade2c76","sourceHash":"1e0eb8777ad6f6e7","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881f-7846-a06e-01a517bbe63e","sourceHash":"0b17d0bc617b4791","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8821-7936-a1e8-572cd64e9fd7","sourceHash":"c24422171f0df59f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8823-70c6-a3c3-1ee331c468a9","sourceHash":"6a82e58a25763c87","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8824-74bb-8158-54dc7f9e8fcd","sourceHash":"31cfc6fed35adc59","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8826-7d3d-95bc-585ff1ce1689","sourceHash":"b64bb875d2a959e8","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8827-7340-befb-356126371999","sourceHash":"7129355462ca604f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8828-7b85-b810-fc9b65da6152","sourceHash":"1b3914d007b5fddd","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8829-7096-a672-cc7b4c89fe12","sourceHash":"af6c3566dee565b8","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882b-7921-9b34-cfffd2077254","sourceHash":"d30f12a7bd4a0c91","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882c-764f-8ac0-9ab38a6073d3","sourceHash":"c510c71df6c19d70","problems":[{"kind":"wrong_sense","note":"For the 'to a severe degree' sense, 'dengan serius' means earnestly; remove it and keep 'parah.'"},{"kind":"example","note":"'Merusak ... dengan parah' is awkward; use 'Badai itu merusak parah beberapa rumah di dekat pantai.'"}],"model":"claude-code"}
+{"key":"01a25a16-882c-764f-8ac0-9ab689c1eefc","sourceHash":"dd18bb107ec67d1b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882d-7f86-9831-118de7279bb8","sourceHash":"7bf427c73e0f0d6e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882e-7669-9af6-b3521f7b0d91","sourceHash":"3d82c0618e3d0c7a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882e-7669-9af6-b355b7877476","sourceHash":"1988514192bb1122","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882f-73c9-98ad-014fe688c324","sourceHash":"3cc7bfd376a49f9a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8830-7d8b-b6b7-25401e2938b7","sourceHash":"0f58dd897826ce97","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8831-7aa1-addf-f575c8010673","sourceHash":"ddbf092bf8c22e6b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8831-7aa1-addf-f5780613f7b4","sourceHash":"0afd2bd95892a345","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8833-7f9b-aaba-6fb49e1461cc","sourceHash":"0425ee85469894c1","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8833-7f9b-aaba-6fb7b780aab9","sourceHash":"bcfd415f3950534d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8834-7fd1-a035-b1cbabf2b670","sourceHash":"19a0ee0d567fb515","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8836-719b-a847-6ea00aeffcbb","sourceHash":"9f765d73124b28d5","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8837-7f9a-80a5-7032e272edd8","sourceHash":"20005963dcedde12","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8838-7faf-b78a-28fbf2e6ea55","sourceHash":"6b40603c7bb514fd","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8839-7c3d-a469-4972d204ab18","sourceHash":"e2b31fbf7a985160","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883a-78b2-bcdd-40e239941815","sourceHash":"3a3a4c9e8313bc4d","problems":[{"kind":"wrong_sense","note":"'Berpengalaman' means experienced (a person), not practical in the sense of using experience and good sense; use 'praktis' or 'pragmatis.'"}],"model":"claude-code"}
+{"key":"01a25a16-883b-73ad-ad81-eedd273ec5ff","sourceHash":"6a532e2b71be1adb","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883b-73ad-ad81-eee0a584ee3c","sourceHash":"21faa57333f4ea71","problems":[{"kind":"not_an_equivalent","note":"'Makan ringan pada sore hari' reads as a definition; use the concise equivalent 'makan sore' (or 'makan malam ringan')."}],"model":"claude-code"}
+{"key":"01a25a16-883c-7efa-85f5-2a6b5b4622f6","sourceHash":"b0659d460dab4b67","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883d-70c8-ae2d-263c1d14424b","sourceHash":"75275a08a60f941b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883e-72a4-a37a-692d0ae5fe48","sourceHash":"e9435962b506ae4b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883f-7400-bd9c-c6cb4ec51791","sourceHash":"c5025dea3535db8d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883f-7400-bd9c-c6ced942af25","sourceHash":"e037169fae9ab8ad","problems":[],"model":"claude-code"}
+{"key":"01a25a35-3bf3-7b68-942c-5231fe4d8a6c","sourceHash":"2c669aa51da6d460","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8840-7504-a2c9-95059b1b244f","sourceHash":"1ebcb29821273229","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8841-7d75-b941-fcf898e23dc7","sourceHash":"7a186142880e2b40","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8842-708c-9100-d0b631daf99b","sourceHash":"5eff30aecdad6854","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8843-7d0c-a64f-21326d3c1775","sourceHash":"5f45ffc92da00bdf","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8843-7d0c-a64f-21354931b30b","sourceHash":"962f8e7647cdb0ac","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8845-74bb-a6dd-8cf6fb2bde50","sourceHash":"daff8cc3ee1b1a8e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8846-7e41-8ee1-8345985e9f0f","sourceHash":"eff4fe61ccaf6e1c","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8846-7e41-8ee1-83487b16d15d","sourceHash":"621ec52403c8210b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8847-7330-947b-3c160b3d3b6f","sourceHash":"b38c9b67cc54a984","problems":[{"kind":"example","note":"'Tidak berharap' suggests having no hope; for 'no expectation of seeing him,' use 'Dia sama sekali tidak menyangka akan bertemu dengannya hari itu.'"}],"model":"claude-code"}
+{"key":"01a25a16-8848-79ee-be62-d7593365d41e","sourceHash":"0fa7cd5025411e31","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8849-7774-a964-c963ca65acc2","sourceHash":"118a33b69a4910fc","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884a-73aa-b052-fdd246776dd3","sourceHash":"5b43624509aa2fb2","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884a-73aa-b052-fdd565f6a0f9","sourceHash":"c0c239bcb0937f97","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884c-77e6-8ff5-051303b8ddde","sourceHash":"b763c3d3d6dcaa51","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884d-7b62-a865-92d3d66a1eaf","sourceHash":"5c5d4ee334e18b81","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884e-7996-afc6-036041dea6e3","sourceHash":"f23f84707181aece","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884e-7996-afc6-0363e9db05dc","sourceHash":"bfc6741046374b84","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884f-71eb-9b91-85c0cf483dff","sourceHash":"09aadfa44f06426b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884f-71eb-9b91-85c3e1eb1e37","sourceHash":"9f825751d8eebfab","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8850-7cae-a792-1d18b8500d42","sourceHash":"e6ab80d0aa40974e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8852-7a34-976d-58872759be82","sourceHash":"4e6d962dbdff109f","problems":[{"kind":"wrong_sense","note":"'Memasukkan data' suggests entering data manually, not transferring it from another program/file; use 'mengimpor data.'"},{"kind":"example","note":"In both examples, use 'mengimpor' rather than 'memasukkan' to preserve the file-transfer sense: e.g. 'Klik tombol ini untuk mengimpor foto Anda ke folder.'"}],"model":"claude-code"}
+{"key":"01a25a16-8854-75dc-8ba8-81d6f3e1ed14","sourceHash":"44b452ea97ab5135","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8855-75f2-b323-046c2b0735fa","sourceHash":"2d457525184145ed","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8855-75f2-b323-046fdb53e5b0","sourceHash":"2513ebfa3d922de4","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8856-74e3-9b52-c4329b33603e","sourceHash":"9cfb60fcff82e33c","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8857-79ea-a54d-c0e8be735856","sourceHash":"4def84dfd94e7728","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8857-79ea-a54d-c0ebf819d54d","sourceHash":"45ddc2352a8ac1ce","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8858-7f7d-8a28-aa489f5dee50","sourceHash":"0701ec7a15b3f17b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8858-7f7d-8a28-aa4b3f88200c","sourceHash":"31910f453f576e2b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8859-73cf-9bcf-121a31295659","sourceHash":"28ba98f9101a8bca","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885a-76a9-94d6-44a3be95053e","sourceHash":"2f13d07a20064cb3","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885b-74fb-bfd4-7c75bc57f4b1","sourceHash":"cb25d2a59a19d612","problems":[{"kind":"example","note":"'Melemparkan tali pancingnya' is awkward; in this context say 'Nelayan itu melemparkan kailnya ke perairan dalam.'"}],"model":"claude-code"}
+{"key":"01a25a16-885b-74fb-bfd4-7c78802fcbb0","sourceHash":"e7f2208e2c1ab62f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885c-700c-a876-8e6f76b2880e","sourceHash":"8449684553c17e01","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885d-7ac0-a451-83edfb9a2da8","sourceHash":"7fd188231ca126c0","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885d-7ac0-a451-83f0672b7d15","sourceHash":"a8902c197c9de390","problems":[{"kind":"example","note":"'Perkiraan yang berhati-hati' is unnatural; use 'perkiraan yang cermat dan tidak berlebihan' or 'perkiraan konservatif.'"}],"model":"claude-code"}
+{"key":"01a25a16-885e-75a9-b6de-0c302a9d977f","sourceHash":"f566c8ecc52b1c89","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8860-78af-a5dc-e280478c2200","sourceHash":"aabd97692dc08ed0","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8861-7e88-9d62-5e327e21a1af","sourceHash":"a43160e3190cd1ea","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8861-7e88-9d62-5e35143a27dd","sourceHash":"d74cf52ceea0f503","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8862-7e9e-bb31-b60a9098443d","sourceHash":"04b4ba650fa70730","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8862-7e9e-bb31-b60da6b24885","sourceHash":"39062a03dd8ae0b6","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8862-7e9e-bb31-b61052e94600","sourceHash":"36db97c8a0dd180d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8863-7d64-b2cb-8cf4cae9c631","sourceHash":"143c1859f8f0b809","problems":[{"kind":"example","note":"'Penghargaan tinggi' is unnatural Indonesian; use 'penghargaan bergengsi' or 'penghargaan besar.'"}],"model":"claude-code"}
+{"key":"01a25a16-8865-7aeb-aaa4-c87c633f9747","sourceHash":"2289baa82f38337c","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8866-7d35-9591-51bded7e0c8f","sourceHash":"89acbd46e8145b80","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8867-73c6-b8d5-6aa5d284388e","sourceHash":"b2bbe667e33eff0b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8868-7b64-90b1-3b6fc31e4e0e","sourceHash":"f459a692c652e411","problems":[{"kind":"example","note":"'Menghasilkan kesudahan' is awkward; use 'Pertemuan itu berakhir dengan hasil yang baik bagi kedua pihak.'"}],"model":"claude-code"}
+{"key":"01a25a16-8869-7c53-8582-bbe57f075feb","sourceHash":"5e476a91f2216ee8","problems":[],"model":"claude-code"}
+{"key":"01a25a16-886a-74c7-aca4-ad282924be55","sourceHash":"48b0433aee21f345","problems":[],"model":"claude-code"}
+{"key":"01a25a16-886b-77fc-894d-01f465ad6086","sourceHash":"b97e20566e4da12e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-886c-7cbd-b0b6-8054a0975768","sourceHash":"84ed5ab40f573487","problems":[],"model":"claude-code"}
+{"key":"01a25a16-886e-7f30-9c1b-bb671dadd8c3","sourceHash":"d280b26e28af727e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8871-7457-8996-fc9723151c69","sourceHash":"65cc5dc160508836","problems":[{"kind":"not_an_equivalent","note":"'Berkaitan dengan musik' is explanatory rather than a concise equivalent; use 'musikal (berkaitan dengan musik).'"}],"model":"claude-code"}
+{"key":"01a25a35-3bfd-76b6-98ab-91a86e57b4bb","sourceHash":"4e13e6120bf28453","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8872-7d2a-a96c-97afcbc6d87c","sourceHash":"2a5169d2a53fe570","problems":[{"kind":"unnatural","note":"'Berbakat musik' is unnatural; use 'berbakat dalam musik' or 'berbakat di bidang musik' in the meaning and both examples."}],"model":"claude-code"}
+{"key":"01a25a16-8872-7d2a-a96c-97b2a85ebf91","sourceHash":"7115fdba2fb97970","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8872-7d2a-a96c-97b54c5ea085","sourceHash":"ed66bf552d960bfa","problems":[{"kind":"definition","note":"'Guncangan' suggests a physical jolt; for emotional shock, use 'syok': 'setelah sakit atau mengalami syok.'"}],"model":"claude-code"}
+{"key":"01a25a16-8874-76bd-b614-9309fa4195ab","sourceHash":"039ca49d4ca8e67a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8875-7d91-8162-16eb4324a997","sourceHash":"592f3b4394ee583f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8876-7095-b277-f29d06c1ea62","sourceHash":"e037ade28ceefe5e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8877-7669-a0e2-b0576c13ede3","sourceHash":"40694888dbbd3514","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8879-766c-bfe1-c4c8804ed3e8","sourceHash":"35ec1dc36b9524e9","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8879-766c-bfe1-c4cbb37a15ca","sourceHash":"5c0d54bf8950d833","problems":[{"kind":"example","note":"'Melebih-lebihkan kebenaran' is awkward; use 'Itu berarti memelintir fakta tentang apa yang sebenarnya terjadi.'"}],"model":"claude-code"}
+{"key":"01a25a16-887b-7c8b-a739-23668a58272d","sourceHash":"bebf859ade0f340b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-887d-7250-8ec5-66b2b1a19b2e","sourceHash":"ce685431d089274a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-887e-7d32-aeb5-e4f822f4702e","sourceHash":"381525ff1364a457","problems":[],"model":"claude-code"}
+{"key":"01a25a16-887f-72ed-b1d3-2823c6e7b9f3","sourceHash":"88aa24b5b42d6ef4","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8880-789e-a9fd-457fb1833a37","sourceHash":"90fef54ec68b6328","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b74d-796b-96a3-15235bcc1577","sourceHash":"d9fc0fdd9d9a911b","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b74f-70e7-862e-2807cbd086b4","sourceHash":"aaf2e48e5d6b5cfb","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b750-743b-b093-da9a0e7169c1","sourceHash":"8938fccb55c03a70","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b753-7b93-9977-13f5707b4d0a","sourceHash":"ebd42ac9d6c0e4c5","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b754-71e9-9fd4-4f26987f1534","sourceHash":"e0ddac1dc7a8d899","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b755-73f6-88ff-7a20d82c3ca3","sourceHash":"5ae3aab1b8a7f3c0","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b757-79aa-870c-ada5ca1f8ece","sourceHash":"54a9a1f7a5b8d5e6","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b758-726d-a26b-85833eb6466a","sourceHash":"1e98660b8651a7f1","problems":[{"kind":"example","note":"'Rasa sup itu sangat buruk' is unnatural; say 'Sup itu rasanya sangat tidak enak.'"}],"model":"claude-code"}
+{"key":"01a25a17-b759-795e-8afd-85da821d3d59","sourceHash":"0bd0b77c4f4f799f","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b75a-7ceb-8503-bde4753757e9","sourceHash":"22c091db9ae7fb31","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b75d-7dc9-8d76-86b0aa3e7ffb","sourceHash":"3e3e3562eb37e74a","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b75e-7f23-ae3a-92608838b318","sourceHash":"7f9e2db705a74a68","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b75f-72a2-8363-d4caaf46f5cd","sourceHash":"ea19f83053552093","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b760-7ed4-8328-e8ada1a71001","sourceHash":"61034c0bcffd2f6e","problems":[],"model":"claude-code"}
+{"key":"01a25a18-1947-7f76-b48c-ca3e80349942","sourceHash":"a8a6d4a27a2369f5","problems":[],"model":"claude-code"}
+{"key":"01a25a18-194a-7898-99a8-e779cb96f02d","sourceHash":"7478c1f748aa0524","problems":[],"model":"claude-code"}
+{"key":"01a25a18-194b-70ac-be7a-95b57ca83c1d","sourceHash":"dd629cdf40cb31eb","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f6-7a7e-bd39-174a302a81d6","sourceHash":"d527a0d2b4d24c1c","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f6-7a7e-bd39-174d8410abda","sourceHash":"e726dc30f74152d4","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f8-76a1-b8fe-9c05278446be","sourceHash":"0c9a00f03de5b35a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87fe-7122-b6f2-5a011a60be94","sourceHash":"165bc01171a21e94","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8804-7c4d-b40c-456d02240986","sourceHash":"dd52acdc00b8a396","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880c-7545-9a5a-eba8d6b75e47","sourceHash":"3f84a7c10d319fd7","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8814-7dd0-b9f5-db772ecc28de","sourceHash":"9c364d5d68578990","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8815-7e4c-a649-be049221f422","sourceHash":"1cba52200c466545","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8819-7627-9dbc-cbbe71922702","sourceHash":"d92d6f7b9ecd79f9","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882c-764f-8ac0-9ab38a6073d3","sourceHash":"efce0456e1456995","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883a-78b2-bcdd-40e239941815","sourceHash":"e23a896731d29e37","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883b-73ad-ad81-eee0a584ee3c","sourceHash":"64b6bf1800e8d30f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8847-7330-947b-3c160b3d3b6f","sourceHash":"225c11bfca30d8ff","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8852-7a34-976d-58872759be82","sourceHash":"e9166eaadd4848ff","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885b-74fb-bfd4-7c75bc57f4b1","sourceHash":"68aa8e6b4a564c7f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885d-7ac0-a451-83f0672b7d15","sourceHash":"43b2f0a1347dd0b4","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8863-7d64-b2cb-8cf4cae9c631","sourceHash":"853f110029175aa1","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8868-7b64-90b1-3b6fc31e4e0e","sourceHash":"b6748da5556650d2","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8871-7457-8996-fc9723151c69","sourceHash":"65243b8aae09267e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8872-7d2a-a96c-97afcbc6d87c","sourceHash":"0ebd3f982821bd0d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8872-7d2a-a96c-97b54c5ea085","sourceHash":"8c5650c7e3e74075","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8879-766c-bfe1-c4cbb37a15ca","sourceHash":"1407312bfe891b6d","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b758-726d-a26b-85833eb6466a","sourceHash":"263325f77428339a","problems":[],"model":"claude-code"}

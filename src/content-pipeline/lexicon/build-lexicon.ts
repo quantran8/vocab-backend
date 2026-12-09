@@ -24,6 +24,9 @@ export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
   'email|noun': { 'IY0 M EY1 L': 'IY1 M EY0 L' },
   'email|verb': { 'IY0 M EY1 L': 'IY1 M EY0 L' },
 };
+const CMUDICT_EXTRA_IPA: Record<string, string[]> = {
+  'row|noun': ['/ɹaʊ/'],
+};
 const fixedCmudict = (key: string, arpabets: string[]) => arpabets.map((a) => CMUDICT_FIXES[key]?.[a] ?? a);
 // Determiner-only, but its main use ("I have no time") is A1 and has no other entry to live in.
 const TAUGHT_DETERMINERS = ['no'];
@@ -100,7 +103,7 @@ export function buildLexicon(): Lexicon {
       bslRank: bslRanks.get(row.lemma) ?? null,
       forms: posForms(row.lemma, row.pos!, ngslForms.get(row.lemma) ?? (row.pos === PART_OF_SPEECH.VERB ? prefixedFamily(row.lemma, ngslForms) : undefined)),
       senses: wordSenses,
-      ipaUs: cmudictIpa(fixedCmudict(key, cmu.get(row.lemma) ?? [])),
+      ipaUs: [...cmudictIpa(fixedCmudict(key, cmu.get(row.lemma) ?? [])), ...(CMUDICT_EXTRA_IPA[key] ?? [])],
       ipaUk: britfone.get(row.lemma) ?? [],
       confusables: { homophones: [], spelling: [] },
     };

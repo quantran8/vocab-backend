@@ -3110,3 +3110,140 @@
 {"key":"friendly|adjective","sourceHash":"b553fe7930c9d739","model":"claude-code","problems":[]}
 {"key":"plenty|noun","sourceHash":"90fee5feb081130c","model":"claude-code","problems":[]}
 {"key":"plenty|pronoun","sourceHash":"03abbe8ceb7f5609","model":"claude-code","problems":[]}
+{"key":"combination|noun","sourceHash":"96bdc9ab9c70f61f","model":"claude-code","problems":[]}
+{"key":"abuse|noun","sourceHash":"2560b98f4484c80f","model":"claude-code","problems":[]}
+{"key":"ice|noun","sourceHash":"e80f97857d1c9964","model":"claude-code","problems":[]}
+{"key":"principal|adjective","sourceHash":"183850ddb677c8f7","model":"claude-code","problems":[]}
+{"key":"principal|noun","sourceHash":"7528864757ea452f","model":"claude-code","problems":[]}
+{"key":"master|noun","sourceHash":"d2408790e1844d70","model":"claude-code","problems":[]}
+{"key":"definitely|adverb","sourceHash":"fbf4066ac3550940","model":"claude-code","problems":[]}
+{"key":"session|noun","sourceHash":"e0e370bb53521029","model":"claude-code","problems":[]}
+{"key":"grade|noun","sourceHash":"80080883d96960cf","model":"claude-code","problems":[]}
+{"key":"grade|verb","sourceHash":"63254223afc8f06d","model":"claude-code","problems":[]}
+{"key":"nevertheless|adverb","sourceHash":"c260a49e903ba54b","model":"claude-code","problems":[]}
+{"key":"predict|verb","sourceHash":"a659c1dd32e1d1b0","model":"claude-code","problems":[{"key":"predict|verb","gloss":"say what may happen","kind":"example_mismatch","note":"“Dark clouds predict rain” is unnatural; use a forecast or say the clouds suggest rain."}]}
+{"key":"previously|adverb","sourceHash":"8f485e4127b2b375","model":"claude-code","problems":[]}
+{"key":"protection|noun","sourceHash":"32af3819f58be4a4","model":"claude-code","problems":[]}
+{"key":"largely|adverb","sourceHash":"958eff63e4e46306","model":"claude-code","problems":[]}
+{"key":"wed|verb","sourceHash":"8ceb19ef366741b0","model":"claude-code","problems":[]}
+{"key":"rent|noun","sourceHash":"a9fa609cad039744","model":"claude-code","problems":[]}
+{"key":"rent|verb","sourceHash":"3038321d242029e8","model":"claude-code","problems":[{"key":"rent|verb","gloss":null,"kind":"missing_core","note":"Add the landlord sense: let or lease property to someone for payment; the current meaning only covers paying to use it."}]}
+{"key":"shot|noun","sourceHash":"2ae144e2e1e13734","model":"claude-code","problems":[{"key":"shot|noun","gloss":null,"kind":"missing_core","note":"Add the common sense of a shot as an injection or dose of medicine/vaccine."}]}
+{"key":"appearance|noun","sourceHash":"e5d4850622458096","model":"claude-code","problems":[]}
+{"key":"reasonable|adjective","sourceHash":"f35d9766e8154a32","model":"claude-code","problems":[]}
+{"key":"guarantee|noun","sourceHash":"1b23e735d6f48fed","model":"claude-code","problems":[]}
+{"key":"guarantee|verb","sourceHash":"8b8f4936576db13e","model":"claude-code","problems":[]}
+{"key":"till|conjunction","sourceHash":"6e48ee547132a23b","model":"claude-code","problems":[]}
+{"key":"till|preposition","sourceHash":"165306f33529fe99","model":"claude-code","problems":[{"key":"till|preposition","gloss":"up to a time","kind":"duplicate","note":"This has the same “until” meaning as till|conjunction (“up to the time”); combine the duplicate senses."}]}
+{"key":"theme|noun","sourceHash":"30c93ec94a0b5d37","model":"claude-code","problems":[{"key":"theme|noun","gloss":"repeated central idea","kind":"duplicate","note":"This overlaps with “main subject”; both examples use theme to mean a subject or idea, so combine the senses."}]}
+{"key":"judgment|noun","sourceHash":"ee4ccdbc0b12bf8f","model":"claude-code","problems":[]}
+{"key":"odd|adjective","sourceHash":"d363bda5ee01a409","model":"claude-code","problems":[]}
+{"key":"approve|verb","sourceHash":"5b6c0cc3abd382fa","model":"claude-code","problems":[]}
+{"key":"loan|noun","sourceHash":"12d9f20850590e53","model":"claude-code","problems":[]}
+{"key":"definition|noun","sourceHash":"71f5c81317e8a153","model":"claude-code","problems":[]}
+{"key":"elect|verb","sourceHash":"a70bc80236e87b79","model":"claude-code","problems":[]}
+{"key":"atmosphere|noun","sourceHash":"406639f915c48881","model":"claude-code","problems":[]}
+{"key":"farmer|noun","sourceHash":"090434664a7a5121","model":"claude-code","problems":[]}
+{"key":"comparison|noun","sourceHash":"68cdd50a518b673d","model":"claude-code","problems":[]}
+{"key":"characteristic|adjective","sourceHash":"7fad807fd0343d5a","model":"claude-code","problems":[]}
+{"key":"characteristic|noun","sourceHash":"8c837fada2587f27","model":"claude-code","problems":[]}
+{"key":"license|verb","sourceHash":"a80ca2068026f68f","model":"claude-code","problems":[]}
+{"key":"rely|verb","sourceHash":"a323cb3aa0ed1403","model":"claude-code","problems":[]}
+{"key":"narrow|adjective","sourceHash":"0904beaa5cb71c72","model":"claude-code","problems":[]}
+{"key":"succeed|verb","sourceHash":"964dc2c22a82bffe","model":"claude-code","problems":[]}
+{"key":"identity|noun","sourceHash":"cc05ff206c091713","model":"claude-code","problems":[]}
+{"key":"desk|noun","sourceHash":"efcc99283103a398","model":"claude-code","problems":[]}
+{"key":"permit|verb","sourceHash":"2d0d623c41083425","model":"claude-code","problems":[]}
+{"key":"seriously|adverb","sourceHash":"43a3fc8ee2d3e7a3","model":"claude-code","problems":[]}
+{"key":"wild|adjective","sourceHash":"f839744e06e03574","model":"claude-code","problems":[]}
+{"key":"empty|adjective","sourceHash":"bf17ba4a0098a587","model":"claude-code","problems":[]}
+{"key":"commission|noun","sourceHash":"d0ef85976b6d8f7d","model":"claude-code","problems":[]}
+{"key":"unique|adjective","sourceHash":"068e0b27a20f97a3","model":"claude-code","problems":[{"key":"unique|adjective","gloss":"special to a place","kind":"wrong_definition","note":"For “unique to a place,” define it as existing or found only there; merely belonging or being connected to a place is not enough."}]}
+{"key":"association|noun","sourceHash":"3dabd4afe89d18df","model":"claude-code","problems":[]}
+{"key":"instrument|noun","sourceHash":"c32154245863b947","model":"claude-code","problems":[]}
+{"key":"investor|noun","sourceHash":"47e6c37744ba1ddd","model":"claude-code","problems":[]}
+{"key":"practical|adjective","sourceHash":"cd5f8bf9b5a5ed73","model":"claude-code","problems":[]}
+{"key":"tea|noun","sourceHash":"b16d5062d249ffb7","model":"claude-code","problems":[{"key":"tea|noun","gloss":"light evening meal","kind":"example_mismatch","note":"“Eat tea” is unnatural here; change the example to “My grandparents often have tea before the sun sets.”"}]}
+{"key":"lovely|adjective","sourceHash":"2b1aa55c9a4c5ece","model":"claude-code","problems":[]}
+{"key":"soft|adjective","sourceHash":"565b62e28adf05e6","model":"claude-code","problems":[]}
+{"key":"row|noun","sourceHash":"704675ffe523976d","model":"claude-code","problems":[{"key":"row|noun","gloss":null,"kind":"missing_core","note":"Add the British-English noun sense “a noisy argument” (e.g. have a row); it is distinct from a line and common in learner dictionaries."}]}
+{"key":"row|verb","sourceHash":"d5c24725b064d754","model":"claude-code","problems":[]}
+{"key":"youth|noun","sourceHash":"3e978e73c8235e33","model":"claude-code","problems":[]}
+{"key":"lock|noun","sourceHash":"15eceeafa5063ae8","model":"claude-code","problems":[{"key":"lock|noun","gloss":"door fastening","kind":"wrong_definition","note":"The definition is too narrow for the bicycle-lock example; define a lock as a device that secures a door or other thing, not only a door fastening."}]}
+{"key":"lock|verb","sourceHash":"35029715dca304de","model":"claude-code","problems":[{"key":"lock|verb","gloss":"keep fixed in place","kind":"example_mismatch","note":"“Lock people into making the same choice” teaches the idiomatic lock into phrase; use a literal example or move that sense to a separate phrase entry."}]}
+{"key":"fuel|noun","sourceHash":"197f4b3cb5644dd0","model":"claude-code","problems":[]}
+{"key":"expectation|noun","sourceHash":"7317e78299573658","model":"claude-code","problems":[]}
+{"key":"employment|noun","sourceHash":"82ec37b64f0861ab","model":"claude-code","problems":[{"key":"employment|noun","gloss":"act of hiring","kind":"example_mismatch","note":"“Her employment began…” describes being employed, not the act of hiring; replace it with an example about hiring someone."}]}
+{"key":"celebrate|verb","sourceHash":"2b17cbebee1a2d66","model":"claude-code","problems":[]}
+{"key":"sexual|adjective","sourceHash":"d10567988886e2ad","model":"claude-code","problems":[]}
+{"key":"shoulder|noun","sourceHash":"e000c09510711f8a","model":"claude-code","problems":[]}
+{"key":"breath|noun","sourceHash":"dfbc5de73789515d","model":"claude-code","problems":[{"key":"breath|noun","gloss":"short rest","kind":"example_mismatch","note":"“Had no breath between the shifts” is unnatural; use “had no break between the two busy shifts.”"}]}
+{"key":"increasingly|adverb","sourceHash":"640d025735f00f7d","model":"claude-code","problems":[]}
+{"key":"import|verb","sourceHash":"d79976ebc711ea7a","model":"claude-code","problems":[]}
+{"key":"bottle|noun","sourceHash":"afb8432852850150","model":"claude-code","problems":[]}
+{"key":"bottle|verb","sourceHash":"e1dcc1ae772f5224","model":"claude-code","problems":[]}
+{"key":"ourselves|pronoun","sourceHash":"b579570404f325d2","model":"claude-code","problems":[]}
+{"key":"sheet|noun","sourceHash":"af7613e51e6dd29b","model":"claude-code","problems":[]}
+{"key":"engine|noun","sourceHash":"a51581ba4fa0d0cd","model":"claude-code","problems":[]}
+{"key":"cast|noun","sourceHash":"52ba290cfc66044b","model":"claude-code","problems":[]}
+{"key":"cast|verb","sourceHash":"ec56aa49e54f4a0c","model":"claude-code","problems":[]}
+{"key":"notion|noun","sourceHash":"54ccfdbb81d90e88","model":"claude-code","problems":[]}
+{"key":"conservative|adjective","sourceHash":"8d1d9f3977140619","model":"claude-code","problems":[]}
+{"key":"journey|noun","sourceHash":"9be551ed3d8ed4fd","model":"claude-code","problems":[]}
+{"key":"opposition|noun","sourceHash":"cb10595a89f651e5","model":"claude-code","problems":[]}
+{"key":"relief|noun","sourceHash":"c3ff7c8052da7516","model":"claude-code","problems":[]}
+{"key":"debt|noun","sourceHash":"04a4affe8d390152","model":"claude-code","problems":[]}
+{"key":"honor|noun","sourceHash":"ebf784cf3da22503","model":"claude-code","problems":[]}
+{"key":"honor|verb","sourceHash":"cf2b84c2c5218771","model":"claude-code","problems":[]}
+{"key":"outcome|noun","sourceHash":"08c54a63cea29fd4","model":"claude-code","problems":[]}
+{"key":"blame|noun","sourceHash":"feddf23d48009f31","model":"claude-code","problems":[{"key":"blame|noun","gloss":"responsibility for a fault","kind":"wrong_definition","note":"Define blame as responsibility for something bad or the act of accusing someone; “a feeling” is misleading."},{"key":"blame|noun","gloss":"responsibility for a fault","kind":"example_mismatch","note":"“There is no blame on you” is unnatural; use “You are not to blame for this mistake.”"}]}
+{"key":"blame|verb","sourceHash":"b63c6e5157b0327d","model":"claude-code","problems":[]}
+{"key":"explanation|noun","sourceHash":"44f05e3d80e8b9fd","model":"claude-code","problems":[]}
+{"key":"arise|verb","sourceHash":"bbdca45e1d168986","model":"claude-code","problems":[]}
+{"key":"musical|adjective","sourceHash":"eec592ba9afb61f6","model":"claude-code","problems":[{"key":"musical|adjective","gloss":"pleasant to hear","kind":"merged","note":"The definition combines a pleasing sound with having natural musical ability; separate those meanings and keep the sound sense here."}]}
+{"key":"musical|noun","sourceHash":"4a81bdc8273dd3cb","model":"claude-code","problems":[]}
+{"key":"recover|verb","sourceHash":"cb01ebc0fb81bf61","model":"claude-code","problems":[]}
+{"key":"dad|noun","sourceHash":"625c33a95ba60ee7","model":"claude-code","problems":[]}
+{"key":"stretch|verb","sourceHash":"73dd18344a2e837e","model":"claude-code","problems":[]}
+{"key":"declare|verb","sourceHash":"ddc1415b1a797e90","model":"claude-code","problems":[{"key":"declare|verb","gloss":"state a firm opinion","kind":"duplicate","note":"These examples also mean to state or announce something; combine this with “say officially” rather than treating it as a separate core sense."}]}
+{"key":"retire|verb","sourceHash":"cffbdc36feadfaf7","model":"claude-code","problems":[]}
+{"key":"tiny|adjective","sourceHash":"d168e42f6d3ddf41","model":"claude-code","problems":[]}
+{"key":"careful|adjective","sourceHash":"8a798be42e941d81","model":"claude-code","problems":[]}
+{"key":"suitable|adjective","sourceHash":"d8ab2f7acc0ca5bd","model":"claude-code","problems":[]}
+{"key":"native|adjective","sourceHash":"b68d5fa59d6d4007","model":"claude-code","problems":[]}
+{"key":"fruit|noun","sourceHash":"14bb12985a5468cb","model":"claude-code","problems":[]}
+{"key":"analyze|verb","sourceHash":"9ab57ffa55389f3c","model":"claude-code","problems":[]}
+{"key":"witness|noun","sourceHash":"fbf1df97e8eb36ac","model":"claude-code","problems":[]}
+{"key":"witness|verb","sourceHash":"a41b76eacb2ae3ea","model":"claude-code","problems":[]}
+{"key":"mail|noun","sourceHash":"d94f8af36096f417","model":"claude-code","problems":[]}
+{"key":"mail|verb","sourceHash":"92cf3cc0f0837aaa","model":"claude-code","problems":[]}
+{"key":"terrible|adjective","sourceHash":"d90eb1bba9f3134e","model":"claude-code","problems":[]}
+{"key":"researcher|noun","sourceHash":"1ed77123d5ba1976","model":"claude-code","problems":[]}
+{"key":"ordinary|adjective","sourceHash":"64d50813265dcdfb","model":"claude-code","problems":[]}
+{"key":"selection|noun","sourceHash":"79636c7723588ce4","model":"claude-code","problems":[]}
+{"key":"anywhere|adverb","sourceHash":"f489783863fe42f1","model":"claude-code","problems":[{"key":"anywhere|adverb","gloss":"in any place","kind":"example_mismatch","note":"“I looked anywhere I could for my keys” is unnatural; use “I looked everywhere I could.”"}]}
+{"key":"mental|adjective","sourceHash":"04e5e336cdebc56d","model":"claude-code","problems":[]}
+{"key":"participant|noun","sourceHash":"576be700840848de","model":"claude-code","problems":[]}
+{"key":"vision|noun","sourceHash":"78d4657f74f05de0","model":"claude-code","problems":[]}
+{"key":"predict|verb","sourceHash":"3799e2cdf6636aa1","model":"claude-code","problems":[]}
+{"key":"rent|noun","sourceHash":"a9fa609cad039744","model":"claude-code","problems":[]}
+{"key":"rent|verb","sourceHash":"49b2f329aef64a30","model":"claude-code","problems":[]}
+{"key":"shot|noun","sourceHash":"8623d11ead9688b5","model":"claude-code","problems":[]}
+{"key":"till|conjunction","sourceHash":"6e48ee547132a23b","model":"claude-code","problems":[]}
+{"key":"till|preposition","sourceHash":"1c66c704026924a2","model":"claude-code","problems":[]}
+{"key":"theme|noun","sourceHash":"f71a0387eadfc5cf","model":"claude-code","problems":[]}
+{"key":"unique|adjective","sourceHash":"41ef83dec2c09e44","model":"claude-code","problems":[]}
+{"key":"tea|noun","sourceHash":"6b984765ba6570b2","model":"claude-code","problems":[]}
+{"key":"row|noun","sourceHash":"6924e436adfd477e","model":"claude-code","problems":[]}
+{"key":"row|verb","sourceHash":"d5c24725b064d754","model":"claude-code","problems":[]}
+{"key":"lock|noun","sourceHash":"f5326e2c3d51fb15","model":"claude-code","problems":[]}
+{"key":"lock|verb","sourceHash":"19eec2819fffa9f5","model":"claude-code","problems":[]}
+{"key":"employment|noun","sourceHash":"5da9eceeae244d97","model":"claude-code","problems":[]}
+{"key":"breath|noun","sourceHash":"bf807e91acaa2301","model":"claude-code","problems":[]}
+{"key":"blame|noun","sourceHash":"21d5ba8845b6fd25","model":"claude-code","problems":[]}
+{"key":"blame|verb","sourceHash":"b63c6e5157b0327d","model":"claude-code","problems":[]}
+{"key":"musical|adjective","sourceHash":"069370aa2d2df2f1","model":"claude-code","problems":[]}
+{"key":"musical|noun","sourceHash":"4a81bdc8273dd3cb","model":"claude-code","problems":[]}
+{"key":"declare|verb","sourceHash":"a34929a62e3091b8","model":"claude-code","problems":[]}
+{"key":"anywhere|adverb","sourceHash":"4fb5d6cc381908bf","model":"claude-code","problems":[]}
+{"key":"license|verb","sourceHash":"d3ca9f32f885b411","model":"claude-code","problems":[]}

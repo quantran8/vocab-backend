@@ -6006,3 +6006,194 @@
 {"key":"01a259e4-9e72-7913-abd6-f7ae3346f5cc","sourceHash":"16a118f6a8ec4ea5","problems":[],"model":"claude-code"}
 {"key":"01a259e4-9efe-73a5-bd9f-2b199d685499","sourceHash":"9d0700308322733c","problems":[],"model":"claude-code"}
 {"key":"01a259e4-9eff-797d-80fe-63d29e0c58f4","sourceHash":"802a5d9144e15023","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87ef-7730-bd9d-9a35214e219e","sourceHash":"27ff3e6ffa163224","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f1-7719-8b91-98993b35f868","sourceHash":"e9945129e389ae71","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f2-7436-9439-a0a6feeffc90","sourceHash":"957191dfd6b21395","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f2-7436-9439-a0a9afd4fbb6","sourceHash":"4ec61d1da4af406d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f3-75e0-888d-70b91af9ee27","sourceHash":"a69bfd3702c7a437","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f4-7166-8a33-5804793210d5","sourceHash":"ebb49ec70cb4dcf8","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f5-7187-88ea-0326ccb59e39","sourceHash":"74e0a2f5135d3184","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f5-7187-88ea-0329de4a5479","sourceHash":"71de968ffeacc0d3","problems":[{"kind":"example","note":"«Maestro cocinero» suena redundante y poco natural; mejor: «El joven cocinero aprendió de un chef con mucha experiencia»."}],"model":"claude-code"}
+{"key":"01a25a16-87f6-7a7e-bd39-174a302a81d6","sourceHash":"ce015150a541fb4f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f6-7a7e-bd39-174d8410abda","sourceHash":"54632df74a9bf3f5","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f7-70f0-a193-b6c3a949b6c7","sourceHash":"8d656fb28b3a3564","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f8-76a1-b8fe-9c02820fb3a9","sourceHash":"51c5f15ca3baad39","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f8-76a1-b8fe-9c05278446be","sourceHash":"d68819007bc37020","problems":[{"kind":"example","note":"«Todo el grado» no es natural para referirse al grupo de alumnos; mejor: «Hoy todo el grupo fue al museo»."}],"model":"claude-code"}
+{"key":"01a25a16-87f9-711a-bfc3-c988d7baac27","sourceHash":"f96fd9fe0c61e23e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87fa-7182-8f39-ddabc5edb2ba","sourceHash":"7d66dcd83a17c8d1","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87fc-7a3d-8ec6-ae6a528a5c31","sourceHash":"8817feecc896b6e1","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87fd-74c7-939d-3d2fbd22e3cb","sourceHash":"07b1b06ec7415c24","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87fe-7122-b6f2-5a011a60be94","sourceHash":"7cd547cebdefb5a3","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87ff-7909-b1be-cff2281c8d0b","sourceHash":"64ee32aa038eed6d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8800-77c7-860f-3100121c612f","sourceHash":"1044b069f105d0e4","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8801-76ac-b466-0639d64d774f","sourceHash":"b87e56bbcdde4c4e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8801-76ac-b466-063c3d764e63","sourceHash":"177c47ed52c80fe0","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8803-7c32-a94a-7a2fbef77886","sourceHash":"c2df94640169bcc2","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8804-7c4d-b40c-456d02240986","sourceHash":"b6a16793cda90f3b","problems":[],"model":"claude-code"}
+{"key":"01a25a35-3beb-7092-8e75-b962ab5f4920","sourceHash":"0074ce39c93091d9","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8805-7ce3-9052-fd8e81ccd9f3","sourceHash":"a05f45a2cb74f9eb","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8806-70dd-842c-8859fd1d2158","sourceHash":"001f74bd29c08f45","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8806-70dd-842c-885ce7d77ae7","sourceHash":"e55fcb7418605f9a","problems":[],"model":"claude-code"}
+{"key":"01a25a35-3bee-7f28-9685-845c34c0754e","sourceHash":"a38353b303eda932","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8806-70dd-842c-885f4db5cd3f","sourceHash":"8b67b177b04f3222","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8807-7d79-8575-9f0490a7bb93","sourceHash":"2162dc92494faa80","problems":[{"kind":"example","note":"«La aparición repentina de él» suena forzado; mejor: «Su aparición repentina en la puerta sorprendió a todos»."}],"model":"claude-code"}
+{"key":"01a25a16-880a-7cfc-a77b-dfa83cd033b1","sourceHash":"0e1268d4ada76a6a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880b-73d6-acca-976f8b63a972","sourceHash":"2799c2fc1752ed64","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880b-73d6-acca-9772dd719a70","sourceHash":"5717506220a78852","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880c-7545-9a5a-eba8d6b75e47","sourceHash":"49f204c1a4d2f111","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880d-7a65-bd3b-db138a441731","sourceHash":"0654bfdaff98f1b5","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880e-74c5-941d-e4c9205b0c0f","sourceHash":"072a6d88a8cade63","problems":[],"model":"claude-code"}
+{"key":"01a25a16-880f-7609-8f8d-fc44b634a2e2","sourceHash":"d83bb578aff5a71f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8810-7290-b7d6-516cd390ce53","sourceHash":"d106d5b222b4a9ee","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8811-729e-a749-497f160cd36a","sourceHash":"ea73cafb0fa8ec3d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8812-7abc-b401-4b8de8299c24","sourceHash":"7ab51ed15e7c8d99","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8813-73f9-9bf4-6d58148ea5df","sourceHash":"fdce4c5d894b5c12","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8814-7dd0-b9f5-db772ecc28de","sourceHash":"5aee434339b4386f","problems":[{"kind":"example","note":"«Aceptó dar su aprobación» es una construcción forzada; mejor: «La ciudad aprobó el plan del nuevo parque»."}],"model":"claude-code"}
+{"key":"01a25a16-8815-7e4c-a649-be049221f422","sourceHash":"c882ad8ee632c32b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8816-7c6c-9a05-dc5a07604532","sourceHash":"fe34fb70a7488f56","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8818-7b42-8037-fad4b3c2928d","sourceHash":"ba9f81a5ec2d7927","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8819-7627-9dbc-cbbe71922702","sourceHash":"9879ab7c61713449","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881b-7f4f-a16b-cea8f79e4dd9","sourceHash":"aee401d0a54c2437","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881b-7f4f-a16b-ceab929032f0","sourceHash":"9efd5b130cec01ea","problems":[{"kind":"example","note":"«Se elevó hasta muy alto en la atmósfera sobre el pueblo» es poco natural; mejor: «El humo se elevó a gran altura sobre el pueblo»."}],"model":"claude-code"}
+{"key":"01a25a16-881c-7729-ae63-cf935d14e012","sourceHash":"991737ad94b90ac7","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881d-7e84-9965-55290e848a91","sourceHash":"91b760bbb595c401","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881e-78f6-b8f4-c2d4aa6a6f62","sourceHash":"7d172cfbeb0b6f1f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881e-78f6-b8f4-c2d74ade2c76","sourceHash":"572a2063b1c0e638","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881f-7846-a06e-01a517bbe63e","sourceHash":"8dd6275cef09ece3","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8821-7936-a1e8-572cd64e9fd7","sourceHash":"1afc46d8aa0454c1","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8823-70c6-a3c3-1ee331c468a9","sourceHash":"b16e5dd3e35a6f4c","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8824-74bb-8158-54dc7f9e8fcd","sourceHash":"04bb76885f2cf79e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8826-7d3d-95bc-585ff1ce1689","sourceHash":"dd2abd05081690cc","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8827-7340-befb-356126371999","sourceHash":"9b05642de7f36ba6","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8828-7b85-b810-fc9b65da6152","sourceHash":"690c217c6dec52f0","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8829-7096-a672-cc7b4c89fe12","sourceHash":"51ca124ac5e54f9a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882b-7921-9b34-cfffd2077254","sourceHash":"ff19dcc90f903c2f","problems":[{"kind":"definition","note":"«Con sinceridad» cambia el sentido hacia la honestidad; aquí significa actuar o hablar en serio. Mejor: «De una manera que muestra que hablas o actúas en serio»."}],"model":"claude-code"}
+{"key":"01a25a16-882c-764f-8ac0-9ab38a6073d3","sourceHash":"0a0a91c17acf235b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882c-764f-8ac0-9ab689c1eefc","sourceHash":"a5044a3ed8cfe1b6","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882d-7f86-9831-118de7279bb8","sourceHash":"3d3304139539ca8c","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882e-7669-9af6-b3521f7b0d91","sourceHash":"2659c21f7d7ee722","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882e-7669-9af6-b355b7877476","sourceHash":"253be7f7a2cadc6b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882f-73c9-98ad-014fe688c324","sourceHash":"51e97c5b6b4f6882","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8830-7d8b-b6b7-25401e2938b7","sourceHash":"9a7998efffd0cde2","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8831-7aa1-addf-f575c8010673","sourceHash":"76c3b5d3a53cfac3","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8831-7aa1-addf-f5780613f7b4","sourceHash":"b214d83c4a71bc06","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8833-7f9b-aaba-6fb49e1461cc","sourceHash":"59279a4f18a11808","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8833-7f9b-aaba-6fb7b780aab9","sourceHash":"59b5ed61d0d88c23","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8834-7fd1-a035-b1cbabf2b670","sourceHash":"146d958680e9ebf9","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8836-719b-a847-6ea00aeffcbb","sourceHash":"a1532fa613a0db43","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8837-7f9a-80a5-7032e272edd8","sourceHash":"a53499a5bf25c8fc","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8838-7faf-b78a-28fbf2e6ea55","sourceHash":"f0f668be3e6da366","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8839-7c3d-a469-4972d204ab18","sourceHash":"33841d8199b86e44","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883a-78b2-bcdd-40e239941815","sourceHash":"f7911e5c90a3daba","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883b-73ad-ad81-eedd273ec5ff","sourceHash":"4e84d46ea5245467","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883b-73ad-ad81-eee0a584ee3c","sourceHash":"140c995a5bf44ac5","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883c-7efa-85f5-2a6b5b4622f6","sourceHash":"677fb8ec58363c63","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883d-70c8-ae2d-263c1d14424b","sourceHash":"a5fb31972064a50e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883e-72a4-a37a-692d0ae5fe48","sourceHash":"094df7f9a7387d04","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883f-7400-bd9c-c6cb4ec51791","sourceHash":"40707d3facb7757e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-883f-7400-bd9c-c6ced942af25","sourceHash":"514b8c9018249057","problems":[],"model":"claude-code"}
+{"key":"01a25a35-3bf3-7b68-942c-5231fe4d8a6c","sourceHash":"551430eaddd7b891","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8840-7504-a2c9-95059b1b244f","sourceHash":"793d84acc5fa6d78","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8841-7d75-b941-fcf898e23dc7","sourceHash":"c400cf4ad275f904","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8842-708c-9100-d0b631daf99b","sourceHash":"1018d34a03d66255","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8843-7d0c-a64f-21326d3c1775","sourceHash":"e3d64dc56ee73830","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8843-7d0c-a64f-21354931b30b","sourceHash":"1346d0e793fa1e53","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8845-74bb-a6dd-8cf6fb2bde50","sourceHash":"d15b326db4daaf88","problems":[{"kind":"example","note":"No se suele decir «cerrar una bicicleta con llave»; mejor: «Esta mañana aseguró su bicicleta con un candado junto a la tienda»."}],"model":"claude-code"}
+{"key":"01a25a16-8846-7e41-8ee1-8345985e9f0f","sourceHash":"c509fb1c3b2aa733","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8846-7e41-8ee1-83487b16d15d","sourceHash":"25ff4157a8284f78","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8847-7330-947b-3c160b3d3b6f","sourceHash":"e41eacf15c40b1e6","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8848-79ee-be62-d7593365d41e","sourceHash":"9047fe752215d9c7","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8849-7774-a964-c963ca65acc2","sourceHash":"07a19ecdf33d38c0","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884a-73aa-b052-fdd246776dd3","sourceHash":"b66ad54c1398a441","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884a-73aa-b052-fdd565f6a0f9","sourceHash":"98c821e2556f745d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884c-77e6-8ff5-051303b8ddde","sourceHash":"864ae28ae5f88b36","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884d-7b62-a865-92d3d66a1eaf","sourceHash":"0c3ed035aae9fd0b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884e-7996-afc6-036041dea6e3","sourceHash":"7d32d8bda05fde73","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884e-7996-afc6-0363e9db05dc","sourceHash":"8f53108dd8a2b62b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884f-71eb-9b91-85c0cf483dff","sourceHash":"681825f2d43d08ac","problems":[],"model":"claude-code"}
+{"key":"01a25a16-884f-71eb-9b91-85c3e1eb1e37","sourceHash":"20c3010c9cb8cb67","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8850-7cae-a792-1d18b8500d42","sourceHash":"a09ddd6ab46b9af9","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8852-7a34-976d-58872759be82","sourceHash":"c2cccff3d74d7b45","problems":[{"kind":"not_an_equivalent","note":"«Cargar» y «transferir» no expresan con precisión la importación de datos; usa «importar»."},{"kind":"example","note":"En ambos ejemplos, «cargar» es impreciso para importar datos; usa «importar tus fotos a la carpeta» y «Ella importó la lista a un archivo nuevo»."}],"model":"claude-code"}
+{"key":"01a25a16-8854-75dc-8ba8-81d6f3e1ed14","sourceHash":"0bf5da4709cfc43b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8855-75f2-b323-046c2b0735fa","sourceHash":"89a172e634d916cc","problems":[{"kind":"not_an_equivalent","note":"«Contenido de una botella» explica la idea en vez de dar el equivalente; usa «botella (cantidad)»."}],"model":"claude-code"}
+{"key":"01a25a16-8855-75f2-b323-046fdb53e5b0","sourceHash":"ce622674e971c143","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8856-74e3-9b52-c4329b33603e","sourceHash":"2b5947212b7f9aba","problems":[{"kind":"wrong_sense","note":"«Por nuestra cuenta» significa hacerlo sin ayuda, no es el pronombre reflexivo de esta acepción; mejor: «a nosotros mismos»."}],"model":"claude-code"}
+{"key":"01a25a16-8857-79ea-a54d-c0e8be735856","sourceHash":"46d06c0b87cff013","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8857-79ea-a54d-c0ebf819d54d","sourceHash":"bc6fa586b5d9e21e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8858-7f7d-8a28-aa489f5dee50","sourceHash":"fe4cc576654422e1","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8858-7f7d-8a28-aa4b3f88200c","sourceHash":"52f46c993bb80716","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8859-73cf-9bcf-121a31295659","sourceHash":"ac554149fed9de0d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885a-76a9-94d6-44a3be95053e","sourceHash":"b9f9313d2829f8ff","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885b-74fb-bfd4-7c75bc57f4b1","sourceHash":"eb3472332df5c80f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885b-74fb-bfd4-7c78802fcbb0","sourceHash":"4406be09005ed99e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885c-700c-a876-8e6f76b2880e","sourceHash":"1ac4fa5ab6ae3031","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885d-7ac0-a451-83edfb9a2da8","sourceHash":"f98f4f6893449ccd","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885d-7ac0-a451-83f0672b7d15","sourceHash":"ce9395593567cb01","problems":[],"model":"claude-code"}
+{"key":"01a25a16-885e-75a9-b6de-0c302a9d977f","sourceHash":"ca47a11f084cfdb8","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8860-78af-a5dc-e280478c2200","sourceHash":"7c94ec4fb3a7022d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8861-7e88-9d62-5e327e21a1af","sourceHash":"b8917d6bd3de0d33","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8861-7e88-9d62-5e35143a27dd","sourceHash":"a513687335d4b861","problems":[{"kind":"example","note":"«Por suerte» cambia el alivio sentido por una valoración de suerte; mejor: «Para nuestro alivio, el perro perdido regresó antes de que oscureciera»."}],"model":"claude-code"}
+{"key":"01a25a16-8862-7e9e-bb31-b60a9098443d","sourceHash":"e3dea3ec6441fb8a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8862-7e9e-bb31-b60da6b24885","sourceHash":"ed765634c023ee04","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8862-7e9e-bb31-b61052e94600","sourceHash":"e34e1da0437f68be","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8863-7d64-b2cb-8cf4cae9c631","sourceHash":"21dd5f5a8d0d6e2b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8865-7aeb-aaa4-c87c633f9747","sourceHash":"d8abd4366a9d7cc1","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8866-7d35-9591-51bded7e0c8f","sourceHash":"337b156821f12991","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8867-73c6-b8d5-6aa5d284388e","sourceHash":"6d066825c4adf14f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8868-7b64-90b1-3b6fc31e4e0e","sourceHash":"62b43194f9f1943e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8869-7c53-8582-bbe57f075feb","sourceHash":"b864f2dac83a932d","problems":[{"kind":"example","note":"El original usa el sustantivo «culpa», pero la traducción lo convierte en el verbo «culpar»; mejor: «En el informe no se debería atribuir ninguna culpa al conductor»."}],"model":"claude-code"}
+{"key":"01a25a16-886a-74c7-aca4-ad282924be55","sourceHash":"2e1a685c4fd4fe83","problems":[{"kind":"example","note":"«El retraso del inicio» resulta redundante y poco natural; mejor: «Ella culpó a la lluvia por el retraso»."}],"model":"claude-code"}
+{"key":"01a25a16-886b-77fc-894d-01f465ad6086","sourceHash":"bf5c8262d89074c7","problems":[],"model":"claude-code"}
+{"key":"01a25a16-886c-7cbd-b0b6-8054a0975768","sourceHash":"36095c9326cd697c","problems":[],"model":"claude-code"}
+{"key":"01a25a16-886e-7f30-9c1b-bb671dadd8c3","sourceHash":"7dfc29e15d3f6183","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8871-7457-8996-fc9723151c69","sourceHash":"5984036f46089def","problems":[{"kind":"not_an_equivalent","note":"«Relacionado con la música» es una explicación; el equivalente breve es «musical»."}],"model":"claude-code"}
+{"key":"01a25a35-3bfd-76b6-98ab-91a86e57b4bb","sourceHash":"36612ccdb5b3da74","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8872-7d2a-a96c-97afcbc6d87c","sourceHash":"be164332d99fb46c","problems":[{"kind":"not_an_equivalent","note":"«Con aptitud para la música» define la idea en vez de dar el equivalente; usa «musical (con talento)»."}],"model":"claude-code"}
+{"key":"01a25a16-8872-7d2a-a96c-97b2a85ebf91","sourceHash":"76a969a37a4c78f4","problems":[{"kind":"not_an_equivalent","note":"«Obra de canto y baile» es una explicación; usa el equivalente nominal «musical»."}],"model":"claude-code"}
+{"key":"01a25a16-8872-7d2a-a96c-97b54c5ea085","sourceHash":"52b3d0790173750a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8874-76bd-b614-9309fa4195ab","sourceHash":"e3f338a957f492e3","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8875-7d91-8162-16eb4324a997","sourceHash":"3388f48b925d740b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8876-7095-b277-f29d06c1ea62","sourceHash":"8f536752976e799f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8877-7669-a0e2-b0576c13ede3","sourceHash":"0cdbd85032e9912f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8879-766c-bfe1-c4c8804ed3e8","sourceHash":"8a3fa28e1aa32fe9","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8879-766c-bfe1-c4cbb37a15ca","sourceHash":"16842b2801264143","problems":[],"model":"claude-code"}
+{"key":"01a25a16-887b-7c8b-a739-23668a58272d","sourceHash":"266dbe9e2f886657","problems":[],"model":"claude-code"}
+{"key":"01a25a16-887d-7250-8ec5-66b2b1a19b2e","sourceHash":"c97af968b650ad96","problems":[],"model":"claude-code"}
+{"key":"01a25a16-887e-7d32-aeb5-e4f822f4702e","sourceHash":"1c0ed59e6be70830","problems":[],"model":"claude-code"}
+{"key":"01a25a16-887f-72ed-b1d3-2823c6e7b9f3","sourceHash":"9ea4fc5e216c8138","problems":[{"kind":"definition","note":"La definición empieza con el infinitivo «Prestar atención», que no describe al adjetivo; mejor: «Que procura evitar errores, peligros o desperdicios»."}],"model":"claude-code"}
+{"key":"01a25a16-8880-789e-a9fd-457fb1833a37","sourceHash":"5f116cab83285ee2","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b74d-796b-96a3-15235bcc1577","sourceHash":"c7329c9eb7d6861d","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b74f-70e7-862e-2807cbd086b4","sourceHash":"21f9f7dd7a37d011","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b750-743b-b093-da9a0e7169c1","sourceHash":"5301d5cab9524833","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b753-7b93-9977-13f5707b4d0a","sourceHash":"bf77e1ff675daccf","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b754-71e9-9fd4-4f26987f1534","sourceHash":"ec58776117fbe902","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b755-73f6-88ff-7a20d82c3ca3","sourceHash":"1e6ecda84ca3185d","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b757-79aa-870c-ada5ca1f8ece","sourceHash":"5440a3b746c2991e","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b758-726d-a26b-85833eb6466a","sourceHash":"60b11e088f1f2d3a","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b759-795e-8afd-85da821d3d59","sourceHash":"a024e27c6cddbeae","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b75a-7ceb-8503-bde4753757e9","sourceHash":"c23d1b4503488fa4","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b75d-7dc9-8d76-86b0aa3e7ffb","sourceHash":"25570c156b109694","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b75e-7f23-ae3a-92608838b318","sourceHash":"4492f599ec55dfa9","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b75f-72a2-8363-d4caaf46f5cd","sourceHash":"93b7199d50fafd58","problems":[{"kind":"definition","note":"«En, hacia o en cualquier lugar» repite «en» y queda mal coordinado; mejor: «En cualquier lugar o hacia cualquier lugar, sin especificar cuál»."}],"model":"claude-code"}
+{"key":"01a25a17-b760-7ed4-8328-e8ada1a71001","sourceHash":"422d96fab9d00ed8","problems":[],"model":"claude-code"}
+{"key":"01a25a18-1947-7f76-b48c-ca3e80349942","sourceHash":"76c784c82147b0a2","problems":[],"model":"claude-code"}
+{"key":"01a25a18-194a-7898-99a8-e779cb96f02d","sourceHash":"38f8fe1c4701f08a","problems":[],"model":"claude-code"}
+{"key":"01a25a18-194b-70ac-be7a-95b57ca83c1d","sourceHash":"332daaaf0ee44b9d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f5-7187-88ea-0329de4a5479","sourceHash":"afdb34868320c76a","problems":[],"model":"claude-code"}
+{"key":"01a25a16-87f8-76a1-b8fe-9c05278446be","sourceHash":"7cc0441da7bd34b6","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8807-7d79-8575-9f0490a7bb93","sourceHash":"3ef163a1ac27ec6b","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8814-7dd0-b9f5-db772ecc28de","sourceHash":"9700f4344f3263a0","problems":[],"model":"claude-code"}
+{"key":"01a25a16-881b-7f4f-a16b-ceab929032f0","sourceHash":"86a5e525d33b6e44","problems":[],"model":"claude-code"}
+{"key":"01a25a16-882b-7921-9b34-cfffd2077254","sourceHash":"46e6a37d978d3248","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8845-74bb-a6dd-8cf6fb2bde50","sourceHash":"6a464419234411c1","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8852-7a34-976d-58872759be82","sourceHash":"9877a08e33b49251","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8855-75f2-b323-046c2b0735fa","sourceHash":"756a1add13fd7f71","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8856-74e3-9b52-c4329b33603e","sourceHash":"349afd6ce4220b75","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8861-7e88-9d62-5e35143a27dd","sourceHash":"2edecd513bb4c9a9","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8869-7c53-8582-bbe57f075feb","sourceHash":"3e4b677e8c56acc8","problems":[],"model":"claude-code"}
+{"key":"01a25a16-886a-74c7-aca4-ad282924be55","sourceHash":"b2a401c78520ef5e","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8871-7457-8996-fc9723151c69","sourceHash":"f410c5c5bac6e26f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8872-7d2a-a96c-97afcbc6d87c","sourceHash":"a759c1455a6af88d","problems":[],"model":"claude-code"}
+{"key":"01a25a16-8872-7d2a-a96c-97b2a85ebf91","sourceHash":"8dd3634699874a8f","problems":[],"model":"claude-code"}
+{"key":"01a25a16-887f-72ed-b1d3-2823c6e7b9f3","sourceHash":"23156ba3c5a383f0","problems":[],"model":"claude-code"}
+{"key":"01a25a17-b75f-72a2-8363-d4caaf46f5cd","sourceHash":"a4828c3e07f629be","problems":[],"model":"claude-code"}
