@@ -20,6 +20,7 @@ export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
   'upgrade|noun': { 'AH1 P G R EY1 D': 'AH1 P G R EY2 D' },
   'outside|adjective': { 'AW1 T S AY1 D': 'AW1 T S AY2 D' },
   'oversee|verb': { 'OW1 V ER0 S IY2': 'OW2 V ER0 S IY1' },
+  'overall|adverb': { 'OW1 V ER0 AO2 L': 'OW2 V ER0 AO1 L' },
 };
 const fixedCmudict = (key: string, arpabets: string[]) => arpabets.map((a) => CMUDICT_FIXES[key]?.[a] ?? a);
 // Determiner-only, but its main use ("I have no time") is A1 and has no other entry to live in.
