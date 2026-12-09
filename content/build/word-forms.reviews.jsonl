@@ -2282,3 +2282,206 @@
 {"key":"prevent","sourceHash":"d835cab383f8156a","problems":[],"model":"claude-code"}
 {"key":"observe","sourceHash":"8a4222461cb621a5","problems":[],"model":"claude-code"}
 {"key":"overall","sourceHash":"bebf8fc42eeb24dd","problems":[{"kind":"missing_misspelling","note":"Add \"ovarall\" (wrong letter \"a\", fix \"e\"). It gives a third misspelling, with the correct \"r\" between it and the error in \"overoll\"."}],"model":"claude-code"}
+{"key":"percentage","sourceHash":"cc4b341528131bfc","problems":[],"model":"claude-code"}
+{"key":"peace","sourceHash":"7a719fe34f20b5a1","problems":[],"model":"claude-code"}
+{"key":"status","sourceHash":"7552d86c7f4b4275","problems":[],"model":"claude-code"}
+{"key":"crime","sourceHash":"aa00b5ec0fb2dbb9","problems":[],"model":"claude-code"}
+{"key":"decline","sourceHash":"6681767a8a8dd16c","problems":[{"kind":"unnatural_misspelling","note":"\"declyne\" looks generated; learners do not really write it. Swapping i for y here is forced. Drop it."}],"model":"claude-code"}
+{"key":"decade","sourceHash":"b7aef0fbd2355d76","problems":[],"model":"claude-code"}
+{"key":"launch","sourceHash":"2de665cbf502ae2d","problems":[],"model":"claude-code"}
+{"key":"warn","sourceHash":"56b1abb05beeeacc","problems":[],"model":"claude-code"}
+{"key":"consumer","sourceHash":"13b1ef4a11213636","problems":[{"kind":"unnatural_misspelling","note":"\"concumer\" looks generated; learners do not really write it. c before u would sound /k/. Drop it."}],"model":"claude-code"}
+{"key":"favor","sourceHash":"29776223a7f1ebfc","problems":[],"model":"claude-code"}
+{"key":"dry","sourceHash":"eb467f3c73b948d0","problems":[],"model":"claude-code"}
+{"key":"partner","sourceHash":"66c4ecfb7e6b2ea8","problems":[],"model":"claude-code"}
+{"key":"institution","sourceHash":"26d49e846722ca3f","problems":[{"kind":"unnatural_misspelling","note":"\"institutian\" looks generated; learners do not really write it. Nobody writes -tian for -tion. Drop it."}],"model":"claude-code"}
+{"key":"spot","sourceHash":"2520a9018b1d4b84","problems":[],"model":"claude-code"}
+{"key":"horse","sourceHash":"7e17d11c9b57cb0a","problems":[],"model":"claude-code"}
+{"key":"eventually","sourceHash":"173e8b5d31baf58f","problems":[{"kind":"unnatural_misspelling","note":"\"evintually\" looks generated; learners do not really write it. Replace it with \"evantually (a for e)\"."}],"model":"claude-code"}
+{"key":"heat","sourceHash":"43662fe444f58277","problems":[],"model":"claude-code"}
+{"key":"reader","sourceHash":"ddb3e52b143c5e19","problems":[],"model":"claude-code"}
+{"key":"importance","sourceHash":"ffa7f4115428310d","problems":[],"model":"claude-code"}
+{"key":"distance","sourceHash":"f51027e3d4558d96","problems":[],"model":"claude-code"}
+{"key":"guide","sourceHash":"12b9f2f7acab2283","problems":[],"model":"claude-code"}
+{"key":"grant","sourceHash":"caffef4403070908","problems":[],"model":"claude-code"}
+{"key":"taxi","sourceHash":"315d9c6568f58c4e","problems":[{"kind":"decoys","note":"For \"taxy\", decoy \"a\" gives \"taxa\" (a real word, plural of taxon). Use decoys [\"e\",\"o\"]."}],"model":"claude-code"}
+{"key":"feed","sourceHash":"910d5bc9bb66ecdd","problems":[],"model":"claude-code"}
+{"key":"pain","sourceHash":"190640492dd38a8a","problems":[],"model":"claude-code"}
+{"key":"sector","sourceHash":"bac7e7602e0ef7a1","problems":[],"model":"claude-code"}
+{"key":"mistake","sourceHash":"bfcd046ab813682b","problems":[],"model":"claude-code"}
+{"key":"ensure","sourceHash":"46cd81d9d16ef054","problems":[],"model":"claude-code"}
+{"key":"satisfy","sourceHash":"5b9b87fd9f21ad0f","problems":[],"model":"claude-code"}
+{"key":"chief","sourceHash":"0f177de6100bcf24","problems":[],"model":"claude-code"}
+{"key":"cool","sourceHash":"890b10057b5210cd","problems":[],"model":"claude-code"}
+{"key":"expert","sourceHash":"c82ec4f144dcfbab","problems":[{"kind":"missing_misspelling","note":"Add \"exspert\" (extra s after x)."}],"model":"claude-code"}
+{"key":"wave","sourceHash":"58801d8ab48bbf87","problems":[],"model":"claude-code"}
+{"key":"south","sourceHash":"05e86ec9ed107ae1","problems":[],"model":"claude-code"}
+{"key":"labor","sourceHash":"949257fce67e0ed2","problems":[],"model":"claude-code"}
+{"key":"surface","sourceHash":"fefe502b69409539","problems":[{"kind":"missing_misspelling","note":"Add \"serface\" (e for u)."}],"model":"claude-code"}
+{"key":"library","sourceHash":"e85fe2fad8408a6b","problems":[{"kind":"unnatural_misspelling","note":"\"librarey\" looks generated; learners do not really write it. Drop it."}],"model":"claude-code"}
+{"key":"excellent","sourceHash":"a42013be9ec8b8a3","problems":[],"model":"claude-code"}
+{"key":"edge","sourceHash":"11fc1b8a57f98509","problems":[],"model":"claude-code"}
+{"key":"camp","sourceHash":"84616f9566ec6c83","problems":[],"model":"claude-code"}
+{"key":"audience","sourceHash":"b0cca3bbc0f79575","problems":[{"kind":"unnatural_misspelling","note":"\"awdience\" looks generated; learners do not really write it. Drop it."}],"model":"claude-code"}
+{"key":"lift","sourceHash":"038d423967e869f7","problems":[],"model":"claude-code"}
+{"key":"procedure","sourceHash":"be743adb6a2e483b","problems":[{"kind":"unnatural_misspelling","note":"\"procedjure\" looks generated; learners do not really write it. Drop it."}],"model":"claude-code"}
+{"key":"email","sourceHash":"e94f325d517a0796","problems":[],"model":"claude-code"}
+{"key":"global","sourceHash":"e3a344ed5edfe09f","problems":[],"model":"claude-code"}
+{"key":"struggle","sourceHash":"1810b778ba5b8b20","problems":[{"kind":"unnatural_misspelling","note":"\"strugglle\" looks generated; learners do not really write it. Drop it."}],"model":"claude-code"}
+{"key":"advertise","sourceHash":"543e8b8f2730e1ce","problems":[],"model":"claude-code"}
+{"key":"select","sourceHash":"78452da53aa1f774","problems":[{"kind":"missing_misspelling","note":"Add \"sellect\" (extra l)."}],"model":"claude-code"}
+{"key":"surround","sourceHash":"03bb714cc41c6925","problems":[{"kind":"unnatural_misspelling","note":"\"surrownd\" looks generated; learners do not really write it. Replace it with \"surraund (a for o)\"."},{"kind":"missing_misspelling","note":"Add \"sorround\" (o for u)."}],"model":"claude-code"}
+{"key":"extent","sourceHash":"c8c8b21294d0814d","problems":[{"kind":"unnatural_misspelling","note":"\"extennt\" looks generated; learners do not really write it. Drop it."}],"model":"claude-code"}
+{"key":"river","sourceHash":"7c535090f7649a98","problems":[],"model":"claude-code"}
+{"key":"annual","sourceHash":"56b22d4708f98031","problems":[],"model":"claude-code"}
+{"key":"fully","sourceHash":"b167fc6afdf8832c","problems":[],"model":"claude-code"}
+{"key":"contrast","sourceHash":"824a083211a674f5","problems":[{"kind":"unnatural_misspelling","note":"\"comtrast\" looks generated; learners do not really write it. m before t is not a learner error. Drop it."}],"model":"claude-code"}
+{"key":"roll","sourceHash":"084a7a8c1fcee613","problems":[],"model":"claude-code"}
+{"key":"reality","sourceHash":"22c8836d8b08e51a","problems":[{"kind":"unnatural_misspelling","note":"\"realitey\" looks generated; learners do not really write it. Drop it."}],"model":"claude-code"}
+{"key":"photograph","sourceHash":"c81384f6bfa4fb72","problems":[{"kind":"unnatural_misspelling","note":"\"photografh\" looks generated; learners do not really write it. Replace it with \"phothograph (extra h after t)\"."}],"model":"claude-code"}
+{"key":"artist","sourceHash":"c9f91616396a2d84","problems":[],"model":"claude-code"}
+{"key":"conflict","sourceHash":"bbf68f0316aba51c","problems":[],"model":"claude-code"}
+{"key":"entire","sourceHash":"2c07bbd6bb3effb4","problems":[{"kind":"unnatural_misspelling","note":"\"entyre\" looks generated; learners do not really write it. Swapping i for y here is forced. Drop it."}],"model":"claude-code"}
+{"key":"presence","sourceHash":"6e8ba8b6c80e4dd7","problems":[],"model":"claude-code"}
+{"key":"crowd","sourceHash":"7309280246206db2","problems":[],"model":"claude-code"}
+{"key":"corner","sourceHash":"83c953c8117f8dac","problems":[],"model":"claude-code"}
+{"key":"gas","sourceHash":"99935bd82612af90","problems":[],"model":"claude-code"}
+{"key":"shift","sourceHash":"e6beeb78e5282585","problems":[],"model":"claude-code"}
+{"key":"net","sourceHash":"3a703f3e5938f978","problems":[],"model":"claude-code"}
+{"key":"category","sourceHash":"de2da8e536e4fc3e","problems":[],"model":"claude-code"}
+{"key":"secretary","sourceHash":"5d6b10c46458d8de","problems":[{"kind":"unnatural_misspelling","note":"\"secretarry\" looks generated; learners do not really write it. Replace it with \"secritary (i for e)\"."}],"model":"claude-code"}
+{"key":"defense","sourceHash":"0e0c8ad0d93bb0d4","problems":[],"model":"claude-code"}
+{"key":"quick","sourceHash":"c3f69fb28d5da62a","problems":[],"model":"claude-code"}
+{"key":"cook","sourceHash":"92b75da7557bee67","problems":[],"model":"claude-code"}
+{"key":"spread","sourceHash":"a3ef7df464e85060","problems":[],"model":"claude-code"}
+{"key":"nuclear","sourceHash":"a0b35b136b9f2780","problems":[{"kind":"missing_misspelling","note":"Add \"nuculear\" (extra u), the best-known misspelling."}],"model":"claude-code"}
+{"key":"scale","sourceHash":"25eab69ee5023fb8","problems":[],"model":"claude-code"}
+{"key":"driver","sourceHash":"addda880c822feba","problems":[],"model":"claude-code"}
+{"key":"ball","sourceHash":"6e2b78fd7756830a","problems":[],"model":"claude-code"}
+{"key":"cry","sourceHash":"651486a745c6afda","problems":[],"model":"claude-code"}
+{"key":"introduction","sourceHash":"a986be6b40637122","problems":[],"model":"claude-code"}
+{"key":"requirement","sourceHash":"f0109adaa8e58cc8","problems":[{"kind":"missing_misspelling","note":"Add \"requiremant\" (a for e)."}],"model":"claude-code"}
+{"key":"north","sourceHash":"e317686916c824a5","problems":[],"model":"claude-code"}
+{"key":"confirm","sourceHash":"383742ce85e892b2","problems":[],"model":"claude-code"}
+{"key":"senior","sourceHash":"0f58d6fa591e996d","problems":[{"kind":"syllables","note":"Write se·nior, not sen·ior (/ˈsiːnjər/)."}],"model":"claude-code"}
+{"key":"photo","sourceHash":"1e1c383eaa88633f","problems":[],"model":"claude-code"}
+{"key":"refuse","sourceHash":"aafe38100fc2ee98","problems":[],"model":"claude-code"}
+{"key":"transport","sourceHash":"61aa19ce6be98025","problems":[{"kind":"missing_misspelling","note":"Add \"transporte\" (extra final e) and \"trensport\" (e for a)."}],"model":"claude-code"}
+{"key":"emerge","sourceHash":"2667fa9ce6b795cd","problems":[{"kind":"missing_misspelling","note":"Add \"emmerge\" (extra m)."}],"model":"claude-code"}
+{"key":"map","sourceHash":"dede837573edff42","problems":[],"model":"claude-code"}
+{"key":"concept","sourceHash":"e071e40eeefabcd5","problems":[],"model":"claude-code"}
+{"key":"island","sourceHash":"163a80d8c42a3af7","problems":[],"model":"claude-code"}
+{"key":"reform","sourceHash":"fda80019856a9885","problems":[],"model":"claude-code"}
+{"key":"neither","sourceHash":"0adc462df583345d","problems":[],"model":"claude-code"}
+{"key":"football","sourceHash":"dd05eec3545a56eb","problems":[],"model":"claude-code"}
+{"key":"survive","sourceHash":"2900b16e2db700b0","problems":[{"kind":"unnatural_misspelling","note":"\"survyve\" looks generated; learners do not really write it. Swapping i for y here is forced. Drop it."}],"model":"claude-code"}
+{"key":"flight","sourceHash":"b949523b47720db9","problems":[],"model":"claude-code"}
+{"key":"left","sourceHash":"7c851cba4f845194","problems":[],"model":"claude-code"}
+{"key":"solve","sourceHash":"1a20f48364fc6f04","problems":[],"model":"claude-code"}
+{"key":"neighbor","sourceHash":"3e64e22f023aa001","problems":[],"model":"claude-code"}
+{"key":"background","sourceHash":"af3bfbf99e3fd45f","problems":[{"kind":"unnatural_misspelling","note":"\"backgrownd\" looks generated; learners do not really write it. Replace it with \"backgraund (a for o)\"."}],"model":"claude-code"}
+{"key":"technique","sourceHash":"37e7ad6fdadb76d0","problems":[],"model":"claude-code"}
+{"key":"traffic","sourceHash":"b171d033ca85724f","problems":[{"kind":"missing_misspelling","note":"Add \"traffik\" (k for c)."}],"model":"claude-code"}
+{"key":"improvement","sourceHash":"381e6a21abcf6a04","problems":[],"model":"claude-code"}
+{"key":"tool","sourceHash":"c3708e14cdbbf92c","problems":[],"model":"claude-code"}
+{"key":"consequence","sourceHash":"2eaa335684cfe961","problems":[],"model":"claude-code"}
+{"key":"circumstance","sourceHash":"47e87a830d73526f","problems":[],"model":"claude-code"}
+{"key":"smoke","sourceHash":"7ab2400486237402","problems":[],"model":"claude-code"}
+{"key":"reaction","sourceHash":"01a6622055e27daf","problems":[{"kind":"unnatural_misspelling","note":"\"reactian\" looks generated; learners do not really write it. Nobody writes -tian for -tion. Drop it."}],"model":"claude-code"}
+{"key":"rain","sourceHash":"4a03c1ba13317b58","problems":[],"model":"claude-code"}
+{"key":"busy","sourceHash":"5661eb58eb98ae1f","problems":[],"model":"claude-code"}
+{"key":"lesson","sourceHash":"1d692d32cefff5ba","problems":[],"model":"claude-code"}
+{"key":"brain","sourceHash":"fb79379ae33bba96","problems":[],"model":"claude-code"}
+{"key":"mass","sourceHash":"520717ec664e03ec","problems":[],"model":"claude-code"}
+{"key":"funny","sourceHash":"d4817e8403bf05b4","problems":[],"model":"claude-code"}
+{"key":"contribute","sourceHash":"8243894a95a69bf3","problems":[{"kind":"unnatural_misspelling","note":"\"comtribute\" looks generated; learners do not really write it. m before t is not a learner error. Drop it."}],"model":"claude-code"}
+{"key":"failure","sourceHash":"d9f44eca94bb01ee","problems":[],"model":"claude-code"}
+{"key":"schedule","sourceHash":"d510a661d2dc7726","problems":[{"kind":"unnatural_misspelling","note":"\"schedjule\" looks generated; learners do not really write it. Replace it with \"schejule (j for d)\"."}],"model":"claude-code"}
+{"key":"speaker","sourceHash":"34bffdddf3c02660","problems":[],"model":"claude-code"}
+{"key":"bottom","sourceHash":"7efd9229572080f4","problems":[{"kind":"missing_misspelling","note":"Add \"buttom\" (u for o), a very common misspelling."}],"model":"claude-code"}
+{"key":"adopt","sourceHash":"1e2def438a7dcb2c","problems":[],"model":"claude-code"}
+{"key":"combine","sourceHash":"d04a6074bb11a613","problems":[{"kind":"unnatural_misspelling","note":"\"combyne\" looks generated; learners do not really write it. Swapping i for y here is forced. Drop it."}],"model":"claude-code"}
+{"key":"mountain","sourceHash":"170d8ab061526289","problems":[],"model":"claude-code"}
+{"key":"waste","sourceHash":"60def8a56d07d5b7","problems":[],"model":"claude-code"}
+{"key":"hide","sourceHash":"7dbb73ba0d866422","problems":[],"model":"claude-code"}
+{"key":"marriage","sourceHash":"6f1bb6ca0da0c446","problems":[{"kind":"missing_misspelling","note":"Add \"merriage\" (e for a)."}],"model":"claude-code"}
+{"key":"ticket","sourceHash":"43aabd213ffef524","problems":[],"model":"claude-code"}
+{"key":"meal","sourceHash":"3c04377ec5073dfa","problems":[],"model":"claude-code"}
+{"key":"colleague","sourceHash":"06d329d71b8a62c5","problems":[],"model":"claude-code"}
+{"key":"bag","sourceHash":"a2ae40e06c9ee358","problems":[],"model":"claude-code"}
+{"key":"repeat","sourceHash":"4540b51560c3c369","problems":[],"model":"claude-code"}
+{"key":"equal","sourceHash":"58c326b5591c07fb","problems":[],"model":"claude-code"}
+{"key":"expression","sourceHash":"e21b08ac88daf9ac","problems":[{"kind":"unnatural_misspelling","note":"\"expretsion\" looks generated; learners do not really write it. Replace it with \"expreshion (h for the second s)\"."}],"model":"claude-code"}
+{"key":"plus","sourceHash":"eb1ff2047d1ea9df","problems":[],"model":"claude-code"}
+{"key":"extremely","sourceHash":"74ffbc9f12042d53","problems":[],"model":"claude-code"}
+{"key":"owner","sourceHash":"aabb423aa3f3ae80","problems":[],"model":"claude-code"}
+{"key":"plane","sourceHash":"e9cc710b43d4b8ea","problems":[],"model":"claude-code"}
+{"key":"commercial","sourceHash":"51fd8a4c6745325f","problems":[{"kind":"missing_misspelling","note":"Add \"commersial\" (s for c)."}],"model":"claude-code"}
+{"key":"lady","sourceHash":"4b54ca51bc1a5d65","problems":[],"model":"claude-code"}
+{"key":"duty","sourceHash":"cd758b495445771a","problems":[],"model":"claude-code"}
+{"key":"strength","sourceHash":"ba939fae763a3959","problems":[],"model":"claude-code"}
+{"key":"connect","sourceHash":"e764cabcead65759","problems":[{"kind":"unnatural_misspelling","note":"\"connecct\" looks generated; learners do not really write it. Drop it."}],"model":"claude-code"}
+{"key":"cultural","sourceHash":"66a040d8def7ab5f","problems":[],"model":"claude-code"}
+{"key":"arrange","sourceHash":"57ab261d7a01abeb","problems":[{"kind":"missing_misspelling","note":"Add \"arrenge\" (e for a)."}],"model":"claude-code"}
+{"key":"scheme","sourceHash":"7dc61dbc8735dc82","problems":[],"model":"claude-code"}
+{"key":"payment","sourceHash":"b062b3a86c8190c2","problems":[],"model":"claude-code"}
+{"key":"unfortunately","sourceHash":"bb303c445a8bb1d5","problems":[],"model":"claude-code"}
+{"key":"bird","sourceHash":"bf753553a325a052","problems":[],"model":"claude-code"}
+{"key":"demonstrate","sourceHash":"0c913718fab81aa3","problems":[],"model":"claude-code"}
+{"key":"contribution","sourceHash":"e6dabbcf674ac6ae","problems":[{"kind":"unnatural_misspelling","note":"\"comtribution\" looks generated; learners do not really write it. Replace it with \"contrabution (a for i)\"."}],"model":"claude-code"}
+{"key":"appreciate","sourceHash":"c37123c06dbea35a","problems":[{"kind":"missing_misspelling","note":"Add \"appriciate\" (i for e), a very common misspelling."}],"model":"claude-code"}
+{"key":"chapter","sourceHash":"c98ff674504d27b9","problems":[],"model":"claude-code"}
+{"key":"secret","sourceHash":"6787eeb14bd77a1e","problems":[],"model":"claude-code"}
+{"key":"apparently","sourceHash":"b1f5bab0630c014e","problems":[],"model":"claude-code"}
+{"key":"novel","sourceHash":"61399d09c14aed67","problems":[{"kind":"real_word","note":"\"novell\" is a real name (Novell, the software company). Replace it with \"novil\" (i for e) or drop it."}],"model":"claude-code"}
+{"key":"union","sourceHash":"93eaea61e1028127","problems":[{"kind":"syllables","note":"Write u·nion, not un·ion."}],"model":"claude-code"}
+{"key":"decline","sourceHash":"516b9c7e5a789441","problems":[],"model":"claude-code"}
+{"key":"consumer","sourceHash":"02a644ca5c3f1554","problems":[],"model":"claude-code"}
+{"key":"institution","sourceHash":"540ae42cee38c891","problems":[{"kind":"missing_misspelling","note":"Add \"instituition\" (extra i after u, by analogy with \"intuition\")."}],"model":"claude-code"}
+{"key":"eventually","sourceHash":"fac73aa6f3d51b67","problems":[],"model":"claude-code"}
+{"key":"taxi","sourceHash":"672ca0d08d52a11b","problems":[{"kind":"real_word","note":"Drop \"taxy\": dictionaries list it as a variant spelling of the verb \"taxi\" (cf. \"taxying\")."}],"model":"claude-code"}
+{"key":"expert","sourceHash":"36e3b96bd422924a","problems":[],"model":"claude-code"}
+{"key":"surface","sourceHash":"c0fa2818230a2045","problems":[],"model":"claude-code"}
+{"key":"library","sourceHash":"304e86f030345fca","problems":[],"model":"claude-code"}
+{"key":"audience","sourceHash":"146e2d133c7e6561","problems":[],"model":"claude-code"}
+{"key":"procedure","sourceHash":"2807a723e1463e61","problems":[{"kind":"missing_misspelling","note":"Add \"procidure\" (i for the first e, spelled as heard)."}],"model":"claude-code"}
+{"key":"struggle","sourceHash":"2d46116775aabcec","problems":[],"model":"claude-code"}
+{"key":"select","sourceHash":"1fc07c05bd843bf9","problems":[{"kind":"missing_misspelling","note":"Add \"silect\" (i for the first e)."}],"model":"claude-code"}
+{"key":"surround","sourceHash":"e59320c8087af526","problems":[],"model":"claude-code"}
+{"key":"extent","sourceHash":"e7c923aafec81159","problems":[],"model":"claude-code"}
+{"key":"contrast","sourceHash":"af3b4a924c7802e6","problems":[{"kind":"missing_misspelling","note":"Add \"contraste\" (extra final e)."}],"model":"claude-code"}
+{"key":"reality","sourceHash":"cfc515082436dd8b","problems":[],"model":"claude-code"}
+{"key":"photograph","sourceHash":"e10f21403af603d2","problems":[],"model":"claude-code"}
+{"key":"entire","sourceHash":"1fb8ac3ba42342bd","problems":[],"model":"claude-code"}
+{"key":"secretary","sourceHash":"4237f5235c89b366","problems":[],"model":"claude-code"}
+{"key":"nuclear","sourceHash":"bb28f381ec6a4e1a","problems":[],"model":"claude-code"}
+{"key":"requirement","sourceHash":"ef0e3a9bb77fca69","problems":[],"model":"claude-code"}
+{"key":"senior","sourceHash":"d35be3a14aa8c64b","problems":[{"kind":"missing_misspelling","note":"Add \"seniour\" (extra u before r)."}],"model":"claude-code"}
+{"key":"transport","sourceHash":"28e81a9146155e37","problems":[{"kind":"missing_misspelling","note":"Add \"transsport\" (extra s: \"trans\" + \"sport\")."}],"model":"claude-code"}
+{"key":"emerge","sourceHash":"56086d8799a05a8f","problems":[],"model":"claude-code"}
+{"key":"survive","sourceHash":"0ae33c6e0eac8c65","problems":[],"model":"claude-code"}
+{"key":"background","sourceHash":"9103b7221e043f88","problems":[{"kind":"missing_misspelling","note":"Add \"backgrownd\" (w for u, spelled as heard)."}],"model":"claude-code"}
+{"key":"traffic","sourceHash":"f8546ee6fd2617aa","problems":[],"model":"claude-code"}
+{"key":"reaction","sourceHash":"06d6f9049814838c","problems":[],"model":"claude-code"}
+{"key":"contribute","sourceHash":"23071c70fd0fb261","problems":[{"kind":"missing_misspelling","note":"Add \"contribuite\" (extra i after u)."}],"model":"claude-code"}
+{"key":"schedule","sourceHash":"024b749e2d8ecc84","problems":[],"model":"claude-code"}
+{"key":"bottom","sourceHash":"76c3ba280a6edb59","problems":[],"model":"claude-code"}
+{"key":"combine","sourceHash":"6a932467f2d6af01","problems":[],"model":"claude-code"}
+{"key":"marriage","sourceHash":"a72b06794434b6a2","problems":[],"model":"claude-code"}
+{"key":"expression","sourceHash":"5689b23f30eebad6","problems":[],"model":"claude-code"}
+{"key":"commercial","sourceHash":"a51cd6aab4c484f9","problems":[],"model":"claude-code"}
+{"key":"connect","sourceHash":"215a9eb360bce63d","problems":[],"model":"claude-code"}
+{"key":"arrange","sourceHash":"68007aa10c3284d8","problems":[],"model":"claude-code"}
+{"key":"contribution","sourceHash":"7441a37a16558779","problems":[],"model":"claude-code"}
+{"key":"appreciate","sourceHash":"b6e593317efee64a","problems":[],"model":"claude-code"}
+{"key":"novel","sourceHash":"a55fb79268e1a555","problems":[],"model":"claude-code"}
+{"key":"union","sourceHash":"18286d75f2f3a516","problems":[],"model":"claude-code"}
+{"key":"institution","sourceHash":"35d440c630a7be9a","problems":[],"model":"claude-code"}
+{"key":"taxi","sourceHash":"b80ce0ce7d5fe73d","problems":[],"model":"claude-code"}
+{"key":"procedure","sourceHash":"04e14dbdeefab197","problems":[],"model":"claude-code"}
+{"key":"select","sourceHash":"50bd48ab32cef357","problems":[],"model":"claude-code"}
+{"key":"contrast","sourceHash":"2a14cfe6cfa55830","problems":[{"kind":"missing_misspelling","note":"Add the very common \"constrast\" (extra s after \"con\"; wrongLetter \"s\", rightFix \"\"), which gives the word its third misspelling."}],"model":"claude-code"}
+{"key":"senior","sourceHash":"7602612384e47707","problems":[],"model":"claude-code"}
+{"key":"transport","sourceHash":"4970944a66194f0a","problems":[],"model":"claude-code"}
+{"key":"background","sourceHash":"291119ffb82937d4","problems":[],"model":"claude-code"}
+{"key":"contribute","sourceHash":"17bc5d1cc4991951","problems":[],"model":"claude-code"}
