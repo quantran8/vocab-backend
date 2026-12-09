@@ -21,6 +21,8 @@ export interface PlanInput {
   pool: DistractorView[];
   curated: CuratedItem[];
   proficiency: string | null;
+  // Topic collections: a context sentence is capped by the target Meaning's level instead of `proficiency`.
+  contextByMeaning?: boolean;
   // Daily: put an optional recall before each Learn card ("I know this").
   knownCheck?: boolean;
   // Daily: the learner opted in to recordings; they train speaking only and never move memory.
@@ -86,7 +88,7 @@ const curatedFor = (input: PlanInput, target: MeaningSnapshot) => {
   const pronunciationIds = new Set(target.pronunciations.map((p) => p.id));
   return input.curated.filter(
     (item) =>
-      isContextEligible(item.contextCefrLevel, input.proficiency, isContextualVariant(item.variant)) &&
+      isContextEligible(item.contextCefrLevel, input.contextByMeaning ? target.cefrLevel : input.proficiency, isContextualVariant(item.variant)) &&
       item.targets.some((t) => t.meaningId === target.meaningId || (t.pronunciationId && pronunciationIds.has(t.pronunciationId))),
   );
 };

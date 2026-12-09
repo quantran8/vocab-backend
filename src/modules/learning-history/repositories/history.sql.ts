@@ -1,7 +1,7 @@
 import { sql, SQL } from 'drizzle-orm';
 import { SENSE_TIER, SESSION_MODE, SESSION_STATUS } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
-import { belowLevelSql } from '../../review-load/repositories/review-scope.sql';
+import { belowLevelSql, scopeLevelSql } from '../../review-load/repositories/review-scope.sql';
 import { studyDay, studySessionsFrom } from './study-sessions.sql';
 
 const { dailyChainMinutes } = POLICY.learningHistory;
@@ -17,7 +17,7 @@ export const historyBaseCtes = (userId: string, now: Date) => sql`
       cfg AS (
         SELECT time_zone AS tz, ui_locale, explanation_locale, weekly_session_goal::int AS goal,
           (${now}::timestamptz AT TIME ZONE time_zone)::date AS today,
-          (SELECT proficiency_level FROM app_user WHERE id = ${userId}::uuid) AS level
+          ${scopeLevelSql(userId)} AS level
         FROM user_settings WHERE user_id = ${userId}::uuid
       ), learned AS (
         SELECT p.meaning_id, wt.word_id, p.learned_at AS at, (p.learned_at AT TIME ZONE cfg.tz)::date AS day,
@@ -42,7 +42,7 @@ export const historyBaseCtes = (userId: string, now: Date) => sql`
 /**
  * Per Word in `source` (a CTE with `word_id`, after `historyBaseCtes`): the mastery denominator, how many of it are learned,
  * and whether every one is learned with stability ≥ masteryStabilityDays. The denominator is the Word's core/common
- * (NULL = common) Meanings, learned or visible to the learner, minus unlearned shared ones below the learner's level;
+ * (NULL = common) Meanings, learned or visible to the learner, minus unlearned shared ones below `scopeLevelSql`;
  * a Word with none falls back to its learned Meanings.
  * Peripheral Meanings never count otherwise, so learning one cannot take mastery away. See docs/word-and-meaning.md.
  */

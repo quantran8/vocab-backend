@@ -21,7 +21,7 @@ signup / login / google / apple ──► token
         │
         ▼
 GET /me ──► (chưa có level/scope?) ──► gửi lựa chọn đã lưu:
-        │      PUT /me/levels → PUT /me/scope → PUT /me/settings
+        │      [PUT /me/levels, chỉ bộ theo trình độ] → PUT /me/scope → PUT /me/settings
         │      (đã có scope: tài khoản cũ, bỏ lựa chọn trên máy)
         ▼
 GET /me/learn-home ──► chọn mode
@@ -87,7 +87,12 @@ Backend proxy sang Supabase Auth. Mọi route đều public.
 {
   "id": "...", "proficiencyLevel": "B1" | null,
   "settings": { "explanationLocale": "vi-VN", "uiLocale": "vi-VN", "timeZone": "...", "dailyNewWordGoal": 5, "sessionMinutes": null, "weeklySessionGoal": 7, "...": "..." },
-  "scope": { "collectionId": "...", "topicIds": ["..."] } | null
+  "scope": {
+    "collectionId": "...", "organizedBy": "level | topic",
+    "topicIds": ["..."],          // bộ theo chủ đề: các chủ đề đã chọn, theo thứ tự của user; bộ theo trình độ: []
+    "priorityTopicIds": ["..."],  // bộ theo trình độ: chủ đề ưu tiên; bộ theo chủ đề: []
+    "sequential": false           // bộ theo chủ đề: "Học lần lượt"
+  } | null
 }
 ```
 
@@ -95,10 +100,10 @@ User mới: `proficiencyLevel` và `scope` là `null` thì đi onboarding. Chưa
 
 | Bước | Request |
 |---|---|
-| Chọn level | `PUT /v1/me/levels` `{proficiencyLevel: "A1".."C2"}`; level chỉ dùng để sắp xếp từ mới (từ ≥ level trước), không loại từ nào |
+| Chọn level | `PUT /v1/me/levels` `{proficiencyLevel: "A1".."C2"}`; level chỉ dùng để sắp xếp từ mới (từ ≥ level trước), không loại từ nào, và **chỉ khi scope là bộ theo trình độ** (§3.2) |
 | Chưa biết level | Làm bài test ngắn thay cho bước trên, xem bên dưới |
-| Danh sách nội dung | `GET /v1/catalog/collections` → `{collections:[{id,slug,title,description,color,topics:[{id,slug,title,description,iosIcon,color}]}]}`, đã localize theo `uiLocale`. `color` (của Collection và của Topic) là `#RRGGBB` hoặc null; `iosIcon` là tên SF Symbol hoặc null. Màu của Topic cố định theo Topic (không theo thứ hạng), dùng ở mọi nơi vẽ Topic đó (vd. §17). Null hoặc symbol không tồn tại trên máy thì app dùng màu/icon mặc định |
-| Chọn phạm vi học | `PUT /v1/me/scope` `{collectionId, topicIds:[1..100]}`. Topic phải published và thuộc collection, nếu không thì `400` |
+| Danh sách nội dung | `GET /v1/catalog/collections` → `{collections:[{id,slug,title,description,color,organizedBy,totalWords,…,levels,topics:[{id,slug,title,description,iosIcon,color,totalWords,…}]}]}` (đủ trường ở §3.2), đã localize theo `uiLocale`. `color` (của Collection và của Topic) là `#RRGGBB` hoặc null; `iosIcon` là tên SF Symbol hoặc null. Màu của Topic cố định theo Topic (không theo thứ hạng), dùng ở mọi nơi vẽ Topic đó (vd. §17). Null hoặc symbol không tồn tại trên máy thì app dùng màu/icon mặc định |
+| Chọn phạm vi học | `PUT /v1/me/scope`. Bộ theo trình độ: `{collectionId, priorityTopicIds?:[0..100]}`. Bộ theo chủ đề: `{collectionId, topicIds:[1..100], sequential?}`, `topicIds` theo thứ tự học. Gửi sai loại (vd. `topicIds` cho bộ theo trình độ), topic không published hoặc không thuộc collection: `400 VALIDATION_FAILED`. Trả lại scope như `GET /me` (§3.2) |
 | Cài đặt | `PUT /v1/me/settings` (strict, ít nhất 1 trường): `explanationLocale`, `uiLocale` (`en-US` hoặc `vi-VN`), `timeZone` (IANA, ví dụ `Asia/Ho_Chi_Minh`), `sessionMinutes` (5, 10 hoặc 15: chế độ Tự động), `dailyNewWordGoal` (1–30: chế độ Tự chọn), `weeklySessionGoal` (1–7), `reviewsPerSession` (1–50 hoặc `null`; `null` theo `dailyNewWordGoal`, ít nhất 5), `dailySpeaking` (boolean), `expandKnownWords` (boolean) |
 
 - `explanationLocale` quyết định ngôn ngữ của nghĩa, câu hỏi và nội dung trong task. Đổi locale ảnh hưởng đến session sau đó, không ảnh hưởng session đã plan.
@@ -153,16 +158,60 @@ App chạy onboarding (level, bài test, collection, topic, lịch học) **trư
 |---|---|---|
 | `GET /v1/public/placement-test?explanationLocale=` | `GET /v1/me/placement-test` | Locale lấy từ query (mặc định `vi-VN`; locale không hỗ trợ: `400`) thay vì settings |
 | `POST /v1/public/placement-test/score` | `POST /v1/me/placement-test`, cùng body và response | **Không lưu level.** Sau khi đăng nhập, app gửi `proficiencyLevel` bằng `PUT /v1/me/levels` |
-| `GET /v1/public/catalog/collections?locale=` | `GET /v1/catalog/collections` | Không có `learnedMeanings`/`totalMeanings`. Locale lấy từ query, locale không hỗ trợ thì dùng `vi-VN` (giống user đã đăng nhập). Thêm `freeLimits: {maxTopics}` để bộ chọn topic chặn đúng như `plan.limits.maxTopics` |
+| `GET /v1/public/catalog/collections?locale=` | `GET /v1/catalog/collections` | Có số từ, số nghĩa, `levels`, `levelRange` (§3.2) nhưng không có `learned*` và `lastLearnedAt`. Locale lấy từ query, locale không hỗ trợ thì dùng `vi-VN` (giống user đã đăng nhập). Thêm `freeLimits: {maxTopics}` để bộ chọn topic chặn đúng như `plan.limits.maxTopics` |
+| `GET /v1/public/catalog/collections/:id/word-count?topicIds=a,b&locale=` | | `{totalWords}`: số từ khác nhau của các chủ đề đã chọn (một từ có thể thuộc nhiều chủ đề nên cộng số trên chip có thể lớn hơn). 1–100 id; id sai: `400` |
 
 Sau khi có token (đăng ký, đăng nhập, Google, Apple):
 
 1. `GET /v1/me`. Nếu `scope` khác null thì đây là tài khoản đã onboard: bỏ lựa chọn trên máy, vào Home.
-2. Ngược lại gửi theo thứ tự `PUT /v1/me/levels` → `PUT /v1/me/scope` → `PUT /v1/me/settings`, rồi xoá lựa chọn trên máy. `PUT /v1/me/scope` vẫn có thể trả `403 FREE_TOPIC_LIMIT` (giới hạn đổi giữa lúc chọn và lúc gửi): đưa user về bước chọn topic.
+2. Ngược lại gửi theo thứ tự `PUT /v1/me/levels` (chỉ khi chọn bộ theo trình độ) → `PUT /v1/me/scope` → `PUT /v1/me/settings`, rồi xoá lựa chọn trên máy. `PUT /v1/me/scope` vẫn có thể trả `403 FREE_TOPIC_LIMIT` (giới hạn đổi giữa lúc chọn và lúc gửi): đưa user về bước chọn topic.
 3. Đăng ký cần xác nhận email (`confirmationRequired: true`): giữ lựa chọn trên máy đến lần đăng nhập sau.
 
-- Cả ba route dùng chung tối đa 60 request mỗi phút cho mỗi IP; vượt thì `429 RATE_LIMITED` như §2.
+- Các route public dùng chung tối đa 60 request mỗi phút cho mỗi IP; vượt thì `429 RATE_LIMITED` như §2.
 - Các route `/v1/me/placement-test` vẫn giữ cho việc làm lại bài test trong Hồ sơ và cho app chưa cập nhật.
+
+### 3.2 Bộ theo trình độ và bộ theo chủ đề
+
+Thiết kế: `ios_app/docs/scope-and-level-proposal.md`. Mỗi Collection có đúng một cách chia, `organizedBy`:
+
+| | `level` (vd. Everyday) | `topic` (IELTS, TOEIC, Business) |
+|---|---|---|
+| Scope | Cả bộ; không chọn topic | Các topic đã chọn (ít nhất 1) |
+| Trình độ | Sắp thứ tự từ mới (từ ≥ level trước, gần nhất trước, rồi từ dễ hơn) và bỏ nghĩa mở rộng dễ hơn level | **Không có tác dụng**: thứ tự theo `curated_rank`, không bỏ nghĩa mở rộng nào, mẫu số "thành thạo" không xét level |
+| Tuỳ chọn | `priorityTopicIds`: từ của các topic này đến trước, hết thì sang từ khác (ưu tiên, không lọc) | `sequential`: học hết topic đầu (theo thứ tự `topicIds`) rồi mới sang topic sau, tự chuyển |
+
+`PUT /v1/me/levels` vẫn lưu level ở bộ theo chủ đề (để giữ khi quay lại bộ theo trình độ), chỉ là không dùng. Từ tự thêm (lộ trình riêng) luôn đến trước ở cả hai loại.
+
+**Catalog** (`GET /v1/catalog/collections`, bản public bỏ các trường `learned*` và `lastLearnedAt`):
+
+```jsonc
+{
+  "id": "...", "title": "Everyday English", "description": "...", "color": null,
+  "organizedBy": "level",
+  "totalWords": 3480, "learnedWords": 120,       // đếm Word khác nhau có nghĩa đã publish theo locale giải thích
+  "totalMeanings": 3900, "learnedMeanings": 130,
+  "levelRange": { "from": "A1", "to": "C2" },   // chỉ bộ theo trình độ; mức có quá ít từ không kéo khoảng ra
+  "unleveledWords": 0,                           // từ chưa có mức: không thuộc hàng mức nào
+  "levels": [                                    // chỉ bộ theo trình độ, A1 → C2, bỏ mức không có từ; bộ theo chủ đề: []
+    { "level": "B1", "totalWords": 980, "learnedWords": 312, "topicCount": 12,
+      "featuredTopicIds": ["...", "...", "..."], // tối đa 3 topic đặc trưng nhất của mức (không phải nhiều từ nhất)
+      "topics": [{ "topicId": "...", "totalWords": 120, "learnedWords": 40 }] }  // mọi topic có từ ở mức này, nhiều từ trước
+  ],
+  "topics": [{ "id": "...", "title": "Travel", "iosIcon": null, "color": null,
+               "totalWords": 410, "learnedWords": 50, "totalMeanings": 450, "learnedMeanings": 52,
+               "lastLearnedAt": "2026-12-09T08:00:00Z" | null }]  // lần gần nhất học một nghĩa của topic
+}
+```
+
+- Mỗi Word có **một** mức trong một bộ: mức của nghĩa Daily sẽ dạy trước (tầng phổ biến cao nhất, rồi mức thấp nhất). Nên tổng các hàng mức + `unleveledWords` = `totalWords`; một Word có thể thuộc nhiều topic.
+- `learnedWords`: Word đã biết (đã học ít nhất một nghĩa, ở bất kỳ bộ nào), cùng định nghĩa với `remainingNewWords`.
+- "và N chủ đề khác" = `topicCount` − số tên app hiện.
+- Card Đang học: ba topic đầu khi mở một mức = topic ưu tiên, rồi `lastLearnedAt` mới nhất, rồi nhiều từ nhất (app tự xếp).
+
+**Learn-home** `scope` có thêm:
+- `organizedBy`; `priorityTopicIds` (bộ theo trình độ, kể cả topic đã học hết; dòng "Ưu tiên …" chỉ tính topic còn `remainingNewWords > 0` trong `scope.topics`).
+- `sequential` và `sequence: {currentTopicId, nextTopicId}` (bộ theo chủ đề khi bật học lần lượt, các topic còn từ theo thứ tự của user; khác thì `null`).
+- `justCompletedTopicIds`: topic ưu tiên (hoặc topic trong thứ tự học lần lượt) mà buổi Daily gần nhất vừa học hết. Còn đến khi plan buổi Daily kế tiếp; dùng cho dòng "Đã học hết Travel…" trên card Bài học hôm nay.
 
 ## 4. Màn hình Home và tiến độ
 
@@ -191,7 +240,7 @@ Sau khi có token (đăng ký, đăng nhập, Google, Apple):
   - Chỉ session `daily` có học từ mới mới chiếm một slot; ôn tập, Random/Weak practice và commit gửi lại thì không.
 - `GET /v1/me/words?limit=50&offset=0&q=` (limit 1–100): từ đã học, mới học nhất trước. Trang ngắn hơn `limit` là hết.
   - `q` (tuỳ chọn, tối đa 64 ký tự) tìm trên từ tiếng Anh và nghĩa, không phân biệt hoa thường và dấu tiếng Việt.
-  - Mỗi meaning có `meaningId`, `learnedAt`, `nextReviewAt` và `meaning: {partOfSpeech, text, ipa?, definition, audio?, examples}`, cùng dữ liệu với learn card (đã áp bản sửa của user). `audio` vắng khi không phát được.
+  - Mỗi meaning có `meaningId`, `learnedAt`, `nextReviewAt` và `meaning: {partOfSpeech, cefrLevel, text, ipa?, definition, audio?, examples}` (`cefrLevel` là mức của nghĩa, null khi dữ liệu chưa có; hiện ở mọi bộ; learn card không có trường này), còn lại cùng dữ liệu với learn card (đã áp bản sửa của user). `audio` vắng khi không phát được.
   - `meaningCount`: tổng số meaning của từ mà user thấy được (cùng phạm vi với `GET /v1/words/{wordId}`), để hiện "1 / 4 nghĩa đã học". `meanings` chỉ gồm nghĩa đã học.
   - `ipaVaries`: `true` khi các meaning user thấy được (cả nghĩa chưa học, cùng phạm vi với `meaningCount`) có IPA mặc định khác nhau; meaning không có IPA tính là một cách đọc riêng. App chỉ hiện IPA ở dòng từ khi `false`. Server cũ không gửi trường này.
   - Không có `memory`, `speaking`, `needsPractice`: xem ở chi tiết từ.
@@ -961,7 +1010,9 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 ```jsonc
 "scope": { "status": "ok | low | exhausted", "remainingNewMeanings": 14, "pendingCustomMeanings": 0, "sessionsLeftEstimate": 3,
            "remainingNewWords": 12, "pendingCustomWords": 0, "remainingExpansions": 3,
-           "topics": [{ "topicId": "...", "remainingNewMeanings": 0, "remainingNewWords": 0, "remainingExpansions": 0, "totalMeanings": 120 }] },
+           "topics": [{ "topicId": "...", "remainingNewMeanings": 0, "remainingNewWords": 0, "remainingExpansions": 0, "totalMeanings": 120 }],
+           "organizedBy": "level | topic", "priorityTopicIds": ["..."], "sequential": false,
+           "sequence": { "currentTopicId": "...", "nextTopicId": "..." } | null, "justCompletedTopicIds": ["..."] },
 "reviewLoad": { "backlog": 34, "dueCap": 10, "effectiveNewPerSession": 2,
                 "newWordReason": "goal | user_override | auto_balanced | checkpoint_gate | scope_limited | scope_exhausted",
                 "override": { "value": 2, "mode": "until_date", "until": "2026-11-15T16:59:59.000Z" } /* hoặc null */,
@@ -974,6 +1025,7 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 - Ở Tự động, `dueCap` và `effectiveNewPerSession` là phần chia của thời lượng (§13.7), `newWordReason: "goal"` nghĩa là theo thời lượng, `override` luôn `null`, `autoBalance` và `promptChoice` luôn `false`.
 - `dueCount` bằng `reviewLoad.backlog`: chỉ đếm nghĩa thuộc diện ôn.
 - Đếm theo **từ** (dùng để hiển thị "Còn 12 từ mới · 3 nghĩa mở rộng"): `remainingNewWords` = số từ chưa biết còn nghĩa trong scope; `pendingCustomWords` = số từ chưa biết trong lộ trình riêng; `remainingExpansions` = số nghĩa chưa học của từ đã biết mà Daily có thể mở rộng (lộ trình riêng luôn tính; khi `expandKnownWords` bật thêm nghĩa lõi/thông dụng từ level user trở lên và nghĩa trong topic đang học), chưa xét từ đã nhớ chắc hay chưa. Theo từng topic: mở rộng là nghĩa chưa học của từ đã biết trong topic, bằng 0 khi toggle tắt. `remainingNewMeanings` / `pendingCustomMeanings` vẫn đếm theo nghĩa như cũ.
+- Bộ theo trình độ: `topics` là mọi topic của bộ (scope là cả bộ). `organizedBy`, `priorityTopicIds`, `sequential`, `sequence`, `justCompletedTopicIds`: xem §3.2.
 - `status = exhausted` khi scope không còn nghĩa nào chưa học (`remainingNewMeanings = 0`). `low` và `sessionsLeftEstimate` tính theo `remainingNewWords`. `effectiveNewPerSession` / `newWordReason` chỉ nói về từ mới; mở rộng không tính vào.
 - `low` nghĩa là còn ít hơn một chặng (`weeklySessionGoal` buổi). `sessionsLeftEstimate` chỉ là ước lượng, null khi không có từ mới mỗi buổi.
 - `promptChoice: true` thì hiện màn Review Load Choice, nhưng **không** hiện giữa session và tối đa một lần mỗi lần mở app. Chọn bất kỳ lựa chọn nào thì gọi `POST /v1/me/review-load/ack {backlog}` (trả `{backlog}`), sau đó `promptChoice` thành false trên mọi thiết bị.
@@ -1013,7 +1065,7 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
   - Collection hoặc Topic không tồn tại: 404. Mảng rỗng: 400.
   - Không có nghĩa nào khớp thì trả plan rỗng.
   - Lọc theo đúng Collection đang tạm dừng vẫn lấy được từ của nó.
-- `GET /v1/catalog/collections`: mỗi Collection và Topic có thêm `learnedMeanings` và `totalMeanings`.
+- `GET /v1/catalog/collections`: mỗi Collection và Topic có thêm `learnedMeanings`/`totalMeanings` và `learnedWords`/`totalWords` (§3.2).
 - `GET /v1/me/journey` và `GET /v1/me/challenge-map` có thêm `newWordsBlockedReason`: `scope_exhausted` hoặc null.
 
 ### 13.7 Chế độ Tự động: chia thời lượng
@@ -1271,7 +1323,7 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 
 ### 16.2 Giới hạn
 
-- **Scope:** user free chỉ giữ collection chọn đầu tiên: `PUT /v1/me/scope` với collection khác trả `403 FREE_COLLECTION_LOCKED` (`details.collectionId` là collection đang giữ); vẫn đổi topic trong collection đó được. Với số topic lớn hơn `limits.maxTopics` trả `403 FREE_TOPIC_LIMIT` (`details.maxTopics`). Scope đã lưu lúc còn Premium được giữ nguyên khi hết hạn; giới hạn áp dụng từ lần lưu sau.
+- **Scope:** user free chỉ giữ collection chọn đầu tiên: `PUT /v1/me/scope` với collection khác trả `403 FREE_COLLECTION_LOCKED` (`details.collectionId` là collection đang giữ); vẫn đổi topic trong collection đó được. Với số topic lớn hơn `limits.maxTopics` trả `403 FREE_TOPIC_LIMIT` (`details.maxTopics`); bộ theo trình độ không tính topic (chủ đề ưu tiên không bị giới hạn). Scope đã lưu lúc còn Premium được giữ nguyên khi hết hạn; giới hạn áp dụng từ lần lưu sau.
 - **Từ mới:** daily chỉ phát hành tối đa `maxNewWords − newWordsUsed` từ mới. Nghĩa mở rộng (gồm "Học nghĩa này") không bị giới hạn này: hết lượt free vẫn có mở rộng. Khi free là giới hạn chặt nhất và thật sự giữ lại từ mới, `newWords.withheldReason` là `free_limit` (§13.3: client không tự plan tiếp). `GET /v1/me/learn-home` có `reviewLoad.newWordReason = "free_limit"` và `freeAllowance: {used, max, remaining}` (null khi không bị giới hạn). Ôn tập không bị giới hạn.
 - **Phát âm:** `POST /sessions/{id}/recording-assess` trả `403 PREMIUM_REQUIRED` cho user free. Client chấm trên máy (event `transcribed`) hoặc gửi `unavailable`. Plan vẫn phát hành task `recording` như cũ.
 - **Phút phát âm (Premium):** chấm trên server không còn vô hạn. Gói năm (`productId` trong `SPEECH_YEARLY_PRODUCT_IDS`) có một tổng số phút cho cả năm đăng ký, tính lại khi gia hạn (`resetsAt` = `premiumUntil`); mọi trường hợp còn lại (gói tháng, redeem code) có số phút theo tháng dương lịch UTC (`resetsAt` = 00:00 UTC ngày 1 tháng sau). Mỗi lần assess trừ độ dài audio gửi lên, làm tròn lên giây, tối thiểu 1 giây, kể cả khi kết quả `invalid`. Hết phút thì assess trả `429 SPEECH_QUOTA_EXCEEDED` (`details` có dạng như `speechAllowance`): client chuyển sang chấm trên máy (`transcribed`) như user free. Đọc `speechAllowance` trong `GET /v1/me` để hiện số phút còn lại; số này chỉ cập nhật khi gọi lại `/me`.
