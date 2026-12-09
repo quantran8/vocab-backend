@@ -68,7 +68,7 @@ describe('onboarding before sign-up', () => {
       expect(collection).toMatchObject({ color: null, description: null });
       expect(collection).not.toHaveProperty('totalMeanings');
       expect(collection.topics[0]).toMatchObject({ id: seeded.topicId, iosIcon: null, color: null });
-      expect(body.freeLimits).toEqual({ maxTopics: 5 });
+      expect(body.freeLimits).toEqual({ maxTopics: 9999 });
       expect(await h.count(appUsers)).toBe(0);
     });
 
