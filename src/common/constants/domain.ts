@@ -351,6 +351,10 @@ export const AI_MEANING_SCOPE = { ALL: 'all', SHARED: 'shared', PRIVATE: 'privat
 export type AiMeaningScope = (typeof AI_MEANING_SCOPE)[keyof typeof AI_MEANING_SCOPE];
 
 export const PERSONAL_COLLECTION_SLUG = 'personal';
+/** How a Collection is divided: by the learner's vocabulary level (the whole Collection is the scope) or by chosen topics. */
+export const ORGANIZED_BY = { LEVEL: 'level', TOPIC: 'topic' } as const;
+export type OrganizedBy = (typeof ORGANIZED_BY)[keyof typeof ORGANIZED_BY];
+export const ORGANIZED_BY_VALUES = Object.values(ORGANIZED_BY);
 
 export const SCOPE_STATUS = { OK: 'ok', LOW: 'low', EXHAUSTED: 'exhausted' } as const;
 export type ScopeStatus = (typeof SCOPE_STATUS)[keyof typeof SCOPE_STATUS];

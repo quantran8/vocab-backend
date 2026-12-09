@@ -1,6 +1,6 @@
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import {
-  CefrLevel, CONTENT_STATUS, DEFAULT_ACCENT, DEFAULT_LOCALE, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, PartOfSpeech, Template, Variant,
+  CefrLevel, CONTENT_STATUS, DEFAULT_ACCENT, DEFAULT_LOCALE, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, ORGANIZED_BY, PartOfSpeech, Template, Variant,
 } from '../common/constants/domain';
 import { Db } from '../db/db';
 import {
@@ -16,6 +16,8 @@ import vocabPack2 from './data/vocab-pack-2.json';
 import vocab from './data/vocab.json';
 
 const SNAPSHOT_REVISION = 1;
+// The demo's one level collection; migration 0040 marks the same slug.
+const LEVEL_COLLECTION_SLUG = 'everyday-english';
 // One fixed colour per demo topic, no purple (Premium's hue).
 const TOPIC_COLORS = ['#2F9BF4', '#F2994A', '#27AE60', '#EB5757', '#F2C94C', '#14B8A6', '#E8618C', '#8D6E63', '#1E3A8A', '#84CC16', '#607D8B', '#B45309', '#0891B2'];
 
@@ -28,7 +30,10 @@ export async function seedDemoContent(db: Db) {
   const authoredItems = [...curatedItems.items, ...vocabPack2.items] as unknown as AuthoredItem[];
 
   await db.transaction(async (tx) => {
-    await tx.insert(collections).values(vocab.collections.map((c) => ({ id: c.id, slug: c.slug, title: c.title, status: CONTENT_STATUS.PUBLISHED }))).onConflictDoNothing();
+    await tx.insert(collections).values(vocab.collections.map((c) => ({
+      id: c.id, slug: c.slug, title: c.title, status: CONTENT_STATUS.PUBLISHED,
+      organizedBy: c.slug === LEVEL_COLLECTION_SLUG ? ORGANIZED_BY.LEVEL : ORGANIZED_BY.TOPIC,
+    }))).onConflictDoNothing();
     await tx.insert(collectionLocalizations).values(vocab.collections.map((c) => ({ collectionId: c.id, locale: DEFAULT_LOCALE, ...c.vi }))).onConflictDoNothing();
     await tx.insert(topics).values(topicRows.map((t) => ({ id: t.id, collectionId: t.collectionId, slug: t.slug, title: t.title, status: CONTENT_STATUS.PUBLISHED }))).onConflictDoNothing();
     // Also colours topics seeded before colours existed; never overwrites an admin's choice.

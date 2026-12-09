@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
-import { NEW_ITEM_KIND, SENSE_TIER, TEMPLATE } from '../src/common/constants/domain';
+import { NEW_ITEM_KIND, ORGANIZED_BY, SENSE_TIER, TEMPLATE } from '../src/common/constants/domain';
 import { POLICY } from '../src/config/policy';
-import { learningSessions, userMeaningProgress } from '../src/db/schema';
+import { collections, learningSessions, userMeaningProgress } from '../src/db/schema';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers } from './support/driver';
 import { seedSenses } from './support/senses';
@@ -123,6 +123,9 @@ describe('new words and expansions', () => {
     expect((await home()).scope.remainingExpansions).toBe(2);
 
     await api('put', '/v1/me/levels').send({ proficiencyLevel: 'C1' }).expect(200);
+    // A topic collection ignores the level; a level collection skips the easier expansion.
+    expect((await home()).scope.remainingExpansions).toBe(2);
+    await h.db.update(collections).set({ organizedBy: ORGANIZED_BY.LEVEL }).where(eq(collections.id, seeded.collectionId));
     expect((await home()).scope.remainingExpansions).toBe(1);
     const p = await plan();
     expect(learnSteps(p).map((s: Json) => s.card.meaningId)).toEqual([word.meaningIds[2]]);

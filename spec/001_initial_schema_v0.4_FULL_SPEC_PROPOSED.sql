@@ -65,7 +65,8 @@ CREATE TABLE collections (
     title TEXT NOT NULL,
     status VARCHAR(16) NOT NULL DEFAULT 'draft'
        CHECK (status IN ('draft','published','archived')),
-    color VARCHAR(7) CHECK (color ~ '^#[0-9A-F]{6}$') -- #RRGGBB shown by apps
+    color VARCHAR(7) CHECK (color ~ '^#[0-9A-F]{6}$'), -- #RRGGBB shown by apps
+    organized_by VARCHAR(8) NOT NULL DEFAULT 'topic' CHECK (organized_by IN ('level','topic')) -- level: the whole collection is the scope
 );
 CREATE TABLE topics (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -97,13 +98,22 @@ CREATE TABLE topic_localizations (
 CREATE TABLE user_learning_scope (
     user_id UUID PRIMARY KEY REFERENCES app_user(id) ON DELETE CASCADE,
     collection_id UUID NOT NULL REFERENCES collections(id),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    sequential BOOLEAN NOT NULL DEFAULT false -- topic collections: new words topic by topic, in position order
 );
 CREATE TABLE user_active_topics (
     user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
     topic_id UUID NOT NULL REFERENCES topics(id),
+    position SMALLINT CHECK (position >= 0), -- the learner's order; NULL for the personal topic
     PRIMARY KEY (user_id, topic_id)
 );
+-- Level collections: topics whose new words come first (ordering only, never a filter).
+CREATE TABLE user_priority_topics (
+    user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+    topic_id UUID NOT NULL REFERENCES topics(id),
+    PRIMARY KEY (user_id, topic_id)
+);
+
 -- Learned Meanings of a paused collection leave review unless they are also in the active collection or the learner's own words.
 CREATE TABLE user_collection_review_pauses (
     user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
@@ -411,6 +421,8 @@ CREATE TABLE user_meaning_progress (
     learned_via_topic_id UUID REFERENCES topics(id) ON DELETE SET NULL, -- topic the Meaning was first learned from
     stability NUMERIC(12,4) NOT NULL CHECK (stability > 0), -- FSRS stability, days
     difficulty NUMERIC(6,4) NOT NULL CHECK (difficulty BETWEEN 1 AND 10), -- FSRS difficulty
+    learned_level VARCHAR(2) CHECK (learned_level IN ('A1','A2','B1','B2','C1','C2')), -- metrics: the level new words were ordered by
+    declared_known BOOLEAN NOT NULL DEFAULT false, -- metrics: learned with "I know this meaning"
     PRIMARY KEY (user_id, meaning_id)
 );
 CREATE INDEX idx_progress_due ON user_meaning_progress(user_id, next_review_at);

@@ -1,18 +1,27 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { sql, SQL } from 'drizzle-orm';
-import { CHECKPOINT_STATE, DEFAULT_ACCENT, NewWordOverrideMode, SPEAKING_STATUS, StoredSpeakingStatus } from '../../../common/constants/domain';
+import {
+  CHECKPOINT_STATE, DEFAULT_ACCENT, NewWordOverrideMode, OrganizedBy, SESSION_MODE, SESSION_STATUS, SPEAKING_STATUS, StoredSpeakingStatus,
+} from '../../../common/constants/domain';
 import { DB, Db } from '../../../db/db';
 import { MeaningOverride } from '../../practice-resolver/meaning-override';
 import { MeaningSnapshot } from '../../practice-resolver/task.types';
 import { needPracticeWordsSql, weakMeaningsSql, weakSince } from '../../review-load/repositories/weak-scope.sql';
 import {
-  backlogSql, expansionCountsSql, knownWordSql, pendingCustomSql, pendingCustomWordsSql, remainingNewSql, remainingNewWordsSql, scopeMembershipSql, tierRankSql, unlearnedSql,
+  backlogSql, expansionCountsSql, knownWordSql, pendingCustomSql, pendingCustomWordsSql, remainingNewSql, remainingNewWordsSql, scopeLevelSql, scopeMembershipSql,
+  tierRankSql, unlearnedSql,
 } from '../../review-load/repositories/review-scope.sql';
 
 export type LearnHomeRow = {
   dueCount: number; checkpointAvailable: number; checkpointSessionsDone: number; checkpointSessionsRequired: number; learnedTotal: number;
   remaining: number; pendingCustom: number; remainingNewWords: number; pendingCustomWords: number; remainingExpansions: number; expansionsReady: number;
-  topics: { topicId: string; remainingNewMeanings: number; remainingNewWords: number; remainingExpansions: number; totalMeanings: number }[];
+  topics: {
+    topicId: string; remainingNewMeanings: number; remainingNewWords: number; remainingExpansions: number; totalMeanings: number;
+    position: number | null; priority: boolean;
+  }[];
+  organizedBy: OrganizedBy | null; sequential: boolean;
+  /** Scope topics the latest Daily finished, while no later Daily was planned. */
+  lastCompletedTopicIds: string[] | null;
   dailyNewWordGoal: number | null; reviewsPerSession: number | null; autoBalanceNewWords: boolean;
   sessionMinutes: number | null; dailySpeaking: boolean; expandKnownWords: boolean;
   overrideValue: number | null; overrideMode: NewWordOverrideMode | null; overrideUntil: string | null;
@@ -85,7 +94,10 @@ export class ProgressRepository {
         ex.remaining AS "remainingExpansions",
         ex.ready AS "expansionsReady",
         (SELECT COALESCE(json_agg(json_build_object('topicId', x.topic_id, 'remainingNewMeanings', x.remaining, 'remainingNewWords', x.new_words,
-            'remainingExpansions', x.expansions, 'totalMeanings', x.total) ORDER BY x.topic_id), '[]'::json)
+            'remainingExpansions', x.expansions, 'totalMeanings', x.total,
+            'position', (SELECT uat.position FROM user_active_topics uat WHERE uat.user_id = ${userId}::uuid AND uat.topic_id = x.topic_id),
+            'priority', EXISTS (SELECT 1 FROM user_priority_topics pt WHERE pt.user_id = ${userId}::uuid AND pt.topic_id = x.topic_id))
+          ORDER BY x.topic_id), '[]'::json)
          FROM (
            SELECT sm.topic_id, count(DISTINCT sm.meaning_id)::int AS total,
              (count(DISTINCT sm.meaning_id) FILTER (WHERE ${unlearnedSql(userId, sql`sm.meaning_id`)}))::int AS remaining,
@@ -100,10 +112,16 @@ export class ProgressRepository {
         us.daily_new_word_goal::int AS "dailyNewWordGoal", us.reviews_per_session::int AS "reviewsPerSession", us.auto_balance_new_words AS "autoBalanceNewWords",
         us.session_minutes::int AS "sessionMinutes", us.daily_speaking AS "dailySpeaking", us.expand_known_words AS "expandKnownWords",
         us.new_word_override::int AS "overrideValue", us.new_word_override_mode AS "overrideMode", us.new_word_override_until AS "overrideUntil",
-        (SELECT last_prompted_backlog FROM user_review_load_prompts WHERE user_id = ${userId}::uuid) AS "lastPromptedBacklog"
+        (SELECT last_prompted_backlog FROM user_review_load_prompts WHERE user_id = ${userId}::uuid) AS "lastPromptedBacklog",
+        c.organized_by AS "organizedBy", COALESCE(s.sequential, false) AS sequential,
+        (SELECT CASE WHEN ls.status = ${SESSION_STATUS.COMMITTED} THEN ls.commit_response->'scopeEvents'->'completedTopicIds' END
+         FROM learning_sessions ls WHERE ls.user_id = ${userId}::uuid AND ls.mode = ${SESSION_MODE.DAILY}
+         -- Ids are UUID v7, so they break a tie in the same instant by creation order.
+         ORDER BY ls.issued_at DESC, ls.id DESC LIMIT 1) AS "lastCompletedTopicIds"
       FROM user_settings us
-      CROSS JOIN LATERAL (${expansionCountsSql(userId, locale, sql`us.expand_known_words`,
-        sql`(SELECT proficiency_level FROM app_user WHERE id = ${userId}::uuid)`)}) ex
+      LEFT JOIN user_learning_scope s ON s.user_id = us.user_id
+      LEFT JOIN collections c ON c.id = s.collection_id
+      CROSS JOIN LATERAL (${expansionCountsSql(userId, locale, sql`us.expand_known_words`, scopeLevelSql(userId))}) ex
       WHERE us.user_id = ${userId}::uuid`);
     return row;
   }

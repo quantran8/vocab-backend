@@ -1,9 +1,9 @@
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
-import { FSRS_GRADE, MEMORY_SIGNAL, SENSE_TIER, TEMPLATE, VALIDITY } from '../src/common/constants/domain';
+import { FSRS_GRADE, MEMORY_SIGNAL, ORGANIZED_BY, SENSE_TIER, TEMPLATE, VALIDITY } from '../src/common/constants/domain';
 import { ApiError } from '../src/common/http/api-error';
 import { POLICY } from '../src/config/policy';
 import {
-  appUsers, checkpointChallengeMeanings, checkpointChallenges, learningSessions, meaningLocalizations, meaningPublications, meanings as meaningsTable, memoryObservations, practiceItems,
+  appUsers, checkpointChallengeMeanings, collections, checkpointChallenges, learningSessions, meaningLocalizations, meaningPublications, meanings as meaningsTable, memoryObservations, practiceItems,
   speechAssessmentReceipts, topicMeanings, topics, userMeaningProgress, userSettings, userSpeakingProgress, words as wordsTable,
 } from '../src/db/schema';
 import { AdminService } from '../src/modules/admin/services/admin.service';
@@ -839,6 +839,8 @@ describe('Vocab Flow API', () => {
 
     it('C36 C37 contextual items reach only learners at or above the rated level', async () => {
       const seeded = await onboard(words(5), 'A1');
+      // The learner's level caps context only in a level collection.
+      await h.db.update(collections).set({ organizedBy: ORGANIZED_BY.LEVEL });
       await learnOne();
       const admin = h.app.get(AdminService);
       const content = (text: string) => ({
@@ -869,6 +871,16 @@ describe('Vocab Flow API', () => {
       const highLevel = await issuedText();
       expect(highLevel).toContain('"rated context"');
       expect(highLevel).not.toContain('unrated context');
+
+      // A topic collection caps the sentence by the Meaning's own level (B1 here), whatever the learner's.
+      await h.db.update(collections).set({ organizedBy: ORGANIZED_BY.TOPIC });
+      expect(await issuedText()).not.toContain('rated context');
+      await h.db.update(appUsers).set({ proficiencyLevel: null });
+      await h.db.update(meaningsTable).set({ cefrLevel: 'C1' }).where(eq(meaningsTable.id, seeded.meaningIds[0]));
+      await h.app.get(PublicationService).publish(seeded.meaningIds[0], 'vi-VN');
+      const byMeaning = await issuedText();
+      expect(byMeaning).toContain('"rated context"');
+      expect(byMeaning).not.toContain('unrated context');
     });
 
     it('weak practice picks Meanings with recent failures only', async () => {
