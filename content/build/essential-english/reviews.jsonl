@@ -2784,3 +2784,208 @@
 {"key":"blow|verb","sourceHash":"1eefaaddb938bb11","model":"claude-code","problems":[{"key":"blow|verb","gloss":null,"kind":"missing_core","note":"Add 'clear your nose' (blow your nose: to force air through your nose to clear it, usually into a tissue), about B1. It is common, listed in learner's dictionaries, and translated differently from 'move air' (vi 'xì mũi', not 'thổi'). The entry has room for it."}]}
 {"key":"blow|noun","sourceHash":"5e8b00d690f644e8","model":"claude-code","problems":[]}
 {"key":"blow|verb","sourceHash":"bc0e9752baaabcd2","model":"claude-code","problems":[]}
+{"key":"invest|verb","sourceHash":"6897f04c1207e91c","model":"claude-code","problems":[]}
+{"key":"proceed|verb","sourceHash":"5d4b861ce29b7d54","model":"claude-code","problems":[]}
+{"key":"wash|noun","sourceHash":"18347ab47b88c16c","model":"claude-code","problems":[]}
+{"key":"wash|verb","sourceHash":"2bc7da6c2a1bdb38","model":"claude-code","problems":[]}
+{"key":"actor|noun","sourceHash":"2618356cfa1d309d","model":"claude-code","problems":[]}
+{"key":"glad|adjective","sourceHash":"a6138eb26862dda5","model":"claude-code","problems":[]}
+{"key":"tape|noun","sourceHash":"4c4229358502563f","model":"claude-code","problems":[]}
+{"key":"tape|verb","sourceHash":"ab3ae477b55fcf53","model":"claude-code","problems":[]}
+{"key":"whereas|conjunction","sourceHash":"48ed8aa857ca30e4","model":"claude-code","problems":[]}
+{"key":"opposite|adjective","sourceHash":"d2e3b0c6836c70ba","model":"claude-code","problems":[]}
+{"key":"opposite|adverb","sourceHash":"9d17efc99a70c557","model":"claude-code","problems":[]}
+{"key":"opposite|noun","sourceHash":"a97e039c7b7b81fa","model":"claude-code","problems":[]}
+{"key":"opposite|preposition","sourceHash":"758b6aa6cb54111c","model":"claude-code","problems":[{"key":"opposite|preposition","gloss":"across from","kind":"duplicate","note":"Trùng nghĩa không gian với tính từ “across from and facing”; gộp để tránh hai mục cùng nghĩa."}]}
+{"key":"stone|noun","sourceHash":"ddb1d31a1ce8c761","model":"claude-code","problems":[]}
+{"key":"sum|noun","sourceHash":"c43ba6fa023a5f60","model":"claude-code","problems":[]}
+{"key":"murder|noun","sourceHash":"49c32dff665d066a","model":"claude-code","problems":[]}
+{"key":"murder|verb","sourceHash":"13be8ff1d8d24e64","model":"claude-code","problems":[]}
+{"key":"monitor|noun","sourceHash":"7b91e8233222a614","model":"claude-code","problems":[]}
+{"key":"monitor|verb","sourceHash":"e080e62bf5e402e1","model":"claude-code","problems":[]}
+{"key":"soldier|noun","sourceHash":"79bbd6b3750aa3e9","model":"claude-code","problems":[]}
+{"key":"finance|noun","sourceHash":"1145a6cbbc93f62f","model":"claude-code","problems":[]}
+{"key":"finance|verb","sourceHash":"27f182ed71061bf4","model":"claude-code","problems":[]}
+{"key":"hate|noun","sourceHash":"e5429d7a6c0fce80","model":"claude-code","problems":[]}
+{"key":"hate|verb","sourceHash":"cea1055a0159cb14","model":"claude-code","problems":[]}
+{"key":"egg|noun","sourceHash":"769b502678434b50","model":"claude-code","problems":[]}
+{"key":"concert|noun","sourceHash":"e05a4622ca1446f9","model":"claude-code","problems":[]}
+{"key":"shock|noun","sourceHash":"ec36c63f68f6b4e1","model":"claude-code","problems":[]}
+{"key":"shock|verb","sourceHash":"a2ecbaffb3556800","model":"claude-code","problems":[]}
+{"key":"comfortable|adjective","sourceHash":"b92312da14cf17aa","model":"claude-code","problems":[]}
+{"key":"usual|adjective","sourceHash":"71f09b8255309bf3","model":"claude-code","problems":[]}
+{"key":"carefully|adverb","sourceHash":"2b59ed7bfcc0d1e1","model":"claude-code","problems":[]}
+{"key":"pack|noun","sourceHash":"05cd97684ec9670a","model":"claude-code","problems":[{"key":"pack|noun","gloss":"a complete set of items","kind":"duplicate","note":"Trùng ý với “a wrapped set of goods”: cả hai đều là một nhóm đồ được đóng gói/bán cùng nhau."}]}
+{"key":"pack|verb","sourceHash":"8d9335ea085884ba","model":"claude-code","problems":[]}
+{"key":"recall|verb","sourceHash":"f6f8d27415b782b0","model":"claude-code","problems":[]}
+{"key":"wine|noun","sourceHash":"4ee7b1b22f0ceb9d","model":"claude-code","problems":[]}
+{"key":"camera|noun","sourceHash":"09ac21ba1dbb5543","model":"claude-code","problems":[{"key":"camera|noun","gloss":"a device for recording video","kind":"duplicate","note":"Đây vẫn là thiết bị camera; gộp với nghĩa chụp ảnh hoặc đổi thành một nghĩa riêng rõ ràng cho video camera."}]}
+{"key":"swim|noun","sourceHash":"26e924feee20c676","model":"claude-code","problems":[]}
+{"key":"swim|verb","sourceHash":"9c49cd5ba817ee8e","model":"claude-code","problems":[]}
+{"key":"manufacture|noun","sourceHash":"f76ebd412f71b8f0","model":"claude-code","problems":[]}
+{"key":"manufacture|verb","sourceHash":"ee7c8e59f6ad94cb","model":"claude-code","problems":[]}
+{"key":"theater|noun","sourceHash":"69da9323884ea47c","model":"claude-code","problems":[]}
+{"key":"cycle|noun","sourceHash":"d7403532a0c22c31","model":"claude-code","problems":[]}
+{"key":"cycle|verb","sourceHash":"d2d72798063bc455","model":"claude-code","problems":[]}
+{"key":"coffee|noun","sourceHash":"addc117910129a16","model":"claude-code","problems":[]}
+{"key":"totally|adverb","sourceHash":"15a6a165beb201b9","model":"claude-code","problems":[]}
+{"key":"museum|noun","sourceHash":"8a63cfac04fa1963","model":"claude-code","problems":[]}
+{"key":"visitor|noun","sourceHash":"8cd892de6bcb1a2c","model":"claude-code","problems":[]}
+{"key":"freedom|noun","sourceHash":"505aea4ef6d902e3","model":"claude-code","problems":[]}
+{"key":"construction|noun","sourceHash":"c76fff0a3d9b40f1","model":"claude-code","problems":[]}
+{"key":"dear|adjective","sourceHash":"e14a70a3839e94c7","model":"claude-code","problems":[{"key":"dear|adjective","gloss":"costing a lot of money","kind":"example_mismatch","note":"“Sells dear clothes” không tự nhiên trong tiếng Anh hiện đại; thay bằng cách diễn đạt tự nhiên hơn, chẳng hạn “clothes are dear in that shop”."}]}
+{"key":"dear|noun","sourceHash":"91cc07d7f48abd25","model":"claude-code","problems":[]}
+{"key":"objective|adjective","sourceHash":"4146d0b38edea314","model":"claude-code","problems":[]}
+{"key":"objective|noun","sourceHash":"bc2d53932a7dd898","model":"claude-code","problems":[]}
+{"key":"moreover|adverb","sourceHash":"a58141abf885a7be","model":"claude-code","problems":[]}
+{"key":"onto|preposition","sourceHash":"7599347a0b9df7cc","model":"claude-code","problems":[]}
+{"key":"historical|adjective","sourceHash":"147ac116e97c78f9","model":"claude-code","problems":[{"key":"historical|adjective","gloss":"connected with the study of history","kind":"wrong_definition","note":"Định nghĩa quá hẹp: historical là liên quan đến lịch sử/quá khứ, không nhất thiết liên quan đến việc nghiên cứu lịch sử."}]}
+{"key":"oppose|verb","sourceHash":"af636fa199ba6cd1","model":"claude-code","problems":[]}
+{"key":"branch|noun","sourceHash":"557157c62244cdd1","model":"claude-code","problems":[]}
+{"key":"branch|verb","sourceHash":"798780f5ab63270b","model":"claude-code","problems":[]}
+{"key":"vehicle|noun","sourceHash":"2de8c8e8c2f0c3d8","model":"claude-code","problems":[]}
+{"key":"scientist|noun","sourceHash":"195f941daf818573","model":"claude-code","problems":[]}
+{"key":"route|noun","sourceHash":"f76d3185f77a9176","model":"claude-code","problems":[]}
+{"key":"bind|verb","sourceHash":"e29881660a5193e2","model":"claude-code","problems":[]}
+{"key":"belong|verb","sourceHash":"581c264e15d7cd6e","model":"claude-code","problems":[]}
+{"key":"taste|noun","sourceHash":"4a3faceaa2b7a213","model":"claude-code","problems":[{"key":"taste|noun","gloss":"flavor in the mouth","kind":"merged","note":"Định nghĩa gộp hương vị của thức ăn với giác quan cảm nhận vị; tách thành hai ý nghĩa riêng."},{"key":"taste|noun","gloss":"small sample or experience","kind":"merged","note":"Gộp mẫu thử nhỏ (taste of pie) với trải nghiệm thoáng qua (taste of success); tách hai nghĩa."}]}
+{"key":"taste|verb","sourceHash":"d132e3b043e6b6da","model":"claude-code","problems":[{"key":"taste|verb","gloss":"try a small amount","kind":"duplicate","note":"Trùng với “notice flavor”: nếm một lượng nhỏ để nhận biết hương vị là cùng một nghĩa."}]}
+{"key":"tonight|adverb","sourceHash":"7fb48b8215600c59","model":"claude-code","problems":[]}
+{"key":"tonight|noun","sourceHash":"cc24622855c7828f","model":"claude-code","problems":[{"key":"tonight|noun","gloss":"this evening or night","kind":"duplicate","note":"Cùng chỉ buổi tối/đêm hôm nay như nghĩa trạng từ; tránh lặp lại cùng nghĩa giữa hai mục."}]}
+{"key":"fashion|noun","sourceHash":"ab5a712cb0354aba","model":"claude-code","problems":[]}
+{"key":"danger|noun","sourceHash":"02348e0bb131982d","model":"claude-code","problems":[]}
+{"key":"bomb|noun","sourceHash":"3d9416cb3b202d29","model":"claude-code","problems":[]}
+{"key":"bomb|verb","sourceHash":"43549a8bff3e6fd8","model":"claude-code","problems":[]}
+{"key":"army|noun","sourceHash":"c113549c788ca274","model":"claude-code","problems":[]}
+{"key":"dangerous|adjective","sourceHash":"3cffbbe2cba5953a","model":"claude-code","problems":[]}
+{"key":"decrease|noun","sourceHash":"aa52e6a8bd0907b1","model":"claude-code","problems":[]}
+{"key":"decrease|verb","sourceHash":"d791967c81abed09","model":"claude-code","problems":[]}
+{"key":"hurt|adjective","sourceHash":"db3da637f4cefe5b","model":"claude-code","problems":[]}
+{"key":"hurt|verb","sourceHash":"2806f1cca7720d24","model":"claude-code","problems":[{"key":"hurt|verb","gloss":"feel physical pain","kind":"duplicate","note":"Trùng với “cause physical pain”; nghĩa và cách dịch không tách biệt, có thể gộp nghĩa chủ động và nội động từ."}]}
+{"key":"council|noun","sourceHash":"6715be80463766f4","model":"claude-code","problems":[]}
+{"key":"editor|noun","sourceHash":"2dd793ffe06b8f84","model":"claude-code","problems":[]}
+{"key":"normally|adverb","sourceHash":"68c7c447e20ae24c","model":"claude-code","problems":[]}
+{"key":"sight|noun","sourceHash":"31304944882b1db8","model":"claude-code","problems":[]}
+{"key":"generate|verb","sourceHash":"ddec4023af1f76a1","model":"claude-code","problems":[{"key":"generate|verb","gloss":"cause or provide","kind":"duplicate","note":"Các ví dụ interest và money vẫn là tạo ra/sản sinh, trùng nghĩa “produce or create”; gộp hai mục."}]}
+{"key":"gift|noun","sourceHash":"3f77359725538859","model":"claude-code","problems":[]}
+{"key":"delivery|noun","sourceHash":"4198df5aae2a3106","model":"claude-code","problems":[]}
+{"key":"deny|verb","sourceHash":"e3e00eac45f7d7c5","model":"claude-code","problems":[]}
+{"key":"guest|noun","sourceHash":"b2a6174a87f066c4","model":"claude-code","problems":[]}
+{"key":"anybody|pronoun","sourceHash":"ee984b90548421d0","model":"claude-code","problems":[]}
+{"key":"bedroom|noun","sourceHash":"102a2a900b63fd09","model":"claude-code","problems":[]}
+{"key":"quote|noun","sourceHash":"17bedd7d64ab4ec2","model":"claude-code","problems":[]}
+{"key":"quote|verb","sourceHash":"4064a852ed093db2","model":"claude-code","problems":[]}
+{"key":"climb|noun","sourceHash":"7d63aab73439c9d1","model":"claude-code","problems":[]}
+{"key":"climb|verb","sourceHash":"0c6c6ee7e329d0c7","model":"claude-code","problems":[]}
+{"key":"basically|adverb","sourceHash":"5b33ead10396e879","model":"claude-code","problems":[]}
+{"key":"violence|noun","sourceHash":"809fc9638a6d5f98","model":"claude-code","problems":[]}
+{"key":"minister|noun","sourceHash":"f5518f6ebf532ad8","model":"claude-code","problems":[{"key":"minister|noun","gloss":"diplomatic government representative","kind":"wrong_definition","note":"Mô tả này tương đương ambassador nói chung; nếu giữ nghĩa minister ngoại giao, cần giới hạn rõ chức danh/cấp bậc ngoại giao."}]}
+{"key":"mainly|adverb","sourceHash":"aa25e4503868af6c","model":"claude-code","problems":[]}
+{"key":"mouth|noun","sourceHash":"4a54cc9b09457eb9","model":"claude-code","problems":[]}
+{"key":"noise|noun","sourceHash":"a3a8a483e8bd0058","model":"claude-code","problems":[]}
+{"key":"manner|noun","sourceHash":"cbda3eda20697510","model":"claude-code","problems":[]}
+{"key":"gun|noun","sourceHash":"3a3b96f8d8a7c41c","model":"claude-code","problems":[]}
+{"key":"square|adjective","sourceHash":"a2d61f6dbe9b5098","model":"claude-code","problems":[]}
+{"key":"square|noun","sourceHash":"d0b4a02f48e43b48","model":"claude-code","problems":[{"key":"square|noun","gloss":"four-sided shape","kind":"wrong_definition","note":"Thiếu điều kiện các góc vuông; bốn cạnh bằng nhau vẫn có thể là hình thoi. Nêu rõ hình vuông có bốn cạnh bằng nhau và bốn góc vuông."}]}
+{"key":"occasion|noun","sourceHash":"95a301c976fc09ba","model":"claude-code","problems":[{"key":"occasion|noun","gloss":"reason or opportunity","kind":"merged","note":"“Reason” (lý do) và “opportunity” (cơ hội) là hai ý khác nhau; tách nghĩa thay vì gộp."}]}
+{"key":"occasion|verb","sourceHash":"26b6c6c8f189f447","model":"claude-code","problems":[]}
+{"key":"familiar|adjective","sourceHash":"f9eb3b45916ca8b9","model":"claude-code","problems":[]}
+{"key":"ignore|verb","sourceHash":"01a81db956f227ff","model":"claude-code","problems":[{"key":"ignore|verb","gloss":"fail to notice","kind":"duplicate","note":"Các ví dụ thể hiện việc cố ý phớt lờ, cùng ý với “pay no attention”; gộp nghĩa và không định nghĩa là vô tình không nhận ra."},{"key":"ignore|verb","gloss":"fail to notice","kind":"example_mismatch","note":"“I did not see him because I ignored the sign” thiếu liên hệ logic giữa tấm biển và người đó; thay bằng ví dụ tự nhiên cho việc cố ý không chú ý."}]}
+{"key":"destroy|verb","sourceHash":"f55673aef594d9ae","model":"claude-code","problems":[]}
+{"key":"affair|noun","sourceHash":"e2ed653277882a05","model":"claude-code","problems":[]}
+{"key":"civil|adjective","sourceHash":"d532f6662a869b77","model":"claude-code","problems":[{"key":"civil|adjective","gloss":"not military","kind":"example_mismatch","note":"“Civil war” chỉ nội chiến, không minh họa nghĩa “không thuộc quân đội”; chuyển ví dụ sang nghĩa phù hợp hoặc thay ví dụ."}]}
+{"key":"locate|verb","sourceHash":"73db2967f3b679e3","model":"claude-code","problems":[]}
+{"key":"citizen|noun","sourceHash":"2f4dd96b149e3c7c","model":"claude-code","problems":[]}
+{"key":"temperature|noun","sourceHash":"6d94e90194dbfd42","model":"claude-code","problems":[]}
+{"key":"gold|adjective","sourceHash":"5202fd2317ef8381","model":"claude-code","problems":[]}
+{"key":"gold|noun","sourceHash":"8a380f713063b6d4","model":"claude-code","problems":[{"key":"gold|noun","gloss":"deep yellow color","kind":"wrong_part_of_speech","note":"Cả hai ví dụ dùng gold như tính từ bổ nghĩa/hoàn thành vị ngữ; thay bằng ví dụ dùng danh từ chỉ màu sắc."}]}
+{"key":"domestic|adjective","sourceHash":"8c04f4dd5671a5bf","model":"claude-code","problems":[]}
+{"key":"load|noun","sourceHash":"4b75a625a4de19d8","model":"claude-code","problems":[]}
+{"key":"load|verb","sourceHash":"df9a42e1f48aa62c","model":"claude-code","problems":[]}
+{"key":"belief|noun","sourceHash":"77459282287c48bb","model":"claude-code","problems":[]}
+{"key":"troop|noun","sourceHash":"28f34de10e7310f5","model":"claude-code","problems":[]}
+{"key":"technical|adjective","sourceHash":"efab185f610088d7","model":"claude-code","problems":[]}
+{"key":"remind|verb","sourceHash":"57d16db5e6a764a8","model":"claude-code","problems":[]}
+{"key":"arrangement|noun","sourceHash":"8bd540aca422afa2","model":"claude-code","problems":[]}
+{"key":"skin|noun","sourceHash":"7aed7b90ec94297d","model":"claude-code","problems":[]}
+{"key":"prison|noun","sourceHash":"6dcab890e5d68e84","model":"claude-code","problems":[]}
+{"key":"switch|noun","sourceHash":"d391d20ab7fda1e2","model":"claude-code","problems":[{"key":"switch|noun","gloss":"a change","kind":"wrong_definition","note":"Định nghĩa giới hạn ở việc thay thế có chủ ý, nhưng ví dụ mưa chuyển thành tuyết là một sự thay đổi/chuyển biến; mở rộng thành “a change from one thing to another”."}]}
+{"key":"switch|verb","sourceHash":"41538850f046051e","model":"claude-code","problems":[]}
+{"key":"acquire|verb","sourceHash":"3d9fd7d8a35623f3","model":"claude-code","problems":[]}
+{"key":"corporate|adjective","sourceHash":"741eaf29a42d963b","model":"claude-code","problems":[]}
+{"key":"opposite|adjective","sourceHash":"d2e3b0c6836c70ba","model":"claude-code","problems":[]}
+{"key":"opposite|adverb","sourceHash":"9d17efc99a70c557","model":"claude-code","problems":[]}
+{"key":"opposite|noun","sourceHash":"a97e039c7b7b81fa","model":"claude-code","problems":[]}
+{"key":"opposite|preposition","sourceHash":"e3161ee6c354b04f","model":"claude-code","problems":[]}
+{"key":"pack|noun","sourceHash":"c1419814b8626d17","model":"claude-code","problems":[]}
+{"key":"pack|verb","sourceHash":"8d9335ea085884ba","model":"claude-code","problems":[]}
+{"key":"camera|noun","sourceHash":"54511e05ce4fee1c","model":"claude-code","problems":[]}
+{"key":"dear|adjective","sourceHash":"f42f1ab3bea37e9e","model":"claude-code","problems":[]}
+{"key":"dear|noun","sourceHash":"91cc07d7f48abd25","model":"claude-code","problems":[]}
+{"key":"historical|adjective","sourceHash":"27a20433821291ef","model":"claude-code","problems":[{"key":"historical|adjective","gloss":"real rather than legendary","kind":"example_mismatch","note":"“Historical evidence” chỉ điều liên quan đến lịch sử/quá khứ, không minh họa nghĩa “có thật chứ không phải truyền thuyết”; thay ví dụ này."}]}
+{"key":"taste|noun","sourceHash":"7786be93f52783cd","model":"claude-code","problems":[]}
+{"key":"taste|verb","sourceHash":"b963e609999e0679","model":"claude-code","problems":[]}
+{"key":"tonight|adverb","sourceHash":"7fb48b8215600c59","model":"claude-code","problems":[]}
+{"key":"tonight|noun","sourceHash":"67346a86b12079b0","model":"claude-code","problems":[]}
+{"key":"hurt|adjective","sourceHash":"db3da637f4cefe5b","model":"claude-code","problems":[]}
+{"key":"hurt|verb","sourceHash":"fc12e8efb201e289","model":"claude-code","problems":[]}
+{"key":"generate|verb","sourceHash":"b54d48c86362ac2d","model":"claude-code","problems":[]}
+{"key":"minister|noun","sourceHash":"17405e128aed834c","model":"claude-code","problems":[]}
+{"key":"square|adjective","sourceHash":"a2d61f6dbe9b5098","model":"claude-code","problems":[]}
+{"key":"square|noun","sourceHash":"b4cd0c1392f256ee","model":"claude-code","problems":[]}
+{"key":"occasion|noun","sourceHash":"f2818092880c628c","model":"claude-code","problems":[]}
+{"key":"occasion|verb","sourceHash":"26b6c6c8f189f447","model":"claude-code","problems":[]}
+{"key":"ignore|verb","sourceHash":"ba72fdc5f55bfcdd","model":"claude-code","problems":[]}
+{"key":"civil|adjective","sourceHash":"908f98b9743ba492","model":"claude-code","problems":[]}
+{"key":"gold|adjective","sourceHash":"5202fd2317ef8381","model":"claude-code","problems":[]}
+{"key":"gold|noun","sourceHash":"e3158dc581155919","model":"claude-code","problems":[]}
+{"key":"switch|noun","sourceHash":"edd909f8f94ed9af","model":"claude-code","problems":[]}
+{"key":"switch|verb","sourceHash":"41538850f046051e","model":"claude-code","problems":[]}
+{"key":"historical|adjective","sourceHash":"8dfadb053001a0e8","model":"claude-code","problems":[]}
+{"key":"comfortable|adjective","sourceHash":"e5b8ebc6c996fcf6","model":"claude-code","problems":[]}
+{"key":"hurt|adjective","sourceHash":"8ea362e6598af6a1","model":"claude-code","problems":[]}
+{"key":"hurt|verb","sourceHash":"e03449c246e2568a","model":"claude-code","problems":[]}
+{"key":"proceed|verb","sourceHash":"3f032fc3e2e8e6af","model":"claude-code","problems":[]}
+{"key":"sum|noun","sourceHash":"69235f6e2193488f","model":"claude-code","problems":[]}
+{"key":"finance|noun","sourceHash":"86d5c83da3a8ef18","model":"claude-code","problems":[]}
+{"key":"finance|verb","sourceHash":"27f182ed71061bf4","model":"claude-code","problems":[]}
+{"key":"comfortable|adjective","sourceHash":"a14898e37e434609","model":"claude-code","problems":[]}
+{"key":"manufacture|noun","sourceHash":"f76ebd412f71b8f0","model":"claude-code","problems":[]}
+{"key":"manufacture|verb","sourceHash":"d2d0b50e75d85639","model":"claude-code","problems":[]}
+{"key":"coffee|noun","sourceHash":"9eca76767158e381","model":"claude-code","problems":[]}
+{"key":"freedom|noun","sourceHash":"19c0e286cb9c0ee2","model":"claude-code","problems":[]}
+{"key":"dear|adjective","sourceHash":"f42f1ab3bea37e9e","model":"claude-code","problems":[{"key":"dear|adjective","gloss":null,"kind":"missing_core","note":"Add the letter/email greeting sense (Dear Anna, Dear Sir): learners meet it at A1-A2 and translate it differently from \"loved\" (thân gửi vs thân mến)."}]}
+{"key":"dear|noun","sourceHash":"4664522a2da41bbc","model":"claude-code","problems":[]}
+{"key":"moreover|adverb","sourceHash":"e0a4470bb6980eb6","model":"claude-code","problems":[]}
+{"key":"historical|adjective","sourceHash":"f3d3531c2011cf82","model":"claude-code","problems":[]}
+{"key":"oppose|verb","sourceHash":"918f30e04aa0133a","model":"claude-code","problems":[]}
+{"key":"bind|verb","sourceHash":"1bef693c6a2bf4e9","model":"claude-code","problems":[]}
+{"key":"sight|noun","sourceHash":"3391dd60c53d6924","model":"claude-code","problems":[]}
+{"key":"quote|noun","sourceHash":"17bedd7d64ab4ec2","model":"claude-code","problems":[]}
+{"key":"quote|verb","sourceHash":"0d12c1a61f244179","model":"claude-code","problems":[{"key":"quote|verb","gloss":"use as proof","kind":"duplicate","note":"Same core idea as \"repeat someone's exact words\": citing a study or law is still quoting it, and both get the same translation (trích dẫn). Merge into one meaning."}]}
+{"key":"climb|noun","sourceHash":"94d3895c48802b05","model":"claude-code","problems":[]}
+{"key":"climb|verb","sourceHash":"0c6c6ee7e329d0c7","model":"claude-code","problems":[]}
+{"key":"basically|adverb","sourceHash":"fa360adcb33d24dd","model":"claude-code","problems":[]}
+{"key":"minister|noun","sourceHash":"341121ec14731293","model":"claude-code","problems":[]}
+{"key":"manner|noun","sourceHash":"e3c5b83669190835","model":"claude-code","problems":[]}
+{"key":"square|adjective","sourceHash":"a2d61f6dbe9b5098","model":"claude-code","problems":[]}
+{"key":"square|noun","sourceHash":"13bff6e4bc73ce06","model":"claude-code","problems":[]}
+{"key":"occasion|noun","sourceHash":"ae47d20c8bc8d754","model":"claude-code","problems":[]}
+{"key":"occasion|verb","sourceHash":"26b6c6c8f189f447","model":"claude-code","problems":[]}
+{"key":"affair|noun","sourceHash":"5ba7d50b78f6aed3","model":"claude-code","problems":[{"key":"affair|noun","gloss":"situation or matter","kind":"merged","note":"Mixes \"a strange affair\" (a particular event or case) with \"private affairs\" (personal matters, usually plural). Split, or keep one and replace the other example."}]}
+{"key":"gold|adjective","sourceHash":"e6796cb64a157683","model":"claude-code","problems":[]}
+{"key":"gold|noun","sourceHash":"e3158dc581155919","model":"claude-code","problems":[{"key":"gold|noun","gloss":"deep yellow color","kind":"duplicate","note":"Same meaning as the adjective \"deep yellow color\"; the colour sense should be one meaning, not taught in both parts of speech."},{"key":"gold|noun","gloss":null,"kind":"missing_core","note":"Add \"gold medal / first prize\" (win gold, the gold in the race), a common B1 sense with its own translation."}]}
+{"key":"technical|adjective","sourceHash":"d6949971eacde62f","model":"claude-code","problems":[{"key":"technical|adjective","gloss":null,"kind":"missing_core","note":"Add \"relating to machines, technology or practical skills\" (technical problem, technical support), the most common sense; \"requiring special knowledge\" covers only part of it."}]}
+{"key":"dear|adjective","sourceHash":"9198866b815fa99f","model":"claude-code","problems":[{"key":"dear|adjective","gloss":"used to start letters","kind":"example_mismatch","note":"Both examples only talk about the word dear; use real salutations, e.g. 'Dear Anna, thank you for your letter.'"}]}
+{"key":"dear|noun","sourceHash":"4664522a2da41bbc","model":"claude-code","problems":[]}
+{"key":"quote|noun","sourceHash":"17bedd7d64ab4ec2","model":"claude-code","problems":[]}
+{"key":"quote|verb","sourceHash":"f9180fd3a1da00c9","model":"claude-code","problems":[]}
+{"key":"affair|noun","sourceHash":"4318d31226186531","model":"claude-code","problems":[]}
+{"key":"gold|adjective","sourceHash":"e6796cb64a157683","model":"claude-code","problems":[]}
+{"key":"gold|noun","sourceHash":"b34809de07ded656","model":"claude-code","problems":[]}
+{"key":"technical|adjective","sourceHash":"039d0474e73be1f6","model":"claude-code","problems":[{"key":"technical|adjective","gloss":"strictly according to rules","kind":"example_mismatch","note":"'The judge made a technical decision under the written rule' is unnatural; use e.g. 'He was released on a technical point of law.'"}]}
+{"key":"dear|adjective","sourceHash":"1ec33eecc26a3061","model":"claude-code","problems":[]}
+{"key":"dear|noun","sourceHash":"4664522a2da41bbc","model":"claude-code","problems":[]}
+{"key":"technical|adjective","sourceHash":"8b22ecfe45de7a13","model":"claude-code","problems":[{"key":"technical|adjective","gloss":"strictly according to rules","kind":"example_mismatch","note":"\"won on a technical point after a review\" is vague and unnatural; use a clear rules sense, e.g. \"The goal did not count for a technical reason: the player was offside.\""}]}
+{"key":"technical|adjective","sourceHash":"02645bb6b2a0eb8a","model":"claude-code","problems":[]}
+{"key":"comfortable|adjective","sourceHash":"3d2471f23481e0c7","model":"claude-code","problems":[]}

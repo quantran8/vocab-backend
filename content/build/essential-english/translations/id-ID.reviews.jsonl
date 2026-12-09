@@ -5275,3 +5275,377 @@
 {"key":"01a2589f-bbbb-799a-8813-dcb700c79b7a","sourceHash":"da9337edd37c766e","problems":[],"model":"claude-code"}
 {"key":"01a2589f-bbbc-7278-bca4-e8582838ae12","sourceHash":"e7857f3238c910e7","problems":[],"model":"claude-code"}
 {"key":"01a258ff-ba45-7513-9612-095ed78829c5","sourceHash":"96045cb649efa5a6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9edd-7941-80e3-7565863d2666","sourceHash":"541528704c8b8aee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"46bd087b68d42572","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"7332b731ca261d7e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2b00305ee1","sourceHash":"44118450f00fb063","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2e5dcf10f4","sourceHash":"da856e232ab5f0a3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee3-7bd9-a486-2b3ddf128085","sourceHash":"3121581c27ab81f5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee4-7a36-91ce-5b69a586e0df","sourceHash":"282d44dee218928b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a4ef7864bdd","sourceHash":"7d4ddb542248d400","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a519688e404","sourceHash":"d53068cca86b2eeb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a54e97db338","sourceHash":"149e6ffd59edcb0a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee6-7038-b93b-b189cd9122e6","sourceHash":"165e17a9222153cd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee8-7a0d-b691-a0753a6557bb","sourceHash":"ea9781f5ed234d4a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eec-73f4-8ae7-15eec0b06599","sourceHash":"5eef472af609782a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ebff0aba04","sourceHash":"da3556d9b980685f","problems":[{"kind":"example","note":"Kedua contoh menerjemahkan measuring tape sebagai “selotip”, yaitu pita perekat. Gunakan “meteran” atau “pita ukur”: “Pembangun menggunakan meteran untuk mengukur jendela baru”; “Jaga agar meteran tetap rata saat mengukur meja.”"}],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ee4e3a74c9","sourceHash":"8f7230573830068a","problems":[{"kind":"unnatural","note":"“Menempel” biasanya intransitif, sedangkan contoh memakai bentuk transitif “menempelkan”. Gunakan padanan ringkas “merekatkan (dengan selotip)” atau “menempelkan (dengan selotip)”."}],"model":"claude-code"}
+{"key":"01a2590f-9efe-70f7-8b54-accdc27f4596","sourceHash":"9c94f3488aaaac8c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eff-732b-9b0a-17af831b6511","sourceHash":"ce0faa42f68522ea","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"b7db254756de760b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"24cba507505578fb","problems":[{"kind":"definition","note":"“Berbeda mungkin” keliru dan tidak alami untuk “as different as possible”. Ganti dengan “Sangat berbeda dari orang, benda, atau gagasan lain.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"5d94700b412fe02c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"3ebe78a0a259e7db","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-75438b9b401b","sourceHash":"cbb807792d46fe6e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0b-74d8-87a5-9a68d53ca9c7","sourceHash":"f019b9f40fba6fe0","problems":[{"kind":"example","note":"Untuk stone di dalam buah, “batu” tidak tepat; gunakan “biji”. Revisi menjadi “Harap keluarkan biji persik sebelum disajikan” dan “Dia meludahkan biji ceri ke dalam serbet kertas.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f0c-74e8-971b-c9dc3e4fb2d2","sourceHash":"4d21a86b4e015ef4","problems":[{"kind":"definition","note":"“Apalagi yang besar” berarti “lebih-lebih yang besar”, bukan “especially a large one”. Ganti bagian itu dengan “terutama dalam jumlah besar”."}],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b481ba3426df","sourceHash":"e7ad95acc44ae282","problems":[{"kind":"definition","note":"“Jumlah total ditemukan dengan menjumlahkan...” terasa janggal dan berulang. Lebih alami: “Hasil yang diperoleh dengan menjumlahkan angka atau jumlah.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b484a379ddfa","sourceHash":"5bc0355c73736336","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0e-746b-afdf-9abd44701dc5","sourceHash":"01c21a95037ae151","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f10-7f08-a541-22a2fb3cb3b8","sourceHash":"89dc0cee695fa42e","problems":[{"kind":"example","note":"“Mematikan lagu” tidak alami untuk arti merusak penampilan; “menghentikan lelucon” juga tidak tepat. Gunakan “Dia merusak lagu itu dengan bernyanyi sangat sumbang” dan “Dia merusak lelucon itu dengan menjelaskannya sebelum ada yang tertawa.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f11-7a5b-80a8-85061688d4ac","sourceHash":"03581cb973345b0d","problems":[{"kind":"example","note":"Contoh pertama menyisakan headword Inggris “Monitor”. Ganti menjadi “Pengawas itu mengumpulkan semua lembar jawaban saat tes berakhir.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a630f131d777","sourceHash":"e1dbd75a7ccf8d5e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a6335daeb05b","sourceHash":"bffd85eecd285a64","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a63634321fd3","sourceHash":"44c590d20e7b7bb2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f13-7361-ac3e-db3fb5a67b54","sourceHash":"3d1ea47ed06283ba","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"5b84c1fc27cf10e3","problems":[{"kind":"example","note":"“Pembiayaan yang baik” berarti pendanaan, bukan pengelolaan uang (finance) yang membantu perusahaan merencanakan biaya. Ganti dengan “Pengelolaan keuangan yang baik membantu perusahaan kecil merencanakan biaya masa depan.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f17-7fb4-a291-ed85f0b32b54","sourceHash":"430b89d4623d1133","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"800ddf818704dc63","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f19-770f-a49c-ee659ecf8478","sourceHash":"a94c439b0bb83d7c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1a-7780-9662-f8e77155b5ad","sourceHash":"ad9846fe3d7cdb9e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1c-7925-addf-b4557d95aa46","sourceHash":"1f8d128bb8c42461","problems":[{"kind":"definition","note":"“Tubuhnya yang lonjong diletakkan...” tidak alami dan salah merujuk dengan “-nya”. Ganti dengan “Benda berbentuk lonjong yang dikeluarkan hewan betina, terutama burung, dan sering dimakan.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f1d-77cf-ba9e-dca65a3fa6fc","sourceHash":"eafd6ed63a7c34b0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"0deec955cbc81fcc","problems":[{"kind":"unnatural","note":"“Keterkejutan” tidak lazim sebagai padanan nama perasaan shock; gunakan “syok” atau “rasa terkejut”."}],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"d68bafbf5c12a7f3","problems":[{"kind":"example","note":"“Kejutan kecil” berarti surprise kecil, bukan sengatan listrik. Ganti menjadi “Dia merasakan sengatan listrik ringan setelah menyentuh pegangan pintu besi.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"abcb1f103159e75e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"eabe64da82d12a22","problems":[{"kind":"example","note":"“Mengejutkan saya” berarti membuat saya terkejut, bukan mengalirkan listrik ke tubuh. Ganti dengan “Kabel yang rusak menyetrum saya saat saya menyentuhnya.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"b1b8d39a5c2e2daf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f22-72ee-8c7f-2a6870aad4a7","sourceHash":"eb990a19d7afe7e9","problems":[{"kind":"wrong_sense","note":"“Tenang” berarti calm; untuk merasa nyaman/tidak canggung dalam situasi, padanan yang tepat adalah “nyaman”. Ganti meaningText menjadi “nyaman”."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"24f4b3c9b1011512","problems":[{"kind":"definition","note":"Definisi “cukup besar untuk menjadi sukses atau cukup tanpa kesulitan” tidak alami dan tidak menjelaskan makna lead yang cukup besar. Ganti dengan “Cukup besar sehingga berhasil atau memadai tanpa kesulitan.”"},{"kind":"example","note":"“Keunggulan yang nyaman” adalah terjemahan harfiah yang tidak alami, dan contoh kedua menghilangkan makna menang dengan selisih meyakinkan. Gunakan “Tim kami unggul cukup jauh pada akhir pertandingan” dan “Mereka meraih mayoritas suara yang meyakinkan dalam pemilihan lokal.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"cc845a8b78336ee9","problems":[{"kind":"definition","note":"“Cukup uang untuk hidup berkecukupan” berulang dan janggal. Ganti dengan “Memiliki cukup uang untuk hidup nyaman, tetapi tidak sampai sangat kaya.”"},{"kind":"example","note":"“Orang tuanya cukup nyaman untuk membantu...” terdengar seolah mereka merasa nyaman, bukan memiliki uang yang cukup. Ganti dengan “Orang tuanya berkecukupan sehingga mampu membantu biaya kuliah.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f46d04beaa","sourceHash":"3815d16c5b3e18d3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f26-7e14-b329-ef03eac0fa29","sourceHash":"361de848d9e2fab0","problems":[{"kind":"example","note":"“Seksama” bukan ejaan baku; gunakan “saksama” atau “cermat” pada contoh pertama."}],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"fc66cfee927ffd92","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"d9c53f860564708e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"8cb206aaa0eb366c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"4deeb7ca2bb4cb05","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"b189ce44e06377ec","problems":[{"kind":"definition","note":"“Mengisi ruang dengan mendekatkan...” janggal dan tidak menyatakan kepadatan. Ganti dengan “Memenuhi suatu tempat dengan banyak orang atau benda yang berhimpitan.”"},{"kind":"example","note":"“Berkerumun di dalam kereta” tidak menyatakan orang-orang berdesakan masuk ketika pintu terbuka. Ganti dengan “Orang-orang berdesakan masuk ke kereta saat pintunya terbuka.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f2a-75e9-802f-a4ed2f00d57c","sourceHash":"21adbf80026445ce","problems":[{"kind":"definition","note":"“Membawa kembali ke pikiran” merupakan terjemahan harfiah yang janggal. Ganti dengan “Mengingat kembali fakta, peristiwa, atau orang dari masa lalu.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f2b-79db-9c6e-11fba0c41da9","sourceHash":"60e74209553f31ee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0324838a019b","sourceHash":"c2ac93740b355d61","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0327f74594e7","sourceHash":"89bd76e2315a1358","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2d-7cfc-bf9e-78add83bc182","sourceHash":"f7928fc46a9417f1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbb3bacb91f","sourceHash":"1a3354a2d97a49ae","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbeb933c758","sourceHash":"3116e1b0a8d9aa2f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f31-793d-b689-984b8336e8db","sourceHash":"730d50234480387b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f32-7c9c-9281-cb5e5dfbde6c","sourceHash":"ffff5619c54a93c5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f33-7f49-88c8-adc00143d647","sourceHash":"1fbf04b6255bcfbd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f34-7d7a-8944-7f33747dd88b","sourceHash":"dbf92cca25667476","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f35-7979-8d73-7a5b182cfe64","sourceHash":"a61254e77721d15d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f37-77de-a773-41d9fe3ed826","sourceHash":"8fbc95e6dee50c16","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f38-7906-8c68-0ee690986dbd","sourceHash":"73faf966b17ab65a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f39-7932-ae8e-26dbc4513d04","sourceHash":"876ce69c24d386e4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3a-781d-bf64-3c0dab7dedc5","sourceHash":"18eea52b68c34e5d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3b-7d28-852c-93066116129d","sourceHash":"721a6c81884b7844","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3c-7348-bc1d-f8c2e5028314","sourceHash":"3614f703e9734e42","problems":[{"kind":"not_an_equivalent","note":"“Berulang dalam siklus” terdengar seperti penjelasan, bukan padanan ringkas yang alami. Gunakan “berulang” atau “mengalami siklus”."}],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-97175e4db18b","sourceHash":"122073b4342e2f21","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-971a5019b6b5","sourceHash":"65045da926b83a04","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3e-7eb0-b0e7-2d99887de2dc","sourceHash":"9ac87a287432f1c4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3f-7c9f-bbd0-a4db547b836c","sourceHash":"6bf4bab1ce6cdb9d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3f-7c9f-bbd0-a4de470198e2","sourceHash":"d5f3536d96e97435","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0b46ae66e3","sourceHash":"206c3cfc6f8907f0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0eb1f4be2e","sourceHash":"5c1511ebb175c2b7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f42-7b40-899d-49a51bb20525","sourceHash":"af05b012a3d30e70","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8ca8c701a41a","sourceHash":"417fe9b9f7246ecf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"699340a65e643ba2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"9070c7e4a1629221","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"714278e5511f5330","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d60184f69aa8","sourceHash":"6f7098287cac3b9c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f48-7263-9020-78b56259e5a3","sourceHash":"0622c423bf562f65","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf44e0a3970","sourceHash":"3584adde414c8f4c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf7b2eb92f4","sourceHash":"480901bbd4f83e6e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4a-7878-ad10-ff1cf623a5f2","sourceHash":"a1e2156f39bc11a6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4b-7146-ba5d-f3a2694da103","sourceHash":"5c04d82538b5fcc5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4c-7769-978d-fbe96deb4bd1","sourceHash":"1c84d243b9c162a0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4e-734a-9f95-9c5b801e83bd","sourceHash":"010d66fd04e7a4ea","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbdb10c78128","sourceHash":"3e0b5305bb33998b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbde9b516168","sourceHash":"ce2ecb97576d78d9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f50-718c-b4d4-adfe91d563c4","sourceHash":"72cc73214ade87c3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-434e94820614","sourceHash":"cec0a486ae7f9e22","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-43513f599996","sourceHash":"3f481dc5aa893431","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29c8a44cca4d","sourceHash":"a306c4a87196b212","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29cb108dca0e","sourceHash":"1b44bd3fda5152b6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f53-7ead-a5f6-a61483a19a79","sourceHash":"ef879120d84709da","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f55-705b-8ae5-182d45b5d014","sourceHash":"4d5a6ebb7f88d121","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f56-70c6-87b5-a7f0c720d950","sourceHash":"29fb2900366348f6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f57-71be-9ab2-57f646bae878","sourceHash":"3550e66587dc34e3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f58-7a07-bdb5-37dd856dbbc9","sourceHash":"b51184066862f780","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f59-7ffa-9a37-1682e32fd3a3","sourceHash":"bc623590833aa31b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5a-70f3-b918-022fcd6e1a5b","sourceHash":"1d3d964dea0e4862","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-5755ebb4276a","sourceHash":"fed740fda1d780b2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-57582efaf96b","sourceHash":"729ebf5ee52f15cf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5c-7454-939b-ec076210e65c","sourceHash":"8f28e8d078629dd0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e59fcd458acf","sourceHash":"76d65215a0c620f2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e5a24174bd2a","sourceHash":"687178b68ea7a24c","problems":[],"model":"claude-code"}
+{"key":"01a25915-1a46-7cb8-b0b7-f174263069d4","sourceHash":"9304226958a15f74","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fabf79d9562","sourceHash":"0fe7e76382f8bea6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fae48160714","sourceHash":"9b879a9c7ff87f82","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fb43aa4644a","sourceHash":"fe8dc825d8b3e95c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f61-70bc-97d4-ecaf36d1d28a","sourceHash":"ad44c155857227e4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd08fd652768","sourceHash":"8eb9c700570c8883","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd0b69b2af21","sourceHash":"dc4b11280859f291","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f63-7514-a06e-9181789c648a","sourceHash":"e1139111776d1830","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f64-784d-84e1-5c56e0524ece","sourceHash":"02132a104fceaa56","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f64-784d-84e1-5c593b2da770","sourceHash":"b58eaf9a7c2b3ddf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f65-79f0-a6d8-bf53967d9611","sourceHash":"9c0b6295b094961c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f68-736d-a261-9a9b8e2ffe7d","sourceHash":"b52a2cdce48a24ee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f69-7467-a103-a12ad5e33312","sourceHash":"71398211b8bcd2ee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6a-70b4-b502-270714499133","sourceHash":"8be328d25e700035","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-2532cd34162f","sourceHash":"142cc3624cd86944","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-25358ed74b05","sourceHash":"0c1bfe54cf60f4f5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6c-71c0-b9d8-631af70f35e7","sourceHash":"3e0d5e23eaa17234","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6d-77bd-802e-6485d876c1be","sourceHash":"870ccf9d89c6394f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6e-7f84-8994-7b948d7630f2","sourceHash":"b3d399e135525ffa","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"a86946f3a93e2c49","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65257a1be403","sourceHash":"70a75b835bc922a6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"56f38f50e337a3db","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"018b638ca8631b45","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"0cc3e3b3db60f439","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41e3db3992e3","sourceHash":"ac0b92ba2e812b70","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f73-7500-9c05-fd8fbf90f7a6","sourceHash":"f88655f905f3c76d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f75-7761-99de-c2122f5dd045","sourceHash":"1a1ff7778ec8c8e9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f76-70a4-bdc0-70aec5352665","sourceHash":"d6dbd500a89d0041","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f77-74ad-a252-3955f8acab97","sourceHash":"ed3ebf4f8909d44f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bf840131d1e","sourceHash":"d831592de2161bd4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bfb14ff7c1a","sourceHash":"1e6a2e61da58a52d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7b-76a6-96b9-6ec428c90eef","sourceHash":"d6f52d28558151d8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b153f2aa5e","sourceHash":"c07145dc11f17607","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b420bb79cc","sourceHash":"8c23fde62233a0df","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7d-74fd-980f-661f230cd32b","sourceHash":"41839cefd2608e7d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd02109002b3","sourceHash":"9ec59aa27bc8c4a9","problems":[{"kind":"example","note":"Kedua contoh terdengar kaku (“cara ... tenang” dan “cara lucu dia”). Gunakan “Penyampaian pembicara tenang, jelas, dan mudah diikuti” serta “Cara penyampaiannya yang lucu membuat penonton tertawa mendengar setiap lelucon.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd05a7ca1f32","sourceHash":"f2bf6a435530cd77","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7f-759f-87ff-43af1718c18a","sourceHash":"6fa6430dea7a6130","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630c4d566be2","sourceHash":"bded54bd026de248","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630f6bb970f9","sourceHash":"61eb101e7a5fc7f8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f81-78f4-ae33-1bc6b4739611","sourceHash":"7875ec62fdf06a14","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f82-712d-ada1-ed5a4c699e91","sourceHash":"2eb5ed7f77234410","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f83-7e72-8e98-706a9070f7fe","sourceHash":"5ce630d17fa1913b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f84-70f1-b363-a96fc85c4839","sourceHash":"9a226162ebc7efb5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f85-74ea-9a54-8ada778dbfe7","sourceHash":"7384f28a6d0ee79b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f87-7b8b-b5e0-6ef52c73118f","sourceHash":"b67d8742d97affdb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bc4d6f55e0","sourceHash":"54063536f022443f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bf92c9a2f6","sourceHash":"c321f9a1123a06f5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28c2f177a9de","sourceHash":"d559dccf2e700a37","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f89-7fb1-9eac-bb97b94c1b96","sourceHash":"d7cbf2f16c8af5ab","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c31d05df31b","sourceHash":"9f02c2559cd45fd3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c3420a5f100","sourceHash":"f0f07b489a97a3ce","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c377a7510f8","sourceHash":"64f2ea66ca692b5a","problems":[{"kind":"unnatural","note":"“Memanjat” cenderung berarti naik dengan tangan/kaki dan terlalu sempit untuk mendaki bukit dengan berjalan. Gunakan “mendaki, memanjat”."}],"model":"claude-code"}
+{"key":"01a2590f-9f8b-79bd-9324-81c0f0ac61fc","sourceHash":"f440a29159b3cbc1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9acb9781e2","sourceHash":"80d02b8cd228f386","problems":[{"kind":"example","note":"“Pekerjaan kecil” tidak alami untuk low-level job dan dapat berarti pekerjaan berukuran kecil. Ganti contoh pertama menjadi “Ia naik dari posisi rendah ke jabatan senior.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9ddff0a8e8","sourceHash":"e623740bd418f485","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8d-73e5-a097-69dfcddb93ab","sourceHash":"feabff870539f219","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8e-7054-a15f-32660e5a2e0b","sourceHash":"0c659f3e43130eef","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee18c63338ce","sourceHash":"8b2512b0d6f65418","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1bfd6a21a4","sourceHash":"6da2f19cf4691bd8","problems":[{"kind":"unnatural","note":"“Menteri diplomat” tidak alami dan mudah tertukar dengan menteri pemerintah. Gunakan “pejabat diplomatik berpangkat menteri” agar jelas bahwa ini jabatan diplomatik di bawah duta besar."}],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1ed6805987","sourceHash":"4519bdd3239e7d4d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f90-7dad-8946-81aec286a0b9","sourceHash":"020c86290d58f641","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b092b17cad","sourceHash":"6f5a8bc4298d90e2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b33ba5b0ed","sourceHash":"4ca458681f19afe4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b6ae177575","sourceHash":"5106c38d019445a3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f92-7cd0-b3b6-983e3bf44ab3","sourceHash":"11d8b7f3cd8297ac","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f93-7ad9-b189-ff274dadb9a1","sourceHash":"56a97e3a10d3f431","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f94-79a6-8fb7-da8d8a92bbd7","sourceHash":"25801a6e6b34b08d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f61-7b48-a0d6-a1641a32069a","sourceHash":"b06add58e06c8def","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f64-70da-9d19-a349dc9e61db","sourceHash":"18cf1626b027d968","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f65-7989-b312-79d09a0d8267","sourceHash":"a3ee13f66c56a763","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab952e8a34e3","sourceHash":"7e55397b7439d10f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab988cab8249","sourceHash":"d6176dfe3620d983","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab9b7b50b51d","sourceHash":"dce22f596a594cfa","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f67-79d9-93e6-23db5d5f41ba","sourceHash":"98f38f3af24a5927","problems":[],"model":"claude-code"}
+{"key":"01a25916-efbe-766f-9fe6-7e2576c29c16","sourceHash":"12bb1721838ce7e1","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f68-7783-ac68-b2b6fbc1407d","sourceHash":"5194df11efccb0fa","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f68-7783-ac68-b2b94a7fa9a0","sourceHash":"1662bbf8a626be0d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f69-72ba-8e7c-f861bff57f23","sourceHash":"7a99400bb80e0a7d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f69-72ba-8e7c-f864aba272f8","sourceHash":"c8298c8742a58764","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6b-75ae-9f52-04b514fb1c07","sourceHash":"1cf5f6b0ee575af1","problems":[{"kind":"example","note":"Contoh kedua menerjemahkan destroy sebagai “merusak”, yang lebih lemah daripada menghancurkan hingga tidak dapat digunakan. Ganti dengan “Terlalu banyak air dapat menghancurkan kotak-kotak kertas kecil ini.”"}],"model":"claude-code"}
+{"key":"01a25912-4f6d-74d1-90c9-35e43d0d4817","sourceHash":"7d3d62e7942b5f4a","problems":[{"kind":"example","note":"Contoh kedua menghilangkan makna “telak”. Revisi menjadi “Tim kami mengalahkan telak tim tamu dalam pertandingan final kemarin.” Contoh pertama sudah menyampaikan selisih enam gol."}],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"0df95dae74614f06","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"36c50b66f7525cfd","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e83865d78961","sourceHash":"120719fa5e40f0e0","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f70-7b4e-8d1a-3046d23902b0","sourceHash":"9e249659251c95eb","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f71-7b07-97b6-4133a571fdf1","sourceHash":"c9e37b5af2092354","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f74-7671-bc4b-978fcbc89d40","sourceHash":"b3c0651d3e3d755e","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f76-779a-9d04-a0127d806223","sourceHash":"d18b288af59c20f8","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f77-7b4a-89ee-019d9cc81f34","sourceHash":"8ef76a75bbc6a09f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f78-746e-9572-465fa8a9ada9","sourceHash":"3f7acd76606f5a0a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-9273cdbf7cc3","sourceHash":"df0c8243ac8bd30f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-92768af8e7f4","sourceHash":"633a85afed52652d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7a-7f2e-a438-7162656dbef4","sourceHash":"ef954790217b5bf4","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d542e6e60797","sourceHash":"f76aa1f3bfe085e5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d545c58f355c","sourceHash":"563b6b772efe3093","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-3745d08da651","sourceHash":"d2b3a18c9c6ed84d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-374817f1c0d0","sourceHash":"4d9c03d2f807ca0f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7d-78e3-b84b-133214e15816","sourceHash":"d86a76df6b07df65","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a32f25718266","sourceHash":"a7c9acbf533276f2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a332481b4ec9","sourceHash":"f65d989fa231bfbe","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7f-7e82-8be2-28523a34779a","sourceHash":"3c8d456e45b57cf3","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f80-7603-9b42-f4f1f58a4bde","sourceHash":"e916fff335237c80","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f81-7192-b871-23998733c222","sourceHash":"e03e0e29be229c7b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f82-73b8-abfe-1e59d359961f","sourceHash":"78be1bdae6980e4a","problems":[{"kind":"example","note":"“Regu setempat” menghilangkan konteks bahwa troop adalah kelompok Pramuka. Ganti menjadi “Ia bergabung dengan regu Pramuka setempat dan berkemah bersama teman-temannya.”"}],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"1fd398a43175f3b9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"4537965d55004b3c","problems":[{"kind":"not_an_equivalent","note":"“Sesuai aturan secara harfiah” berupa penjelasan panjang, bukan padanan ringkas. Gunakan “teknis (menurut aturan)”."},{"kind":"example","note":"“Menang berdasarkan satu poin aturan” tidak alami untuk menang karena technical point/technicality. Ganti dengan “Tim menang karena persoalan teknis setelah peninjauan.”"}],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-677a24305b17","sourceHash":"0f7300d8ecc0ad7e","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f88-7cbe-bd94-dfff4f4bb5f8","sourceHash":"b549e4b3ed36778d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c28c360114c","sourceHash":"8396db45fff756a1","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2bb5368d20","sourceHash":"e52ed595544e6daf","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2eb43e8c97","sourceHash":"826fe400a48881f9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8a-7e15-a5e2-7af576fba38a","sourceHash":"0f5bd296d33b1817","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8c-73ad-87b7-19a9b021b7d0","sourceHash":"6a5782b555f0aeed","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93ddd718b7db","sourceHash":"6c839226d2bd01a4","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93e0ca99df7c","sourceHash":"9441ce2be3261ce2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8e-71bd-8467-7467a990decf","sourceHash":"340a6c6b35b71b81","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8f-768e-bbe7-2c83df2111d4","sourceHash":"c2ec409c3b566e7f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f90-74c9-909a-2abeda0e2f0b","sourceHash":"1b84b2cf5b9be473","problems":[{"kind":"definition","note":"Definisi mengulang “memperoleh” sebagai cara memperoleh sesuatu. Ganti dengan “Mendapatkan sesuatu, misalnya dengan membeli, mengusahakan, atau menerimanya.”"}],"model":"claude-code"}
+{"key":"01a25912-4f91-7d97-938c-dbfcfae34e39","sourceHash":"f9d5dfedd189c7c8","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f93-78b7-a3f0-ed619029963e","sourceHash":"9afad5c0ac29a697","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee8-7a0d-b691-a0753a6557bb","sourceHash":"ea9781f5ed234d4a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eec-73f4-8ae7-15eec0b06599","sourceHash":"5eef472af609782a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ebff0aba04","sourceHash":"42bd2c8b9a340218","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ee4e3a74c9","sourceHash":"9738d28133b56759","problems":[{"kind":"definition","note":"“strip lengket” tidak alami dan “mengencangkan” tidak tepat untuk merekatkan dengan perekat. Ganti dengan “Merekatkan sesuatu menggunakan selotip yang sempit.”"},{"kind":"example","note":"Kalimat pertama menyebut “dua strip kecil”, yang bukan ungkapan Indonesia alami di sini. Ganti dengan “Dia menempelkan catatan itu ke pintu dengan dua potong selotip kecil.”"}],"model":"claude-code"}
+{"key":"01a2590f-9efe-70f7-8b54-accdc27f4596","sourceHash":"9c94f3488aaaac8c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"b7db254756de760b","problems":[{"kind":"example","note":"“di seberang jalan sepi yang sama” tidak menyatakan dengan jelas bahwa mereka tinggal di sisi-sisi berlawanan jalan itu. Ganti dengan “Mereka tinggal di sisi berlawanan dari jalan yang sama, yang sepi.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"446d38fa167d00f4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"5d94700b412fe02c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"3ebe78a0a259e7db","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-75438b9b401b","sourceHash":"cbb807792d46fe6e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0b-74d8-87a5-9a68d53ca9c7","sourceHash":"d7215237116abbc3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0c-74e8-971b-c9dc3e4fb2d2","sourceHash":"f3c85ff16e64dc3c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b481ba3426df","sourceHash":"8ca74209b8ce6ba0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b484a379ddfa","sourceHash":"5bc0355c73736336","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0e-746b-afdf-9abd44701dc5","sourceHash":"01c21a95037ae151","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f10-7f08-a541-22a2fb3cb3b8","sourceHash":"5fc0982d066dadff","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f11-7a5b-80a8-85061688d4ac","sourceHash":"99d4fe4580766dba","problems":[{"kind":"example","note":"Untuk peran “class monitor”, “pengawas kelas” bukan padanan yang alami; dalam konteks sekolah Indonesia gunakan “ketua kelas”. Ganti kalimat kedua dengan “Ketua kelas membantu menjaga kelas tetap tenang saat guru pergi.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a630f131d777","sourceHash":"e1dbd75a7ccf8d5e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a6335daeb05b","sourceHash":"bffd85eecd285a64","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a63634321fd3","sourceHash":"44c590d20e7b7bb2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"1966df77f7aff9e8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f17-7fb4-a291-ed85f0b32b54","sourceHash":"430b89d4623d1133","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"800ddf818704dc63","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1c-7925-addf-b4557d95aa46","sourceHash":"7fee161b7923913b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"937556338f45590d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"74adf93fc726ccf7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"abcb1f103159e75e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"f510b6183b56646e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"ac503b82bdb92bef","problems":[{"kind":"definition","note":"Definisi membatasi makna pada kenyamanan fisik dan bebas dari rasa sakit, sedangkan makna ini juga mencakup rasa tenang dan bebas dari kekhawatiran. Ganti dengan “Merasa rileks secara fisik atau tenang dan tidak khawatir dalam suatu situasi.”"},{"kind":"example","note":"Kedua contoh tidak menerjemahkan kalimat sumber (sepatu untuk berjalan dan merasa nyaman meminta bantuan guru). Ganti dengan “Sepatu ini nyaman dipakai berjalan-jalan di kota.” dan “Saya merasa nyaman meminta bantuan guru saya.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"57ef60f90267c9d4","problems":[{"kind":"definition","note":"Definisi menjadi tidak jelas dan tidak alami pada “cukup untuk menjadi sukses atau cukup tanpa kesulitan”. Ganti dengan “Cukup besar untuk menang atau berhasil tanpa kesulitan.”"},{"kind":"example","note":"“keunggulan yang nyaman” adalah terjemahan harfiah yang tidak alami, dan contoh kedua menghilangkan gagasan margin kemenangan yang besar. Gunakan “Tim kami unggul cukup jauh pada akhir pertandingan.” dan “Partai itu meraih mayoritas yang cukup besar dalam pemilihan lokal.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"4d34b86d48669b8c","problems":[{"kind":"example","note":"Terjemahan contoh pertama mengubah kenyamanan finansial menjadi kehidupan yang nyaman; contoh kedua memakai “nyaman” secara tidak alami untuk keadaan finansial. Ganti dengan “Mereka hidup berkecukupan setelah bertahun-tahun menabung dengan cermat.” dan “Keuangan orang tuanya cukup baik sehingga mereka mampu membiayai kuliah.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f26-7e14-b329-ef03eac0fa29","sourceHash":"bd2ceabe77629d6b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"fc66cfee927ffd92","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"d9c53f860564708e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"8cb206aaa0eb366c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"4deeb7ca2bb4cb05","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"63bceeb447be4e4f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2a-75e9-802f-a4ed2f00d57c","sourceHash":"51331a1206538637","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2b-79db-9c6e-11fba0c41da9","sourceHash":"60e74209553f31ee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0324838a019b","sourceHash":"c2ac93740b355d61","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f39-7932-ae8e-26dbc4513d04","sourceHash":"876ce69c24d386e4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3a-781d-bf64-3c0dab7dedc5","sourceHash":"18eea52b68c34e5d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3b-7d28-852c-93066116129d","sourceHash":"721a6c81884b7844","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3c-7348-bc1d-f8c2e5028314","sourceHash":"bbb745a63de2dd16","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"dbb5f91fd7132c58","problems":[{"kind":"wrong_sense","note":"“sakit” berarti merasa sakit/tidak sehat dan tidak secara tepat menyatakan kondisi mengalami cedera. Gunakan “terluka” atau “cedera”."},{"kind":"definition","note":"Sumber menyatakan mengalami cedera, bukan sekadar merasakan sakit. Ganti dengan “Mengalami cedera pada tubuh.”"},{"kind":"example","note":"Kedua terjemahan tidak sesuai dengan contoh sumber tentang pemain yang cedera menonton pertandingan dan anjing yang dibawa ke rumah sakit hewan. Ganti dengan “Beberapa pemain yang cedera menonton pertandingan dari bangku cadangan tim.” dan “Anjing yang terluka itu dibawa ke rumah sakit hewan setempat.”"}],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"68b860b779a00528","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"5b6e67df93a54daa","problems":[{"kind":"example","note":"“Bola itu menyakiti tangan saya saat mengenai saya” terdengar tidak alami untuk cedera fisik. Ganti dengan “Bola itu melukai tangan saya saat mengenainya.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"018b638ca8631b45","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"0cc3e3b3db60f439","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b420bb79cc","sourceHash":"8c23fde62233a0df","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7d-74fd-980f-661f230cd32b","sourceHash":"41839cefd2608e7d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd02109002b3","sourceHash":"c9a6cd8faa05f4bc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f89-7fb1-9eac-bb97b94c1b96","sourceHash":"d7cbf2f16c8af5ab","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c31d05df31b","sourceHash":"9f02c2559cd45fd3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c3420a5f100","sourceHash":"f0f07b489a97a3ce","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c377a7510f8","sourceHash":"0c732f93d7bffe8a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8b-79bd-9324-81c0f0ac61fc","sourceHash":"f440a29159b3cbc1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9acb9781e2","sourceHash":"af6eaa935b71448e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8e-7054-a15f-32660e5a2e0b","sourceHash":"0c659f3e43130eef","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee18c63338ce","sourceHash":"8b2512b0d6f65418","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1bfd6a21a4","sourceHash":"7278b5e73d36bbe8","problems":[{"kind":"not_an_equivalent","note":"“pejabat diplomatik berpangkat menteri” adalah uraian, bukan padanan ringkas. Gunakan istilah diplomatik “menteri residen”."}],"model":"claude-code"}
+{"key":"01a25912-4f6b-75ae-9f52-04b514fb1c07","sourceHash":"c1d1f70432268ece","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6d-74d1-90c9-35e43d0d4817","sourceHash":"6fe21b1ed74f69c3","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f81-7192-b871-23998733c222","sourceHash":"e03e0e29be229c7b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f82-73b8-abfe-1e59d359961f","sourceHash":"d03d0df584c2c6f1","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"1fd398a43175f3b9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"8e632fcbd9e89ee9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f90-74c9-909a-2abeda0e2f0b","sourceHash":"2e0f7c60b54b25e8","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f91-7d97-938c-dbfcfae34e39","sourceHash":"f9d5dfedd189c7c8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee8-7a0d-b691-a0753a6557bb","sourceHash":"ea9781f5ed234d4a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eec-73f4-8ae7-15eec0b06599","sourceHash":"5eef472af609782a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ebff0aba04","sourceHash":"42bd2c8b9a340218","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ee4e3a74c9","sourceHash":"793936af527a7d17","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9efe-70f7-8b54-accdc27f4596","sourceHash":"9c94f3488aaaac8c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"00a33089dbcb3625","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"446d38fa167d00f4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"5d94700b412fe02c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"3ebe78a0a259e7db","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f11-7a5b-80a8-85061688d4ac","sourceHash":"a5640ca603da2d98","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a630f131d777","sourceHash":"e1dbd75a7ccf8d5e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a6335daeb05b","sourceHash":"bffd85eecd285a64","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a63634321fd3","sourceHash":"44c590d20e7b7bb2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"0bb77f1f057b13eb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"bef70e53c0213b08","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"275eb19ea0ac1a15","problems":[{"kind":"definition","note":"Definisi ini tertukar dengan makna “with a wide margin” dan tidak menjelaskan keadaan cukup berada. Ganti dengan “Memiliki cukup uang untuk hidup sejahtera tanpa menjadi sangat kaya.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"db5e7fff4c067ed4","problems":[],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"68b860b779a00528","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"4ee3c4587be97bf0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"018b638ca8631b45","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"0cc3e3b3db60f439","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8e-7054-a15f-32660e5a2e0b","sourceHash":"0c659f3e43130eef","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee18c63338ce","sourceHash":"8b2512b0d6f65418","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1bfd6a21a4","sourceHash":"853416500968371d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"0bb77f1f057b13eb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"bef70e53c0213b08","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"cc43088418151146","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"b2a413545c0b8596","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"7332b731ca261d7e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"0e7421610451671f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"800ddf818704dc63","problems":[{"kind":"definition","note":"definitionText starts with \"Untuk menyediakan\", a calque of the English infinitive; use \"Menyediakan uang yang dibutuhkan untuk seseorang, aktivitas, atau pembelian.\""}],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"2969587fea802552","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"bef70e53c0213b08","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"cc43088418151146","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"699340a65e643ba2","problems":[],"model":"claude-code"}
+{"key":"01a25955-5208-744b-9165-a0b1944bd954","sourceHash":"7870efa3102a5b33","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"9070c7e4a1629221","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"0b2fae662a6c8e40","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f64-70da-9d19-a349dc9e61db","sourceHash":"18cf1626b027d968","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f65-7989-b312-79d09a0d8267","sourceHash":"b78c6633ad880cbd","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab952e8a34e3","sourceHash":"7e55397b7439d10f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab988cab8249","sourceHash":"670d4bea1c72d0e4","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"cba53e42f95735f3","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"4f3a8665939b3140","problems":[{"kind":"example","note":"\"urusan dunia\" in Indonesian means worldly matters; for \"world affairs\" use \"peristiwa dunia\" or \"urusan internasional\" (e.g. \"untuk mengetahui peristiwa dunia\")"}],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"36c50b66f7525cfd","problems":[{"kind":"example","note":"\"hubungan rahasia\" drops the sense of an illicit affair; use \"hubungan gelap\" as in the equivalent: \"Mereka menjalin hubungan gelap saat ia pergi.\""}],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-92768af8e7f4","sourceHash":"a15c25a8ed64e12c","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7a-7f2e-a438-7162656dbef4","sourceHash":"ef954790217b5bf4","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d542e6e60797","sourceHash":"f76aa1f3bfe085e5","problems":[],"model":"claude-code"}
+{"key":"01a25955-520f-76fa-ae77-4cf39074ee3b","sourceHash":"bbfde7338532f153","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"a6251a3d668dd8bc","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"bfae47d109c586db","problems":[{"kind":"unnatural","note":"\"khusus\" means special/specific, not hard to understand; the natural equivalent is \"teknis\" (terlalu teknis, istilah teknis)"},{"kind":"example","note":"\"terlalu khusus\" and \"istilah khusus\" are unnatural; use \"terlalu teknis\" and \"istilah teknis\""}],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"f4db8cf0f3757452","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"0e7421610451671f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"e1ac07bf1bb4caed","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"cba53e42f95735f3","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"eef38492750338a6","problems":[{"kind":"not_an_equivalent","note":"「hal-hal」太籠統，不是詞典式對應；改為「urusan, perihal」。"},{"kind":"example","note":"\"world affairs\" 譯為 \"peristiwa dunia\" 變成事件義，應為 \"urusan dunia / hal ihwal dunia\"，例如「untuk mengetahui urusan dunia」。"}],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"cceb5315b5f4c44e","problems":[{"kind":"unnatural","note":"\"hubungan gelap\" 偏口語委婉；詞典與日常最自然的對應是 \"perselingkuhan\"（亦可 \"hubungan terlarang\"）。"}],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"a6251a3d668dd8bc","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"57e355685b73a9b7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"f4db8cf0f3757452","problems":[{"kind":"unnatural","note":"\"secara formal\" 不是 technical 這個義項的慣用對應；自然說法是 \"secara teknis\"，例句 2 也宜用 \"karena alasan teknis hukum\"。"}],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"cba53e42f95735f3","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"a5d6711f5b29737f","problems":[{"kind":"example","note":"'world affairs' dịch thành 'urusan dunia' tidak wajar; gunakan 'urusan internasional' atau 'peristiwa dunia', mis. 'untuk mengetahui peristiwa dunia'."}],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"621e33c3614d541c","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"a6251a3d668dd8bc","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"57e355685b73a9b7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"2ce3ba9651f619ed","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"cba53e42f95735f3","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"a5221d3adfbac648","problems":[{"kind":"example","note":"\"world affairs\" is translated \"peristiwa dunia\" (world events), which is the sense of the first meaning. Use \"urusan dunia\" or \"urusan internasional\": \"Dia membaca berita untuk mengetahui urusan dunia.\""}],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"621e33c3614d541c","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"cba53e42f95735f3","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"376638d24455c05b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"621e33c3614d541c","problems":[],"model":"claude-code"}

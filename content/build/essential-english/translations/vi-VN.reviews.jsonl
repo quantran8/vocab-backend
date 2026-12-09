@@ -5067,3 +5067,411 @@
 {"key":"01a2589f-bb56-76d9-b0ea-6dfcf6943cd5","sourceHash":"82956232ecf54552","problems":[],"model":"claude-code"}
 {"key":"01a2589f-bb57-70bd-b1cc-b37e1b5f557f","sourceHash":"7c1545fe817b943e","problems":[],"model":"claude-code"}
 {"key":"01a2589f-bb57-70bd-b1cc-b381cd18828a","sourceHash":"fc7b19098dfc0d1b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9edd-7941-80e3-7565863d2666","sourceHash":"b0567e6804d66303","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"4adabeca8329f23b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"868ac91a4e80e985","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2b00305ee1","sourceHash":"5696ec28836b397d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2e5dcf10f4","sourceHash":"e5d66bd5cb091fea","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee3-7bd9-a486-2b3ddf128085","sourceHash":"efc4117d1e588019","problems":[{"kind":"unnatural","note":"“Quần áo giặt” không tự nhiên và chưa bao quát quần áo cần/đã giặt; dùng “đồ giặt”."}],"model":"claude-code"}
+{"key":"01a2590f-9ee4-7a36-91ce-5b69a586e0df","sourceHash":"5cfa3e27e28006e5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a4ef7864bdd","sourceHash":"2e1854837d9f702f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a519688e404","sourceHash":"f0709d0e9c384875","problems":[{"kind":"not_an_equivalent","note":"“Mudah dicuci” là tiếng Indonesia, không phải tiếng Việt; thay meaningText bằng “giặt được”."}],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a54e97db338","sourceHash":"4879bcf2e9b4cb27","problems":[{"kind":"example","note":"Bản dịch tự thêm giới tính nam, trong khi câu tiếng Anh không cho biết giới tính. Bỏ “Nam”: “Diễn viên học thuộc mọi lời thoại trước đêm diễn đầu tiên”."}],"model":"claude-code"}
+{"key":"01a2590f-9ee6-7038-b93b-b189cd9122e6","sourceHash":"e09b2cd107c5fdf1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee8-7a0d-b691-a0753a6557bb","sourceHash":"3cde0b8eb27dbb0b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eec-73f4-8ae7-15eec0b06599","sourceHash":"ddb066a4d6079dc3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ebff0aba04","sourceHash":"8434fecfe5e90587","problems":[{"kind":"example","note":"“Keep the tape flat” nói về thước dây; “Giữ băng phẳng” sai vật được nhắc đến. Sửa thành “Giữ thước dây nằm phẳng khi đo bàn”."}],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ee4e3a74c9","sourceHash":"11e255079c013f73","problems":[{"kind":"definition","note":"“Để buộc chặt...” thành mệnh đề mục đích, không phải định nghĩa tự nhiên. Sửa thành “Cố định vật gì đó bằng một dải băng dính hẹp”."},{"kind":"example","note":"“Two small strips” là hai miếng băng keo, không phải dải giấy. Sửa thành “Anh ấy dán tờ giấy lên cửa bằng hai miếng băng keo nhỏ”."}],"model":"claude-code"}
+{"key":"01a2590f-9efe-70f7-8b54-accdc27f4596","sourceHash":"53f693641310c784","problems":[{"kind":"definition","note":"“Để ghi lại...” là mệnh đề mục đích, không phải định nghĩa. Sửa thành “Ghi âm hoặc ghi hình lên băng”."},{"kind":"example","note":"Không thể “ghi âm tin tức” nếu không xem trực tiếp; câu này nói ghi lại chương trình để xem sau. Sửa thành “Tôi đã ghi lại chương trình thời sự để xem sau vì không thể xem trực tiếp”."}],"model":"claude-code"}
+{"key":"01a2590f-9eff-732b-9b0a-17af831b6511","sourceHash":"011ed0d5810aecd1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"bfbe8ab061fe5c77","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"a7114ce6d5178860","problems":[{"kind":"definition","note":"“Càng khác biệt càng tốt” đổi nghĩa thành “càng khác càng tốt”. Sửa thành “Hoàn toàn khác biệt hoặc đối lập với một người, sự vật hay ý tưởng khác”."}],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"7944cdca57e70f65","problems":[{"kind":"definition","note":"“Nghĩa là đảo ngược” không tự nhiên và dễ hiểu thành đảo thứ tự; sửa thành “Một từ có nghĩa trái ngược với một từ khác”."},{"kind":"example","note":"Cả hai câu dùng “đối lập/ngược lại” thay vì từ trái nghĩa. Sửa thành “Nóng là từ trái nghĩa với lạnh trong bài tập này” và “Học sinh viết từ trái nghĩa bên cạnh mỗi từ”."}],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"13762aaa27b3842d","problems":[{"kind":"definition","note":"“Khác với người khác” chỉ nhắc đến người và không diễn đạt “another person or thing”. Sửa thành “Một người hoặc vật hoàn toàn khác với một người hoặc vật khác”."},{"kind":"example","note":"“Energy” ở đây là sự năng động/sức sống, không phải nghị lực; “opposite” là trái ngược chứ không phải đối diện. Sửa thành “Tính điềm tĩnh của anh ấy trái ngược với sự năng động của em gái” và “Điều trái ngược với một căn phòng đông đúc là một căn phòng trống”."}],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-75438b9b401b","sourceHash":"cd3497cfcd6f2e93","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0b-74d8-87a5-9a68d53ca9c7","sourceHash":"1d1f98b0c3ad7961","problems":[{"kind":"example","note":"Ở cả hai câu, “stone” là hột quả chứ không phải đá. Sửa thành “Vui lòng bỏ hột đào trước khi dọn” và “Anh ấy nhổ hột anh đào vào khăn giấy”."}],"model":"claude-code"}
+{"key":"01a2590f-9f0c-74e8-971b-c9dc3e4fb2d2","sourceHash":"e3c5ca7fd068572b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b481ba3426df","sourceHash":"fd073b93f3fff9b6","problems":[{"kind":"definition","note":"Bản dịch tự thêm “số tiền”, trong khi định nghĩa gồm cả số và lượng nói chung. Sửa thành “Tổng thu được khi cộng các con số hoặc số lượng lại với nhau”."}],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b484a379ddfa","sourceHash":"eb9164cae49423f1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0e-746b-afdf-9abd44701dc5","sourceHash":"f63dd2eddf137554","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f10-7f08-a541-22a2fb3cb3b8","sourceHash":"6e83a329098557e0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f11-7a5b-80a8-85061688d4ac","sourceHash":"51a788940c5b43c8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a630f131d777","sourceHash":"227707eeb79aa8d5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a6335daeb05b","sourceHash":"166d2ca1a9ada90b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a63634321fd3","sourceHash":"893953fa0d9c60e1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f13-7361-ac3e-db3fb5a67b54","sourceHash":"1269a7a21ddaba41","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"15bb377cc8b1366d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f17-7fb4-a291-ed85f0b32b54","sourceHash":"1a6a6eb1500570be","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"65612afc33379b96","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f19-770f-a49c-ee659ecf8478","sourceHash":"2e3272fefaac8e51","problems":[{"kind":"definition","note":"“Cảm giác không thích rất mạnh mẽ” diễn đạt gượng và lặp nghĩa. Sửa thành “Cảm giác căm ghét mãnh liệt đối với một người hoặc sự vật”."}],"model":"claude-code"}
+{"key":"01a2590f-9f1a-7780-9662-f8e77155b5ad","sourceHash":"4d3e791e6055ab82","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1c-7925-addf-b4557d95aa46","sourceHash":"2b7b1a6bb48f55ca","problems":[{"kind":"definition","note":"“Cơ thể hình bầu dục” gọi quả trứng là cơ thể, không tự nhiên trong tiếng Việt. Sửa thành “Vật thể hình bầu dục do động vật cái, nhất là chim, đẻ ra và thường được dùng làm thức ăn”."}],"model":"claude-code"}
+{"key":"01a2590f-9f1d-77cf-ba9e-dca65a3fa6fc","sourceHash":"8ea420f925d393bd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"f9874a5ff3dee67d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"b5d608bebccc3d46","problems":[{"kind":"example","note":"Câu thứ hai nói về điện giật, không phải bị sốc cảm xúc. Sửa thành “Cô bị giật nhẹ khi chạm vào tay nắm cửa kim loại”."}],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"1e0e86fc1dfb04ac","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"c6d752763f7381bb","problems":[{"kind":"unnatural","note":"“Làm bị điện giật” không tự nhiên; dùng meaningText “gây điện giật” hoặc “làm ai bị điện giật”."},{"kind":"example","note":"Hai câu đều dịch electric shock thành giật mình/bị giật, làm mất nghĩa điện. Sửa thành “Dây điện bị lỗi khiến tôi bị điện giật khi chạm vào” và “Sợi cáp lỏng khiến anh ấy bị điện giật khi cắm đèn”."}],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"67a0af299908fd3e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f22-72ee-8c7f-2a6870aad4a7","sourceHash":"b1f01f1a0a81c369","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"4d58d3c6f013b24f","problems":[{"kind":"unnatural","note":"“Vững chắc” không tự nhiên cho comfortable lead/majority; dùng “đáng kể/khá lớn”, hoặc “dẫn trước với cách biệt an toàn” trong ngữ cảnh thể thao."},{"kind":"definition","note":"“Đủ lớn để thành công hoặc đủ...” gượng và không rõ ý. Sửa thành “Đủ lớn hoặc đủ dư dả để đạt mục tiêu mà không gặp khó khăn”."},{"kind":"example","note":"Các câu dịch “comfortable” theo nghĩa dễ dàng, không phải khoảng cách/lợi thế đủ lớn. Sửa thành “Đội chúng tôi dẫn trước với cách biệt đáng kể vào cuối trận” và “Họ giành được đa số áp đảo trong cuộc bầu cử địa phương”."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"cac0bb978c288c26","problems":[{"kind":"example","note":"Hai câu dùng “thoải mái” theo nghĩa cảm giác, trong khi đây là khá giả về tài chính. Sửa thành “Sau nhiều năm làm việc vất vả, họ sống khá giả” và “Cha mẹ cô đủ khá giả để hỗ trợ chi phí đại học”."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f46d04beaa","sourceHash":"674a62ac2ac72007","problems":[{"kind":"example","note":"“Xe buýt thường lệ” không tự nhiên trong câu này; sửa thành “Sáng nay tôi đi chuyến xe buýt như mọi ngày đến chỗ làm”."}],"model":"claude-code"}
+{"key":"01a2590f-9f26-7e14-b329-ef03eac0fa29","sourceHash":"a32775513685cc3e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"04f1ea45a79510dc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"eb86fd720b2dd381","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"f5c6cf0098b719d2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"c126124f295da30e","problems":[{"kind":"example","note":"“Pack your warm clothes” là xếp quần áo vào hành lý, không chỉ chuẩn bị. Sửa thành “Hãy xếp quần áo ấm vào túi trước chuyến đi ngày mai”."}],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"1f74ce4baa51df4c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2a-75e9-802f-a4ed2f00d57c","sourceHash":"e5c4f1ada98f20ef","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2b-79db-9c6e-11fba0c41da9","sourceHash":"4aa3b8713a585889","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0324838a019b","sourceHash":"ecd953841b393687","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0327f74594e7","sourceHash":"6244b87733a50393","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2d-7cfc-bf9e-78add83bc182","sourceHash":"9a0acb3546430754","problems":[{"kind":"example","note":"Trong câu ghi hình cả lớp, “máy ảnh” không tự nhiên; dùng “máy quay” hoặc “thiết bị ghi hình”: “Máy quay ghi hình lớp chúng tôi trong mỗi tiết khoa học”."}],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbb3bacb91f","sourceHash":"3fce61a7c557f7bd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbeb933c758","sourceHash":"d1af7cad6161932b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f31-793d-b689-984b8336e8db","sourceHash":"eea4ecf57dfb929d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f32-7c9c-9281-cb5e5dfbde6c","sourceHash":"8d478faff7b4e49a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f33-7f49-88c8-adc00143d647","sourceHash":"c00cc63621ad4f68","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f34-7d7a-8944-7f33747dd88b","sourceHash":"abfc38f41903793c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f35-7979-8d73-7a5b182cfe64","sourceHash":"322d7583ad46c6e5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f37-77de-a773-41d9fe3ed826","sourceHash":"a76d5c9c366fb93a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f38-7906-8c68-0ee690986dbd","sourceHash":"8b082af8611c75fd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f39-7932-ae8e-26dbc4513d04","sourceHash":"03cba6e3cbe51be4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3a-781d-bf64-3c0dab7dedc5","sourceHash":"4052f86d1dbcb22b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3b-7d28-852c-93066116129d","sourceHash":"bd1624e970b3d567","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3c-7348-bc1d-f8c2e5028314","sourceHash":"874e0abe640703e9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-97175e4db18b","sourceHash":"2e2b7764ecabf21f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-971a5019b6b5","sourceHash":"c57e812a3b1b5449","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3e-7eb0-b0e7-2d99887de2dc","sourceHash":"d04bae1a81249715","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3f-7c9f-bbd0-a4db547b836c","sourceHash":"97c731713a4861f9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3f-7c9f-bbd0-a4de470198e2","sourceHash":"6325f5a1e623d4ed","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0b46ae66e3","sourceHash":"c973ab0b83c58565","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0eb1f4be2e","sourceHash":"56d1ea8c190d4ec2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f42-7b40-899d-49a51bb20525","sourceHash":"97a366b647331e24","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8ca8c701a41a","sourceHash":"d734b435a73f0101","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"10450f03d9df682e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"30d923665a41d033","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"6725383e07243b5c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d60184f69aa8","sourceHash":"2d56822e7991d215","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f48-7263-9020-78b56259e5a3","sourceHash":"6b744a435738234b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf44e0a3970","sourceHash":"a4dd0d6e8758ba1a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf7b2eb92f4","sourceHash":"67f500a4fffd6e76","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4a-7878-ad10-ff1cf623a5f2","sourceHash":"9bfb1c671c2c601a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4b-7146-ba5d-f3a2694da103","sourceHash":"7dd54f1f29e54d54","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4c-7769-978d-fbe96deb4bd1","sourceHash":"cb9a1c0e679bc74c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4e-734a-9f95-9c5b801e83bd","sourceHash":"908260294dcb3e27","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbdb10c78128","sourceHash":"c27d09c6dc6c64cc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbde9b516168","sourceHash":"726b9af79c385a7b","problems":[{"kind":"example","note":"“A branch from the tree” nên dịch là cành của cây, không phải cành rời khỏi cây. Sửa thành “Tuyết nặng làm gãy một cành cây cổ thụ”."}],"model":"claude-code"}
+{"key":"01a2590f-9f50-718c-b4d4-adfe91d563c4","sourceHash":"ceb890201153b142","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-434e94820614","sourceHash":"41ed5593d3331b8f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-43513f599996","sourceHash":"a0283991e99ab21a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29c8a44cca4d","sourceHash":"777c24f40cbf6b93","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29cb108dca0e","sourceHash":"ecd9c48e82c3a988","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f53-7ead-a5f6-a61483a19a79","sourceHash":"83b9a9bfbded8b72","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f55-705b-8ae5-182d45b5d014","sourceHash":"77ebce506ed494b7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f56-70c6-87b5-a7f0c720d950","sourceHash":"a9c2393fdf8624fd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f57-71be-9ab2-57f646bae878","sourceHash":"8326d0e083584269","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f58-7a07-bdb5-37dd856dbbc9","sourceHash":"34d5e28c5c1880f5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f59-7ffa-9a37-1682e32fd3a3","sourceHash":"217d836596f51cd4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5a-70f3-b918-022fcd6e1a5b","sourceHash":"4cfc2d1e1d9d2ac8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-5755ebb4276a","sourceHash":"4ed6cfd386499914","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-57582efaf96b","sourceHash":"039cc41922d4e91e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5c-7454-939b-ec076210e65c","sourceHash":"4802bc9c8997697d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e59fcd458acf","sourceHash":"817effbe1955e78b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e5a24174bd2a","sourceHash":"0af75f01930d6900","problems":[],"model":"claude-code"}
+{"key":"01a25915-1a46-7cb8-b0b7-f174263069d4","sourceHash":"9f76f31e6ef1fcff","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fabf79d9562","sourceHash":"2ceda0a0991fd923","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fae48160714","sourceHash":"88c9830f4d134c66","problems":[{"kind":"example","note":"“Chọn từng màu có gu” không tự nhiên; sửa thành “Cô ấy chọn từng màu một cách tinh tế, chứ không chỉ chạy theo mốt”."}],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fb43aa4644a","sourceHash":"574894c569d809d0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f61-70bc-97d4-ecaf36d1d28a","sourceHash":"bcdc93a391d0d77c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd08fd652768","sourceHash":"08b65ca21b2189eb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd0b69b2af21","sourceHash":"7ef599111bb5af39","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f63-7514-a06e-9181789c648a","sourceHash":"0f8f9006559931b2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f64-784d-84e1-5c56e0524ece","sourceHash":"8d23a36b80d99f0a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f64-784d-84e1-5c593b2da770","sourceHash":"50aa43aba51c1a9c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f65-79f0-a6d8-bf53967d9611","sourceHash":"927391222e38a24d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f68-736d-a261-9a9b8e2ffe7d","sourceHash":"44f788d4088e3b1c","problems":[{"kind":"definition","note":"DefinitionText đang bằng tiếng Indonesia. Thay bằng tiếng Việt: “Vũ khí phát nổ và có thể gây thiệt hại lớn”."}],"model":"claude-code"}
+{"key":"01a2590f-9f69-7467-a103-a12ad5e33312","sourceHash":"7e127461dda443ac","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6a-70b4-b502-270714499133","sourceHash":"2b71f5916f72a20b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-2532cd34162f","sourceHash":"75d39fba82886772","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-25358ed74b05","sourceHash":"9eada52737e2e14c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6c-71c0-b9d8-631af70f35e7","sourceHash":"e051795832f07300","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6d-77bd-802e-6485d876c1be","sourceHash":"bb812b7533faa683","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6e-7f84-8994-7b948d7630f2","sourceHash":"99447c7ae9a5efba","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"ffc4a0ffdf969c1e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65257a1be403","sourceHash":"99c6c1ae6fe5e80f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"bb7e8b33302c58ab","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"1a59c92fce49fc0f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"90568da941266cee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41e3db3992e3","sourceHash":"3fe3af4741c16d5a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f73-7500-9c05-fd8fbf90f7a6","sourceHash":"8d135a7263d3d559","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f75-7761-99de-c2122f5dd045","sourceHash":"1a1ff7778ec8c8e9","problems":[{"kind":"not_an_equivalent","note":"“Biasanya” là tiếng Indonesia; dùng meaningText tiếng Việt “thường” hoặc “thông thường”."},{"kind":"definition","note":"DefinitionText đang bằng tiếng Indonesia. Sửa thành “Theo cách thường xảy ra nhất hoặc khi không có gì bất thường”."},{"kind":"example","note":"ExampleTranslations đang bằng tiếng Indonesia. Sửa thành “Tôi thường đi bộ đến chỗ làm, nhưng hôm nay đi xe buýt” và “Cửa hàng thường đóng cửa lúc sáu giờ, trừ tối thứ Sáu”."}],"model":"claude-code"}
+{"key":"01a2590f-9f76-70a4-bdc0-70aec5352665","sourceHash":"745bf6c7cad8c7f2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f77-74ad-a252-3955f8acab97","sourceHash":"ed582e194f98bc30","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bf840131d1e","sourceHash":"682516864f6f7b9c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bfb14ff7c1a","sourceHash":"ca2a7eb3ed19ddd0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7b-76a6-96b9-6ec428c90eef","sourceHash":"ab6158d75c041c4e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b153f2aa5e","sourceHash":"6282783669849e47","problems":[{"kind":"definition","note":"DefinitionText bị chép từ nghĩa “món quà”, không phải natural ability. Sửa thành “Khả năng đặc biệt mà một người có từ khi sinh ra hoặc dễ dàng phát triển”."},{"kind":"example","note":"Hai bản dịch ví dụ bị chép từ nghĩa “món quà”. Sửa thành “Anh ấy có tài làm cho trẻ em cảm thấy bình tĩnh” và “Năng khiếu âm nhạc của cô ấy bộc lộ rõ khi cô ấy còn nhỏ”."}],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b420bb79cc","sourceHash":"e23abd26ebbb2644","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7d-74fd-980f-661f230cd32b","sourceHash":"630a3939f6581de9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd02109002b3","sourceHash":"9ec59aa27bc8c4a9","problems":[{"kind":"not_an_equivalent","note":"“Cara berbicara” là tiếng Indonesia; dùng meaningText tiếng Việt “cách diễn đạt” hoặc “cách nói”."},{"kind":"definition","note":"DefinitionText đang bằng tiếng Indonesia. Sửa thành “Cách một người nói hoặc trình bày lời nói trước người khác”."},{"kind":"example","note":"ExampleTranslations đang bằng tiếng Indonesia. Sửa thành “Cách diễn đạt của diễn giả bình tĩnh, rõ ràng và dễ theo dõi” và “Cách nói hài hước của anh ấy khiến khán giả bật cười trước mỗi câu đùa”."}],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd05a7ca1f32","sourceHash":"7cd092d45aebadec","problems":[{"kind":"wrong_sense","note":"MeaningText “cách diễn đạt” thuộc nghĩa delivery, không phải deny; đổi thành “phủ nhận”."},{"kind":"definition","note":"DefinitionText bị chép từ nghĩa delivery. Sửa thành “Nói rằng điều gì đó không đúng hoặc mình không làm việc đó”."},{"kind":"example","note":"Hai bản dịch ví dụ bị chép từ delivery. Sửa thành “Cô ấy phủ nhận việc làm vỡ chiếc cốc, nhưng anh/em trai cô ấy đã chứng kiến” và “Công ty phủ nhận rằng sản phẩm của họ đã gây ra vấn đề”."}],"model":"claude-code"}
+{"key":"01a2590f-9f7f-759f-87ff-43af1718c18a","sourceHash":"857750818b84c114","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630c4d566be2","sourceHash":"04e03ac417239d89","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630f6bb970f9","sourceHash":"c1bdd4a35450ff70","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f81-78f4-ae33-1bc6b4739611","sourceHash":"4625f9e9f0050fb0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f82-712d-ada1-ed5a4c699e91","sourceHash":"4b784cdffc141942","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f83-7e72-8e98-706a9070f7fe","sourceHash":"72ea8617e593fd08","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f84-70f1-b363-a96fc85c4839","sourceHash":"d263d34555c2f418","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f85-74ea-9a54-8ada778dbfe7","sourceHash":"303508682d0c7818","problems":[{"kind":"example","note":"Cách diễn đạt chưa tự nhiên. Sửa thành “Người thợ xây báo cho chúng tôi giá sửa mái bếp” và “Chúng tôi xin báo giá ở ba cửa hàng trước khi mua cửa mới”."}],"model":"claude-code"}
+{"key":"01a2590f-9f87-7b8b-b5e0-6ef52c73118f","sourceHash":"1b89e8eb4867dc3c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bc4d6f55e0","sourceHash":"fc1622860fbd83bd","problems":[{"kind":"not_an_equivalent","note":"MeaningText “menetapkan harga” là tiếng Indonesia; dùng “báo giá” hoặc “đưa ra mức giá”."},{"kind":"definition","note":"DefinitionText đang bằng tiếng Indonesia. Sửa thành “Cho ai biết một công việc hay món hàng sẽ tốn bao nhiêu tiền”."},{"kind":"example","note":"ExampleTranslations đang bằng tiếng Indonesia. Sửa thành “Người thợ xây báo cho chúng tôi giá sửa mái nhà” và “Sau khi chúng tôi xin giảm giá, họ báo mức giá thấp hơn”."}],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bf92c9a2f6","sourceHash":"26b0510d34d9a194","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28c2f177a9de","sourceHash":"07397cdc98d9d6a7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f89-7fb1-9eac-bb97b94c1b96","sourceHash":"abc38860fe8df12f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c31d05df31b","sourceHash":"cabe0a872f8506ec","problems":[{"kind":"not_an_equivalent","note":"MeaningText “tanjakan” là tiếng Indonesia; dùng meaningText tiếng Việt “đoạn dốc” hoặc “dốc lên”."},{"kind":"definition","note":"DefinitionText đang bằng tiếng Indonesia. Sửa thành “Đoạn đường hoặc lối đi dốc lên”."},{"kind":"example","note":"ExampleTranslations đang bằng tiếng Indonesia. Sửa thành “Con đường có một đoạn dốc đứng ngay sau cây cầu” và “Xe chúng tôi chậm lại khi lên dốc về phía ngôi làng trên núi”."}],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c3420a5f100","sourceHash":"a5559e0ac3bb58cf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c377a7510f8","sourceHash":"35f413062caa83f9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8b-79bd-9324-81c0f0ac61fc","sourceHash":"f64d5598f4a60fd3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9acb9781e2","sourceHash":"e8c9c03ba04921c7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9ddff0a8e8","sourceHash":"21899c900182f448","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8d-73e5-a097-69dfcddb93ab","sourceHash":"4daab8d3ffcd9e23","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8e-7054-a15f-32660e5a2e0b","sourceHash":"01008b7db8514fdf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee18c63338ce","sourceHash":"57dbcf163b30ad77","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1bfd6a21a4","sourceHash":"8fe6bcdaeffb1bfd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1ed6805987","sourceHash":"a83460795523d466","problems":[{"kind":"definition","note":"“Nhiều hơn bất cứ điều gì khác” dịch sát chữ và dễ bị hiểu thành so sánh số lượng. Sửa thành “Phần lớn; chủ yếu là...” hoặc “Hơn hết các phần khác”."}],"model":"claude-code"}
+{"key":"01a2590f-9f90-7dad-8946-81aec286a0b9","sourceHash":"3b462dcaf59b8787","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b092b17cad","sourceHash":"a1726d6a850b840e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b33ba5b0ed","sourceHash":"b9c5c013778872b3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b6ae177575","sourceHash":"5144828bab5a0810","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f92-7cd0-b3b6-983e3bf44ab3","sourceHash":"a11eb684929b6241","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f93-7ad9-b189-ff274dadb9a1","sourceHash":"5114b9c48844b19c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f94-79a6-8fb7-da8d8a92bbd7","sourceHash":"c7bb2cdb7825f775","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f61-7b48-a0d6-a1641a32069a","sourceHash":"7c32cc477776c6e5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f64-70da-9d19-a349dc9e61db","sourceHash":"530195f4057ed853","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f65-7989-b312-79d09a0d8267","sourceHash":"73d03b17244e5a2c","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab952e8a34e3","sourceHash":"c4d20d45831ef0e6","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab988cab8249","sourceHash":"3f591504f664c544","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab9b7b50b51d","sourceHash":"71aa2524eff260ea","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f67-79d9-93e6-23db5d5f41ba","sourceHash":"3704329e661d8ad1","problems":[],"model":"claude-code"}
+{"key":"01a25916-efbe-766f-9fe6-7e2576c29c16","sourceHash":"d98ee152c3e74f22","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f68-7783-ac68-b2b6fbc1407d","sourceHash":"f3a0ee67bb4f197c","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f68-7783-ac68-b2b94a7fa9a0","sourceHash":"00970e031bb20d17","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f69-72ba-8e7c-f861bff57f23","sourceHash":"29794577f900dea8","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f69-72ba-8e7c-f864aba272f8","sourceHash":"7522a9ba5caf2cc5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6b-75ae-9f52-04b514fb1c07","sourceHash":"423b65f3f6039e44","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6d-74d1-90c9-35e43d0d4817","sourceHash":"1753a2d690a6d2d8","problems":[{"kind":"example","note":"Câu hai bỏ mất sắc thái “destroyed” là đánh bại áp đảo. Sửa thành “Đội chúng tôi áp đảo đội khách trong trận chung kết hôm qua”."}],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"7c6bb85f3282e6c2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"b457aa558b160452","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e83865d78961","sourceHash":"088450288fa4dd0f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f70-7b4e-8d1a-3046d23902b0","sourceHash":"f5791818c76afa05","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f71-7b07-97b6-4133a571fdf1","sourceHash":"82cb981a89585de4","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f74-7671-bc4b-978fcbc89d40","sourceHash":"dfeacc5e46499219","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f76-779a-9d04-a0127d806223","sourceHash":"eb10e115f7658a7f","problems":[{"kind":"wrong_sense","note":"“Tọa lạc” chỉ diễn tả be situated, trong khi gloss/definition là chủ động đặt thứ gì ở đâu. Dùng meaningText “đặt ở/đặt vào”, hoặc đổi nghĩa tiếng Anh thành “be situated” nếu chỉ giữ ví dụ bị động."}],"model":"claude-code"}
+{"key":"01a25912-4f77-7b4a-89ee-019d9cc81f34","sourceHash":"834d0e825d00745d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f78-746e-9572-465fa8a9ada9","sourceHash":"eda7d636adb8b44d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-9273cdbf7cc3","sourceHash":"7f624471af00bcb5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-92768af8e7f4","sourceHash":"99873b530c2f6b8b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7a-7f2e-a438-7162656dbef4","sourceHash":"eb01dd70b6d841bf","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d542e6e60797","sourceHash":"dbbb53061b17bd3f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d545c58f355c","sourceHash":"224fd7e55f274219","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-3745d08da651","sourceHash":"d09b07d699ed4873","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-374817f1c0d0","sourceHash":"321972216655e450","problems":[{"kind":"example","note":"“Domestic routes within the country” bị dịch lặp thành “tuyến nội địa trong nước”. Sửa thành “Hãng hàng không khai thác các tuyến nội địa”."}],"model":"claude-code"}
+{"key":"01a25912-4f7d-78e3-b84b-133214e15816","sourceHash":"5001a6e685affc5b","problems":[{"kind":"example","note":"“The last load” là phần hàng cuối cùng, không phải chuyến hàng. Sửa thành “Cô ấy nâng phần hàng cuối cùng lên phía sau xe tải”."}],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a32f25718266","sourceHash":"eaf6853840cfd1e4","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a332481b4ec9","sourceHash":"915b91d3d8a7e98d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7f-7e82-8be2-28523a34779a","sourceHash":"6ed9f830a7c6cf57","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f80-7603-9b42-f4f1f58a4bde","sourceHash":"00c408406d946b31","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f81-7192-b871-23998733c222","sourceHash":"6962ae915c688f70","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f82-73b8-abfe-1e59d359961f","sourceHash":"8dd2b2a37b9339fd","problems":[{"kind":"not_an_equivalent","note":"MeaningText “regu pramuka” là tiếng Indonesia; dùng tiếng Việt “đội Hướng đạo sinh”."}],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"d4cd594118ce07d8","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"550990dcef046096","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-677a24305b17","sourceHash":"a81515fc3453ed4c","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f88-7cbe-bd94-dfff4f4bb5f8","sourceHash":"485091ee60daccd2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c28c360114c","sourceHash":"1f1fe4b797d6a00a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2bb5368d20","sourceHash":"1a02505c0f940415","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2eb43e8c97","sourceHash":"a3206aac78c263e4","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8a-7e15-a5e2-7af576fba38a","sourceHash":"8ebbeae27da63703","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8c-73ad-87b7-19a9b021b7d0","sourceHash":"a6f9951a484d79fc","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93ddd718b7db","sourceHash":"0d2ecb37d3e57fa7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93e0ca99df7c","sourceHash":"fad3bc3981d2ace8","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8e-71bd-8467-7467a990decf","sourceHash":"096ea16f950fae27","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8f-768e-bbe7-2c83df2111d4","sourceHash":"49a3d60e21da2d7f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f90-74c9-909a-2abeda0e2f0b","sourceHash":"591583b10ebf0507","problems":[{"kind":"example","note":"“Bảo tàng có được hai bức tranh” gượng trong ngữ cảnh sưu tập hiện vật; dùng “Bảo tàng đã thu nhận được hai bức tranh cho buổi trưng bày mới”."}],"model":"claude-code"}
+{"key":"01a25912-4f91-7d97-938c-dbfcfae34e39","sourceHash":"217261d4e0844ce9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f93-78b7-a3f0-ed619029963e","sourceHash":"26c372e7c9f17825","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2e5dcf10f4","sourceHash":"e5d66bd5cb091fea","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee3-7bd9-a486-2b3ddf128085","sourceHash":"dd9a47bca8375d96","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee4-7a36-91ce-5b69a586e0df","sourceHash":"5cfa3e27e28006e5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a4ef7864bdd","sourceHash":"2e1854837d9f702f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a519688e404","sourceHash":"27a0a60725d248dc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a54e97db338","sourceHash":"afdcd17385b33ffe","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee8-7a0d-b691-a0753a6557bb","sourceHash":"3cde0b8eb27dbb0b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eec-73f4-8ae7-15eec0b06599","sourceHash":"ddb066a4d6079dc3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ebff0aba04","sourceHash":"a6bbe5593528f764","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ee4e3a74c9","sourceHash":"d72aa0b4218dcf8a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9efe-70f7-8b54-accdc27f4596","sourceHash":"6dd5826d94e3e400","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"bfbe8ab061fe5c77","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"6f5637d57ae52904","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"4632366896f26ec0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"9512fbb4aa4d8431","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-75438b9b401b","sourceHash":"cd3497cfcd6f2e93","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0b-74d8-87a5-9a68d53ca9c7","sourceHash":"6de93cd536323525","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0c-74e8-971b-c9dc3e4fb2d2","sourceHash":"e3c5ca7fd068572b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b481ba3426df","sourceHash":"0f99bcc52f6bcdda","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f19-770f-a49c-ee659ecf8478","sourceHash":"e8873e9ad3f8bfa3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1a-7780-9662-f8e77155b5ad","sourceHash":"4d3e791e6055ab82","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1c-7925-addf-b4557d95aa46","sourceHash":"8a7a6023c0c24a72","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"f9874a5ff3dee67d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"097849accec949db","problems":[{"kind":"example","note":"Câu này bỏ mất nghĩa điện giật: “Cô ấy bị điện giật nhẹ sau khi chạm vào tay nắm cửa kim loại.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"1e0e86fc1dfb04ac","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"1f6e9f5d56ff446a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"d4d0ad08aa31d3ae","problems":[{"kind":"definition","note":"Định nghĩa hiện tại chuyển thành “làm cho” và thêm ý hết đau nhức; sửa thành “Cảm thấy thư giãn về thể chất hoặc bình tĩnh, không lo lắng trong một tình huống.”"},{"kind":"example","note":"Hai câu dịch không khớp ví dụ nguồn; sửa lần lượt thành “Đôi giày này rất thoải mái khi đi bộ quanh thành phố.” và “Tôi cảm thấy thoải mái khi hỏi giáo viên xin giúp đỡ.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"06cd21f2c4f46a4a","problems":[{"kind":"definition","note":"Câu hiện tại lặp “đủ” và thiếu ý thắng với cách biệt; sửa thành “Có cách biệt đủ lớn để giành chiến thắng hoặc thành công mà không gặp khó khăn.”"},{"kind":"example","note":"“Lợi thế dẫn trước một cách dễ dàng” và “đa số thoải mái” chưa tự nhiên; sửa thành “Đến cuối trận, đội chúng tôi dẫn trước với cách biệt an toàn.” và “Đảng đó giành được đa số áp đảo trong cuộc bầu cử địa phương.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"745cd541e0122aa5","problems":[{"kind":"example","note":"Hai câu dịch dùng nhầm nghĩa thoải mái về cảm giác; ở đây comfortable nói về tài chính. Sửa thành “Sau nhiều năm tiết kiệm cẩn thận, họ có một cuộc sống khá giả.” và “Cha mẹ cô khá giả đến mức có thể trả học phí đại học.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f46d04beaa","sourceHash":"f5397301981c574a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"04f1ea45a79510dc","problems":[{"kind":"unnatural","note":"“Gói hàng” thường chỉ bưu kiện; với pack là nhóm sản phẩm đóng chung, dùng “gói” (ví dụ: pack of cards là “bộ bài”)."}],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"eb86fd720b2dd381","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"f5c6cf0098b719d2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"8d1f7fb74a7313f4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"1f74ce4baa51df4c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2d-7cfc-bf9e-78add83bc182","sourceHash":"fda90e1e5001d6ca","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbde9b516168","sourceHash":"5d5f68c7c4fe92ce","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f50-718c-b4d4-adfe91d563c4","sourceHash":"ceb890201153b142","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-434e94820614","sourceHash":"41ed5593d3331b8f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-43513f599996","sourceHash":"a0283991e99ab21a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29c8a44cca4d","sourceHash":"777c24f40cbf6b93","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e5a24174bd2a","sourceHash":"0af75f01930d6900","problems":[],"model":"claude-code"}
+{"key":"01a25915-1a46-7cb8-b0b7-f174263069d4","sourceHash":"9f76f31e6ef1fcff","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fabf79d9562","sourceHash":"2ceda0a0991fd923","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fae48160714","sourceHash":"2c81a1165f55f2c2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fb43aa4644a","sourceHash":"574894c569d809d0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f61-70bc-97d4-ecaf36d1d28a","sourceHash":"bcdc93a391d0d77c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd08fd652768","sourceHash":"08b65ca21b2189eb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f68-736d-a261-9a9b8e2ffe7d","sourceHash":"6987a61f13b266e9","problems":[{"kind":"example","note":"Câu đầu đang dịch sang tiếng Indonesia; sửa thành “Cảnh sát tìm thấy một quả bom gần nhà ga vắng.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f69-7467-a103-a12ad5e33312","sourceHash":"7e127461dda443ac","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6a-70b4-b502-270714499133","sourceHash":"2b71f5916f72a20b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"2325585c0066e8f7","problems":[{"kind":"wrong_sense","note":"“Đau” chỉ cảm giác đau, trong khi nghĩa này là bị thương về thể chất; dùng “bị thương”."},{"kind":"definition","note":"Định nghĩa hiện tại gộp “đau” với “bị thương”, trái với phân biệt của nguồn; sửa thành “Bị thương về thể chất, chứ không chỉ cảm thấy đau.”"},{"kind":"example","note":"Cả hai câu dịch đều không khớp ví dụ nguồn; sửa thành “Một số cầu thủ bị thương theo dõi trận đấu từ băng ghế dự bị.” và “Con chó bị thương được đưa đến bệnh viện thú y địa phương.”"}],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"11c634375d2c40cc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"05f11cfa20506521","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"1a59c92fce49fc0f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"90568da941266cee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f75-7761-99de-c2122f5dd045","sourceHash":"f895775790927ff5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7b-76a6-96b9-6ec428c90eef","sourceHash":"ab6158d75c041c4e","problems":[{"kind":"definition","note":"Câu định nghĩa bị lẫn tiếng Indonesia; sửa thành “Thứ bạn tặng cho ai đó mà không yêu cầu họ trả tiền.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b153f2aa5e","sourceHash":"f08ceb9d5b3b87a9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b420bb79cc","sourceHash":"e23abd26ebbb2644","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7d-74fd-980f-661f230cd32b","sourceHash":"630a3939f6581de9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd02109002b3","sourceHash":"05da4363caafa6e9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd05a7ca1f32","sourceHash":"06af0bec8a7f0de1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7f-759f-87ff-43af1718c18a","sourceHash":"857750818b84c114","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630c4d566be2","sourceHash":"04e03ac417239d89","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f84-70f1-b363-a96fc85c4839","sourceHash":"d263d34555c2f418","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f85-74ea-9a54-8ada778dbfe7","sourceHash":"14e30a3d520b8b46","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f87-7b8b-b5e0-6ef52c73118f","sourceHash":"1b89e8eb4867dc3c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bc4d6f55e0","sourceHash":"c8fe1531d0e915ef","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bf92c9a2f6","sourceHash":"26b0510d34d9a194","problems":[{"kind":"not_an_equivalent","note":"“menetapkan harga” là tiếng Indonesia, không phải từ tương đương tiếng Việt; dùng “báo giá” hoặc “đưa ra mức giá”."},{"kind":"definition","note":"Định nghĩa đang hoàn toàn bằng tiếng Indonesia; sửa thành “Cho ai đó biết một công việc hoặc món hàng sẽ có giá bao nhiêu.”"},{"kind":"example","note":"Cả hai câu dịch đang bằng tiếng Indonesia; sửa thành “Người thợ xây báo giá 500 đô la để sửa mái nhà chúng tôi.” và “Họ báo giá thấp hơn sau khi chúng tôi hỏi xin giảm giá.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28c2f177a9de","sourceHash":"07397cdc98d9d6a7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f89-7fb1-9eac-bb97b94c1b96","sourceHash":"abc38860fe8df12f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c31d05df31b","sourceHash":"e606bb52e7f75d6c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c3420a5f100","sourceHash":"a5559e0ac3bb58cf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c377a7510f8","sourceHash":"35f413062caa83f9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8b-79bd-9324-81c0f0ac61fc","sourceHash":"f64d5598f4a60fd3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9acb9781e2","sourceHash":"e8c9c03ba04921c7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1ed6805987","sourceHash":"81eef6cd68d12f76","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6b-75ae-9f52-04b514fb1c07","sourceHash":"423b65f3f6039e44","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6d-74d1-90c9-35e43d0d4817","sourceHash":"724dbb1b71d08c77","problems":[{"kind":"definition","note":"“Đội hoặc người đối thủ” không tự nhiên và thừa ý; sửa thành “Đánh bại đối thủ với cách biệt rất lớn.”"}],"model":"claude-code"}
+{"key":"01a25912-4f74-7671-bc4b-978fcbc89d40","sourceHash":"dfeacc5e46499219","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f76-779a-9d04-a0127d806223","sourceHash":"6582398aef2ad0dd","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-3745d08da651","sourceHash":"d09b07d699ed4873","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-374817f1c0d0","sourceHash":"d2606f778ad4c8ee","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7d-78e3-b84b-133214e15816","sourceHash":"aca6c2f50f3fa948","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a32f25718266","sourceHash":"eaf6853840cfd1e4","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a332481b4ec9","sourceHash":"915b91d3d8a7e98d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7f-7e82-8be2-28523a34779a","sourceHash":"6ed9f830a7c6cf57","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f81-7192-b871-23998733c222","sourceHash":"6962ae915c688f70","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f82-73b8-abfe-1e59d359961f","sourceHash":"ece0bfcdb8e20a82","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f90-74c9-909a-2abeda0e2f0b","sourceHash":"f40b7c9e88008a5e","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f91-7d97-938c-dbfcfae34e39","sourceHash":"217261d4e0844ce9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"f9874a5ff3dee67d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"1e2d6a53017dab1a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"1e0e86fc1dfb04ac","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"1f6e9f5d56ff446a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"d002edb42c49c2ef","problems":[{"kind":"example","note":"“Hỏi giáo viên xin giúp đỡ” không tự nhiên; sửa câu thứ hai thành “Tôi cảm thấy thoải mái khi nhờ giáo viên giúp đỡ.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"f1cc17e2028d8a75","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"0afe7790814b2168","problems":[{"kind":"definition","note":"Định nghĩa hiện tại thuộc nghĩa “with a wide margin”; sửa thành “Có đủ tiền để sống tốt mà không quá giàu có.”"},{"kind":"example","note":"Cả hai câu dịch đang thuộc nghĩa “with a wide margin”; sửa thành “Sau nhiều năm tiết kiệm cẩn thận, họ sống khá giả.” và “Cha mẹ cô khá giả đến mức có thể trả học phí đại học.”"}],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"fe5391a1c5f0c64e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"eb86fd720b2dd381","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"f5c6cf0098b719d2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"8d1f7fb74a7313f4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"1f74ce4baa51df4c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f68-736d-a261-9a9b8e2ffe7d","sourceHash":"30ec862170bf5f06","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f69-7467-a103-a12ad5e33312","sourceHash":"7e127461dda443ac","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6a-70b4-b502-270714499133","sourceHash":"2b71f5916f72a20b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"cd3d0b330db7daed","problems":[],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"11c634375d2c40cc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"05f11cfa20506521","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"1a59c92fce49fc0f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"90568da941266cee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7b-76a6-96b9-6ec428c90eef","sourceHash":"f034e7dc15d9b8be","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b153f2aa5e","sourceHash":"f08ceb9d5b3b87a9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f84-70f1-b363-a96fc85c4839","sourceHash":"d263d34555c2f418","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f85-74ea-9a54-8ada778dbfe7","sourceHash":"14e30a3d520b8b46","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f87-7b8b-b5e0-6ef52c73118f","sourceHash":"1b89e8eb4867dc3c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bc4d6f55e0","sourceHash":"c8fe1531d0e915ef","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bf92c9a2f6","sourceHash":"98b7d53723563a9e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28c2f177a9de","sourceHash":"07397cdc98d9d6a7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6b-75ae-9f52-04b514fb1c07","sourceHash":"423b65f3f6039e44","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6d-74d1-90c9-35e43d0d4817","sourceHash":"c576096c61c9094a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"35f2a95f590d1df2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"f1cc17e2028d8a75","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"43901b68890124ea","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"dc2b5a06b8e96617","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"868ac91a4e80e985","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"ad0a71d619e6d2ea","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"65612afc33379b96","problems":[{"kind":"unnatural","note":"meaningText: 'tài trợ' nghe như tài trợ/bảo trợ; với ngân hàng cho vay vốn tự nhiên hơn là 'cấp vốn' hoặc 'tài trợ vốn'."},{"kind":"definition","note":"definitionText mở đầu bằng 'Để cung cấp' là dịch word-for-word 'To provide'; sửa thành 'Cung cấp số tiền cần thiết cho một người, hoạt động hoặc khoản mua sắm.'"}],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"056861429e623b7e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"f1cc17e2028d8a75","problems":[{"kind":"example","note":"Ví dụ 2: 'đa số áp đảo' nói quá so với 'comfortable majority'; sửa thành 'đa số khá thoải mái' hoặc 'chiếm đa số với khoảng cách dễ chịu'."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"43901b68890124ea","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"10450f03d9df682e","problems":[],"model":"claude-code"}
+{"key":"01a25955-5208-744b-9165-a0b1944bd954","sourceHash":"c1989534b28e41c4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"30d923665a41d033","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"c5b39c666bcd17e4","problems":[{"kind":"example","note":"Ví dụ 1: 'con yêu... kể mẹ nghe' tự thêm quan hệ mẹ-con không có trong câu gốc; sửa thành 'Lại đây nào em yêu/cưng, kể anh nghe...' hoặc dùng cách xưng trung tính như 'Lại đây nào cưng, kể cho tôi nghe một ngày của cưng ra sao.'"}],"model":"claude-code"}
+{"key":"01a25912-4f64-70da-9d19-a349dc9e61db","sourceHash":"530195f4057ed853","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f65-7989-b312-79d09a0d8267","sourceHash":"6570741c10afc62f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab952e8a34e3","sourceHash":"c4d20d45831ef0e6","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab988cab8249","sourceHash":"e635447b11e51c8e","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"42eefdc7c751e51e","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"1f2ba1196ac9b1b5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"b457aa558b160452","problems":[{"kind":"unnatural","note":"meaningText: 'quan hệ ngoài hôn nhân' mang giọng pháp lý và buộc một bên đã kết hôn; từ tự nhiên cho 'affair' là 'ngoại tình' hoặc 'chuyện vụng trộm'."}],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-92768af8e7f4","sourceHash":"f9a01bfd1784e235","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7a-7f2e-a438-7162656dbef4","sourceHash":"eb01dd70b6d841bf","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d542e6e60797","sourceHash":"dbbb53061b17bd3f","problems":[],"model":"claude-code"}
+{"key":"01a25955-520f-76fa-ae77-4cf39074ee3b","sourceHash":"294c3e668383f837","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"ff53d63fcf76e620","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"cef2b530ad896b28","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"5a84be73a1a99fa6","problems":[{"kind":"unnatural","note":"meaningText: 'theo câu chữ' khó hiểu; cách nói tự nhiên là 'về mặt kỹ thuật' hoặc 'xét về quy định'."},{"kind":"example","note":"Ví dụ 1: 'vì một lý do quy định' gượng, nên là 'vì lý do kỹ thuật'. Ví dụ 2: 'một điểm theo câu chữ của luật' không tự nhiên, nên là 'nhờ một kẽ hở về mặt kỹ thuật của luật' hoặc 'vì một lỗi thủ tục pháp lý'."}],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"ad0a71d619e6d2ea","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"b94207ab16a792c2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"056861429e623b7e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"2d1afa93cfaf871c","problems":[{"kind":"unnatural","note":"\"vững chắc\" nghĩa là chắc chắn, không diễn đạt \"cách biệt đủ lớn\"; dùng \"an toàn\" (cách biệt an toàn) hoặc \"rộng rãi, thoải mái\"."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"43901b68890124ea","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"10450f03d9df682e","problems":[],"model":"claude-code"}
+{"key":"01a25955-5208-744b-9165-a0b1944bd954","sourceHash":"c1989534b28e41c4","problems":[{"kind":"unnatural","note":"Ví dụ \"Dear Anna\" dịch là \"Anna thân mến\" nhưng meaningText thiếu \"thân mến\" (cách mở đầu thư tự nhiên nhất); \"thân gửi\" ít dùng. Đề nghị: \"thân mến, kính gửi\"."}],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"30d923665a41d033","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"aef5188ba6d7bb55","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"42eefdc7c751e51e","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"1f2ba1196ac9b1b5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"ca6bf7e14433f99b","problems":[{"kind":"example","note":"\"Họ có quan hệ bí mật\" mất nghĩa \"affair\"; nên dịch \"Họ có một mối quan hệ vụng trộm khi anh ấy đi vắng.\""}],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"ff53d63fcf76e620","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"cef2b530ad896b28","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"c2101bb1f1cd4265","problems":[{"kind":"unnatural","note":"\"về mặt kỹ thuật\" là trạng ngữ, dễ lẫn với nghĩa \"kỹ thuật\" của nghĩa 1; tự nhiên hơn: \"mang tính hình thức, theo đúng quy định\"."},{"kind":"example","note":"\"kẽ hở về mặt kỹ thuật của luật\" đổi nghĩa thành loophole; nên dịch \"nhờ một tiểu tiết kỹ thuật trong luật\" / \"vì một lỗi thủ tục pháp lý\"."}],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"10450f03d9df682e","problems":[],"model":"claude-code"}
+{"key":"01a25955-5208-744b-9165-a0b1944bd954","sourceHash":"a0c16e4ad8f430d5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"30d923665a41d033","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"aef5188ba6d7bb55","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"42eefdc7c751e51e","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"1f2ba1196ac9b1b5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"be028c99909b9d9b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"ff53d63fcf76e620","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"cef2b530ad896b28","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"0584508fd1b586f9","problems":[],"model":"claude-code"}

@@ -5377,3 +5377,364 @@
 {"key":"01a2589f-bbdd-7031-b5de-0c3fbc237975","sourceHash":"60b126fdc931c48e","problems":[],"model":"claude-code"}
 {"key":"01a25900-6607-7045-81f4-a31510a37d73","sourceHash":"85a1ff48d9cda457","problems":[],"model":"claude-code"}
 {"key":"01a2589f-bbe0-75c9-b808-0700ca1f5b91","sourceHash":"359c4129885772c0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9edd-7941-80e3-7565863d2666","sourceHash":"e2985453fc8cf926","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"bc9a4087b3d4b67b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"fbbc6f84d00e5a9c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2b00305ee1","sourceHash":"9d7cf4b2128d7917","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2e5dcf10f4","sourceHash":"57017e525a756cdb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee3-7bd9-a486-2b3ddf128085","sourceHash":"b02d4674352ecd27","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee4-7a36-91ce-5b69a586e0df","sourceHash":"52aa12b467a4e68d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a4ef7864bdd","sourceHash":"93eb78891d123039","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a519688e404","sourceHash":"413959ba4baeb95a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a54e97db338","sourceHash":"24a382d4f7569f19","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee6-7038-b93b-b189cd9122e6","sourceHash":"b0a64f759783abf5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee8-7a0d-b691-a0753a6557bb","sourceHash":"00f2b80bd659f038","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eec-73f4-8ae7-15eec0b06599","sourceHash":"a7aa476cb5da8a86","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ebff0aba04","sourceHash":"a400b81424c87a3c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ee4e3a74c9","sourceHash":"d31cb02fb70c9309","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9efe-70f7-8b54-accdc27f4596","sourceHash":"89d5410b338f28fc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eff-732b-9b0a-17af831b6511","sourceHash":"ef40f2e13a50d446","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"2468841b37f23871","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"bbdf8a387adc8e6b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"ba949747e8ee0fd1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"41d9b3b71aaf1808","problems":[{"kind":"example","note":"La segunda traducción sigue en inglés. Tradúcela, por ejemplo: «Lo opuesto a una habitación llena de gente es una vacía»."}],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-75438b9b401b","sourceHash":"a4f81824e6ecda2d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0b-74d8-87a5-9a68d53ca9c7","sourceHash":"4e599bc9fea5acb0","problems":[{"kind":"example","note":"En es-MX, «melocotón» no es el término usual; usa «durazno» en ambos ejemplos: «Retira el hueso del durazno...» y «Escupió el hueso de cereza...»."}],"model":"claude-code"}
+{"key":"01a2590f-9f0c-74e8-971b-c9dc3e4fb2d2","sourceHash":"dfd9a71e7db9ec02","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b481ba3426df","sourceHash":"0a918518de423a2f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b484a379ddfa","sourceHash":"113b484e230ef089","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0e-746b-afdf-9abd44701dc5","sourceHash":"6cd8bb61405ab98e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f10-7f08-a541-22a2fb3cb3b8","sourceHash":"c526f16588fbc384","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f11-7a5b-80a8-85061688d4ac","sourceHash":"a1a61b57697b5075","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a630f131d777","sourceHash":"72a7f7eae7d4c069","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a6335daeb05b","sourceHash":"d49372802f52ef1f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a63634321fd3","sourceHash":"e1360139b312794c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f13-7361-ac3e-db3fb5a67b54","sourceHash":"00f43562665c48ad","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"e13ebb30aea0838b","problems":[{"kind":"example","note":"En el segundo ejemplo, «financiación» significa proveer fondos, no administrar las finanzas; además, «costes» no es usual en es-MX. Cambia la oración por «Una buena gestión financiera ayuda a una empresa pequeña a planificar sus costos futuros»."}],"model":"claude-code"}
+{"key":"01a2590f-9f17-7fb4-a291-ed85f0b32b54","sourceHash":"40fb29411fdab994","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"c3828bf74338156f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f19-770f-a49c-ee659ecf8478","sourceHash":"f964cf453ce518c8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1a-7780-9662-f8e77155b5ad","sourceHash":"46b9bd82cd603aed","problems":[{"kind":"example","note":"«Colas» es propio sobre todo del español de España; en es-MX usa «filas»: «Odio esperar en filas largas cuando hace calor»."}],"model":"claude-code"}
+{"key":"01a2590f-9f1c-7925-addf-b4557d95aa46","sourceHash":"c5ca3b9c6b80a28b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1d-77cf-ba9e-dca65a3fa6fc","sourceHash":"a729af3353647b9a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"02d5dabeb85cff69","problems":[{"kind":"example","note":"«En shock» deja el término inglés en la traducción; usa «Quedó conmocionada cuando el médico le compartió los resultados de la prueba»."}],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"a14c31e23dcf708e","problems":[{"kind":"example","note":"El segundo ejemplo deja «shock» en inglés; tradúcelo como «Sintió una pequeña descarga eléctrica después de tocar la manija metálica de la puerta»."}],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"f563fe404914532e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"14bebc893971df8f","problems":[{"kind":"example","note":"En ambos ejemplos, «sorprendió» expresa sorpresa, no una descarga eléctrica. Usa «El cable defectuoso me dio una descarga cuando lo toqué» y «Un cable suelto le dio una descarga cuando enchufó la lámpara»."}],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"1c808141dbc61f76","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f22-72ee-8c7f-2a6870aad4a7","sourceHash":"b8b2055808217f84","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"b09645aa0f1040e5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"af26cf1c49aca6aa","problems":[{"kind":"example","note":"«Se sienten lo suficientemente cómodos» cambia el sentido económico por uno de comodidad emocional. Usa «Sus padres tienen suficiente dinero para ayudar con los gastos universitarios»."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f46d04beaa","sourceHash":"d96f1775f28c5fce","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f26-7e14-b329-ef03eac0fa29","sourceHash":"14db0c4804cc807b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"b96529fc45344953","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"e2631d0b8b18a8a1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"89f0e7b9c28d5285","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"2975680f25575121","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"399fab8958b9b23d","problems":[{"kind":"example","note":"Ambas traducciones omiten que el lugar queda lleno de gente o cosas. Usa «Los fans abarrotaron el pequeño salón antes del espectáculo» y «La gente abarrotó el tren cuando se abrieron las puertas»."}],"model":"claude-code"}
+{"key":"01a2590f-9f2a-75e9-802f-a4ed2f00d57c","sourceHash":"3ce3631956a871d5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2b-79db-9c6e-11fba0c41da9","sourceHash":"56cc2f44ff193e8b","problems":[{"kind":"example","note":"«Llamó al trabajador de vuelta» suena calcado; usa «El gerente llamó al trabajador para que regresara a la oficina principal»."}],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0324838a019b","sourceHash":"d01413e8e5370135","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0327f74594e7","sourceHash":"8fb3c8e34d6aba3b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2d-7cfc-bf9e-78add83bc182","sourceHash":"91c8693b6a1ae2e8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbb3bacb91f","sourceHash":"314f14e348d35c85","problems":[{"kind":"example","note":"«Un baño rápido» puede entenderse como bañarse, no nadar; usa «Nadar un rato me ayudó a refrescarme durante el día caluroso»."}],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbeb933c758","sourceHash":"a04c10f1442fa4a6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f31-793d-b689-984b8336e8db","sourceHash":"c58db544651fd3ae","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f32-7c9c-9281-cb5e5dfbde6c","sourceHash":"a3f6df9b8e0aefd1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f33-7f49-88c8-adc00143d647","sourceHash":"07778f5a0d31f7da","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f34-7d7a-8944-7f33747dd88b","sourceHash":"7e1d518cdce7fbc5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f35-7979-8d73-7a5b182cfe64","sourceHash":"e8a484fe7f3ce8ae","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f37-77de-a773-41d9fe3ed826","sourceHash":"3ca25751e7658618","problems":[{"kind":"not_an_equivalent","note":"«Cine» solo cubre las salas para películas, pero la definición también incluye lugares para obras teatrales. Usa «cine, teatro»."}],"model":"claude-code"}
+{"key":"01a2590f-9f38-7906-8c68-0ee690986dbd","sourceHash":"49b48e3d3ecac835","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f39-7932-ae8e-26dbc4513d04","sourceHash":"b7087c154ba849d2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3a-781d-bf64-3c0dab7dedc5","sourceHash":"3d8ad0632d98777d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3b-7d28-852c-93066116129d","sourceHash":"d0e625210c4cfcfc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3c-7348-bc1d-f8c2e5028314","sourceHash":"1b0b389b7551b727","problems":[{"kind":"example","note":"«La máquina repite sus pasos» suena como si repitiera pasos al caminar; usa «La máquina repite la secuencia cada pocos minutos»."}],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-97175e4db18b","sourceHash":"8b45e6a0ad9ccde2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-971a5019b6b5","sourceHash":"81d6e83a02f4b780","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3e-7eb0-b0e7-2d99887de2dc","sourceHash":"04ab29855567f648","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3f-7c9f-bbd0-a4db547b836c","sourceHash":"65d24a1d08b7a0dc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3f-7c9f-bbd0-a4de470198e2","sourceHash":"8d7ba6c39b16fb0c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0b46ae66e3","sourceHash":"a80b1e9347f9e7c8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0eb1f4be2e","sourceHash":"fadca21502be8002","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f42-7b40-899d-49a51bb20525","sourceHash":"df40c8eb15173a49","problems":[{"kind":"example","note":"«Se alzaba con seguridad» no suena natural aquí; usa «La estructura de madera se mantenía firme sobre el río»."}],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8ca8c701a41a","sourceHash":"cb955575de9a354f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"62243dfb064ff1dd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"8d31572ec1cc562a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"26f69a8261833144","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d60184f69aa8","sourceHash":"d29ff9296198c917","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f48-7263-9020-78b56259e5a3","sourceHash":"605b3bf718dcc717","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf44e0a3970","sourceHash":"db6cab879aa2cfaf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf7b2eb92f4","sourceHash":"9c16ce2995730db7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4a-7878-ad10-ff1cf623a5f2","sourceHash":"b181245e518c81aa","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4b-7146-ba5d-f3a2694da103","sourceHash":"56a6510dc6c49c85","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4c-7769-978d-fbe96deb4bd1","sourceHash":"3df79f4721b6cdeb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4e-734a-9f95-9c5b801e83bd","sourceHash":"7deebe6abe9baf78","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbdb10c78128","sourceHash":"0247dd98ac055683","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbde9b516168","sourceHash":"a3009ab531623374","problems":[{"kind":"example","note":"«Nieve pesada» es un calco poco natural; usa «La nieve acumulada rompió una rama del árbol viejo»."}],"model":"claude-code"}
+{"key":"01a2590f-9f50-718c-b4d4-adfe91d563c4","sourceHash":"8262dc52dd9d3518","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-434e94820614","sourceHash":"d54658d6c5e31808","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-43513f599996","sourceHash":"c98aeba76c871f47","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29c8a44cca4d","sourceHash":"2c937d5a356630a3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29cb108dca0e","sourceHash":"8cf9da95543e9486","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f53-7ead-a5f6-a61483a19a79","sourceHash":"eb8c42193cb9312f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f55-705b-8ae5-182d45b5d014","sourceHash":"26a78a384a1f5b17","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f56-70c6-87b5-a7f0c720d950","sourceHash":"fd8e586d9bc93625","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f57-71be-9ab2-57f646bae878","sourceHash":"644200b04a12f04e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f58-7a07-bdb5-37dd856dbbc9","sourceHash":"e187950ba266b2fc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f59-7ffa-9a37-1682e32fd3a3","sourceHash":"e346b1495febd9fc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5a-70f3-b918-022fcd6e1a5b","sourceHash":"768f2fd9bda2c615","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-5755ebb4276a","sourceHash":"c2207f5a955a09b7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-57582efaf96b","sourceHash":"3ecdec51d8b1b762","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5c-7454-939b-ec076210e65c","sourceHash":"4df91a58c4fa53e6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e59fcd458acf","sourceHash":"c2ff6853bc7c6557","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e5a24174bd2a","sourceHash":"6f3c6001f598f860","problems":[],"model":"claude-code"}
+{"key":"01a25915-1a46-7cb8-b0b7-f174263069d4","sourceHash":"9e9db324c9bc7282","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fabf79d9562","sourceHash":"749c9bb6f1725662","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fae48160714","sourceHash":"82a3769b9fcb7d06","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fb43aa4644a","sourceHash":"38eb4f79f42b6618","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f61-70bc-97d4-ecaf36d1d28a","sourceHash":"f84813038b1af91a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd08fd652768","sourceHash":"b1370fb5e6fcaa2d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd0b69b2af21","sourceHash":"72af432c70aefb13","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f63-7514-a06e-9181789c648a","sourceHash":"72de64a026412244","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f64-784d-84e1-5c56e0524ece","sourceHash":"1becbe3030e9f5bc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f64-784d-84e1-5c593b2da770","sourceHash":"c8dc77ad3668b4cf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f65-79f0-a6d8-bf53967d9611","sourceHash":"3d752a31d365bc6d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f68-736d-a261-9a9b8e2ffe7d","sourceHash":"05168faeaedc0d66","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f69-7467-a103-a12ad5e33312","sourceHash":"902ad35362c80bdc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6a-70b4-b502-270714499133","sourceHash":"c6464d78a4575647","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-2532cd34162f","sourceHash":"2a7e398094849015","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-25358ed74b05","sourceHash":"e7b2a1cede87a236","problems":[{"kind":"not_an_equivalent","note":"«Gran grupo» describe la idea en vez de dar la equivalencia idiomática; aquí «ejército» funciona también en sentido figurado: «un ejército de trabajadores», «un ejército de aficionados»."}],"model":"claude-code"}
+{"key":"01a2590f-9f6c-71c0-b9d8-631af70f35e7","sourceHash":"169fcb5fb1a67a56","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6d-77bd-802e-6485d876c1be","sourceHash":"8b5348e188f7a4b8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6e-7f84-8994-7b948d7630f2","sourceHash":"9b522d2b660e03c7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"32111a5cbea2d87f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65257a1be403","sourceHash":"964d623cdfd39b7f","problems":[{"kind":"example","note":"«Su dolor se alivió después de que hablaron las cosas» es poco natural y no expresa bien «hurt feelings»; usa «El dolor que sentía se alivió después de que hablaron y aclararon las cosas»."}],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"2bf7da6df87939bd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"1e5e0e00a19acf71","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"4953eb7b09813052","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41e3db3992e3","sourceHash":"68882961744527ae","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f73-7500-9c05-fd8fbf90f7a6","sourceHash":"cf8955596947921f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f75-7761-99de-c2122f5dd045","sourceHash":"c808f062dbe6162c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f76-70a4-bdc0-70aec5352665","sourceHash":"ac8b3c76ff30832b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f77-74ad-a252-3955f8acab97","sourceHash":"996b15fced2e77dd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bf840131d1e","sourceHash":"752b96a9a71aae78","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bfb14ff7c1a","sourceHash":"a86b6fd9ec6fae94","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7b-76a6-96b9-6ec428c90eef","sourceHash":"356e01d3ddaa1f8f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b153f2aa5e","sourceHash":"6a4c9706201b478b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b420bb79cc","sourceHash":"b15c25ec7e805a8b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7d-74fd-980f-661f230cd32b","sourceHash":"1a49204939c12338","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd02109002b3","sourceHash":"6bf016b83280be9d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd05a7ca1f32","sourceHash":"47cac409d885db5c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7f-759f-87ff-43af1718c18a","sourceHash":"019d6ac6227ca049","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630c4d566be2","sourceHash":"1437704a3410accf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630f6bb970f9","sourceHash":"1f0002d8f75b0363","problems":[{"kind":"example","note":"«Invitamos a un invitado» resulta redundante; usa «Invitamos a alguien a cenar, así que puse otro lugar en la mesa»."}],"model":"claude-code"}
+{"key":"01a2590f-9f81-78f4-ae33-1bc6b4739611","sourceHash":"8507538a33a92b00","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f82-712d-ada1-ed5a4c699e91","sourceHash":"cc3d7ebf9bb2147a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f83-7e72-8e98-706a9070f7fe","sourceHash":"82c5e0ce69a7f307","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f84-70f1-b363-a96fc85c4839","sourceHash":"d22df194d01495d2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f85-74ea-9a54-8ada778dbfe7","sourceHash":"15f68c5bdb3f44b2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f87-7b8b-b5e0-6ef52c73118f","sourceHash":"313644c0433beee1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bc4d6f55e0","sourceHash":"8e759158470fb907","problems":[{"kind":"not_an_equivalent","note":"«Respaldar con citas» explica el uso en vez de dar una equivalencia breve; «citar» es el equivalente natural y los ejemplos pueden conservarse."}],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bf92c9a2f6","sourceHash":"2ac0e0373eadb5ab","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28c2f177a9de","sourceHash":"713489278e02eb55","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f89-7fb1-9eac-bb97b94c1b96","sourceHash":"e18ba52895b169fe","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c31d05df31b","sourceHash":"0469ee05948f51ab","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c3420a5f100","sourceHash":"7f841f5f0a3e1f9f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c377a7510f8","sourceHash":"caf4322ffffddcf9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8b-79bd-9324-81c0f0ac61fc","sourceHash":"52f33dd551458325","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9acb9781e2","sourceHash":"c7786001dd4b7777","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9ddff0a8e8","sourceHash":"9c2015be3d18190d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8d-73e5-a097-69dfcddb93ab","sourceHash":"2f66a77a6d9df701","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8e-7054-a15f-32660e5a2e0b","sourceHash":"5b5967668fc9196c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee18c63338ce","sourceHash":"8b887aed8e7e0697","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1bfd6a21a4","sourceHash":"5a168b76f154b01a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1ed6805987","sourceHash":"75c45182e25e8d88","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f90-7dad-8946-81aec286a0b9","sourceHash":"a807b10211f61060","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b092b17cad","sourceHash":"9876374d1ad8be12","problems":[{"kind":"not_an_equivalent","note":"«Entrada» no es una equivalencia general para la abertura de un recipiente, como la boca de una botella; usa «boca, abertura»."}],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b33ba5b0ed","sourceHash":"1a5de690bb1b45fe","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b6ae177575","sourceHash":"3c9463190bdfad83","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f92-7cd0-b3b6-983e3bf44ab3","sourceHash":"7439920686b273ae","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f93-7ad9-b189-ff274dadb9a1","sourceHash":"8191addbb858dffc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f94-79a6-8fb7-da8d8a92bbd7","sourceHash":"bff9b8e44244c0cb","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f61-7b48-a0d6-a1641a32069a","sourceHash":"a2dabd6e25d0804f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f64-70da-9d19-a349dc9e61db","sourceHash":"bbef064abb85918f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f65-7989-b312-79d09a0d8267","sourceHash":"8c655b3176c13455","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab952e8a34e3","sourceHash":"336ea372241af873","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab988cab8249","sourceHash":"bb3dea3f7431ad36","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab9b7b50b51d","sourceHash":"a9ee2a404c27a0f0","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f67-79d9-93e6-23db5d5f41ba","sourceHash":"9028896318bef746","problems":[],"model":"claude-code"}
+{"key":"01a25916-efbe-766f-9fe6-7e2576c29c16","sourceHash":"23c45fe02033ab05","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f68-7783-ac68-b2b6fbc1407d","sourceHash":"dc1b92a348874b2f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f68-7783-ac68-b2b94a7fa9a0","sourceHash":"0624799b0d592e56","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f69-72ba-8e7c-f861bff57f23","sourceHash":"b8e387ce8e9dfa53","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f69-72ba-8e7c-f864aba272f8","sourceHash":"9b02ed4d855ae744","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6b-75ae-9f52-04b514fb1c07","sourceHash":"499197ba58ae41e1","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6d-74d1-90c9-35e43d0d4817","sourceHash":"2c666798ea4bfc50","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"1306b702404281c2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"618f81acd4cbfa8e","problems":[{"kind":"example","note":"Las dos traducciones omiten el matiz de aventura amorosa/sexual: «Tuvieron una aventura amorosa mientras él estaba fuera» y «Su aventura con un hombre casado lastimó a muchas personas»."}],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e83865d78961","sourceHash":"ad5351cc0ea5d340","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f70-7b4e-8d1a-3046d23902b0","sourceHash":"65d952b8244420ba","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f71-7b07-97b6-4133a571fdf1","sourceHash":"e05224915c89ecde","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f74-7671-bc4b-978fcbc89d40","sourceHash":"cff3b7619bd02ab7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f76-779a-9d04-a0127d806223","sourceHash":"aa89bbfad25fdd9f","problems":[{"kind":"wrong_sense","note":"«Estar ubicado» expresa una ubicación ya existente, no la acción de poner algo en un lugar que indica la definición; usa «ubicar, situar»."}],"model":"claude-code"}
+{"key":"01a25912-4f77-7b4a-89ee-019d9cc81f34","sourceHash":"e7c6d0e165424db7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f78-746e-9572-465fa8a9ada9","sourceHash":"034f51918cd3bc67","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-9273cdbf7cc3","sourceHash":"a2dfdb8ef740b21d","problems":[{"kind":"example","note":"«La temperatura bajó de cero» puede significar que descendió desde cero; para «fell below zero», usa «La temperatura bajó a menos de cero grados durante la noche fría»."}],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-92768af8e7f4","sourceHash":"b3848ac2462092ba","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7a-7f2e-a438-7162656dbef4","sourceHash":"e5a7584c0c033688","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d542e6e60797","sourceHash":"5a3c546ef205f045","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d545c58f355c","sourceHash":"500d7480f670347b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-3745d08da651","sourceHash":"a33f10ae4f512963","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-374817f1c0d0","sourceHash":"005e3e1accba90d5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7d-78e3-b84b-133214e15816","sourceHash":"deeab299e56e81d0","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a32f25718266","sourceHash":"0d05ca52b60a77c4","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a332481b4ec9","sourceHash":"ca580e002b4e8c42","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7f-7e82-8be2-28523a34779a","sourceHash":"47f8db1a24987436","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f80-7603-9b42-f4f1f58a4bde","sourceHash":"47f071f9ff4736e0","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f81-7192-b871-23998733c222","sourceHash":"910cd7f44c4c1c05","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f82-73b8-abfe-1e59d359961f","sourceHash":"5a5190036c7de83c","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"6bbf9908d5d4658d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"f87ffefe35bbcddc","problems":[{"kind":"unnatural","note":"«Estrictamente reglamentario» no es una equivalencia concisa y natural; usa «reglamentario»."},{"kind":"example","note":"«Ganó por un punto reglamentario» no expresa naturalmente «won on a technical point»; usa «El equipo ganó por una cuestión técnica después de la revisión»."}],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-677a24305b17","sourceHash":"e848cdda4f5e7780","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f88-7cbe-bd94-dfff4f4bb5f8","sourceHash":"b73252042f6a4bc7","problems":[{"kind":"example","note":"«Hicieron un acuerdo» es un calco poco natural; usa «Llegaron a un acuerdo para compartir el auto cada semana»."}],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c28c360114c","sourceHash":"e08b3e561cd55611","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2bb5368d20","sourceHash":"75a8b7227a99d2ee","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2eb43e8c97","sourceHash":"755b01f805db9ac7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8a-7e15-a5e2-7af576fba38a","sourceHash":"169f484307eaa563","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8c-73ad-87b7-19a9b021b7d0","sourceHash":"75737b397d30bb65","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93ddd718b7db","sourceHash":"4723d4be947481cd","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93e0ca99df7c","sourceHash":"828373c731385a34","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8e-71bd-8467-7467a990decf","sourceHash":"56d3e18edbb1f5d1","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8f-768e-bbe7-2c83df2111d4","sourceHash":"8d3cb74eecf0e9eb","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f90-74c9-909a-2abeda0e2f0b","sourceHash":"f75524a1d267ea1e","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f91-7d97-938c-dbfcfae34e39","sourceHash":"7d14361f61047063","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f93-78b7-a3f0-ed619029963e","sourceHash":"562bb6ea262d5e7b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"2468841b37f23871","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"bbdf8a387adc8e6b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"ba949747e8ee0fd1","problems":[{"kind":"definition","note":"«Reverso de otra palabra» suena poco natural; usa «lo contrario de otra palabra»."}],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"7162d66bdbe0a87d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-75438b9b401b","sourceHash":"a4f81824e6ecda2d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0b-74d8-87a5-9a68d53ca9c7","sourceHash":"25416aad79c58901","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"217af8bd9d9fc377","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f17-7fb4-a291-ed85f0b32b54","sourceHash":"40fb29411fdab994","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"c3828bf74338156f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f19-770f-a49c-ee659ecf8478","sourceHash":"f964cf453ce518c8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1a-7780-9662-f8e77155b5ad","sourceHash":"c103500aab81d49e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"1320f1dabe07ac33","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"87dd54a78436f1f3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"f563fe404914532e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"464cb9fa0babaf86","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"f2cebd0c6ce69a95","problems":[{"kind":"definition","note":"La definición dice que la comodidad se siente, no que algo haga que el cuerpo se relaje ni que esté libre de dolor. Usa «Sentirse físicamente relajado o tranquilo y sin preocupaciones en una situación»."},{"kind":"example","note":"Las dos frases no corresponden a los ejemplos ingleses. Tradúcelas como «Estos zapatos son cómodos para caminar por la ciudad» y «Me siento a gusto al pedirle ayuda a mi maestro»."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"2e135933e9caa25e","problems":[{"kind":"definition","note":"«Tener éxito o suficiente» no reproduce «win or succeed» y es poco natural; usa «Lo bastante amplio como para ganar o triunfar sin dificultad»."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"bfcbc854dc5b4ed6","problems":[{"kind":"example","note":"En el primer ejemplo, «arduo trabajo» cambia «careful saving»; en el segundo, «se sienten cómodos» confunde comodidad con solvencia. Usa «Después de años de ahorrar con cuidado, viven cómodamente» y «Sus padres tienen una situación económica lo bastante holgada como para pagar la universidad»."}],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"b96529fc45344953","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"e2631d0b8b18a8a1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"89f0e7b9c28d5285","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"2975680f25575121","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"bb1a929b76917a62","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2a-75e9-802f-a4ed2f00d57c","sourceHash":"3ce3631956a871d5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2b-79db-9c6e-11fba0c41da9","sourceHash":"1bb9af0b991c7f20","problems":[{"kind":"wrong_sense","note":"«Llamar de vuelta» suele entenderse como devolver una llamada; aquí significa hacer que alguien regrese. Usa «hacer regresar»."}],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0324838a019b","sourceHash":"d01413e8e5370135","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbb3bacb91f","sourceHash":"b1e9c1c4b3157060","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbeb933c758","sourceHash":"a04c10f1442fa4a6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f31-793d-b689-984b8336e8db","sourceHash":"c58db544651fd3ae","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f37-77de-a773-41d9fe3ed826","sourceHash":"ff468ebbe4b01970","problems":[{"kind":"indistinct","note":"«Teatro» se repite con la tarjeta de la forma de arte; estos ejemplos son de películas. Deja «cine» como equivalente aquí."}],"model":"claude-code"}
+{"key":"01a2590f-9f38-7906-8c68-0ee690986dbd","sourceHash":"49b48e3d3ecac835","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f39-7932-ae8e-26dbc4513d04","sourceHash":"b7087c154ba849d2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3a-781d-bf64-3c0dab7dedc5","sourceHash":"3d8ad0632d98777d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3b-7d28-852c-93066116129d","sourceHash":"d0e625210c4cfcfc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3c-7348-bc1d-f8c2e5028314","sourceHash":"42b7131389c6dce8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0eb1f4be2e","sourceHash":"fadca21502be8002","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f42-7b40-899d-49a51bb20525","sourceHash":"e64312441e81def8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8ca8c701a41a","sourceHash":"cb955575de9a354f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbde9b516168","sourceHash":"911499e10dbbc33d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f50-718c-b4d4-adfe91d563c4","sourceHash":"8262dc52dd9d3518","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-434e94820614","sourceHash":"d54658d6c5e31808","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-43513f599996","sourceHash":"c98aeba76c871f47","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29c8a44cca4d","sourceHash":"2c937d5a356630a3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-2532cd34162f","sourceHash":"2a7e398094849015","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-25358ed74b05","sourceHash":"a2dd680a885b3300","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"08fbd43286eb58c6","problems":[{"kind":"definition","note":"«Con dolor o una lesión» incluye sentir solo dolor, justo lo que la definición inglesa excluye. Usa «Que tiene una lesión física, no solo dolor»."},{"kind":"example","note":"Las traducciones no corresponden a los ejemplos ingleses: cambia por «Varios jugadores lesionados vieron el partido desde la banca del equipo» y «Llevaron al perro herido a un hospital veterinario local»."}],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"d3cd787764985e54","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"c87f29064a62a864","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"1e5e0e00a19acf71","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"4953eb7b09813052","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630f6bb970f9","sourceHash":"3c5ff875ac113d6c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f81-78f4-ae33-1bc6b4739611","sourceHash":"8507538a33a92b00","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f84-70f1-b363-a96fc85c4839","sourceHash":"d22df194d01495d2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f85-74ea-9a54-8ada778dbfe7","sourceHash":"15f68c5bdb3f44b2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f87-7b8b-b5e0-6ef52c73118f","sourceHash":"313644c0433beee1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bc4d6f55e0","sourceHash":"45c30dabd08f166f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bf92c9a2f6","sourceHash":"2ac0e0373eadb5ab","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28c2f177a9de","sourceHash":"713489278e02eb55","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f90-7dad-8946-81aec286a0b9","sourceHash":"a807b10211f61060","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b092b17cad","sourceHash":"b015189725847f3b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b33ba5b0ed","sourceHash":"1a5de690bb1b45fe","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"1306b702404281c2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"d5b0db450b489361","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f74-7671-bc4b-978fcbc89d40","sourceHash":"cff3b7619bd02ab7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f76-779a-9d04-a0127d806223","sourceHash":"14effe52809b85b3","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"6bbf9908d5d4658d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"29e65de49b7ac322","problems":[{"kind":"example","note":"«Cuestión técnica» no deja claro que ganó por una aplicación estricta del reglamento; usa «El equipo ganó por una cuestión reglamentaria después de la revisión»."}],"model":"claude-code"}
+{"key":"01a25912-4f88-7cbe-bd94-dfff4f4bb5f8","sourceHash":"267763dd0d58c840","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c28c360114c","sourceHash":"e08b3e561cd55611","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2bb5368d20","sourceHash":"75a8b7227a99d2ee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"2468841b37f23871","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"bbdf8a387adc8e6b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"d7be95a0bdbc6754","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"7162d66bdbe0a87d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"0d4d66d83e2bb3a2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"1494bb0d09603f1e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"af96a8ef65b264db","problems":[{"kind":"definition","note":"La definición corresponde al sentido anterior de «comfortable», no a tener una situación económica moderada. Usa «Tener suficiente dinero para vivir bien sin ser muy rico»."}],"model":"claude-code"}
+{"key":"01a2590f-9f2a-75e9-802f-a4ed2f00d57c","sourceHash":"3ce3631956a871d5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2b-79db-9c6e-11fba0c41da9","sourceHash":"1e37736c8325daac","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0324838a019b","sourceHash":"d01413e8e5370135","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f37-77de-a773-41d9fe3ed826","sourceHash":"3ca25751e7658618","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f38-7906-8c68-0ee690986dbd","sourceHash":"49b48e3d3ecac835","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"83103538a5c85a0b","problems":[],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"d3cd787764985e54","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"c87f29064a62a864","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"1e5e0e00a19acf71","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"4953eb7b09813052","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"6bbf9908d5d4658d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"772ac9f3332c8357","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"0d4d66d83e2bb3a2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"1494bb0d09603f1e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"1be6a9f8b1e263e1","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f78-746e-9572-465fa8a9ada9","sourceHash":"034f51918cd3bc67","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-9273cdbf7cc3","sourceHash":"a2dfdb8ef740b21d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"83fccdcaab1454ff","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"fbbc6f84d00e5a9c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"3632c8eec4679d7b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"c3828bf74338156f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"1cc03307015089fb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"1494bb0d09603f1e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"1be6a9f8b1e263e1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"62243dfb064ff1dd","problems":[],"model":"claude-code"}
+{"key":"01a25955-5208-744b-9165-a0b1944bd954","sourceHash":"63206985ff9a147b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"8d31572ec1cc562a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"fcd5e0c9fec84466","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f64-70da-9d19-a349dc9e61db","sourceHash":"bbef064abb85918f","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f65-7989-b312-79d09a0d8267","sourceHash":"527241ecc4abd705","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab952e8a34e3","sourceHash":"336ea372241af873","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab988cab8249","sourceHash":"c8b8bc78ff0debf3","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"d81ce4db8cfa0678","problems":[{"kind":"unnatural","note":"'hecho' means a fact, not a strange event; use 'asunto, suceso' (example 2 already uses 'asunto')."}],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"733fc4dbf7651a24","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"d5b0db450b489361","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-92768af8e7f4","sourceHash":"9ab3c4c47fb2973c","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7a-7f2e-a438-7162656dbef4","sourceHash":"e5a7584c0c033688","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d542e6e60797","sourceHash":"5a3c546ef205f045","problems":[],"model":"claude-code"}
+{"key":"01a25955-520f-76fa-ae77-4cf39074ee3b","sourceHash":"5a3996bde8597d9e","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"f200f1ee3cf59aa8","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"f3a93d940ff7d83b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"1354221b747b7877","problems":[{"kind":"unnatural","note":"'formal, de forma' is weak for this sense; Mexican Spanish says 'por un tecnicismo'. Use 'de tecnicismo, técnico' and render examples as 'por un tecnicismo: el jugador estaba en fuera de lugar' / 'por un tecnicismo legal'."}],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"9ca0d4352e5af9ef","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"733fc4dbf7651a24","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"d5b0db450b489361","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"f200f1ee3cf59aa8","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"f3a93d940ff7d83b","problems":[{"kind":"example","note":"\"palabras especializadas\" không tự nhiên; nên \"términos técnicos\" (y \"instrucciones demasiado técnicas\")."}],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"be8bcabd4e2ac139","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"f200f1ee3cf59aa8","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"ad39ae7c5cc131f3","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"be8bcabd4e2ac139","problems":[],"model":"claude-code"}

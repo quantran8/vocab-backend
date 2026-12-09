@@ -5474,3 +5474,360 @@
 {"key":"01a2589f-bbbb-799a-8813-dcb700c79b7a","sourceHash":"3f488f29636b0af8","problems":[],"model":"claude-code"}
 {"key":"01a2589f-bbbc-7278-bca4-e8582838ae12","sourceHash":"e2a79e9bb0c0d85f","problems":[],"model":"claude-code"}
 {"key":"01a258ff-ba45-7513-9612-095ed78829c5","sourceHash":"eedf3a193b4c1310","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9edd-7941-80e3-7565863d2666","sourceHash":"e593d706f545f057","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"0b5149743279949e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"41ff27878bb799ae","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2b00305ee1","sourceHash":"617b2db8fc5c64d0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2e5dcf10f4","sourceHash":"1ccf1f9667e183c8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee3-7bd9-a486-2b3ddf128085","sourceHash":"8d5ec93d5428662a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee4-7a36-91ce-5b69a586e0df","sourceHash":"372d9c191d5c02f8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a4ef7864bdd","sourceHash":"a507a6910fcfb483","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a519688e404","sourceHash":"22980bf22b12abf9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a54e97db338","sourceHash":"c50ad2f9267fd362","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee6-7038-b93b-b189cd9122e6","sourceHash":"b5841b240b171cf7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee8-7a0d-b691-a0753a6557bb","sourceHash":"44d90f5e0d56df0d","problems":[{"kind":"example","note":"첫 예문의 '깨진 종이'와 '테이프로 묶어두세요'는 이 문맥에서 어색하고, 테이프로 붙이는 뜻이 빠져요. '찢어진 종이를 내일까지 테이프로 붙여 두세요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9eec-73f4-8ae7-15eec0b06599","sourceHash":"7c06d4b0b71631a9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ebff0aba04","sourceHash":"d629c5ee1a9218a9","problems":[{"kind":"example","note":"두 예문 모두 길이 측정용 tape이므로 '테이프'가 아니라 '줄자'로 옮겨야 해요. 예: '건축업자는 줄자로 새 창의 크기를 쟀어요', '탁자를 잴 때 줄자를 평평하게 두세요'."}],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ee4e3a74c9","sourceHash":"9aedd134ba1e26e3","problems":[{"kind":"example","note":"첫 예문은 '테이프로 메모를 문에 붙였어요', 둘째는 '위층으로 옮기기 전에 찢어진 상자를 테이프로 붙이세요'가 자연스러워요. 현재 표현은 종이를 묶거나 상자에 테이프만 붙이는 뜻으로 읽혀요."}],"model":"claude-code"}
+{"key":"01a2590f-9efe-70f7-8b54-accdc27f4596","sourceHash":"d39b23d6cccf971a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eff-732b-9b0a-17af831b6511","sourceHash":"f63c650f829a4fd0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"3e7dca641e05fcd7","problems":[{"kind":"definition","note":"정의가 '공간 반대편에서 무언가가 마주하고 있다'는 뜻으로 읽혀 어색해요. '무언가를 마주 보는, 공간의 반대편에 있는'으로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"e438dae97af98c8b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"3a2880c03e7e1ae1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"9234c393c05aa195","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-75438b9b401b","sourceHash":"b1ea5105bfe8970d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0b-74d8-87a5-9a68d53ca9c7","sourceHash":"32c50784729777d3","problems":[{"kind":"example","note":"과일의 단단한 씨를 뜻하므로 두 예문 모두 '돌/체리스톤'은 틀려요. '복숭아씨를 빼 주세요', '그는 체리씨를 종이 냅킨에 뱉었어요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f0c-74e8-971b-c9dc3e4fb2d2","sourceHash":"bd581d6f3dff28c1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b481ba3426df","sourceHash":"3c1efc6f68470e52","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b484a379ddfa","sourceHash":"d925148893b24050","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0e-746b-afdf-9abd44701dc5","sourceHash":"21d6849644c82e03","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f10-7f08-a541-22a2fb3cb3b8","sourceHash":"f2f06390eb5dda60","problems":[{"kind":"example","note":"비유적인 '망치다'를 문자 그대로 '죽이다'로 옮겼어요. 두 예문을 '그는 음정을 완전히 틀려 노래를 망쳤어요', '그녀는 누가 웃기도 전에 설명해 농담을 망쳤어요'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f11-7a5b-80a8-85061688d4ac","sourceHash":"3f9f6341c031f666","problems":[{"kind":"example","note":"시험의 monitor는 '시험 감독관', class monitor는 '반장'이에요. '모니터'는 영어식 표현이고 교실 문맥의 역할도 잘못 전달하므로 두 예문을 각각 '시험 감독관이 시험이 끝나자 모든 답안지를 걷었어요', '선생님이 나가면 반장이 교실을 조용하게 해요'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a630f131d777","sourceHash":"a6aa1b7cd584bcf7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a6335daeb05b","sourceHash":"93e499a478d8c914","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a63634321fd3","sourceHash":"8ee78d12ac81064b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f13-7361-ac3e-db3fb5a67b54","sourceHash":"d7e96e7b50d3cf94","problems":[{"kind":"example","note":"'a long walk through the desert'를 '긴 산책'으로 옮기면 군인들의 행군이라는 뜻이 사라져요. '모든 군인이 사막을 가로지르는 긴 행군 동안 물을 휴대했어요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"aab25c260aed49c7","problems":[{"kind":"example","note":"'Good finance'는 이 문맥에서 재정 관리가 잘되는 것을 뜻해요. '좋은 재정' 대신 '건전한 재정 관리는 소기업이 앞으로의 비용을 계획하는 데 도움이 돼요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f17-7fb4-a291-ed85f0b32b54","sourceHash":"6725cc2f613d0fd8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"cc6cce023a5b9caa","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f19-770f-a49c-ee659ecf8478","sourceHash":"4d4eabf4f32e2007","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1a-7780-9662-f8e77155b5ad","sourceHash":"ede19e48507e4a0b","problems":[{"kind":"not_an_equivalent","note":"'미워하다'는 주로 사람을 미워한다는 뜻이라 기다리기나 영화에도 쓰인 여기의 강한 dislike와 맞지 않아요. meaningText를 '몹시 싫어하다'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f1c-7925-addf-b4557d95aa46","sourceHash":"0e01d4d248bb1091","problems":[{"kind":"definition","note":"'타원형 몸체'는 한국어로 부자연스러워요. '새를 비롯한 암컷 동물이 낳는 타원형의 것으로, 식재료로 흔히 먹어요'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f1d-77cf-ba9e-dca65a3fa6fc","sourceHash":"384836c36d83557f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"5c7b21ae4d3ce5cd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"b3fc75f87aa65829","problems":[{"kind":"example","note":"두 예문에서 'electric shock'은 감전이에요. '고통스러운 전기 충격을 받았다/작은 충격을 느꼈다' 대신 '전선에 감전돼 통증을 느꼈어요', '금속 문손잡이를 만진 뒤 약하게 감전됐어요'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"9a997f445bd48a60","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"ca4f2b7b87bcdf1a","problems":[{"kind":"example","note":"전류가 몸에 흐르게 하는 뜻인데 예문이 일반적인 충격이나 감정적 충격으로 읽혀요. '고장 난 전선을 만졌다가 감전됐어요', '전등을 꽂다가 느슨한 전선에 감전됐어요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"9a58b9f0d9b37777","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f22-72ee-8c7f-2a6870aad4a7","sourceHash":"aa5a811edb734beb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"d7dad682eca99370","problems":[{"kind":"example","note":"'comfortable lead/majority'는 편안함이 아니라 큰 점수 차의 리드와 넉넉한 과반수를 뜻해요. '경기 막판에 우리 팀은 큰 점수 차로 앞서 있었어요', '그들은 지방 선거에서 넉넉한 과반수를 얻었어요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"b85f202e0f3ccfa1","problems":[{"kind":"example","note":"여기서 comfortable은 재정적으로 여유가 있다는 뜻이에요. '편안한 삶'과 '편안합니다' 대신 '그들은 경제적으로 여유 있는 생활을 해요', '그녀의 부모님은 대학 비용을 도와줄 만큼 형편이 넉넉해요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f46d04beaa","sourceHash":"d0ad58cc14a5cfcd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f26-7e14-b329-ef03eac0fa29","sourceHash":"0f9fc18c927510ae","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"b68a8cc120c78f91","problems":[{"kind":"definition","note":"'한 묶음으로 묶어서 묶거나'가 중복되고 문장도 부자연스러워요. '비슷한 물건을 함께 포장해 파는 묶음이에요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"59cd0e6a829b729d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"5021843847fe13ca","problems":[{"kind":"example","note":"등에 메는 배낭이므로 '배낭을 들고'보다 '배낭을 메고'가 자연스러워요. 첫 예문을 '그는 아침 내내 배낭을 메고 언덕을 올랐어요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"f032aaba9170197a","problems":[{"kind":"example","note":"도시락을 가방에 넣는다는 뜻이지 음식을 포장한다는 뜻이 아니에요. 둘째 예문을 '그녀는 작은 파란 가방에 도시락을 넣었어요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"a5c23f197ec5222f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2a-75e9-802f-a4ed2f00d57c","sourceHash":"7eae2986ece2416d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2b-79db-9c6e-11fba0c41da9","sourceHash":"516cd355795f9ce5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0324838a019b","sourceHash":"2453687ffd5071a9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0327f74594e7","sourceHash":"d4b82ce014bdd1f5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2d-7cfc-bf9e-78add83bc182","sourceHash":"5129bb73114aaf2b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbb3bacb91f","sourceHash":"b2c126c2caa2e0f5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbeb933c758","sourceHash":"2608fd6ca3229485","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f31-793d-b689-984b8336e8db","sourceHash":"17a7caa32deb7581","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f32-7c9c-9281-cb5e5dfbde6c","sourceHash":"b92ddcd21da96dc5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f33-7f49-88c8-adc00143d647","sourceHash":"4e4bbcd407c17fdb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f34-7d7a-8944-7f33747dd88b","sourceHash":"d1c9169a9efd7886","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f35-7979-8d73-7a5b182cfe64","sourceHash":"44a4b9b68cf1a4f1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f37-77de-a773-41d9fe3ed826","sourceHash":"191876ebe2614bd2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f38-7906-8c68-0ee690986dbd","sourceHash":"f9f749eac87567c0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f39-7932-ae8e-26dbc4513d04","sourceHash":"d31452047ca28b1e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3a-781d-bf64-3c0dab7dedc5","sourceHash":"627b065b2d890a7d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3b-7d28-852c-93066116129d","sourceHash":"aab7e3feaa7c0d92","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3c-7348-bc1d-f8c2e5028314","sourceHash":"3d5f03e569140659","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-97175e4db18b","sourceHash":"d152a41d1c988c7d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-971a5019b6b5","sourceHash":"8982920170a71287","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3e-7eb0-b0e7-2d99887de2dc","sourceHash":"b8cf859a06b80800","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3f-7c9f-bbd0-a4db547b836c","sourceHash":"a389a0c3c4eb5d8d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3f-7c9f-bbd0-a4de470198e2","sourceHash":"1e124760fcc6bc98","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0b46ae66e3","sourceHash":"dd382a88ee3df4f3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0eb1f4be2e","sourceHash":"45b7a27df6a2c4d2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f42-7b40-899d-49a51bb20525","sourceHash":"4083f05450ffab69","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8ca8c701a41a","sourceHash":"86c05dc0761f3b6b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"ce8a9524eab20340","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"e56d560153fdc948","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"169e99e0522d489a","problems":[{"kind":"example","note":"둘째 예문에서 dear라고 부른 말이 빠졌어요. '그녀는 어린 아들이 잠들 때 아이를 “얘야”라고 다정하게 불렀어요'처럼 호칭을 살려 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d60184f69aa8","sourceHash":"59fdd2c0ea161636","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f48-7263-9020-78b56259e5a3","sourceHash":"e9609e3074e62149","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf44e0a3970","sourceHash":"20086bfe9fc3161f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf7b2eb92f4","sourceHash":"4cd7eb795fdd365a","problems":[{"kind":"wrong_sense","note":"'위에'는 표면에 있는 위치를 나타내고, 여기 onto는 그 표면으로 이동하는 방향을 나타내요. meaningText를 '…위로'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f4a-7878-ad10-ff1cf623a5f2","sourceHash":"f04e9e2cf9f89812","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4b-7146-ba5d-f3a2694da103","sourceHash":"89b2e46a0f20e112","problems":[{"kind":"not_an_equivalent","note":"'실제 역사에 존재한'은 사전식 대응어라기보다 설명이에요. 전설과 대비되는 뜻에는 간결한 '실존했던'이 자연스러워요."}],"model":"claude-code"}
+{"key":"01a2590f-9f4c-7769-978d-fbe96deb4bd1","sourceHash":"459eec6b9df2b8c4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4e-734a-9f95-9c5b801e83bd","sourceHash":"cfb839ac327ef29d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbdb10c78128","sourceHash":"7cca6826fdc3e307","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbde9b516168","sourceHash":"e98f4e3ed4241889","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f50-718c-b4d4-adfe91d563c4","sourceHash":"16cfeeccf0d2e72b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-434e94820614","sourceHash":"fbd81bb01752001e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-43513f599996","sourceHash":"00d7e53ec555e839","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29c8a44cca4d","sourceHash":"fddc265fef6e9609","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29cb108dca0e","sourceHash":"9545d83d88c93f19","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f53-7ead-a5f6-a61483a19a79","sourceHash":"525abf5f172d93b9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f55-705b-8ae5-182d45b5d014","sourceHash":"8ea72e9cb498243f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f56-70c6-87b5-a7f0c720d950","sourceHash":"c8c08b6bfe435102","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f57-71be-9ab2-57f646bae878","sourceHash":"617b0bfedd05b731","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f58-7a07-bdb5-37dd856dbbc9","sourceHash":"9fb7895885faab59","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f59-7ffa-9a37-1682e32fd3a3","sourceHash":"00d0f7db2510ed62","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5a-70f3-b918-022fcd6e1a5b","sourceHash":"999f4a745a19c004","problems":[{"kind":"example","note":"둘째 예문의 '그 약속은 … 구속해요'는 한국어로 부자연스럽고 뜻도 지나치게 강압적으로 들려요. '그 약속 때문에 그는 매달 가족을 도와야 해요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-5755ebb4276a","sourceHash":"34642a9108a92b50","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-57582efaf96b","sourceHash":"a168c519ad3d6c7e","problems":[{"kind":"not_an_equivalent","note":"'소유이다'는 이 뜻의 자연스러운 한국어 대응어가 아니에요. '…의 것이다'로 고쳐 주세요."},{"kind":"example","note":"두 예문의 '…의 소유예요'는 어색해요. '저 신발은 내 것이 아니라 형의 것이에요', '이 가방은 문 옆에서 기다리는 여성의 것이에요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f5c-7454-939b-ec076210e65c","sourceHash":"64e54924c268e47e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e59fcd458acf","sourceHash":"7a8205a33dd419e8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e5a24174bd2a","sourceHash":"7b43131434051943","problems":[],"model":"claude-code"}
+{"key":"01a25915-1a46-7cb8-b0b7-f174263069d4","sourceHash":"f5d78f290005669a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fabf79d9562","sourceHash":"289192141ff98348","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fae48160714","sourceHash":"45b6b37ea7ef48be","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fb43aa4644a","sourceHash":"bc8b09d4b4d6724f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f61-70bc-97d4-ecaf36d1d28a","sourceHash":"5af7ea57e5fe665c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd08fd652768","sourceHash":"691d8fb483f18cf4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd0b69b2af21","sourceHash":"bcd63b33c50b5302","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f63-7514-a06e-9181789c648a","sourceHash":"6633b604dcd8652d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f64-784d-84e1-5c56e0524ece","sourceHash":"ae05e385d864407e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f64-784d-84e1-5c593b2da770","sourceHash":"3eec923fbc9c7ecb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f65-79f0-a6d8-bf53967d9611","sourceHash":"10db5969d20f798f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f68-736d-a261-9a9b8e2ffe7d","sourceHash":"2596fcabfce32868","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f69-7467-a103-a12ad5e33312","sourceHash":"f5706bce0d42b4a2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6a-70b4-b502-270714499133","sourceHash":"6c15d5c53d20c352","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-2532cd34162f","sourceHash":"5a808e788fe0c875","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-25358ed74b05","sourceHash":"3da4eaa107ad549c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6c-71c0-b9d8-631af70f35e7","sourceHash":"c7f12bd71eb4fec4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6d-77bd-802e-6485d876c1be","sourceHash":"64e181cd6f8ea1fb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6e-7f84-8994-7b948d7630f2","sourceHash":"9ca13677885491db","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"dc3dc389662277ed","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65257a1be403","sourceHash":"2880d5c0dab00603","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"170cbcd393b68041","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"8ca520ca81f1eb3c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"f5b1c63ffd50a326","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41e3db3992e3","sourceHash":"5eb3d3d99768f692","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f73-7500-9c05-fd8fbf90f7a6","sourceHash":"ef308b8279507741","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f75-7761-99de-c2122f5dd045","sourceHash":"533a7180498b8154","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f76-70a4-bdc0-70aec5352665","sourceHash":"103d002cf502551a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f77-74ad-a252-3955f8acab97","sourceHash":"48ad64f0fe05607d","problems":[{"kind":"example","note":"'mountain view'와 'beautiful sight'를 '산 풍경은 아름다운 광경'으로 옮겨 반복적으로 들려요. '해 뜰 무렵 산은 아름다운 광경이었어요'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bf840131d1e","sourceHash":"245a3068ab16df0e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bfb14ff7c1a","sourceHash":"819dd1e7ef0809ed","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7b-76a6-96b9-6ec428c90eef","sourceHash":"d49040bb52345095","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b153f2aa5e","sourceHash":"3cffd9525b8d700c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b420bb79cc","sourceHash":"2844b4c352f1477a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7d-74fd-980f-661f230cd32b","sourceHash":"77b157343457cba0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd02109002b3","sourceHash":"46c9e728bd4203ca","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd05a7ca1f32","sourceHash":"2c7138aca6567115","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7f-759f-87ff-43af1718c18a","sourceHash":"5b0c60675f919a82","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630c4d566be2","sourceHash":"db2f401a65459676","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630f6bb970f9","sourceHash":"e1cc40d5bdeb20b2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f81-78f4-ae33-1bc6b4739611","sourceHash":"e01f1ab6fad6d63f","problems":[{"kind":"not_an_equivalent","note":"'숙박객'은 호텔 투숙객만 가리켜 정의에 있는 식당 손님을 포함하지 못해요. meaningText를 두 문맥에 모두 쓸 수 있는 '이용객'으로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f82-712d-ada1-ed5a4c699e91","sourceHash":"23b182d0a2c5b8fc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f83-7e72-8e98-706a9070f7fe","sourceHash":"9789a5ff443a8c8f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f84-70f1-b363-a96fc85c4839","sourceHash":"879bf14719478c9c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f85-74ea-9a54-8ada778dbfe7","sourceHash":"f3459bd2f98d7785","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f87-7b8b-b5e0-6ef52c73118f","sourceHash":"7824fadcdb1f0805","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bc4d6f55e0","sourceHash":"140e55cc80144c92","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bf92c9a2f6","sourceHash":"3bbc90be6a5d62d5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28c2f177a9de","sourceHash":"b4b942277af2bf2e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f89-7fb1-9eac-bb97b94c1b96","sourceHash":"f7fd26cd32a72a1c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c31d05df31b","sourceHash":"07a366a24830c45e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c3420a5f100","sourceHash":"30e791b9527dacc5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c377a7510f8","sourceHash":"36ed510cf006282b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8b-79bd-9324-81c0f0ac61fc","sourceHash":"78cfb331cb3d434a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9acb9781e2","sourceHash":"242ddb2a7ff8f0fb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9ddff0a8e8","sourceHash":"955bcecaaa039b68","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8d-73e5-a097-69dfcddb93ab","sourceHash":"c50f5c243441792a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8e-7054-a15f-32660e5a2e0b","sourceHash":"854b4dc360ba996a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee18c63338ce","sourceHash":"c019b680d7218c22","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1bfd6a21a4","sourceHash":"91443f74f1030637","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1ed6805987","sourceHash":"f855c8a4101e13a8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f90-7dad-8946-81aec286a0b9","sourceHash":"5b4b4ab98576304c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b092b17cad","sourceHash":"8d60f05c5940d624","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b33ba5b0ed","sourceHash":"0722f1d839b88b7d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b6ae177575","sourceHash":"ec4305d0fa0c7b20","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f92-7cd0-b3b6-983e3bf44ab3","sourceHash":"a72c38a4d8ebe121","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f93-7ad9-b189-ff274dadb9a1","sourceHash":"712e08c13b9238ab","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f94-79a6-8fb7-da8d8a92bbd7","sourceHash":"bcfb25f0cd17d6ed","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f61-7b48-a0d6-a1641a32069a","sourceHash":"db4506aa3e8a93d6","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f64-70da-9d19-a349dc9e61db","sourceHash":"41e1be4e035422d2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f65-7989-b312-79d09a0d8267","sourceHash":"abdb858f152313b9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab952e8a34e3","sourceHash":"8d0fad8ac4549105","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab988cab8249","sourceHash":"14fb850f761b9523","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab9b7b50b51d","sourceHash":"54b3d50471e68b2a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f67-79d9-93e6-23db5d5f41ba","sourceHash":"1818d929d409c21e","problems":[],"model":"claude-code"}
+{"key":"01a25916-efbe-766f-9fe6-7e2576c29c16","sourceHash":"ea48df5de43504c4","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f68-7783-ac68-b2b6fbc1407d","sourceHash":"eb6775b69dddff1e","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f68-7783-ac68-b2b94a7fa9a0","sourceHash":"1cbeb0311bc37d97","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f69-72ba-8e7c-f861bff57f23","sourceHash":"c0dbda2f1b84ed0b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f69-72ba-8e7c-f864aba272f8","sourceHash":"a01278843f5722c5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6b-75ae-9f52-04b514fb1c07","sourceHash":"650bdd124473d648","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6d-74d1-90c9-35e43d0d4817","sourceHash":"83e75a2651e30ba9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"99a5bd7d4b38d3fe","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"82b600c9b804bed9","problems":[{"kind":"example","note":"두 예문 모두 비밀스러운 성적 관계, 즉 불륜이라는 뜻이 번역에서 빠졌어요. '그가 자리를 비운 동안 두 사람은 몰래 불륜을 저질렀어요', '그녀가 유부남과 불륜을 저질러 많은 사람이 상처받았어요'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e83865d78961","sourceHash":"aacd1adc4546dd33","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f70-7b4e-8d1a-3046d23902b0","sourceHash":"17c461d0b0065789","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f71-7b07-97b6-4133a571fdf1","sourceHash":"f63514a8cba1b62d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f74-7671-bc4b-978fcbc89d40","sourceHash":"c13dabb2fb2e3a9a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f76-779a-9d04-a0127d806223","sourceHash":"74fd7f4dd5c82b10","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f77-7b4a-89ee-019d9cc81f34","sourceHash":"ed9d36fd98f4396a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f78-746e-9572-465fa8a9ada9","sourceHash":"c59cef2c337a4dc9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-9273cdbf7cc3","sourceHash":"bf66a6be6e099b72","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-92768af8e7f4","sourceHash":"6a54388085eae2e7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7a-7f2e-a438-7162656dbef4","sourceHash":"0976979c056d2626","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d542e6e60797","sourceHash":"162b76e5bff522df","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d545c58f355c","sourceHash":"427bb1554cf595af","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-3745d08da651","sourceHash":"720c27607e21cba5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-374817f1c0d0","sourceHash":"22003ba01bd1dc47","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7d-78e3-b84b-133214e15816","sourceHash":"63a782407e0d0e91","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a32f25718266","sourceHash":"83e06af7d68f53ca","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a332481b4ec9","sourceHash":"ca53535fab8a507a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7f-7e82-8be2-28523a34779a","sourceHash":"60d9bafd67bc0ee6","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f80-7603-9b42-f4f1f58a4bde","sourceHash":"08c8e2244d0ed358","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f81-7192-b871-23998733c222","sourceHash":"43bc7b5b6196d1e2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f82-73b8-abfe-1e59d359961f","sourceHash":"b1f0c9370edebc80","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"51730dd491c4f764","problems":[{"kind":"example","note":"'technical rules'를 '전문 규칙'이라고 하면 전문가용 규칙처럼 들려요. '안내자가 경기 전에 세부 규칙을 설명했어요'처럼 옮기는 게 자연스러워요."}],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"f4d163f0b218a240","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-677a24305b17","sourceHash":"21e170516e51c134","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f88-7cbe-bd94-dfff4f4bb5f8","sourceHash":"0340572dcc73c1ae","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c28c360114c","sourceHash":"04acf03e8fe32131","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2bb5368d20","sourceHash":"77d60c9b18b6e629","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2eb43e8c97","sourceHash":"ad313c7ade1a9162","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8a-7e15-a5e2-7af576fba38a","sourceHash":"bd470ddc916f90a1","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8c-73ad-87b7-19a9b021b7d0","sourceHash":"8dcd6a2f33e2c17d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93ddd718b7db","sourceHash":"26182a0ad6840319","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93e0ca99df7c","sourceHash":"d7688fbb19f03d7a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8e-71bd-8467-7467a990decf","sourceHash":"40bb89b5112f34b5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8f-768e-bbe7-2c83df2111d4","sourceHash":"b99b03e676a4b302","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f90-74c9-909a-2abeda0e2f0b","sourceHash":"b8a3a6823811287d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f91-7d97-938c-dbfcfae34e39","sourceHash":"953a3287f3ddfed8","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f93-78b7-a3f0-ed619029963e","sourceHash":"9f7c09d19f7ea2d1","problems":[{"kind":"example","note":"'corporate office'를 '기업 사무실'이라고 하면 한국어로 어색해요. 이 문맥에서는 '그녀는 시내에 있는 회사 본사에서 일자리를 구했어요'가 자연스러워요."}],"model":"claude-code"}
+{"key":"01a2590f-9ee8-7a0d-b691-a0753a6557bb","sourceHash":"99d5091f2d46e200","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eec-73f4-8ae7-15eec0b06599","sourceHash":"7c06d4b0b71631a9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ebff0aba04","sourceHash":"fd807aecc3d81df7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ee4e3a74c9","sourceHash":"0dfbcd4ce644e76b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9efe-70f7-8b54-accdc27f4596","sourceHash":"d39b23d6cccf971a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"b317f6ec4f93e791","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"e438dae97af98c8b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"3a2880c03e7e1ae1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"9234c393c05aa195","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-75438b9b401b","sourceHash":"b1ea5105bfe8970d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0b-74d8-87a5-9a68d53ca9c7","sourceHash":"545dbdf5fc0c4c81","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b484a379ddfa","sourceHash":"d925148893b24050","problems":[{"kind":"example","note":"2번 예문의 '살인이라고 불렀습니다'는 판결을 내렸다는 뜻으로 부자연스러워요. '피해자가 고의로 공격당했기 때문에 살인이라고 판단했습니다'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f0e-746b-afdf-9abd44701dc5","sourceHash":"21d6849644c82e03","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f10-7f08-a541-22a2fb3cb3b8","sourceHash":"31aa66746512ec71","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f11-7a5b-80a8-85061688d4ac","sourceHash":"a086cd58703ad84f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a630f131d777","sourceHash":"a6aa1b7cd584bcf7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a6335daeb05b","sourceHash":"93e499a478d8c914","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a63634321fd3","sourceHash":"8ee78d12ac81064b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f13-7361-ac3e-db3fb5a67b54","sourceHash":"11f6be119e158b5a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"e5a35878a4e0f798","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f17-7fb4-a291-ed85f0b32b54","sourceHash":"6725cc2f613d0fd8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"cc6cce023a5b9caa","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f19-770f-a49c-ee659ecf8478","sourceHash":"4d4eabf4f32e2007","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1a-7780-9662-f8e77155b5ad","sourceHash":"95f3b3fbb17c17c2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1c-7925-addf-b4557d95aa46","sourceHash":"a57cc0d2c4cf863f","problems":[{"kind":"example","note":"2번 예문의 '새가 나무에 알을 갖고 있어요'는 어색해요. '나무 위 둥지에 새알이 있어요'처럼 자연스럽게 옮겨 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"5c7b21ae4d3ce5cd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"e1f341d4492afc05","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"9a997f445bd48a60","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"67b375bd9fe4ba84","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"ed0b8c8b65831c94","problems":[{"kind":"definition","note":"definitionText의 '통증이 없어지는'은 원문에 없는 뜻이고 걱정 없이 차분한 느낌을 빠뜨려요. '몸이 편안하거나 걱정 없이 차분한 상태예요'로 고쳐 주세요."},{"kind":"example","note":"두 예문 번역이 원문과 다른 상황을 말해요. 예: '이 신발은 시내를 걸어 다니기에 편안해요.', '선생님께 도움을 청해도 마음이 편해요.'"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"0b7b1407882210f4","problems":[{"kind":"definition","note":"'충분히 크거나 어려움 없이 충분합니다'는 중복되고 부자연스러워요. '큰 차이로 이기거나 무리 없이 성공할 만큼 넉넉해요'가 자연스러워요."},{"kind":"example","note":"2번 예문의 '편안한 과반수'는 어색한 직역이에요. '지방 선거에서 여유 있는 과반수를 차지했어요'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"de6cc6b708e51c8c","problems":[{"kind":"example","note":"두 예문의 의미가 어긋나요. '수년간의 노력'은 원문의 알뜰한 저축을 옮기지 못하고, '대학 등록금을 도와줄 만큼 편안합니다'는 재정적 여유가 아니라 신체적 편안함처럼 들려요. '여러 해 동안 알뜰히 저축한 끝에 그들은 여유롭게 살아요', '그녀의 부모님은 대학 등록금을 내줄 만큼 형편이 넉넉해요'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"a98d643dd02dd102","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"59cd0e6a829b729d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"cd1936ae733f0a3b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"66908772c306f25c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"a5c23f197ec5222f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"ce8a9524eab20340","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"e56d560153fdc948","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"2c05da407a7c4801","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf7b2eb92f4","sourceHash":"8b79bab8fac27498","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4a-7878-ad10-ff1cf623a5f2","sourceHash":"f04e9e2cf9f89812","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4b-7146-ba5d-f3a2694da103","sourceHash":"4a14ec0cdf921567","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f58-7a07-bdb5-37dd856dbbc9","sourceHash":"9fb7895885faab59","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f59-7ffa-9a37-1682e32fd3a3","sourceHash":"00d0f7db2510ed62","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5a-70f3-b918-022fcd6e1a5b","sourceHash":"61d44f9d48bc656a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-5755ebb4276a","sourceHash":"34642a9108a92b50","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-57582efaf96b","sourceHash":"1a9f71c02e6f1bca","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5c-7454-939b-ec076210e65c","sourceHash":"64e54924c268e47e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e59fcd458acf","sourceHash":"7a8205a33dd419e8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"7f37ec3976967cfb","problems":[{"kind":"example","note":"두 예문 모두 원문 내용과 다르게 번역됐어요. '부상을 입은 선수 몇 명은 팀 벤치에서 경기를 지켜봤어요', '다친 개는 지역 동물 병원으로 옮겨졌어요'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"ef6ab44acd8ed5b6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"a324552b621049bc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"8ca520ca81f1eb3c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"f5b1c63ffd50a326","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f76-70a4-bdc0-70aec5352665","sourceHash":"103d002cf502551a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f77-74ad-a252-3955f8acab97","sourceHash":"7059e9ae5817349d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bf840131d1e","sourceHash":"245a3068ab16df0e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630f6bb970f9","sourceHash":"e1cc40d5bdeb20b2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f81-78f4-ae33-1bc6b4739611","sourceHash":"b8e01e2d294f3fd8","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"99a5bd7d4b38d3fe","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"24c11ff6ada4c834","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"05c4b64c5be75979","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"f4d163f0b218a240","problems":[{"kind":"example","note":"1번 예문의 '규정상의 한 가지 점으로 승리했어요'는 의미가 불분명한 직역이에요. '재검토 끝에 팀은 규정 해석상의 문제로 승리했어요'처럼 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a25912-4f93-78b7-a3f0-ed619029963e","sourceHash":"cbe8422a30459f19","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b484a379ddfa","sourceHash":"81cd95aec1b493e9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0e-746b-afdf-9abd44701dc5","sourceHash":"21d6849644c82e03","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f10-7f08-a541-22a2fb3cb3b8","sourceHash":"31aa66746512ec71","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1c-7925-addf-b4557d95aa46","sourceHash":"aa5db50e38357526","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"45aecfdad020cf20","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"5bdc40f3395c9e66","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"acd83ae288429fe1","problems":[{"kind":"definition","note":"definitionText의 '큰 차이로 이기거나 무리 없이 성공할 만큼'은 바로 앞 의미의 설명이라 이 뜻과 맞지 않아요. '아주 부유하지는 않지만, 여유롭게 생활할 만큼 돈이 있는 상태예요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"53a4b36dea7a37ad","problems":[],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"ef6ab44acd8ed5b6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"a324552b621049bc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"8ca520ca81f1eb3c","problems":[{"kind":"example","note":"2번 예문의 '아니었어'는 반말이라 문장에 해요체를 쓰라는 지침과 맞지 않아요. '그 농담으로 네 마음을 아프게 하려던 건 아니에요'로 고쳐 주세요."}],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"f5b1c63ffd50a326","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"05c4b64c5be75979","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"ffd5a2ddcceda157","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"45aecfdad020cf20","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"5bdc40f3395c9e66","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"e14d55ef2947e9b1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"53a4b36dea7a37ad","problems":[],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"ef6ab44acd8ed5b6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"a324552b621049bc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"9463426861d05a7c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"f5b1c63ffd50a326","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"f55d18b5f22344e1","problems":[{"kind":"definition","note":"definitionText \"잠시 멈춘 뒤 등에\" is garbled (\"등\" does not fit). Use \"잠시 멈춘 뒤 하던 일을 계속하거나 다음 일로 넘어가다.\""}],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"41ff27878bb799ae","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"8ff3bfb9c1f5db39","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"cc6cce023a5b9caa","problems":[{"kind":"definition","note":"definitionText uses formal \"제공합니다\", inconsistent with the other definitions, and \"개인, 활동 또는 구매에\" is stiff. Use \"사람이나 활동, 구매에 필요한 돈을 대 주다.\""},{"kind":"example","note":"Both example translations use formal -습니다 style (조달했습니다, 지원했습니다) while the app uses -요 style; second example \"자금을 지원했습니다\" also drops the sense of financing. Use \"...자금을 댔어요/대 줬어요\"."}],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"5ef8ffef675908df","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"5bdc40f3395c9e66","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"e14d55ef2947e9b1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"ce8a9524eab20340","problems":[],"model":"claude-code"}
+{"key":"01a25955-5208-744b-9165-a0b1944bd954","sourceHash":"42441285763f5483","problems":[{"kind":"unnatural","note":"\"존경하는\" adds a respect sense the headword does not have and is not a letter salutation for a name. Keep just \"친애하는\" (or \"~에게\" style)."}],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"e56d560153fdc948","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"c931e44d5ecfb36d","problems":[{"kind":"example","note":"Second example renders \"dear\" as \"여보\" (spouse) while the sense is a general term of affection and the sentence is \"정말 친절하셨어요\" in honorific; use \"고마워요, 얘야/아가. 정말 친절하구나.\""}],"model":"claude-code"}
+{"key":"01a25912-4f64-70da-9d19-a349dc9e61db","sourceHash":"41e1be4e035422d2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f65-7989-b312-79d09a0d8267","sourceHash":"f5a8f870249fd677","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab952e8a34e3","sourceHash":"8d0fad8ac4549105","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab988cab8249","sourceHash":"ded426b4b433a142","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"2aee340c7462709c","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"08bc521dc592d9f7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"24c11ff6ada4c834","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-92768af8e7f4","sourceHash":"516463865f1e7b69","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7a-7f2e-a438-7162656dbef4","sourceHash":"0976979c056d2626","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d542e6e60797","sourceHash":"162b76e5bff522df","problems":[],"model":"claude-code"}
+{"key":"01a25955-520f-76fa-ae77-4cf39074ee3b","sourceHash":"ce092f92f6064db9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"06c60ae1aa3d07be","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"ee59dadf6d877546","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"17b17def9e65ac8f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"cdb68f3bb7dea703","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"41ff27878bb799ae","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"8ff3bfb9c1f5db39","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"56fcaeb70cfc9b64","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"ce8a9524eab20340","problems":[],"model":"claude-code"}
+{"key":"01a25955-5208-744b-9165-a0b1944bd954","sourceHash":"45c527cd30c753c0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"e56d560153fdc948","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"5d5e39fd2495d7c4","problems":[{"kind":"example","note":"두 번째 예문에서 '고마워요, 얘야'는 존댓말과 '얘야'가 섞여 어색하고, 어른에게 쓰는 'dear'의 느낌도 놓친다. '고마워, 얘야. 정말 친절하구나.'처럼 말투를 통일한다."}],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"ce8a9524eab20340","problems":[],"model":"claude-code"}
+{"key":"01a25955-5208-744b-9165-a0b1944bd954","sourceHash":"45c527cd30c753c0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"e56d560153fdc948","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"a136929bd62d2d6e","problems":[],"model":"claude-code"}

@@ -5182,3 +5182,389 @@
 {"key":"01a2589f-bb4d-7c69-95db-3e46d973600b","sourceHash":"90ba763385e3309b","problems":[],"model":"claude-code"}
 {"key":"01a2589f-bb65-7ac9-8706-aa989253621e","sourceHash":"65c933cdc665321a","problems":[],"model":"claude-code"}
 {"key":"01a2589f-bb67-702d-af44-3c8fac7848e3","sourceHash":"494cc52d6bd07b14","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9edd-7941-80e3-7565863d2666","sourceHash":"c3be1ac4aa360951","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"3b480c67dd5ebf04","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"24f9e99b67a55176","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2b00305ee1","sourceHash":"173ee53199f8d037","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee2-73f7-ada0-5a2e5dcf10f4","sourceHash":"44f13ee5c68342d4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee3-7bd9-a486-2b3ddf128085","sourceHash":"0ef8a2c2e62c3cb8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee4-7a36-91ce-5b69a586e0df","sourceHash":"56260ef92c6f5515","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a4ef7864bdd","sourceHash":"354e2a9353ee91c0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a519688e404","sourceHash":"46be1ce4d2654172","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee5-7bf0-a044-9a54e97db338","sourceHash":"be62d2640fabf74b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee6-7038-b93b-b189cd9122e6","sourceHash":"ce7c19322440edf0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee8-7a0d-b691-a0753a6557bb","sourceHash":"3bc69243c842e5ff","problems":[{"kind":"definition","note":"คำว่า “ยึด” ซ้ำและฟังไม่เป็นธรรมชาติ แก้เป็น “แถบวัสดุแคบ ๆ ที่ใช้ติดหรือยึดสิ่งของเข้าด้วยกัน”"}],"model":"claude-code"}
+{"key":"01a2590f-9eec-73f4-8ae7-15eec0b06599","sourceHash":"e4ab0065d8dfdf88","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ebff0aba04","sourceHash":"7fc60587381b3e2a","problems":[{"kind":"example","note":"สองประโยคนี้ใช้ “เทป” ทั่วไปแทนตลับเมตร ควรใช้ “ช่างก่อสร้างใช้ตลับเมตรวัดหน้าต่างใหม่” และ “ดึงตลับเมตรให้ราบขณะวัดโต๊ะ”"}],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ee4e3a74c9","sourceHash":"7e6c7e3154dac9bb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9efe-70f7-8b54-accdc27f4596","sourceHash":"0c9f2b1af3c26dc5","problems":[{"kind":"not_an_equivalent","note":"ความหมายคือบันทึกเสียงหรือภาพลงเทป แต่ “บันทึกเสียง” ตัดความหมายด้านภาพออก ใช้ “บันทึกลงเทป” หรือ “บันทึกเสียง/ภาพลงเทป”"}],"model":"claude-code"}
+{"key":"01a2590f-9eff-732b-9b0a-17af831b6511","sourceHash":"a6bd32cc2b34731d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"da28eb885b20dbfe","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"9c91392e0cc53712","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"cafb55a3285ea267","problems":[{"kind":"example","note":"ในที่นี้ exercise หมายถึงแบบฝึกหัด ไม่ใช่การออกกำลังกาย แก้เป็น “ในแบบฝึกหัดง่าย ๆ นี้ คำตรงข้ามของ ‘ร้อน’ คือ ‘เย็น’”"},{"kind":"example","note":"exercise ในที่นี้คือแบบฝึกหัด ไม่ใช่การออกกำลังกาย และควรเทียบคำคุณศัพท์โดยตรง แก้เป็น “ในแบบฝึกหัดง่าย ๆ นี้ คำว่า ‘ร้อน’ เป็นคำตรงข้ามของ ‘หนาว’”"}],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"c5b3048d04588a22","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-75438b9b401b","sourceHash":"806daea705c70cbd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0b-74d8-87a5-9a68d53ca9c7","sourceHash":"29b124c647b22215","problems":[{"kind":"example","note":"stone ในบริบทลูกพีช/เชอร์รีคือเม็ดผลไม้ ไม่ใช่หิน แก้เป็น “กรุณาเอาเม็ดพีชออกก่อนเสิร์ฟ” และ “เขาคายเม็ดเชอร์รีลงในกระดาษเช็ดปาก”"}],"model":"claude-code"}
+{"key":"01a2590f-9f0c-74e8-971b-c9dc3e4fb2d2","sourceHash":"1c7c70f0aff4f42b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b481ba3426df","sourceHash":"7cb6404f58eea7cc","problems":[{"kind":"example","note":"Add these numbers คือบวกตัวเลข ไม่ใช่เพิ่มจำนวน แก้เป็น “บวกตัวเลขเหล่านี้ แล้วเขียนผลบวกลงในหน้าของคุณ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b484a379ddfa","sourceHash":"cfed05a489040811","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0e-746b-afdf-9abd44701dc5","sourceHash":"701cb55199332426","problems":[{"kind":"definition","note":"คำว่า “จงใจ” ซ้ำ แก้เป็น “การฆ่าผู้อื่นโดยเจตนาและผิดกฎหมาย”"}],"model":"claude-code"}
+{"key":"01a2590f-9f10-7f08-a541-22a2fb3cb3b8","sourceHash":"ae1a3c91e6110f43","problems":[{"kind":"example","note":"ใช้ “ฆ่าเพลง/ฆ่าเรื่องตลก” แปลตรงตัวเกินไปสำหรับสำนวนนี้ แก้เป็น “เขาร้องเพลงนี้พังยับเพราะร้องเพี้ยนไปหมด” และ “เธอทำมุกแป้กด้วยการอธิบายก่อนที่ใครจะหัวเราะ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f11-7a5b-80a8-85061688d4ac","sourceHash":"3db8e67510a9400b","problems":[{"kind":"example","note":"ประโยคแรกแปล monitor เป็นจอภาพ ทั้งที่หมายถึงหัวหน้าห้อง แก้เป็น “หัวหน้าห้องรวบรวมกระดาษทุกแผ่นเมื่อการทดสอบสิ้นสุดลง”"}],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a630f131d777","sourceHash":"331262321c00c313","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a6335daeb05b","sourceHash":"95c420da4c7ae7e8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a63634321fd3","sourceHash":"f149665d12ad451c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f13-7361-ac3e-db3fb5a67b54","sourceHash":"959aca3c8c6f42a2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"a33b2fa1ff8be07f","problems":[{"kind":"example","note":"local bank หมายถึงธนาคารในท้องถิ่น ไม่ใช่ธนาคารในประเทศ แก้เป็น “เธอเรียนการเงินก่อนเข้าทำงานที่ธนาคารท้องถิ่น”"}],"model":"claude-code"}
+{"key":"01a2590f-9f17-7fb4-a291-ed85f0b32b54","sourceHash":"cc68f80c1cb52a63","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"20610c9a1696fe4c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f19-770f-a49c-ee659ecf8478","sourceHash":"e29c0b987d17bcf8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1a-7780-9662-f8e77155b5ad","sourceHash":"d894cfbcba8da09f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1c-7925-addf-b4557d95aa46","sourceHash":"1b8217f7dd5b9033","problems":[{"kind":"definition","note":"“ลำตัวรูปไข่วางโดย...” เป็นคำแปลตรงตัวที่ไม่เป็นธรรมชาติ แก้เป็น “สิ่งที่มีรูปร่างรีซึ่งสัตว์ตัวเมียวาง โดยเฉพาะนก และมักนำมาเป็นอาหาร”"}],"model":"claude-code"}
+{"key":"01a2590f-9f1d-77cf-ba9e-dca65a3fa6fc","sourceHash":"c43391f00b82dcf9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"6e3d59fcb3a93fe0","problems":[{"kind":"definition","note":"“หงุดหงิด” หมายถึง irritated ไม่ใช่ความรู้สึกตกใจ/สะเทือนใจจากเหตุการณ์ไม่คาดคิด แก้เป็น “ความรู้สึกตกใจและสะเทือนใจอย่างฉับพลันจากข่าวหรือเหตุการณ์ที่ไม่คาดคิด”"},{"kind":"example","note":"“หมอแชร์ผลการตรวจ” เป็นสำนวนโซเชียลที่ไม่เข้ากับบริบท ควรใช้ “หมอแจ้งผลตรวจ” หรือ “หมอบอกผลตรวจ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"8814ef452a7e0181","problems":[{"kind":"example","note":"ตัวอย่างที่สองเป็นไฟฟ้าช็อต แต่แปลเป็นความตกใจ แก้เป็น “เธอถูกไฟช็อตเล็กน้อยหลังจากแตะมือจับประตูโลหะ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"694e1c3d018df77b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"c9f6a7ed192446d4","problems":[{"kind":"example","note":"ทั้งสองประโยคแปล shocked ว่าตกใจ แทนที่จะถูกไฟฟ้าช็อต แก้เป็น “สายไฟที่ชำรุดช็อตฉันเมื่อแตะมัน” และ “สายไฟที่หลวมช็อตเขาขณะเสียบปลั๊กโคมไฟ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"6db6c79faebc88c7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f22-72ee-8c7f-2a6870aad4a7","sourceHash":"2228df153670e603","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"575c6a64b3d64a16","problems":[{"kind":"not_an_equivalent","note":"“ทิ้งห่าง” ใช้ได้กับการนำคะแนน แต่ไม่ครอบคลุม comfortable majority; ใช้คำกว้างกว่า เช่น “อย่างสบาย” แล้วปรับตามบริบท"},{"kind":"example","note":"“เสียงข้างมากอย่างสบายใจ” หมายถึงรู้สึกสบายใจ ไม่ใช่ comfortable majority แก้เป็น “พวกเขาได้เสียงข้างมากอย่างท่วมท้นในการเลือกตั้งท้องถิ่น”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"d4b4dea6f264452e","problems":[{"kind":"example","note":"comfortable ในที่นี้หมายถึงมีฐานะการเงินดี ไม่ใช่สบายใจ แก้เป็น “พ่อแม่ของเธอมีฐานะดีพอที่จะช่วยค่าเล่าเรียนได้”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f46d04beaa","sourceHash":"2f0410b1de85789f","problems":[{"kind":"example","note":"ตัวอย่างแรกละ usual ทำให้ไม่เห็นความหมายว่าเป็นรถที่ขึ้นเป็นประจำ แก้เป็น “เช้านี้ฉันขึ้นรถเมล์สายที่นั่งเป็นประจำไปทำงาน”"}],"model":"claude-code"}
+{"key":"01a2590f-9f26-7e14-b329-ef03eac0fa29","sourceHash":"fc084fd8c0964d03","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"4e4589ef350cd3b7","problems":[{"kind":"example","note":"ตัวอย่างแรกละ pack และแปล cards กว้าง ๆ แก้เป็น “เมื่อวานฉันซื้อไพ่หนึ่งสำรับไว้เล่นเกมกับเรา”"}],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"2fbfc9788e08ef87","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"2e498aef00b5ef6a","problems":[{"kind":"example","note":"ตัวอย่างทั้งสองหมายถึงเป้สะพายหลัง แต่แปลเป็นสัมภาระ/กระเป๋าทั่วไป แก้เป็น “เขาแบกเป้ขึ้นเขาตลอดเช้า” และ “ฉันเก็บเสื้อผ้าใส่เป้ก่อนออกเดินทาง”"}],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"1878c0685c873b66","problems":[{"kind":"example","note":"pack clothes หมายถึงจัดเสื้อผ้าใส่กระเป๋า ไม่ใช่แค่เตรียมเสื้อผ้า แก้ประโยคแรกเป็น “กรุณาจัดเสื้อผ้ากันหนาวใส่กระเป๋าก่อนเดินทางพรุ่งนี้”"}],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"adee9272d0c32870","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2a-75e9-802f-a4ed2f00d57c","sourceHash":"b76e4648480cb9b1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2b-79db-9c6e-11fba0c41da9","sourceHash":"92dfbcc0e9a77a01","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0324838a019b","sourceHash":"5b365084dc198dad","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2c-7b5f-b398-0327f74594e7","sourceHash":"2108ae8d18f26d0d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2d-7cfc-bf9e-78add83bc182","sourceHash":"7abbde45d3cb3afa","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbb3bacb91f","sourceHash":"6770cf010f8d5668","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f2f-742b-b851-5fbeb933c758","sourceHash":"5c10db72eb1924b9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f31-793d-b689-984b8336e8db","sourceHash":"d968bd4f80e3c889","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f32-7c9c-9281-cb5e5dfbde6c","sourceHash":"2a5af9f6e73dd328","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f33-7f49-88c8-adc00143d647","sourceHash":"1384383340cb2182","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f34-7d7a-8944-7f33747dd88b","sourceHash":"c97ff1e4fc062cbe","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f35-7979-8d73-7a5b182cfe64","sourceHash":"ed2acee5bf86de88","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f37-77de-a773-41d9fe3ed826","sourceHash":"6a4b4282dba7ae5a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f38-7906-8c68-0ee690986dbd","sourceHash":"0052ba6490138104","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f39-7932-ae8e-26dbc4513d04","sourceHash":"6afe1448dce6b73a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3a-781d-bf64-3c0dab7dedc5","sourceHash":"9a22d81099f8af5a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3b-7d28-852c-93066116129d","sourceHash":"678611408992d1bd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3c-7348-bc1d-f8c2e5028314","sourceHash":"09972f38cbb8f4a5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-97175e4db18b","sourceHash":"2fc8e073358921e2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-971a5019b6b5","sourceHash":"f4c06cb6ecd27a52","problems":[{"kind":"example","note":"ตัวอย่างที่สองหมายถึงซื้อเมล็ดกาแฟ แต่แปลเพียงซื้อกาแฟ แก้เป็น “พวกเขาซื้อเมล็ดกาแฟจากเกษตรกรบนภูเขา”"}],"model":"claude-code"}
+{"key":"01a2590f-9f3e-7eb0-b0e7-2d99887de2dc","sourceHash":"2daa0b4b47616c83","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3f-7c9f-bbd0-a4db547b836c","sourceHash":"924af01eb8cecdda","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3f-7c9f-bbd0-a4de470198e2","sourceHash":"67bbb36146f1d910","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0b46ae66e3","sourceHash":"2c0573a1153f8684","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f41-7555-9843-ac0eb1f4be2e","sourceHash":"38587c3bf67e7d28","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f42-7b40-899d-49a51bb20525","sourceHash":"589db94abd97a5ca","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8ca8c701a41a","sourceHash":"b0d872f1840071b7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"0fb5d4186afa0a65","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"2ab9c1ef7e3a7206","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"c697cb31f567f12d","problems":[{"kind":"example","note":"called her little boy dear คือเรียกลูกว่า “ที่รัก” ไม่ใช่เรียกด้วยคำรักใคร่ แก้เป็น “เธอเรียกลูกชายตัวน้อยว่า ‘ที่รัก’ ขณะที่เขากำลังจะหลับ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d60184f69aa8","sourceHash":"f22d6a97bbe68998","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f48-7263-9020-78b56259e5a3","sourceHash":"6cdf42d697dcb666","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf44e0a3970","sourceHash":"8a1a1b3478d925b7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f49-7836-b114-dbf7b2eb92f4","sourceHash":"f292f1d3c72b33b9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4a-7878-ad10-ff1cf623a5f2","sourceHash":"2ad55f20b9f5a174","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4b-7146-ba5d-f3a2694da103","sourceHash":"2261548021b5588a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4c-7769-978d-fbe96deb4bd1","sourceHash":"6ef87e1ffd468958","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4e-734a-9f95-9c5b801e83bd","sourceHash":"44a9fcc8712f7985","problems":[{"kind":"example","note":"“ต่อสู้กับการโจมตี” ไม่เป็นธรรมชาติในบริบทนี้ แก้เป็น “ทหารต้านการโจมตีจากทางเหนือ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbdb10c78128","sourceHash":"a7acd56237246ce2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbde9b516168","sourceHash":"2c7444f087a788c9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f50-718c-b4d4-adfe91d563c4","sourceHash":"87df2fb56e496962","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-434e94820614","sourceHash":"f04eb729ab806705","problems":[{"kind":"unnatural","note":"“สาขาของแม่น้ำ” เป็นคำแปลตรงตัวที่ไม่เป็นธรรมชาติสำหรับ tributary; ใช้ “ลำน้ำสาขา” เช่น “ลำน้ำสาขาสายแคบไหลผ่านด้านหลังหมู่บ้าน” และ “พวกเขาเดินตามลำน้ำสาขาไปจนบรรจบกับลำน้ำสายหลัก”"}],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-43513f599996","sourceHash":"be50e7f0b1d915c1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29c8a44cca4d","sourceHash":"21c0686cc2309386","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29cb108dca0e","sourceHash":"936e1fcd827da62f","problems":[{"kind":"definition","note":"“เครื่องจักร” แคบและไม่ใช่คำทั่วไปสำหรับ vehicle; แก้เป็น “ยานพาหนะที่ใช้ขนส่งคนหรือสิ่งของจากที่หนึ่งไปยังอีกที่หนึ่ง”"}],"model":"claude-code"}
+{"key":"01a2590f-9f53-7ead-a5f6-a61483a19a79","sourceHash":"ea279760e52fc125","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f55-705b-8ae5-182d45b5d014","sourceHash":"7cd98a4cd1415397","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f56-70c6-87b5-a7f0c720d950","sourceHash":"057de989b5671265","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f57-71be-9ab2-57f646bae878","sourceHash":"7d4d02714d39601c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f58-7a07-bdb5-37dd856dbbc9","sourceHash":"20b2257c4c792178","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f59-7ffa-9a37-1682e32fd3a3","sourceHash":"b21c1515385b14f4","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5a-70f3-b918-022fcd6e1a5b","sourceHash":"9b9cb8829d3713cf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-5755ebb4276a","sourceHash":"9c7737a14e6cef30","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-57582efaf96b","sourceHash":"af34f32f7d580216","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5c-7454-939b-ec076210e65c","sourceHash":"e155d60afd2142ee","problems":[{"kind":"not_an_equivalent","note":"“อยู่ในตำแหน่งที่เหมาะสม” เป็นคำอธิบายยาวมากกว่าคำเทียบธรรมชาติ ใช้ “ควรอยู่” หรือ “อยู่ถูกที่”"}],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e59fcd458acf","sourceHash":"7bc1ba1260c6f630","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e5a24174bd2a","sourceHash":"b4a88fa122c7c80b","problems":[],"model":"claude-code"}
+{"key":"01a25915-1a46-7cb8-b0b7-f174263069d4","sourceHash":"3240cb1432fbec88","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fabf79d9562","sourceHash":"78615bf3e9891f07","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fae48160714","sourceHash":"1baad6934e1e0934","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5f-7670-b45a-2fb43aa4644a","sourceHash":"552aec49d2fd3e47","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f61-70bc-97d4-ecaf36d1d28a","sourceHash":"aa6db743f9d15402","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd08fd652768","sourceHash":"5fe270356c2bd0b2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f62-77f0-9110-fd0b69b2af21","sourceHash":"954efbd6fc5cf618","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f63-7514-a06e-9181789c648a","sourceHash":"9fb552ea57a37195","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f64-784d-84e1-5c56e0524ece","sourceHash":"75ef9f5c26642b57","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f64-784d-84e1-5c593b2da770","sourceHash":"299d749d00664094","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f65-79f0-a6d8-bf53967d9611","sourceHash":"f9a32d49fa532080","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f68-736d-a261-9a9b8e2ffe7d","sourceHash":"3ef46d7d43fe6d99","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f69-7467-a103-a12ad5e33312","sourceHash":"de8f625e7e0834ff","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6a-70b4-b502-270714499133","sourceHash":"8f99f509dfa6a637","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-2532cd34162f","sourceHash":"f76166d8a2bef24f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6b-72cf-86f1-25358ed74b05","sourceHash":"f44a2106ed9d71ab","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6c-71c0-b9d8-631af70f35e7","sourceHash":"c9f4ba937db6f7b1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6d-77bd-802e-6485d876c1be","sourceHash":"f557c184a69cb5cf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f6e-7f84-8994-7b948d7630f2","sourceHash":"d670fffb8739767d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"7b3bda9a5cf9ba8c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65257a1be403","sourceHash":"25dd9530b9247b9e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"021bf5760fc82bff","problems":[{"kind":"definition","note":"สิ่งของไม่สามารถรู้สึกเจ็บได้ แก้เป็น “รู้สึกเจ็บปวดหรือทำให้ผู้อื่นเจ็บปวด”"}],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"0d51c1ac5976946b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"742cc02ff207c4f9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41e3db3992e3","sourceHash":"d5a7760b726c68c5","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f73-7500-9c05-fd8fbf90f7a6","sourceHash":"1b0392a7a10ba06c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f75-7761-99de-c2122f5dd045","sourceHash":"b28bf682a7fbda53","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f76-70a4-bdc0-70aec5352665","sourceHash":"e2c6798730a4eef1","problems":[{"kind":"example","note":"lost sight in one eye คือสูญเสียการมองเห็นในตาข้างหนึ่ง ไม่ใช่สูญเสียการมองเห็น “หนึ่งข้าง” แก้เป็น “หลังเกิดอุบัติเหตุ เขาสูญเสียการมองเห็นในตาข้างหนึ่ง”"}],"model":"claude-code"}
+{"key":"01a2590f-9f77-74ad-a252-3955f8acab97","sourceHash":"397a62b6241dc001","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bf840131d1e","sourceHash":"fca8f97b7a8cd298","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bfb14ff7c1a","sourceHash":"4ca435c926518101","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7b-76a6-96b9-6ec428c90eef","sourceHash":"fd685102a1cce5f7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b153f2aa5e","sourceHash":"a5eaef96bf85623f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7c-7d65-9eb1-57b420bb79cc","sourceHash":"c449d3702f5a04a0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7d-74fd-980f-661f230cd32b","sourceHash":"fb57fdfcef57d962","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd02109002b3","sourceHash":"5123bcdf89bee522","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7e-7038-aeb8-bd05a7ca1f32","sourceHash":"1a851fb79a187f56","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f7f-759f-87ff-43af1718c18a","sourceHash":"2f688c367a222e52","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630c4d566be2","sourceHash":"b07ff0c5cd354250","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630f6bb970f9","sourceHash":"58752c18a07c878f","problems":[{"kind":"not_an_equivalent","note":"“แขกรับเชิญ” มักหมายถึงแขกรับเชิญในรายการ/งาน ไม่ใช่แขกที่เชิญมาบ้าน ใช้ “แขก” หรือ “แขกที่ได้รับเชิญ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f81-78f4-ae33-1bc6b4739611","sourceHash":"6e664dc357caf578","problems":[{"kind":"not_an_equivalent","note":"“ผู้เข้าพัก” ใช้ได้กับโรงแรม แต่ไม่ครอบคลุม guest ที่รับประทานอาหารในร้านอาหารตามนิยาม ใช้ “แขก” หรือ “แขกของโรงแรม/ร้านอาหาร”"}],"model":"claude-code"}
+{"key":"01a2590f-9f82-712d-ada1-ed5a4c699e91","sourceHash":"286fada4a7c1bbaa","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f83-7e72-8e98-706a9070f7fe","sourceHash":"1dba33775c704d47","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f84-70f1-b363-a96fc85c4839","sourceHash":"397415b1c2d4dd91","problems":[{"kind":"not_an_equivalent","note":"“ข้อความอ้างอิง” มักหมายถึง reference/citation ไม่ใช่ถ้อยคำที่ยกมาจากแหล่งหนึ่ง ใช้ “ข้อความที่ยกมาอ้าง” หรือ “คำพูดที่ยกมาอ้าง”"}],"model":"claude-code"}
+{"key":"01a2590f-9f85-74ea-9a54-8ada778dbfe7","sourceHash":"207c3d07c4893e0f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f87-7b8b-b5e0-6ef52c73118f","sourceHash":"d1104f6630b66f4e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bc4d6f55e0","sourceHash":"8e4a8b21c88d56a6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bf92c9a2f6","sourceHash":"589aa083cd34de45","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28c2f177a9de","sourceHash":"b5da57ccd0d62430","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f89-7fb1-9eac-bb97b94c1b96","sourceHash":"9273bd7e38338420","problems":[{"kind":"example","note":"ตัวอย่างที่สองละ climb จึงไม่เห็นว่าหยุดระหว่างทางขึ้น แก้เป็น “เราหยุดพักกลางทางขณะปีนขึ้นเขาเพื่อดื่มน้ำ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c31d05df31b","sourceHash":"4b68878fafcd39a1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c3420a5f100","sourceHash":"1fea75d9931601bc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c377a7510f8","sourceHash":"496459bedc00380f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8b-79bd-9324-81c0f0ac61fc","sourceHash":"ec86693a40cbf4a3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9acb9781e2","sourceHash":"27bf02c76c58fdee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9ddff0a8e8","sourceHash":"13d277811b7c26f2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8d-73e5-a097-69dfcddb93ab","sourceHash":"c83fcf33bea79267","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8e-7054-a15f-32660e5a2e0b","sourceHash":"1619ea15f6b87907","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee18c63338ce","sourceHash":"e6a11ce1fdbb6a94","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1bfd6a21a4","sourceHash":"fa8603adc47e2cd7","problems":[{"kind":"wrong_sense","note":"ในความหมายทางการทูต minister คือยศนักการทูตที่ต่ำกว่าเอกอัครราชทูต ไม่ใช่รัฐมนตรีของรัฐบาล; ใช้ “อัครราชทูต”"},{"kind":"example","note":"ทั้งสองตัวอย่างแปล minister เป็นรัฐมนตรีและเปลี่ยนความหมายทางการทูต แก้เป็น “อัครราชทูตปฏิบัติงานรองจากเอกอัครราชทูตที่สถานทูตในปารีส” และ “อัครราชทูตมีตำแหน่งต่ำกว่าเอกอัครราชทูตและพูดคุยกับเจ้าหน้าที่ท้องถิ่น”"}],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1ed6805987","sourceHash":"ecfc7a5dd2eaa493","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f90-7dad-8946-81aec286a0b9","sourceHash":"83992582c8f76fdb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b092b17cad","sourceHash":"bb4f794f71d4fece","problems":[{"kind":"not_an_equivalent","note":"“ปากทาง” ใช้กับทางเข้า แต่ไม่ครอบคลุมปากขวด; ใช้ “ปาก” (เช่น ปากถ้ำ/ปากขวด) เป็นคำเทียบร่วม"}],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b33ba5b0ed","sourceHash":"6310fc3dbb51c760","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b6ae177575","sourceHash":"9c408d3536e48d88","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f92-7cd0-b3b6-983e3bf44ab3","sourceHash":"94241659f3a43f17","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f93-7ad9-b189-ff274dadb9a1","sourceHash":"97c279595a62c452","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f94-79a6-8fb7-da8d8a92bbd7","sourceHash":"f76a26c079e647ec","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f61-7b48-a0d6-a1641a32069a","sourceHash":"7ac491291ef0214d","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f64-70da-9d19-a349dc9e61db","sourceHash":"3065455ced74abdb","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f65-7989-b312-79d09a0d8267","sourceHash":"cfe3df78409a02b1","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab952e8a34e3","sourceHash":"9864aff40e1837cc","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab988cab8249","sourceHash":"87e25a0af0573b25","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab9b7b50b51d","sourceHash":"c1512f6b897ebac6","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f67-79d9-93e6-23db5d5f41ba","sourceHash":"b15a07ea12278648","problems":[],"model":"claude-code"}
+{"key":"01a25916-efbe-766f-9fe6-7e2576c29c16","sourceHash":"3b55438598126dc2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f68-7783-ac68-b2b6fbc1407d","sourceHash":"ce9725673ce14558","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f68-7783-ac68-b2b94a7fa9a0","sourceHash":"c9e7b3a3f937a54a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f69-72ba-8e7c-f861bff57f23","sourceHash":"28b77ca2abc21a9c","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f69-72ba-8e7c-f864aba272f8","sourceHash":"06d5d1be3f164bcd","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6b-75ae-9f52-04b514fb1c07","sourceHash":"c6701e66938b7179","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6d-74d1-90c9-35e43d0d4817","sourceHash":"58e4b7376090d22a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"588c0a5b65c7acb9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"40b75d596e0f7cca","problems":[{"kind":"not_an_equivalent","note":"“ความสัมพันธ์ลับ” ไม่ระบุความสัมพันธ์เชิงชู้สาว จึงกว้างเกินไป; ใช้ “ความสัมพันธ์ฉันชู้สาว” หรือ “เป็นชู้กับ”"},{"kind":"example","note":"ทั้งสองประโยคละนัยว่าเป็นความสัมพันธ์เชิงชู้สาว ใช้ “พวกเขามีความสัมพันธ์ฉันชู้สาวกันตอนที่เขาไม่อยู่” และ “ความสัมพันธ์ฉันชู้สาวของเธอกับชายที่แต่งงานแล้วทำให้หลายคนเจ็บปวด”"}],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e83865d78961","sourceHash":"58b3e4a29a7af9fc","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f70-7b4e-8d1a-3046d23902b0","sourceHash":"8d42a016688b2b95","problems":[{"kind":"example","note":"สำนวนไทยธรรมชาติกว่าคือ “เธอยื่นฟ้องบริษัทเป็นคดีแพ่งเพื่อเรียกค่าเสียหาย”"}],"model":"claude-code"}
+{"key":"01a25912-4f71-7b07-97b6-4133a571fdf1","sourceHash":"f0d24b69949dfb41","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f74-7671-bc4b-978fcbc89d40","sourceHash":"35927cc0d170e148","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f76-779a-9d04-a0127d806223","sourceHash":"78fbe23d0174de31","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f77-7b4a-89ee-019d9cc81f34","sourceHash":"c1fbccbe71b9ab1a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f78-746e-9572-465fa8a9ada9","sourceHash":"e8a6f5b95695a124","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-9273cdbf7cc3","sourceHash":"312aba09f2e9d708","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-92768af8e7f4","sourceHash":"dbdda8638a8f08c3","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7a-7f2e-a438-7162656dbef4","sourceHash":"389c7c9221e9a560","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d542e6e60797","sourceHash":"f6004be6c1e3c3a0","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d545c58f355c","sourceHash":"e4bfe588eb194949","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-3745d08da651","sourceHash":"ed154b9aa796b99e","problems":[{"kind":"example","note":"“ชีวิตครอบครัว...กับญาติ ๆ” เปลี่ยน family เป็น relatives และฟังไม่เป็นธรรมชาติ แก้เป็น “เธอชอบใช้ชีวิตครอบครัวอย่างสงบสุข”"}],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-374817f1c0d0","sourceHash":"58bba93fa3c0d377","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7d-78e3-b84b-133214e15816","sourceHash":"6eb7cadb522451a3","problems":[{"kind":"unnatural","note":"“สิ่งของบรรทุก” ไม่เป็นคำเทียบที่เป็นธรรมชาติ ใช้ “ของบรรทุก” หรือ “สัมภาระ”"},{"kind":"example","note":"ตัวอย่างทั้งสองแปล load เป็นปริมาณทั่วไปและใช้สำนวนไม่เป็นธรรมชาติ แก้เป็น “รถบรรทุกบรรทุกไม้หนักเต็มคัน” และ “เธอยกของเที่ยวสุดท้ายใส่ท้ายรถตู้”"}],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a32f25718266","sourceHash":"4b7ae7b3b08f2967","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a332481b4ec9","sourceHash":"5bbf296e4cd703c6","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7f-7e82-8be2-28523a34779a","sourceHash":"7db121e2d64708e2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f80-7603-9b42-f4f1f58a4bde","sourceHash":"c53fe9a79afed936","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f81-7192-b871-23998733c222","sourceHash":"a13f91c03ce6cbb0","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f82-73b8-abfe-1e59d359961f","sourceHash":"0a0b1894df4344a5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"512fc7c35a03b627","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"881dacdd4c2aab10","problems":[{"kind":"not_an_equivalent","note":"“ตามข้อกำหนดอย่างเคร่งครัด” เป็นคำอธิบายยาว; สำหรับการทำตามถ้อยคำกฎเป๊ะ ๆ ใช้ “ตามตัวบท”"},{"kind":"example","note":"“ประเด็นตามกฎข้อหนึ่ง” และ “ตัดสินตามกฎ” ละนัย technical ที่เกี่ยวกับข้อกำหนด/ตัวบท แก้เป็น “ทีมชนะจากประเด็นทางเทคนิคหลังการทบทวน” และ “ผู้พิพากษาตัดสินตามตัวบทของกฎที่เขียนไว้”"}],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-677a24305b17","sourceHash":"96dc59e4187e7fa7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f88-7cbe-bd94-dfff4f4bb5f8","sourceHash":"4d21f84327d4d24a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c28c360114c","sourceHash":"ca44c9fa7b2de2e6","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2bb5368d20","sourceHash":"87a781eef9219579","problems":[{"kind":"unnatural","note":"“ดนตรีเรียบเรียง” ไม่เป็นธรรมชาติและสับสนกับดนตรีที่ถูกเรียบเรียง ใช้ “ฉบับเรียบเรียงเพลง” หรือ “เพลงฉบับเรียบเรียง”"}],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2eb43e8c97","sourceHash":"53c90959eb07e1b7","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8a-7e15-a5e2-7af576fba38a","sourceHash":"2884c922885dcb82","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8c-73ad-87b7-19a9b021b7d0","sourceHash":"df37b316cbbed534","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93ddd718b7db","sourceHash":"60b8a2d338ac0644","problems":[{"kind":"example","note":"ความหมายนี้เป็นอุปมา คำว่า “ที่คุมขัง” ฟังเป็นสถานที่จริง แก้เป็น “เมื่อไม่มีรถ เธอรู้สึกว่าหมู่บ้านเป็นเหมือนคุก” และ “หลังจากป่วย บ้านที่เงียบสงบก็กลายเป็นเหมือนคุกสำหรับเขา”"}],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93e0ca99df7c","sourceHash":"77aa8fb2081d5665","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8e-71bd-8467-7467a990decf","sourceHash":"117bc363ebe3433b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8f-768e-bbe7-2c83df2111d4","sourceHash":"fa66f8cfa8a0afba","problems":[{"kind":"not_an_equivalent","note":"“เปลี่ยนไปใช้” ครอบคลุมตัวอย่างแรก แต่ไม่ครอบคลุมการสลับตำแหน่งในตัวอย่างที่สอง; ใช้ “เปลี่ยน/สลับ” หรือ “เปลี่ยนหรือสลับ”"}],"model":"claude-code"}
+{"key":"01a25912-4f90-74c9-909a-2abeda0e2f0b","sourceHash":"b865c343c888560b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f91-7d97-938c-dbfcfae34e39","sourceHash":"a5f702f3b33cd083","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f93-78b7-a3f0-ed619029963e","sourceHash":"8e6ed9895bb543f2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee8-7a0d-b691-a0753a6557bb","sourceHash":"b545b9efb8e8f0c8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eec-73f4-8ae7-15eec0b06599","sourceHash":"e4ab0065d8dfdf88","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ebff0aba04","sourceHash":"c031f8ab47770584","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9eed-7ad7-a6d8-66ee4e3a74c9","sourceHash":"7e6c7e3154dac9bb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9efe-70f7-8b54-accdc27f4596","sourceHash":"cbb268b7c20809be","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f00-7555-a779-f117074f67b9","sourceHash":"da28eb885b20dbfe","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f05-745e-8e46-1805e09416f3","sourceHash":"9c91392e0cc53712","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753af8db396f","sourceHash":"a6489610b7fbb169","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-753d84ec4476","sourceHash":"c5b3048d04588a22","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0a-7243-9311-75438b9b401b","sourceHash":"806daea705c70cbd","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0b-74d8-87a5-9a68d53ca9c7","sourceHash":"f07ccddae22d453a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0c-74e8-971b-c9dc3e4fb2d2","sourceHash":"1c7c70f0aff4f42b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b481ba3426df","sourceHash":"877ae941c196982b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0d-789c-bde7-b484a379ddfa","sourceHash":"cfed05a489040811","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f0e-746b-afdf-9abd44701dc5","sourceHash":"d934625bc75234e0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f10-7f08-a541-22a2fb3cb3b8","sourceHash":"88d97c24d8bf2f7d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f11-7a5b-80a8-85061688d4ac","sourceHash":"157c26494dd9ef15","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a630f131d777","sourceHash":"331262321c00c313","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a6335daeb05b","sourceHash":"95c420da4c7ae7e8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f12-7a01-b5a2-a63634321fd3","sourceHash":"f149665d12ad451c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"76248334aa386277","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f17-7fb4-a291-ed85f0b32b54","sourceHash":"cc68f80c1cb52a63","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"20610c9a1696fe4c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1c-7925-addf-b4557d95aa46","sourceHash":"f23d66fa755144e3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1e-71ce-9ef6-e3d934fc5267","sourceHash":"e922e7f029b8919a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7cab53aea9","sourceHash":"632337c79ba71ff0","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f1f-78b3-8843-bf7f1d9d8786","sourceHash":"694e1c3d018df77b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f20-76cf-ac03-b46acc64dc4d","sourceHash":"e9196d2c09cab98a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"4418e44c21af432f","problems":[{"kind":"definition","note":"นิยามแคบและเปลี่ยนความหมายเป็นการทำให้ร่างกายสบาย/ไม่เจ็บ ควรเป็น “รู้สึกผ่อนคลายทางร่างกาย หรือสงบและไม่กังวลในสถานการณ์หนึ่ง”"},{"kind":"example","note":"ตัวอย่างทั้งสองไม่ตรงกับต้นฉบับที่พูดถึงรองเท้าสำหรับเดินในเมืองและการรู้สึกสบายใจที่จะขอความช่วยเหลือจากครู ควรแก้เป็น “รองเท้าคู่นี้ใส่เดินเที่ยวในเมืองได้สบาย” และ “ฉันรู้สึกสบายใจที่จะขอความช่วยเหลือจากครู”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"c41e1f69f75d23f2","problems":[{"kind":"example","note":"ตัวอย่างที่สอง “สบายใจ” แปล comfortable ในความหมายความรู้สึก ไม่ใช่เสียงข้างมากที่ชนะอย่างไม่ยาก ควรแก้เป็น “พรรคได้รับเสียงข้างมากอย่างขาดลอยในการเลือกตั้งท้องถิ่น”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"f76cf72c4588aa8f","problems":[{"kind":"example","note":"ตัวอย่างทั้งสองคลาดจากต้นฉบับ: ข้อแรกเปลี่ยนการเก็บออมเป็นการทำงานหนัก และข้อสองใช้ “สบายใจ” แทนฐานะการเงิน ควรแก้เป็น “หลังจากเก็บออมอย่างรอบคอบมาหลายปี พวกเขาก็มีชีวิตความเป็นอยู่ที่สุขสบาย” และ “พ่อแม่ของเธอมีฐานะดีพอที่จะจ่ายค่าเล่าเรียนมหาวิทยาลัยให้เธอ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f46d04beaa","sourceHash":"c9b0a2be78bf1ff7","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"b3fb23fea457f079","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"2fbfc9788e08ef87","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"05b560c84035eb57","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"e3f2684b6d40c86b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"adee9272d0c32870","problems":[{"kind":"example","note":"ตัวอย่างแรกแปล packed เพียงว่ามารวมตัวกัน จึงไม่สื่อว่าฝูงชนเบียดแน่นจนเต็มห้องโถง ควรแก้เป็น “แฟน ๆ เบียดกันจนเต็มหอประชุมเล็ก ๆ ก่อนเริ่มการแสดง”"}],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-97175e4db18b","sourceHash":"2fc8e073358921e2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f3d-7a89-8d03-971a5019b6b5","sourceHash":"fe169fbf42e20542","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"0fb5d4186afa0a65","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"2ab9c1ef7e3a7206","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"262f707529a9f2e8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4c-7769-978d-fbe96deb4bd1","sourceHash":"6ef87e1ffd468958","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4e-734a-9f95-9c5b801e83bd","sourceHash":"cbbf5306167a828d","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbdb10c78128","sourceHash":"a7acd56237246ce2","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f4f-7b63-bead-dbde9b516168","sourceHash":"2c7444f087a788c9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f50-718c-b4d4-adfe91d563c4","sourceHash":"87df2fb56e496962","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-434e94820614","sourceHash":"f945876a65456924","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f51-76b0-a0d0-43513f599996","sourceHash":"be50e7f0b1d915c1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29c8a44cca4d","sourceHash":"21c0686cc2309386","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f52-7979-85b6-29cb108dca0e","sourceHash":"e3695b25802df8da","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f53-7ead-a5f6-a61483a19a79","sourceHash":"ea279760e52fc125","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5b-7943-98e8-57582efaf96b","sourceHash":"af34f32f7d580216","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5c-7454-939b-ec076210e65c","sourceHash":"379fc976956fe7ca","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f5e-7e0f-9e7a-e59fcd458acf","sourceHash":"7bc1ba1260c6f630","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"e0a7ba8d5f469da4","problems":[{"kind":"definition","note":"นิยามปัจจุบันรวมอาการปวดไว้ด้วย ทั้งที่ความหมายนี้เน้นการบาดเจ็บทางร่างกาย ไม่ใช่แค่รู้สึกเจ็บ ควรแก้เป็น “มีอาการบาดเจ็บทางร่างกาย ไม่ใช่แค่รู้สึกเจ็บปวดเท่านั้น”"},{"kind":"example","note":"ตัวอย่างทั้งสองไม่ตรงกับต้นฉบับที่กล่าวถึงนักกีฬาบาดเจ็บและสุนัขบาดเจ็บ ควรแก้เป็น “นักกีฬาที่บาดเจ็บหลายคนเฝ้าดูการแข่งขันจากม้านั่งของทีม” และ “สุนัขที่บาดเจ็บถูกพาไปโรงพยาบาลสัตว์ในท้องถิ่น”"}],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"d60b23e31eafac94","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"cd2fcb1e7cbe591a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"0d51c1ac5976946b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"742cc02ff207c4f9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f76-70a4-bdc0-70aec5352665","sourceHash":"e6ca470547728e21","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f77-74ad-a252-3955f8acab97","sourceHash":"397a62b6241dc001","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f78-7af4-9e46-6bf840131d1e","sourceHash":"fca8f97b7a8cd298","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f80-77c2-bec7-630f6bb970f9","sourceHash":"daa40abef55df692","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f81-78f4-ae33-1bc6b4739611","sourceHash":"3fe6c2325007c8de","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f84-70f1-b363-a96fc85c4839","sourceHash":"0ca3d293152cee9c","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f85-74ea-9a54-8ada778dbfe7","sourceHash":"207c3d07c4893e0f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f87-7b8b-b5e0-6ef52c73118f","sourceHash":"d1104f6630b66f4e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bc4d6f55e0","sourceHash":"8e4a8b21c88d56a6","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28bf92c9a2f6","sourceHash":"589aa083cd34de45","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f88-78cd-ab6f-28c2f177a9de","sourceHash":"b5da57ccd0d62430","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f89-7fb1-9eac-bb97b94c1b96","sourceHash":"dd339bc20e23fd69","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c31d05df31b","sourceHash":"4b68878fafcd39a1","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c3420a5f100","sourceHash":"1fea75d9931601bc","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8a-71f8-bf70-9c377a7510f8","sourceHash":"496459bedc00380f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8b-79bd-9324-81c0f0ac61fc","sourceHash":"ec86693a40cbf4a3","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8c-79a1-b12b-9c9acb9781e2","sourceHash":"27bf02c76c58fdee","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8e-7054-a15f-32660e5a2e0b","sourceHash":"1619ea15f6b87907","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee18c63338ce","sourceHash":"e6a11ce1fdbb6a94","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f8f-7fec-890c-ee1bfd6a21a4","sourceHash":"d3e5e1f02340b007","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f90-7dad-8946-81aec286a0b9","sourceHash":"83992582c8f76fdb","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b092b17cad","sourceHash":"21aa392a8a212a41","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f91-77cf-b93e-e4b33ba5b0ed","sourceHash":"6310fc3dbb51c760","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"588c0a5b65c7acb9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"f133da094afaf614","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e83865d78961","sourceHash":"58b3e4a29a7af9fc","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f70-7b4e-8d1a-3046d23902b0","sourceHash":"d63b030c6b66281a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f71-7b07-97b6-4133a571fdf1","sourceHash":"f0d24b69949dfb41","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-3745d08da651","sourceHash":"bd374359d8bbe33b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7c-74b3-ab8b-374817f1c0d0","sourceHash":"58bba93fa3c0d377","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7d-78e3-b84b-133214e15816","sourceHash":"d56155aa52d78213","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a32f25718266","sourceHash":"4b7ae7b3b08f2967","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7e-75ee-9a9a-a332481b4ec9","sourceHash":"5bbf296e4cd703c6","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7f-7e82-8be2-28523a34779a","sourceHash":"7db121e2d64708e2","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"512fc7c35a03b627","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"1399d313c09bd5ae","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f88-7cbe-bd94-dfff4f4bb5f8","sourceHash":"4d21f84327d4d24a","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c28c360114c","sourceHash":"ca44c9fa7b2de2e6","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f89-7f1a-9894-0c2bb5368d20","sourceHash":"d16ac42ac3048248","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8c-73ad-87b7-19a9b021b7d0","sourceHash":"df37b316cbbed534","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93ddd718b7db","sourceHash":"38a4b81a03fab590","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8d-7082-9d9f-93e0ca99df7c","sourceHash":"77aa8fb2081d5665","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8e-71bd-8467-7467a990decf","sourceHash":"117bc363ebe3433b","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f8f-768e-bbe7-2c83df2111d4","sourceHash":"6d9f903e6c96af65","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"3346e0efc8c9a9a8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"7ec273efd3fd6066","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"5a058a7f5b5a4416","problems":[{"kind":"definition","note":"นิยามนี้เป็นความหมาย “มีส่วนต่างมากพอที่จะชนะ” ของ comfortable ไม่ใช่ความหมายว่ามีฐานะพออยู่สบาย ควรแก้เป็น “มีเงินเพียงพอที่จะใช้ชีวิตได้ดีโดยไม่ได้ร่ำรวยมาก”"},{"kind":"example","note":"ตัวอย่างที่สองเป็นคำแปลซ้ำจาก meaning ก่อนหน้าและไม่ตรงกับต้นฉบับเรื่องพ่อแม่มีเงินพอจ่ายค่าเรียนมหาวิทยาลัย ควรแก้เป็น “พ่อแม่ของเธอมีฐานะดีพอที่จะจ่ายค่าเล่าเรียนมหาวิทยาลัยให้เธอ”"}],"model":"claude-code"}
+{"key":"01a2590f-9f27-79d0-811d-031ae5a8d748","sourceHash":"b3fb23fea457f079","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff4140b8f854","sourceHash":"2fbfc9788e08ef87","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff44224ffe73","sourceHash":"05b560c84035eb57","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f28-7772-aa72-ff47e70f0975","sourceHash":"e3f2684b6d40c86b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f29-7333-ab74-ab48a774fcbd","sourceHash":"09f7b35fcbb906fa","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f70-7278-9879-65220f7ff498","sourceHash":"ef58c765e66ca969","problems":[],"model":"claude-code"}
+{"key":"01a25927-a263-7e56-ba5e-5c79df81cbc9","sourceHash":"d60b23e31eafac94","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-79505f3550be","sourceHash":"cd2fcb1e7cbe591a","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f71-70d3-b501-795309b4e875","sourceHash":"0d51c1ac5976946b","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f72-7115-bf3f-41dd8267ab2e","sourceHash":"742cc02ff207c4f9","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"3346e0efc8c9a9a8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"7ec273efd3fd6066","problems":[{"kind":"definition","note":"นิยามใช้ “พอเพียง” แทนความหมาย “ชนะ” และฟังไม่เป็นธรรมชาติ ควรแก้เป็น “มีคะแนนนำมากพอที่จะชนะหรือมีมากพอที่จะประสบความสำเร็จได้อย่างไม่ยาก”"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"2553d5499f852f06","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"3346e0efc8c9a9a8","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"ef3e8bf73e0f9538","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"2553d5499f852f06","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee0-7413-b1eb-c21577dd1199","sourceHash":"e9b6418e350f0714","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9ee1-7417-babe-6e8ce738d249","sourceHash":"24f9e99b67a55176","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"581d98c7a6cd8ecf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"20610c9a1696fe4c","problems":[{"kind":"definition","note":"definitionText begins with \"เพื่อ\" (in order to), which does not render \"To provide\"; use \"จัดหาเงินที่จำเป็นสำหรับบุคคล กิจกรรม หรือการซื้อ\""}],"model":"claude-code"}
+{"key":"01a2590f-9f21-7da2-8e03-6c28b4ac1bd8","sourceHash":"4b510653e0e5089f","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90eeae88b44b","sourceHash":"ef3e8bf73e0f9538","problems":[{"kind":"unnatural","note":"\"อย่างขาดลอย\" means by a huge, landslide margin and is an adverb; \"comfortable\" lead/majority is a clear but not enormous margin. Use e.g. \"นำอย่างสบาย ๆ\" or \"ชัดเจน, มากพอสบาย ๆ\"; examples likewise (\"นำอยู่พอสมควร\", \"เสียงข้างมากอย่างชัดเจน\")"}],"model":"claude-code"}
+{"key":"01a2590f-9f23-71d1-b0ba-90f193dcc52f","sourceHash":"2553d5499f852f06","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f43-7061-87d9-8cab70eb70ee","sourceHash":"0fb5d4186afa0a65","problems":[],"model":"claude-code"}
+{"key":"01a25955-5208-744b-9165-a0b1944bd954","sourceHash":"db0d4914ba91db2e","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f44-7ded-b153-a27be7ba05aa","sourceHash":"2ab9c1ef7e3a7206","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f47-756c-96d8-d5fea66110db","sourceHash":"8e6c4813f2bfc5b5","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f64-70da-9d19-a349dc9e61db","sourceHash":"3065455ced74abdb","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f65-7989-b312-79d09a0d8267","sourceHash":"a6b92f45bb53fbc9","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab952e8a34e3","sourceHash":"9864aff40e1837cc","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f66-7954-ba5b-ab988cab8249","sourceHash":"843d47cf69fb6003","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6e-7a70-a6eb-5f0272b17371","sourceHash":"d66778e52610ebd1","problems":[],"model":"claude-code"}
+{"key":"01a25955-520d-78c4-aacc-a8721d0c4339","sourceHash":"4bbf6c9b806ff811","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f6f-7651-9f84-e835b63ff886","sourceHash":"f133da094afaf614","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f79-7b98-a408-92768af8e7f4","sourceHash":"d7f2b57ac03d6dad","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7a-7f2e-a438-7162656dbef4","sourceHash":"389c7c9221e9a560","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f7b-72b5-9cf5-d542e6e60797","sourceHash":"f6004be6c1e3c3a0","problems":[],"model":"claude-code"}
+{"key":"01a25955-520f-76fa-ae77-4cf39074ee3b","sourceHash":"630b37008deec185","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"e53a4b5e67584467","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"8844aebec4a88795","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"623a5baf3e7d3ee3","problems":[{"kind":"unnatural","note":"\"ตามตัวบท\" is law-only and does not fit the offside example; prefer \"ในทางเทคนิค, ตามกฎอย่างเคร่งครัด\""}],"model":"claude-code"}
+{"key":"01a2590f-9f16-7cb7-b2d5-a195fc62a039","sourceHash":"581d98c7a6cd8ecf","problems":[],"model":"claude-code"}
+{"key":"01a2590f-9f18-7cc0-9549-8e0766b69c98","sourceHash":"c97c867ff2fa09df","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f84-70b3-8b5d-a9ea43a8fb3d","sourceHash":"e53a4b5e67584467","problems":[],"model":"claude-code"}
+{"key":"01a25955-5210-7e35-bde5-5a908bf7c884","sourceHash":"8844aebec4a88795","problems":[],"model":"claude-code"}
+{"key":"01a25912-4f86-7905-9e8c-67773f0deffd","sourceHash":"8e8e85cacafdc193","problems":[],"model":"claude-code"}
