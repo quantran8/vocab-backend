@@ -26,6 +26,16 @@ export const POLICY = {
       [EVIDENCE_CLASS.RECALL_ASSEMBLED]: 1.5,
       [EVIDENCE_CLASS.RECALL_PRODUCE]: 1,
     },
+    // Daily: a due word at or above minStabilityDays picks by these weights instead, mostly recall [TRIAL].
+    stableReview: {
+      minStabilityDays: 21,
+      classPickWeight: {
+        [EVIDENCE_CLASS.RECOGNIZE]: 0.5,
+        [EVIDENCE_CLASS.RECOGNIZE_CONTEXT]: 0.75,
+        [EVIDENCE_CLASS.RECALL_ASSEMBLED]: 1.5,
+        [EVIDENCE_CLASS.RECALL_PRODUCE]: 2,
+      },
+    },
     // Daily with speaking on: at most this many due words also get a recording [TRIAL].
     dailySpeakingCap: 5,
   },

@@ -20,7 +20,7 @@ type SnapshotRow = { snapshot: MeaningSnapshot };
 
 export interface SourceTopic { id: string; name: string; personal: boolean }
 // speakingOrder: position among the due words by their spoken form's speakingRankSql, for picking Daily recordings.
-export type DueTarget = { snapshot: MeaningSnapshot; sourceTopic: SourceTopic | null; speakingOrder: number };
+export type DueTarget = { snapshot: MeaningSnapshot; sourceTopic: SourceTopic | null; speakingOrder: number; stability: number };
 // knownMeanings: expansion only, the Word's learned Meanings as the learner sees them.
 export type NewTarget = { snapshot: MeaningSnapshot; viaTopicId: string | null; kind: NewItemKind; knownMeanings: string[] | null };
 
@@ -138,10 +138,10 @@ export class PlannerRepository {
     // Lowest FSRS retrievability first: the word most likely forgotten by now leads the session.
     const elapsedDays = sql`GREATEST(0, extract(epoch FROM ${now}::timestamptz - COALESCE(ump.last_reviewed_at, ump.learned_at)) / 86400)`;
     const { rows } = await this.db.execute<{
-      snapshot: MeaningSnapshot; topicId: string | null; topicName: string | null; personal: boolean | null; speakingOrder: string;
+      snapshot: MeaningSnapshot; topicId: string | null; topicName: string | null; personal: boolean | null; speakingOrder: string; stability: string;
     }>(sql`
       WITH due AS (
-        SELECT ump.meaning_id, ump.user_id, ump.learned_via_topic_id, a.publication_id,
+        SELECT ump.meaning_id, ump.user_id, ump.learned_via_topic_id, a.publication_id, ump.stability,
           power(1 + ${FACTOR}::float8 * ${elapsedDays} / ump.stability, ${DECAY}::float8) AS retrievability
         FROM user_meaning_progress ump
         JOIN active_meaning_publications a ON a.meaning_id = ump.meaning_id AND a.locale = ${locale} AND a.recalled_at IS NULL
@@ -151,7 +151,7 @@ export class PlannerRepository {
         LIMIT ${limit}
       )
       -- Labels and speaking order only for the picked rows; callers compare speakingOrder among them alone.
-      SELECT p.snapshot, st.id AS "topicId", st.name AS "topicName", st.personal,
+      SELECT p.snapshot, st.id AS "topicId", st.name AS "topicName", st.personal, d.stability,
         row_number() OVER (ORDER BY ${speakingRankSql}, sp.last_assessed_at NULLS FIRST, d.meaning_id) AS "speakingOrder"
       FROM due d
       JOIN meaning_publications p ON p.id = d.publication_id
@@ -175,6 +175,7 @@ export class PlannerRepository {
       snapshot: r.snapshot,
       sourceTopic: r.topicId ? { id: r.topicId, name: r.topicName!, personal: r.personal! } : null,
       speakingOrder: Number(r.speakingOrder),
+      stability: Number(r.stability),
     }));
   }
 
