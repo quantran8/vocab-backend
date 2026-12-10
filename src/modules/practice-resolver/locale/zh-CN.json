@@ -1,0 +1,14 @@
+{
+  "select.gloss.question": "这个单词是什么意思？",
+  "select.gloss.audio.question": "听音频，选择正确的词义。",
+  "select.reverseGloss.question": "选择与此词义对应的英语单词。",
+  "select.phoneticChoice.question": "选择你刚才听到的单词。",
+  "select.stressChoice.question": "重音在哪个音节？",
+  "typing.clue.question": "写出与此词义对应的英语单词：",
+  "typing.transcription.question": "听音频，输入你听到的单词。",
+  "flyReorder.clue.question": "排列字母，拼出英语单词：",
+  "match.title": "将对应的项配对。",
+  "recording.question": "大声朗读这个单词。",
+  "recording.meaningCue.question": "哪个英语单词是这个意思？看到单词前，先试着说出来。",
+  "topic.personal.name": "你的单词"
+}

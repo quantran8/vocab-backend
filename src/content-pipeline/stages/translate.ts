@@ -24,6 +24,7 @@ const LOCALE_NOTES: Record<string, string> = {
   'ja-JP': 'Natural Japanese; plain polite style (です/ます) in sentences.',
   'pt-BR': 'Brazilian Portuguese, not European.',
   'ko-KR': 'Standard Korean; polite 해요체 in sentences.',
+  'zh-CN': 'Simplified Chinese characters as used in mainland China, never Traditional; mainland vocabulary.',
   'zh-TW': 'Traditional Chinese characters as used in Taiwan, never Simplified; Taiwan vocabulary.',
   'th-TH': 'Standard Thai.',
   'ar-SA': 'Modern Standard Arabic.',
@@ -209,8 +210,8 @@ export function localizedCatalog(spec: CollectionSpec, locale: string): Omit<Cat
 }
 
 // The punctuation each script expects between equivalents; models often fall back to ASCII.
-const SEPARATOR: Record<string, string> = { 'ja-JP': '、', 'zh-TW': '，', 'ar-SA': '، ' };
-const FULL_WIDTH_BRACKETS = new Set(['ja-JP', 'zh-TW']);
+const SEPARATOR: Record<string, string> = { 'ja-JP': '、', 'zh-CN': '，', 'zh-TW': '，', 'ar-SA': '، ' };
+const FULL_WIDTH_BRACKETS = new Set(['ja-JP', 'zh-CN', 'zh-TW']);
 
 /** Separators and brackets in a meaningText as its script writes them. */
 export function normalizeMeaningText(locale: string, text: string): string {

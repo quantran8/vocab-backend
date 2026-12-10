@@ -16,6 +16,11 @@ describe('translation rules', () => {
     expect(foreignLetters('vi-VN', 'Đừng để em bé ngoài nắng.'.normalize('NFD'))).toEqual([]);
   });
 
+  it('rejects Traditional characters in Simplified Chinese only', () => {
+    expect(foreignLetters('zh-CN', '他們学习')).toEqual(['們']);
+    expect(foreignLetters('zh-TW', '他們學習')).toEqual([]);
+  });
+
   it('checks every field', () => {
     const t = { meaningText: 'ยาก', definitionText: 'ยาก', exampleTranslations: ['เขา sẽมา'] };
     expect(translationRuleProblems('th-TH', t, ['hard'])).toEqual([expect.stringContaining('wrong_script')]);

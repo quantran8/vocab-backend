@@ -139,11 +139,12 @@ Thứ tự:
 ## 7. Locale nội dung
 
 Backend lưu nội dung theo đúng `uiLocale` (`vi-VN`, `hi-IN`…), không theo mã ngôn ngữ. Danh sách là `APP_LOCALES`
-trong `src/common/constants/domain.ts`, khớp với 11 ngôn ngữ của app iOS. **Nội dung phải có đủ mọi locale**: meaning thiếu
+trong `src/common/constants/domain.ts`, gồm 11 ngôn ngữ của app iOS và `zh-CN`
+(tiếng Trung giản thể cho Trung Quốc; `zh-TW` là phồn thể cho Đài Loan). **Nội dung phải có đủ mọi locale**: meaning thiếu
 một locale thì không được nạp. Tiếng Anh (`en-US`) lấy thẳng từ nguồn. Mexico và Tây Ban Nha dùng chung `es-MX` (tiếng Tây Ban Nha
 trung tính).
 
-Chưa xong ở backend: `practice-resolver/locale-copy.ts` mới có text hệ thống cho `vi-VN` và `en-US`, nên
+Chưa xong ở backend: `practice-resolver/locale-copy.ts` mới có text hệ thống cho `vi-VN`, `en-US` và `zh-CN`, nên
 `PUT /v1/me/settings` từ chối các `uiLocale` khác. Cần thêm file text cho 9 locale còn lại thì user ở các thị trường đó mới dùng được.
 
 Cách chạy pipeline: `content/README.md`.

@@ -1,0 +1,49 @@
+{
+  "sourceHash": "3e6cdc1965f5e5ec",
+  "collection": {
+    "title": "商务英语",
+    "description": "工作、金融、市场和贸易词汇，难度从 B1 到 C1。"
+  },
+  "topics": {
+    "money-finance": {
+      "title": "资金与金融",
+      "description": "账目、投资、银行业务和税务。"
+    },
+    "markets-economy": {
+      "title": "市场与经济",
+      "description": "经济和市场如何起落。"
+    },
+    "sales-marketing": {
+      "title": "销售与营销",
+      "description": "客户、品牌、销售和广告。"
+    },
+    "companies-management": {
+      "title": "公司与管理",
+      "description": "公司的所有权、经营和组织方式。"
+    },
+    "work-careers": {
+      "title": "工作与职业",
+      "description": "职位、招聘、薪酬和职场生活。"
+    },
+    "law-contracts": {
+      "title": "法律与合同",
+      "description": "协议、规则、权利和纠纷。"
+    },
+    "government-policy": {
+      "title": "政府与政策",
+      "description": "政府、公共政策及其对商业的影响。"
+    },
+    "trade-operations": {
+      "title": "贸易与运营",
+      "description": "货物的生产、运输和交付。"
+    },
+    "meetings-communication": {
+      "title": "会议与沟通",
+      "description": "会议、谈判、报告和演示。"
+    },
+    "planning-analysis": {
+      "title": "规划与分析",
+      "description": "数据、风险、目标和决策。"
+    }
+  }
+}

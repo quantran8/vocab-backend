@@ -122,7 +122,7 @@ pnpm content tasks translate
 ```
 
 **Một lần dịch ra đủ mọi ngôn ngữ app hỗ trợ.** Danh sách nằm ở `APP_LOCALES` trong `src/common/constants/domain.ts`:
-vi-VN, en-US, hi-IN, es-MX, ja-JP, pt-BR, ko-KR, zh-TW, th-TH, ar-SA, id-ID. `en-US` lấy thẳng từ nguồn tiếng Anh,
+vi-VN, en-US, hi-IN, es-MX, ja-JP, pt-BR, ko-KR, zh-CN, zh-TW, th-TH, ar-SA, id-ID. `en-US` lấy thẳng từ nguồn tiếng Anh,
 không cần dịch.
 
 Lệnh tạo các file sau:
