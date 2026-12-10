@@ -10,7 +10,7 @@ import {
   PUZZLE_ATTEMPT_STATUS, type AppLanguage, type PuzzleAttemptKind, type PuzzleAttemptStatus, type PuzzleKind, type PuzzleOutcome, type PuzzleReplayGrant,
   type LexicalDraftKind, type MeaningOrigin, type SenseTier, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type SessionMode, type SessionStatus, type StoredSpeakingStatus, type Template, type Validity, type Variant, type CheckpointState,
   type AvatarKey, type ContentProvenance, ORGANIZED_BY, type OrganizedBy, type JobKind,type EntitlementSource, type EntitlementStatus, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
-  CONTENT_REPORT_STATUS, type ContentReportReason, type ContentReportSource, type ContentReportStatus,
+  CONTENT_REPORT_STATUS, type ContentReportReason, type ContentReportSource, type ContentReportStatus, type WaitlistPlatform,
 } from '../common/constants/domain';
 import { newId } from '../common/ids';
 import type { MeaningOverride } from '../modules/practice-resolver/meaning-override';
@@ -777,6 +777,21 @@ export const limitOffers = pgTable('limit_offers', {
   startedAt: ts('started_at').notNull(),
   expiresAt: ts('expires_at').notNull(),
 });
+
+/** Landing-page waitlist before launch; no account, the email is stored lowercased. */
+export const waitlistSignups = pgTable('waitlist_signups', {
+  id: id(),
+  email: varchar('email', { length: 254 }).notNull().unique('waitlist_signups_email_key'),
+  locale: varchar('locale', { length: 16 }),
+  platform: varchar('platform', { length: 16 }).$type<WaitlistPlatform>(),
+  utmSource: varchar('utm_source', { length: 100 }),
+  utmMedium: varchar('utm_medium', { length: 100 }),
+  utmCampaign: varchar('utm_campaign', { length: 100 }),
+  utmTerm: varchar('utm_term', { length: 100 }),
+  utmContent: varchar('utm_content', { length: 100 }),
+  referrer: varchar('referrer', { length: 255 }),
+  createdAt: createdAt(),
+}, (t) => [index('idx_waitlist_signups_created').on(t.createdAt)]);
 
 export const appUsersRelations = relations(appUsers, ({ one, many }) => ({
   settings: one(userSettings, { fields: [appUsers.id], references: [userSettings.userId] }),
