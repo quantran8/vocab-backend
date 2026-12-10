@@ -2676,3 +2676,343 @@
 {"key":"honor","sourceHash":"f47fc45ef695f5eb","problems":[],"model":"claude-code"}
 {"key":"mail","sourceHash":"33789fe03968693c","problems":[],"model":"claude-code"}
 {"key":"recover","sourceHash":"712b757d1ab1ff86","problems":[],"model":"claude-code"}
+{"key":"invest","sourceHash":"34297750fbc99183","problems":[],"model":"claude-code"}
+{"key":"proceed","sourceHash":"d22969ff1969a826","problems":[],"model":"claude-code"}
+{"key":"wash","sourceHash":"fe77a3ac7fdcda20","problems":[],"model":"claude-code"}
+{"key":"actor","sourceHash":"d9d0ef5f2ad0a746","problems":[],"model":"claude-code"}
+{"key":"glad","sourceHash":"c1ca9fc84a2163a8","problems":[],"model":"claude-code"}
+{"key":"tape","sourceHash":"d3858c422faa77c1","problems":[],"model":"claude-code"}
+{"key":"whereas","sourceHash":"f4d1aa1346e0e855","problems":[],"model":"claude-code"}
+{"key":"opposite","sourceHash":"77613f1a8d73305f","problems":[],"model":"claude-code"}
+{"key":"stone","sourceHash":"3ea84334412902f9","problems":[],"model":"claude-code"}
+{"key":"sum","sourceHash":"97a0a96ceb35badb","problems":[],"model":"claude-code"}
+{"key":"murder","sourceHash":"351a599c58101e02","problems":[],"model":"claude-code"}
+{"key":"monitor","sourceHash":"b04f1cf51e624db4","problems":[],"model":"claude-code"}
+{"key":"soldier","sourceHash":"16c097d8f25c9070","problems":[{"kind":"unnatural_misspelling","note":"Drop 'soljier' (phonetic writers drop the i, they do not write j before it); write 'soldger' (wrongLetter g, rightFix i)."}],"model":"claude-code"}
+{"key":"finance","sourceHash":"f0e303667b020be2","problems":[{"kind":"missing_misspelling","note":"Add 'finnance' (extra n, rightFix \"\")."}],"model":"claude-code"}
+{"key":"hate","sourceHash":"04dfd4edfc88743e","problems":[],"model":"claude-code"}
+{"key":"egg","sourceHash":"947a4e9c963a26ea","problems":[],"model":"claude-code"}
+{"key":"concert","sourceHash":"5f0c32dc0b1f83fc","problems":[],"model":"claude-code"}
+{"key":"shock","sourceHash":"f260c94dfa537e4e","problems":[],"model":"claude-code"}
+{"key":"comfortable","sourceHash":"2f72e1fedd9dcedd","problems":[],"model":"claude-code"}
+{"key":"usual","sourceHash":"a9da45717ddbf312","problems":[],"model":"claude-code"}
+{"key":"carefully","sourceHash":"824b0f4fab793d62","problems":[{"kind":"unnatural_misspelling","note":"Drop 'carefolly'; write 'carefally' (wrongLetter a, rightFix u)."},{"kind":"unnatural_misspelling","note":"Drop 'karefully'; write 'careffully' (extra f, rightFix \"\")."}],"model":"claude-code"}
+{"key":"pack","sourceHash":"192ad67cb5a41e86","problems":[],"model":"claude-code"}
+{"key":"recall","sourceHash":"19813519a9a6e235","problems":[],"model":"claude-code"}
+{"key":"wine","sourceHash":"0cc3e1864ad6bc26","problems":[],"model":"claude-code"}
+{"key":"camera","sourceHash":"8008886424fa455a","problems":[{"kind":"unnatural_misspelling","note":"Drop 'camura'; write 'camara' (second a wrong, rightFix e), the well-known misspelling."}],"model":"claude-code"}
+{"key":"swim","sourceHash":"930fbb0d75a8cc36","problems":[],"model":"claude-code"}
+{"key":"manufacture","sourceHash":"8707f708800f6b1e","problems":[],"model":"claude-code"}
+{"key":"theater","sourceHash":"f80f751874bc0786","problems":[],"model":"claude-code"}
+{"key":"cycle","sourceHash":"2b46c5fd3edc7c0f","problems":[],"model":"claude-code"}
+{"key":"coffee","sourceHash":"b482f1471360b842","problems":[],"model":"claude-code"}
+{"key":"totally","sourceHash":"d81c75b495a9e55b","problems":[{"kind":"unnatural_misspelling","note":"Drop 'totaley'; write 'tottally' (extra t, rightFix \"\")."}],"model":"claude-code"}
+{"key":"museum","sourceHash":"58c4a9d246552c05","problems":[{"kind":"missing_misspelling","note":"Add 'muzeum' (wrongLetter z, rightFix s)."}],"model":"claude-code"}
+{"key":"visitor","sourceHash":"ecdffcaa71e304c3","problems":[],"model":"claude-code"}
+{"key":"freedom","sourceHash":"4fac324b9a307171","problems":[{"kind":"missing_misspelling","note":"Add 'freedome' (extra final e, rightFix \"\")."}],"model":"claude-code"}
+{"key":"construction","sourceHash":"1b771fef9c662813","problems":[],"model":"claude-code"}
+{"key":"dear","sourceHash":"678287a20acefca6","problems":[],"model":"claude-code"}
+{"key":"objective","sourceHash":"b86d86ad783f2ca5","problems":[{"kind":"missing_misspelling","note":"Add 'objektive' (wrongLetter k, rightFix c)."}],"model":"claude-code"}
+{"key":"moreover","sourceHash":"25c81f18532d1c15","problems":[],"model":"claude-code"}
+{"key":"onto","sourceHash":"afbcdfd266eec391","problems":[],"model":"claude-code"}
+{"key":"historical","sourceHash":"d9e9da3472956c14","problems":[],"model":"claude-code"}
+{"key":"oppose","sourceHash":"ba5fa26fab4f1b2d","problems":[{"kind":"unnatural_misspelling","note":"Drop 'oppase'; write 'oppouse' (extra u, rightFix \"\")."}],"model":"claude-code"}
+{"key":"branch","sourceHash":"375174eb616e3abd","problems":[{"kind":"missing_misspelling","note":"Add 'bransh' (wrongLetter s, rightFix c) and 'branche' (extra e, rightFix \"\")."}],"model":"claude-code"}
+{"key":"vehicle","sourceHash":"dbe87d8aa8263826","problems":[],"model":"claude-code"}
+{"key":"scientist","sourceHash":"c307704eb3f888b6","problems":[{"kind":"unnatural_misspelling","note":"Drop 'scyentist'; write 'sciencist' (wrongLetter c, rightFix t)."}],"model":"claude-code"}
+{"key":"route","sourceHash":"9dd80a2e83bd9f07","problems":[],"model":"claude-code"}
+{"key":"bind","sourceHash":"3a8cb4250ddc2cbc","problems":[],"model":"claude-code"}
+{"key":"belong","sourceHash":"50afed7c88345ddd","problems":[{"kind":"unnatural_misspelling","note":"Drop 'belongg'; write 'belonge' (extra e, rightFix \"\")."},{"kind":"missing_misspelling","note":"Add 'bellong' (extra l, rightFix \"\")."}],"model":"claude-code"}
+{"key":"taste","sourceHash":"46876291b99d693e","problems":[],"model":"claude-code"}
+{"key":"tonight","sourceHash":"da86c1d92f7e0bc7","problems":[],"model":"claude-code"}
+{"key":"fashion","sourceHash":"b89f489b992f176e","problems":[],"model":"claude-code"}
+{"key":"danger","sourceHash":"e3cff7218164303b","problems":[{"kind":"missing_misspelling","note":"Add 'dainger' (extra i, rightFix \"\")."}],"model":"claude-code"}
+{"key":"bomb","sourceHash":"f629157aefe48600","problems":[],"model":"claude-code"}
+{"key":"army","sourceHash":"1470dab843172f2a","problems":[],"model":"claude-code"}
+{"key":"dangerous","sourceHash":"4dfb75415f2821e9","problems":[],"model":"claude-code"}
+{"key":"decrease","sourceHash":"3632eb8f6b9640da","problems":[],"model":"claude-code"}
+{"key":"hurt","sourceHash":"0c67ba77fe72f1ca","problems":[],"model":"claude-code"}
+{"key":"council","sourceHash":"ab3c8ea4f5ea5d4d","problems":[{"kind":"unnatural_misspelling","note":"Drop 'councol'; write 'councill' (extra l, rightFix \"\")."}],"model":"claude-code"}
+{"key":"editor","sourceHash":"0c2c6b5532fdd5f9","problems":[{"kind":"missing_misspelling","note":"Add 'edditor' (extra d, rightFix \"\")."}],"model":"claude-code"}
+{"key":"normally","sourceHash":"f2473980f01d93c9","problems":[{"kind":"unnatural_misspelling","note":"Drop 'normaley'; write 'normalley' (extra e, rightFix \"\")."}],"model":"claude-code"}
+{"key":"sight","sourceHash":"668f0c070b116fe5","problems":[],"model":"claude-code"}
+{"key":"generate","sourceHash":"7b470cdc7b318d6b","problems":[],"model":"claude-code"}
+{"key":"gift","sourceHash":"d03b2fe40ab148d8","problems":[],"model":"claude-code"}
+{"key":"delivery","sourceHash":"db90982bb9d31213","problems":[{"kind":"unnatural_misspelling","note":"Drop 'delivory'; write 'deliverey' (extra e before y, rightFix \"\")."},{"kind":"missing_misspelling","note":"Add 'delevery' (second e wrong, rightFix i)."}],"model":"claude-code"}
+{"key":"deny","sourceHash":"fa182828864be174","problems":[],"model":"claude-code"}
+{"key":"guest","sourceHash":"81ad9f44ed00f7ae","problems":[],"model":"claude-code"}
+{"key":"anybody","sourceHash":"b60a754f18dabae0","problems":[],"model":"claude-code"}
+{"key":"bedroom","sourceHash":"d6634363325e6680","problems":[{"kind":"missing_misspelling","note":"Add 'beddroom' (extra d, rightFix \"\") and 'bedroome' (extra final e, rightFix \"\")."}],"model":"claude-code"}
+{"key":"quote","sourceHash":"c4a3af9f6dee9e18","problems":[],"model":"claude-code"}
+{"key":"climb","sourceHash":"82aa33690ebe9f63","problems":[],"model":"claude-code"}
+{"key":"basically","sourceHash":"b836dceb6745feeb","problems":[],"model":"claude-code"}
+{"key":"violence","sourceHash":"d17473e9b5a52e05","problems":[],"model":"claude-code"}
+{"key":"minister","sourceHash":"d40f7193ff2865b9","problems":[],"model":"claude-code"}
+{"key":"mainly","sourceHash":"7ea9626bbf1b2f0e","problems":[{"kind":"missing_misspelling","note":"Add 'mainlly' (extra l, rightFix \"\") and 'mainely' (extra e, rightFix \"\")."}],"model":"claude-code"}
+{"key":"mouth","sourceHash":"3b62569ee28debdd","problems":[],"model":"claude-code"}
+{"key":"noise","sourceHash":"e97c6e864cf1fab1","problems":[],"model":"claude-code"}
+{"key":"manner","sourceHash":"1eacb5acbc256bfa","problems":[],"model":"claude-code"}
+{"key":"gun","sourceHash":"22aa600f09c40605","problems":[],"model":"claude-code"}
+{"key":"square","sourceHash":"422d6db387344c04","problems":[{"kind":"missing_misspelling","note":"Add 'sqware' (wrongLetter w, rightFix u) and 'squaire' (extra i, rightFix \"\")."}],"model":"claude-code"}
+{"key":"occasion","sourceHash":"1d0da60f16f57cd0","problems":[],"model":"claude-code"}
+{"key":"familiar","sourceHash":"7d975c21103c9edc","problems":[{"kind":"missing_misspelling","note":"Add 'fameliar' (wrongLetter e, rightFix i)."}],"model":"claude-code"}
+{"key":"ignore","sourceHash":"ae471488ea7ea99b","problems":[{"kind":"missing_misspelling","note":"Add 'ingnore' (extra first n, rightFix \"\")."}],"model":"claude-code"}
+{"key":"destroy","sourceHash":"c68afc3790ad5aca","problems":[],"model":"claude-code"}
+{"key":"affair","sourceHash":"12be571862d071cf","problems":[{"kind":"unnatural_misspelling","note":"Drop 'affaer'; write 'effair' (wrongLetter e, rightFix a) and 'affeir' (wrongLetter e, rightFix a)."}],"model":"claude-code"}
+{"key":"civil","sourceHash":"01621223596c8175","problems":[],"model":"claude-code"}
+{"key":"locate","sourceHash":"923574cc7cdc0bf7","problems":[],"model":"claude-code"}
+{"key":"citizen","sourceHash":"a49301f6ff7fc443","problems":[{"kind":"missing_misspelling","note":"Add 'citezen' (wrongLetter e, rightFix i), so two errors after the first syllable are separated by a correct letter."}],"model":"claude-code"}
+{"key":"temperature","sourceHash":"8f7817c3f49a0db5","problems":[{"kind":"missing_misspelling","note":"Add 'tempurature' (wrongLetter u, rightFix e)."}],"model":"claude-code"}
+{"key":"gold","sourceHash":"da94ffecb6b745cf","problems":[],"model":"claude-code"}
+{"key":"domestic","sourceHash":"dfa5b7f0aadba2a4","problems":[],"model":"claude-code"}
+{"key":"load","sourceHash":"2bacbba4221ae205","problems":[],"model":"claude-code"}
+{"key":"belief","sourceHash":"2d1fd9dceb0bbb1b","problems":[{"kind":"missing_misspelling","note":"Add 'bilief' (wrongLetter i, rightFix e) and 'beliefe' (extra final e, rightFix \"\")."}],"model":"claude-code"}
+{"key":"troop","sourceHash":"f4d0b24b18a548ad","problems":[],"model":"claude-code"}
+{"key":"technical","sourceHash":"79e88f72adb381a5","problems":[],"model":"claude-code"}
+{"key":"remind","sourceHash":"a4da5db759aafb24","problems":[{"kind":"missing_misspelling","note":"Add 'remaind' (extra a, rightFix \"\") and 'reminde' (extra e, rightFix \"\")."}],"model":"claude-code"}
+{"key":"arrangement","sourceHash":"282949a0bb0a0b0f","problems":[{"kind":"missing_misspelling","note":"Add 'arraingement' (extra i, rightFix \"\")."}],"model":"claude-code"}
+{"key":"skin","sourceHash":"9d4752ee38021ae3","problems":[],"model":"claude-code"}
+{"key":"prison","sourceHash":"cd43834c2ea85c33","problems":[],"model":"claude-code"}
+{"key":"switch","sourceHash":"27047fb45fe6bb24","problems":[{"kind":"missing_misspelling","note":"Add 'switche' (extra final e, rightFix \"\")."}],"model":"claude-code"}
+{"key":"acquire","sourceHash":"68dd5e09c7fd6388","problems":[{"kind":"missing_misspelling","note":"Add 'aqquire' (first q wrong, rightFix c)."}],"model":"claude-code"}
+{"key":"corporate","sourceHash":"c70c4cffb6aa3933","problems":[{"kind":"missing_misspelling","note":"Add 'corporete' (wrongLetter e, rightFix a)."}],"model":"claude-code"}
+{"key":"fairly","sourceHash":"3357b1e4505a1802","problems":[{"kind":"missing_misspelling","note":"Add 'fairely' (extra e, rightFix \"\")."}],"model":"claude-code"}
+{"key":"wood","sourceHash":"f163875facf9fab4","problems":[],"model":"claude-code"}
+{"key":"participate","sourceHash":"91e6e49ef791adfe","problems":[],"model":"claude-code"}
+{"key":"tough","sourceHash":"9fd6dee76d05e21a","problems":[],"model":"claude-code"}
+{"key":"tear","sourceHash":"fc6873128672bcd6","problems":[],"model":"claude-code"}
+{"key":"representative","sourceHash":"2dd2d2b05f28fc48","problems":[],"model":"claude-code"}
+{"key":"capacity","sourceHash":"ce070579e764f27b","problems":[],"model":"claude-code"}
+{"key":"border","sourceHash":"e15035f818d9052e","problems":[],"model":"claude-code"}
+{"key":"shake","sourceHash":"56d750e9fb228615","problems":[],"model":"claude-code"}
+{"key":"assessment","sourceHash":"9b24838af10b132b","problems":[{"kind":"missing_misspelling","note":"Add 'assissment' (wrongLetter first i, rightFix e), so there is an error after the first syllable separated from the ones near the end."}],"model":"claude-code"}
+{"key":"shoe","sourceHash":"65c2db9b4b26494d","problems":[],"model":"claude-code"}
+{"key":"ad","sourceHash":"bdf463ca69690dd1","problems":[],"model":"claude-code"}
+{"key":"fee","sourceHash":"398fa8ffccf8a35d","problems":[],"model":"claude-code"}
+{"key":"hall","sourceHash":"42c10dc45dc94c76","problems":[],"model":"claude-code"}
+{"key":"regulation","sourceHash":"59952a12bfef4d43","problems":[],"model":"claude-code"}
+{"key":"escape","sourceHash":"d32fbfa75e7fddff","problems":[{"kind":"missing_misspelling","note":"Add 'eskape' (wrongLetter k, rightFix c)."}],"model":"claude-code"}
+{"key":"studio","sourceHash":"bf1482f21fe88bb0","problems":[],"model":"claude-code"}
+{"key":"proper","sourceHash":"2a7bfba0d196f2bc","problems":[{"kind":"missing_misspelling","note":"Add 'propper' (extra p, rightFix \"\")."}],"model":"claude-code"}
+{"key":"relax","sourceHash":"b3b428579371e85e","problems":[],"model":"claude-code"}
+{"key":"tourist","sourceHash":"1f5d78455a822f11","problems":[{"kind":"unnatural_misspelling","note":"Drop 'tourust'; write 'tourrist' (extra r, rightFix \"\")."}],"model":"claude-code"}
+{"key":"component","sourceHash":"21938fddaf75a60b","problems":[],"model":"claude-code"}
+{"key":"afford","sourceHash":"4429a866fb4a05cf","problems":[{"kind":"missing_misspelling","note":"Add 'affored' (extra e before d, rightFix \"\")."}],"model":"claude-code"}
+{"key":"lawyer","sourceHash":"6df3a71f5865812d","problems":[],"model":"claude-code"}
+{"key":"suspect","sourceHash":"675740d687ad0592","problems":[{"kind":"missing_misspelling","note":"Add 'susspect' (extra s, rightFix \"\")."}],"model":"claude-code"}
+{"key":"cup","sourceHash":"68d5c35f19a9e97e","problems":[],"model":"claude-code"}
+{"key":"description","sourceHash":"2ad821f2067fa6fb","problems":[],"model":"claude-code"}
+{"key":"confidence","sourceHash":"92eaadad39ff4a67","problems":[],"model":"claude-code"}
+{"key":"industrial","sourceHash":"67f3147b2a5f9dd2","problems":[],"model":"claude-code"}
+{"key":"complain","sourceHash":"635c60f3a168d337","problems":[{"kind":"missing_misspelling","note":"Add 'complaign' (extra g, rightFix \"\")."}],"model":"claude-code"}
+{"key":"perspective","sourceHash":"2474a0b410880c9d","problems":[],"model":"claude-code"}
+{"key":"error","sourceHash":"46fed0c196ac32eb","problems":[],"model":"claude-code"}
+{"key":"arrest","sourceHash":"85e28da5b7b5c82f","problems":[],"model":"claude-code"}
+{"key":"assess","sourceHash":"34422805df2f68be","problems":[{"kind":"missing_misspelling","note":"Add 'assesse' (extra final e, rightFix \"\") and 'asscess' (extra c, rightFix \"\")."}],"model":"claude-code"}
+{"key":"register","sourceHash":"152785b13c69a7a3","problems":[],"model":"claude-code"}
+{"key":"signal","sourceHash":"ea269a6457073157","problems":[{"kind":"missing_misspelling","note":"Add 'signall' (extra l, rightFix \"\") and 'sygnal' (wrongLetter y, rightFix i)."}],"model":"claude-code"}
+{"key":"finger","sourceHash":"279d6b3ba6131f97","problems":[{"kind":"missing_misspelling","note":"Add 'fingger' (extra g, rightFix \"\") and 'fingar' (wrongLetter a, rightFix e)."}],"model":"claude-code"}
+{"key":"relevant","sourceHash":"1f456e386f2e7f88","problems":[],"model":"claude-code"}
+{"key":"explore","sourceHash":"34089beb1e55d4bf","problems":[{"kind":"unnatural_misspelling","note":"Drop 'explorre'; write 'exploare' (extra a, rightFix \"\")."}],"model":"claude-code"}
+{"key":"leadership","sourceHash":"5c4116caffb7b8e1","problems":[{"kind":"missing_misspelling","note":"Add 'leedership' (second e wrong, rightFix a)."}],"model":"claude-code"}
+{"key":"commitment","sourceHash":"899ab048deb03ba4","problems":[],"model":"claude-code"}
+{"key":"wake","sourceHash":"f3514b29347c6f8a","problems":[],"model":"claude-code"}
+{"key":"necessarily","sourceHash":"225f35c26f7fab74","problems":[],"model":"claude-code"}
+{"key":"bright","sourceHash":"f97dc9088c267d9f","problems":[],"model":"claude-code"}
+{"key":"frame","sourceHash":"f9fcb64ec6843322","problems":[],"model":"claude-code"}
+{"key":"slowly","sourceHash":"0d1a205ec30929da","problems":[{"kind":"missing_misspelling","note":"Add 'slowely' (extra e, rightFix \"\") and 'slowlly' (extra l, rightFix \"\")."}],"model":"claude-code"}
+{"key":"bond","sourceHash":"8236eee5169af212","problems":[],"model":"claude-code"}
+{"key":"hire","sourceHash":"e9e3ed6f8c5795d6","problems":[],"model":"claude-code"}
+{"key":"hole","sourceHash":"8ce84d83eb38ad53","problems":[],"model":"claude-code"}
+{"key":"tie","sourceHash":"881e27280c53ea43","problems":[],"model":"claude-code"}
+{"key":"internal","sourceHash":"4746bb5c5c154c70","problems":[],"model":"claude-code"}
+{"key":"chain","sourceHash":"0853b0dce14bcc1d","problems":[],"model":"claude-code"}
+{"key":"literature","sourceHash":"7b542c86ce6e1772","problems":[{"kind":"missing_misspelling","note":"Add the natural misspelling \"litarature\" (wrongLetter a, rightFix e) as a third one."}],"model":"claude-code"}
+{"key":"victim","sourceHash":"01532caa7208f576","problems":[],"model":"claude-code"}
+{"key":"threaten","sourceHash":"871b0eb0ff13c60d","problems":[],"model":"claude-code"}
+{"key":"division","sourceHash":"8f1e7bdbd95680d8","problems":[],"model":"claude-code"}
+{"key":"amaze","sourceHash":"81a1473b2fc6818f","problems":[{"kind":"decoys","note":"For \"amaize\" the decoys c and x are absurd and give the answer away; use decoys e and y."}],"model":"claude-code"}
+{"key":"device","sourceHash":"b587afd8653217ff","problems":[],"model":"claude-code"}
+{"key":"birth","sourceHash":"a56b5f64037001a6","problems":[],"model":"claude-code"}
+{"key":"forest","sourceHash":"b9b15546a52deab6","problems":[],"model":"claude-code"}
+{"key":"label","sourceHash":"cb69407e6898041d","problems":[],"model":"claude-code"}
+{"key":"root","sourceHash":"09380586acb883ab","problems":[],"model":"claude-code"}
+{"key":"factory","sourceHash":"f1c1e23e2e97641b","problems":[],"model":"claude-code"}
+{"key":"expense","sourceHash":"057e2879dbddc5e1","problems":[{"kind":"missing_misspelling","note":"Add \"expence\" (wrongLetter c, rightFix s) and \"exspense\" (extra s, rightFix \"\")."}],"model":"claude-code"}
+{"key":"channel","sourceHash":"e27a02f78ab0c1c0","problems":[{"kind":"unnatural_misspelling","note":"Drop \"chanmel\"; use \"channell\" (extra l, rightFix \"\") instead."}],"model":"claude-code"}
+{"key":"investigate","sourceHash":"e6d818164a5d7a2e","problems":[{"kind":"missing_misspelling","note":"Add \"invistigate\" (wrongLetter i, rightFix e) so that two wrong spots after the first syllable are separated; it can replace \"investegate\"."}],"model":"claude-code"}
+{"key":"recommendation","sourceHash":"92952986b198820e","problems":[],"model":"claude-code"}
+{"key":"rank","sourceHash":"8f4f070f0f7e2136","problems":[],"model":"claude-code"}
+{"key":"typical","sourceHash":"d26756067a72189c","problems":[],"model":"claude-code"}
+{"key":"west","sourceHash":"4731b050f6c5b8c1","problems":[],"model":"claude-code"}
+{"key":"friendly","sourceHash":"553c405417a8f17c","problems":[],"model":"claude-code"}
+{"key":"resident","sourceHash":"a2b25447001e4218","problems":[],"model":"claude-code"}
+{"key":"provision","sourceHash":"99cccd14ba71b89f","problems":[],"model":"claude-code"}
+{"key":"concentrate","sourceHash":"bd20a26a4ed92f9d","problems":[],"model":"claude-code"}
+{"key":"plenty","sourceHash":"5bafce045dc6d9cc","problems":[],"model":"claude-code"}
+{"key":"export","sourceHash":"9a9956e5b682cb5b","problems":[],"model":"claude-code"}
+{"key":"entirely","sourceHash":"f1b1577ef6366bc6","problems":[],"model":"claude-code"}
+{"key":"strongly","sourceHash":"202558c4c90a3951","problems":[{"kind":"unnatural_misspelling","note":"Drop \"stronggly\"; people do not double the g here."}],"model":"claude-code"}
+{"key":"bridge","sourceHash":"89207bfbc48be920","problems":[],"model":"claude-code"}
+{"key":"consist","sourceHash":"1156239cb37532ab","problems":[],"model":"claude-code"}
+{"key":"graduate","sourceHash":"e65b46ad8e46c67d","problems":[],"model":"claude-code"}
+{"key":"brand","sourceHash":"c8aa249efd0690b5","problems":[],"model":"claude-code"}
+{"key":"moral","sourceHash":"57bbecc202ad48e3","problems":[],"model":"claude-code"}
+{"key":"insist","sourceHash":"9a22cf4dee5fca48","problems":[],"model":"claude-code"}
+{"key":"personality","sourceHash":"8e6c10b2ed9a8df1","problems":[],"model":"claude-code"}
+{"key":"specifically","sourceHash":"d2b2780a8953c497","problems":[],"model":"claude-code"}
+{"key":"fat","sourceHash":"f45fa66c7f96c247","problems":[],"model":"claude-code"}
+{"key":"entry","sourceHash":"52b1df5ac696b28a","problems":[],"model":"claude-code"}
+{"key":"fellow","sourceHash":"08f413c26965921f","problems":[],"model":"claude-code"}
+{"key":"chemical","sourceHash":"b3391965dfb1ccbf","problems":[],"model":"claude-code"}
+{"key":"capture","sourceHash":"9791046b84ebf179","problems":[{"kind":"unnatural_misspelling","note":"Drop \"capsure\"; it looks like a random typo."}],"model":"claude-code"}
+{"key":"tip","sourceHash":"8e20319c2d6361ed","problems":[],"model":"claude-code"}
+{"key":"discount","sourceHash":"19f639a8905ad60a","problems":[{"kind":"unnatural_misspelling","note":"Drop \"discoumt\"; use \"disscount\" (extra s, rightFix \"\") instead."}],"model":"claude-code"}
+{"key":"peak","sourceHash":"c55df977d0da8554","problems":[],"model":"claude-code"}
+{"key":"chairman","sourceHash":"b57b99519bf89fee","problems":[],"model":"claude-code"}
+{"key":"proportion","sourceHash":"6363072e190bd008","problems":[],"model":"claude-code"}
+{"key":"ear","sourceHash":"e2b95fe5a2409d34","problems":[],"model":"claude-code"}
+{"key":"disappear","sourceHash":"3880802c21dc3b7d","problems":[],"model":"claude-code"}
+{"key":"shout","sourceHash":"39bc4988bb2173bb","problems":[],"model":"claude-code"}
+{"key":"yard","sourceHash":"f182c2aa0fd2a554","problems":[],"model":"claude-code"}
+{"key":"constant","sourceHash":"25897cde2d0c7f39","problems":[{"kind":"unnatural_misspelling","note":"Drop \"constint\"; use \"constand\" (wrongLetter d, rightFix t) instead."}],"model":"claude-code"}
+{"key":"significantly","sourceHash":"47621d725d56d6f2","problems":[],"model":"claude-code"}
+{"key":"hill","sourceHash":"3d652dd3b60ccb09","problems":[],"model":"claude-code"}
+{"key":"considerable","sourceHash":"a9d1e8d9075dae78","problems":[],"model":"claude-code"}
+{"key":"instruction","sourceHash":"3db50c5315699aab","problems":[{"kind":"missing_misspelling","note":"Add \"instraction\" (wrongLetter a, rightFix u): the c and t spots are adjacent, so this gives a separated one."}],"model":"claude-code"}
+{"key":"intelligence","sourceHash":"90b9f710458c8e69","problems":[],"model":"claude-code"}
+{"key":"ideal","sourceHash":"f37dc4aad4d02f8f","problems":[],"model":"claude-code"}
+{"key":"folk","sourceHash":"348fc09a17c7b846","problems":[],"model":"claude-code"}
+{"key":"surely","sourceHash":"cb8fac9f31a32e16","problems":[{"kind":"unnatural_misspelling","note":"Drop \"suraly\"; use \"shurely\" (extra h, rightFix \"\") instead."}],"model":"claude-code"}
+{"key":"guard","sourceHash":"041c08bfc44a3564","problems":[],"model":"claude-code"}
+{"key":"cat","sourceHash":"aa3783fcc03280f2","problems":[],"model":"claude-code"}
+{"key":"somewhat","sourceHash":"238828bbb0870a15","problems":[{"kind":"missing_misspelling","note":"Add \"somewhot\" (wrongLetter o, rightFix a)."}],"model":"claude-code"}
+{"key":"kiss","sourceHash":"32740b3019ba55d2","problems":[],"model":"claude-code"}
+{"key":"presentation","sourceHash":"e4ce328c23ecee82","problems":[],"model":"claude-code"}
+{"key":"joint","sourceHash":"c2fcfa486461ac00","problems":[],"model":"claude-code"}
+{"key":"compete","sourceHash":"9d1a9e1bbaf00e2e","problems":[],"model":"claude-code"}
+{"key":"weak","sourceHash":"7fc090d48ea6cd18","problems":[],"model":"claude-code"}
+{"key":"faith","sourceHash":"4faae50abc067ac2","problems":[],"model":"claude-code"}
+{"key":"reduction","sourceHash":"e01a2f1a63d7e38c","problems":[],"model":"claude-code"}
+{"key":"reserve","sourceHash":"2f5535827e659cda","problems":[],"model":"claude-code"}
+{"key":"complaint","sourceHash":"f97739cbe544768b","problems":[{"kind":"unnatural_misspelling","note":"Drop \"complaimt\"; use \"commplaint\" (extra m, rightFix \"\") instead."}],"model":"claude-code"}
+{"key":"bore","sourceHash":"4aadf08184ad3383","problems":[],"model":"claude-code"}
+{"key":"mission","sourceHash":"5dec2036f2e1a47f","problems":[{"kind":"unnatural_misspelling","note":"Drop \"missien\"; use \"missian\" (wrongLetter a, rightFix o) instead."}],"model":"claude-code"}
+{"key":"somehow","sourceHash":"20fedd148e2a6aeb","problems":[{"kind":"unnatural_misspelling","note":"Drop \"somehaw\"; use \"sumhow\" (wrongLetter u, rightFix o) instead."}],"model":"claude-code"}
+{"key":"tone","sourceHash":"3e1a2233f19e880f","problems":[],"model":"claude-code"}
+{"key":"neighborhood","sourceHash":"4df20c8acc153e0c","problems":[],"model":"claude-code"}
+{"key":"passenger","sourceHash":"3c868281ffed2947","problems":[],"model":"claude-code"}
+{"key":"justice","sourceHash":"a65924338d526308","problems":[{"kind":"unnatural_misspelling","note":"Drop \"gustice\"; people do not write g for j before u."}],"model":"claude-code"}
+{"key":"phase","sourceHash":"943112bb157a6852","problems":[],"model":"claude-code"}
+{"key":"thin","sourceHash":"36f7f94607f571f7","problems":[],"model":"claude-code"}
+{"key":"rush","sourceHash":"ab561304a5adf1cd","problems":[],"model":"claude-code"}
+{"key":"formal","sourceHash":"b0ac01825cfa338f","problems":[],"model":"claude-code"}
+{"key":"religion","sourceHash":"083a5612856ae3a2","problems":[],"model":"claude-code"}
+{"key":"employer","sourceHash":"22ccd62447ff7621","problems":[],"model":"claude-code"}
+{"key":"reject","sourceHash":"9384fb8213303ae8","problems":[{"kind":"missing_misspelling","note":"Add \"rejekt\" (wrongLetter k, rightFix c) as a third one."}],"model":"claude-code"}
+{"key":"latter","sourceHash":"7a5e6067d67c653e","problems":[],"model":"claude-code"}
+{"key":"plate","sourceHash":"532d6e77f3e3875a","problems":[],"model":"claude-code"}
+{"key":"ban","sourceHash":"b22bce3ed594fd8b","problems":[],"model":"claude-code"}
+{"key":"steal","sourceHash":"24ef27d666f97490","problems":[],"model":"claude-code"}
+{"key":"protest","sourceHash":"7578c3a88a6fa697","problems":[{"kind":"unnatural_misspelling","note":"Drop \"protast\"; use \"prostest\" (extra s, rightFix \"\") instead."}],"model":"claude-code"}
+{"key":"index","sourceHash":"57691d7673872697","problems":[],"model":"claude-code"}
+{"key":"sad","sourceHash":"e931f6e30c9cbf33","problems":[],"model":"claude-code"}
+{"key":"frequently","sourceHash":"c457b79149e2395e","problems":[],"model":"claude-code"}
+{"key":"circle","sourceHash":"0ec9e0a9a3e0054d","problems":[{"kind":"missing_misspelling","note":"Add \"cirkle\" (wrongLetter k, rightFix c) as a third one."}],"model":"claude-code"}
+{"key":"helpful","sourceHash":"3d44727604724cd0","problems":[],"model":"claude-code"}
+{"key":"command","sourceHash":"3c7167b1ff72e70c","problems":[{"kind":"unnatural_misspelling","note":"Drop \"commund\"; use \"commond\" (wrongLetter o, rightFix a) instead."}],"model":"claude-code"}
+{"key":"attractive","sourceHash":"9c4d38a0f77efab4","problems":[],"model":"claude-code"}
+{"key":"sick","sourceHash":"fbf9d34c729319a7","problems":[],"model":"claude-code"}
+{"key":"impression","sourceHash":"78b704fda081bb00","problems":[],"model":"claude-code"}
+{"key":"unable","sourceHash":"4cacf48a3ed0b106","problems":[{"kind":"missing_misspelling","note":"Add \"unnable\" (extra n, rightFix \"\") as a third one."}],"model":"claude-code"}
+{"key":"joke","sourceHash":"049a94274de4d826","problems":[],"model":"claude-code"}
+{"key":"sky","sourceHash":"c60a600212ae2837","problems":[],"model":"claude-code"}
+{"key":"column","sourceHash":"91736ffe25800813","problems":[],"model":"claude-code"}
+{"key":"electronic","sourceHash":"e275b4808b0f2e4d","problems":[],"model":"claude-code"}
+{"key":"impose","sourceHash":"4883c24df165701d","problems":[],"model":"claude-code"}
+{"key":"criminal","sourceHash":"393c496c50004a67","problems":[],"model":"claude-code"}
+{"key":"besides","sourceHash":"537a30e6133ef864","problems":[],"model":"claude-code"}
+{"key":"properly","sourceHash":"4a2640247785dc13","problems":[],"model":"claude-code"}
+{"key":"ancient","sourceHash":"4f253954c5553492","problems":[{"kind":"real_word","note":"\"antient\" is an old spelling of ancient; drop it and use \"ansient\" (wrongLetter s, rightFix c) instead."}],"model":"claude-code"}
+{"key":"coast","sourceHash":"dcdfb80dd8b2b4ea","problems":[],"model":"claude-code"}
+{"key":"ill","sourceHash":"10b1fe9e0abf6199","problems":[],"model":"claude-code"}
+{"key":"kick","sourceHash":"46cd336093085497","problems":[],"model":"claude-code"}
+{"key":"closely","sourceHash":"8d82f25f3968c7df","problems":[{"kind":"unnatural_misspelling","note":"Drop \"closaly\"; use \"closeley\" (extra e, rightFix \"\") instead."}],"model":"claude-code"}
+{"key":"soldier","sourceHash":"b9944b4b938b1177","problems":[],"model":"claude-code"}
+{"key":"finance","sourceHash":"6c8ec631076a7dd0","problems":[],"model":"claude-code"}
+{"key":"carefully","sourceHash":"49229b75503f63a0","problems":[],"model":"claude-code"}
+{"key":"camera","sourceHash":"4b924bd4a8b2cd02","problems":[],"model":"claude-code"}
+{"key":"totally","sourceHash":"d50c65566f20ee0e","problems":[],"model":"claude-code"}
+{"key":"museum","sourceHash":"df524c061d965773","problems":[],"model":"claude-code"}
+{"key":"freedom","sourceHash":"44499ac5e7ef50bc","problems":[],"model":"claude-code"}
+{"key":"objective","sourceHash":"96cf754f680942a9","problems":[],"model":"claude-code"}
+{"key":"oppose","sourceHash":"973ada9d7db4f35e","problems":[],"model":"claude-code"}
+{"key":"branch","sourceHash":"2c4b8d48023c9773","problems":[],"model":"claude-code"}
+{"key":"scientist","sourceHash":"4630d6efb5ffbbeb","problems":[],"model":"claude-code"}
+{"key":"belong","sourceHash":"f1133607748d1a7c","problems":[],"model":"claude-code"}
+{"key":"danger","sourceHash":"cd6b4d77c0aab2eb","problems":[{"kind":"decoys","note":"In 'denger' the decoy 'i' gives the real word 'dinger'. Use decoys 'u' and 'y' instead of 'i' and 'o'."}],"model":"claude-code"}
+{"key":"council","sourceHash":"fa175f8c80c5161a","problems":[],"model":"claude-code"}
+{"key":"editor","sourceHash":"007fc0f30cd2ec81","problems":[],"model":"claude-code"}
+{"key":"normally","sourceHash":"acc940c1b254eb15","problems":[],"model":"claude-code"}
+{"key":"delivery","sourceHash":"cc17c76a174d0213","problems":[],"model":"claude-code"}
+{"key":"bedroom","sourceHash":"9365b63fed6a4f88","problems":[],"model":"claude-code"}
+{"key":"mainly","sourceHash":"9e9cf41b29e1814f","problems":[],"model":"claude-code"}
+{"key":"square","sourceHash":"58be8f5d7fdd91fb","problems":[],"model":"claude-code"}
+{"key":"familiar","sourceHash":"dd6b0cd5e3d51d57","problems":[],"model":"claude-code"}
+{"key":"ignore","sourceHash":"5ee8441ec38f420f","problems":[],"model":"claude-code"}
+{"key":"affair","sourceHash":"597d71bb7c5f8ff8","problems":[],"model":"claude-code"}
+{"key":"citizen","sourceHash":"11f8e326f27c5494","problems":[],"model":"claude-code"}
+{"key":"temperature","sourceHash":"61f2677b53519cee","problems":[],"model":"claude-code"}
+{"key":"belief","sourceHash":"eaf4e635cbb082fb","problems":[],"model":"claude-code"}
+{"key":"remind","sourceHash":"6091de6193fa9d22","problems":[],"model":"claude-code"}
+{"key":"arrangement","sourceHash":"843c01d101b36694","problems":[],"model":"claude-code"}
+{"key":"switch","sourceHash":"7c71a4dd2ca3d948","problems":[],"model":"claude-code"}
+{"key":"acquire","sourceHash":"d06cd28d5bc2f3ab","problems":[],"model":"claude-code"}
+{"key":"corporate","sourceHash":"6db088c89a893df3","problems":[],"model":"claude-code"}
+{"key":"fairly","sourceHash":"9797252e595dc82d","problems":[],"model":"claude-code"}
+{"key":"assessment","sourceHash":"21522fc5d64f8658","problems":[],"model":"claude-code"}
+{"key":"escape","sourceHash":"3c14468c7aaf1ab7","problems":[],"model":"claude-code"}
+{"key":"proper","sourceHash":"acd2b8f611ffb9ea","problems":[],"model":"claude-code"}
+{"key":"tourist","sourceHash":"23f4f64e055cf5ff","problems":[],"model":"claude-code"}
+{"key":"afford","sourceHash":"be1027905a3bdcb9","problems":[],"model":"claude-code"}
+{"key":"suspect","sourceHash":"e24dea8e27a1c25e","problems":[],"model":"claude-code"}
+{"key":"complain","sourceHash":"9f0569ec6e922e22","problems":[],"model":"claude-code"}
+{"key":"assess","sourceHash":"c0e335002c4907f6","problems":[],"model":"claude-code"}
+{"key":"signal","sourceHash":"ea9c9db9e079d307","problems":[],"model":"claude-code"}
+{"key":"finger","sourceHash":"737d0fd64b9d53f1","problems":[],"model":"claude-code"}
+{"key":"explore","sourceHash":"9c31476ef0fc3d6c","problems":[],"model":"claude-code"}
+{"key":"leadership","sourceHash":"d62e4c4355cfd577","problems":[],"model":"claude-code"}
+{"key":"slowly","sourceHash":"2a64486e74c243eb","problems":[],"model":"claude-code"}
+{"key":"literature","sourceHash":"8aec0256ed92f8e7","problems":[],"model":"claude-code"}
+{"key":"amaze","sourceHash":"5da87093d847dd17","problems":[],"model":"claude-code"}
+{"key":"expense","sourceHash":"b7a90b15e0997c7e","problems":[],"model":"claude-code"}
+{"key":"channel","sourceHash":"266676676ee3d587","problems":[],"model":"claude-code"}
+{"key":"investigate","sourceHash":"360c75420ca888f4","problems":[],"model":"claude-code"}
+{"key":"strongly","sourceHash":"0e266649126d6585","problems":[{"kind":"missing_misspelling","note":"Add 'strongely' (wrongLetter 'e', rightFix \"\") and 'stronglly' (wrongLetter 'l', rightFix \"\")."}],"model":"claude-code"}
+{"key":"capture","sourceHash":"5a62d362fa27496e","problems":[{"kind":"missing_misspelling","note":"Add 'cappture' (wrongLetter 'p', rightFix \"\")."}],"model":"claude-code"}
+{"key":"discount","sourceHash":"0a65f4b999e0c3ae","problems":[],"model":"claude-code"}
+{"key":"constant","sourceHash":"f194dbddc5cbc6ee","problems":[],"model":"claude-code"}
+{"key":"instruction","sourceHash":"05ee678c4ee8bd72","problems":[],"model":"claude-code"}
+{"key":"surely","sourceHash":"edabd7da80165fd5","problems":[{"kind":"missing_misspelling","note":"Add 'sureley' (extra 'e' before 'y', wrongLetter 'e', rightFix \"\")."}],"model":"claude-code"}
+{"key":"somewhat","sourceHash":"dc1c98d3e1e3bd2f","problems":[{"kind":"stress","note":"US learner's dictionaries stress the first syllable for the adverb. Write /ˈsʌmˌwʌt/ with stressedSyllable 'some'."},{"kind":"missing_misspelling","note":"Add 'sumewhat' (wrongLetter 'u', rightFix 'o')."}],"model":"claude-code"}
+{"key":"complaint","sourceHash":"12bae9d7bd04a7f7","problems":[{"kind":"missing_misspelling","note":"Add 'compleint' (wrongLetter 'e', rightFix 'a')."}],"model":"claude-code"}
+{"key":"mission","sourceHash":"27f71e3cfdbfe375","problems":[{"kind":"missing_misspelling","note":"Add 'mishion' (wrongLetter 'h', rightFix 's')."}],"model":"claude-code"}
+{"key":"somehow","sourceHash":"7a9fc4be035e1d9a","problems":[{"kind":"missing_misspelling","note":"Add 'sommehow' (wrongLetter 'm', rightFix \"\") and 'somehou' (wrongLetter 'u', rightFix 'w')."}],"model":"claude-code"}
+{"key":"justice","sourceHash":"a41aa7e889cfe5df","problems":[],"model":"claude-code"}
+{"key":"reject","sourceHash":"1f67c61295ed521c","problems":[],"model":"claude-code"}
+{"key":"protest","sourceHash":"0ec240b77ee4bc69","problems":[{"kind":"missing_misspelling","note":"Add 'prottest' (wrongLetter 't', rightFix \"\")."}],"model":"claude-code"}
+{"key":"circle","sourceHash":"515c2b4444c4e5a5","problems":[],"model":"claude-code"}
+{"key":"command","sourceHash":"cfad9e6426ca9ab3","problems":[{"kind":"missing_misspelling","note":"Add 'commande' (wrongLetter 'e', rightFix \"\")."}],"model":"claude-code"}
+{"key":"unable","sourceHash":"5c42045bb27005b7","problems":[],"model":"claude-code"}
+{"key":"ancient","sourceHash":"c1703656380ba087","problems":[],"model":"claude-code"}
+{"key":"closely","sourceHash":"f763025ec9f906cf","problems":[],"model":"claude-code"}
+{"key":"danger","sourceHash":"a26651e277b6ac36","problems":[],"model":"claude-code"}
+{"key":"strongly","sourceHash":"42a4516857723ef1","problems":[],"model":"claude-code"}
+{"key":"capture","sourceHash":"8e7e6c0920b18f3a","problems":[],"model":"claude-code"}
+{"key":"surely","sourceHash":"9204e44164f195a5","problems":[],"model":"claude-code"}
+{"key":"somewhat","sourceHash":"1bb582d05ef9b1ad","problems":[{"kind":"stress","note":"US learner's dictionaries put the main stress on 'some' for the adverb. Write the pronunciation as /ˈsʌmˌwʌt/ (stressed syllable: some)."}],"model":"claude-code"}
+{"key":"complaint","sourceHash":"966c138a4b50b5a6","problems":[],"model":"claude-code"}
+{"key":"mission","sourceHash":"4c091f721b88969e","problems":[],"model":"claude-code"}
+{"key":"somehow","sourceHash":"a6cde14964b0761b","problems":[],"model":"claude-code"}
+{"key":"protest","sourceHash":"4a6b91d3dc3d92c6","problems":[],"model":"claude-code"}
+{"key":"command","sourceHash":"e83e64d7bb03cca1","problems":[],"model":"claude-code"}

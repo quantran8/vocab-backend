@@ -23,6 +23,7 @@ export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
   'overall|adverb': { 'OW1 V ER0 AO2 L': 'OW2 V ER0 AO1 L' },
   'email|noun': { 'IY0 M EY1 L': 'IY1 M EY0 L' },
   'email|verb': { 'IY0 M EY1 L': 'IY1 M EY0 L' },
+  'somewhat|adverb': { 'S AH1 M W AH1 T': 'S AH1 M W AH2 T' },
 };
 const CMUDICT_EXTRA_IPA: Record<string, string[]> = {
   'row|noun': ['/ɹaʊ/'],

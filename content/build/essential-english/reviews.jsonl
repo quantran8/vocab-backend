@@ -3247,3 +3247,122 @@
 {"key":"declare|verb","sourceHash":"a34929a62e3091b8","model":"claude-code","problems":[]}
 {"key":"anywhere|adverb","sourceHash":"4fb5d6cc381908bf","model":"claude-code","problems":[]}
 {"key":"license|verb","sourceHash":"d3ca9f32f885b411","model":"claude-code","problems":[]}
+{"key":"personality|noun","sourceHash":"f479fcf531752757","model":"claude-code","problems":[]}
+{"key":"specifically|adverb","sourceHash":"986c09b75b336f9a","model":"claude-code","problems":[]}
+{"key":"fat|adjective","sourceHash":"381e7611181561fa","model":"claude-code","problems":[]}
+{"key":"fat|noun","sourceHash":"4f0c49f202eaa93d","model":"claude-code","problems":[{"key":"fat|noun","gloss":"soft tissue under skin","kind":"duplicate","note":"Same core idea as 'oily substance in food' and the same translation (mỡ/chất béo, grasa, 脂肪, 지방); 'Cut the white fat off the meat' is itself body fat. Merge into one meaning, e.g. 'oily substance, in body or food'."}]}
+{"key":"entry|noun","sourceHash":"c08425f4736d5c09","model":"claude-code","problems":[]}
+{"key":"fellow|adjective","sourceHash":"a14c80cc82308be4","model":"claude-code","problems":[]}
+{"key":"fellow|noun","sourceHash":"8d0ec05f4885f670","model":"claude-code","problems":[]}
+{"key":"chemical|adjective","sourceHash":"f3f7d493008f6333","model":"claude-code","problems":[]}
+{"key":"chemical|noun","sourceHash":"52e7e38d1eab4709","model":"claude-code","problems":[]}
+{"key":"capture|noun","sourceHash":"9bb1a1c9588f5d2f","model":"claude-code","problems":[]}
+{"key":"capture|verb","sourceHash":"5a3ed8150a2a6898","model":"claude-code","problems":[]}
+{"key":"tip|noun","sourceHash":"e0b6517f40e53640","model":"claude-code","problems":[]}
+{"key":"tip|verb","sourceHash":"c352510201a5cf43","model":"claude-code","problems":[]}
+{"key":"discount|noun","sourceHash":"a6d86616f99d9220","model":"claude-code","problems":[]}
+{"key":"peak|noun","sourceHash":"33f31e88c5527ad9","model":"claude-code","problems":[]}
+{"key":"chairman|noun","sourceHash":"ea783b68d2ba2adb","model":"claude-code","problems":[{"key":"chairman|noun","gloss":"head of a meeting","kind":"wrong_definition","note":"Gloss is too narrow: the second example and the definition also cover the head of a company. Use a gloss such as 'head of group or meeting', so it is not translated only as the person chairing a meeting."}]}
+{"key":"proportion|noun","sourceHash":"cb03cef525f68b64","model":"claude-code","problems":[{"key":"proportion|noun","gloss":"relationship between two amounts","kind":"duplicate","note":"Same translation as 'part of a total' (tỷ lệ, proporción, 割合, 비율). Merge them into one 'share or ratio' meaning and keep 'balance between sizes' separate."}]}
+{"key":"ear|noun","sourceHash":"71ca3358e956fd60","model":"claude-code","problems":[]}
+{"key":"disappear|verb","sourceHash":"ccaf6713069c2277","model":"claude-code","problems":[{"key":"disappear|verb","gloss":"stop existing","kind":"duplicate","note":"Same core idea and same translation as 'go out of sight' (biến mất, desaparecer, 사라지다). Merge into one meaning."}]}
+{"key":"shout|noun","sourceHash":"4df89278f74257bb","model":"claude-code","problems":[]}
+{"key":"shout|verb","sourceHash":"8848024bdad3779c","model":"claude-code","problems":[]}
+{"key":"yard|noun","sourceHash":"e5e41c38cca8e6f1","model":"claude-code","problems":[]}
+{"key":"constant|adjective","sourceHash":"b5a99e624d1d48f7","model":"claude-code","problems":[]}
+{"key":"significantly|adverb","sourceHash":"bbc109bc0960573f","model":"claude-code","problems":[]}
+{"key":"hill|noun","sourceHash":"75f03fe977e72f1d","model":"claude-code","problems":[]}
+{"key":"considerable|adjective","sourceHash":"ca5e9f799cf983ff","model":"claude-code","problems":[]}
+{"key":"instruction|noun","sourceHash":"529423ce2af2c6ca","model":"claude-code","problems":[]}
+{"key":"intelligence|noun","sourceHash":"75d6c93ac302cd40","model":"claude-code","problems":[]}
+{"key":"ideal|adjective","sourceHash":"ed4e6011b64b36c5","model":"claude-code","problems":[{"key":"ideal|adjective","gloss":"perfect for something","kind":"wrong_level","note":"A1 is far too low for this word; learner dictionaries put it at B1. Raise to B1."}]}
+{"key":"folk|noun","sourceHash":"d853fb9b7bfeb908","model":"claude-code","problems":[]}
+{"key":"surely|adverb","sourceHash":"e2eca2a6e9f38597","model":"claude-code","problems":[]}
+{"key":"guard|noun","sourceHash":"0f6e09ad19357b5a","model":"claude-code","problems":[]}
+{"key":"guard|verb","sourceHash":"6b175f6023a00121","model":"claude-code","problems":[]}
+{"key":"cat|noun","sourceHash":"9f7cec562c75b73a","model":"claude-code","problems":[{"key":"cat|noun","gloss":"wild animal like a lion","kind":"duplicate","note":"Same core idea as the pet meaning (an animal of the cat family), and 'big cats' is translated with the word for cat. Merge into one meaning, or drop this one."}]}
+{"key":"somewhat|adverb","sourceHash":"4ed8bfc7ca390862","model":"claude-code","problems":[]}
+{"key":"kiss|noun","sourceHash":"84a3c9afe805e19a","model":"claude-code","problems":[]}
+{"key":"kiss|verb","sourceHash":"32e029a29d8ac326","model":"claude-code","problems":[]}
+{"key":"presentation|noun","sourceHash":"d37f91567d55b7ec","model":"claude-code","problems":[]}
+{"key":"joint|adjective","sourceHash":"499a293d8589ea85","model":"claude-code","problems":[]}
+{"key":"joint|noun","sourceHash":"ebaa7bdd21515306","model":"claude-code","problems":[]}
+{"key":"compete|verb","sourceHash":"782a96c19f286524","model":"claude-code","problems":[]}
+{"key":"weak|adjective","sourceHash":"6229a4c72d8224db","model":"claude-code","problems":[{"key":"weak|adjective","gloss":"lacking power or influence","kind":"duplicate","note":"Same core idea as 'not physically strong' and learners translate both with the same word (yếu, débil, 弱). Merge into one meaning 'not strong' (body, leader, government)."}]}
+{"key":"faith|noun","sourceHash":"3b84c4024967b61b","model":"claude-code","problems":[]}
+{"key":"reduction|noun","sourceHash":"bf7bb20eafebf982","model":"claude-code","problems":[]}
+{"key":"reserve|noun","sourceHash":"1f852cc5e92ae45c","model":"claude-code","problems":[]}
+{"key":"reserve|verb","sourceHash":"9fe7333593e87e89","model":"claude-code","problems":[]}
+{"key":"complaint|noun","sourceHash":"04abf02dbff0911b","model":"claude-code","problems":[]}
+{"key":"bore|verb","sourceHash":"1c1d4782da4e7be8","model":"claude-code","problems":[]}
+{"key":"mission|noun","sourceHash":"aaae81d758c6b9f0","model":"claude-code","problems":[]}
+{"key":"somehow|adverb","sourceHash":"45dc39be08437e05","model":"claude-code","problems":[]}
+{"key":"tone|noun","sourceHash":"45cfb3644fa9bf08","model":"claude-code","problems":[]}
+{"key":"neighborhood|noun","sourceHash":"077e6c944ec2b882","model":"claude-code","problems":[{"key":"neighborhood|noun","gloss":"people living nearby","kind":"duplicate","note":"Same word in translation as the area meaning (khu phố, barrio): 'the whole neighborhood' is the same idea. Merge into 'area around where people live'."}]}
+{"key":"passenger|noun","sourceHash":"96817dd1fec7aa07","model":"claude-code","problems":[]}
+{"key":"justice|noun","sourceHash":"0410f2e627946599","model":"claude-code","problems":[]}
+{"key":"phase|noun","sourceHash":"2e1dafa417fcf983","model":"claude-code","problems":[]}
+{"key":"thin|adjective","sourceHash":"ca1fc26e0bfe5ea4","model":"claude-code","problems":[]}
+{"key":"rush|noun","sourceHash":"105a773949d3376d","model":"claude-code","problems":[{"key":"rush|noun","gloss":"sudden strong flow or feeling","kind":"merged","note":"Joins a physical flow (a rush of cold air: luồng) with an emotion (a rush of excitement: cơn dâng trào), which need different words. Keep only the sudden feeling and replace the air example."}]}
+{"key":"rush|verb","sourceHash":"99c552c048079b19","model":"claude-code","problems":[]}
+{"key":"formal|adjective","sourceHash":"5d66c6bc6daa7449","model":"claude-code","problems":[]}
+{"key":"religion|noun","sourceHash":"e01ffd666d97423d","model":"claude-code","problems":[]}
+{"key":"employer|noun","sourceHash":"7c8564512f6e83c9","model":"claude-code","problems":[]}
+{"key":"reject|verb","sourceHash":"79f9a6c0e98e93f5","model":"claude-code","problems":[{"key":"reject|verb","gloss":"turn down an applicant","kind":"duplicate","note":"Same core idea and translation (từ chối, rechazar) as 'refuse to accept'. Merge into one meaning."}]}
+{"key":"latter|adjective","sourceHash":"10183205ea5d1034","model":"claude-code","problems":[]}
+{"key":"latter|adverb","sourceHash":"2dc4821a8565fc90","model":"claude-code","problems":[]}
+{"key":"latter|pronoun","sourceHash":"45855acbd881882f","model":"claude-code","problems":[]}
+{"key":"plate|noun","sourceHash":"df5ffcb3606a3826","model":"claude-code","problems":[{"key":"plate|noun","gloss":"dishful of food","kind":"duplicate","note":"Learners translate it with the same word as the dish (đĩa, plato). Merge into 'flat dish for food'."}]}
+{"key":"ban|noun","sourceHash":"82756ae9534a4fd2","model":"claude-code","problems":[]}
+{"key":"ban|verb","sourceHash":"6c8ea8585bcd8698","model":"claude-code","problems":[]}
+{"key":"steal|verb","sourceHash":"46efc29743a9aaea","model":"claude-code","problems":[]}
+{"key":"protest|noun","sourceHash":"368b022d82498383","model":"claude-code","problems":[]}
+{"key":"protest|verb","sourceHash":"0b84e29def9b1193","model":"claude-code","problems":[]}
+{"key":"index|noun","sourceHash":"9a44144144b1c65f","model":"claude-code","problems":[]}
+{"key":"sad|adjective","sourceHash":"5ae52fb725c7ed1b","model":"claude-code","problems":[{"key":"sad|adjective","gloss":"making you unhappy","kind":"duplicate","note":"Same translation (buồn, triste) as 'not happy'. Merge into one meaning."}]}
+{"key":"frequently|adverb","sourceHash":"0f10c83c133882a4","model":"claude-code","problems":[]}
+{"key":"circle|noun","sourceHash":"c08e40ab95dfab0f","model":"claude-code","problems":[]}
+{"key":"circle|verb","sourceHash":"c9be774df5b1f61f","model":"claude-code","problems":[]}
+{"key":"helpful|adjective","sourceHash":"71f55dad4359766c","model":"claude-code","problems":[]}
+{"key":"command|noun","sourceHash":"969d030db4fc4f2c","model":"claude-code","problems":[{"key":"command|noun","gloss":"instruction to a computer","kind":"example_mismatch","note":"'Type this command and press the key to open the file' is unnatural: 'the key' has no referent. Say 'press Enter' or e.g. 'Type this command to open the file.'"}]}
+{"key":"attractive|adjective","sourceHash":"6e911f44cf361a34","model":"claude-code","problems":[]}
+{"key":"sick|adjective","sourceHash":"e8449a452536a1de","model":"claude-code","problems":[]}
+{"key":"impression|noun","sourceHash":"b628430e1ac76f33","model":"claude-code","problems":[]}
+{"key":"unable|adjective","sourceHash":"05407c577200dafa","model":"claude-code","problems":[]}
+{"key":"joke|noun","sourceHash":"d40811d5822efb95","model":"claude-code","problems":[]}
+{"key":"joke|verb","sourceHash":"0daff1edd4f133e5","model":"claude-code","problems":[]}
+{"key":"sky|noun","sourceHash":"aef072654bba0d42","model":"claude-code","problems":[]}
+{"key":"column|noun","sourceHash":"81538b4a078d88f3","model":"claude-code","problems":[]}
+{"key":"electronic|adjective","sourceHash":"b40e598ce5a18c6b","model":"claude-code","problems":[]}
+{"key":"impose|verb","sourceHash":"1bd77f2f7e26c1eb","model":"claude-code","problems":[]}
+{"key":"criminal|adjective","sourceHash":"9585c5ff917a811e","model":"claude-code","problems":[]}
+{"key":"criminal|noun","sourceHash":"8f700d6d0cecd1c7","model":"claude-code","problems":[]}
+{"key":"besides|adverb","sourceHash":"7783c770cbe83762","model":"claude-code","problems":[]}
+{"key":"besides|preposition","sourceHash":"482bf5226adb6542","model":"claude-code","problems":[]}
+{"key":"properly|adverb","sourceHash":"ccc6d6e25f674411","model":"claude-code","problems":[]}
+{"key":"ancient|adjective","sourceHash":"83449dc33789882b","model":"claude-code","problems":[]}
+{"key":"coast|noun","sourceHash":"1ef7f8f1f105e0fe","model":"claude-code","problems":[]}
+{"key":"coast|verb","sourceHash":"32de6a0919caef71","model":"claude-code","problems":[]}
+{"key":"ill|adjective","sourceHash":"c5796d67b8831156","model":"claude-code","problems":[]}
+{"key":"kick|noun","sourceHash":"ff4b9d3affa0a9a2","model":"claude-code","problems":[]}
+{"key":"kick|verb","sourceHash":"87c2d30c715617d3","model":"claude-code","problems":[]}
+{"key":"closely|adverb","sourceHash":"ceafdb8029225051","model":"claude-code","problems":[]}
+{"key":"fat|adjective","sourceHash":"381e7611181561fa","model":"claude-code","problems":[]}
+{"key":"fat|noun","sourceHash":"9903621eca9db824","model":"claude-code","problems":[]}
+{"key":"chairman|noun","sourceHash":"a3e8a058e2f4f8d4","model":"claude-code","problems":[]}
+{"key":"proportion|noun","sourceHash":"42e44cf14c6e77cd","model":"claude-code","problems":[{"key":"proportion|noun","gloss":"share or ratio","kind":"example_mismatch","note":"'The proportion of women to men in the office is equal' is unnatural: a ratio is not 'equal'. Use e.g. 'The proportion of women to men in the office is about two to one.'"}]}
+{"key":"disappear|verb","sourceHash":"5551cee25ac63c37","model":"claude-code","problems":[]}
+{"key":"ideal|adjective","sourceHash":"d447c5a81d94dc56","model":"claude-code","problems":[]}
+{"key":"cat|noun","sourceHash":"cae7f4eaf0503649","model":"claude-code","problems":[{"key":"cat|noun","gloss":"furry animal that says meow","kind":"example_mismatch","note":"'Lions and tigers are big cats' means the cat family (felines), not the animal that says meow, and many languages use a different word. Replace it with an example about a pet or house cat."}]}
+{"key":"weak|adjective","sourceHash":"def203d3391887c0","model":"claude-code","problems":[]}
+{"key":"neighborhood|noun","sourceHash":"7b29a59168e712cd","model":"claude-code","problems":[]}
+{"key":"rush|noun","sourceHash":"0d6ea94f6a8cef58","model":"claude-code","problems":[]}
+{"key":"rush|verb","sourceHash":"99c552c048079b19","model":"claude-code","problems":[]}
+{"key":"reject|verb","sourceHash":"6d865a5bb6a8305d","model":"claude-code","problems":[]}
+{"key":"plate|noun","sourceHash":"512817dfb9f00390","model":"claude-code","problems":[]}
+{"key":"sad|adjective","sourceHash":"08fce3f4b4bd5e53","model":"claude-code","problems":[]}
+{"key":"command|noun","sourceHash":"69894fba3fc714bd","model":"claude-code","problems":[]}
+{"key":"proportion|noun","sourceHash":"8f0be7d281677a92","model":"claude-code","problems":[]}
+{"key":"cat|noun","sourceHash":"00b1763dcb26629b","model":"claude-code","problems":[]}
+{"key":"mission|noun","sourceHash":"40d9850c23aa39ec","model":"claude-code","problems":[{"key":"mission|noun","gloss":null,"kind":"missing_core","note":"Add the meaning 'main aim or duty in life' (vi \"sứ mệnh\"): the purpose that a person or organisation feels they must achieve, as in 'Her mission in life is to help poor children' or 'The charity's mission is to provide clean water.' It is common, listed in learner's dictionaries, and differs from a task someone is sent to do (vi \"nhiệm vụ\")."}]}
+{"key":"mission|noun","sourceHash":"fc08d3c05b1235a3","model":"claude-code","problems":[]}
