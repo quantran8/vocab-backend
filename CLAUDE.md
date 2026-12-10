@@ -39,5 +39,6 @@ NestJS (Fastify) + Drizzle ORM + Supabase (Postgres, Auth). Spec: `spec/`. Open 
 - Never read `user_active_topics` or `proficiency_level` directly for scope or ordering: a level collection's scope is the whole collection (`scopeTopicsSql`) and the level acts only there (`scopeLevelSql`).
 - A commit's `scopeEvents` is computed inside `writeCommit`, from the pre-write snapshot, and stored in `commit_response`. Never compute it after the write: a retry must replay the first answer.
 - A `known_check` task and the tasks in a learn step's `skippableTaskIds` may be missing from a commit only as `evaluateBatch` allows. A step in `knownLearnSteps` counts as known without a check (`declaredKnown`); `applySrs` drops it back to a normal schedule only on a slip in a shared task. A failed check is neither a memory signal nor evidence (`countedTasks`).
+- Locale and language columns reference the `locales` and `languages` tables. A new code is an `INSERT` in a migration; see `docs/DECISIONS.md` "Locale and language codes".
 - Keep pure logic (evaluators, reducer, SRS, skills, interleaver) free of Nest and Drizzle.
 - Run seeds through the Nest build: `tsx`/esbuild does not emit decorator metadata.

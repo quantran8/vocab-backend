@@ -8,7 +8,7 @@ import { buildPlacementQuestions, estimateLevel } from '../domain/placement';
 import { PlacementSubmit } from '../dto/placement.schemas';
 import { PlacementRepository } from '../repositories/placement.repository';
 
-const { questionsPerLevel } = POLICY.placement;
+const { questionsPerLevel, minCorrectRatio } = POLICY.placement;
 
 @Injectable()
 export class PlacementService {
@@ -30,7 +30,7 @@ export class PlacementService {
       this.repository.candidates(locale, questionsPerLevel),
       this.planner.distractorPool(locale, POLICY.session.distractorPoolSize),
     ]);
-    return { questions: buildPlacementQuestions(candidates, pool, locale, Math.random) };
+    return { minCorrectRatio, questions: buildPlacementQuestions(candidates, pool, locale, Math.random) };
   }
 
   // Sets the level only: no learnedAt, review history or speaking progress (spec §2.7).

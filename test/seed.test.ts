@@ -87,9 +87,8 @@ describe('demo seed', () => {
 
   it('seeds a sense tier and ignores popularity from old seed files', async () => {
     const seeded = await h.seed('tiers', [seedWord(900, { senseTier: 'peripheral', popularity: 40 }), seedWord(901)]);
-    const rows = await h.db.select({ id: meanings.id, senseTier: meanings.senseTier, popularity: meanings.popularity }).from(meanings).where(inArray(meanings.id, seeded.meaningIds));
+    const rows = await h.db.select({ id: meanings.id, senseTier: meanings.senseTier }).from(meanings).where(inArray(meanings.id, seeded.meaningIds));
     const tierOf = new Map(rows.map((r) => [r.id, r.senseTier]));
     expect(seeded.meaningIds.map((id) => tierOf.get(id))).toEqual(['peripheral', null]);
-    expect(rows.every((r) => r.popularity === null)).toBe(true);
   });
 });

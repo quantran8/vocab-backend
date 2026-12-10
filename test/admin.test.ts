@@ -222,6 +222,7 @@ describe('admin API', () => {
       await api('post', `/admin/words/${randomUUID()}/types`).send({ partOfSpeech: 'noun' }).expect(404);
 
       await api('post', `/admin/meanings/${meaningId}/pronunciations`).send({ accentLocale: 'en-US' }).expect(409);
+      await api('post', `/admin/meanings/${meaningId}/pronunciations`).send({ accentLocale: 'en-AU', ipa: '/x/' }).expect(400);
       await api('post', `/admin/meanings/${meaningId}/pronunciations`).send({ accentLocale: 'en-GB', ipa: '/x/' }).expect(201);
       await api('post', `/admin/word-types/${typeId}/pronunciations`).send({ accentLocale: 'en-GB' }).expect(404);
       await api('patch', `/admin/pronunciations/${pronunciationId}`).send({ ipa: '/new/' }).expect(200);

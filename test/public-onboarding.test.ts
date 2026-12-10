@@ -4,10 +4,10 @@ import { CEFR_LEVELS, ORGANIZED_BY } from '../src/common/constants/domain';
 import { POLICY } from '../src/config/policy';
 import { createHarness, Harness, seedWord } from './support/app';
 
-type Question = { id: string; prompt: { text: string }; options: { id: string; text: string }[] };
+type Question = { id: string; correctOptionId: string; prompt: { text: string }; options: { id: string; text: string }[] };
 
 const PER_LEVEL = POLICY.placement.questionsPerLevel;
-const WORDS_PER_LEVEL = PER_LEVEL + 1;
+const WORDS_PER_LEVEL = PER_LEVEL;
 
 describe('onboarding before sign-up', () => {
   let h: Harness;
@@ -39,7 +39,7 @@ describe('onboarding before sign-up', () => {
     it('serves the test without a token and creates no user', async () => {
       const questions = await getTest();
       expect(questions).toHaveLength(PER_LEVEL * CEFR_LEVELS.length);
-      expect(JSON.stringify(questions)).not.toContain('evaluation');
+      expect(questions.every((q) => q.correctOptionId === correctOption(q))).toBe(true);
       expect(await h.count(appUsers)).toBe(0);
     });
 

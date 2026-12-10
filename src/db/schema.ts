@@ -10,7 +10,7 @@ import {
   PUZZLE_ATTEMPT_STATUS, type AppLanguage, type PuzzleAttemptKind, type PuzzleAttemptStatus, type PuzzleKind, type PuzzleOutcome, type PuzzleReplayGrant,
   type LexicalDraftKind, type MeaningOrigin, type SenseTier, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type SessionMode, type SessionStatus, type StoredSpeakingStatus, type Template, type Validity, type Variant, type CheckpointState,
   type AvatarKey, type ContentProvenance, ORGANIZED_BY, type OrganizedBy, type JobKind,type EntitlementSource, type EntitlementStatus, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
-  CONTENT_REPORT_STATUS, type ContentReportReason, type ContentReportSource, type ContentReportStatus,
+  CONTENT_REPORT_STATUS, type ContentReportReason, type ContentReportSource, type ContentReportStatus, type WaitlistPlatform,
 } from '../common/constants/domain';
 import { newId } from '../common/ids';
 import type { MeaningOverride } from '../modules/practice-resolver/meaning-override';
@@ -21,6 +21,10 @@ import type { PuzzlePlan } from '../modules/puzzle/domain/puzzle-plan';
 const id = () => uuid('id').primaryKey().$defaultFn(newId);
 const ts = (name: string) => timestamp(name, { withTimezone: true, precision: 6 });
 const createdAt = () => ts('created_at').notNull().defaultNow();
+
+// Known codes; every locale and language column references these.
+export const locales = pgTable('locales', { code: varchar('code', { length: 32 }).primaryKey() });
+export const languages = pgTable('languages', { code: varchar('code', { length: 16 }).primaryKey() });
 
 // A. Identity, preferences and curated scope
 export const appUsers = pgTable('app_user', {
@@ -65,7 +69,7 @@ export const userSettings = pgTable('user_settings', {
   expandKnownWords: boolean('expand_known_words').notNull().default(true),
 });
 
-// Written by a trigger on user_settings (drizzle/0034_weekly_goal_changes.sql).
+// Written by a trigger on user_settings (drizzle/0037_weekly_goal_changes.sql).
 export const weeklyGoalChanges = pgTable('weekly_goal_changes', {
   userId: uuid('user_id').notNull(),
   changedAt: ts('changed_at').notNull(),
@@ -163,7 +167,7 @@ export const wordMisspellings = pgTable('word_misspellings', {
   /** '' deletes the wrong letter. */
   correctFix: varchar('correct_fix', { length: 1 }).notNull(),
   decoys: jsonb('decoys').notNull().$type<string[]>(),
-}, (t) => [unique('word_misspellings_word_id_shown_key').on(t.wordId, t.shown)]);
+}, (t) => [unique('word_misspellings_word_id_shown_key').on(t.wordId, t.shown), unique('word_misspellings_id_word_id_key').on(t.id, t.wordId)]);
 
 export const wordTypes = pgTable('word_types', {
   id: id(),
@@ -198,7 +202,6 @@ export const meanings = pgTable('meanings', {
   reviewedAt: ts('reviewed_at'),
   lexicalDraftId: uuid('lexical_draft_id'),
   draftSenseIndex: smallint('draft_sense_index'),
-  popularity: smallint('popularity'),
   /** NULL counts as `common`; see docs/word-and-meaning.md. */
   senseTier: varchar('sense_tier', { length: 16 }).$type<SenseTier>(),
   createdAt: createdAt(),
@@ -777,6 +780,20 @@ export const limitOffers = pgTable('limit_offers', {
   startedAt: ts('started_at').notNull(),
   expiresAt: ts('expires_at').notNull(),
 });
+
+/** Landing-page waitlist before launch; no account, the email is stored lowercased. */
+export const waitlistSignups = pgTable('waitlist_signups', {
+  id: id(),
+  email: varchar('email', { length: 254 }).notNull().unique('waitlist_signups_email_key'),
+  locale: varchar('locale', { length: 16 }),
+  utmSource: varchar('utm_source', { length: 100 }),
+  utmMedium: varchar('utm_medium', { length: 100 }),
+  utmCampaign: varchar('utm_campaign', { length: 100 }),
+  utmTerm: varchar('utm_term', { length: 100 }),
+  utmContent: varchar('utm_content', { length: 100 }),
+  referrer: varchar('referrer', { length: 255 }),
+  createdAt: createdAt(),
+}, (t) => [index('idx_waitlist_signups_created').on(t.createdAt)]);
 
 export const appUsersRelations = relations(appUsers, ({ one, many }) => ({
   settings: one(userSettings, { fields: [appUsers.id], references: [userSettings.userId] }),
