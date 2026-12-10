@@ -131,6 +131,7 @@ Dành cho user chưa biết mình ở level nào. Chỉ có câu `select`, khôn
 
 ```jsonc
 {
+  "minCorrectRatio": 0.75, // ngưỡng đạt một level
   "questions": [
     {
       "id": "<questionId>",
@@ -138,6 +139,8 @@ Dành cho user chưa biết mình ở level nào. Chỉ có câu `select`, khôn
       "variant": "gloss",
       "prompt": { "type": "text", "text": "clarify" },
       "question": "Từ này có nghĩa là gì?",
+      "level": "B2",
+      "correctOptionId": "<uuid>",
       "options": [
         { "id": "<uuid>", "text": "làm rõ" },
         { "id": "<uuid>", "text": "..." },
@@ -147,11 +150,12 @@ Dành cho user chưa biết mình ở level nào. Chỉ có câu `select`, khôn
 }
 ```
 
-- Tối đa 3 câu mỗi level, A1 đến C2 (tối đa 18 câu), dễ trước khó sau. Giữ nguyên thứ tự câu và thứ tự `options`.
-- **Khác task thường:** option `id` là **UUID string**, không phải số, và không có `evaluation`. Client không chấm và không hiện đúng/sai, mỗi câu chỉ chọn một lần.
+- Tối đa 4 câu mỗi level, A1 đến C2 (tối đa 24 câu), dễ trước khó sau. Giữ nguyên thứ tự câu và thứ tự `options`.
+- **Khác task thường:** option `id` là **UUID string**, không phải số, và không có `evaluation`. Mỗi câu chỉ chọn một lần, không hiện đúng/sai.
+- **Client tự chấm và dừng sớm:** một level trượt ngay khi số câu sai khiến `(số câu của level − số câu sai) / số câu của level < minCorrectRatio` (4 câu: sai câu thứ hai). Trượt thì dừng bài, không hỏi các level cao hơn. Kết quả là level cao nhất đã đạt, chưa đạt level nào thì `A1`; `correctCount`/`totalCount` tính trên số câu đã làm. Lưu level bằng `PUT /v1/me/levels`.
 - `questions` rỗng nghĩa là chưa đủ nội dung: chuyển sang cho user tự chọn level bằng `PUT /v1/me/levels`.
 
-`POST /v1/me/placement-test` gửi một lần khi làm xong, kèm mọi câu đã nhận:
+`POST /v1/me/placement-test` (server chấm) giữ cho bản app cũ, gửi một lần khi làm xong:
 
 ```jsonc
 {
@@ -165,7 +169,7 @@ Dành cho user chưa biết mình ở level nào. Chỉ có câu `select`, khôn
 Response `200 {proficiencyLevel, correctCount, totalCount}`. Level được lưu luôn, không cần gọi thêm `PUT /v1/me/levels`.
 
 - Nên có nút "Không biết": đoán bừa làm level bị cao hơn thực tế.
-- Một level đạt khi đúng từ 60% số câu. Kết quả là level cao nhất mà nó và mọi level dưới nó đều đạt; không đạt level nào thì là `A1`.
+- Một level đạt khi đúng từ 75% số câu. Kết quả là level cao nhất mà nó và mọi level dưới nó đều đạt; không đạt level nào thì là `A1`.
 - User vẫn đổi được kết quả bằng `PUT /v1/me/levels`, và làm lại test được. Bài test không tạo tiến độ học hay tiến độ phát âm.
 - `400 VALIDATION_FAILED`: trùng `questionId`, hoặc không có câu nào hợp lệ.
 

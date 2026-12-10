@@ -3,10 +3,10 @@ import { appUsers, meaningLocalizations, meanings, userSpeakingProgress, userMea
 import { CEFR_LEVELS, MEANING_ORIGIN } from '../src/common/constants/domain';
 import { createHarness, Harness, seedWord } from './support/app';
 
-type Question = { id: string; template: string; variant: string; prompt: { text: string }; options: { id: string; text: string }[] };
+type Question = { id: string; template: string; variant: string; level: string; correctOptionId: string; prompt: { text: string }; options: { id: string; text: string }[] };
 
 const USER = 'placement-user';
-const PER_LEVEL = 3;
+const PER_LEVEL = 4;
 const WORDS_PER_LEVEL = PER_LEVEL + 1;
 
 describe('placement test', () => {
@@ -38,14 +38,16 @@ describe('placement test', () => {
     await h.seed('placement', seeded);
   });
 
-  it('asks select-only questions per level, easiest first, without the answer', async () => {
+  it('asks select-only questions per level, easiest first, with the answer and level', async () => {
     const questions = await getTest();
     expect(questions).toHaveLength(PER_LEVEL * CEFR_LEVELS.length);
     expect(new Set(questions.map((q) => `${q.template}/${q.variant}`))).toEqual(new Set(['select/gloss']));
     const levels = questions.map((q) => levelOf.get(q.prompt.text));
     expect(levels).toEqual(CEFR_LEVELS.flatMap((l) => Array(PER_LEVEL).fill(l)));
     expect(questions[0].options.map((o) => o.text)).toContain(text.get(questions[0].prompt.text));
-    expect(JSON.stringify(questions)).not.toContain('evaluation');
+    expect(questions.map((q) => q.level)).toEqual(levels);
+    expect(questions.every((q) => q.correctOptionId === correctOption(q))).toBe(true);
+    expect((await api('get').expect(200)).body.minCorrectRatio).toBe(0.75);
   });
 
   it('sets the level from the answers and records no learning data', async () => {

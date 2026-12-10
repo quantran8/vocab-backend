@@ -10,6 +10,7 @@ export type PlacementCandidate = {
   wordId: string;
   lemma: string;
   meaningText: string;
+  level: CefrLevel;
 };
 
 export interface PlacementAnswer {
@@ -19,7 +20,7 @@ export interface PlacementAnswer {
 
 const WRONG_OPTIONS = POLICY.newLearning.selectOptionCount - 1;
 
-// Option ids are word ids, so grading needs no stored key and the payload does not reveal the answer.
+// Option ids are word ids, so grading needs no stored key. The key is sent so the app can stop at the first failed level.
 function buildQuestion(candidate: PlacementCandidate, pool: DistractorView[], locale: string, rng: Rng) {
   const others = pool.filter((d) => d.wordId !== candidate.wordId);
   const wrong = pickLookalikes(others, (d) => d.meaningText, candidate.meaningText, WRONG_OPTIONS, rng);
@@ -30,6 +31,8 @@ function buildQuestion(candidate: PlacementCandidate, pool: DistractorView[], lo
     variant: VARIANT.GLOSS,
     prompt: { type: PROMPT_TYPE.TEXT, text: candidate.lemma },
     question: copyFor(locale, 'select.gloss.question'),
+    level: candidate.level,
+    correctOptionId: candidate.wordId,
     options: shuffle([candidate, ...wrong], rng).map(({ wordId, meaningText }) => ({ id: wordId, text: meaningText })),
   };
 }
