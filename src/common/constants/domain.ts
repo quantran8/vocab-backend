@@ -393,7 +393,7 @@ export const EVENT_SCHEMA_VERSION = 1;
 export const DEFAULT_LOCALE = 'vi-VN';
 
 /** Requests per client IP share one counter per bucket (POLICY.rateLimit). */
-export const RATE_LIMIT_BUCKET = { PUBLIC: 'public', AUTH: 'auth' } as const;
+export const RATE_LIMIT_BUCKET = { PUBLIC: 'public', AUTH: 'auth', WAITLIST: 'waitlist' } as const;
 export type RateLimitBucket = (typeof RATE_LIMIT_BUCKET)[keyof typeof RATE_LIMIT_BUCKET];
 export const DEFAULT_ACCENT = 'en-US';
 export const LEARNING_LANGUAGE = 'en';

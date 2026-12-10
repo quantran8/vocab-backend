@@ -778,6 +778,20 @@ export const limitOffers = pgTable('limit_offers', {
   expiresAt: ts('expires_at').notNull(),
 });
 
+/** Landing-page waitlist before launch; no account, the email is stored lowercased. */
+export const waitlistSignups = pgTable('waitlist_signups', {
+  id: id(),
+  email: varchar('email', { length: 254 }).notNull().unique('waitlist_signups_email_key'),
+  locale: varchar('locale', { length: 16 }),
+  utmSource: varchar('utm_source', { length: 100 }),
+  utmMedium: varchar('utm_medium', { length: 100 }),
+  utmCampaign: varchar('utm_campaign', { length: 100 }),
+  utmTerm: varchar('utm_term', { length: 100 }),
+  utmContent: varchar('utm_content', { length: 100 }),
+  referrer: varchar('referrer', { length: 255 }),
+  createdAt: createdAt(),
+}, (t) => [index('idx_waitlist_signups_created').on(t.createdAt)]);
+
 export const appUsersRelations = relations(appUsers, ({ one, many }) => ({
   settings: one(userSettings, { fields: [appUsers.id], references: [userSettings.userId] }),
   learningScope: one(userLearningScope, { fields: [appUsers.id], references: [userLearningScope.userId] }),
