@@ -43,6 +43,7 @@
     { "idx": 38, "version": "7", "when": 1761868800038, "tag": "0038_scalability", "breakpoints": true },
     { "idx": 39, "version": "7", "when": 1761868800039, "tag": "0039_limit_offers", "breakpoints": true },
     { "idx": 40, "version": "7", "when": 1761868800040, "tag": "0040_scope_and_level", "breakpoints": true },
-    { "idx": 41, "version": "7", "when": 1761868800041, "tag": "0041_waitlist", "breakpoints": true }
+    { "idx": 41, "version": "7", "when": 1761868800041, "tag": "0041_waitlist", "breakpoints": true },
+    { "idx": 42, "version": "7", "when": 1761868800042, "tag": "0042_data_integrity", "breakpoints": true }
   ]
 }

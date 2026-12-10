@@ -42,7 +42,7 @@ Hệ quả: user chọn 5 từ nhưng có buổi chỉ nhận 3 từ mới; "+5 
 | `peripheral` | Nghĩa hiếm hoặc chuyên ngành | Chỉ khi nằm trong Topic đang học hoặc user bấm "Học nghĩa này" | Không, kể cả khi đã học (trừ từ không có nghĩa `core`/`common`) |
 
 - Tier là trường sư phạm duy nhất. Các nghĩa cùng tier quan trọng ngang nhau; trong tier dùng tiêu chí hiện có (personal, độ hợp level CEFR, `curated_rank`, `meaning_id`) để chọn nghĩa hợp level và giữ plan xác định (không random).
-- **`popularity` bị bỏ:** nó chỉ sắp các nghĩa trong một từ, việc tier đã làm. Admin API ngừng nhận, prompt AI bỏ nó, cột xoá ở migration sau.
+- **`popularity` bị bỏ:** nó chỉ sắp các nghĩa trong một từ, việc tier đã làm. Admin API ngừng nhận, prompt AI bỏ nó, cột đã xoá ở `0042_data_integrity`.
 - Nguồn: pipeline dữ liệu gán tier cho nội dung chung (ngoài phạm vi backend); AI gán khi tạo custom word; admin sửa qua API admin. Nghĩa chưa có tier coi là `common`.
 
 ### Mức độ của một từ

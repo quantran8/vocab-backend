@@ -22,6 +22,10 @@ const id = () => uuid('id').primaryKey().$defaultFn(newId);
 const ts = (name: string) => timestamp(name, { withTimezone: true, precision: 6 });
 const createdAt = () => ts('created_at').notNull().defaultNow();
 
+// Known codes; every locale and language column references these.
+export const locales = pgTable('locales', { code: varchar('code', { length: 32 }).primaryKey() });
+export const languages = pgTable('languages', { code: varchar('code', { length: 16 }).primaryKey() });
+
 // A. Identity, preferences and curated scope
 export const appUsers = pgTable('app_user', {
   id: id(),
@@ -65,7 +69,7 @@ export const userSettings = pgTable('user_settings', {
   expandKnownWords: boolean('expand_known_words').notNull().default(true),
 });
 
-// Written by a trigger on user_settings (drizzle/0034_weekly_goal_changes.sql).
+// Written by a trigger on user_settings (drizzle/0037_weekly_goal_changes.sql).
 export const weeklyGoalChanges = pgTable('weekly_goal_changes', {
   userId: uuid('user_id').notNull(),
   changedAt: ts('changed_at').notNull(),
@@ -163,7 +167,7 @@ export const wordMisspellings = pgTable('word_misspellings', {
   /** '' deletes the wrong letter. */
   correctFix: varchar('correct_fix', { length: 1 }).notNull(),
   decoys: jsonb('decoys').notNull().$type<string[]>(),
-}, (t) => [unique('word_misspellings_word_id_shown_key').on(t.wordId, t.shown)]);
+}, (t) => [unique('word_misspellings_word_id_shown_key').on(t.wordId, t.shown), unique('word_misspellings_id_word_id_key').on(t.id, t.wordId)]);
 
 export const wordTypes = pgTable('word_types', {
   id: id(),
@@ -198,7 +202,6 @@ export const meanings = pgTable('meanings', {
   reviewedAt: ts('reviewed_at'),
   lexicalDraftId: uuid('lexical_draft_id'),
   draftSenseIndex: smallint('draft_sense_index'),
-  popularity: smallint('popularity'),
   /** NULL counts as `common`; see docs/word-and-meaning.md. */
   senseTier: varchar('sense_tier', { length: 16 }).$type<SenseTier>(),
   createdAt: createdAt(),

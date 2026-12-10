@@ -400,7 +400,10 @@ export const WAITLIST_PLATFORM = { IOS: 'ios', ANDROID: 'android' } as const;
 export const WAITLIST_PLATFORMS = Object.values(WAITLIST_PLATFORM);
 export type WaitlistPlatform = (typeof WAITLIST_PLATFORM)[keyof typeof WAITLIST_PLATFORM];
 export const DEFAULT_ACCENT = 'en-US';
+// Rows of the `locales` and `languages` tables (drizzle/0042_data_integrity.sql); add both together.
+export const ACCENT_LOCALES = [DEFAULT_ACCENT, 'en-GB'] as const;
 export const LEARNING_LANGUAGE = 'en';
+export const LEARNING_LANGUAGES = [LEARNING_LANGUAGE] as const;
 
 // Ranking & Tier v1.2: LP ledger, lifetime Tier, opt-in weekly ranking. See memory ranking-tier.
 export const LP_AWARD_TYPE = {

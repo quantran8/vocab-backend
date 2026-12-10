@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CEFR_LEVELS, CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, ORGANIZED_BY_VALUES, PARTS_OF_SPEECH, SENSE_TIERS, TEMPLATES, VARIANTS, ASSIGNABLE_ROLES } from '../../../common/constants/domain';
+import { ACCENT_LOCALES, CEFR_LEVELS, CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, LEARNING_LANGUAGES, ORGANIZED_BY_VALUES, PARTS_OF_SPEECH, SENSE_TIERS, TEMPLATES, VARIANTS, ASSIGNABLE_ROLES } from '../../../common/constants/domain';
 import { ZodPipe } from '../../../common/http/zod.pipe';
 import { POLICY } from '../../../config/policy';
 import { cleanLemma } from '../../custom-words/domain/custom-word-text';
@@ -8,12 +8,13 @@ import { hasValidHighlight } from '../services/publication.service';
 
 const lemma = z.string().transform(cleanLemma).pipe(z.string().min(1));
 const locale = z.string().min(2).max(32);
+const accentLocale = z.string().refine((v) => (ACCENT_LOCALES as readonly string[]).includes(v), 'Unsupported accent');
 const editorial = z.enum(Object.values(EDITORIAL_STATE));
 // NULL counts as common.
 const senseTier = z.enum(SENSE_TIERS).nullable();
 
 export const createWordSchema = z.strictObject({
-  language: z.string().max(16).default(LEARNING_LANGUAGE),
+  language: z.string().refine((v) => (LEARNING_LANGUAGES as readonly string[]).includes(v), 'Unsupported language').default(LEARNING_LANGUAGE),
   lemma,
   // An empty key is no key: '' and NULL would be two words of one spelling.
   homographKey: z.string().trim().transform((key) => key || undefined).optional(),
@@ -27,7 +28,7 @@ export const createWordSchema = z.strictObject({
           senseTier: senseTier.optional(),
           // Per meaning: senses of one spelling can sound different.
           pronunciations: z.array(
-            z.strictObject({ accentLocale: locale, ipa: z.string().optional(), audioAssetKey: z.string().optional() }),
+            z.strictObject({ accentLocale, ipa: z.string().optional(), audioAssetKey: z.string().optional() }),
           ).default([]),
           examples: z.array(z.strictObject({ sourceText: z.string().min(1), targetLocator: z.record(z.string(), z.unknown()) })).default([]),
         }),
@@ -84,10 +85,10 @@ export const patchWordSchema = z.strictObject({ lemma: lemma.optional(), homogra
   .refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchWord = z.infer<typeof patchWordSchema>;
 
-export const pronunciationSchema = z.strictObject({ accentLocale: locale, ipa: z.string().trim().min(1).optional(), audioAssetKey: z.string().trim().min(1).optional() });
+export const pronunciationSchema = z.strictObject({ accentLocale, ipa: z.string().trim().min(1).optional(), audioAssetKey: z.string().trim().min(1).optional() });
 export type PronunciationBody = z.infer<typeof pronunciationSchema>;
 export const patchPronunciationSchema = z.strictObject({
-  accentLocale: locale.optional(), ipa: z.string().trim().min(1).nullable().optional(), audioAssetKey: z.string().trim().min(1).nullable().optional(),
+  accentLocale: accentLocale.optional(), ipa: z.string().trim().min(1).nullable().optional(), audioAssetKey: z.string().trim().min(1).nullable().optional(),
 }).refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchPronunciation = z.infer<typeof patchPronunciationSchema>;
 

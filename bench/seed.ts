@@ -63,9 +63,9 @@ export async function cloneCatalog(client: Client, collectionId: string, templat
     `INSERT INTO word_types (id, word_id, part_of_speech)
      SELECT n_type, n_word, wt.part_of_speech FROM cmap JOIN word_types wt ON wt.id = cmap.type`,
     `INSERT INTO meanings (id, type_id, cefr_level, core_definition, origin, created_by_user_id, owner_user_id, reviewed_by_user_id,
-       reviewed_at, popularity, sense_tier, created_at)
+       reviewed_at, sense_tier, created_at)
      SELECT n_meaning, n_type, m.cefr_level, replace(m.core_definition, lemma, n_lemma), m.origin, m.created_by_user_id, m.owner_user_id,
-       m.reviewed_by_user_id, m.reviewed_at, m.popularity, m.sense_tier, m.created_at
+       m.reviewed_by_user_id, m.reviewed_at, m.sense_tier, m.created_at
      FROM cmap JOIN meanings m ON m.id = cmap.meaning`,
     `INSERT INTO pronunciations (id, meaning_id, accent_locale, ipa, audio_asset_key, stressed_index, created_at)
      SELECT n_pron, n_meaning, p.accent_locale, p.ipa, replace(p.audio_asset_key, lemma, n_lemma), p.stressed_index, p.created_at
@@ -110,8 +110,8 @@ export async function addSiblingMeanings(client: Client, share: number) {
     WHERE abs(hashtext(w.id::text)) % 100 < $1`, [share]);
   const second = `'nghĩa ' || lemma || ' (2)'`;
   const steps = [
-    `INSERT INTO meanings (id, type_id, cefr_level, core_definition, origin, reviewed_at, popularity, sense_tier, created_at)
-     SELECT n_meaning, m.type_id, m.cefr_level, m.core_definition || ' (2)', m.origin, m.reviewed_at, m.popularity, tier, m.created_at
+    `INSERT INTO meanings (id, type_id, cefr_level, core_definition, origin, reviewed_at, sense_tier, created_at)
+     SELECT n_meaning, m.type_id, m.cefr_level, m.core_definition || ' (2)', m.origin, m.reviewed_at, tier, m.created_at
      FROM sib JOIN meanings m ON m.id = sib.meaning`,
     `INSERT INTO pronunciations (id, meaning_id, accent_locale, ipa, audio_asset_key, stressed_index, created_at)
      SELECT n_pron, n_meaning, p.accent_locale, p.ipa, replace(p.audio_asset_key, '.mp3', '-2.mp3'), p.stressed_index, p.created_at
