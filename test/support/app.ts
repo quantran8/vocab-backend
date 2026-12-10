@@ -347,7 +347,8 @@ export async function createHarness({ freePlan = false } = {}): Promise<Harness>
       Object.assign(authAdmin, { deleted: [], deleteStatus: 200 });
       Object.assign(play, { calls: [], error: undefined });
       play.subscriptions.clear();
-      const { rows } = await db.execute<{ tablename: string }>(sql`SELECT tablename FROM pg_tables WHERE schemaname = 'public'`);
+      // Reference codes come from migration 0042 and are kept.
+      const { rows } = await db.execute<{ tablename: string }>(sql`SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename NOT IN ('locales', 'languages')`);
       await db.execute(sql.raw(`TRUNCATE ${rows.map((t) => `"${t.tablename}"`).join(', ')} CASCADE`));
     },
     close: async () => {

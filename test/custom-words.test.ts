@@ -138,7 +138,7 @@ describe('custom words', () => {
       expect(draft.senses.map((s: Json) => s.senseTier)).toEqual(['core', 'common']);
       expect(draft.senses[0]).not.toHaveProperty('popularity');
       const { meaningId } = (await add({ draftId: draft.draftId, senseIndex: 1 }).expect(201)).body;
-      expect(await h.first(meanings, eq(meanings.id, meaningId))).toMatchObject({ senseTier: 'common', popularity: null });
+      expect(await h.first(meanings, eq(meanings.id, meaningId))).toMatchObject({ senseTier: 'common' });
     });
 
     it('stores a tier outside the enum as untiered', async () => {
@@ -164,7 +164,7 @@ describe('custom words', () => {
       expect(again.senses.map((s: Json) => s.senseTier)).toEqual([null, null]);
       expect(again.senses[0]).not.toHaveProperty('popularity');
       const { meaningId } = (await add({ draftId }).expect(201)).body;
-      expect(await h.first(meanings, eq(meanings.id, meaningId))).toMatchObject({ senseTier: null, popularity: null });
+      expect(await h.first(meanings, eq(meanings.id, meaningId))).toMatchObject({ senseTier: null });
     });
   });
 

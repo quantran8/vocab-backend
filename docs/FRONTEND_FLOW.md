@@ -42,20 +42,25 @@ Nguyên tắc quan trọng nhất: **client chấm đúng/sai ngay lập tức**
 
 Backend proxy sang Supabase Auth. Mọi route đều public.
 
-| Endpoint | Body | Response |
-|---|---|---|
-| `POST /v1/auth/signup` | `{email, password}` | `201 {session, confirmationRequired}` |
-| `POST /v1/auth/login` | `{email, password}` | `200 session` |
-| `POST /v1/auth/google` | `{idToken, nonce?}` | `200 session` |
-| `POST /v1/auth/apple` | `{idToken, nonce?}` | `200 session` |
-| `POST /v1/auth/apple/callback` | form Apple post (`id_token`, `state`, `error`) | `303` về app Android |
-| `POST /v1/auth/recover` | `{email}` | `200 {sent: true}` |
-| `POST /v1/auth/recover/verify` | `{email, code, password}` | `200 session` |
-| `POST /v1/auth/refresh` | `{refreshToken}` | `200 session` |
+| Endpoint                       | Body                                           | Response                              |
+| ------------------------------ | ---------------------------------------------- | ------------------------------------- |
+| `POST /v1/auth/signup`         | `{email, password}`                            | `201 {session, confirmationRequired}` |
+| `POST /v1/auth/login`          | `{email, password}`                            | `200 session`                         |
+| `POST /v1/auth/google`         | `{idToken, nonce?}`                            | `200 session`                         |
+| `POST /v1/auth/apple`          | `{idToken, nonce?}`                            | `200 session`                         |
+| `POST /v1/auth/apple/callback` | form Apple post (`id_token`, `state`, `error`) | `303` về app Android                  |
+| `POST /v1/auth/recover`        | `{email}`                                      | `200 {sent: true}`                    |
+| `POST /v1/auth/recover/verify` | `{email, code, password}`                      | `200 session`                         |
+| `POST /v1/auth/refresh`        | `{refreshToken}`                               | `200 session`                         |
 
 ```jsonc
 // session
-{ "accessToken": "...", "refreshToken": "...", "expiresIn": 3600, "user": { "id": "<supabase user id>", "email": "a@b.com" } }
+{
+  "accessToken": "...",
+  "refreshToken": "...",
+  "expiresIn": 3600,
+  "user": { "id": "<supabase user id>", "email": "a@b.com" },
+}
 ```
 
 - Password 8–72 ký tự. Mật khẩu tạo mới (`signup`, `recover/verify`, `PUT /me/password`) còn phải có ít nhất một chữ cái và một chữ số, nếu không trả `400 VALIDATION_FAILED`. `login` chỉ kiểm tra độ dài. Email được backend trim và lowercase.
@@ -98,13 +103,13 @@ Backend proxy sang Supabase Auth. Mọi route đều public.
 
 User mới: `proficiencyLevel` và `scope` là `null` thì đi onboarding. Chưa có scope thì không có Meaning nào để học, plan trả về rỗng. `settings` còn có thêm vài trường nội bộ (`learningLanguage`, `updatedAt`), client bỏ qua được.
 
-| Bước | Request |
-|---|---|
-| Chọn level | `PUT /v1/me/levels` `{proficiencyLevel: "A1".."C2"}`; level chỉ dùng để sắp xếp từ mới (từ ≥ level trước), không loại từ nào, và **chỉ khi scope là bộ theo trình độ** (§3.2) |
-| Chưa biết level | Làm bài test ngắn thay cho bước trên, xem bên dưới |
+| Bước               | Request                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chọn level         | `PUT /v1/me/levels` `{proficiencyLevel: "A1".."C2"}`; level chỉ dùng để sắp xếp từ mới (từ ≥ level trước), không loại từ nào, và **chỉ khi scope là bộ theo trình độ** (§3.2)                                                                                                                                                                                                                                                                                                                                 |
+| Chưa biết level    | Làm bài test ngắn thay cho bước trên, xem bên dưới                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | Danh sách nội dung | `GET /v1/catalog/collections` → `{collections:[{id,slug,title,description,color,organizedBy,totalWords,…,levels,topics:[{id,slug,title,description,iosIcon,color,totalWords,…}]}]}` (đủ trường ở §3.2), đã localize theo `uiLocale`. `color` (của Collection và của Topic) là `#RRGGBB` hoặc null; `iosIcon` là tên SF Symbol hoặc null. Màu của Topic cố định theo Topic (không theo thứ hạng), dùng ở mọi nơi vẽ Topic đó (vd. §17). Null hoặc symbol không tồn tại trên máy thì app dùng màu/icon mặc định |
-| Chọn phạm vi học | `PUT /v1/me/scope`. Bộ theo trình độ: `{collectionId, priorityTopicIds?:[0..100]}`. Bộ theo chủ đề: `{collectionId, topicIds:[1..100], sequential?}`, `topicIds` theo thứ tự học. Gửi sai loại (vd. `topicIds` cho bộ theo trình độ), topic không published hoặc không thuộc collection: `400 VALIDATION_FAILED`. Trả lại scope như `GET /me` (§3.2) |
-| Cài đặt | `PUT /v1/me/settings` (strict, ít nhất 1 trường): `explanationLocale`, `uiLocale` (`en-US` hoặc `vi-VN`), `timeZone` (IANA, ví dụ `Asia/Ho_Chi_Minh`), `sessionMinutes` (5, 10 hoặc 15: chế độ Tự động), `dailyNewWordGoal` (1–30: chế độ Tự chọn), `weeklySessionGoal` (1–7), `reviewsPerSession` (1–50 hoặc `null`; `null` theo `dailyNewWordGoal`, ít nhất 5), `dailySpeaking` (boolean), `expandKnownWords` (boolean) |
+| Chọn phạm vi học   | `PUT /v1/me/scope`. Bộ theo trình độ: `{collectionId, priorityTopicIds?:[0..100]}`. Bộ theo chủ đề: `{collectionId, topicIds:[1..100], sequential?}`, `topicIds` theo thứ tự học. Gửi sai loại (vd. `topicIds` cho bộ theo trình độ), topic không published hoặc không thuộc collection: `400 VALIDATION_FAILED`. Trả lại scope như `GET /me` (§3.2)                                                                                                                                                          |
+| Cài đặt            | `PUT /v1/me/settings` (strict, ít nhất 1 trường): `explanationLocale`, `uiLocale` (`en-US` hoặc `vi-VN`), `timeZone` (IANA, ví dụ `Asia/Ho_Chi_Minh`), `sessionMinutes` (5, 10 hoặc 15: chế độ Tự động), `dailyNewWordGoal` (1–30: chế độ Tự chọn), `weeklySessionGoal` (1–7), `reviewsPerSession` (1–50 hoặc `null`; `null` theo `dailyNewWordGoal`, ít nhất 5), `dailySpeaking` (boolean), `expandKnownWords` (boolean)                                                                                     |
 
 - `explanationLocale` quyết định ngôn ngữ của nghĩa, câu hỏi và nội dung trong task. Đổi locale ảnh hưởng đến session sau đó, không ảnh hưởng session đã plan.
 - **Hai chế độ cỡ buổi học**, luôn đúng một trong hai trường có giá trị, trường kia `null`:
@@ -125,12 +130,21 @@ Dành cho user chưa biết mình ở level nào. Chỉ có câu `select`, khôn
 `GET /v1/me/placement-test`:
 
 ```jsonc
-{ "questions": [{
-  "id": "<questionId>", "template": "select", "variant": "gloss",
-  "prompt": { "type": "text", "text": "clarify" },
-  "question": "Từ này có nghĩa là gì?",
-  "options": [{ "id": "<uuid>", "text": "làm rõ" }, { "id": "<uuid>", "text": "..." }]   // 2 đến 4 lựa chọn
-}] }
+{
+  "questions": [
+    {
+      "id": "<questionId>",
+      "template": "select",
+      "variant": "gloss",
+      "prompt": { "type": "text", "text": "clarify" },
+      "question": "Từ này có nghĩa là gì?",
+      "options": [
+        { "id": "<uuid>", "text": "làm rõ" },
+        { "id": "<uuid>", "text": "..." },
+      ], // 2 đến 4 lựa chọn
+    },
+  ],
+}
 ```
 
 - Tối đa 3 câu mỗi level, A1 đến C2 (tối đa 18 câu), dễ trước khó sau. Giữ nguyên thứ tự câu và thứ tự `options`.
@@ -140,7 +154,12 @@ Dành cho user chưa biết mình ở level nào. Chỉ có câu `select`, khôn
 `POST /v1/me/placement-test` gửi một lần khi làm xong, kèm mọi câu đã nhận:
 
 ```jsonc
-{ "answers": [{ "questionId": "...", "optionId": "..." }, { "questionId": "...", "optionId": null }] }   // null = "Không biết"
+{
+  "answers": [
+    { "questionId": "...", "optionId": "..." },
+    { "questionId": "...", "optionId": null },
+  ],
+} // null = "Không biết"
 ```
 
 Response `200 {proficiencyLevel, correctCount, totalCount}`. Level được lưu luôn, không cần gọi thêm `PUT /v1/me/levels`.
@@ -154,12 +173,12 @@ Response `200 {proficiencyLevel, correctCount, totalCount}`. Level được lưu
 
 App chạy onboarding (level, bài test, collection, topic, lịch học) **trước** màn đăng ký và lưu lựa chọn trên máy. Ba route dưới đây không cần token, không tạo user và không ghi gì:
 
-| Endpoint | Giống | Khác |
-|---|---|---|
-| `GET /v1/public/placement-test?explanationLocale=` | `GET /v1/me/placement-test` | Locale lấy từ query (mặc định `vi-VN`; locale không hỗ trợ: `400`) thay vì settings |
-| `POST /v1/public/placement-test/score` | `POST /v1/me/placement-test`, cùng body và response | **Không lưu level.** Sau khi đăng nhập, app gửi `proficiencyLevel` bằng `PUT /v1/me/levels` |
-| `GET /v1/public/catalog/collections?locale=` | `GET /v1/catalog/collections` | Có số từ, số nghĩa, `levels`, `levelRange` (§3.2) nhưng không có `learned*` và `lastLearnedAt`. Locale lấy từ query, locale không hỗ trợ thì dùng `vi-VN` (giống user đã đăng nhập). Thêm `freeLimits: {maxTopics}` để bộ chọn topic chặn đúng như `plan.limits.maxTopics` |
-| `GET /v1/public/catalog/collections/:id/word-count?topicIds=a,b&locale=` | | `{totalWords}`: số từ khác nhau của các chủ đề đã chọn (một từ có thể thuộc nhiều chủ đề nên cộng số trên chip có thể lớn hơn). 1–100 id; id sai: `400` |
+| Endpoint                                                                 | Giống                                               | Khác                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------ | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /v1/public/placement-test?explanationLocale=`                       | `GET /v1/me/placement-test`                         | Locale lấy từ query (mặc định `vi-VN`; locale không hỗ trợ: `400`) thay vì settings                                                                                                                                                                                        |
+| `POST /v1/public/placement-test/score`                                   | `POST /v1/me/placement-test`, cùng body và response | **Không lưu level.** Sau khi đăng nhập, app gửi `proficiencyLevel` bằng `PUT /v1/me/levels`                                                                                                                                                                                |
+| `GET /v1/public/catalog/collections?locale=`                             | `GET /v1/catalog/collections`                       | Có số từ, số nghĩa, `levels`, `levelRange` (§3.2) nhưng không có `learned*` và `lastLearnedAt`. Locale lấy từ query, locale không hỗ trợ thì dùng `vi-VN` (giống user đã đăng nhập). Thêm `freeLimits: {maxTopics}` để bộ chọn topic chặn đúng như `plan.limits.maxTopics` |
+| `GET /v1/public/catalog/collections/:id/word-count?topicIds=a,b&locale=` |                                                     | `{totalWords}`: số từ khác nhau của các chủ đề đã chọn (một từ có thể thuộc nhiều chủ đề nên cộng số trên chip có thể lớn hơn). 1–100 id; id sai: `400`                                                                                                                    |
 
 Sau khi có token (đăng ký, đăng nhập, Google, Apple):
 
@@ -174,11 +193,11 @@ Sau khi có token (đăng ký, đăng nhập, Google, Apple):
 
 Thiết kế: `ios_app/docs/scope-and-level-proposal.md`. Mỗi Collection có đúng một cách chia, `organizedBy`:
 
-| | `level` (vd. Everyday) | `topic` (IELTS, TOEIC, Business) |
-|---|---|---|
-| Scope | Cả bộ; không chọn topic | Các topic đã chọn (ít nhất 1) |
+|          | `level` (vd. Everyday)                                                                               | `topic` (IELTS, TOEIC, Business)                                                                                   |
+| -------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Scope    | Cả bộ; không chọn topic                                                                              | Các topic đã chọn (ít nhất 1)                                                                                      |
 | Trình độ | Sắp thứ tự từ mới (từ ≥ level trước, gần nhất trước, rồi từ dễ hơn) và bỏ nghĩa mở rộng dễ hơn level | **Không có tác dụng**: thứ tự theo `curated_rank`, không bỏ nghĩa mở rộng nào, mẫu số "thành thạo" không xét level |
-| Tuỳ chọn | `priorityTopicIds`: từ của các topic này đến trước, hết thì sang từ khác (ưu tiên, không lọc) | `sequential`: học hết topic đầu (theo thứ tự `topicIds`) rồi mới sang topic sau, tự chuyển |
+| Tuỳ chọn | `priorityTopicIds`: từ của các topic này đến trước, hết thì sang từ khác (ưu tiên, không lọc)        | `sequential`: học hết topic đầu (theo thứ tự `topicIds`) rồi mới sang topic sau, tự chuyển                         |
 
 `PUT /v1/me/levels` vẫn lưu level ở bộ theo chủ đề (để giữ khi quay lại bộ theo trình độ), chỉ là không dùng. Từ tự thêm (lộ trình riêng) luôn đến trước ở cả hai loại.
 
@@ -209,6 +228,7 @@ Thiết kế: `ios_app/docs/scope-and-level-proposal.md`. Mỗi Collection có �
 - Card Đang học: ba topic đầu khi mở một mức = topic ưu tiên, rồi `lastLearnedAt` mới nhất, rồi nhiều từ nhất (app tự xếp).
 
 **Learn-home** `scope` có thêm:
+
 - `organizedBy`; `priorityTopicIds` (bộ theo trình độ, kể cả topic đã học hết; dòng "Ưu tiên …" chỉ tính topic còn `remainingNewWords > 0` trong `scope.topics`).
 - `sequential` và `sequence: {currentTopicId, nextTopicId}` (bộ theo chủ đề khi bật học lần lượt, các topic còn từ theo thứ tự của user; khác thì `null`).
 - `justCompletedTopicIds`: topic ưu tiên (hoặc topic trong thứ tự học lần lượt) mà buổi Daily gần nhất vừa học hết. Còn đến khi plan buổi Daily kế tiếp; dùng cho dòng "Đã học hết Travel…" trên card Bài học hôm nay.
@@ -220,19 +240,69 @@ Thiết kế: `ios_app/docs/scope-and-level-proposal.md`. Mỗi Collection có �
 - **Không còn khoá từ mới:** challenge đang chờ không chặn plan `daily`. Challenge Map cũng không bao giờ chặn Daily.
 - **Deprecated** (thay bằng Challenge Map, xoá khi client cũ hết hỗ trợ) `GET /v1/me/journey?historyLimit=2&futureLimit=1&before=` → Journey: mỗi chặng (segment) là N session học từ mới + 1 Tổng ôn (chính là checkpoint challenge, `segmentNo` = `sequence`). Backend quyết định mọi trạng thái; client chỉ vẽ.
   ```jsonc
-  { "currentSegmentNo": 2, "focusNodeId": "segment:2:learning:1", "completedReviewCount": 1,
-    "segments": [ // chặng tương lai trên cùng → chặng hiện tại → chặng cũ
-      { "segmentNo": 2, "status": "active", "completedLearningCount": 0, "nodes": [
-        { "id": "segment:2:learning:1", "segmentNo": 2, "type": "learning", "ordinal": 1, "state": "current" },
-        // ... learning 2–7 "locked"
-        { "id": "segment:2:review", "segmentNo": 2, "type": "review", "ordinal": 8, "state": "locked" } ] },
-      { "segmentNo": 1, "status": "completed", "completedLearningCount": 7, "nodes": [
-        { "id": "segment:1:learning:1", "segmentNo": 1, "type": "learning", "ordinal": 1, "state": "completed", "sessionId": "..." },
-        // ...
-        { "id": "segment:1:review", "segmentNo": 1, "type": "review", "ordinal": 8, "state": "completed", "reviewId": "<challengeId>",
-          "result": { "reviewedCount": 7, "unaidedRecalledCount": 4, "needsReviewCount": 3 } } ] } ],
-    "hasMoreHistory": false, "nextHistoryCursor": null }
+  {
+    "currentSegmentNo": 2,
+    "focusNodeId": "segment:2:learning:1",
+    "completedReviewCount": 1,
+    "segments": [
+      // chặng tương lai trên cùng → chặng hiện tại → chặng cũ
+      {
+        "segmentNo": 2,
+        "status": "active",
+        "completedLearningCount": 0,
+        "nodes": [
+          {
+            "id": "segment:2:learning:1",
+            "segmentNo": 2,
+            "type": "learning",
+            "ordinal": 1,
+            "state": "current",
+          },
+          // ... learning 2–7 "locked"
+          {
+            "id": "segment:2:review",
+            "segmentNo": 2,
+            "type": "review",
+            "ordinal": 8,
+            "state": "locked",
+          },
+        ],
+      },
+      {
+        "segmentNo": 1,
+        "status": "completed",
+        "completedLearningCount": 7,
+        "nodes": [
+          {
+            "id": "segment:1:learning:1",
+            "segmentNo": 1,
+            "type": "learning",
+            "ordinal": 1,
+            "state": "completed",
+            "sessionId": "...",
+          },
+          // ...
+          {
+            "id": "segment:1:review",
+            "segmentNo": 1,
+            "type": "review",
+            "ordinal": 8,
+            "state": "completed",
+            "reviewId": "<challengeId>",
+            "result": {
+              "reviewedCount": 7,
+              "unaidedRecalledCount": 4,
+              "needsReviewCount": 3,
+            },
+          },
+        ],
+      },
+    ],
+    "hasMoreHistory": false,
+    "nextHistoryCursor": null,
+  }
   ```
+
   - Số node mỗi chặng = số session + 1 (review luôn cuối, `ordinal` = số session + 1). Chặng đã có challenge giữ số session nó đã lấy; chặng hiện tại và tương lai theo `weeklySessionGoal` hiện tại, nên các chặng có thể dài khác nhau. `checkpointSessionsRequired` trong learn-home cũng theo giá trị này. `id` không đổi khi node đổi trạng thái. `state`: `locked | current | completed`; cả hệ thống chỉ có một node `current`.
   - `status`: `completed` (đã Tổng ôn), `active` (chặng hiện tại), `preview` (chặng sau, chưa mở).
   - Node `review` có `reviewId` (= challenge id) khi challenge đã mở: plan `checkpoint_challenge` với `challengeId` này. `result` chỉ có khi đã hoàn thành.
@@ -272,13 +342,13 @@ Thiết kế: `ios_app/docs/scope-and-level-proposal.md`. Mỗi Collection có �
 }
 ```
 
-| Mode | Nội dung |
-|---|---|
-| `daily` | Ôn các Meaning đến hạn (tối đa `reviewLoad.dueCap`, xem `reviewsPerSession`): mỗi từ đúng một bài kiểm tra nghĩa, không có bài ghi âm/nghe chép, từ dễ quên nhất (retrievability thấp nhất) trước. Rồi học từ mới (tối đa `dailyNewWordGoal` mỗi session, plan lại được ngay sau khi session trước hoàn tất; mỗi session bắt đầu bằng phần ôn). Duy nhất mode này có từ mới. Mọi mode đều cập nhật lịch ôn FSRS; ôn sớm chỉ được cộng rất ít |
-| `checkpoint_challenge` | **Deprecated.** Ôn lại các Meaning của một challenge cũ còn `available`, chỉ dạng nhớ lại (typing/flyReorder, không có select-recognition) |
-| `random_practice` | Practice tổng hợp từ các Meaning đã học (hoặc theo `filter`), tối đa 10 từ |
-| `weak_words_practice` | Nghĩa đang yếu: trong 30 ngày qua có ít nhất 3 lần thử (không tính buổi học từ đó), có lần sai/dùng hint/thử lại, và **lần gần nhất** vẫn yếu. Tỉ lệ yếu cao trước, rồi từ lâu chưa ôn. Practice tổng hợp như random, tối đa 10 từ. Trả lời đúng một lần là từ ra khỏi danh sách |
-| `speaking_practice` | Mỗi cách đọc (mặt chữ + IPA) của các từ đã học có phát âm `en-US` một bài `recording` kèm `meaningCue`, tối đa 10. Nhiều nghĩa cùng mặt chữ và IPA chỉ ra một bài, kết quả tính chung cho các nghĩa đó. Thứ tự: lần trước nói trượt → chưa thử → đang luyện → `fluent`, lâu chưa nói trước. Không đổi lịch ôn, không nhận `filter`. `microphone=false` trả plan rỗng |
+| Mode                   | Nội dung                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `daily`                | Ôn các Meaning đến hạn (tối đa `reviewLoad.dueCap`, xem `reviewsPerSession`): mỗi từ đúng một bài kiểm tra nghĩa, không có bài ghi âm/nghe chép, từ dễ quên nhất (retrievability thấp nhất) trước. Rồi học từ mới (tối đa `dailyNewWordGoal` mỗi session, plan lại được ngay sau khi session trước hoàn tất; mỗi session bắt đầu bằng phần ôn). Duy nhất mode này có từ mới. Mọi mode đều cập nhật lịch ôn FSRS; ôn sớm chỉ được cộng rất ít |
+| `checkpoint_challenge` | **Deprecated.** Ôn lại các Meaning của một challenge cũ còn `available`, chỉ dạng nhớ lại (typing/flyReorder, không có select-recognition)                                                                                                                                                                                                                                                                                                   |
+| `random_practice`      | Practice tổng hợp từ các Meaning đã học (hoặc theo `filter`), tối đa 10 từ                                                                                                                                                                                                                                                                                                                                                                   |
+| `weak_words_practice`  | Nghĩa đang yếu: trong 30 ngày qua có ít nhất 3 lần thử (không tính buổi học từ đó), có lần sai/dùng hint/thử lại, và **lần gần nhất** vẫn yếu. Tỉ lệ yếu cao trước, rồi từ lâu chưa ôn. Practice tổng hợp như random, tối đa 10 từ. Trả lời đúng một lần là từ ra khỏi danh sách                                                                                                                                                             |
+| `speaking_practice`    | Mỗi cách đọc (mặt chữ + IPA) của các từ đã học có phát âm `en-US` một bài `recording` kèm `meaningCue`, tối đa 10. Nhiều nghĩa cùng mặt chữ và IPA chỉ ra một bài, kết quả tính chung cho các nghĩa đó. Thứ tự: lần trước nói trượt → chưa thử → đang luyện → `fluent`, lâu chưa nói trước. Không đổi lịch ôn, không nhận `filter`. `microphone=false` trả plan rỗng                                                                         |
 
 `capabilities` là cam kết của client: `audioPlayback=false` thì không có task nào có `prompt.type = "audio"`. `microphone=false` thì Daily không phát hành `recording`; ở các mode khác task `recording` **vẫn có thể được phát hành**, client gửi event `unavailable` (xem 7.7).
 
@@ -303,18 +373,29 @@ Response:
 ### 5.1 Learn step
 
 ```jsonc
-{ "type": "learn", "id": "...", "newItemKind": "new_word", "card": {
-  "newItemKind": "new_word",            // new_word | expansion
-  "knownMeanings": ["nhận"],            // chỉ có khi expansion: các nghĩa của từ này user đã học
-  "wordId": "01a0...", "meaningId": "01a1...", "word": "clarify", "partOfSpeech": "verb", "meaning": "làm rõ", "definition": "...", "ipa": "/ˈklærɪfaɪ/",
-  "audio": { "url": "https://...", "locale": "en-US" },   // có thể vắng
-  "examples": [{ "text": "...", "translation": "..." }]
-} }
+{
+  "type": "learn",
+  "id": "...",
+  "newItemKind": "new_word",
+  "card": {
+    "newItemKind": "new_word", // new_word | expansion
+    "knownMeanings": ["nhận"], // chỉ có khi expansion: các nghĩa của từ này user đã học
+    "wordId": "01a0...",
+    "meaningId": "01a1...",
+    "word": "clarify",
+    "partOfSpeech": "verb",
+    "meaning": "làm rõ",
+    "definition": "...",
+    "ipa": "/ˈklærɪfaɪ/",
+    "audio": { "url": "https://...", "locale": "en-US" }, // có thể vắng
+    "examples": [{ "text": "...", "translation": "..." }],
+  },
+}
 ```
 
 Hiển thị thẻ, người dùng bấm tiếp tục. Chỉ cần ghi nhớ `id` để đưa vào `learnStepsCompleted` khi commit. `ipa` và `audio` có thể vắng.
 
-`newItemKind` (ở step và trong `card`) cho biết loại item học mới: `new_word` là nghĩa đầu tiên của một từ user chưa biết (nhãn *Từ mới*); `expansion` là một nghĩa chưa học của từ user đã biết (nhãn *Nghĩa mới của từ đã biết*). Hai loại học y hệt nhau (cùng bài, cùng luật commit, cùng "Tôi biết từ này"). `card.knownMeanings` chỉ là ngữ cảnh, app iOS không hiện. Plan cũ không có `newItemKind`: coi là `new_word`.
+`newItemKind` (ở step và trong `card`) cho biết loại item học mới: `new_word` là nghĩa đầu tiên của một từ user chưa biết (nhãn _Từ mới_); `expansion` là một nghĩa chưa học của từ user đã biết (nhãn _Nghĩa mới của từ đã biết_). Hai loại học y hệt nhau (cùng bài, cùng luật commit, cùng "Tôi biết từ này"). `card.knownMeanings` chỉ là ngữ cảnh, app iOS không hiện. Plan cũ không có `newItemKind`: coi là `new_word`.
 
 `wordId` dùng để gọi `GET /v1/words/{wordId}` khi cần hiện các nghĩa khác của từ (chỉ để tham khảo, không thuộc session); `meaningId` là nghĩa của thẻ này, dùng để loại nó ra khỏi danh sách đó. Plan tạo trước khi có hai field này thì không có chúng.
 
@@ -359,16 +440,16 @@ Từ user tự thêm (mục 11) luôn được xếp trước các từ từ top
 - Task không có `wordId/meaningId`; client không cần và không được suy ra.
 - **Template → UI** (UI do client quyết định theo `template`; `variant` chỉ để biết ngữ nghĩa):
 
-| template | variants | Nguồn | `evaluation` |
-|---|---|---|---|
-| `select` | `gloss`, `reverse_gloss` | Generated | `{correctOptionId}` |
-| `select` | `meaning_clash`, `phonetic_choice`, `stress_choice` | Curated | `{correctOptionId}` |
-| `typing` | `meaning_recall`, `transcription` | Generated (có thể Curated) | `{acceptedResponses[]}` |
-| `fly_reorder` | `spelling_recall` (`transcription` nếu Curated) | Generated (có thể Curated) | `{acceptedResponses[]}` |
-| `match` | `meaning_pairs` (`word_pairs` nếu Curated) | Generated (có thể Curated) | `{correctPairs[]}` |
-| `recording` | `scripted_pronunciation` | Generated | `{acceptedResponses: [text cần đọc]}` (đúng 1 phần tử) |
-| `cloze_select` | `single_blank`, `context_meaning` | Curated only | `{correctOptionId}` |
-| `surgery` | `fix_spelling` | Curated only | `{wrongGraphemeIndex, replacement}` |
+| template       | variants                                            | Nguồn                      | `evaluation`                                           |
+| -------------- | --------------------------------------------------- | -------------------------- | ------------------------------------------------------ |
+| `select`       | `gloss`, `reverse_gloss`                            | Generated                  | `{correctOptionId}`                                    |
+| `select`       | `meaning_clash`, `phonetic_choice`, `stress_choice` | Curated                    | `{correctOptionId}`                                    |
+| `typing`       | `meaning_recall`, `transcription`                   | Generated (có thể Curated) | `{acceptedResponses[]}`                                |
+| `fly_reorder`  | `spelling_recall` (`transcription` nếu Curated)     | Generated (có thể Curated) | `{acceptedResponses[]}`                                |
+| `match`        | `meaning_pairs` (`word_pairs` nếu Curated)          | Generated (có thể Curated) | `{correctPairs[]}`                                     |
+| `recording`    | `scripted_pronunciation`                            | Generated                  | `{acceptedResponses: [text cần đọc]}` (đúng 1 phần tử) |
+| `cloze_select` | `single_blank`, `context_meaning`                   | Curated only               | `{correctOptionId}`                                    |
+| `surgery`      | `fix_spelling`                                      | Curated only               | `{wrongGraphemeIndex, replacement}`                    |
 
 Curated cần tác giả soạn trước, nên có thể chưa xuất hiện trong bản dev ban đầu. Client vẫn phải hỗ trợ tất cả 7 template. Gặp `template` hoặc `variant` lạ thì coi là lỗi nghiêm trọng của client (không nên bỏ qua task, vì commit yêu cầu có kết quả cho **mọi** task).
 
@@ -403,16 +484,22 @@ Quy tắc chung của events trong một task:
 Events: `{seq, action:"submit", optionId}` (optionId phải nằm trong `options`).
 
 ```jsonc
-[{ "seq": 1, "action": "submit", "optionId": 3 }, { "seq": 2, "action": "submit", "optionId": 1 }]  // sai rồi đúng
+[
+  { "seq": 1, "action": "submit", "optionId": 3 },
+  { "seq": 2, "action": "submit", "optionId": 1 },
+] // sai rồi đúng
 ```
 
 ### 7.2 `typing`: gõ từ
 
 ```jsonc
-{ "template": "typing", "variant": "meaning_recall",
+{
+  "template": "typing",
+  "variant": "meaning_recall",
   "prompt": { "type": "text", "text": "làm rõ" },
   "question": "Write the English word for this meaning:",
-  "evaluation": { "acceptedResponses": ["clarify"] } }
+  "evaluation": { "acceptedResponses": ["clarify"] },
+}
 ```
 
 - `meaning_recall`: prompt là nghĩa, gõ từ tiếng Anh. `transcription`: prompt là audio (nghe và chép).
@@ -440,8 +527,13 @@ Events: `{seq, action:"submit", value:"clarify"}` (`value` tối đa 200 ký t�
 - `seq` tăng liên tục qua cả tap/remove/move/submit.
 
 ```jsonc
-[{seq:1,action:"tap_tile",tileId:2},{seq:2,action:"tap_tile",tileId:1},{seq:3,action:"remove_tile",tileId:1},
- {seq:4,action:"tap_tile",tileId:3},{seq:5,action:"submit",tileIds:[2,3]}]
+[
+  { "seq": 1, "action": "tap_tile", "tileId": 2 },
+  { "seq": 2, "action": "tap_tile", "tileId": 1 },
+  { "seq": 3, "action": "remove_tile", "tileId": 1 },
+  { "seq": 4, "action": "tap_tile", "tileId": 3 },
+  { "seq": 5, "action": "submit", "tileIds": [2, 3] },
+]
 ```
 
 ### 7.4 `match`: nối cặp
@@ -481,12 +573,15 @@ Xem 7.1.
 ### 7.7 `recording`: đọc to (chấm phát âm)
 
 ```jsonc
-{ "template": "recording", "variant": "scripted_pronunciation",
-  "prompt": { "type": "text", "text": "clarify" },      // hoặc audio: nghe mẫu rồi đọc lại
+{
+  "template": "recording",
+  "variant": "scripted_pronunciation",
+  "prompt": { "type": "text", "text": "clarify" }, // hoặc audio: nghe mẫu rồi đọc lại
   "question": "Read this word aloud.",
   "assessment": { "kind": "azurePronunciation" },
-  "ipa": "/ˈklærəfaɪ/",                                  // không có khi meaning chưa có IPA
-  "evaluation": { "acceptedResponses": ["clarify"] } }   // text cần đọc, dùng để chấm on-device
+  "ipa": "/ˈklærəfaɪ/", // không có khi meaning chưa có IPA
+  "evaluation": { "acceptedResponses": ["clarify"] },
+} // text cần đọc, dùng để chấm on-device
 ```
 
 **`ipa`**: cách đọc cần đọc theo, hiện cạnh `prompt`. Một mặt chữ có thể có nhiều cách đọc (bass /bæs/ "cá vược" và /beɪs/ "âm trầm"), nên đây là cách user biết phải đọc theo cách nào. Chỉ hiện ở bước đọc; ở bước `meaningCue` không hiện, vì IPA lộ luôn cách đọc của từ.
@@ -525,11 +620,12 @@ Flow:
 }
 ```
 
-   - `band`: band của tổng điểm (≥90 excellent, ≥80 good, ≥60 fair, còn lại poor; ngưỡng trong `POLICY.speech`). `null` khi `invalid`. Client hiện tiêu đề và màu theo band này, không tự chia ngưỡng.
-   - `syllables`: các âm tiết theo thứ tự đọc. `text` là chữ cái của âm tiết trong từ (để tô màu), `ipa` là cách đọc, `band` good khi `score >= 80`; riêng từ 1 âm tiết thì `band` theo `passed` để màu chữ khớp vòng điểm (client không hiện phần chi tiết khi chỉ có 1 âm tiết). Mảng rỗng khi `invalid` hoặc khi Azure không trả chữ cái theo âm tiết (chỉ en-US có): khi đó không tô màu. Chỉ để hiển thị, không lưu.
+- `band`: band của tổng điểm (≥90 excellent, ≥80 good, ≥60 fair, còn lại poor; ngưỡng trong `POLICY.speech`). `null` khi `invalid`. Client hiện tiêu đề và màu theo band này, không tự chia ngưỡng.
+- `syllables`: các âm tiết theo thứ tự đọc. `text` là chữ cái của âm tiết trong từ (để tô màu), `ipa` là cách đọc, `band` good khi `score >= 80`; riêng từ 1 âm tiết thì `band` theo `passed` để màu chữ khớp vòng điểm (client không hiện phần chi tiết khi chỉ có 1 âm tiết). Mảng rỗng khi `invalid` hoặc khi Azure không trả chữ cái theo âm tiết (chỉ en-US có): khi đó không tô màu. Chỉ để hiển thị, không lưu.
 
-   - Điểm đạt: `accuracyScore >= 80` (`passed`). `validity: "invalid"` nghĩa là không đánh giá được (im lặng, nhiễu, không nhận ra giọng) và `passed = null`: cho phép đọc lại, không phải là fail.
-   - Nên hiển thị kết quả ngay. Được gọi assess nhiều lần (đọc lại), mỗi lần ra một receipt riêng.
+- Điểm đạt: `accuracyScore >= 80` (`passed`). `validity: "invalid"` nghĩa là không đánh giá được (im lặng, nhiễu, không nhận ra giọng) và `passed = null`: cho phép đọc lại, không phải là fail.
+- Nên hiển thị kết quả ngay. Được gọi assess nhiều lần (đọc lại), mỗi lần ra một receipt riêng.
+
 4. Event kết thúc, **đúng một event** trong `events` của task này (trừ khi chấm on-device, xem trên):
    - `{seq:1, action:"assessed", assessmentReceiptId}`: dùng receipt của lần đánh giá cuối cùng người dùng chấp nhận. Receipt thuộc đúng task đó, còn hạn (72 giờ), chưa dùng.
    - `{seq:1, action:"unavailable", reason:"micPermissionDenied"}`: dùng khi không ghi âm được (không có quyền mic, `microphone=false`, thiết bị lỗi, hoặc `503 SPEECH_PROVIDER_UNAVAILABLE`). `reason` tối đa 64 ký tự. Task này không bị tính là sai kỹ năng nói.
@@ -564,8 +660,16 @@ Quy tắc, vi phạm là `422 INVALID_SUBMISSION` và **cả commit bị từ ch
 Response `200`:
 
 ```jsonc
-{ "sessionId": "...", "status": "committed", "committedAt": "...",
-  "summary": { "newWordGoalSlots": 5, "reviewedMeanings": 8, "practiceTasks": 30 } }
+{
+  "sessionId": "...",
+  "status": "committed",
+  "committedAt": "...",
+  "summary": {
+    "newWordGoalSlots": 5,
+    "reviewedMeanings": 8,
+    "practiceTasks": 30,
+  },
+}
 ```
 
 `summary` còn có các khối cho màn kết quả (`review`, `newWords`, `practice`, `speaking`, `needPractice`, `countedAsReview`; `skillChanges` luôn null), xem §15. Bốn số `newWordGoalSlots`, `knownMeanings`, `reviewedMeanings`, `practiceTasks` giữ thêm một release rồi gỡ; client mới không đọc.
@@ -584,23 +688,23 @@ Bỏ session giữa chừng: không gọi gì. Không có kết quả nào đư�
 
 Mọi lỗi có dạng `{code, message, retryable, requestId}`, một số lỗi có thêm `details` (xem mục 12.7). Gửi `requestId` khi báo lỗi.
 
-| HTTP | code | Xử lý ở client |
-|---|---|---|
-| 400 | `VALIDATION_FAILED` | Lỗi body/input, hiển thị `message` hoặc sửa client |
-| 401 | `UNAUTHORIZED` | Refresh token một lần; thất bại thì về màn đăng nhập |
-| 403 | `FORBIDDEN` | Không đủ quyền |
-| 403 | `SESSION_NOT_OWNED` | Session không phải của user. Bỏ session |
-| 404 | `NOT_FOUND` | Không có dữ liệu (ví dụ không có checkpoint challenge) |
-| 409 | `EMAIL_ALREADY_REGISTERED` | Gợi ý đăng nhập |
-| 429 | `RATE_LIMITED` | Quá nhiều request từ một IP (§2, §3.1). Báo user thử lại sau `details.retryAfterSeconds` giây |
-| 409 | `SESSION_PAYLOAD_CONFLICT` | Session đã commit với dữ liệu khác. Gọi `commit-status`, đồng bộ trạng thái |
-| 409 | `SESSION_STALE` | Session đã commit, hoặc một Meaning đã được học ở session khác. Bỏ session, plan lại |
-| 410 | `SESSION_EXPIRED` | Quá 72 giờ. Bỏ session, plan lại |
-| 413 | `PAYLOAD_TOO_LARGE` | Audio vượt 2 MB |
-| 422 | `INVALID_SUBMISSION` | Events không hợp lệ hoặc thiếu kết quả, là lỗi của client. Kiểm tra mục 7 và 8 |
-| 422 | `TASK_DATA_INVALID` | Dữ liệu task lỗi phía server. Báo lỗi, cho bỏ session |
-| 503 | `SPEECH_PROVIDER_UNAVAILABLE`, `AUTH_PROVIDER_UNAVAILABLE` | `retryable: true`, retry với backoff |
-| 500 | `INTERNAL_ERROR` | `retryable: true` |
+| HTTP | code                                                       | Xử lý ở client                                                                                |
+| ---- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 400  | `VALIDATION_FAILED`                                        | Lỗi body/input, hiển thị `message` hoặc sửa client                                            |
+| 401  | `UNAUTHORIZED`                                             | Refresh token một lần; thất bại thì về màn đăng nhập                                          |
+| 403  | `FORBIDDEN`                                                | Không đủ quyền                                                                                |
+| 403  | `SESSION_NOT_OWNED`                                        | Session không phải của user. Bỏ session                                                       |
+| 404  | `NOT_FOUND`                                                | Không có dữ liệu (ví dụ không có checkpoint challenge)                                        |
+| 409  | `EMAIL_ALREADY_REGISTERED`                                 | Gợi ý đăng nhập                                                                               |
+| 429  | `RATE_LIMITED`                                             | Quá nhiều request từ một IP (§2, §3.1). Báo user thử lại sau `details.retryAfterSeconds` giây |
+| 409  | `SESSION_PAYLOAD_CONFLICT`                                 | Session đã commit với dữ liệu khác. Gọi `commit-status`, đồng bộ trạng thái                   |
+| 409  | `SESSION_STALE`                                            | Session đã commit, hoặc một Meaning đã được học ở session khác. Bỏ session, plan lại          |
+| 410  | `SESSION_EXPIRED`                                          | Quá 72 giờ. Bỏ session, plan lại                                                              |
+| 413  | `PAYLOAD_TOO_LARGE`                                        | Audio vượt 2 MB                                                                               |
+| 422  | `INVALID_SUBMISSION`                                       | Events không hợp lệ hoặc thiếu kết quả, là lỗi của client. Kiểm tra mục 7 và 8                |
+| 422  | `TASK_DATA_INVALID`                                        | Dữ liệu task lỗi phía server. Báo lỗi, cho bỏ session                                         |
+| 503  | `SPEECH_PROVIDER_UNAVAILABLE`, `AUTH_PROVIDER_UNAVAILABLE` | `retryable: true`, retry với backoff                                                          |
+| 500  | `INTERNAL_ERROR`                                           | `retryable: true`                                                                             |
 
 Với `retryable: true`, retry có backoff. Riêng commit retry nguyên body.
 
@@ -657,9 +761,9 @@ Lưu ý: nhập dạng biến thể như "ran" có thể trả về `existing` v
 
 Body:
 
-| Field | Kiểu | Ràng buộc |
-|---|---|---|
-| `text` | string | Bắt buộc, 1 đến 64 ký tự. Chỉ chữ cái, dấu cách, `-`, `'`; phải bắt đầu bằng chữ cái |
+| Field     | Kiểu   | Ràng buộc                                                                                                                 |
+| --------- | ------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `text`    | string | Bắt buộc, 1 đến 64 ký tự. Chỉ chữ cái, dấu cách, `-`, `'`; phải bắt đầu bằng chữ cái                                      |
 | `context` | string | Tuỳ chọn, tối đa 200 ký tự. Mô tả nghĩa cần học; chỉ có tác dụng khi từ đã tồn tại. Nghĩa tạo ra chỉ thuộc riêng user này |
 
 Trả `200`. Khi phải gọi AI, request có thể mất vài chục giây: đặt timeout client ít nhất **65 giây** và hiện trạng thái đang tải.
@@ -682,7 +786,11 @@ Trả `200`. Khi phải gọi AI, request có thể mất vài chục giây: đ�
       "meaningText": "bờ sông",
       "definitionText": "Dải đất ven sông.",
       "examples": [
-        { "text": "We sat on the bank.", "translation": "Chúng tôi ngồi trên bờ sông.", "targetLocator": { "start": 14, "end": 18 } }
+        {
+          "text": "We sat on the bank.",
+          "translation": "Chúng tôi ngồi trên bờ sông.",
+          "targetLocator": { "start": 14, "end": 18 }
+        }
       ]
     },
     {
@@ -696,19 +804,29 @@ Trả `200`. Khi phải gọi AI, request có thể mất vài chục giây: đ�
       "meaningText": "nghiêng",
       "definitionText": "Nghiêng sang một bên khi rẽ.",
       "examples": [
-        { "text": "The plane began to bank.", "translation": "Máy bay bắt đầu nghiêng.", "targetLocator": { "start": 19, "end": 23 } }
+        {
+          "text": "The plane began to bank.",
+          "translation": "Máy bay bắt đầu nghiêng.",
+          "targetLocator": { "start": 19, "end": 23 }
+        }
       ]
     },
-    { "meaningId": "01a4...", "status": "unavailable", "partOfSpeech": "noun", "inRoadmap": false, "learned": false }
+    {
+      "meaningId": "01a4...",
+      "status": "unavailable",
+      "partOfSpeech": "noun",
+      "inRoadmap": false,
+      "learned": false
+    }
   ]
 }
 ```
 
-| `status` | Ý nghĩa | Cách thêm |
-|---|---|---|
-| `available` | Đã có bằng ngôn ngữ của user | `{ meaningId }` |
-| `translation_draft` | Có sẵn nhưng chưa có ngôn ngữ của user; AI vừa dịch để xem trước | `{ draftId }` từ chính phần tử đó |
-| `unavailable` | Admin đã gỡ hoặc đang biên tập. Không có `meaningText`, `definitionText`, `examples` | Không thêm được |
+| `status`            | Ý nghĩa                                                                              | Cách thêm                         |
+| ------------------- | ------------------------------------------------------------------------------------ | --------------------------------- |
+| `available`         | Đã có bằng ngôn ngữ của user                                                         | `{ meaningId }`                   |
+| `translation_draft` | Có sẵn nhưng chưa có ngôn ngữ của user; AI vừa dịch để xem trước                     | `{ draftId }` từ chính phần tử đó |
+| `unavailable`       | Admin đã gỡ hoặc đang biên tập. Không có `meaningText`, `definitionText`, `examples` | Không thêm được                   |
 
 `ipa` là phiên âm en-US, có thể vắng (luôn vắng với `unavailable`).
 
@@ -760,7 +878,11 @@ Gửi đúng một trong hai dạng:
 ```
 
 ```json
-{ "draftId": "01a5...", "senseIndex": 0, "edits": { "meaningText": "may mắn tình cờ" } }
+{
+  "draftId": "01a5...",
+  "senseIndex": 0,
+  "edits": { "meaningText": "may mắn tình cờ" }
+}
 ```
 
 - `senseIndex` mặc định `0`, là vị trí trong `senses`. Bỏ qua với `translation_draft`.
@@ -792,7 +914,11 @@ Trả `201`:
       "meaningText": "may mắn tình cờ",
       "definitionText": "Việc tìm thấy điều tốt đẹp một cách tình cờ.",
       "examples": [
-        { "text": "Meeting her was pure serendipity.", "translation": "Gặp cô ấy hoàn toàn là một sự tình cờ may mắn.", "targetLocator": { "start": 21, "end": 32 } }
+        {
+          "text": "Meeting her was pure serendipity.",
+          "translation": "Gặp cô ấy hoàn toàn là một sự tình cờ may mắn.",
+          "targetLocator": { "start": 21, "end": 32 }
+        }
       ],
       "ipa": "/ˌserənˈdipəti/",
       "audioUrl": "https://...mp3",
@@ -804,14 +930,14 @@ Trả `201`:
 }
 ```
 
-| Field | Xử lý trên UI |
-|---|---|
-| `meaningText`, `definitionText`, `examples` | Đã áp bản sửa của user. `null` khi `translationPending` hoặc `recalled` |
-| `ipa` | `null` khi `translationPending` hoặc `recalled` |
-| `audioUrl` | Có thể `null`: ẩn nút phát |
-| `overridden` | `true`: hiện nút "Khôi phục bản gốc" |
-| `translationPending` | `true` sau khi user đổi `explanationLocale`: hiện "Đang dịch". Từ tạm không vào session, backend tự dịch dần, có thể mất tới vài chục phút |
-| `recalled` | `true`: admin đã gỡ. Hiện "Không còn khả dụng", chỉ cho xoá |
+| Field                                       | Xử lý trên UI                                                                                                                              |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `meaningText`, `definitionText`, `examples` | Đã áp bản sửa của user. `null` khi `translationPending` hoặc `recalled`                                                                    |
+| `ipa`                                       | `null` khi `translationPending` hoặc `recalled`                                                                                            |
+| `audioUrl`                                  | Có thể `null`: ẩn nút phát                                                                                                                 |
+| `overridden`                                | `true`: hiện nút "Khôi phục bản gốc"                                                                                                       |
+| `translationPending`                        | `true` sau khi user đổi `explanationLocale`: hiện "Đang dịch". Từ tạm không vào session, backend tự dịch dần, có thể mất tới vài chục phút |
+| `recalled`                                  | `true`: admin đã gỡ. Hiện "Không còn khả dụng", chỉ cho xoá                                                                                |
 
 `DELETE /v1/custom-words/{meaningId}` trả `200 { meaningId, removed: true }`, hoặc `404` nếu từ không có trong lộ trình. Từ không còn được lên lịch ôn, bản sửa riêng bị xoá. Lịch sử học được giữ nguyên, và từ vẫn có thể xuất hiện trong mode `random`.
 
@@ -824,7 +950,11 @@ Trả `201`:
   "meaningText": "may mắn tình cờ",
   "definitionText": "Định nghĩa theo cách của tôi.",
   "examples": [
-    { "text": "What a serendipity!", "translation": "Thật may mắn!", "targetLocator": { "start": 7, "end": 18 } }
+    {
+      "text": "What a serendipity!",
+      "translation": "Thật may mắn!",
+      "targetLocator": { "start": 7, "end": 18 }
+    }
   ]
 }
 ```
@@ -841,14 +971,14 @@ Trả `201`:
 
 Theo định dạng ở mục 9.
 
-| HTTP | `code` | Khi nào | Client xử lý |
-|---|---|---|---|
-| 400 | `VALIDATION_FAILED` | Text sai định dạng, field lạ, `targetLocator` sai | Sửa lỗi nhập |
-| 409 | `WORD_ALREADY_EXISTS` | Bản nháp đã cũ vì từ vừa được thêm từ nguồn khác | Tự gọi lại lookup |
-| 422 | `CUSTOM_WORD_INVALID` | `draftId` không tồn tại, thuộc ngôn ngữ khác, hoặc sai `senseIndex` | Tự gọi lại lookup |
-| 422 | `CUSTOM_WORD_UNAVAILABLE` | Nghĩa đã bị gỡ hoặc chưa có ở ngôn ngữ này | Gọi lại lookup để cập nhật trạng thái |
-| 429 | `CUSTOM_WORD_LIMIT_REACHED` | Hết 30 lần tạo bằng AI trong ngày (UTC), lộ trình đủ 500 từ, hoặc từ đã đủ 8 nghĩa | Hiện thông báo chung. Không tự retry |
-| 503 | `LEXICAL_PROVIDER_UNAVAILABLE` | AI lỗi hoặc chưa cấu hình; `retryable: true` | Cho user thử lại |
+| HTTP | `code`                         | Khi nào                                                                            | Client xử lý                          |
+| ---- | ------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------- |
+| 400  | `VALIDATION_FAILED`            | Text sai định dạng, field lạ, `targetLocator` sai                                  | Sửa lỗi nhập                          |
+| 409  | `WORD_ALREADY_EXISTS`          | Bản nháp đã cũ vì từ vừa được thêm từ nguồn khác                                   | Tự gọi lại lookup                     |
+| 422  | `CUSTOM_WORD_INVALID`          | `draftId` không tồn tại, thuộc ngôn ngữ khác, hoặc sai `senseIndex`                | Tự gọi lại lookup                     |
+| 422  | `CUSTOM_WORD_UNAVAILABLE`      | Nghĩa đã bị gỡ hoặc chưa có ở ngôn ngữ này                                         | Gọi lại lookup để cập nhật trạng thái |
+| 429  | `CUSTOM_WORD_LIMIT_REACHED`    | Hết 30 lần tạo bằng AI trong ngày (UTC), lộ trình đủ 500 từ, hoặc từ đã đủ 8 nghĩa | Hiện thông báo chung. Không tự retry  |
+| 503  | `LEXICAL_PROVIDER_UNAVAILABLE` | AI lỗi hoặc chưa cấu hình; `retryable: true`                                       | Cho user thử lại                      |
 
 Từ đã có sẵn hoặc bản nháp đã lưu không tính vào hạn mức 30 lần.
 
@@ -915,13 +1045,43 @@ Chỉ đọc, không tạo gì.
 Body `{}` hoặc `{ "boardRefills": ["together", "staggered"] }`: các luật nạp ô (12.3 mục 1) client replay được. Server chỉ phát `staggered` khi client liệt kê nó và level có `visiblePairs >= 3`; còn lại là `together`. Response `201`:
 
 ```jsonc
-{ "runId": "...", "status": "issued", "gameMode": "match_madness", "chapterNo": 1, "levelNo": 2,
-  "policyVersion": "match-madness-trial-v2", "contentVersion": 1, "explanationLocale": "vi-VN",
-  "goalMatches": 12, "visiblePairs": 4, "timeLimitMs": 90000, "minMatchesBetweenRepeats": 3,
-  "starCriteria": { "two": { "maxElapsedMs": 80000, "maxMistakes": 3 }, "three": { "maxElapsedMs": 60000, "maxMistakes": 1 } },
-  "score": { "match": 100, "streakStep": 10, "maxStreakSteps": 5, "mistake": 20, "perSecondLeft": 5 },
-  "refill": "staggered", "boardSeed": "9f2c...", "expiresAt": "2026-11-10T14:45:00.000Z",
-  "pairs": [ { "pairId": "...", "wordTileId": "...", "meaningTileId": "...", "word": "reimburse", "meaning": "hoàn trả chi phí" } ] }
+{
+  "runId": "...",
+  "status": "issued",
+  "gameMode": "match_madness",
+  "chapterNo": 1,
+  "levelNo": 2,
+  "policyVersion": "match-madness-trial-v2",
+  "contentVersion": 1,
+  "explanationLocale": "vi-VN",
+  "goalMatches": 12,
+  "visiblePairs": 4,
+  "timeLimitMs": 90000,
+  "minMatchesBetweenRepeats": 3,
+  "starCriteria": {
+    "two": { "maxElapsedMs": 80000, "maxMistakes": 3 },
+    "three": { "maxElapsedMs": 60000, "maxMistakes": 1 },
+  },
+  "score": {
+    "match": 100,
+    "streakStep": 10,
+    "maxStreakSteps": 5,
+    "mistake": 20,
+    "perSecondLeft": 5,
+  },
+  "refill": "staggered",
+  "boardSeed": "9f2c...",
+  "expiresAt": "2026-11-10T14:45:00.000Z",
+  "pairs": [
+    {
+      "pairId": "...",
+      "wordTileId": "...",
+      "meaningTileId": "...",
+      "word": "reimburse",
+      "meaning": "hoàn trả chi phí",
+    },
+  ],
+}
 ```
 
 - `pairs` có đúng `goalMatches` phần tử, theo **thứ tự hàng đợi**. Level 3 có 16 lượt từ 12–15 nghĩa: một nghĩa có thể xuất hiện 2 lần, mỗi lần một `pairId`/tile id riêng, cùng `word`/`meaning`.
@@ -944,6 +1104,7 @@ Server chấm lại bằng đúng các luật này, nên client lệch luật s�
      Vì thế hai thẻ vừa hiện không bao giờ là một cặp (trừ bàn đầu và bàn trống), luôn có ít nhất một cặp ghép được, và mỗi cột có tối đa một thẻ chưa có cặp trên bàn. Chọn thẻ đó vẫn được; nối nó với bất kỳ thẻ nào là **sai** (`false`, không phải tile lạ). Ví dụ `visiblePairs` 4, hàng đợi A B C D E F: bàn đầu A B C D | A B C D; nối B → từ A C D E, nghĩa A C D F; nối A → từ C D E F, nghĩa C D F E.
 
    `test/fixtures/match-madness-replay.json` có một run `together` và một run `staggered` (thứ tự cột sau mỗi cặp đúng, events, kết quả) sinh từ code server: client phải tái tạo đúng từng bước.
+
 2. **Thứ tự cột** (tính lại lúc đầu và sau mỗi cặp đúng; sai thì không đổi): với mỗi tile đang hiện, `h = lowercase hex SHA256(UTF8(boardSeed + "|" + correctCount + "|" + side + "|" + tileId))`, `side` là `word` hoặc `meaning`; xếp tăng dần theo `h` (trùng thì theo `tileId`). Hai cột xếp độc lập. Test vector (seed `00112233445566778899aabbccddeeff`, tileId `018f0000-0000-7000-8000-000000000001`, count 0, side `word`) → `a1eedcdd4a2b5f8ffd4f2133437cc340a0fcb76214ccc2dd789dbc2aac1a8158`. Có thể animate ≤ 200 ms; reduce-motion thì đổi ngay.
 3. **Nối:** chạm một thẻ word + một thẻ meaning, thứ tự nào cũng được; chạm thẻ khác cùng cột thì đổi lựa chọn. Đúng khi cả hai thẻ cùng `pairId`. Sai: hai thẻ vẫn ở lại, combo về 0. Không có hint, check hay reveal.
 4. **Điểm** (chỉ để vui, không dùng mở khoá), theo `score` của plan: mỗi cặp đúng `match + streakStep × min(combo, maxStreakSteps)` với combo tính cả cặp vừa nối; mỗi lần sai `−mistake`; qua màn cộng `perSecondLeft × floor((timeLimitMs − elapsedMs) / 1000)`; tổng không âm (chỉ kẹp ở cuối, không kẹp từng bước). Luật điểm đóng băng trong plan lúc tạo run. Client hiện điểm tạm thời; điểm chính thức là `result.score` sau commit.
@@ -953,20 +1114,50 @@ Server chấm lại bằng đúng các luật này, nên client lệch luật s�
 - `POST /v1/challenge/runs/{runId}/start` body `{}` → `200 {runId, status: "started", startedAt, timeLimitMs}`. Gọi lại trả đúng `startedAt` cũ. Chỉ bắt đầu đếm giờ **sau** khi có response. Từ lúc start có 15 phút để commit (kể cả retry).
 - `POST /v1/challenge/runs/{runId}/commit`:
   ```jsonc
-  { "events": [
-      { "seq": 1, "type": "match", "elapsedMs": 1840, "wordTileId": "...", "meaningTileId": "..." },
-      { "seq": 2, "type": "match", "elapsedMs": 3020, "wordTileId": "...", "meaningTileId": "..." } ],
-    "endedReason": "quit", "endedElapsedMs": 3020 }
+  {
+    "events": [
+      {
+        "seq": 1,
+        "type": "match",
+        "elapsedMs": 1840,
+        "wordTileId": "...",
+        "meaningTileId": "...",
+      },
+      {
+        "seq": 2,
+        "type": "match",
+        "elapsedMs": 3020,
+        "wordTileId": "...",
+        "meaningTileId": "...",
+      },
+    ],
+    "endedReason": "quit",
+    "endedElapsedMs": 3020,
+  }
   ```
+
   - Mỗi lần nối (đúng hoặc sai) là một event. `seq` liên tiếp từ 1. `elapsedMs` = thời gian monotonic từ lúc nhận response start, số nguyên, tăng ngặt, ≤ 90000. Tối đa 200 events.
   - `goal_reached`: event cuối là cặp đúng thứ `goalMatches`, `endedElapsedMs` = `elapsedMs` của event đó. `time_up`: chưa đủ, `endedElapsedMs = 90000`. `quit`: chưa đủ, `lastEvent.elapsedMs ≤ endedElapsedMs < 90000`.
   - Đồng hồ không dừng khi app vào background: quay lại mà quá hạn thì commit `time_up`.
   - Response `200`:
     ```jsonc
-    { "runId": "...", "status": "committed",
-      "result": { "outcome": "cleared", "starsThisRun": 2, "bestStars": 2, "correctMatches": 12, "mistakes": 1,
-                  "longestCombo": 8, "elapsedMs": 68600, "score": 1685, "bestScore": 1685 },
-      "unlock": { "kind": "level", "chapterNo": 1, "levelNo": 3 }, "nextAction": "play_next_level" }
+    {
+      "runId": "...",
+      "status": "committed",
+      "result": {
+        "outcome": "cleared",
+        "starsThisRun": 2,
+        "bestStars": 2,
+        "correctMatches": 12,
+        "mistakes": 1,
+        "longestCombo": 8,
+        "elapsedMs": 68600,
+        "score": 1685,
+        "bestScore": 1685,
+      },
+      "unlock": { "kind": "level", "chapterNo": 1, "levelNo": 3 },
+      "nextAction": "play_next_level",
+    }
     ```
   - `outcome`: `cleared | failed | quit`. `failed`/`quit` luôn 0 sao.
   - `unlock.kind`: `level` (qua level lần đầu, mở level sau), `chapter_ready` (qua level 3 lần đầu và đã đủ từ cho chapter sau), `needs_vocabulary` (qua level 3 nhưng thiếu từ; có `eligibleNewCount`, `requiredNewCount`), `none` (chơi lại, thua hoặc bỏ).
@@ -986,27 +1177,29 @@ Server chấm lại bằng đúng các luật này, nên client lệch luật s�
 
 ### 12.7 Lỗi
 
-| HTTP | `code` | Client xử lý |
-|---|---|---|
-| 403 | `CHALLENGE_LEVEL_LOCKED` | Level/chapter chưa mở. Về map |
-| 404 | `CHALLENGE_RUN_NOT_FOUND` | Run không tồn tại hoặc của user khác. Về map |
-| 409 | `CHALLENGE_RUN_ACTIVE` | Còn run đang mở, `details.runId`. Tiếp tục hoặc `quit` |
-| 409 | `CHALLENGE_RUN_NOT_STARTED` | Commit khi chưa start. Gọi start |
-| 409 | `CHALLENGE_COMMIT_CONFLICT` | Run đã kết thúc với body khác. Gọi `status`, không tạo lại body |
-| 409 | `CHALLENGE_NOT_ENOUGH_VOCABULARY` | `details: {eligibleNewCount, requiredNewCount}`. CTA về Daily |
-| 409 | `CHALLENGE_CONTENT_UNAVAILABLE` | Học thêm từ rồi thử lại |
-| 410 | `CHALLENGE_RUN_EXPIRED` | Run hết hạn hoặc đã bỏ. Tạo run mới |
-| 422 | `CHALLENGE_INVALID_EVENTS` | Events không khớp luật 12.3 hoặc `elapsedMs` dài hơn thời gian thực từ lúc start. Bỏ run, log `requestId` |
+| HTTP | `code`                            | Client xử lý                                                                                              |
+| ---- | --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 403  | `CHALLENGE_LEVEL_LOCKED`          | Level/chapter chưa mở. Về map                                                                             |
+| 404  | `CHALLENGE_RUN_NOT_FOUND`         | Run không tồn tại hoặc của user khác. Về map                                                              |
+| 409  | `CHALLENGE_RUN_ACTIVE`            | Còn run đang mở, `details.runId`. Tiếp tục hoặc `quit`                                                    |
+| 409  | `CHALLENGE_RUN_NOT_STARTED`       | Commit khi chưa start. Gọi start                                                                          |
+| 409  | `CHALLENGE_COMMIT_CONFLICT`       | Run đã kết thúc với body khác. Gọi `status`, không tạo lại body                                           |
+| 409  | `CHALLENGE_NOT_ENOUGH_VOCABULARY` | `details: {eligibleNewCount, requiredNewCount}`. CTA về Daily                                             |
+| 409  | `CHALLENGE_CONTENT_UNAVAILABLE`   | Học thêm từ rồi thử lại                                                                                   |
+| 410  | `CHALLENGE_RUN_EXPIRED`           | Run hết hạn hoặc đã bỏ. Tạo run mới                                                                       |
+| 422  | `CHALLENGE_INVALID_EVENTS`        | Events không khớp luật 12.3 hoặc `elapsedMs` dài hơn thời gian thực từ lúc start. Bỏ run, log `requestId` |
 
 ## 13. Hết từ mới, nợ ôn và "Tôi biết từ này"
 
 Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `POLICY.reviewLoad` và đang là giá trị thử nghiệm.
 
 ### 13.1 Nguồn từ
+
 - Scope (Collection + các Topic đã chọn) chỉ quyết định **từ mới**. Phần ôn của daily, Random "Tất cả" và Weak lấy mọi nghĩa đã học, trừ nghĩa chỉ thuộc Collection đang tạm dừng (§13.5).
 - Đổi scope không đổi tiến trình. Nghĩa đã học ở chỗ khác không bị dạy lại.
 
 ### 13.2 `GET /v1/me/learn-home`: thêm ba khối
+
 ```jsonc
 "scope": { "status": "ok | low | exhausted", "remainingNewMeanings": 14, "pendingCustomMeanings": 0, "sessionsLeftEstimate": 3,
            "remainingNewWords": 12, "pendingCustomWords": 0, "remainingExpansions": 3,
@@ -1020,6 +1213,7 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 "sessionSize": { "mode": "auto | fixed", "sessionMinutes": 10 /* null ở Tự chọn */, "estimatedMinutes": 9,
                  "content": { "reviews": 10, "newWords": 2, "expansions": 2 } }
 ```
+
 - `sessionSize.content` là nội dung buổi daily kế tiếp đúng như planner sẽ chọn. Thẻ "Bài học hôm nay" hiển thị `newWords` và `expansions` từ đây ("2 từ mới · 2 nghĩa mới"). `expansions` chỉ đếm từ đã biết có thể mở rộng ngay (lộ trình riêng, hoặc từ đã nhớ chắc), mỗi từ một nghĩa. Ở Tự động, chỗ mở rộng không dùng hết được chuyển sang từ mới, nên `content.newWords` có thể lớn hơn `effectiveNewPerSession`.
 - `sessionSize.estimatedMinutes` là thời lượng ước tính của buổi daily kế tiếp (theo `content` và `dailySpeaking`). Tự chọn: hiện "≈ 12 phút". Tự động: hiện "Khoảng 10 phút" theo `sessionMinutes`; `estimatedMinutes` có thể nhỏ hơn khi không còn đủ nội dung. 0 khi không có gì để học.
 - Ở Tự động, `dueCap` và `effectiveNewPerSession` là phần chia của thời lượng (§13.7), `newWordReason: "goal"` nghĩa là theo thời lượng, `override` luôn `null`, `autoBalance` và `promptChoice` luôn `false`.
@@ -1032,11 +1226,13 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 - `checkpoint_gate` được giữ chỗ và hiện không bao giờ xuất hiện.
 
 ### 13.3 Plan daily
+
 - Body nhận thêm:
   - `reviewOnly: true`: chỉ ôn, không từ mới, không chiếm slot Journey;
   - `knownCheck: true` (§13.6).
 
   Gửi các trường này với mode khác daily thì trả 400.
+
 - Response daily có thêm `newWords: {requested, issued, expansions, withheldReason}`, kể cả khi plan rỗng (`sessionId: null`). `issued` chỉ đếm từ mới; `expansions` là số nghĩa mở rộng đã phát hành (không tính vào `requested`/`issued`).
   - `withheldReason` là `null | review_only | user_override | auto_balanced | scope_limited | scope_exhausted | checkpoint_gate | free_limit` (`free_limit`: §16).
   - **Client chỉ tự plan tiếp daily khi `withheldReason == null`.** Mọi lý do khác thì đi thẳng tới màn kết quả.
@@ -1044,10 +1240,12 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 - Plan daily có thêm `reviewWords: [{wordId, meaningId, lemma, sourceTopic}]`, gồm đúng các từ plan này ôn, dùng cho màn "Ôn từ bạn đã học".
 
 ### 13.4 Commit
+
 - Response có thêm `scopeEvents: {completedTopicIds, scopeExhausted, collectionCompleted}`. Trường này chỉ có giá trị ở commit làm số từ mới về 0. Retry trả đúng sự kiện cũ.
 - `summary.knownMeanings` là số từ qua "Tôi biết từ này" (sắp gỡ; dùng `summary.newWords.groups.known`, §15).
 
 ### 13.5 Settings, giảm tạm thời, tạm dừng ôn
+
 - `PUT /v1/me/settings` nhận thêm `autoBalanceNewWords`. Đổi `dailyNewWordGoal` hoặc chuyển sang Tự động thì override bị hủy. `autoBalanceNewWords`, override và Review Load Choice chỉ áp dụng ở chế độ Tự chọn: ở Tự động giá trị `autoBalanceNewWords` đã lưu được giữ nhưng bị bỏ qua. `GET /v1/me` trả các cột mới trong `settings` và `reviewPauses: [{collectionId, pausedAt}]`.
 - `PUT /v1/me/new-word-override {value, mode, until?}` trả `{override}`:
   - `value` từ 1 đến goal − 1, ngoài khoảng thì trả 400;
@@ -1056,11 +1254,13 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
   - ở chế độ Tự động: `409 NEW_WORD_OVERRIDE_AUTO_MODE` (ẩn nút "giảm tạm thời").
 
   `DELETE /v1/me/new-word-override` để hủy. `until_backlog_clear` tự hết ở commit đầu tiên còn ≤ 10 từ chờ ôn.
+
 - `PUT|DELETE /v1/me/review-pauses/{collectionId}`:
   - collection không tồn tại hoặc chưa publish: 404;
   - là active collection: `422 REVIEW_PAUSE_ACTIVE_COLLECTION`.
 
   Nghĩa thuộc cả Collection tạm dừng và active collection vẫn được ôn. Từ tự thêm không bao giờ bị tạm dừng.
+
 - Random practice nhận `filter`: `{collectionId}`, `{topicIds: [...]}` (1–100) hoặc `{customOnly: true}`.
   - Collection hoặc Topic không tồn tại: 404. Mảng rỗng: 400.
   - Không có nghĩa nào khớp thì trả plan rỗng.
@@ -1069,12 +1269,14 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 - `GET /v1/me/journey` và `GET /v1/me/challenge-map` có thêm `newWordsBlockedReason`: `scope_exhausted` hoặc null.
 
 ### 13.7 Chế độ Tự động: chia thời lượng
+
 - Mỗi lần plan daily (và mỗi lần mở learn-home), server quy `sessionMinutes` ra số item bằng thời gian ước tính từng loại bài (`POLICY.sessionBudget`, giá trị thử nghiệm). Một từ ôn là một bài; một từ mới hoặc mở rộng là thẻ học + 4 bài; `dailySpeaking` bật (và `capabilities.microphone`) thì tính thêm phần ghi âm.
 - Thứ tự: **ôn đến hạn** trước, tối đa 60% thời lượng khi còn nội dung mới; **từ mới** ít nhất 2 khi scope còn; rồi **mở rộng** (tối đa 3); thời gian còn lại cho thêm từ mới (tối đa 20). Hết nội dung mới thì phần ôn lấy cả buổi. `reviewsPerSession` đã chọn vẫn là giới hạn trên của phần ôn.
 - Plan daily: `newWords.requested` là số từ mới theo thời lượng. Scope hết từ mới: `requested` là 2, `issued: 0`, `withheldReason: "scope_exhausted"`. Free limit vẫn cắt phần từ mới như Tự chọn (`free_limit`).
 - Thời lượng chỉ là ước lượng ("khoảng"), không phải giới hạn cứng: client không đếm giờ, không cắt buổi.
 
 ### 13.6 "Tôi biết từ này" (thử nghiệm, bật bằng `knownCheck: true`)
+
 - Ngay trước mỗi Learn card có một task `typing` với `phase: "known_check"`. Learn step có thêm `knownCheckTaskId` và `skippableTaskIds`.
 - Hỏi người dùng trước khi hiện card:
   - **Chọn "Học":** bỏ qua task check (không gửi kết quả), học như bình thường.
@@ -1097,12 +1299,12 @@ Theo "Syll — Ranking & Tier" v1.2. Mọi con số là thử nghiệm và lấy
 
 ### 14.1 Cách tính LP (để hiển thị, không để client tự tính)
 
-| Loại | LP | Khi nào |
-| --- | --- | --- |
-| `new_meaning_completed` | +5 | Học xong một Meaning mới trong `daily`. Mỗi Meaning chỉ một lần trọn đời. Từ tự tạo: tối đa 5 Meaning/ngày UTC |
-| `due_review_completed` | +4 | Ôn một Meaning đã đến hạn từ lúc plan. Cách lần trước ≥ 20 giờ, tối đa 3 lần/7 ngày |
-| `extra_practice_completed` | +1 | Luyện thêm trong `random_practice`, `weak_words_practice`, `checkpoint_challenge`. Mỗi Meaning 1 lần/ngày, tối đa 10 LP/ngày, không áp dụng cho từ vừa học hôm đó. `speaking_practice` chưa có LP (ghi âm nhắm phát âm, không nhắm Meaning; xem DECISIONS "Skill system removed") |
-| Known check đúng | 0 | |
+| Loại                       | LP  | Khi nào                                                                                                                                                                                                                                                                           |
+| -------------------------- | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `new_meaning_completed`    | +5  | Học xong một Meaning mới trong `daily`. Mỗi Meaning chỉ một lần trọn đời. Từ tự tạo: tối đa 5 Meaning/ngày UTC                                                                                                                                                                    |
+| `due_review_completed`     | +4  | Ôn một Meaning đã đến hạn từ lúc plan. Cách lần trước ≥ 20 giờ, tối đa 3 lần/7 ngày                                                                                                                                                                                               |
+| `extra_practice_completed` | +1  | Luyện thêm trong `random_practice`, `weak_words_practice`, `checkpoint_challenge`. Mỗi Meaning 1 lần/ngày, tối đa 10 LP/ngày, không áp dụng cho từ vừa học hôm đó. `speaking_practice` chưa có LP (ghi âm nhắm phát âm, không nhắm Meaning; xem DECISIONS "Skill system removed") |
+| Known check đúng           | 0   |                                                                                                                                                                                                                                                                                   |
 
 - Đúng hay sai không đổi LP; chỉ cần đã thật sự trả lời (có submit). Chỉ reveal hoặc `unavailable` thì không được LP.
 - Một ngày UTC là **ngày học hợp lệ** khi tổng LP ≥ 5 (`minQualifiedDayLP`).
@@ -1110,13 +1312,29 @@ Theo "Syll — Ranking & Tier" v1.2. Mọi con số là thử nghiệm và lấy
 ### 14.2 Commit trả thêm
 
 ```jsonc
-{ "...": "các field cũ",
-  "lp": { "earned": 18, "breakdown": { "newMeaningLP": 10, "dueReviewLP": 8, "extraPracticeLP": 0 },
-          "lpPolicyVersion": "lp_effort_trial_v1", "weeklyLP": 330, "lifetimeLP": 12468 },
-  "tier": { "level": 6, "key": "dedicated", "lifetimeActiveDays": 300,
-            "tierUps": [ { "level": 6, "key": "dedicated", "unlockedAt": "..." } ],
-            "nextTier": { "level": 7, "key": "lasting_mark", "minLifetimeLP": 20000, "minLifetimeActiveDays": 365 } },
-  "ranking": { "weeklyLP": 330, "listed": true } }
+{
+  "...": "các field cũ",
+  "lp": {
+    "earned": 18,
+    "breakdown": { "newMeaningLP": 10, "dueReviewLP": 8, "extraPracticeLP": 0 },
+    "lpPolicyVersion": "lp_effort_trial_v1",
+    "weeklyLP": 330,
+    "lifetimeLP": 12468,
+  },
+  "tier": {
+    "level": 6,
+    "key": "dedicated",
+    "lifetimeActiveDays": 300,
+    "tierUps": [{ "level": 6, "key": "dedicated", "unlockedAt": "..." }],
+    "nextTier": {
+      "level": 7,
+      "key": "lasting_mark",
+      "minLifetimeLP": 20000,
+      "minLifetimeActiveDays": 365,
+    },
+  },
+  "ranking": { "weeklyLP": 330, "listed": true },
+}
 ```
 
 - `tier.level = 0`, `key = null` nghĩa là chưa mở Tier nào. Đừng hiển thị "Tier 0".
@@ -1143,11 +1361,25 @@ Theo "Syll — Ranking & Tier" v1.2. Mọi con số là thử nghiệm và lấy
 `GET /v1/me/tier`:
 
 ```jsonc
-{ "level": 3, "key": "building_up", "lifetimeLP": 1250, "lifetimeActiveDays": 86,
-  "nextTier": { "level": 4, "key": "steady_effort", "minLifetimeLP": 1500, "minLifetimeActiveDays": 0, "remainingLP": 250, "remainingActiveDays": 0 },
+{
+  "level": 3,
+  "key": "building_up",
+  "lifetimeLP": 1250,
+  "lifetimeActiveDays": 86,
+  "nextTier": {
+    "level": 4,
+    "key": "steady_effort",
+    "minLifetimeLP": 1500,
+    "minLifetimeActiveDays": 0,
+    "remainingLP": 250,
+    "remainingActiveDays": 0,
+  },
   "minQualifiedDayLP": 5,
-  "milestones": [ { "level": 1, "key": "first_steps", "unlockedAt": "...", "source": "live" } ],
-  "tierPolicyVersion": "tier_lifetime_lp_v2" }
+  "milestones": [
+    { "level": 1, "key": "first_steps", "unlockedAt": "...", "source": "live" },
+  ],
+  "tierPolicyVersion": "tier_lifetime_lp_v2",
+}
 ```
 
 - Tier chỉ tính theo LP tích lũy (`tier_lifetime_lp_v2`). `lifetimeActiveDays` vẫn được đếm và gửi, nhưng `minLifetimeActiveDays` luôn là 0, không chặn Tier nào. Client chỉ hiện một thanh tiến độ LP.
@@ -1184,8 +1416,10 @@ Countdown reset tính từ `weekEndsAt` theo giờ thiết bị.
 `GET /v1/me/ranking/history?weeks=8` trả về:
 
 ```jsonc
-{ "currentWeek": { "weekStart": "...", "weeklyLP": 120 },
-  "weeks": [ { "weekStart": "...", "weeklyLP": 300, "rank": 42 } ] }
+{
+  "currentWeek": { "weekStart": "...", "weeklyLP": 120 },
+  "weeks": [{ "weekStart": "...", "weeklyLP": 300, "rank": 42 }],
+}
 ```
 
 - `weeks` gồm các tuần đã chốt, mới nhất trước.
@@ -1216,15 +1450,16 @@ Spec: "Session Result Statistics v1" (repo iOS). Mọi nhóm do server suy ra t�
 
 Từ ở nhóm yếu hơn (`review.shaky` / `relearn`, `newWords.retried` / `revealed`) có thêm `cause`: câu trả lời đã quyết định nhóm, lấy cái nặng nhất, hoà thì task sớm hơn. `struggledAt` (`spelling|listening|speaking`) là kỹ năng của task đó, khi task có luyện kỹ năng; task chỉ kiểm tra nghĩa (select chữ, match) không có `struggledAt`. Giá trị `cause` (client phải chịu được giá trị lạ):
 
-| `cause` | Nghĩa |
-| --- | --- |
-| `revealed` | Xem đáp án |
-| `out_of_tries` | Gõ/nhớ sai hết lượt |
-| `wrong_choice` | Chọn nhầm đáp án (kể cả đúng ở lần sau) |
-| `not_passed` | Ghi âm chấm chưa đạt |
-| `retried` | Phải thử lại mới đúng |
-| `hinted` | Dùng gợi ý |
-| `primed` | Vừa thấy từ ngay bước trước, nên lần đúng không được tính là tự nhớ |
+| `cause`        | Nghĩa                                                               |
+| -------------- | ------------------------------------------------------------------- |
+| `revealed`     | Xem đáp án                                                          |
+| `out_of_tries` | Gõ/nhớ sai hết lượt                                                 |
+| `wrong_choice` | Chọn nhầm đáp án (kể cả đúng ở lần sau)                             |
+| `not_passed`   | Ghi âm chấm chưa đạt                                                |
+| `retried`      | Phải thử lại mới đúng                                               |
+| `hinted`       | Dùng gợi ý                                                          |
+| `primed`       | Vừa thấy từ ngay bước trước, nên lần đúng không được tính là tự nhớ |
+
 Mảng trong `groups` luôn có mặt (rỗng khi không có), thứ tự theo plan. Nhóm lạ phải bỏ qua.
 
 ### 15.2 Daily (gồm `reviewOnly`)
@@ -1330,10 +1565,10 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 
 ### 16.3 App Store
 
-| Endpoint | Body | Response |
-|---|---|---|
-| `POST /v1/me/subscriptions/appstore` | `{signedTransaction}` (`Transaction.jwsRepresentation`) | `200 plan` |
-| `POST /v1/appstore/notifications` | `{signedPayload}` (App Store Server Notifications V2, public) | `200 {applied}` |
+| Endpoint                             | Body                                                          | Response        |
+| ------------------------------------ | ------------------------------------------------------------- | --------------- |
+| `POST /v1/me/subscriptions/appstore` | `{signedTransaction}` (`Transaction.jwsRepresentation`)       | `200 plan`      |
+| `POST /v1/appstore/notifications`    | `{signedPayload}` (App Store Server Notifications V2, public) | `200 {applied}` |
 
 - App gắn `appAccountToken = user id` (UUID trong `GET /me`) khi mua.
 - Gửi mỗi giao dịch xác minh được từ `Transaction.updates`, `Transaction.currentEntitlements` và sau khi mua. Chỉ `finish()` giao dịch sau khi server trả 200.
@@ -1343,10 +1578,10 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 
 ### 16.4 Google Play
 
-| Endpoint | Body | Response |
-|---|---|---|
-| `POST /v1/me/subscriptions/playstore` | `{purchaseToken, productId}` (`Purchase.purchaseToken`, `Purchase.products[0]`) | `200 plan` |
-| `POST /v1/playstore/notifications` | Pub/Sub push của Real-time Developer Notifications (public, xác thực bằng OIDC token của Pub/Sub) | `200 {applied}` |
+| Endpoint                              | Body                                                                                              | Response        |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------- |
+| `POST /v1/me/subscriptions/playstore` | `{purchaseToken, productId}` (`Purchase.purchaseToken`, `Purchase.products[0]`)                   | `200 plan`      |
+| `POST /v1/playstore/notifications`    | Pub/Sub push của Real-time Developer Notifications (public, xác thực bằng OIDC token của Pub/Sub) | `200 {applied}` |
 
 - App gắn `obfuscatedAccountId = user id` (UUID trong `GET /me`) khi mở billing flow (`BillingFlowParams.setObfuscatedAccountId`).
 - Sau khi profile đã tải, gửi mỗi purchase `PURCHASED` từ `PurchasesUpdatedListener` và từ `queryPurchasesAsync` với cả `SUBS` và `INAPP` (khôi phục, gia hạn thấy trên máy). Purchase `PENDING` chưa gửi; nếu có gửi, server trả `200 plan` không cấp gì.
@@ -1360,12 +1595,12 @@ Server quyết định ai là Premium. Client chỉ đọc `plan` trong `GET /v1
 
 `POST /v1/me/redeem {code}` → `200 plan`. Chỉ khi `features.redeemEnabled`; tắt thì `404`. Code không phân biệt hoa thường, bỏ khoảng trắng.
 
-| Lỗi | Khi |
-|---|---|
-| `422 REDEEM_INVALID` | Không có code, hoặc đã bị vô hiệu hoá |
-| `422 REDEEM_EXPIRED` | Code đã hết hạn dùng |
-| `422 REDEEM_EXHAUSTED` | Hết lượt |
-| `409 REDEEM_ALREADY_USED` | Tài khoản này đã dùng code |
+| Lỗi                       | Khi                                   |
+| ------------------------- | ------------------------------------- |
+| `422 REDEEM_INVALID`      | Không có code, hoặc đã bị vô hiệu hoá |
+| `422 REDEEM_EXPIRED`      | Code đã hết hạn dùng                  |
+| `422 REDEEM_EXHAUSTED`    | Hết lượt                              |
+| `409 REDEEM_ALREADY_USED` | Tài khoản này đã dùng code            |
 
 Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays, maxUses?, expiresAt?, note?}`, `POST /admin/redeem-codes/{code}/disable`.
 
@@ -1376,38 +1611,73 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 ```jsonc
 {
   "asOf": "2026-11-26T04:00:00.000Z",
-  "timezone": "Asia/Ho_Chi_Minh",          // = user_settings.timeZone
-  "historyAvailableFrom": "2026-08-01",    // ngày local đầu tiên có học; null khi chưa học bao giờ
-  "historyComplete": true,                 // luôn true: lịch sử có đủ từ ngày đầu
-  "week": {                                // luôn là tuần hiện tại, T2–CN, không theo period
-    "startDate": "2026-11-23", "endDateExclusive": "2026-11-30",
-    "newWords": 24, "newMeanings": 27, "completedSessions": 5, "activeDays": 4,
+  "timezone": "Asia/Ho_Chi_Minh", // = user_settings.timeZone
+  "historyAvailableFrom": "2026-08-01", // ngày local đầu tiên có học; null khi chưa học bao giờ
+  "historyComplete": true, // luôn true: lịch sử có đủ từ ngày đầu
+  "week": {
+    // luôn là tuần hiện tại, T2–CN, không theo period
+    "startDate": "2026-11-23",
+    "endDateExclusive": "2026-11-30",
+    "newWords": 24,
+    "newMeanings": 27,
+    "completedSessions": 5,
+    "activeDays": 4,
     "weeklySessionGoal": 3,
-    "recentWords": [ { "wordId": "...", "lemma": "resilient" } ],  // tối đa 3, mới nhất trước
+    "recentWords": [{ "wordId": "...", "lemma": "resilient" }], // tối đa 3, mới nhất trước
     "days": [
-      { "date": "2026-11-23", "completed": true, "completedSessions": 2, "newWords": 5, "newMeanings": 6 },
+      {
+        "date": "2026-11-23",
+        "completed": true,
+        "completedSessions": 2,
+        "newWords": 5,
+        "newMeanings": 6,
+      },
       // ... ngày tương lai: completed/completedSessions/newWords/newMeanings đều null
-    ]
+    ],
   },
   "period": {
-    "kind": "month", "startDate": "2026-11-01", "endDateExclusive": "2026-12-01",
-    "bucketGranularity": "day",            // day | month | quarter | year
-    "wordsAtStart": 120, "wordsAtEnd": 248, "newWords": 128,
-    "newMeanings": 141,                    // nghĩa học lần đầu trong kỳ
-    "masteredWords": 37,                   // số từ thành thạo hiện tại, không theo kỳ
-    "activeDays": 18, "completedSessions": 26, "reviewedMeanings": 312,
-    "reviewedWords": 140, "studySessions": 24,
-    "peakDay": { "date": "2026-11-14", "sessions": 3 },   // null khi kỳ chưa có buổi nào
-    "typicalDaySessions": 1,                               // null khi kỳ chưa có ngày học
-    "goalWeeks": { "reached": 3, "total": 4 },             // null khi chưa có lịch sử
-    "points": [ { "date": "2026-11-01", "cumulativeWords": 124 } /* ... đến hôm nay */ ],
-    "newWordsByTopic": [                   // count giảm dần, rồi title tăng dần; nhóm topicId null luôn cuối
-      { "topicId": "...", "title": "Du lịch", "iosIcon": "airplane", "color": "#2F9BF4",
-        "count": 40, "recentLemmas": ["itinerary", "layover", "customs"], "finishedInPeriod": true },
-      { "topicId": null, "title": null, "iosIcon": null, "color": null,
-        "count": 3, "recentLemmas": ["serendipity"], "finishedInPeriod": false }
-    ]
-  }
+    "kind": "month",
+    "startDate": "2026-11-01",
+    "endDateExclusive": "2026-12-01",
+    "bucketGranularity": "day", // day | month | quarter | year
+    "wordsAtStart": 120,
+    "wordsAtEnd": 248,
+    "newWords": 128,
+    "newMeanings": 141, // nghĩa học lần đầu trong kỳ
+    "masteredWords": 37, // số từ thành thạo hiện tại, không theo kỳ
+    "activeDays": 18,
+    "completedSessions": 26,
+    "reviewedMeanings": 312,
+    "reviewedWords": 140,
+    "studySessions": 24,
+    "peakDay": { "date": "2026-11-14", "sessions": 3 }, // null khi kỳ chưa có buổi nào
+    "typicalDaySessions": 1, // null khi kỳ chưa có ngày học
+    "goalWeeks": { "reached": 3, "total": 4 }, // null khi chưa có lịch sử
+    "points": [
+      { "date": "2026-11-01", "cumulativeWords": 124 } /* ... đến hôm nay */,
+    ],
+    "newWordsByTopic": [
+      // count giảm dần, rồi title tăng dần; nhóm topicId null luôn cuối
+      {
+        "topicId": "...",
+        "title": "Du lịch",
+        "iosIcon": "airplane",
+        "color": "#2F9BF4",
+        "count": 40,
+        "recentLemmas": ["itinerary", "layover", "customs"],
+        "finishedInPeriod": true,
+      },
+      {
+        "topicId": null,
+        "title": null,
+        "iosIcon": null,
+        "color": null,
+        "count": 3,
+        "recentLemmas": ["serendipity"],
+        "finishedInPeriod": false,
+      },
+    ],
+  },
 }
 ```
 
@@ -1442,9 +1712,20 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 - `topicId` (tuỳ chọn): một uuid → chỉ các từ được gán cho Topic đó theo quy tắc của `newWordsByTopic`; `none` → chỉ nhóm `topicId: null`. Khi lọc, `total` = `count` của nhóm đó. Giá trị khác → 400. Bỏ trống → mọi từ của kỳ.
 
 ```jsonc
-{ "total": 128,
-  "items": [ { "wordId": "...", "lemma": "resilient", "meaningTexts": ["kiên cường", "đàn hồi"], "learnedOn": "2026-11-26",
-               "meaningsLearned": 2, "meaningsTotal": 3, "mastered": false } ] }
+{
+  "total": 128,
+  "items": [
+    {
+      "wordId": "...",
+      "lemma": "resilient",
+      "meaningTexts": ["kiên cường", "đàn hồi"],
+      "learnedOn": "2026-11-26",
+      "meaningsLearned": 2,
+      "meaningsTotal": 3,
+      "mastered": false,
+    },
+  ],
+}
 ```
 
 - `meaningTexts`: các nghĩa của từ đó học trong kỳ, theo thứ tự học, đúng chữ người học thấy (gồm bản tự sửa). App nối bằng "; ".
@@ -1459,13 +1740,14 @@ Admin: `GET /admin/redeem-codes`, `POST /admin/redeem-codes {code, durationDays,
 ```jsonc
 {
   "clientReportId": "988269d9-0505-4a77-bf2d-4fc4478e033a", // UUID tạo một lần cho mỗi lần gửi, giữ nguyên khi retry
-  "source": "practice_task",                                // learn_card | practice_task | word_detail
+  "source": "practice_task", // learn_card | practice_task | word_detail
   "reason": "answer_should_be_accepted",
   "context": {
-    "sessionId": "...", "taskId": "...",                     // learn_card: sessionId + learnStepId; word_detail: meaningId
-    "attemptExcerpt": { "submittedText": "resilient" }      // chỉ practice_task; submittedText | optionId | tileIds | receiptId
+    "sessionId": "...",
+    "taskId": "...", // learn_card: sessionId + learnStepId; word_detail: meaningId
+    "attemptExcerpt": { "submittedText": "resilient" }, // chỉ practice_task; submittedText | optionId | tileIds | receiptId
   },
-  "note": "Tôi nghĩ câu này cũng đúng"                       // tuỳ chọn, ≤ 500 ký tự; bắt buộc với other
+  "note": "Tôi nghĩ câu này cũng đúng", // tuỳ chọn, ≤ 500 ký tự; bắt buộc với other
 }
 ```
 
@@ -1517,63 +1799,148 @@ GET /me/puzzle/collection ──► màn Bộ sưu tập
 
 ```jsonc
 {
-  "asOf": "2027-12-05T04:00:00.000Z", "timezone": "Asia/Ho_Chi_Minh", "today": "2027-12-05",
-  "season": { "year": 2027 },                 // null ngoài mùa
-  "years": [ { "year": 2027, "edition": "2027", "activeDays": 120, "newWords": 812 } ],   // theo kỳ của từng năm
-  "review": {                                  // null khi năm không mở hoặc không có ngày học
-    "year": 2027, "edition": "2027",           // edition: khoá đợt phát hành, app chọn diện mạo theo nó
-    "period": { "start": "2026-12-01", "end": "2027-11-30" },   // cả hai ngày đều tính
-    "complete": true,                          // luôn true (kỳ đã đóng khi năm mở); giữ cho app cũ
+  "asOf": "2027-12-05T04:00:00.000Z",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "today": "2027-12-05",
+  "season": { "year": 2027 }, // null ngoài mùa
+  "years": [
+    { "year": 2027, "edition": "2027", "activeDays": 120, "newWords": 812 },
+  ], // theo kỳ của từng năm
+  "review": {
+    // null khi năm không mở hoặc không có ngày học
+    "year": 2027,
+    "edition": "2027", // edition: khoá đợt phát hành, app chọn diện mạo theo nó
+    "period": { "start": "2026-12-01", "end": "2027-11-30" }, // cả hai ngày đều tính
+    "complete": true, // luôn true (kỳ đã đóng khi năm mở); giữ cho app cũ
     "pages": {
       "opening": { "firstStudyDay": "2027-01-03" },
-      "vocabulary": {                          // null khi năm không có từ mới
-        "newWords": 812, "newMeanings": 901, "newMeaningsOfKnownWords": 89,
-        "months": [ { "month": "2026-12", "newWords": 64 } /* đủ 12 tháng của kỳ, từ 2026-12 đến 2027-11 */ ],
-        "peakMonth": { "month": "2027-03", "newWords": 120 }      // hoà thì tháng muộn hơn
+      "vocabulary": {
+        // null khi năm không có từ mới
+        "newWords": 812,
+        "newMeanings": 901,
+        "newMeaningsOfKnownWords": 89,
+        "months": [
+          {
+            "month": "2026-12",
+            "newWords": 64,
+          } /* đủ 12 tháng của kỳ, từ 2026-12 đến 2027-11 */,
+        ],
+        "peakMonth": { "month": "2027-03", "newWords": 120 }, // hoà thì tháng muộn hơn
       },
-      "firstAndLatestWord": {                  // null khi năm không có từ mới
-        "first":  { "wordId": "...", "lemma": "apple", "meaningText": "quả táo", "learnedOn": "2027-01-03" },
-        "latest": { "wordId": "...", "lemma": "resilient", "meaningText": "kiên cường", "learnedOn": "2027-11-28" }, // null khi chỉ có 1 từ
-        "wordsBetween": 810
+      "firstAndLatestWord": {
+        // null khi năm không có từ mới
+        "first": {
+          "wordId": "...",
+          "lemma": "apple",
+          "meaningText": "quả táo",
+          "learnedOn": "2027-01-03",
+        },
+        "latest": {
+          "wordId": "...",
+          "lemma": "resilient",
+          "meaningText": "kiên cường",
+          "learnedOn": "2027-11-28",
+        }, // null khi chỉ có 1 từ
+        "wordsBetween": 810,
       },
-      "topics": {                              // null khi không có từ nào học qua Topic
+      "topics": {
+        // null khi không có từ nào học qua Topic
         "topicCount": 14,
-        "top": [ { "topicId": "...", "title": "Du lịch", "iosIcon": "airplane", "color": "#2F9BF4", "count": 120 } ], // tối đa 6
-        "others": { "topics": 8, "words": 140 },   // null khi không quá 6 Topic
-        "wordsWithoutTopic": 12,                   // từ tự thêm, không thuộc Topic nào
-        "finished": [ { "topicId": "...", "title": "...", "iosIcon": "...", "color": "...", "finishedOn": "2027-05-02" } ]
+        "top": [
+          {
+            "topicId": "...",
+            "title": "Du lịch",
+            "iosIcon": "airplane",
+            "color": "#2F9BF4",
+            "count": 120,
+          },
+        ], // tối đa 6
+        "others": { "topics": 8, "words": 140 }, // null khi không quá 6 Topic
+        "wordsWithoutTopic": 12, // từ tự thêm, không thuộc Topic nào
+        "finished": [
+          {
+            "topicId": "...",
+            "title": "...",
+            "iosIcon": "...",
+            "color": "...",
+            "finishedOn": "2027-05-02",
+          },
+        ],
       },
-      "comeback": {                            // null khi không có
-        "wordId": "...", "lemma": "ambiguous", "meaningText": "mơ hồ",
-        "forgottenOn": ["2027-02-03", "2027-04-10"], "rememberedOn": "2027-06-01"
+      "comeback": {
+        // null khi không có
+        "wordId": "...",
+        "lemma": "ambiguous",
+        "meaningText": "mơ hồ",
+        "forgottenOn": ["2027-02-03", "2027-04-10"],
+        "rememberedOn": "2027-06-01",
       },
-      "reviews": { "reviewedWords": 640, "reviewedMeanings": 3100, "masteredWordsNow": 210 }, // null khi không có lượt ôn
+      "reviews": {
+        "reviewedWords": 640,
+        "reviewedMeanings": 3100,
+        "masteredWordsNow": 210,
+      }, // null khi không có lượt ôn
       "rhythm": {
-        "activeDays": 120, "studySessions": 150, "peakDay": { "date": "2027-03-14", "sessions": 4 },
-        "goalWeeks": { "reached": 30, "total": 48 }, "studiedWeeks": 41,
-        "weeks": [ { "weekStart": "2027-01-04", "activeDays": 3, "goal": 3, "reached": true } ] // chỉ tuần có học
+        "activeDays": 120,
+        "studySessions": 150,
+        "peakDay": { "date": "2027-03-14", "sessions": 4 },
+        "goalWeeks": { "reached": 30, "total": 48 },
+        "studiedWeeks": 41,
+        "weeks": [
+          {
+            "weekStart": "2027-01-04",
+            "activeDays": 3,
+            "goal": 3,
+            "reached": true,
+          },
+        ], // chỉ tuần có học
       },
-      "studyHours": {                          // null khi dưới 5 buổi
-        "sessions": 160, "startHours": [0, 0, /* 24 số: số buổi bắt đầu ở từng giờ local */],
-        "dayParts": { "morning": 20, "afternoon": 30, "evening": 100, "night": 10 },
+      "studyHours": {
+        // null khi dưới 5 buổi
+        "sessions": 160,
+        "startHours": [0, 0 /* 24 số: số buổi bắt đầu ở từng giờ local */],
+        "dayParts": {
+          "morning": 20,
+          "afternoon": 30,
+          "evening": 100,
+          "night": 10,
+        },
         "topDayPart": { "dayPart": "evening", "sessions": 100, "percent": 63 },
-        "peakStartHour": 21
+        "peakStartHour": 21,
       },
-      "speaking": {                            // null khi không luyện nói trong năm
-        "practicedWords": 80, "fluentWords": 25,
-        "bestEver": { "wordId": "...", "lemma": "through", "score": 98.5 }   // mọi thời gian, ghi rõ trên màn
+      "speaking": {
+        // null khi không luyện nói trong năm
+        "practicedWords": 80,
+        "fluentWords": 25,
+        "bestEver": { "wordId": "...", "lemma": "through", "score": 98.5 }, // mọi thời gian, ghi rõ trên màn
       },
-      "effort": {                              // null khi LP của năm = 0
-        "earnedLp": 9200, "bestWeek": { "weekStart": "2027-03-08", "lp": 640 },
-        "highestTierUnlocked": { "level": 4, "key": "...", "unlockedOn": "2027-09-01" },   // null khi không mở Tier nào trong năm
-        "bestRank": { "weekStart": "2027-05-10", "rank": 3, "listedCount": 41 }           // null khi chưa được xếp hạng tuần nào
+      "effort": {
+        // null khi LP của năm = 0
+        "earnedLp": 9200,
+        "bestWeek": { "weekStart": "2027-03-08", "lp": 640 },
+        "highestTierUnlocked": {
+          "level": 4,
+          "key": "...",
+          "unlockedOn": "2027-09-01",
+        }, // null khi không mở Tier nào trong năm
+        "bestRank": { "weekStart": "2027-05-10", "rank": 3, "listedCount": 41 }, // null khi chưa được xếp hạng tuần nào
       },
-      "puzzle": {                              // null khi không đặt mảnh nào trong năm
-        "piecesPlaced": 60, "completedPictures": 7,
-        "pictures": [ { "setId": "2027", "picture": 3, "imageUrl": "https://...", "names": { "vi": "..." }, "completedOn": "2027-06-01" } ] // mọi bức hoàn thành trong năm, cũ trước
-      }
-    }
-  }
+      "puzzle": {
+        // null khi không đặt mảnh nào trong năm
+        "piecesPlaced": 60,
+        "completedPictures": 7,
+        "pictures": [
+          {
+            "setId": "2027",
+            "picture": 3,
+            "imageUrl": "https://...",
+            "names": { "vi": "..." },
+            "completedOn": "2027-06-01",
+          },
+        ], // mọi bức hoàn thành trong năm, cũ trước
+      },
+    },
+  },
 }
 ```
 
@@ -1594,11 +1961,17 @@ GET /me/puzzle/collection ──► màn Bộ sưu tập
 
 ```jsonc
 {
-  "email": "lan@example.com",       // bắt buộc; server trim + lowercase, ≤ 254 ký tự
-  "locale": "vi",                    // tuỳ chọn: ngôn ngữ landing đang hiển thị
-  "utm": { "source": "facebook", "medium": "paid_social", "campaign": "prelaunch_vn", "term": null, "content": "video_a" },
-  "referrer": "m.facebook.com",      // tuỳ chọn: chỉ host của trang dẫn tới
-  "website": ""                      // honeypot: ô ẩn, người thật để trống
+  "email": "lan@example.com", // bắt buộc; server trim + lowercase, ≤ 254 ký tự
+  "locale": "vi", // tuỳ chọn: ngôn ngữ landing đang hiển thị
+  "utm": {
+    "source": "facebook",
+    "medium": "paid_social",
+    "campaign": "prelaunch_vn",
+    "term": null,
+    "content": "video_a",
+  },
+  "referrer": "m.facebook.com", // tuỳ chọn: chỉ host của trang dẫn tới
+  "website": "", // honeypot: ô ẩn, người thật để trống
 }
 ```
 
