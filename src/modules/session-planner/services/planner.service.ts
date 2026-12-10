@@ -108,6 +108,7 @@ export class PlannerService {
       knownCheck: request.knownCheck,
       speaking: settings.dailySpeaking && request.capabilities.microphone,
       speakingOrder: new Map(selected.reviewTargets.flatMap((t) => (t.speakingOrder === undefined ? [] : [[t.snapshot.meaningId, t.speakingOrder] as const]))),
+      reviewStability: new Map(selected.reviewTargets.flatMap((t) => (t.stability === undefined ? [] : [[t.snapshot.meaningId, t.stability] as const]))),
       rng: this.rng,
       ctx: {
         locale,
@@ -234,7 +235,7 @@ export class PlannerService {
 }
 
 type Selection = {
-  reviewTargets: { snapshot: MeaningSnapshot; sourceTopic: SourceTopic | null; speakingOrder?: number }[];
+  reviewTargets: { snapshot: MeaningSnapshot; sourceTopic: SourceTopic | null; speakingOrder?: number; stability?: number }[];
   newTargets: NewTarget[];
   challengeId?: string;
   budget?: ReturnType<typeof effectiveNewWords>;

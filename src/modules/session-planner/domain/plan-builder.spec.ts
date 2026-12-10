@@ -62,6 +62,19 @@ describe('Daily review', () => {
     }
   });
 
+  it('asks a stable due word mostly as recall, a fragile one mostly as recognition', () => {
+    const { minStabilityDays } = POLICY.review.stableReview;
+    const recallShare = (stability: number) => {
+      const reviewStability = new Map(words.map((w) => [w.meaningId, stability]));
+      let state = 1;
+      const rng = () => ((state = (state * 16807) % 2147483647) / 2147483647);
+      const steps = Array.from({ length: 100 }, () => daily({ reviewStability }, rng)).flat();
+      return steps.filter((s) => s.task.serverEvaluation.intent === ASSESSMENT_INTENT.MEANING_RECALL).length / steps.length;
+    };
+    expect(recallShare(minStabilityDays - 1)).toBeLessThan(0.5);
+    expect(recallShare(minStabilityDays)).toBeGreaterThan(0.6);
+  });
+
   it('speaking on adds capped recordings, each after its word\'s meaning task', () => {
     const many = Array.from({ length: POLICY.review.dailySpeakingCap + 3 }, (_, i) => snapshot(`word${i}`));
     for (let seed = 0; seed < 20; seed += 1) {

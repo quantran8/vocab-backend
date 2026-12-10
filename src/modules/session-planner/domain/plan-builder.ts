@@ -29,6 +29,8 @@ export interface PlanInput {
   speaking?: boolean;
   // Daily: which due words get a recording first, lowest first (missed last time leads).
   speakingOrder?: Map<string, number>;
+  // Daily: FSRS stability in days per due Meaning; a stable one is asked mostly as recall.
+  reviewStability?: Map<string, number>;
   ctx: ResolveContext;
   rng: Rng;
 }
@@ -66,7 +68,7 @@ const PHASE_BY_MODE: Record<SessionMode, TaskPhase> = {
   [SESSION_MODE.SPEAKING_PRACTICE]: TASK_PHASE.SPEAKING_PRACTICE,
 };
 
-const { semanticWeight, skillWeight, skillBonusChance, audioChance, matchChance, classPickWeight, dailySpeakingCap } = POLICY.review;
+const { semanticWeight, skillWeight, skillBonusChance, audioChance, matchChance, classPickWeight, dailySpeakingCap, stableReview } = POLICY.review;
 
 function buildCard(target: MeaningSnapshot, ctx: ResolveContext) {
   const pronunciation = pronunciationFor(target, ctx.accent);
@@ -124,9 +126,11 @@ function semanticCandidates(target: MeaningSnapshot, input: PlanInput) {
 
 /** Daily: one meaning task per due word, weighted by evidence class. */
 function dailyCandidates(target: MeaningSnapshot, input: PlanInput) {
+  const stable = (input.reviewStability?.get(target.meaningId) ?? 0) >= stableReview.minStabilityDays;
+  const weights = stable ? stableReview.classPickWeight : classPickWeight;
   return semanticCandidates(target, input).flatMap(({ value }) => {
     const cls = evidenceClassOf(value.variant);
-    return cls ? [{ value, weight: classPickWeight[cls] }] : [];
+    return cls ? [{ value, weight: weights[cls] }] : [];
   });
 }
 
