@@ -1,20 +1,21 @@
 # Deployment
 
-vocab-backend runs on the same OCI VM as money-space-backend and is served from
-money-space's domain at **`https://<money-space domain>/service/vocab/`**.
+vocab-backend runs on the same OCI VM as money-space-backend and is served at
+**`https://api.syll.me/`** (`API_DOMAIN`) through money-space's Caddy.
 
 ```
 push to master ──> lint + tests ──> build arm64 image ──> OCIR (vocab-backend repo) ──> ssh to the VM
                                                                           │
    /opt/money-space (money-space)            <APP_DIR> (vocab)            │
    ├─ caddy :80/:443 ── edge network ──────> vocab-backend              ◄┘
-   │   └─ routes/vocab.caddy  (written by this deploy)
+   │   └─ sites/vocab.caddy  (written by this deploy: API_DOMAIN's site block)
    └─ backend, redis
 ```
 
-- Caddy belongs to money-space. This deploy writes `routes/vocab.caddy` into
-  money-space's directory and reloads Caddy; `handle_path` strips
-  `/service/vocab`, so the app still serves `/v1`, `/health` and `/docs` at its root.
+- Caddy belongs to money-space. This deploy writes `sites/vocab.caddy` (from
+  `deploy/vocab-site.caddy`) into money-space's directory and reloads Caddy; the
+  app serves `/v1`, `/health` and `/docs` at the domain's root. It also removes
+  `routes/vocab.caddy`, the retired `/service/vocab` route on money-space's domain.
 - Migrations (`node dist/db/migrate.js`, same journal as `drizzle-kit migrate`)
   run on every deploy **before** the restart. Tick *skip_migrations* on a manual
   run to skip them.
@@ -23,8 +24,8 @@ push to master ──> lint + tests ──> build arm64 image ──> OCIR (voca
 ## One-time setup
 
 1. **money-space first.** Deploy money-space with its shared-edge change
-   (Caddyfile `import /etc/caddy/routes/*.caddy`, `routes/` mount, `edge`
-   network). Until then this deploy stops at *Publish the Caddy route* with a
+   (Caddyfile `import /etc/caddy/sites/*.caddy`, `sites/` mount, `edge`
+   network). Until then this deploy stops at *Publish the Caddy site* with a
    clear error.
 2. **OCIR repository.** Create `vocab-backend` in the same compartment as
    `money-space-backend` (Console → Developer Services → Container Registry, or a
@@ -59,12 +60,12 @@ push to master ──> lint + tests ──> build arm64 image ──> OCIR (voca
 | `OCIR_REGISTRY` | same as money-space, e.g. `ap-singapore-1.ocir.io` |
 | `OCIR_NAMESPACE` | same as money-space |
 | `OCIR_REPOSITORY` | `vocab-backend` |
-| `DOMAIN_NAME` | money-space's `DOMAIN_NAME`; unset skips the Caddy route |
+| `API_DOMAIN` | `api.syll.me`. Its DNS A record must point at the VM first, with Cloudflare's proxy off (grey cloud) so Caddy can get the certificate. Needs money-space deployed with the `sites/` mount. Unset skips the Caddy site |
 | `BUILD_PLATFORM` | `linux/arm64` (default) or `linux/amd64` |
 | `APP_PORT` | loopback port on the VM, default `3001` (money-space uses 3000) |
 | `EDGE_DIR` | money-space's `APP_DIR`, default `/opt/money-space` |
 | optional | `AZURE_SPEECH_REGION`, `AZURE_SPEECH_FREE_REGION`, `AZURE_SPEECH_FREE_MAX_WAIT_MS`, `SPEECH_MONTHLY_MINUTES`, `SPEECH_YEARLY_MINUTES`, `SPEECH_YEARLY_PRODUCT_IDS`, `APPLE_ANDROID_PACKAGE`, `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_PUBLIC_BASE_URL`, `LEXICAL_AI_MODEL`, `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL_ID`, `ELEVENLABS_VOICE_OPTIONS`, `DB_POOL_SIZE`, `JWT_AUDIENCE`, `ENABLE_CRON`, `RANKING_ENABLED`, `FREE_MAX_TOPICS`, `FREE_MAX_NEW_WORDS`, `REDEEM_ENABLED`, `AD_EVERY_SESSIONS`, `PUZZLE_CHALLENGE_ENABLED`, `PUZZLE_STUDY_DAYS_PER_TURN`, `APPSTORE_BUNDLE_ID`, `APPSTORE_PRODUCT_IDS`, `APPSTORE_PAYWALL_PRODUCT_IDS`, `APPSTORE_LIMIT_OFFER_PRODUCT_ID`, `LIMIT_OFFER_HOURS`, `PLAYSTORE_PACKAGE_NAME`, `PLAYSTORE_PRODUCT_IDS`, `PLAYSTORE_LIFETIME_PRODUCT_IDS`, `PLAYSTORE_PAYWALL_PRODUCT_IDS` |
-| `PLAYSTORE_PUSH_AUDIENCE`, `PLAYSTORE_PUSH_SERVICE_ACCOUNT` | audience and service account email of the Pub/Sub push subscription for Play Real-time Developer Notifications (push URL `https://<domain>/service/vocab/v1/playstore/notifications`). Unset audience refuses every push |
+| `PLAYSTORE_PUSH_AUDIENCE`, `PLAYSTORE_PUSH_SERVICE_ACCOUNT` | audience and service account email of the Pub/Sub push subscription for Play Real-time Developer Notifications (push URL `https://api.syll.me/v1/playstore/notifications`). Unset audience refuses every push |
 | `TRUST_PROXY_HOPS` | proxies in front of the app whose `X-Forwarded-For` is trusted for the client IP the rate limit counts (default `1`: Caddy). Set `2` if Cloudflare's proxy is turned on in front of Caddy |
 | `CORS_ORIGINS` | comma-separated browser origins allowed to call the API, e.g. `https://vocab-admin.vercel.app`; add the landing page's origin for the waitlist (`POST /v1/public/waitlist`). Unset keeps CORS off |
 | `SEED_ADMIN_USERNAME`, `SEED_ADMIN_EMAIL` | login name and address of the seeded admin. Without them the admin signs in by email only. The password is not deployed: `pnpm db:seed` reads it from your local `.env` |
