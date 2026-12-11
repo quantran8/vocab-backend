@@ -106,8 +106,6 @@ import { LearningHistoryService } from './modules/learning-history/services/lear
 import { AppStoreService } from './modules/entitlement/services/appstore.service';
 import { EntitlementService } from './modules/entitlement/services/entitlement.service';
 import { PlayStoreService } from './modules/entitlement/services/playstore.service';
-import { WaitlistController } from './modules/waitlist/controllers/waitlist.controller';
-import { WaitlistRepository } from './modules/waitlist/repositories/waitlist.repository';
 
 @Module({
   imports: [DbModule, ScheduleModule.forRoot()],
@@ -116,7 +114,7 @@ import { WaitlistRepository } from './modules/waitlist/repositories/waitlist.rep
     SessionCommitController, SpeechController, CheckpointController, JourneyController, LearningHistoryController, YearReviewController, ContentReportController, AdminContentReportController, ChallengeController, PuzzleController, AdminPuzzleSetsController, ReviewLoadController, CustomWordsController, AdminController,
     AdminWordsController, AdminPracticeItemsController, AdminCatalogController, AdminUsersController, AdminRankingController, AdminAudioController,
     MeRankingController, RankingController, HealthController, MeEntitlementController, AppStoreNotificationsController, PlayStoreNotificationsController,
-    AdminRedeemCodesController, WaitlistController,
+    AdminRedeemCodesController,
   ],
   providers: [
     UserIdCache, UserProvisioningRepository, SpeechRepository, RateLimiter,
@@ -139,7 +137,7 @@ import { WaitlistRepository } from './modules/waitlist/repositories/waitlist.rep
     EffortRepository, RankingRepository, RankingService, AdminRankingService, AdminAudioRepository, AdminAudioService,
     EntitlementRepository, EntitlementService, AppStoreService, LearningHistoryRepository, LearningHistoryService, YearReviewRepository, YearReviewService,
     ContentReportRepository, ContentReportService,
-    PuzzleRepository, PuzzleService, PuzzleSetsRepository, AdminPuzzleSetsService, WaitlistRepository,
+    PuzzleRepository, PuzzleService, PuzzleSetsRepository, AdminPuzzleSetsService,
     EntitlementRepository, EntitlementService, AppStoreService, PlayStoreService,
   ],
 })

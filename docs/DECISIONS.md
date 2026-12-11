@@ -343,7 +343,7 @@ Which templates from "Generated vs curated" get content. Decided, not built: no 
 
 ## Locale and language codes
 
-Every locale column (`*_locale`, `locale`) references `locales(code)`, and every language column references `languages(code)`; `waitlist_signups.locale` is the exception, since it is free browser input. A table was chosen over a `CREATE DOMAIN` check: adding a code is one `INSERT` in a migration, while changing a domain's check rescans every column that uses it.
+Every locale column (`*_locale`, `locale`) references `locales(code)`, and every language column references `languages(code)`. A table was chosen over a `CREATE DOMAIN` check: adding a code is one `INSERT` in a migration, while changing a domain's check rescans every column that uses it.
 
 - A new content or explanation locale: insert it in a migration before loading content for it. Serving it to learners also needs its copy file in `locale-copy.ts`.
 - A new accent: insert it and add it to `ACCENT_LOCALES`; admin refuses other accents with 400 rather than a foreign-key 500.

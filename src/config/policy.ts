@@ -223,7 +223,6 @@ export const POLICY = {
   rateLimit: {
     public: { max: 60, windowSeconds: 60 },
     auth: { max: 20, windowSeconds: 60 },
-    waitlist: { max: 10, windowSeconds: 600 },
   },
   // Ranking & Tier v1.2 [TRIAL]: none of these is approved for launch. Bump a version when its values change.
   lp: {

@@ -739,21 +739,6 @@ CREATE TABLE limit_offers (
     expires_at TIMESTAMPTZ NOT NULL CHECK (expires_at >= started_at)
 );
 
--- Pre-launch waitlist from the landing page; no account.
-CREATE TABLE waitlist_signups (
-    id UUID PRIMARY KEY,
-    email VARCHAR(254) NOT NULL UNIQUE CHECK (email = lower(btrim(email))),
-    locale VARCHAR(16),
-    utm_source VARCHAR(100),
-    utm_medium VARCHAR(100),
-    utm_campaign VARCHAR(100),
-    utm_term VARCHAR(100),
-    utm_content VARCHAR(100),
-    referrer VARCHAR(255),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-CREATE INDEX idx_waitlist_signups_created ON waitlist_signups (created_at);
-
 -- Content reports: learner feedback on catalog content, reviewed by admins; never touches learning state.
 CREATE TABLE content_reports (
     id UUID PRIMARY KEY,
