@@ -6,7 +6,7 @@ export const REQUEST_ID_HEADER = 'x-request-id';
 
 const JSON_BODY_LIMIT_BYTES = 1024 * 1024;
 const APPLE_FORM_FIELDS = ['id_token', 'state', 'error'];
-// Caddy is the one proxy in front (deploy/vocab.caddy) and overwrites X-Forwarded-For, so request.ip is the client.
+// Caddy is the one proxy in front (deploy/vocab-site.caddy) and overwrites X-Forwarded-For, so request.ip is the client.
 const DEFAULT_TRUSTED_PROXY_HOPS = 1;
 const trustedProxyHops = Number(process.env.TRUST_PROXY_HOPS ?? DEFAULT_TRUSTED_PROXY_HOPS);
 

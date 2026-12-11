@@ -270,48 +270,61 @@ jobs:
           ssh oci "cd '$APP_DIR' && docker compose ps && docker compose logs --tail 80 vocab-backend" >&2
           exit 1
 
-      # Served at https://<DOMAIN_NAME>/service/vocab/; DOMAIN_NAME is money-space's domain.
-      - name: Publish the Caddy route
-        if: vars.DOMAIN_NAME != ''
+      # Served at https://<API_DOMAIN>/ through deploy/vocab-site.caddy, a site block in money-space's Caddy.
+      - name: Publish the Caddy site
+        if: vars.API_DOMAIN != ''
+        env:
+          API_DOMAIN: ${{ vars.API_DOMAIN }}
         run: |
-          scp deploy/vocab.caddy oci:"$EDGE_DIR/routes/vocab.caddy.new"
+          sed "s/__API_DOMAIN__/$API_DOMAIN/" deploy/vocab-site.caddy | ssh oci "cat > '$EDGE_DIR/vocab-site.caddy.new'"
 
-          # A broken snippet would crash-loop the shared Caddy on its next restart and take money-space
-          # down too, so keep the previous one unless the reload accepts the new one.
-          ssh oci "set -e
-            cid=\$(docker ps -q --filter label=com.docker.compose.service=caddy \
-                              --filter label=com.docker.compose.project.working_dir=$EDGE_DIR)
-            if [ -z \"\$cid\" ]; then
-              echo '::error::No running Caddy from $EDGE_DIR. Deploy money-space with DOMAIN_NAME set first.' >&2
-              exit 1
-            fi
-            if ! docker exec \"\$cid\" test -d /etc/caddy/routes; then
-              echo '::error::Caddy does not mount routes/. Redeploy money-space with the shared-edge change.' >&2
-              exit 1
-            fi
-            docker network connect edge \"\$cid\" 2>/dev/null || true
-            cd '$EDGE_DIR/routes'
-            [ -f vocab.caddy ] && cp vocab.caddy vocab.caddy.prev
-            mv vocab.caddy.new vocab.caddy
-            if ! docker exec \"\$cid\" caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile; then
-              if [ -f vocab.caddy.prev ]; then mv vocab.caddy.prev vocab.caddy; else rm -f vocab.caddy; fi
-              echo '::error::Caddy rejected the vocab route; previous config restored.' >&2
-              exit 1
-            fi
-            rm -f vocab.caddy.prev"
+          # A broken file would crash-loop the shared Caddy on its next restart and take money-space
+          # down too, so keep the previous files unless the reload accepts the new ones.
+          ssh oci "EDGE_DIR='$EDGE_DIR' bash -s" <<'SH'
+          set -e
+          cid=$(docker ps -q --filter label=com.docker.compose.service=caddy \
+                            --filter label=com.docker.compose.project.working_dir="$EDGE_DIR")
+          if [ -z "$cid" ]; then
+            echo "::error::No running Caddy from $EDGE_DIR. Deploy money-space with DOMAIN_NAME set first." >&2
+            exit 1
+          fi
+          if ! docker exec "$cid" test -d /etc/caddy/sites; then
+            echo '::error::Caddy does not mount sites/. Redeploy money-space with the sites/ change.' >&2
+            exit 1
+          fi
+          docker network connect edge "$cid" 2>/dev/null || true
+          cd "$EDGE_DIR"
+
+          # routes/vocab.caddy is the retired /service/vocab route on money-space's domain.
+          for f in sites/vocab.caddy routes/vocab.caddy; do
+            if [ -f "$f" ]; then cp "$f" "$f.prev"; fi
+          done
+          mv vocab-site.caddy.new sites/vocab.caddy
+          rm -f routes/vocab.caddy
+
+          if ! docker exec "$cid" caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile; then
+            for f in sites/vocab.caddy routes/vocab.caddy; do
+              if [ -f "$f.prev" ]; then mv "$f.prev" "$f"; else rm -f "$f"; fi
+            done
+            echo '::error::Caddy rejected the vocab site; previous config restored.' >&2
+            exit 1
+          fi
+          rm -f sites/vocab.caddy.prev routes/vocab.caddy.prev
+          SH
 
       - name: Verify HTTPS
-        if: vars.DOMAIN_NAME != ''
+        if: vars.API_DOMAIN != ''
         env:
-          URL: https://${{ vars.DOMAIN_NAME }}/service/vocab/health
+          URL: https://${{ vars.API_DOMAIN }}/health
         run: |
-          for i in $(seq 1 10); do
+          # The first deploy with a new API_DOMAIN waits for its certificate to be issued.
+          for i in $(seq 1 20); do
             code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 "$URL" 2>/dev/null || echo 000)
             if [ "$code" = "200" ]; then
               curl -sS --max-time 10 "$URL"; echo
               exit 0
             fi
-            echo "waiting for $URL ($i/10, last status $code)..."; sleep 6
+            echo "waiting for $URL ($i/20, last status $code)..."; sleep 6
           done
           echo "::error::$URL did not answer 200." >&2
           exit 1
