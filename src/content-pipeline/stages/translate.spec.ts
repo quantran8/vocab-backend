@@ -50,6 +50,7 @@ describe('normalizeMeaningText', () => {
     expect(normalizeMeaningText('ja-JP', '(犬の)リード, 引き綱；綱')).toBe('（犬の）リード、引き綱、綱');
     expect(normalizeMeaningText('zh-TW', '古老的, 以前的')).toBe('古老的，以前的');
     expect(normalizeMeaningText('ar-SA', 'دور, إسهام')).toBe('دور، إسهام');
+    expect(normalizeMeaningText('zh-CN', '(报刊、节目的)一期、一版')).toBe('（报刊、节目的）一期，一版');
     expect(normalizeMeaningText('vi-VN', ' cầm, nắm (bằng tay) ')).toBe('cầm, nắm (bằng tay)');
   });
 });

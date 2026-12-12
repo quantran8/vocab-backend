@@ -7115,3 +7115,15 @@
 {"key":"01a26827-1b1d-73d4-bc27-abb485d48d2d","sourceHash":"7e8abcf26ff8acc1","problems":[],"model":"claude-code"}
 {"key":"01a26827-1b1e-7564-8ac6-440eea152d17","sourceHash":"3653db3f741e9ba6","problems":[],"model":"claude-code"}
 {"key":"01a26827-1b1e-7564-8ac6-44117e0ee5b7","sourceHash":"8c03a44c982fbe2b","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a88-7ab0-bcf8-9d4f6d3bc80a","sourceHash":"bfe57c4bd45faa56","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a89-7336-8f11-5f3802d1f403","sourceHash":"8463240f155c738a","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a8a-71f4-8467-5670eac537cb","sourceHash":"0861b2369c94b500","problems":[{"kind":"wrong_sense","note":"Headword here is a noun, but \"pingsan, ambruk\" are verb/adjective forms (and nearly repeat the verb card \"jatuh pingsan, tumbang\"). Use a noun phrase, e.g. \"keadaan ambruk/pingsan (karena sakit)\"."}],"model":"claude-code"}
+{"key":"01a26827-1a8a-71f4-8467-56732b482be3","sourceHash":"109371d83cc11d88","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a8b-724c-83b5-7c4daa7893e7","sourceHash":"0deeb371017d44b1","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a8c-7bc4-99df-71b87eab3697","sourceHash":"d935208f867c5ef5","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a88-7ab0-bcf8-9d4f6d3bc80a","sourceHash":"bfe57c4bd45faa56","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a89-7336-8f11-5f3802d1f403","sourceHash":"8463240f155c738a","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a8a-71f4-8467-5670eac537cb","sourceHash":"67bd87d06d10880d","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a8a-71f4-8467-56732b482be3","sourceHash":"109371d83cc11d88","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a8b-724c-83b5-7c4daa7893e7","sourceHash":"0deeb371017d44b1","problems":[],"model":"claude-code"}
+{"key":"01a26827-1a8c-7bc4-99df-71b87eab3697","sourceHash":"d935208f867c5ef5","problems":[],"model":"claude-code"}

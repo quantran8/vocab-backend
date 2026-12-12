@@ -7274,3 +7274,6 @@
 {"key":"01a26827-1b6d-7779-8f97-3b7453206477","sourceHash":"935cd969ee70106a","problems":[],"model":"claude-code"}
 {"key":"01a26827-1b6f-72bb-a53a-91ad5522b062","sourceHash":"6e675a0b3487faaf","problems":[],"model":"claude-code"}
 {"key":"01a26827-1b70-700f-8d1a-6242a34b122e","sourceHash":"ecd8563d35af1b8c","problems":[{"kind":"unnatural","note":"Drop «ينشر»: it means spread or publish and does not work for weight (not «ينشر الوزن»). Use «يوزّع (على أماكن مختلفة)»."},{"kind":"example","note":"The second example renders «distributed» with «نثر» (scatter), not the card's equivalent. Use «يجب توزيع البذور بالتساوي في أنحاء الحقل كله.»"}],"model":"claude-code"}
+{"key":"01a26827-1b6d-7779-8f97-3b7453206477","sourceHash":"935cd969ee70106a","problems":[],"model":"claude-code"}
+{"key":"01a26827-1b6f-72bb-a53a-91ad5522b062","sourceHash":"6e675a0b3487faaf","problems":[],"model":"claude-code"}
+{"key":"01a26827-1b70-700f-8d1a-6242a34b122e","sourceHash":"2807ca4fd0e40a82","problems":[],"model":"claude-code"}

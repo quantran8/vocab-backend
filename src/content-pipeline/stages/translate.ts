@@ -218,6 +218,12 @@ export function normalizeMeaningText(locale: string, text: string): string {
   let out = text.trim();
   if (FULL_WIDTH_BRACKETS.has(locale)) out = out.replace(/\(/g, '（').replace(/\)/g, '）');
   const sep = SEPARATOR[locale];
-  if (sep) out = out.replace(/\s*[,，、;；،]\s*/g, sep).trim();
-  return out;
+  if (!sep) return out;
+  // In Chinese, 、 inside brackets lists items; it does not separate equivalents.
+  const keepsList = locale.startsWith('zh');
+  return out
+    .split(/(（[^（）]*）)/)
+    .map((part) => part.replace(keepsList && part.startsWith('（') ? /\s*[,，;；،]\s*/g : /\s*[,，、;；،]\s*/g, sep))
+    .join('')
+    .trim();
 }
