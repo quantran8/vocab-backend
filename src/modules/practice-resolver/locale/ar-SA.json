@@ -1,0 +1,14 @@
+{
+  "select.gloss.question": "ما معنى هذه الكلمة؟",
+  "select.gloss.audio.question": "استمع واختر المعنى الصحيح.",
+  "select.reverseGloss.question": "اختر الكلمة الإنجليزية المناسبة لهذا المعنى.",
+  "select.phoneticChoice.question": "اختر الكلمة التي سمعتها.",
+  "select.stressChoice.question": "أي مقطع لفظي عليه النبر؟",
+  "typing.clue.question": "اكتب الكلمة الإنجليزية المناسبة لهذا المعنى:",
+  "typing.transcription.question": "استمع واكتب الكلمة التي تسمعها.",
+  "flyReorder.clue.question": "رتّب الحروف لتكوين الكلمة الإنجليزية:",
+  "match.title": "طابق بين الأزواج.",
+  "recording.question": "اقرأ هذه الكلمة بصوت عالٍ.",
+  "recording.meaningCue.question": "أي كلمة إنجليزية تعني هذا؟ حاول نطقها قبل أن ترى الكلمة.",
+  "topic.personal.name": "كلماتك"
+}

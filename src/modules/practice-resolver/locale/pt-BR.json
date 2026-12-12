@@ -1,0 +1,14 @@
+{
+  "select.gloss.question": "O que esta palavra significa?",
+  "select.gloss.audio.question": "Ouça e escolha o significado correto.",
+  "select.reverseGloss.question": "Escolha a palavra em inglês para este significado.",
+  "select.phoneticChoice.question": "Escolha a palavra que você ouviu.",
+  "select.stressChoice.question": "Qual sílaba é tônica?",
+  "typing.clue.question": "Escreva a palavra em inglês para este significado:",
+  "typing.transcription.question": "Ouça e digite a palavra que você ouve.",
+  "flyReorder.clue.question": "Organize as letras para formar a palavra em inglês:",
+  "match.title": "Combine os pares.",
+  "recording.question": "Leia esta palavra em voz alta.",
+  "recording.meaningCue.question": "Qual palavra em inglês tem este significado? Tente dizê-la antes de ver a palavra.",
+  "topic.personal.name": "Suas palavras"
+}
