@@ -21,12 +21,16 @@ export interface PlanInput {
   pool: DistractorView[];
   curated: CuratedItem[];
   proficiency: string | null;
+  // Topic collections: a context sentence is capped by the target Meaning's level instead of `proficiency`.
+  contextByMeaning?: boolean;
   // Daily: put an optional recall before each Learn card ("I know this").
   knownCheck?: boolean;
   // Daily: the learner opted in to recordings; they train speaking only and never move memory.
   speaking?: boolean;
   // Daily: which due words get a recording first, lowest first (missed last time leads).
   speakingOrder?: Map<string, number>;
+  // Daily: FSRS stability in days per due Meaning; a stable one is asked mostly as recall.
+  reviewStability?: Map<string, number>;
   ctx: ResolveContext;
   rng: Rng;
 }
@@ -64,7 +68,7 @@ const PHASE_BY_MODE: Record<SessionMode, TaskPhase> = {
   [SESSION_MODE.SPEAKING_PRACTICE]: TASK_PHASE.SPEAKING_PRACTICE,
 };
 
-const { semanticWeight, skillWeight, skillBonusChance, audioChance, matchChance, classPickWeight, dailySpeakingCap } = POLICY.review;
+const { semanticWeight, skillWeight, skillBonusChance, audioChance, matchChance, classPickWeight, dailySpeakingCap, stableReview } = POLICY.review;
 
 function buildCard(target: MeaningSnapshot, ctx: ResolveContext) {
   const pronunciation = pronunciationFor(target, ctx.accent);
@@ -86,7 +90,7 @@ const curatedFor = (input: PlanInput, target: MeaningSnapshot) => {
   const pronunciationIds = new Set(target.pronunciations.map((p) => p.id));
   return input.curated.filter(
     (item) =>
-      isContextEligible(item.contextCefrLevel, input.proficiency, isContextualVariant(item.variant)) &&
+      isContextEligible(item.contextCefrLevel, input.contextByMeaning ? target.cefrLevel : input.proficiency, isContextualVariant(item.variant)) &&
       item.targets.some((t) => t.meaningId === target.meaningId || (t.pronunciationId && pronunciationIds.has(t.pronunciationId))),
   );
 };
@@ -122,9 +126,11 @@ function semanticCandidates(target: MeaningSnapshot, input: PlanInput) {
 
 /** Daily: one meaning task per due word, weighted by evidence class. */
 function dailyCandidates(target: MeaningSnapshot, input: PlanInput) {
+  const stable = (input.reviewStability?.get(target.meaningId) ?? 0) >= stableReview.minStabilityDays;
+  const weights = stable ? stableReview.classPickWeight : classPickWeight;
   return semanticCandidates(target, input).flatMap(({ value }) => {
     const cls = evidenceClassOf(value.variant);
-    return cls ? [{ value, weight: classPickWeight[cls] }] : [];
+    return cls ? [{ value, weight: weights[cls] }] : [];
   });
 }
 
@@ -200,9 +206,10 @@ function withRecordings(tasks: ResolvedTask[], input: PlanInput) {
   return result;
 }
 
-function buildGloss(target: MeaningSnapshot, { pool, ctx, rng }: PlanInput) {
+// Falls back to text when the word has no playable audio.
+function buildGloss(target: MeaningSnapshot, { pool, ctx, rng }: PlanInput, prompt: PromptType = pickModality(rng)) {
   return (
-    buildSelectGloss(target, pool, pickModality(rng), ctx, rng) ?? buildSelectGloss(target, pool, PROMPT_TYPE.TEXT, ctx, rng)
+    buildSelectGloss(target, pool, prompt, ctx, rng) ?? buildSelectGloss(target, pool, PROMPT_TYPE.TEXT, ctx, rng)
   );
 }
 
@@ -216,7 +223,7 @@ function buildNewSlot(slot: TaskSlot, target: MeaningSnapshot, input: PlanInput)
     const fly = slot.template === TEMPLATE.FLY_REORDER ? buildFlyReorder(target, ctx, rng) : null;
     return fly ?? buildTypingRecall(target, ctx);
   }
-  return slot.variant === VARIANT.REVERSE_GLOSS ? buildSelectReverse(target, pool, ctx, rng) : buildGloss(target, input);
+  return slot.variant === VARIANT.REVERSE_GLOSS ? buildSelectReverse(target, pool, ctx, rng) : buildGloss(target, input, slot.prompt);
 }
 
 // C29/C30: a Meaning lacking any mandatory group is dropped before issue. Recording is optional, so it is not one.

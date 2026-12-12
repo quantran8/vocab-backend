@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CEFR_LEVELS, CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, PARTS_OF_SPEECH, SENSE_TIERS, TEMPLATES, VARIANTS, ASSIGNABLE_ROLES } from '../../../common/constants/domain';
+import { ACCENT_LOCALES, CEFR_LEVELS, CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, LEARNING_LANGUAGE, LEARNING_LANGUAGES, ORGANIZED_BY_VALUES, PARTS_OF_SPEECH, SENSE_TIERS, TEMPLATES, VARIANTS, ASSIGNABLE_ROLES } from '../../../common/constants/domain';
 import { ZodPipe } from '../../../common/http/zod.pipe';
 import { POLICY } from '../../../config/policy';
 import { cleanLemma } from '../../custom-words/domain/custom-word-text';
@@ -8,12 +8,13 @@ import { hasValidHighlight } from '../services/publication.service';
 
 const lemma = z.string().transform(cleanLemma).pipe(z.string().min(1));
 const locale = z.string().min(2).max(32);
+const accentLocale = z.string().refine((v) => (ACCENT_LOCALES as readonly string[]).includes(v), 'Unsupported accent');
 const editorial = z.enum(Object.values(EDITORIAL_STATE));
 // NULL counts as common.
 const senseTier = z.enum(SENSE_TIERS).nullable();
 
 export const createWordSchema = z.strictObject({
-  language: z.string().max(16).default(LEARNING_LANGUAGE),
+  language: z.string().refine((v) => (LEARNING_LANGUAGES as readonly string[]).includes(v), 'Unsupported language').default(LEARNING_LANGUAGE),
   lemma,
   // An empty key is no key: '' and NULL would be two words of one spelling.
   homographKey: z.string().trim().transform((key) => key || undefined).optional(),
@@ -27,7 +28,7 @@ export const createWordSchema = z.strictObject({
           senseTier: senseTier.optional(),
           // Per meaning: senses of one spelling can sound different.
           pronunciations: z.array(
-            z.strictObject({ accentLocale: locale, ipa: z.string().optional(), audioAssetKey: z.string().optional() }),
+            z.strictObject({ accentLocale, ipa: z.string().optional(), audioAssetKey: z.string().optional() }),
           ).default([]),
           examples: z.array(z.strictObject({ sourceText: z.string().min(1), targetLocator: z.record(z.string(), z.unknown()) })).default([]),
         }),
@@ -75,16 +76,19 @@ const slug = z.string().regex(SLUG, 'Use lowercase letters, digits and hyphens')
 const page = { limit: z.coerce.number().int().min(1).max(100).default(50), offset: z.coerce.number().int().min(0).default(0) };
 const searchText = z.string().trim().min(1).max(100).optional();
 
-export const listWordsSchema = z.object({ ...page, q: searchText, language: z.string().max(16).optional() });
+export const listWordsSchema = z.object({
+  ...page, q: searchText, language: z.string().max(16).optional(), partOfSpeech: z.enum(PARTS_OF_SPEECH).optional(),
+  sort: z.enum(['lemma', 'createdAt']).default('lemma'), order: z.enum(['asc', 'desc']).default('asc'),
+});
 export type ListWords = z.infer<typeof listWordsSchema>;
 export const patchWordSchema = z.strictObject({ lemma: lemma.optional(), homographKey: z.string().trim().min(1).nullable().optional() })
   .refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchWord = z.infer<typeof patchWordSchema>;
 
-export const pronunciationSchema = z.strictObject({ accentLocale: locale, ipa: z.string().trim().min(1).optional(), audioAssetKey: z.string().trim().min(1).optional() });
+export const pronunciationSchema = z.strictObject({ accentLocale, ipa: z.string().trim().min(1).optional(), audioAssetKey: z.string().trim().min(1).optional() });
 export type PronunciationBody = z.infer<typeof pronunciationSchema>;
 export const patchPronunciationSchema = z.strictObject({
-  accentLocale: locale.optional(), ipa: z.string().trim().min(1).nullable().optional(), audioAssetKey: z.string().trim().min(1).nullable().optional(),
+  accentLocale: accentLocale.optional(), ipa: z.string().trim().min(1).nullable().optional(), audioAssetKey: z.string().trim().min(1).nullable().optional(),
 }).refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchPronunciation = z.infer<typeof patchPronunciationSchema>;
 
@@ -140,9 +144,10 @@ const catalogEntry = { slug, title: z.string().trim().min(1), status: contentSta
 const patchEntry = { slug: slug.optional(), title: z.string().trim().min(1).optional(), status: contentStatus.optional() };
 const color = z.string().regex(/^#[0-9a-f]{6}$/i, 'Use #RRGGBB').transform((v) => v.toUpperCase()).nullable();
 const iosIcon = z.string().max(100).regex(/^[a-z0-9]+(\.[a-z0-9]+)*$/, 'Use an SF Symbol name, e.g. airplane.departure').nullable();
-export const createCollectionSchema = z.strictObject({ ...catalogEntry, color: color.optional() });
+const organizedBy = z.enum(ORGANIZED_BY_VALUES);
+export const createCollectionSchema = z.strictObject({ ...catalogEntry, color: color.optional(), organizedBy: organizedBy.optional() });
 export type CreateCollection = z.infer<typeof createCollectionSchema>;
-export const patchCollectionSchema = z.strictObject({ ...patchEntry, color: color.optional() }).refine(notEmpty, NOTHING_TO_UPDATE);
+export const patchCollectionSchema = z.strictObject({ ...patchEntry, color: color.optional(), organizedBy: organizedBy.optional() }).refine(notEmpty, NOTHING_TO_UPDATE);
 export type PatchCollection = z.infer<typeof patchCollectionSchema>;
 export const createTopicSchema = z.strictObject({ ...catalogEntry, iosIcon: iosIcon.optional(), color: color.optional() });
 export type CreateTopic = z.infer<typeof createTopicSchema>;

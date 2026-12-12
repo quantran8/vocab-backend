@@ -26,10 +26,24 @@ export const POLICY = {
       [EVIDENCE_CLASS.RECALL_ASSEMBLED]: 1.5,
       [EVIDENCE_CLASS.RECALL_PRODUCE]: 1,
     },
+    // Daily: a due word at or above minStabilityDays picks by these weights instead, mostly recall [TRIAL].
+    stableReview: {
+      minStabilityDays: 21,
+      classPickWeight: {
+        [EVIDENCE_CLASS.RECOGNIZE]: 0.5,
+        [EVIDENCE_CLASS.RECOGNIZE_CONTEXT]: 0.75,
+        [EVIDENCE_CLASS.RECALL_ASSEMBLED]: 1.5,
+        [EVIDENCE_CLASS.RECALL_PRODUCE]: 2,
+      },
+    },
     // Daily with speaking on: at most this many due words also get a recording [TRIAL].
     dailySpeakingCap: 5,
   },
-  newLearning: { introBatchSize: 3, selectOptionCount: 4, recallTypingWeight: 0.5, matchPairCount: 4 },
+  newLearning: {
+    introBatchSize: 3, selectOptionCount: 4, recallTypingWeight: 0.5, matchPairCount: 4,
+    // Wrong options are drawn at random from candidates within this shape distance of the closest ones.
+    distractorShapeSlack: 0.35,
+  },
   practice: {
     // Speaking mode: recordings per session [TRIAL].
     speakingTaskCap: 10,
@@ -201,7 +215,10 @@ export const POLICY = {
     eventsRetentionDays: 90,
   },
   // A level passes at this ratio; the result is the highest level with every level below it passed too.
-  placement: { questionsPerLevel: 3, minCorrectRatio: 0.6 },
+  placement: { questionsPerLevel: 4, minCorrectRatio: 0.75 },
+  // Level collections in the catalog [TRIAL]. levelRangeMinShare: a level joins "A1–C2" only with this share of the
+  // collection's levelled words. Featured topics: the ones most typical of a level, each with at least minWords there.
+  catalog: { levelRangeMinShare: 0.02, featuredTopicsPerLevel: 3, featuredTopicMinWords: 5 },
   // Per client IP. Generous because carrier NAT puts many learners behind one address.
   rateLimit: {
     public: { max: 60, windowSeconds: 60 },

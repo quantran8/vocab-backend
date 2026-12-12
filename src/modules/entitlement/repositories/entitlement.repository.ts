@@ -3,7 +3,7 @@ import { and, countDistinct, desc, eq, gt, inArray, isNull, lte, max, or, sql } 
 import { ENTITLEMENT_SOURCE, ENTITLEMENT_STATUS } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { DB, Db, Executor } from '../../../db/db';
-import { appStoreNotifications, appUsers, meanings, playStoreNotifications, redeemCodeUses, redeemCodes, userEntitlements, userLearningScope, userMeaningProgress, wordTypes } from '../../../db/schema';
+import { appStoreNotifications, appUsers, limitOffers, meanings, playStoreNotifications, redeemCodeUses, redeemCodes, userEntitlements, userLearningScope, userMeaningProgress, wordTypes } from '../../../db/schema';
 import { NOTIFICATION, REVOCATION_NOTIFICATIONS, type EntitlementUpdate } from '../domain/appstore';
 import type { EntitlementRow } from '../domain/entitlement';
 import { redeemExpiry } from '../domain/entitlement';
@@ -64,6 +64,14 @@ export class EntitlementRepository {
     return n;
   }
 
+  /** Starts the learner's limit offer, or keeps the one already started; returns its expiry. */
+  async startLimitOffer(userId: string, now: Date, expiresAt: Date): Promise<Date> {
+    const [row] = await this.db.insert(limitOffers).values({ userId, startedAt: now, expiresAt })
+      .onConflictDoUpdate({ target: limitOffers.userId, set: { userId: sql`excluded.user_id` } })
+      .returning({ expiresAt: limitOffers.expiresAt });
+    return row.expiresAt;
+  }
+
   async transactionOwner(originalTransactionId: string, db: Executor = this.db) {
     const [row] = await db.select({ userId: userEntitlements.userId }).from(userEntitlements)
       .where(eq(userEntitlements.originalTransactionId, originalTransactionId));
@@ -121,6 +129,12 @@ export class EntitlementRepository {
     if (!replacedToken || replacedToken === update.originalTransactionId) return;
     await db.update(userEntitlements).set({ status: ENTITLEMENT_STATUS.EXPIRED, autoRenew: false, signedAt: update.signedAt, updatedAt: now })
       .where(and(eq(userEntitlements.originalTransactionId, replacedToken), eq(userEntitlements.source, ENTITLEMENT_SOURCE.PLAYSTORE)));
+  }
+
+  /** A refunded or voided one-time Play purchase: its Premium ends now. */
+  async revokePlayStore(purchaseToken: string, now: Date, db: Executor = this.db) {
+    await db.update(userEntitlements).set({ status: ENTITLEMENT_STATUS.REVOKED, signedAt: now, updatedAt: now })
+      .where(and(eq(userEntitlements.originalTransactionId, purchaseToken), eq(userEntitlements.source, ENTITLEMENT_SOURCE.PLAYSTORE)));
   }
 
   /** Runs `apply` once per notification UUID: a redelivery finds the row and skips it. */

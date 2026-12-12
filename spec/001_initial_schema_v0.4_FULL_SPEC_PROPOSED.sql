@@ -4,6 +4,10 @@
 -- Operational precondition: existing auth system sends verified identity subject.
 BEGIN;
 
+-- Known codes; adding a locale or language is an INSERT in a migration.
+CREATE TABLE locales (code VARCHAR(32) PRIMARY KEY);
+CREATE TABLE languages (code VARCHAR(16) PRIMARY KEY);
+
 -- A. Identity, preferences and curated scope
 CREATE TABLE app_user (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -27,9 +31,9 @@ CREATE TABLE deleted_identities (
 
 CREATE TABLE user_settings (
     user_id UUID PRIMARY KEY REFERENCES app_user(id) ON DELETE CASCADE,
-    learning_language VARCHAR(16) NOT NULL DEFAULT 'en',
-    explanation_locale VARCHAR(32) NOT NULL DEFAULT 'vi-VN',
-    ui_locale VARCHAR(32) NOT NULL DEFAULT 'vi-VN',
+    learning_language VARCHAR(16) NOT NULL DEFAULT 'en' REFERENCES languages(code),
+    explanation_locale VARCHAR(32) NOT NULL DEFAULT 'vi-VN' REFERENCES locales(code),
+    ui_locale VARCHAR(32) NOT NULL DEFAULT 'vi-VN' REFERENCES locales(code),
     time_zone VARCHAR(64) NOT NULL DEFAULT 'Asia/Ho_Chi_Minh',
     -- Fixed mode: new words per session. A new row starts fixed at 5; onboarding switches it to auto.
     daily_new_word_goal SMALLINT DEFAULT 5 CHECK (daily_new_word_goal BETWEEN 1 AND 30),
@@ -65,7 +69,8 @@ CREATE TABLE collections (
     title TEXT NOT NULL,
     status VARCHAR(16) NOT NULL DEFAULT 'draft'
        CHECK (status IN ('draft','published','archived')),
-    color VARCHAR(7) CHECK (color ~ '^#[0-9A-F]{6}$') -- #RRGGBB shown by apps
+    color VARCHAR(7) CHECK (color ~ '^#[0-9A-F]{6}$'), -- #RRGGBB shown by apps
+    organized_by VARCHAR(8) NOT NULL DEFAULT 'topic' CHECK (organized_by IN ('level','topic')) -- level: the whole collection is the scope
 );
 CREATE TABLE topics (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -82,14 +87,14 @@ CREATE TABLE topics (
 CREATE UNIQUE INDEX topics_owner_user_id_key ON topics(owner_user_id) WHERE owner_user_id IS NOT NULL;
 CREATE TABLE collection_localizations (
     collection_id UUID NOT NULL REFERENCES collections(id),
-    locale VARCHAR(32) NOT NULL,
+    locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     title TEXT NOT NULL,
     description TEXT,
     PRIMARY KEY (collection_id, locale)
 );
 CREATE TABLE topic_localizations (
     topic_id UUID NOT NULL REFERENCES topics(id),
-    locale VARCHAR(32) NOT NULL,
+    locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     title TEXT NOT NULL,
     description TEXT,
     PRIMARY KEY (topic_id, locale)
@@ -97,13 +102,22 @@ CREATE TABLE topic_localizations (
 CREATE TABLE user_learning_scope (
     user_id UUID PRIMARY KEY REFERENCES app_user(id) ON DELETE CASCADE,
     collection_id UUID NOT NULL REFERENCES collections(id),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    sequential BOOLEAN NOT NULL DEFAULT false -- topic collections: new words topic by topic, in position order
 );
 CREATE TABLE user_active_topics (
     user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
     topic_id UUID NOT NULL REFERENCES topics(id),
+    position SMALLINT CHECK (position >= 0), -- the learner's order; NULL for the personal topic
     PRIMARY KEY (user_id, topic_id)
 );
+-- Level collections: topics whose new words come first (ordering only, never a filter).
+CREATE TABLE user_priority_topics (
+    user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+    topic_id UUID NOT NULL REFERENCES topics(id),
+    PRIMARY KEY (user_id, topic_id)
+);
+
 -- Learned Meanings of a paused collection leave review unless they are also in the active collection or the learner's own words.
 CREATE TABLE user_collection_review_pauses (
     user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
@@ -120,7 +134,7 @@ CREATE TABLE user_review_load_prompts (
 -- B. Canonical vocabulary data (editor may edit drafts; runtime reads published snapshots)
 CREATE TABLE words (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    language VARCHAR(16) NOT NULL,
+    language VARCHAR(16) NOT NULL REFERENCES languages(code),
     lemma TEXT NOT NULL,
     homograph_key TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -149,14 +163,13 @@ CREATE TABLE meanings (
     reviewed_at TIMESTAMPTZ,
     lexical_draft_id UUID, -- FK added after lexical_drafts
     draft_sense_index SMALLINT,
-    popularity SMALLINT CHECK (popularity BETWEEN 0 AND 100), -- higher = more common sense; picks which meaning of a word is learned first
     sense_tier VARCHAR(16) CHECK (sense_tier IN ('core','common','peripheral')), -- NULL counts as common; see docs/word-and-meaning.md
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     UNIQUE (lexical_draft_id, draft_sense_index)
 );
 CREATE TABLE pronunciations (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    accent_locale VARCHAR(32) NOT NULL,
+    accent_locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     ipa TEXT, -- may be NULL in draft; publish validator requires IPA
     audio_asset_key TEXT,
     stressed_index SMALLINT CHECK (stressed_index >= 0), -- syllable of words.syllables, from 0; NULL: one syllable
@@ -176,7 +189,8 @@ CREATE TABLE word_misspellings (
     wrong_index SMALLINT NOT NULL CHECK (wrong_index >= 0 AND wrong_index < char_length(shown)),
     correct_fix VARCHAR(1) NOT NULL, -- '' deletes the wrong letter
     decoys JSONB NOT NULL CHECK (jsonb_typeof(decoys) = 'array' AND jsonb_array_length(decoys) = 2),
-    UNIQUE (word_id, shown)
+    UNIQUE (word_id, shown),
+    UNIQUE (id, word_id)
 );
 CREATE TABLE meaning_examples (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -187,7 +201,7 @@ CREATE TABLE meaning_examples (
 );
 CREATE TABLE meaning_localizations (
     meaning_id UUID NOT NULL REFERENCES meanings(id),
-    locale VARCHAR(32) NOT NULL,
+    locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     meaning_text TEXT NOT NULL,
     definition_text TEXT NOT NULL,
     editorial_state VARCHAR(16) NOT NULL DEFAULT 'draft'
@@ -198,7 +212,7 @@ CREATE TABLE meaning_localizations (
 );
 CREATE TABLE example_localizations (
     example_id UUID NOT NULL REFERENCES meaning_examples(id),
-    locale VARCHAR(32) NOT NULL,
+    locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     translation_text TEXT NOT NULL,
     PRIMARY KEY (example_id, locale)
 );
@@ -206,9 +220,9 @@ CREATE TABLE example_localizations (
 CREATE TABLE lexical_drafts (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     kind VARCHAR(16) NOT NULL CHECK (kind IN ('word','meaning','translation')),
-    language VARCHAR(16) NOT NULL,
+    language VARCHAR(16) NOT NULL REFERENCES languages(code),
     normalized_text TEXT NOT NULL,
-    locale VARCHAR(32) NOT NULL,
+    locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     context_key TEXT NOT NULL DEFAULT '',
     meaning_id UUID REFERENCES meanings(id),
     owner_user_id UUID REFERENCES app_user(id) ON DELETE SET NULL,
@@ -223,7 +237,7 @@ ALTER TABLE meanings ADD FOREIGN KEY (lexical_draft_id) REFERENCES lexical_draft
 CREATE TABLE user_meaning_overrides (
     user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
     meaning_id UUID NOT NULL REFERENCES meanings(id),
-    locale VARCHAR(32) NOT NULL,
+    locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     content JSONB NOT NULL CHECK (jsonb_typeof(content) = 'object'),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, meaning_id, locale)
@@ -248,7 +262,7 @@ CREATE TABLE topic_meanings (
 CREATE TABLE meaning_publications (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     meaning_id UUID NOT NULL REFERENCES meanings(id),
-    locale VARCHAR(32) NOT NULL,
+    locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     revision INTEGER NOT NULL CHECK (revision > 0),
     snapshot JSONB NOT NULL CHECK (jsonb_typeof(snapshot) = 'object'),
     approved_at TIMESTAMPTZ NOT NULL,
@@ -299,7 +313,7 @@ CREATE TABLE practice_items (
 -- language-learning context stays in practice_items.source_content.
 CREATE TABLE practice_item_localizations (
     practice_item_id UUID NOT NULL REFERENCES practice_items(id),
-    locale VARCHAR(32) NOT NULL,
+    locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     localized_content JSONB NOT NULL DEFAULT '{}'::jsonb
        CHECK (jsonb_typeof(localized_content) = 'object'),
     contextual_explain TEXT,
@@ -411,13 +425,15 @@ CREATE TABLE user_meaning_progress (
     learned_via_topic_id UUID REFERENCES topics(id) ON DELETE SET NULL, -- topic the Meaning was first learned from
     stability NUMERIC(12,4) NOT NULL CHECK (stability > 0), -- FSRS stability, days
     difficulty NUMERIC(6,4) NOT NULL CHECK (difficulty BETWEEN 1 AND 10), -- FSRS difficulty
+    learned_level VARCHAR(2) CHECK (learned_level IN ('A1','A2','B1','B2','C1','C2')), -- metrics: the level new words were ordered by
+    declared_known BOOLEAN NOT NULL DEFAULT false, -- metrics: learned with "I know this meaning"
     PRIMARY KEY (user_id, meaning_id)
 );
 CREATE INDEX idx_progress_due ON user_meaning_progress(user_id, next_review_at);
 CREATE INDEX idx_progress_learned ON user_meaning_progress(user_id, learned_at);
 
 CREATE TABLE memory_observations (
-    session_id UUID NOT NULL REFERENCES learning_sessions(id),
+    session_id UUID NOT NULL,
     user_id UUID NOT NULL REFERENCES app_user(id),
     meaning_id UUID NOT NULL REFERENCES meanings(id),
     signal VARCHAR(24) NOT NULL CHECK (signal IN
@@ -428,7 +444,8 @@ CREATE TABLE memory_observations (
     observed_at TIMESTAMPTZ NOT NULL,
     grade VARCHAR(8) CHECK (grade IN ('again','hard','good','easy')), -- FSRS rating; NULL did not move the schedule
     evidence_weight NUMERIC(4,3) CHECK (evidence_weight BETWEEN 0 AND 1),
-    PRIMARY KEY (session_id, meaning_id)
+    PRIMARY KEY (session_id, meaning_id),
+    FOREIGN KEY (session_id, user_id) REFERENCES learning_sessions(id, user_id)
 );
 CREATE INDEX idx_memory_user_meaning ON memory_observations(user_id, meaning_id, observed_at DESC);
 
@@ -475,7 +492,7 @@ CREATE TABLE challenge_chapters (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES app_user(id),
     chapter_no INTEGER NOT NULL CHECK (chapter_no >= 1),
-    explanation_locale VARCHAR(32) NOT NULL,
+    explanation_locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     content_version INTEGER NOT NULL DEFAULT 1 CHECK (content_version >= 1),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -556,7 +573,7 @@ COMMIT;
 CREATE TABLE learning_point_awards (
     id UUID PRIMARY KEY,
     user_id UUID NOT NULL REFERENCES app_user(id),
-    session_id UUID NOT NULL REFERENCES learning_sessions(id),
+    session_id UUID NOT NULL,
     meaning_id UUID NOT NULL,
     award_type VARCHAR(32) NOT NULL
        CHECK (award_type IN ('new_meaning_completed','due_review_completed','extra_practice_completed')),
@@ -568,6 +585,7 @@ CREATE TABLE learning_point_awards (
     lp_policy_version VARCHAR(40) NOT NULL,
     content_provenance VARCHAR(16) NOT NULL CHECK (content_provenance IN ('catalog','custom_owned')),
     UNIQUE (user_id, award_key),
+    FOREIGN KEY (session_id, user_id) REFERENCES learning_sessions(id, user_id),
     CHECK (scoring_day = (awarded_at AT TIME ZONE 'UTC')::date),
     CHECK (week_start = date_trunc('week', awarded_at AT TIME ZONE 'UTC')::date)
 );
@@ -715,6 +733,11 @@ CREATE TABLE redeem_code_uses (
     redeemed_at TIMESTAMPTZ NOT NULL,
     PRIMARY KEY (code, user_id)
 );
+CREATE TABLE limit_offers (
+    user_id UUID PRIMARY KEY REFERENCES app_user(id) ON DELETE CASCADE,
+    started_at TIMESTAMPTZ NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL CHECK (expires_at >= started_at)
+);
 
 -- Content reports: learner feedback on catalog content, reviewed by admins; never touches learning state.
 CREATE TABLE content_reports (
@@ -731,7 +754,7 @@ CREATE TABLE content_reports (
     meaning_ids JSONB NOT NULL CHECK (jsonb_typeof(meaning_ids) = 'array'),
     target_key TEXT NOT NULL,
     content_version TEXT,
-    explanation_locale VARCHAR(32) NOT NULL,
+    explanation_locale VARCHAR(32) NOT NULL REFERENCES locales(code),
     snapshot JSONB NOT NULL CHECK (jsonb_typeof(snapshot) = 'object'),
     attempt_excerpt JSONB CHECK (jsonb_typeof(attempt_excerpt) = 'object'),
     status VARCHAR(16) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','under_review','resolved','dismissed')),
@@ -827,11 +850,12 @@ CREATE INDEX idx_puzzle_attempts_user ON puzzle_attempts(user_id);
 -- Waiting pieces = sum(puzzle_attempts.pieces) minus these rows.
 CREATE TABLE puzzle_placements (
     user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
-    set_id VARCHAR(16) NOT NULL REFERENCES puzzle_sets(id),
+    set_id VARCHAR(16) NOT NULL,
     picture SMALLINT NOT NULL CHECK (picture >= 1),
     piece SMALLINT NOT NULL CHECK (piece BETWEEN 0 AND 14),
     placed_at TIMESTAMPTZ NOT NULL,
-    PRIMARY KEY (user_id, set_id, picture, piece)
+    PRIMARY KEY (user_id, set_id, picture, piece),
+    FOREIGN KEY (set_id, picture) REFERENCES puzzle_pictures(set_id, picture)
 );
 -- When a word was last asked in each kind of question.
 CREATE TABLE puzzle_words (
@@ -839,7 +863,8 @@ CREATE TABLE puzzle_words (
     word_id UUID NOT NULL REFERENCES words(id) ON DELETE CASCADE,
     kind VARCHAR(16) NOT NULL CHECK (kind IN ('match','stress','spelling','wager')),
     last_asked_turn INTEGER NOT NULL, -- puzzle_turns.number
-    last_misspelling_id UUID REFERENCES word_misspellings(id) ON DELETE SET NULL,
+    last_misspelling_id UUID,
     is_missed BOOLEAN NOT NULL DEFAULT false,
-    PRIMARY KEY (user_id, word_id, kind)
+    PRIMARY KEY (user_id, word_id, kind),
+    FOREIGN KEY (last_misspelling_id, word_id) REFERENCES word_misspellings(id, word_id) ON DELETE SET NULL (last_misspelling_id)
 );

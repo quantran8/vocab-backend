@@ -1,4 +1,4 @@
-import { TEMPLATE } from '../../../common/constants/domain';
+import { PROMPT_TYPE, TEMPLATE, VARIANT } from '../../../common/constants/domain';
 import { pickWeighted, planNewMeanings, PlanSlot, TaskSlot } from './interleave';
 
 const seeded = (seed: number) => () => {
@@ -38,6 +38,18 @@ describe('planNewMeanings', () => {
       const mine = list.filter((t) => t.meaningIndex === m);
       expect(mine[2].isFirstRecall).toBe(true);
       expect(mine[3].template).toBe(TEMPLATE.RECORDING);
+    }
+  });
+
+  it('asks the first gloss by text and the last by audio', () => {
+    for (const speaking of [false, true]) {
+      const list = tasks(planNewMeanings(3, seeded(11), speaking));
+      for (const m of [0, 1, 2]) {
+        const mine = list.filter((t) => t.meaningIndex === m);
+        expect(mine[0]).toMatchObject({ template: TEMPLATE.SELECT, variant: VARIANT.GLOSS, prompt: PROMPT_TYPE.TEXT });
+        expect(mine.at(-1)).toMatchObject({ template: TEMPLATE.SELECT, variant: VARIANT.GLOSS, prompt: PROMPT_TYPE.AUDIO });
+        mine.slice(1, -1).forEach((t) => expect(t.prompt).toBeUndefined());
+      }
     }
   });
 

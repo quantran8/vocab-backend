@@ -9,7 +9,7 @@ import {
   type ChallengeRole, type ChallengeRunStatus, type GameMode,
   PUZZLE_ATTEMPT_STATUS, type AppLanguage, type PuzzleAttemptKind, type PuzzleAttemptStatus, type PuzzleKind, type PuzzleOutcome, type PuzzleReplayGrant,
   type LexicalDraftKind, type MeaningOrigin, type SenseTier, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type SessionMode, type SessionStatus, type StoredSpeakingStatus, type Template, type Validity, type Variant, type CheckpointState,
-  type AvatarKey, type ContentProvenance, type JobKind,type EntitlementSource, type EntitlementStatus, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
+  type AvatarKey, type ContentProvenance, ORGANIZED_BY, type OrganizedBy, type JobKind,type EntitlementSource, type EntitlementStatus, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
   CONTENT_REPORT_STATUS, type ContentReportReason, type ContentReportSource, type ContentReportStatus,
 } from '../common/constants/domain';
 import { newId } from '../common/ids';
@@ -21,6 +21,10 @@ import type { PuzzlePlan } from '../modules/puzzle/domain/puzzle-plan';
 const id = () => uuid('id').primaryKey().$defaultFn(newId);
 const ts = (name: string) => timestamp(name, { withTimezone: true, precision: 6 });
 const createdAt = () => ts('created_at').notNull().defaultNow();
+
+// Known codes; every locale and language column references these.
+export const locales = pgTable('locales', { code: varchar('code', { length: 32 }).primaryKey() });
+export const languages = pgTable('languages', { code: varchar('code', { length: 16 }).primaryKey() });
 
 // A. Identity, preferences and curated scope
 export const appUsers = pgTable('app_user', {
@@ -65,7 +69,7 @@ export const userSettings = pgTable('user_settings', {
   expandKnownWords: boolean('expand_known_words').notNull().default(true),
 });
 
-// Written by a trigger on user_settings (drizzle/0034_weekly_goal_changes.sql).
+// Written by a trigger on user_settings (drizzle/0037_weekly_goal_changes.sql).
 export const weeklyGoalChanges = pgTable('weekly_goal_changes', {
   userId: uuid('user_id').notNull(),
   changedAt: ts('changed_at').notNull(),
@@ -79,6 +83,7 @@ export const collections = pgTable('collections', {
   title: text('title').notNull(),
   status: varchar('status', { length: 16 }).$type<ContentStatus>().notNull().default(CONTENT_STATUS.DRAFT),
   color: varchar('color', { length: 7 }),
+  organizedBy: varchar('organized_by', { length: 8 }).$type<OrganizedBy>().notNull().default(ORGANIZED_BY.TOPIC),
 });
 
 export const topics = pgTable('topics', {
@@ -112,9 +117,20 @@ export const userLearningScope = pgTable('user_learning_scope', {
   userId: uuid('user_id').primaryKey(),
   collectionId: uuid('collection_id').notNull(),
   updatedAt: ts('updated_at').notNull().defaultNow(),
+  /** Topic collections: new words come topic by topic, in `user_active_topics.position` order. */
+  sequential: boolean('sequential').notNull().default(false),
 });
 
+// Topic collections: the chosen topics. Level collections keep none but the personal topic: their scope is the whole collection.
 export const userActiveTopics = pgTable('user_active_topics', {
+  userId: uuid('user_id').notNull(),
+  topicId: uuid('topic_id').notNull(),
+  /** The learner's order, from 0; null for the personal topic. */
+  position: smallint('position'),
+}, (t) => [primaryKey({ columns: [t.userId, t.topicId] })]);
+
+/** Level collections: topics whose new words come first. Ordering only, never a filter. */
+export const userPriorityTopics = pgTable('user_priority_topics', {
   userId: uuid('user_id').notNull(),
   topicId: uuid('topic_id').notNull(),
 }, (t) => [primaryKey({ columns: [t.userId, t.topicId] })]);
@@ -151,7 +167,7 @@ export const wordMisspellings = pgTable('word_misspellings', {
   /** '' deletes the wrong letter. */
   correctFix: varchar('correct_fix', { length: 1 }).notNull(),
   decoys: jsonb('decoys').notNull().$type<string[]>(),
-}, (t) => [unique('word_misspellings_word_id_shown_key').on(t.wordId, t.shown)]);
+}, (t) => [unique('word_misspellings_word_id_shown_key').on(t.wordId, t.shown), unique('word_misspellings_id_word_id_key').on(t.id, t.wordId)]);
 
 export const wordTypes = pgTable('word_types', {
   id: id(),
@@ -186,7 +202,6 @@ export const meanings = pgTable('meanings', {
   reviewedAt: ts('reviewed_at'),
   lexicalDraftId: uuid('lexical_draft_id'),
   draftSenseIndex: smallint('draft_sense_index'),
-  popularity: smallint('popularity'),
   /** NULL counts as `common`; see docs/word-and-meaning.md. */
   senseTier: varchar('sense_tier', { length: 16 }).$type<SenseTier>(),
   createdAt: createdAt(),
@@ -373,6 +388,10 @@ export const userMeaningProgress = pgTable('user_meaning_progress', {
   schedulerVersion: varchar('scheduler_version', { length: 40 }).notNull(),
   version: integer('version').notNull().default(1),
   learnedViaTopicId: uuid('learned_via_topic_id'),
+  /** Metrics only: the level the planner ordered by when it was learned (null outside level collections). */
+  learnedLevel: varchar('learned_level', { length: 2 }).$type<CefrLevel>(),
+  /** Metrics only: learned with "I know this meaning". */
+  declaredKnown: boolean('declared_known').notNull().default(false),
 }, (t) => [
   primaryKey({ columns: [t.userId, t.meaningId] }),
   index('idx_progress_due').on(t.userId, t.nextReviewAt),
@@ -755,10 +774,19 @@ export const redeemCodeUses = pgTable('redeem_code_uses', {
   redeemedAt: ts('redeemed_at').notNull(),
 }, (t) => [primaryKey({ columns: [t.code, t.userId] })]);
 
+/** One limit offer per learner, started the first time `/me` finds them out of free words. */
+export const limitOffers = pgTable('limit_offers', {
+  userId: uuid('user_id').primaryKey(),
+  startedAt: ts('started_at').notNull(),
+  expiresAt: ts('expires_at').notNull(),
+});
+
+
 export const appUsersRelations = relations(appUsers, ({ one, many }) => ({
   settings: one(userSettings, { fields: [appUsers.id], references: [userSettings.userId] }),
   learningScope: one(userLearningScope, { fields: [appUsers.id], references: [userLearningScope.userId] }),
   activeTopics: many(userActiveTopics),
+  priorityTopics: many(userPriorityTopics),
   reviewPauses: many(userCollectionReviewPauses),
   effortTotals: one(userEffortTotals, { fields: [appUsers.id], references: [userEffortTotals.userId] }),
   tierUnlocks: many(userTierUnlocks),
@@ -777,9 +805,13 @@ export const userSettingsRelations = relations(userSettings, ({ one }) => ({
 }));
 export const userLearningScopeRelations = relations(userLearningScope, ({ one }) => ({
   user: one(appUsers, { fields: [userLearningScope.userId], references: [appUsers.id] }),
+  collection: one(collections, { fields: [userLearningScope.collectionId], references: [collections.id] }),
 }));
 export const userActiveTopicsRelations = relations(userActiveTopics, ({ one }) => ({
   user: one(appUsers, { fields: [userActiveTopics.userId], references: [appUsers.id] }),
+}));
+export const userPriorityTopicsRelations = relations(userPriorityTopics, ({ one }) => ({
+  user: one(appUsers, { fields: [userPriorityTopics.userId], references: [appUsers.id] }),
 }));
 
 export const collectionsRelations = relations(collections, ({ many }) => ({

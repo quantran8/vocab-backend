@@ -1,5 +1,6 @@
 import { ENTITLEMENT_STATUS } from '../../../common/constants/domain';
-import { ourLineItem, PLAY_NOTIFICATION, playEntitlementFrom, SUBSCRIPTION_STATE, type PlaySubscription } from './playstore';
+import { LIFETIME_EXPIRES_AT } from './entitlement';
+import { ourLineItem, PLAY_NOTIFICATION, playEntitlementFrom, playLifetimeFrom, PRODUCT_PURCHASE_STATE, SUBSCRIPTION_STATE, type PlaySubscription } from './playstore';
 
 const now = new Date('2026-11-20T00:00:00Z');
 const PRODUCTS = ['syll.premium.monthly', 'syll.premium.yearly'];
@@ -56,5 +57,23 @@ describe('playEntitlementFrom', () => {
 
   it('leaves auto-renew unknown when Google omits the plan', () => {
     expect(map(sub({ lineItems: [{ productId: 'syll.premium.monthly', expiryTime: EXPIRY }] }))?.autoRenew).toBeNull();
+  });
+});
+
+describe('playLifetimeFrom', () => {
+  const lifetime = (purchaseState?: number, purchaseType?: number) => playLifetimeFrom({ purchaseState, purchaseType }, 'syll.premium.lifetime', 'token-9', now);
+
+  it('grants Premium for life while purchased', () => {
+    expect(lifetime(PRODUCT_PURCHASE_STATE.PURCHASED)).toEqual({
+      productId: 'syll.premium.lifetime', originalTransactionId: 'token-9', environment: 'production', status: ENTITLEMENT_STATUS.ACTIVE,
+      expiresAt: LIFETIME_EXPIRES_AT, autoRenew: null, signedAt: now,
+    });
+    expect(lifetime(PRODUCT_PURCHASE_STATE.PURCHASED, 0)?.environment).toBe('sandbox');
+  });
+
+  it('revokes a canceled purchase and grants nothing while pending', () => {
+    expect(lifetime(PRODUCT_PURCHASE_STATE.CANCELED)?.status).toBe(ENTITLEMENT_STATUS.REVOKED);
+    expect(lifetime(PRODUCT_PURCHASE_STATE.PENDING)).toBeNull();
+    expect(lifetime(undefined)).toBeNull();
   });
 });

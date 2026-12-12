@@ -5,7 +5,8 @@ import { ZodPipe } from '../../../common/http/zod.pipe';
 import { isUuid } from '../../../common/ids';
 import { AppConfig } from '../../../config/app-config';
 import { Executor } from '../../../db/db';
-import { ourLineItem, playEntitlementFrom, type PlaySubscription } from '../domain/playstore';
+import type { EntitlementUpdate } from '../domain/appstore';
+import { ourLineItem, playEntitlementFrom, playLifetimeFrom, VOIDED_ONE_TIME_PRODUCT } from '../domain/playstore';
 import { developerNotificationSchema, pubSubPushSchema } from '../dto/entitlement.schemas';
 import { GooglePlayClient } from '../providers/google-play.client';
 import { PubSubPushVerifier } from '../providers/pubsub-push.verifier';
@@ -33,21 +34,17 @@ export class PlayStoreService {
    * keeps the subscription, another live account gets 409, a deleted account frees it.
    */
   async syncPurchase(userId: string, purchaseToken: string, productId: string) {
-    if (!this.config.playStoreProductIds.includes(productId)) throw new ApiError('PLAYSTORE_PURCHASE_INVALID', 'Unknown product');
     const now = this.clock.now();
-    const sub = await this.play.subscription(this.config.playStorePackageName, purchaseToken);
-    if (!sub) throw new ApiError('PLAYSTORE_PURCHASE_INVALID', 'Unknown purchase token');
-    const item = ourLineItem(sub, this.config.playStoreProductIds);
-    if (!item) throw new ApiError('PLAYSTORE_PURCHASE_INVALID', 'Unknown product');
-    const update = playEntitlementFrom(sub, item, purchaseToken, now);
+    const found = await this.read(purchaseToken, productId, now);
+    if (!found) throw new ApiError('PLAYSTORE_PURCHASE_INVALID', 'Unknown product or purchase token');
     // A pending purchase grants nothing yet; its notification or the next sync stores it.
-    if (!update) return this.entitlements.plan(userId, now);
+    if (!found.update) return this.entitlements.plan(userId, now);
 
     const owner = await this.repository.transactionOwner(purchaseToken);
     if (owner && owner !== userId) throw new ApiError('PLAYSTORE_PURCHASE_OWNED');
-    const accountId = accountIdOf(sub);
+    const { accountId } = found;
     if (accountId && accountId !== userId && (await this.repository.userExists(accountId))) throw new ApiError('PLAYSTORE_PURCHASE_OWNED');
-    await this.repository.upsertPlayStore(userId, update, sub.linkedPurchaseToken ?? null, now);
+    await this.repository.upsertPlayStore(userId, found.update, found.replacedToken, now);
     return this.entitlements.plan(userId, now);
   }
 
@@ -68,10 +65,14 @@ export class PlayStoreService {
       return { applied: false };
     }
     const subscription = notification.subscriptionNotification;
-    const token = subscription?.purchaseToken ?? null;
+    const oneTime = notification.oneTimeProductNotification;
+    // A refunded or charged-back one-time purchase; a voided subscription also gets its own SUBSCRIPTION_REVOKED.
+    const voided = notification.voidedPurchaseNotification?.productType === VOIDED_ONE_TIME_PRODUCT ? notification.voidedPurchaseNotification : undefined;
+    const token = subscription?.purchaseToken ?? oneTime?.purchaseToken ?? voided?.purchaseToken ?? null;
     const now = this.clock.now();
     // Read before recording the message, so a failure here is retried.
-    const sub = token ? await this.play.subscription(this.config.playStorePackageName, token) : null;
+    const found = subscription ? await this.readSubscription(subscription.purchaseToken, now, subscription.notificationType)
+      : oneTime ? await this.read(oneTime.purchaseToken, oneTime.sku, now) : null;
     const eventMs = notification.eventTimeMillis ?? (message.publishTime ? Date.parse(message.publishTime) : now.getTime());
 
     const applied = await this.repository.onceForPlayNotification({
@@ -80,32 +81,67 @@ export class PlayStoreService {
       purchaseToken: token,
       eventAt: new Date(eventMs),
     }, async (db) => {
-      if (!token || !sub) return;
-      const item = ourLineItem(sub, this.config.playStoreProductIds);
-      const update = item && playEntitlementFrom(sub, item, token, now, subscription?.notificationType ?? null);
-      if (!update) return;
-      const userId = await this.ownerFor(token, sub, db);
+      if (voided) {
+        await this.repository.revokePlayStore(voided.purchaseToken, now, db);
+        return;
+      }
+      if (!token || !found?.update) return;
+      const userId = await this.ownerFor(token, found.accountId, db);
       if (!userId) {
         // Bought on an account that never synced it: the app's next sync links it.
         this.logger.warn(`No account for Play purchase token ${token.slice(0, 12)}…`);
         return;
       }
-      await this.repository.upsertPlayStore(userId, update, sub.linkedPurchaseToken ?? null, now, db);
+      await this.repository.upsertPlayStore(userId, found.update, found.replacedToken, now, db);
     });
     return { applied };
   }
 
-  private async ownerFor(token: string, sub: PlaySubscription, db: Executor) {
+  /** What Google says about a purchase of one of our products; null when it isn't ours or Google doesn't know it. */
+  private async read(purchaseToken: string, productId: string, now: Date): Promise<PlayPurchase | null> {
+    if (this.config.playStoreLifetimeProductIds.includes(productId)) {
+      const purchase = await this.play.product(this.config.playStorePackageName, productId, purchaseToken);
+      if (!purchase) return null;
+      return {
+        update: playLifetimeFrom(purchase, productId, purchaseToken, now),
+        accountId: accountIdOf(purchase.obfuscatedExternalAccountId),
+        replacedToken: null,
+      };
+    }
+    if (!this.config.playStoreProductIds.includes(productId)) return null;
+    return this.readSubscription(purchaseToken, now);
+  }
+
+  private async readSubscription(purchaseToken: string, now: Date, notificationType: number | null = null): Promise<PlayPurchase | null> {
+    const sub = await this.play.subscription(this.config.playStorePackageName, purchaseToken);
+    if (!sub) return null;
+    const item = ourLineItem(sub, this.config.playStoreProductIds);
+    if (!item) return null;
+    return {
+      update: playEntitlementFrom(sub, item, purchaseToken, now, notificationType),
+      accountId: accountIdOf(sub.externalAccountIdentifiers?.obfuscatedExternalAccountId),
+      replacedToken: sub.linkedPurchaseToken ?? null,
+    };
+  }
+
+  private async ownerFor(token: string, accountId: string | null, db: Executor) {
     const owner = await this.repository.transactionOwner(token, db);
     if (owner) return owner;
-    const accountId = accountIdOf(sub);
     return accountId && (await this.repository.userExists(accountId, db)) ? accountId : null;
   }
 }
 
+interface PlayPurchase {
+  /** Null while the purchase grants nothing yet (pending). */
+  update: EntitlementUpdate | null;
+  /** The user id the app set as `obfuscatedAccountId`, when it is one. */
+  accountId: string | null;
+  /** The subscription an upgrade, downgrade or resubscription replaced. */
+  replacedToken: string | null;
+}
+
 /** The app launches billing with `obfuscatedAccountId` = the user id. */
-function accountIdOf(sub: PlaySubscription) {
-  const id = sub.externalAccountIdentifiers?.obfuscatedExternalAccountId;
+function accountIdOf(id: string | undefined) {
   return id && isUuid(id) ? id : null;
 }
 

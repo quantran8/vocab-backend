@@ -351,6 +351,10 @@ export const AI_MEANING_SCOPE = { ALL: 'all', SHARED: 'shared', PRIVATE: 'privat
 export type AiMeaningScope = (typeof AI_MEANING_SCOPE)[keyof typeof AI_MEANING_SCOPE];
 
 export const PERSONAL_COLLECTION_SLUG = 'personal';
+/** How a Collection is divided: by the learner's vocabulary level (the whole Collection is the scope) or by chosen topics. */
+export const ORGANIZED_BY = { LEVEL: 'level', TOPIC: 'topic' } as const;
+export type OrganizedBy = (typeof ORGANIZED_BY)[keyof typeof ORGANIZED_BY];
+export const ORGANIZED_BY_VALUES = Object.values(ORGANIZED_BY);
 
 export const SCOPE_STATUS = { OK: 'ok', LOW: 'low', EXHAUSTED: 'exhausted' } as const;
 export type ScopeStatus = (typeof SCOPE_STATUS)[keyof typeof SCOPE_STATUS];
@@ -394,7 +398,10 @@ export const APP_LOCALES = ['vi-VN', 'en-US', 'hi-IN', 'es-MX', 'ja-JP', 'pt-BR'
 export const RATE_LIMIT_BUCKET = { PUBLIC: 'public', AUTH: 'auth' } as const;
 export type RateLimitBucket = (typeof RATE_LIMIT_BUCKET)[keyof typeof RATE_LIMIT_BUCKET];
 export const DEFAULT_ACCENT = 'en-US';
+// Rows of the `locales` and `languages` tables (drizzle/0042_data_integrity.sql); add both together.
+export const ACCENT_LOCALES = [DEFAULT_ACCENT, 'en-GB'] as const;
 export const LEARNING_LANGUAGE = 'en';
+export const LEARNING_LANGUAGES = [LEARNING_LANGUAGE] as const;
 
 // Ranking & Tier v1.2: LP ledger, lifetime Tier, opt-in weekly ranking. See memory ranking-tier.
 export const LP_AWARD_TYPE = {

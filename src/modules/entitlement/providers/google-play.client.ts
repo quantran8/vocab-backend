@@ -2,11 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { importPKCS8, SignJWT } from 'jose';
 import { ApiError } from '../../../common/http/api-error';
 import { AppConfig, type ServiceAccount } from '../../../config/app-config';
-import type { PlaySubscription } from '../domain/playstore';
+import type { PlayProductPurchase, PlaySubscription } from '../domain/playstore';
 
 export abstract class GooglePlayClient {
   /** The subscription behind a purchase token, or null when Google does not know it for this package. */
   abstract subscription(packageName: string, purchaseToken: string): Promise<PlaySubscription | null>;
+  /** The one-time purchase of `productId` behind a purchase token, or null when Google does not know it. */
+  abstract product(packageName: string, productId: string, purchaseToken: string): Promise<PlayProductPurchase | null>;
 }
 
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
@@ -36,15 +38,24 @@ export class GooglePlayApiClient extends GooglePlayClient {
   }
 
   async subscription(packageName: string, purchaseToken: string): Promise<PlaySubscription | null> {
+    return this.get<PlaySubscription>(`${encodeURIComponent(packageName)}/purchases/subscriptionsv2/tokens/${encodeURIComponent(purchaseToken)}`);
+  }
+
+  async product(packageName: string, productId: string, purchaseToken: string): Promise<PlayProductPurchase | null> {
+    return this.get<PlayProductPurchase>(
+      `${encodeURIComponent(packageName)}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(purchaseToken)}`,
+    );
+  }
+
+  private async get<T>(path: string): Promise<T | null> {
     const account = this.config.playStoreServiceAccount;
     if (!account) throw new ApiError('PLAYSTORE_UNAVAILABLE', 'Google Play is not configured');
     const accessToken = await this.accessToken(account);
-    const url = `${API_BASE}/${encodeURIComponent(packageName)}/purchases/subscriptionsv2/tokens/${encodeURIComponent(purchaseToken)}`;
-    const response = await this.send(url, { headers: { Authorization: `Bearer ${accessToken}`, Accept: 'application/json' } });
+    const response = await this.send(`${API_BASE}/${path}`, { headers: { Authorization: `Bearer ${accessToken}`, Accept: 'application/json' } });
     if (INVALID_TOKEN_STATUSES.has(response.status)) return null;
     if (response.status === UNAUTHORIZED_STATUS) this.cached = null;
     if (!response.ok) throw new ApiError('PLAYSTORE_UNAVAILABLE', `Google Play answered ${response.status}`);
-    return (await response.json()) as PlaySubscription;
+    return (await response.json()) as T;
   }
 
   private async accessToken(account: ServiceAccount) {

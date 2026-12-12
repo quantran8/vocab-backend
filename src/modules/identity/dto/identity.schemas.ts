@@ -40,7 +40,15 @@ export const settingsSchema = z
     path: ['sessionMinutes'], message: 'Send sessionMinutes or dailyNewWordGoal, not both',
   });
 
+const topicIds = z.array(z.uuid()).max(100).refine((ids) => new Set(ids).size === ids.length, 'Topic ids must be unique');
+
+/**
+ * A level collection takes only `priorityTopicIds` (optional, may be empty); a topic collection takes `topicIds`
+ * (at least one, in the learner's order) and `sequential`. The service checks which one the collection is.
+ */
 export const scopeSchema = z.strictObject({
   collectionId: z.uuid(),
-  topicIds: z.array(z.uuid()).min(1).max(100),
+  topicIds: topicIds.optional(),
+  priorityTopicIds: topicIds.optional(),
+  sequential: z.boolean().optional(),
 });

@@ -1,0 +1,14 @@
+{
+  "select.gloss.question": "इस शब्द का क्या अर्थ है?",
+  "select.gloss.audio.question": "सुनिए और सही अर्थ चुनिए।",
+  "select.reverseGloss.question": "इस अर्थ के लिए अंग्रेज़ी शब्द चुनिए।",
+  "select.phoneticChoice.question": "जो शब्द आपने सुना, उसे चुनिए।",
+  "select.stressChoice.question": "किस अक्षर-खंड पर ज़ोर है?",
+  "typing.clue.question": "इस अर्थ का अंग्रेज़ी शब्द लिखिए:",
+  "typing.transcription.question": "सुनिए और जो शब्द सुना, उसे टाइप कीजिए।",
+  "flyReorder.clue.question": "अक्षरों को जोड़कर अंग्रेज़ी शब्द बनाइए:",
+  "match.title": "जोड़े मिलाइए।",
+  "recording.question": "इस शब्द को ज़ोर से पढ़िए।",
+  "recording.meaningCue.question": "किस अंग्रेज़ी शब्द का यह अर्थ है? शब्द देखने से पहले बोलकर देखिए।",
+  "topic.personal.name": "आपके शब्द"
+}

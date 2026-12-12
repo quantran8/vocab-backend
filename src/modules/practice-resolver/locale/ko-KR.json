@@ -1,0 +1,14 @@
+{
+  "select.gloss.question": "이 단어의 뜻은 무엇일까요?",
+  "select.gloss.audio.question": "듣고 알맞은 뜻을 고르세요.",
+  "select.reverseGloss.question": "이 뜻에 맞는 영어 단어를 고르세요.",
+  "select.phoneticChoice.question": "들은 단어를 고르세요.",
+  "select.stressChoice.question": "어느 음절에 강세가 있나요?",
+  "typing.clue.question": "이 뜻에 맞는 영어 단어를 쓰세요:",
+  "typing.transcription.question": "듣고 들린 단어를 입력하세요.",
+  "flyReorder.clue.question": "글자를 배열해 영어 단어를 만드세요:",
+  "match.title": "짝을 맞추세요.",
+  "recording.question": "이 단어를 소리 내어 읽으세요.",
+  "recording.meaningCue.question": "이 뜻의 영어 단어는 무엇일까요? 단어를 보기 전에 먼저 말해 보세요.",
+  "topic.personal.name": "내 단어"
+}

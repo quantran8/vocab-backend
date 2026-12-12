@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, asc, eq, exists, inArray, or, SQL, sql } from 'drizzle-orm';
 import {
-  CEFR_LEVELS, CONTENT_STATUS, NewWordOverrideMode, EDITORIAL_STATE, ITEM_STATUS, MEANING_ORIGIN, CHECKPOINT_STATE, NEW_ITEM_KIND, NewItemKind, SPEAKING_STATUS,
+  CONTENT_STATUS, NewWordOverrideMode, OrganizedBy, EDITORIAL_STATE, ITEM_STATUS, MEANING_ORIGIN, CHECKPOINT_STATE, NEW_ITEM_KIND, NewItemKind, SPEAKING_STATUS,
 } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { DB, Db, toDate } from '../../../db/db';
@@ -13,14 +13,14 @@ import { weakMeaningsSql } from '../../review-load/repositories/weak-scope.sql';
 import { NewWordOverride } from '../../review-load/domain/review-load';
 import { formStateSql, learnedFormsSql } from '../../speaking/spoken-form.sql';
 import {
-  backlogSql, expansionPoolSql, knownWordSql, pendingCustomWordsSql, remainingNewWordsSql, reviewableSql, tierRankSql,
+  backlogSql, CEFR_ARRAY, expansionPoolSql, knownWordSql, pendingCustomWordsSql, remainingNewWordsSql, reviewableSql, scopeLevelSql, scopeTopicsSql, tierRankSql,
 } from '../../review-load/repositories/review-scope.sql';
 
 type SnapshotRow = { snapshot: MeaningSnapshot };
 
 export interface SourceTopic { id: string; name: string; personal: boolean }
 // speakingOrder: position among the due words by their spoken form's speakingRankSql, for picking Daily recordings.
-export type DueTarget = { snapshot: MeaningSnapshot; sourceTopic: SourceTopic | null; speakingOrder: number };
+export type DueTarget = { snapshot: MeaningSnapshot; sourceTopic: SourceTopic | null; speakingOrder: number; stability: number };
 // knownMeanings: expansion only, the Word's learned Meanings as the learner sees them.
 export type NewTarget = { snapshot: MeaningSnapshot; viaTopicId: string | null; kind: NewItemKind; knownMeanings: string[] | null };
 
@@ -29,6 +29,10 @@ export type PracticeFilter = { collectionId: string } | { topicIds: string[] } |
 
 export interface Learner {
   proficiencyLevel: string | null;
+  /** What new words are ordered by: `proficiencyLevel` in a level collection, else null. */
+  scopeLevel: string | null;
+  /** The scope collection's division; null before onboarding saved a scope. */
+  organizedBy: OrganizedBy | null;
   settings: {
     explanationLocale: string;
     uiLocale: string;
@@ -47,7 +51,6 @@ export interface Learner {
   budget: { remaining: number; pendingCustom: number; backlog: number } | null;
 }
 
-export const CEFR_ARRAY = sql`ARRAY[${sql.join(CEFR_LEVELS.map((l) => sql`${l}`), sql`, `)}]::text[]`;
 
 const uuidList = (ids: string[]) => sql.join(ids.map((id) => sql`${id}::uuid`), sql`, `);
 
@@ -88,12 +91,14 @@ export class PlannerRepository {
           ${backlogSql(userId, locale, now)} AS backlog`
       : sql``;
     const { rows: [row] } = await this.db.execute<{
-      proficiencyLevel: string | null; explanationLocale: string; uiLocale: string; dailyNewWordGoal: number | null; weeklySessionGoal: number; reviewsPerSession: number | null; dailySpeaking: boolean;
+      proficiencyLevel: string | null; scopeLevel: string | null; organizedBy: OrganizedBy | null; explanationLocale: string; uiLocale: string; dailyNewWordGoal: number | null; weeklySessionGoal: number; reviewsPerSession: number | null; dailySpeaking: boolean;
       sessionMinutes: number | null; expandKnownWords: boolean;
       autoBalanceNewWords: boolean; overrideValue: number | null; overrideMode: NewWordOverrideMode | null; overrideUntil: string | null;
       topicIds: string[]; remaining?: number; pendingCustom?: number; backlog?: number;
     }>(sql`
-      SELECT u.proficiency_level AS "proficiencyLevel", us.explanation_locale AS "explanationLocale", us.ui_locale AS "uiLocale",
+      SELECT u.proficiency_level AS "proficiencyLevel", ${scopeLevelSql(userId)} AS "scopeLevel",
+        (SELECT c.organized_by FROM user_learning_scope s JOIN collections c ON c.id = s.collection_id WHERE s.user_id = u.id) AS "organizedBy",
+        us.explanation_locale AS "explanationLocale", us.ui_locale AS "uiLocale",
         us.daily_new_word_goal AS "dailyNewWordGoal", us.weekly_session_goal AS "weeklySessionGoal",
         us.reviews_per_session AS "reviewsPerSession", us.daily_speaking AS "dailySpeaking",
         us.session_minutes AS "sessionMinutes", us.expand_known_words AS "expandKnownWords",
@@ -106,6 +111,8 @@ export class PlannerRepository {
     if (!row) throw new ApiError('NOT_FOUND', 'User not found');
     return {
       proficiencyLevel: row.proficiencyLevel,
+      scopeLevel: row.scopeLevel,
+      organizedBy: row.organizedBy,
       settings: {
         explanationLocale: row.explanationLocale,
         uiLocale: row.uiLocale,
@@ -131,10 +138,10 @@ export class PlannerRepository {
     // Lowest FSRS retrievability first: the word most likely forgotten by now leads the session.
     const elapsedDays = sql`GREATEST(0, extract(epoch FROM ${now}::timestamptz - COALESCE(ump.last_reviewed_at, ump.learned_at)) / 86400)`;
     const { rows } = await this.db.execute<{
-      snapshot: MeaningSnapshot; topicId: string | null; topicName: string | null; personal: boolean | null; speakingOrder: string;
+      snapshot: MeaningSnapshot; topicId: string | null; topicName: string | null; personal: boolean | null; speakingOrder: string; stability: string;
     }>(sql`
       WITH due AS (
-        SELECT ump.meaning_id, ump.user_id, ump.learned_via_topic_id, a.publication_id,
+        SELECT ump.meaning_id, ump.user_id, ump.learned_via_topic_id, a.publication_id, ump.stability,
           power(1 + ${FACTOR}::float8 * ${elapsedDays} / ump.stability, ${DECAY}::float8) AS retrievability
         FROM user_meaning_progress ump
         JOIN active_meaning_publications a ON a.meaning_id = ump.meaning_id AND a.locale = ${locale} AND a.recalled_at IS NULL
@@ -144,7 +151,7 @@ export class PlannerRepository {
         LIMIT ${limit}
       )
       -- Labels and speaking order only for the picked rows; callers compare speakingOrder among them alone.
-      SELECT p.snapshot, st.id AS "topicId", st.name AS "topicName", st.personal,
+      SELECT p.snapshot, st.id AS "topicId", st.name AS "topicName", st.personal, d.stability,
         row_number() OVER (ORDER BY ${speakingRankSql}, sp.last_assessed_at NULLS FIRST, d.meaning_id) AS "speakingOrder"
       FROM due d
       JOIN meaning_publications p ON p.id = d.publication_id
@@ -153,12 +160,11 @@ export class PlannerRepository {
         FROM topic_meanings tm
         JOIN topics t ON t.id = tm.topic_id
         JOIN collections c ON c.id = t.collection_id
-        LEFT JOIN user_learning_scope s ON s.user_id = d.user_id AND s.collection_id = t.collection_id
-        LEFT JOIN user_active_topics uat ON uat.user_id = d.user_id AND uat.topic_id = t.id
+        LEFT JOIN (${scopeTopicsSql(userId)}) st_l ON st_l.topic_id = t.id
         LEFT JOIN topic_localizations tl ON tl.topic_id = t.id AND tl.locale = ${uiLocale}
         WHERE tm.meaning_id = d.meaning_id
           AND (t.owner_user_id = d.user_id OR (t.owner_user_id IS NULL AND t.status = ${CONTENT_STATUS.PUBLISHED}))
-        ORDER BY (t.owner_user_id IS NULL AND s.user_id IS NOT NULL AND uat.topic_id IS NOT NULL) DESC,
+        ORDER BY (st_l.topic_id IS NOT NULL) DESC,
           (t.id = d.learned_via_topic_id) IS TRUE DESC,
           t.owner_user_id IS NOT NULL, c.slug, t.slug, tm.curated_rank
         LIMIT 1) st ON true
@@ -169,27 +175,38 @@ export class PlannerRepository {
       snapshot: r.snapshot,
       sourceTopic: r.topicId ? { id: r.topicId, name: r.topicName!, personal: r.personal! } : null,
       speakingOrder: Number(r.speakingOrder),
+      stability: Number(r.stability),
     }));
   }
 
   // Goal is per session, not per day: a finished session never blocks the next one.
-  // Level only orders: at or above it first, nearest first, then easier ones; it never empties the pool.
-  // Words the learner added come first: they asked for them, and CEFR gap could bury them.
+  // For new words level only orders: at or above it first, nearest first, then easier ones. Expansions below it are skipped.
+  // `level` is `Learner.scopeLevel`: a topic collection orders by curated rank alone.
+  // Words the learner added come first: they asked for them, and CEFR gap could bury them. Then a Word's scope group
+  // (`scopeTopicsSql`): priority topics first, or the learner's topic order when learning topic by topic.
   // New words: one Meaning per unknown Word, its most central tier first. Expansions: one unlearned Meaning per known Word,
   // the roadmap's first (settled or not), else a settled Word's by tier (docs/word-and-meaning.md).
   async newTargets(userId: string, locale: string, level: string | null, goal: number, expansions: { limit: number; expand: boolean; spill: number }): Promise<NewTarget[]> {
     if (goal <= 0 && expansions.limit <= 0) return [];
     const cefrGap = (cefr: SQL) => sql`array_position(${CEFR_ARRAY}, ${cefr}) - array_position(${CEFR_ARRAY}, ${level}::text)`;
     const { rows } = await this.db.execute<{ snapshot: MeaningSnapshot; viaTopicId: string | null; kind: NewItemKind; knownMeanings: string[] | null }>(sql`
-      WITH ranked AS (
-        SELECT tm.meaning_id, min(tm.curated_rank) AS curated_rank, bool_or(t.owner_user_id IS NOT NULL) AS personal,
-          (array_agg(tm.topic_id ORDER BY t.owner_user_id IS NULL, tm.curated_rank, tm.topic_id))[1] AS via_topic_id
+      WITH st AS (
+        ${scopeTopicsSql(userId)}
+        UNION ALL
+        SELECT uat_p.topic_id, 0 FROM user_active_topics uat_p
+        JOIN topics t_p ON t_p.id = uat_p.topic_id AND t_p.owner_user_id = ${userId}::uuid AND t_p.status = ${CONTENT_STATUS.PUBLISHED}
+        WHERE uat_p.user_id = ${userId}::uuid
+      ), ranked AS (
+        SELECT tm.meaning_id, min(tm.curated_rank) AS curated_rank, bool_or(t.owner_user_id IS NOT NULL) AS personal, min(st.grp) AS grp,
+          (array_agg(tm.topic_id ORDER BY t.owner_user_id IS NULL, st.grp, tm.curated_rank, tm.topic_id))[1] AS via_topic_id
         FROM topic_meanings tm
-        JOIN user_active_topics uat ON uat.topic_id = tm.topic_id AND uat.user_id = ${userId}::uuid
-        JOIN topics t ON t.id = tm.topic_id AND t.status = ${CONTENT_STATUS.PUBLISHED}
+        JOIN st ON st.topic_id = tm.topic_id
+        JOIN topics t ON t.id = tm.topic_id
         GROUP BY tm.meaning_id
       ), new_words AS (
+        -- The window runs before DISTINCT ON: a Word takes the best group of any of its Meanings.
         SELECT DISTINCT ON (wt.word_id) wt.word_id, r.meaning_id, a.publication_id, r.personal, r.via_topic_id, r.curated_rank,
+          min(r.grp) OVER (PARTITION BY wt.word_id) AS grp,
           COALESCE(lv.d < 0, false) AS below, COALESCE(abs(lv.d), 0) AS gap
         FROM ranked r
         JOIN active_meaning_publications a ON a.meaning_id = r.meaning_id AND a.locale = ${locale} AND a.recalled_at IS NULL
@@ -201,7 +218,7 @@ export class PlannerRepository {
       ), expansions AS (
         SELECT DISTINCT ON (e.word_id) e.word_id, e.meaning_id, e.publication_id, e.roadmap AS personal, r.via_topic_id, r.curated_rank,
           e.tier_rank, COALESCE(lv.d < 0, false) AS below, COALESCE(abs(lv.d), 0) AS gap
-        FROM (${expansionPoolSql(userId, sql`${locale}`, sql`${expansions.expand}::boolean`)}) e
+        FROM (${expansionPoolSql(userId, sql`${locale}`, sql`${expansions.expand}::boolean`, sql`${level}::text`)}) e
         LEFT JOIN ranked r ON r.meaning_id = e.meaning_id
         CROSS JOIN LATERAL (SELECT ${cefrGap(sql`e.cefr_level`)} AS d) lv
         WHERE ${expansions.limit}::int > 0 AND (e.roadmap OR e.settled)
@@ -213,7 +230,7 @@ export class PlannerRepository {
       ), picked AS (
         -- spill: expansion slots left unfilled become new words (auto mode).
         (SELECT ${NEW_ITEM_KIND.NEW_WORD}::text AS kind, n.word_id, n.publication_id, n.via_topic_id, n.ord
-         FROM (SELECT nw.*, row_number() OVER (ORDER BY nw.personal DESC, nw.below, nw.gap, nw.curated_rank, nw.meaning_id) AS ord FROM new_words nw) n
+         FROM (SELECT nw.*, row_number() OVER (ORDER BY nw.personal DESC, nw.grp, nw.below, nw.gap, nw.curated_rank, nw.meaning_id) AS ord FROM new_words nw) n
          WHERE n.ord <= ${Math.max(goal, 0)}::int + LEAST(${Math.max(expansions.spill, 0)}::int,
            ${Math.max(expansions.limit, 0)}::int - (SELECT count(*)::int FROM exp_picked)))
         UNION ALL

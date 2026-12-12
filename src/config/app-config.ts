@@ -19,7 +19,7 @@ const envSchema = z.object({
   SPEECH_YEARLY_MINUTES: z.coerce.number().int().nonnegative().default(600),
   SPEECH_YEARLY_PRODUCT_IDS: z
     .string()
-    .default('syll.premium.yearly')
+    .default('syll.premium.yearly,syll.premium.yearly.welcome')
     .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
   SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
   ANTHROPIC_API_KEY: z.string().optional(),
@@ -39,7 +39,7 @@ const envSchema = z.object({
   ENABLE_CRON: z.stringbool().default(true),
   // Leaderboard launch gate (Ranking spec R14); LP and Tier work either way.
   RANKING_ENABLED: z.stringbool().default(false),
-  FREE_MAX_TOPICS: z.coerce.number().int().positive().default(5),
+  FREE_MAX_TOPICS: z.coerce.number().int().positive().default(9999),
   FREE_MAX_NEW_WORDS: z.coerce.number().int().nonnegative().default(90),
   REDEEM_ENABLED: z.stringbool().default(false),
   // Free learners see an interstitial ad after every N finished sessions; 0 turns ads off.
@@ -49,11 +49,19 @@ const envSchema = z.object({
   // Study days per puzzle turn; a learner already counting keeps the number they started with.
   PUZZLE_STUDY_DAYS_PER_TURN: z.coerce.number().int().min(1).max(365).default(2),
   APPSTORE_BUNDLE_ID: z.string().default('com.visiongroup.syll'),
-  // Comma-separated product ids that grant Premium.
+  // Comma-separated product ids that grant Premium; a non-consumable one grants it for life.
   APPSTORE_PRODUCT_IDS: z
     .string()
-    .default('syll.premium.monthly,syll.premium.yearly')
+    .default('syll.premium.monthly,syll.premium.halfyear,syll.premium.yearly,syll.premium.yearly.welcome,syll.premium.lifetime')
     .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
+  // The plans the iOS paywall lists, in order; leave one out to hide it. Ids not in APPSTORE_PRODUCT_IDS are dropped.
+  APPSTORE_PAYWALL_PRODUCT_IDS: z
+    .string()
+    .default('syll.premium.yearly,syll.premium.halfyear,syll.premium.monthly,syll.premium.lifetime')
+    .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
+  // The yearly product a learner who runs out of free words is offered (its introductory price) for LIMIT_OFFER_HOURS. Empty turns it off.
+  APPSTORE_LIMIT_OFFER_PRODUCT_ID: z.string().trim().default('syll.premium.yearly.welcome'),
+  LIMIT_OFFER_HOURS: z.coerce.number().int().nonnegative().default(48),
   // Accept unsigned Xcode StoreKit-testing transactions. Never on in production.
   APPSTORE_ALLOW_XCODE: z.stringbool().default(false),
   // SHA-256 fingerprints (hex, colons optional) of trusted root certificates; defaults to Apple Root CA - G3.
@@ -65,7 +73,17 @@ const envSchema = z.object({
   // Comma-separated subscription product ids that grant Premium.
   PLAYSTORE_PRODUCT_IDS: z
     .string()
-    .default('syll.premium.monthly,syll.premium.yearly')
+    .default('syll.premium.monthly,syll.premium.halfyear,syll.premium.yearly,syll.premium.yearly.welcome')
+    .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
+  // Comma-separated one-time product ids that grant Premium for life.
+  PLAYSTORE_LIFETIME_PRODUCT_IDS: z
+    .string()
+    .default('syll.premium.lifetime')
+    .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
+  // The plans the Android paywall lists, in order; leave one out to hide it. Ids Play doesn't sell here are dropped.
+  PLAYSTORE_PAYWALL_PRODUCT_IDS: z
+    .string()
+    .default('syll.premium.yearly,syll.premium.halfyear,syll.premium.monthly,syll.premium.lifetime')
     .transform((v) => v.split(',').map((p) => p.trim()).filter(Boolean)),
   // Service account key with access to the Play Developer API: the JSON file's content, raw or base64.
   PLAYSTORE_SERVICE_ACCOUNT_JSON: z.preprocess((v) => (v === '' ? undefined : v), z.string().transform(parseServiceAccount).optional()),
@@ -132,10 +150,16 @@ export class AppConfig {
   readonly puzzleStudyDaysPerTurn = this.env.PUZZLE_STUDY_DAYS_PER_TURN;
   readonly appStoreBundleId = this.env.APPSTORE_BUNDLE_ID;
   readonly appStoreProductIds = this.env.APPSTORE_PRODUCT_IDS;
+  readonly appStorePaywallProductIds = this.env.APPSTORE_PAYWALL_PRODUCT_IDS.filter((id) => this.env.APPSTORE_PRODUCT_IDS.includes(id));
+  readonly appStoreLimitOfferProductId = this.env.APPSTORE_PRODUCT_IDS.includes(this.env.APPSTORE_LIMIT_OFFER_PRODUCT_ID) ? this.env.APPSTORE_LIMIT_OFFER_PRODUCT_ID : null;
+  readonly limitOfferHours = this.env.LIMIT_OFFER_HOURS;
   readonly appStoreAllowXcode = this.env.APPSTORE_ALLOW_XCODE;
   readonly appStoreRootFingerprints = this.env.APPSTORE_ROOT_FINGERPRINTS;
   readonly playStorePackageName = this.env.PLAYSTORE_PACKAGE_NAME;
   readonly playStoreProductIds = this.env.PLAYSTORE_PRODUCT_IDS;
+  readonly playStoreLifetimeProductIds = this.env.PLAYSTORE_LIFETIME_PRODUCT_IDS;
+  readonly playStorePaywallProductIds = this.env.PLAYSTORE_PAYWALL_PRODUCT_IDS
+    .filter((id) => this.env.PLAYSTORE_PRODUCT_IDS.includes(id) || this.env.PLAYSTORE_LIFETIME_PRODUCT_IDS.includes(id));
   readonly playStoreServiceAccount = this.env.PLAYSTORE_SERVICE_ACCOUNT_JSON;
   readonly playStorePushAudience = this.env.PLAYSTORE_PUSH_AUDIENCE;
   readonly playStorePushServiceAccount = this.env.PLAYSTORE_PUSH_SERVICE_ACCOUNT;

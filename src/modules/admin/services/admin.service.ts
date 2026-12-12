@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Clock } from '../../../common/clock';
 import { AiMeaningScope, DEFAULT_ACCENT, EDITORIAL_STATE, ITEM_STATUS, PROMPT_TYPE, Template, TEMPLATE_VARIANTS, Variant } from '../../../common/constants/domain';
+import { MS_PER_DAY } from '../../../common/constants/time';
 import { ApiError } from '../../../common/http/api-error';
 import { newId } from '../../../common/ids';
 import { AppConfig } from '../../../config/app-config';
@@ -47,6 +48,11 @@ export class AdminService {
   // Stored AI text only: a learner's edits live in user_meaning_overrides and never appear here.
   aiMeanings(scope: AiMeaningScope, limit: number, offset: number) {
     return this.repository.aiMeanings(scope, limit, offset);
+  }
+
+  async levelFit(days: number) {
+    const since = new Date(this.clock.now().getTime() - days * MS_PER_DAY);
+    return { since, levels: await this.repository.levelFit(since) };
   }
 
   async approveAiMeaning(meaningId: string, reviewerId: string) {

@@ -5,6 +5,7 @@ import { POLICY } from '../../config/policy';
 import { normalizeAnswer, splitGraphemes } from '../practice-evaluator/normalizer';
 import { Rng, shuffle } from '../session-planner/domain/interleave';
 import { resolveAudioUrl } from './asset-url';
+import { pickLookalikes } from './distractor-shape';
 import { copyFor } from './locale-copy';
 import {
   ClientPayload, DistractorView, MeaningSnapshot, Prompt, PronunciationView, ResolveContext, ResolvedTask, ServerEvaluation,
@@ -74,10 +75,8 @@ function buildOptions(correct: string, wrong: string[], rng: Rng) {
 
 // Rejects same-Word and same-label candidates (C08) rather than risking an ambiguous question.
 function pickDistractors(values: string[], correct: string, rng: Rng) {
-  const seen = new Set([correct]);
-  const unique = shuffle(values, rng).filter((value) => !seen.has(value) && seen.add(value));
-  const wanted = POLICY.newLearning.selectOptionCount - 1;
-  return unique.length > 0 ? unique.slice(0, wanted) : null;
+  const wrong = pickLookalikes(values, (value) => value, correct, POLICY.newLearning.selectOptionCount - 1, rng);
+  return wrong.length > 0 ? wrong : null;
 }
 
 // Never a sibling Meaning (same Word), nor a homograph Word spelled the same: either would be a second right answer.

@@ -1,0 +1,14 @@
+{
+  "select.gloss.question": "¿Qué significa esta palabra?",
+  "select.gloss.audio.question": "Escucha y elige el significado correcto.",
+  "select.reverseGloss.question": "Elige la palabra en inglés para este significado.",
+  "select.phoneticChoice.question": "Elige la palabra que escuchaste.",
+  "select.stressChoice.question": "¿Qué sílaba lleva el acento?",
+  "typing.clue.question": "Escribe la palabra en inglés para este significado:",
+  "typing.transcription.question": "Escucha y escribe la palabra que oyes.",
+  "flyReorder.clue.question": "Ordena las letras para formar la palabra en inglés:",
+  "match.title": "Une las parejas.",
+  "recording.question": "Lee esta palabra en voz alta.",
+  "recording.meaningCue.question": "¿Qué palabra en inglés significa esto? Intenta decirla antes de ver la palabra.",
+  "topic.personal.name": "Tus palabras"
+}

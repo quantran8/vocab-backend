@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Clock } from '../../../common/clock';
-import { DEFAULT_ACCENT, SPEAKING_STATUS } from '../../../common/constants/domain';
+import { DEFAULT_ACCENT, ORGANIZED_BY, SPEAKING_STATUS } from '../../../common/constants/domain';
 import { MS_PER_DAY } from '../../../common/constants/time';
 import { activeOverride, effectiveNewWords, reviewsPerSession, scopeStatus, shouldPromptChoice } from '../../review-load/domain/review-load';
 import { estimateMinutes, sizeMode, withSessionBudgetRow, type Sized } from '../../review-load/domain/session-budget';
@@ -51,6 +51,8 @@ function senseView(snapshot: MeaningSnapshot, allowPlaceholderAudio: boolean) {
   const audioUrl = resolveAudioUrl(pronunciation?.audioUrl, allowPlaceholderAudio);
   return {
     partOfSpeech: snapshot.partOfSpeech,
+    // The Meaning's level, shown in every collection; null when the data has none.
+    cefrLevel: snapshot.cefrLevel ?? null,
     text: snapshot.meaningText,
     ipa: pronunciation?.ipa,
     definition: snapshot.definitionText,
@@ -122,8 +124,29 @@ function dailyNewItems(row: Sized<LearnHomeRow>, newWords: number, free: number 
   return { newWords: Math.min(newWords + Math.min(spill, slots - expansions), row.remainingNewWords + row.pendingCustomWords), expansions };
 }
 
+/**
+ * How the scope orders new words, for the "Learning" and "Today" cards. `sequence`: topic collections learnt topic by topic,
+ * the chosen topics with new words left in the learner's order. `justCompletedTopicIds`: priority or ordered topics the
+ * latest Daily finished, until the next Daily is planned.
+ */
+function scopeOrderView({ organizedBy, sequential, topics, lastCompletedTopicIds }: LearnHomeRow) {
+  const level = organizedBy === ORGANIZED_BY.LEVEL;
+  const ordered = !level && sequential;
+  const open = topics.filter((t) => t.position !== null && t.remainingNewWords > 0).sort((a, b) => a.position! - b.position!);
+  const tracked = new Set(topics.filter((t) => (level ? t.priority : ordered)).map((t) => t.topicId));
+  return {
+    organizedBy,
+    sequential: ordered,
+    priorityTopicIds: level ? topics.filter((t) => t.priority).map((t) => t.topicId) : [],
+    sequence: ordered ? { currentTopicId: open[0]?.topicId ?? null, nextTopicId: open[1]?.topicId ?? null } : null,
+    justCompletedTopicIds: (lastCompletedTopicIds ?? []).filter((id) => tracked.has(id)),
+  };
+}
+
 function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
-  const { remaining, pendingCustom, remainingNewWords, pendingCustomWords, remainingExpansions, expansionsReady: _ready, topics, dailyNewWordGoal,
+  const order = scopeOrderView(row);
+  const { organizedBy: _organizedBy, sequential: _sequential, lastCompletedTopicIds: _completed,
+    remaining, pendingCustom, remainingNewWords, pendingCustomWords, remainingExpansions, expansionsReady: _ready, topics, dailyNewWordGoal,
     reviewsPerSession: chosenReviews, autoBalanceNewWords, overrideValue, overrideMode, overrideUntil, lastPromptedBacklog,
     sessionMinutes, dailySpeaking, expandKnownWords: _expand, sessionBudget: _budget, ...counts } = row;
   const backlog = counts.dueCount;
@@ -143,7 +166,9 @@ function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
     ...counts,
     scope: {
       ...status, remainingNewMeanings: remaining, pendingCustomMeanings: pendingCustom,
-      remainingNewWords, pendingCustomWords, remainingExpansions, topics,
+      remainingNewWords, pendingCustomWords, remainingExpansions,
+      topics: topics.map(({ position: _position, priority: _priority, ...topic }) => topic),
+      ...order,
     },
     reviewLoad: {
       backlog,

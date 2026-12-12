@@ -1,7 +1,7 @@
 import { ENTITLEMENT_SOURCE, ENTITLEMENT_STATUS } from '../../../common/constants/domain';
-import { entitlementFrom, NOTIFICATION, type AppStoreTransaction } from './appstore';
+import { entitlementFrom, NON_CONSUMABLE, NOTIFICATION, type AppStoreTransaction } from './appstore';
 import { AppleJwsError, verifyAppleJws } from './apple-jws';
-import { currentEntitlement, freeRemaining, normalizeCode, planView, redeemExpiry, type EntitlementRow } from './entitlement';
+import { currentEntitlement, freeRemaining, LIFETIME_EXPIRES_AT, limitOfferEligible, normalizeCode, planView, redeemExpiry, type EntitlementRow } from './entitlement';
 
 const now = new Date('2026-11-20T00:00:00Z');
 const days = (n: number) => new Date(now.getTime() + n * 86_400_000);
@@ -19,7 +19,7 @@ describe('planView', () => {
   it('ignores expired, revoked and past entitlements', () => {
     const rows = [row({ status: ENTITLEMENT_STATUS.REVOKED }), row({ status: ENTITLEMENT_STATUS.EXPIRED }), row({ expiresAt: days(-1) })];
     expect(planView(rows, now, free)).toEqual({
-      tier: 'free', premiumUntil: null, source: null, productId: null, autoRenew: null, limits: { maxTopics: 3, maxNewWords: 150, newWordsUsed: 40 },
+      tier: 'free', premiumUntil: null, lifetime: false, source: null, productId: null, autoRenew: null, limits: { maxTopics: 3, maxNewWords: 150, newWordsUsed: 40 },
     });
   });
   it('sets no limits on Premium', () => {
@@ -28,6 +28,20 @@ describe('planView', () => {
   it('never reports a negative allowance', () => {
     expect(freeRemaining(planView([], now, { ...free, newWordsUsed: 200 }))).toBe(0);
     expect(freeRemaining(planView([], now, free))).toBe(110);
+  });
+});
+
+describe('lifetime and the limit offer', () => {
+  it('marks a lifetime entitlement', () => {
+    const plan = planView([row({ expiresAt: LIFETIME_EXPIRES_AT, productId: 'syll.premium.lifetime', autoRenew: null })], now, free);
+    expect(plan).toMatchObject({ tier: 'premium', lifetime: true, premiumUntil: LIFETIME_EXPIRES_AT });
+    expect(planView([row()], now, free).lifetime).toBe(false);
+  });
+  it('offers it only to a free learner out of new words who never had Premium', () => {
+    const out = { ...free, newWordsUsed: 150 };
+    expect(limitOfferEligible([], planView([], now, out))).toBe(true);
+    expect(limitOfferEligible([], planView([], now, free))).toBe(false);
+    expect(limitOfferEligible([row({ expiresAt: days(-1) })], planView([row({ expiresAt: days(-1) })], now, out))).toBe(false);
   });
 });
 
@@ -59,6 +73,11 @@ describe('entitlementFrom', () => {
     expect(entitlementFrom(tx, null, NOTIFICATION.EXPIRED).status).toBe('expired');
     expect(entitlementFrom(tx, null, NOTIFICATION.GRACE_PERIOD_EXPIRED).status).toBe('expired');
     expect(entitlementFrom({ ...tx, revocationDate: now.getTime() }, null, NOTIFICATION.REFUND).status).toBe('revoked');
+  });
+  it('never ends a non-consumable unless it is taken back', () => {
+    const once = { ...tx, expiresDate: undefined, type: NON_CONSUMABLE };
+    expect(entitlementFrom(once, null, NOTIFICATION.ONE_TIME_CHARGE)).toMatchObject({ status: 'active', expiresAt: LIFETIME_EXPIRES_AT, autoRenew: null });
+    expect(entitlementFrom({ ...once, revocationDate: now.getTime() }, null, NOTIFICATION.REFUND).status).toBe('revoked');
   });
 });
 

@@ -58,11 +58,14 @@ export const intentOf = (variant: string | null) => INTENT_BY_VARIANT[variant as
 
 const cefrRank = (level: string) => CEFR_LEVELS.indexOf(level as CefrLevel);
 
-/** D23: contextual items need an editorial level at or below the learner's proficiency. */
-export function isContextEligible(contextLevel: string | null, proficiency: string | null, isContextual: boolean) {
+/**
+ * D23: a contextual item needs an editorial level at or below `cap`: the learner's level in a level collection,
+ * the target Meaning's own level in a topic collection (where the learner's level has no effect).
+ */
+export function isContextEligible(contextLevel: string | null, cap: string | null, isContextual: boolean) {
   if (!isContextual) return true;
-  if (!contextLevel || !proficiency) return false;
-  return cefrRank(contextLevel) <= cefrRank(proficiency);
+  if (!contextLevel || !cap) return false;
+  return cefrRank(contextLevel) <= cefrRank(cap);
 }
 
 export const isContextualVariant = (variant: string | null) =>

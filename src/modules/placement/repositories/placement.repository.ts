@@ -3,7 +3,7 @@ import { and, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 import { MEANING_ORIGIN } from '../../../common/constants/domain';
 import { DB, Db } from '../../../db/db';
 import { meanings, userSettings, wordTypes } from '../../../db/schema';
-import { CEFR_ARRAY } from '../../session-planner/repositories/planner.repository';
+import { CEFR_ARRAY } from '../../review-load/repositories/review-scope.sql';
 import { PlacementCandidate } from '../domain/placement';
 
 @Injectable()
@@ -35,7 +35,7 @@ export class PlacementRepository {
       ), ranked AS (
         SELECT *, row_number() OVER (PARTITION BY cefr_level ORDER BY random()) AS rn FROM candidates
       )
-      SELECT meaning_id AS "meaningId", word_id AS "wordId", lemma, meaning_text AS "meaningText"
+      SELECT meaning_id AS "meaningId", word_id AS "wordId", lemma, meaning_text AS "meaningText", cefr_level AS level
       FROM ranked
       WHERE rn <= ${perLevel}::int
       ORDER BY array_position(${CEFR_ARRAY}, cefr_level), rn`).then((r) => r.rows);

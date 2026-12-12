@@ -74,6 +74,7 @@ export interface ResolvedTask {
 }
 
 export interface ResolveContext {
+  /** The learner's interface language (`uiLocale`): task questions and labels. Meanings keep `explanationLocale`. */
   locale: string;
   accent: string;
   audioPlayback: boolean;

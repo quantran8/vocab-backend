@@ -4,11 +4,11 @@ import { speechAllowance, speechWindow } from './speech-quota';
 const POLICY = { monthlyMinutes: 60, yearlyMinutes: 600, yearlyProductIds: ['syll.premium.yearly'] };
 const NOW = new Date('2026-11-30T10:00:00Z');
 const premium = (productId: string | null, premiumUntil = new Date('2027-03-15T08:00:00Z')): PlanView =>
-  ({ tier: 'premium', premiumUntil, source: 'appstore', productId, autoRenew: true, limits: null });
+  ({ tier: 'premium', premiumUntil, lifetime: false, source: 'appstore', productId, autoRenew: true, limits: null });
 
 describe('speechWindow', () => {
   it('has no window for a learner the free plan limits', () => {
-    const free: PlanView = { tier: 'free', premiumUntil: null, source: null, productId: null, autoRenew: null, limits: { maxTopics: 5, maxNewWords: 90, newWordsUsed: 0 } };
+    const free: PlanView = { tier: 'free', premiumUntil: null, lifetime: false, source: null, productId: null, autoRenew: null, limits: { maxTopics: 5, maxNewWords: 90, newWordsUsed: 0 } };
     expect(speechWindow(free, POLICY, NOW)).toBeNull();
   });
 
@@ -18,7 +18,10 @@ describe('speechWindow', () => {
     });
   });
 
-  it.each([['monthly product', premium('syll.premium.monthly')], ['redeem code', premium(null)]])('counts a %s per UTC calendar month', (_, plan) => {
+  it.each([
+    ['monthly product', premium('syll.premium.monthly')], ['six-month product', premium('syll.premium.halfyear')],
+    ['lifetime purchase', premium('syll.premium.lifetime', new Date('9999-12-31T00:00:00Z'))], ['redeem code', premium(null)],
+  ])('counts a %s per UTC calendar month', (_, plan) => {
     expect(speechWindow(plan, POLICY, NOW)).toEqual({
       limitSeconds: 3_600, since: new Date('2026-11-01T00:00:00Z'), resetsAt: new Date('2026-12-01T00:00:00Z'),
     });

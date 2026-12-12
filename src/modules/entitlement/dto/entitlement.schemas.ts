@@ -17,6 +17,8 @@ export const developerNotificationSchema = z.object({
   packageName: z.string(),
   eventTimeMillis: z.coerce.number().int().nonnegative().optional(),
   subscriptionNotification: z.object({ notificationType: z.number().int(), purchaseToken: z.string().min(1).max(4096), subscriptionId: z.string().optional() }).optional(),
+  oneTimeProductNotification: z.object({ notificationType: z.number().int(), purchaseToken: z.string().min(1).max(4096), sku: z.string().max(200) }).optional(),
+  voidedPurchaseNotification: z.object({ purchaseToken: z.string().min(1).max(4096), productType: z.number().int().optional() }).optional(),
 });
 
 export const redeemSchema = z.strictObject({ code: z.string().trim().min(1).max(64) });

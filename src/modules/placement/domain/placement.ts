@@ -1,6 +1,7 @@
 import { CEFR_LEVELS, CefrLevel, PROMPT_TYPE, TEMPLATE, VARIANT } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 import { copyFor } from '../../practice-resolver/locale-copy';
+import { pickLookalikes } from '../../practice-resolver/distractor-shape';
 import { DistractorView } from '../../practice-resolver/task.types';
 import { Rng, shuffle } from '../../session-planner/domain/interleave';
 
@@ -9,6 +10,7 @@ export type PlacementCandidate = {
   wordId: string;
   lemma: string;
   meaningText: string;
+  level: CefrLevel;
 };
 
 export interface PlacementAnswer {
@@ -18,12 +20,10 @@ export interface PlacementAnswer {
 
 const WRONG_OPTIONS = POLICY.newLearning.selectOptionCount - 1;
 
-// Option ids are word ids, so grading needs no stored key and the payload does not reveal the answer.
+// Option ids are word ids, so grading needs no stored key. The key is sent so the app can stop at the first failed level.
 function buildQuestion(candidate: PlacementCandidate, pool: DistractorView[], locale: string, rng: Rng) {
-  const seen = new Set([candidate.meaningText]);
-  const wrong = shuffle(pool, rng)
-    .filter((d) => d.wordId !== candidate.wordId && !seen.has(d.meaningText) && seen.add(d.meaningText))
-    .slice(0, WRONG_OPTIONS);
+  const others = pool.filter((d) => d.wordId !== candidate.wordId);
+  const wrong = pickLookalikes(others, (d) => d.meaningText, candidate.meaningText, WRONG_OPTIONS, rng);
   if (wrong.length === 0) return null;
   return {
     id: candidate.meaningId,
@@ -31,6 +31,8 @@ function buildQuestion(candidate: PlacementCandidate, pool: DistractorView[], lo
     variant: VARIANT.GLOSS,
     prompt: { type: PROMPT_TYPE.TEXT, text: candidate.lemma },
     question: copyFor(locale, 'select.gloss.question'),
+    level: candidate.level,
+    correctOptionId: candidate.wordId,
     options: shuffle([candidate, ...wrong], rng).map(({ wordId, meaningText }) => ({ id: wordId, text: meaningText })),
   };
 }

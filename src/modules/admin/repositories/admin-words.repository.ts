@@ -28,11 +28,14 @@ const purgeMeanings = (scope: SQL) => sql`
 export class AdminWordsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  async listWords({ q, language, limit, offset }: ListWords) {
+  async listWords({ q, language, partOfSpeech, sort, order, limit, offset }: ListWords) {
     const conditions = [
       q ? sql`lower(btrim(w.lemma)) LIKE ${`${escapeLike(q.toLowerCase())}%`}` : sql`true`,
       language ? sql`w.language = ${language}` : sql`true`,
+      partOfSpeech ? sql`EXISTS (SELECT 1 FROM word_types t WHERE t.word_id = w.id AND t.part_of_speech = ${partOfSpeech})` : sql`true`,
     ];
+    const column = sort === 'createdAt' ? sql`created_at` : sql`lower(btrim(lemma))`;
+    const direction = order === 'desc' ? sql`DESC` : sql`ASC`;
     const { rows: [page] } = await this.db.execute<{
       total: number;
       items: { id: string; language: string; lemma: string; homographKey: string | null; createdAt: string; partsOfSpeech: string[]; meaningCount: number; liveMeaningCount: number; privateMeaningCount: number }[];
@@ -40,11 +43,11 @@ export class AdminWordsRepository {
       WITH filtered AS (
         SELECT w.id, w.language, w.lemma, w.homograph_key, w.created_at FROM words w WHERE ${sql.join(conditions, sql` AND `)}
       ), page AS (
-        SELECT * FROM filtered ORDER BY lower(btrim(lemma)), id LIMIT ${limit} OFFSET ${offset}
+        SELECT *, row_number() OVER (ORDER BY ${column} ${direction}, id ${direction}) AS position FROM filtered ORDER BY position LIMIT ${limit} OFFSET ${offset}
       )
-      SELECT (SELECT count(*)::int FROM filtered) AS total, COALESCE(jsonb_agg(row ORDER BY lower(btrim(row.lemma)), row.id), '[]') AS items
+      SELECT (SELECT count(*)::int FROM filtered) AS total, COALESCE(jsonb_agg(to_jsonb(row) - 'position' ORDER BY row.position), '[]') AS items
       FROM (
-        SELECT p.id, p.language, p.lemma, p.homograph_key AS "homographKey", p.created_at AS "createdAt",
+        SELECT p.position, p.id, p.language, p.lemma, p.homograph_key AS "homographKey", p.created_at AS "createdAt",
           COALESCE((SELECT jsonb_agg(t.part_of_speech ORDER BY t.part_of_speech) FROM word_types t WHERE t.word_id = p.id), '[]') AS "partsOfSpeech",
           stats."meaningCount", stats."liveMeaningCount", stats."privateMeaningCount"
         FROM page p

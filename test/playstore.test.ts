@@ -1,11 +1,12 @@
 import { eq } from 'drizzle-orm';
 import { ApiError } from '../src/common/http/api-error';
-import { PLAY_NOTIFICATION, SUBSCRIPTION_STATE, type PlaySubscription } from '../src/modules/entitlement/domain/playstore';
+import { PLAY_NOTIFICATION, PLAY_ONE_TIME_NOTIFICATION, PRODUCT_PURCHASE_STATE, SUBSCRIPTION_STATE, VOIDED_ONE_TIME_PRODUCT, type PlaySubscription } from '../src/modules/entitlement/domain/playstore';
 import { playStoreNotifications, userEntitlements } from '../src/db/schema';
 import { createHarness, Harness, PLAY_PACKAGE, PUSH_TOKEN } from './support/app';
 
 const DAY = 86_400_000;
 const PRODUCT = 'syll.premium.monthly';
+const LIFETIME = 'syll.premium.lifetime';
 const FLAGS = { FREE_MAX_TOPICS: '2', FREE_MAX_NEW_WORDS: '3' };
 
 describe('Google Play subscriptions', () => {
@@ -157,6 +158,42 @@ describe('Google Play subscriptions', () => {
       h.play.subscriptions.set('token-1', subscription());
       expect((await push(notification(PLAY_NOTIFICATION.RENEWED), 'msg-retry').expect(200)).body).toEqual({ applied: true });
       expect((await me()).plan.tier).toBe('premium');
+    });
+  });
+
+  describe('lifetime', () => {
+    const bought = (purchaseState: number = PRODUCT_PURCHASE_STATE.PURCHASED, accountId: string = userId) =>
+      h.play.products.set(`${LIFETIME}|token-9`, { purchaseState, obfuscatedExternalAccountId: accountId });
+
+    it('grants Premium for life and lists the Play paywall', async () => {
+      bought();
+      const { body } = await sync('token-9', auth, LIFETIME).expect(200);
+      expect(body).toMatchObject({ tier: 'premium', lifetime: true, source: 'playstore', productId: LIFETIME, autoRenew: null, limits: null });
+      expect((await me()).features.playStorePaywall).toEqual(['syll.premium.yearly', 'syll.premium.halfyear', 'syll.premium.monthly', LIFETIME]);
+
+      const other = await h.token('play-2');
+      expect((await sync('token-9', other, LIFETIME).expect(409)).body.code).toBe('PLAYSTORE_PURCHASE_OWNED');
+    });
+
+    it('stores nothing while pending and refuses a token Google does not know', async () => {
+      bought(PRODUCT_PURCHASE_STATE.PENDING);
+      expect((await sync('token-9', auth, LIFETIME).expect(200)).body).toMatchObject({ tier: 'free', lifetime: false });
+      expect((await sync('token-x', auth, LIFETIME).expect(422)).body.code).toBe('PLAYSTORE_PURCHASE_INVALID');
+      expect(await h.count(userEntitlements)).toBe(0);
+    });
+
+    it('applies a one-time purchase notification and revokes it when the purchase is voided', async () => {
+      bought();
+      const oneTime = { version: '1.0', packageName: PLAY_PACKAGE, eventTimeMillis: String(h.clock.now().getTime()),
+        oneTimeProductNotification: { version: '1.0', notificationType: PLAY_ONE_TIME_NOTIFICATION.PURCHASED, purchaseToken: 'token-9', sku: LIFETIME } };
+      expect((await push(oneTime).expect(200)).body).toEqual({ applied: true });
+      expect((await me()).plan).toMatchObject({ tier: 'premium', lifetime: true });
+
+      h.clock.advance(1);
+      await push({ version: '1.0', packageName: PLAY_PACKAGE, eventTimeMillis: String(h.clock.now().getTime()),
+        voidedPurchaseNotification: { purchaseToken: 'token-9', orderId: 'GPA.1', productType: VOIDED_ONE_TIME_PRODUCT, refundType: 1 } }).expect(200);
+      expect((await row('token-9')).status).toBe('revoked');
+      expect((await me()).plan.tier).toBe('free');
     });
   });
 });

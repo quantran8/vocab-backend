@@ -109,7 +109,7 @@ export class CommitService {
     const withNeedPractice = PRACTICE_MODES.includes(session.mode);
 
     const stored = await this.write(tx, {
-      userId, sessionId, now, requestHash, response, evaluated, speaking: speaking.rows, memory, newStates, newMeaningIds, viaTopics, targets, receiptMap,
+      userId, sessionId, now, requestHash, response, evaluated, speaking: speaking.rows, memory, newStates, newMeaningIds, viaTopics, declared, targets, receiptMap,
       withScopeEvents, withNeedPractice, stats: results.stats,
     });
     const settled = withNeedPractice ? await this.repository.settleNeedPractice(tx, sessionId, userId, now) : stored;
@@ -224,10 +224,10 @@ export class CommitService {
   private async write(tx: Tx, input: {
     userId: string; sessionId: string; now: Date; requestHash: string; response: object;
     evaluated: EvaluatedTask[]; speaking: SpeakingRow[]; memory: MemoryDraft[]; newStates: Map<string, SrsState>; newMeaningIds: string[];
-    viaTopics: Map<string, string | null>; withScopeEvents: boolean; withNeedPractice: boolean; stats: object | null;
+    viaTopics: Map<string, string | null>; declared: Set<string>; withScopeEvents: boolean; withNeedPractice: boolean; stats: object | null;
     targets: TargetRow[]; receiptMap: Map<string, { assessedAt: Date; accuracyScore: number | null }>;
   }) {
-    const { userId, sessionId, now, requestHash, response, evaluated, speaking, memory, newStates, newMeaningIds, viaTopics, withScopeEvents, withNeedPractice, targets, receiptMap, stats } = input;
+    const { userId, sessionId, now, requestHash, response, evaluated, speaking, memory, newStates, newMeaningIds, viaTopics, declared, withScopeEvents, withNeedPractice, targets, receiptMap, stats } = input;
     const learnedHere = new Set(newMeaningIds);
     const data = JSON.stringify({
       rawEvents: evaluated.map((e) => ({ taskId: e.task.id, events: e.rawEvents })),
@@ -246,6 +246,7 @@ export class CommitService {
         learned_at: state.learnedAt,
         learned_session_id: learnedHere.has(meaningId) ? sessionId : null,
         learned_via_topic_id: learnedHere.has(meaningId) ? viaTopics.get(meaningId) ?? null : null,
+        declared_known: learnedHere.has(meaningId) && declared.has(meaningId),
         last_reviewed_at: state.lastReviewedAt,
         next_review_at: state.nextReviewAt,
         stability: state.stability,

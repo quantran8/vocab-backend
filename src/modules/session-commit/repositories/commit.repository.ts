@@ -5,7 +5,7 @@ import { POLICY } from '../../../config/policy';
 import { DB, Db, toDate, Tx } from '../../../db/db';
 import { checkpointChallenges, learningSessions } from '../../../db/schema';
 import { SrsState } from '../../memory-srs/fsrs';
-import { backlogSql, scopeMembershipSql } from '../../review-load/repositories/review-scope.sql';
+import { backlogSql, scopeLevelSql, scopeMembershipSql } from '../../review-load/repositories/review-scope.sql';
 import { SessionPlan } from '../../session-planner/domain/session-plan';
 import { lpContextColumnsSql, parseLpContext, RawLpContext } from '../../learning-points/repositories/effort.repository';
 import { needPracticeWordsSql, weakSince } from '../../review-load/repositories/weak-scope.sql';
@@ -238,12 +238,14 @@ export class CommitRepository {
       ), progress AS (
         INSERT INTO user_meaning_progress (
           user_id, meaning_id, learned_at, learned_session_id, last_reviewed_at, next_review_at, stability,
-          difficulty, lapse_count, scheduler_version, learned_via_topic_id)
+          difficulty, lapse_count, scheduler_version, learned_via_topic_id, learned_level, declared_known)
         SELECT ${userId}::uuid, x.meaning_id, x.learned_at, x.learned_session_id, x.last_reviewed_at, x.next_review_at, x.stability,
-               x.difficulty, x.lapse_count, ${SCHEDULER_VERSION}::varchar, x.learned_via_topic_id
+               x.difficulty, x.lapse_count, ${SCHEDULER_VERSION}::varchar, x.learned_via_topic_id,
+               -- Metrics only (docs/DECISIONS.md "Level fit"); set once, the conflict branch never touches them.
+               CASE WHEN x.learned_session_id IS NOT NULL THEN ${scopeLevelSql(userId)} END, COALESCE(x.declared_known, false)
         FROM p, jsonb_to_recordset(p.d->'progress') AS x(
           meaning_id uuid, learned_at timestamptz, learned_session_id uuid, last_reviewed_at timestamptz, next_review_at timestamptz,
-          stability numeric, difficulty numeric, lapse_count int, learned_via_topic_id uuid)
+          stability numeric, difficulty numeric, lapse_count int, learned_via_topic_id uuid, declared_known boolean)
         ON CONFLICT (user_id, meaning_id) DO UPDATE SET
           last_reviewed_at = EXCLUDED.last_reviewed_at,
           next_review_at = EXCLUDED.next_review_at,

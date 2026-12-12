@@ -1,5 +1,6 @@
 import { ENTITLEMENT_STATUS, PLAYSTORE_ENVIRONMENT, type EntitlementStatus } from '../../../common/constants/domain';
 import type { EntitlementUpdate } from './appstore';
+import { LIFETIME_EXPIRES_AT } from './entitlement';
 
 /** purchases.subscriptionsv2 SubscriptionPurchaseV2: only the fields the server reads. */
 export interface PlaySubscription {
@@ -15,6 +16,22 @@ export interface PlayLineItem {
   expiryTime?: string;
   autoRenewingPlan?: { autoRenewEnabled?: boolean };
 }
+
+/** purchases.products ProductPurchase (a one-time product): only the fields the server reads. */
+export interface PlayProductPurchase {
+  purchaseState?: number;
+  /** 0 is a license-testing purchase; absent for a real one. */
+  purchaseType?: number;
+  obfuscatedExternalAccountId?: string;
+}
+
+export const PRODUCT_PURCHASE_STATE = { PURCHASED: 0, CANCELED: 1, PENDING: 2 } as const;
+
+/** OneTimeProductNotification.notificationType values. */
+export const PLAY_ONE_TIME_NOTIFICATION = { PURCHASED: 1, CANCELED: 2 } as const;
+
+/** VoidedPurchaseNotification.productType of a one-time product. */
+export const VOIDED_ONE_TIME_PRODUCT = 2;
 
 export const SUBSCRIPTION_STATE = {
   PENDING: 'SUBSCRIPTION_STATE_PENDING',
@@ -80,6 +97,25 @@ export function playEntitlementFrom(
     status: notificationType === PLAY_NOTIFICATION.REVOKED ? ENTITLEMENT_STATUS.REVOKED : mapped,
     expiresAt: new Date(expiryOf(item)),
     autoRenew: canceled ? false : autoRenew ?? null,
+    signedAt: checkedAt,
+  };
+}
+
+/**
+ * The entitlement a lifetime one-time purchase describes: Premium until `LIFETIME_EXPIRES_AT` while purchased,
+ * revoked once canceled (refunded or voided), nothing while pending.
+ */
+export function playLifetimeFrom(purchase: PlayProductPurchase, productId: string, purchaseToken: string, checkedAt: Date): EntitlementUpdate | null {
+  const status = purchase.purchaseState === PRODUCT_PURCHASE_STATE.PURCHASED ? ENTITLEMENT_STATUS.ACTIVE
+    : purchase.purchaseState === PRODUCT_PURCHASE_STATE.CANCELED ? ENTITLEMENT_STATUS.REVOKED : null;
+  if (!status) return null;
+  return {
+    productId,
+    originalTransactionId: purchaseToken,
+    environment: purchase.purchaseType === 0 ? PLAYSTORE_ENVIRONMENT.SANDBOX : PLAYSTORE_ENVIRONMENT.PRODUCTION,
+    status,
+    expiresAt: LIFETIME_EXPIRES_AT,
+    autoRenew: null,
     signedAt: checkedAt,
   };
 }

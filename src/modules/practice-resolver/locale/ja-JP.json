@@ -1,0 +1,14 @@
+{
+  "select.gloss.question": "この単語の意味は何ですか？",
+  "select.gloss.audio.question": "音声を聞いて、正しい意味を選びましょう。",
+  "select.reverseGloss.question": "この意味にあたる英単語を選びましょう。",
+  "select.phoneticChoice.question": "聞こえた単語を選びましょう。",
+  "select.stressChoice.question": "どの音節にアクセントがありますか？",
+  "typing.clue.question": "この意味にあたる英単語を書きましょう：",
+  "typing.transcription.question": "音声を聞いて、聞こえた単語を入力しましょう。",
+  "flyReorder.clue.question": "文字を並べ替えて英単語を作りましょう：",
+  "match.title": "ペアを組み合わせましょう。",
+  "recording.question": "この単語を声に出して読みましょう。",
+  "recording.meaningCue.question": "この意味の英単語はどれ？単語を見る前に言ってみましょう。",
+  "topic.personal.name": "あなたの単語"
+}

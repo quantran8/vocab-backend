@@ -1,0 +1,14 @@
+# Imported at the top level of money-space's Caddyfile from its sites/ directory.
+# The deploy replaces __API_DOMAIN__ with the API_DOMAIN variable.
+__API_DOMAIN__ {
+	encode gzip
+
+	reverse_proxy vocab-backend:3000 {
+		header_up X-Forwarded-Proto https
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
-import { NEW_ITEM_KIND, SENSE_TIER, TEMPLATE } from '../src/common/constants/domain';
+import { NEW_ITEM_KIND, ORGANIZED_BY, SENSE_TIER, TEMPLATE } from '../src/common/constants/domain';
 import { POLICY } from '../src/config/policy';
-import { learningSessions, userMeaningProgress } from '../src/db/schema';
+import { collections, learningSessions, userMeaningProgress } from '../src/db/schema';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers } from './support/driver';
 import { seedSenses } from './support/senses';
@@ -108,6 +108,34 @@ describe('new words and expansions', () => {
     expect((await plan()).newWords).toMatchObject({ expansions: 0 });
     await settings({ expandKnownWords: true });
     expect((await plan()).newWords).toMatchObject({ expansions: 1 });
+  });
+
+  it('skips expansions below the learner\'s level unless the learner adds them', async () => {
+    const seeded = await onboard();
+    const word = await seedSenses(h, 'level', [
+      { text: 'gốc', tier: SENSE_TIER.CORE, inTopic: true },
+      { text: 'dễ', tier: SENSE_TIER.CORE },
+      { text: 'khó', tier: SENSE_TIER.COMMON, cefr: 'C1' },
+    ], seeded.topicId);
+    await settings({ dailyNewWordGoal: 5 });
+    await commit(await plan());
+    await settle();
+    expect((await home()).scope.remainingExpansions).toBe(2);
+
+    await api('put', '/v1/me/levels').send({ proficiencyLevel: 'C1' }).expect(200);
+    // A topic collection ignores the level; a level collection skips the easier expansion.
+    expect((await home()).scope.remainingExpansions).toBe(2);
+    await h.db.update(collections).set({ organizedBy: ORGANIZED_BY.LEVEL }).where(eq(collections.id, seeded.collectionId));
+    expect((await home()).scope.remainingExpansions).toBe(1);
+    const p = await plan();
+    expect(learnSteps(p).map((s: Json) => s.card.meaningId)).toEqual([word.meaningIds[2]]);
+    await commit(p);
+    await settle();
+    expect((await home()).scope.remainingExpansions).toBe(0);
+    expect((await plan()).newWords).toMatchObject({ expansions: 0 });
+
+    await api('post', '/v1/custom-words').send({ meaningId: word.meaningIds[1] }).expect(201);
+    expect(learnSteps(await plan()).map((s: Json) => s.card.meaningId)).toEqual([word.meaningIds[1]]);
   });
 
   it('caps expansions per session, one Meaning per Word, core before common, and none in a review-only session', async () => {

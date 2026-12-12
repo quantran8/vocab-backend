@@ -1,0 +1,14 @@
+{
+  "select.gloss.question": "這個單字是什麼意思？",
+  "select.gloss.audio.question": "聆聽並選出正確的意思。",
+  "select.reverseGloss.question": "選出符合這個意思的英文單字。",
+  "select.phoneticChoice.question": "選出你聽到的單字。",
+  "select.stressChoice.question": "哪個音節是重音？",
+  "typing.clue.question": "寫出符合這個意思的英文單字：",
+  "typing.transcription.question": "聆聽並輸入你聽到的單字。",
+  "flyReorder.clue.question": "排列字母，組成英文單字：",
+  "match.title": "將對應的內容配對。",
+  "recording.question": "請大聲朗讀這個單字。",
+  "recording.meaningCue.question": "哪個英文單字有這個意思？在看到單字前先試著說說看。",
+  "topic.personal.name": "你的單字"
+}

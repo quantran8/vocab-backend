@@ -1,10 +1,14 @@
-import { TEMPLATE, Template, VARIANT, Variant } from '../../../common/constants/domain';
+import { PROMPT_TYPE, PromptType, TEMPLATE, Template, VARIANT, Variant } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 
 export type Rng = () => number;
 
 export interface LearnSlot { kind: 'learn'; meaningIndex: number }
-export interface TaskSlot { kind: 'task'; meaningIndex: number; template: Template; variant: Variant; isFirstRecall: boolean }
+export interface TaskSlot {
+  kind: 'task'; meaningIndex: number; template: Template; variant: Variant; isFirstRecall: boolean;
+  /** Gloss prompt modality; unset lets the builder pick at random. */
+  prompt?: PromptType;
+}
 export type PlanSlot = LearnSlot | TaskSlot;
 
 export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
@@ -45,11 +49,11 @@ export function planNewMeanings(count: number, rng: Rng, speaking = false): Plan
   return slots;
 }
 
-/** Trial cycle per Meaning: gloss -> reverseGloss -> typing|flyReorder -> [recording] -> gloss, interleaved. */
+/** Trial cycle per Meaning: text gloss -> reverseGloss -> typing|flyReorder -> [recording] -> audio gloss, interleaved. */
 function planBatch(count: number, offset: number, rng: Rng, speaking: boolean): PlanSlot[] {
   const slots: PlanSlot[] = [];
-  const task = (meaningIndex: number, template: Template, variant: Variant, isFirstRecall = false): TaskSlot => ({
-    kind: 'task', meaningIndex: meaningIndex + offset, template, variant, isFirstRecall,
+  const task = (meaningIndex: number, template: Template, variant: Variant, isFirstRecall = false, prompt?: PromptType): TaskSlot => ({
+    kind: 'task', meaningIndex: meaningIndex + offset, template, variant, isFirstRecall, ...(prompt && { prompt }),
   });
 
   let last: number | undefined;
@@ -60,14 +64,15 @@ function planBatch(count: number, offset: number, rng: Rng, speaking: boolean): 
   };
 
   for (let i = 0; i < count; i += 1) slots.push({ kind: 'learn', meaningIndex: i + offset });
-  round((i) => slots.push(task(i, TEMPLATE.SELECT, VARIANT.GLOSS)));
+  // Read first, right after the card; heard last, so the two glosses test different things.
+  round((i) => slots.push(task(i, TEMPLATE.SELECT, VARIANT.GLOSS, false, PROMPT_TYPE.TEXT)));
   round((i) => slots.push(task(i, TEMPLATE.SELECT, VARIANT.REVERSE_GLOSS)));
   round((i) => {
     const recall = pickRecall(rng);
     slots.push(task(i, recall.template, recall.variant, true));
   });
   if (speaking) round((i) => slots.push(task(i, TEMPLATE.RECORDING, VARIANT.SCRIPTED_PRONUNCIATION)));
-  round((i) => slots.push(task(i, TEMPLATE.SELECT, VARIANT.GLOSS)));
+  round((i) => slots.push(task(i, TEMPLATE.SELECT, VARIANT.GLOSS, false, PROMPT_TYPE.AUDIO)));
   return slots;
 }
 

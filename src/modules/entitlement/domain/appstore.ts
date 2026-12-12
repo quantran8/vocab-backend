@@ -1,4 +1,5 @@
 import { ENTITLEMENT_STATUS, type EntitlementStatus } from '../../../common/constants/domain';
+import { LIFETIME_EXPIRES_AT } from './entitlement';
 
 /** JWSTransactionDecodedPayload: only the fields the server reads. Dates are epoch milliseconds. */
 export interface AppStoreTransaction {
@@ -14,6 +15,9 @@ export interface AppStoreTransaction {
   signedDate: number;
   type?: string;
 }
+
+/** `AppStoreTransaction.type` of a one-time purchase that never expires. */
+export const NON_CONSUMABLE = 'Non-Consumable';
 
 /** JWSRenewalInfoDecodedPayload. */
 export interface AppStoreRenewalInfo {
@@ -50,6 +54,7 @@ export const NOTIFICATION = {
   REVOKE: 'REVOKE',
   OFFER_REDEEMED: 'OFFER_REDEEMED',
   RENEWAL_EXTENDED: 'RENEWAL_EXTENDED',
+  ONE_TIME_CHARGE: 'ONE_TIME_CHARGE',
   TEST: 'TEST',
 } as const;
 
@@ -76,7 +81,7 @@ export interface EntitlementUpdate {
  * a revocation wins, a grace period extends the expiry, and EXPIRED / GRACE_PERIOD_EXPIRED close it.
  */
 export function entitlementFrom(tx: AppStoreTransaction, renewal: AppStoreRenewalInfo | null, notificationType: string | null): EntitlementUpdate {
-  const expires = tx.expiresDate ?? 0;
+  const expires = tx.type === NON_CONSUMABLE ? LIFETIME_EXPIRES_AT.getTime() : tx.expiresDate ?? 0;
   const grace = renewal?.gracePeriodExpiresDate ?? 0;
   let status: EntitlementStatus = ENTITLEMENT_STATUS.ACTIVE;
   if (tx.revocationDate) status = ENTITLEMENT_STATUS.REVOKED;
