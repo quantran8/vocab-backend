@@ -1,0 +1,14 @@
+{
+  "select.gloss.question": "คำนี้แปลว่าอะไร",
+  "select.gloss.audio.question": "ฟังแล้วเลือกความหมายที่ถูกต้อง",
+  "select.reverseGloss.question": "เลือกคำภาษาอังกฤษที่ตรงกับความหมายนี้",
+  "select.phoneticChoice.question": "เลือกคำที่คุณได้ยิน",
+  "select.stressChoice.question": "พยางค์ไหนมีการเน้นเสียง",
+  "typing.clue.question": "เขียนคำภาษาอังกฤษที่ตรงกับความหมายนี้:",
+  "typing.transcription.question": "ฟังแล้วพิมพ์คำที่คุณได้ยิน",
+  "flyReorder.clue.question": "เรียงตัวอักษรให้เป็นคำภาษาอังกฤษ:",
+  "match.title": "จับคู่ให้ถูกต้อง",
+  "recording.question": "อ่านคำนี้ออกเสียงดังๆ",
+  "recording.meaningCue.question": "คำภาษาอังกฤษคำไหนมีความหมายนี้ ลองพูดก่อนดูคำ",
+  "topic.personal.name": "คำของคุณ"
+}

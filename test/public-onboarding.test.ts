@@ -95,7 +95,7 @@ describe('onboarding before sign-up', () => {
     });
 
     it('falls back to the default locale like a signed-in learner', async () => {
-      const fallback = (await h.http().get('/v1/public/catalog/collections?locale=ja-JP').expect(200)).body;
+      const fallback = (await h.http().get('/v1/public/catalog/collections?locale=fr-FR').expect(200)).body;
       const viVN = (await h.http().get('/v1/public/catalog/collections').expect(200)).body;
       expect(fallback).toEqual(viVN);
     });

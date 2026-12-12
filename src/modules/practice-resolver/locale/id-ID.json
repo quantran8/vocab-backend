@@ -1,0 +1,14 @@
+{
+  "select.gloss.question": "Apa arti kata ini?",
+  "select.gloss.audio.question": "Dengarkan dan pilih arti yang benar.",
+  "select.reverseGloss.question": "Pilih kata bahasa Inggris untuk arti ini.",
+  "select.phoneticChoice.question": "Pilih kata yang kamu dengar.",
+  "select.stressChoice.question": "Suku kata mana yang diberi tekanan?",
+  "typing.clue.question": "Tulis kata bahasa Inggris untuk arti ini:",
+  "typing.transcription.question": "Dengarkan dan ketik kata yang kamu dengar.",
+  "flyReorder.clue.question": "Susun huruf menjadi kata bahasa Inggris:",
+  "match.title": "Cocokkan pasangannya.",
+  "recording.question": "Bacalah kata ini dengan lantang.",
+  "recording.meaningCue.question": "Kata bahasa Inggris mana yang berarti ini? Coba ucapkan sebelum melihat katanya.",
+  "topic.personal.name": "Kata-katamu"
+}

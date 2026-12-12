@@ -111,7 +111,7 @@ export class PlannerService {
       reviewStability: new Map(selected.reviewTargets.flatMap((t) => (t.stability === undefined ? [] : [[t.snapshot.meaningId, t.stability] as const]))),
       rng: this.rng,
       ctx: {
-        locale,
+        locale: settings.uiLocale,
         accent: DEFAULT_ACCENT,
         audioPlayback: request.capabilities.audioPlayback,
         allowPlaceholderAudio: this.config.allowPlaceholderAudio,
