@@ -38,6 +38,10 @@ const VERB_S_FORMS = new Set(['has', 'does', 'is', 'goes']);
 const INFORMAL = new Set(['gonna', 'wanna', 'gotta', 'goin', 'im']);
 const DERIVED = /(ings|ers?|ness|ments?|tions?|ly|ful|able)$/;
 
+// wife: wives, gentleman: gentlemen.
+const irregularPlural = (lemma: string, form: string) =>
+  IRREGULAR_PLURALS.has(form) || form === lemma.replace(/fe?$/, 'ves') || form === lemma.replace(/man$/, 'men') && form !== lemma;
+
 const PARTICIPLE = /(ed|ing)$/;
 const DEGREE = /(er|est)$/;
 
@@ -48,7 +52,7 @@ function guessedForms(lemma: string, pos: PartOfSpeech, others: string[], graded
   const listed = (f: string) => f === lemma || others.includes(f);
   switch (pos) {
     case PART_OF_SPEECH.NOUN: {
-      const irregular = others.some((f) => IRREGULAR_PLURALS.has(f) || f === lemma.replace(/fe?$/, 'ves'));
+      const irregular = others.some((f) => irregularPlural(lemma, f));
       return irregular ? regular.filter(listed) : regular;
     }
     case PART_OF_SPEECH.VERB:
@@ -77,11 +81,12 @@ export function posForms(lemma: string, pos: PartOfSpeech, family: string[] = []
   const kept = (() => {
     switch (pos) {
       // life: lives, half: halves.
-      case PART_OF_SPEECH.NOUN: return others.filter((f) => IRREGULAR_PLURALS.has(f) || f === lemma.replace(/fe?$/, 'ves')
+      case PART_OF_SPEECH.NOUN: return others.filter((f) => irregularPlural(lemma, f)
         || spellingVariants(lemma).includes(f)
         || (f.endsWith('s') && !f.endsWith('ings') && f.startsWith(lemma.slice(0, -1))));
       // A verb form ending in -s is its third person (goes, has); anything else in -s is a noun (thoughts).
-      case PART_OF_SPEECH.VERB: return others.filter((f) => regular.includes(f) || (!DERIVED.test(f) && (!f.endsWith('s') || VERB_S_FORMS.has(f))));
+      case PART_OF_SPEECH.VERB: return others.filter((f) => regular.includes(f) || (!DERIVED.test(f) && f !== `${lemma}est`
+        && (!f.endsWith('s') || VERB_S_FORMS.has(f))));
       case PART_OF_SPEECH.PRONOUN: return others.filter((f) => f === `${lemma}s`);
       case PART_OF_SPEECH.ADJECTIVE:
       case PART_OF_SPEECH.ADVERB: return others.filter((f) => IRREGULAR_DEGREES.has(f) || (graded && DEGREE.test(f) && f.startsWith(lemma.slice(0, -1))));

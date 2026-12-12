@@ -24,6 +24,10 @@ export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
   'email|noun': { 'IY0 M EY1 L': 'IY1 M EY0 L' },
   'email|verb': { 'IY0 M EY1 L': 'IY1 M EY0 L' },
   'somewhat|adverb': { 'S AH1 M W AH1 T': 'S AH1 M W AH2 T' },
+  'undertake|verb': { 'AH1 N D ER0 T EY2 K': 'AH2 N D ER0 T EY1 K' },
+  'liberal|adjective': { 'L IH1 B ER2 AH0 L': 'L IH1 B ER0 AH0 L' },
+  'liberal|noun': { 'L IH1 B ER2 AH0 L': 'L IH1 B ER0 AH0 L' },
+  'existence|noun': { 'EH0 G Z IH1 S T AH0 N S': 'IH0 G Z IH1 S T AH0 N S' },
 };
 const CMUDICT_EXTRA_IPA: Record<string, string[]> = {
   'row|noun': ['/ɹaʊ/'],

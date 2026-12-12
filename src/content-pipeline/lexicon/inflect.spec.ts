@@ -34,6 +34,12 @@ describe('posForms', () => {
     expect(posForms('behavior', 'noun', ['behavior', 'behaviors', 'behaviour', 'behaviours'])).toContain('behaviour');
   });
 
+  it('takes -men plurals and no superlative on a verb', () => {
+    expect(posForms('gentleman', 'noun', ['gentleman', 'gentlemen'])).toEqual(['gentleman', 'gentlemen']);
+    expect(posForms('human', 'noun', ['human', 'humans'])).toEqual(['human', 'humans']);
+    expect(posForms('lean', 'verb', ['lean', 'leans', 'leaned', 'leaning', 'leant', 'leanest'])).not.toContain('leanest');
+  });
+
   it('pluralises -sis and -xis nouns', () => {
     expect(posForms('analysis', 'noun', ['analysis', 'analyses'])).toEqual(['analysis', 'analyses']);
     expect(posForms('axis', 'noun')).toEqual(['axis', 'axes']);
