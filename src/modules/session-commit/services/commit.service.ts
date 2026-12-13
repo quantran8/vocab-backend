@@ -16,6 +16,7 @@ import { canonicalHash } from '../domain/canonical';
 import { CommitRepository, ProgressRow, SpeakingRow } from '../repositories/commit.repository';
 import { countedAsReview, Labels, newWordSummary, planOrder, practiceSummary, reviewSummary, SpeakingOutcome, speakingSummary } from '../domain/result-summary';
 import { applySpeaking, latestState } from '../../speaking/speaking-progress';
+import { wordMilestone } from '../domain/word-milestone';
 import { countedTasks, evaluateBatch, EvaluatedTask, LearnStepRow, memoryDrafts, sessionResult, speakingResults, TargetRow } from '../domain/commit-evaluator';
 
 // A word marked known with no check has no recall to judge; only a miss in a shared task undoes it.
@@ -103,7 +104,7 @@ export class CommitService {
         checkpoint: reviewResult(memory.length, memory.filter((m) => m.signal === MEMORY_SIGNAL.UNAIDED_RECALL).length),
       }),
     };
-    const response = { sessionId, status: SESSION_STATUS.COMMITTED, committedAt: now.toISOString(), summary, ...this.effortResponse(effort, now) };
+    const response = { sessionId, status: SESSION_STATUS.COMMITTED, committedAt: now.toISOString(), summary, ...this.effortResponse(effort, now), wordMilestone: session.wordCount && wordMilestone(session.wordCount) };
     const viaTopics = new Map(steps.map((s) => [s.meaningId, s.viaTopicId ?? null]));
     const withScopeEvents = session.mode === SESSION_MODE.DAILY && steps.length > 0;
     const withNeedPractice = PRACTICE_MODES.includes(session.mode);

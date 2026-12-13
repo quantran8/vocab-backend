@@ -1338,9 +1338,11 @@ Theo "Syll — Ranking & Tier" v1.2. Mọi con số là thử nghiệm và lấy
     },
   },
   "ranking": { "weeklyLP": 330, "listed": true },
+  "wordMilestone": { "words": 100 }, // hoặc null
 }
 ```
 
+- `wordMilestone`: commit này đưa tổng số **từ khác nhau** đã học vượt một mốc: 50, 100, 250, 500, 1.000, sau đó mỗi 1.000. Tính khi vượt (96 → 104 là mốc 100); vượt nhiều mốc thì trả mốc cao nhất. Mỗi mốc chỉ đến một lần; retry trả lại đúng giá trị cũ. Tính cả từ tự thêm và từ bấm "Tôi biết từ này"; nghĩa mới của từ đã học không tính. `null` khi không vượt mốc. Daily có hai commit: giữ giá trị của commit có mốc.
 - `tier.level = 0`, `key = null` nghĩa là chưa mở Tier nào. Đừng hiển thị "Tier 0".
 - `tierUps` có thể có nhiều mốc trong một commit. Ăn mừng mốc cao nhất.
 - `nextTier = null` khi đã ở Tier cao nhất.

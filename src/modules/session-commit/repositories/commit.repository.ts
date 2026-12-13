@@ -13,6 +13,7 @@ import { SpeakingState } from '../../speaking/speaking-progress';
 import { learnedFormsSql } from '../../speaking/spoken-form.sql';
 import { TargetRow } from '../domain/commit-evaluator';
 import { MeaningLabel } from '../domain/result-summary';
+import { WordCount } from '../domain/word-milestone';
 
 export interface ProgressRow extends SrsState { meaningId: string }
 export interface SpeakingRow extends SpeakingState { pronunciationId: string }
@@ -53,6 +54,18 @@ function scopeEventsSql(userId: string) {
       'completedTopicIds', COALESCE((SELECT jsonb_agg(topic_id ORDER BY topic_id) FROM done), '[]'::jsonb),
       'scopeExhausted', COALESCE((SELECT bool_and(learned) AND bool_or(learned) FROM pending WHERE in_scope), false),
       'collectionCompleted', COALESCE((SELECT bool_and(learned) AND bool_or(learned) FROM pending WHERE NOT in_scope), false)))`;
+}
+
+// Same count as the free plan's `learnedCount`: no publication or locale filter, so it can only grow. Null when the plan teaches nothing.
+function wordCountSql(userId: string) {
+  return sql`(
+    SELECT json_build_object('before', count(DISTINCT wt.word_id) FILTER (WHERE x.learned), 'after', count(DISTINCT wt.word_id))
+    FROM (
+      SELECT meaning_id, true AS learned FROM user_meaning_progress WHERE user_id = ${userId}::uuid
+      UNION ALL SELECT (l->>'meaningId')::uuid, false FROM jsonb_array_elements(s.plan->'learnSteps') l
+    ) x
+    JOIN meanings m ON m.id = x.meaning_id
+    JOIN word_types wt ON wt.id = m.type_id)`;
 }
 
 @Injectable()
@@ -121,6 +134,7 @@ export class CommitRepository {
       labels: MeaningLabel[];
       speaking: (Omit<SpeakingRow, keyof SpeakingDates> & { lastAssessedAt: string; fluentAt: string | null })[];
       speakingSiblings: Record<string, string[]>;
+      wordCount: WordCount | null;
     }>(sql`
       SELECT s.user_id AS "userId", s.mode, s.status, s.issued_at AS "issuedAt", s.expires_at AS "expiresAt", s.scope_snapshot AS "scopeSnapshot",
         s.commit_request_sha256 AS "commitRequestSha256", s.commit_response AS "commitResponse",
@@ -158,6 +172,7 @@ export class CommitRepository {
             FOR UPDATE) sp), '[]'::json) AS speaking,
         COALESCE((SELECT json_object_agg(rs.recorded, rs.siblings)
           FROM (SELECT recorded, json_agg(sibling) AS siblings FROM (${recordedSiblings}) x GROUP BY recorded) rs), '{}'::json) AS "speakingSiblings",
+        CASE WHEN jsonb_array_length(s.plan->'learnSteps') > 0 THEN ${wordCountSql(userId)} END AS "wordCount",
         ${lpContextColumnsSql(userId, planMeanings, now)}
       FROM learning_sessions s
       WHERE s.id = ${sessionId}::uuid

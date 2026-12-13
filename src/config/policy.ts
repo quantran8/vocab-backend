@@ -251,6 +251,8 @@ export const POLICY = {
       { level: 7, key: TIER_KEY.LASTING_MARK, minLifetimeLP: 20_000, minActiveDays: 0 },
     ],
   },
+  /** Different Words learned that the results screen celebrates: the first few, then every thousand. */
+  wordMilestones: { first: [50, 100, 250, 500], every: 1_000 },
   ranking: {
     version: 'ranking_v1',
     topLimit: 100,
