@@ -1,4 +1,4 @@
-import { asc, eq } from 'drizzle-orm';
+import { asc, eq, sql } from 'drizzle-orm';
 import { TEMPLATE, VALIDITY } from '../src/common/constants/domain';
 import { POLICY } from '../src/config/policy';
 import { learningSessions, userSpeakingProgress, words as wordsTable } from '../src/db/schema';
@@ -337,5 +337,45 @@ describe('commit summary for the results screen', () => {
     for (const item of summary.newWords.groups.smooth as Item[]) {
       expect(all.find((w) => w.id === item.wordId)?.lemma).toBe(item.lemma);
     }
+  });
+
+  describe('word milestones', () => {
+    // Learns the first n seeded words behind the app's back, plus a second Meaning of one of them.
+    async function alreadyLearned(n: number) {
+      const { body: { id } } = await api('get', '/v1/me').expect(200);
+      await h.db.execute(sql`
+        WITH picked AS (SELECT * FROM meanings ORDER BY id LIMIT ${n}),
+        extra AS (
+          INSERT INTO meanings SELECT r.*
+          FROM (SELECT * FROM picked LIMIT 1) m,
+            jsonb_populate_record(NULL::meanings, to_jsonb(m) || jsonb_build_object('id', gen_random_uuid())) r
+          RETURNING id
+        )
+        INSERT INTO user_meaning_progress (user_id, meaning_id, learned_at, last_reviewed_at, next_review_at, stability, difficulty, lapse_count, scheduler_version)
+        SELECT ${id}::uuid, x.id, ${h.clock.now()}::timestamptz, ${h.clock.now()}::timestamptz, ${h.clock.now()}::timestamptz + interval '30 days', 10, 5, 0, 'test'
+        FROM (SELECT id FROM picked UNION ALL SELECT id FROM extra) x`);
+    }
+
+    it('comes with the commit that crosses it, once, and is replayed', async () => {
+      await onboard(56);
+      await alreadyLearned(48);
+      expect((await learn(1)).wordMilestone).toBeNull();
+
+      await goal(3);
+      const p = await plan();
+      const body = answers(p);
+      const crossed = await commit(p, body).expect(200);
+      expect(crossed.body.wordMilestone).toEqual({ words: 50 });
+      expect((await commit(p, body).expect(200)).text).toBe(crossed.text);
+
+      expect((await learn(1)).wordMilestone).toBeNull();
+    });
+
+    it('is null for a session that teaches no word', async () => {
+      await onboard(6);
+      await learn(3);
+      const p = await plan({}, 'random_practice');
+      expect((await commit(p, answers(p)).expect(200)).body.wordMilestone).toBeNull();
+    });
   });
 });
