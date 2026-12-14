@@ -4338,3 +4338,223 @@
 {"key":"motive","sourceHash":"dd9d2f2a25564a1f","problems":[],"model":"claude-code"}
 {"key":"workforce","sourceHash":"77b5fa76bd762fa8","problems":[],"model":"claude-code"}
 {"key":"juvenile","sourceHash":"7467ff8e6166831c","problems":[],"model":"claude-code"}
+{"key":"autonomy","sourceHash":"8d2c5d5709ea967c","problems":[],"model":"claude-code"}
+{"key":"fatigue","sourceHash":"6484a46cb1e0fb5d","problems":[],"model":"claude-code"}
+{"key":"prestigious","sourceHash":"2f56dc27b68bb254","problems":[],"model":"claude-code"}
+{"key":"symbolic","sourceHash":"120d030f1d65e221","problems":[],"model":"claude-code"}
+{"key":"genetics","sourceHash":"6c2aa2d77891be7a","problems":[],"model":"claude-code"}
+{"key":"justification","sourceHash":"5a7ccf7fd591578e","problems":[],"model":"claude-code"}
+{"key":"straightforward","sourceHash":"c10f4be35474a4ec","problems":[],"model":"claude-code"}
+{"key":"evolutionary","sourceHash":"c100b3d43e5d7d62","problems":[],"model":"claude-code"}
+{"key":"geological","sourceHash":"ba3792407e36a540","problems":[],"model":"claude-code"}
+{"key":"inadequate","sourceHash":"fb792cc84e7daab4","problems":[],"model":"claude-code"}
+{"key":"methodology","sourceHash":"b52bcb256324a9ad","problems":[],"model":"claude-code"}
+{"key":"stimulus","sourceHash":"dd0afa10b2f34771","problems":[],"model":"claude-code"}
+{"key":"unprecedented","sourceHash":"5594f45913cd272c","problems":[],"model":"claude-code"}
+{"key":"cuisine","sourceHash":"372f038229070ad4","problems":[],"model":"claude-code"}
+{"key":"infectious","sourceHash":"37bd5204c5937b16","problems":[],"model":"claude-code"}
+{"key":"injustice","sourceHash":"ba6f54d72796983d","problems":[],"model":"claude-code"}
+{"key":"obesity","sourceHash":"08d82a06d834c6d3","problems":[],"model":"claude-code"}
+{"key":"privileged","sourceHash":"b7ba880bc326ae6d","problems":[],"model":"claude-code"}
+{"key":"epidemic","sourceHash":"f5b5f344cfc3e2fc","problems":[],"model":"claude-code"}
+{"key":"primitive","sourceHash":"4909a541d94da1d0","problems":[{"kind":"unnatural_misspelling","note":"\"primitave\": nobody writes the ending \"-ive\" as \"-ave\"; it looks like a random typo. Drop it and use \"primittive\" (wrongLetter \"t\", rightFix \"\")."}],"model":"claude-code"}
+{"key":"hygiene","sourceHash":"40445f00452117ed","problems":[],"model":"claude-code"}
+{"key":"prejudice","sourceHash":"fdda2063b2a5b580","problems":[],"model":"claude-code"}
+{"key":"reproduction","sourceHash":"08d8e7accdc1ed7b","problems":[],"model":"claude-code"}
+{"key":"subjective","sourceHash":"4a1ebf4733479492","problems":[{"kind":"unnatural_misspelling","note":"\"subjectave\": nobody writes the ending \"-ive\" as \"-ave\"; it looks like a random typo. Drop it and use \"sabjective\" (wrongLetter \"a\", rightFix \"u\")."}],"model":"claude-code"}
+{"key":"hierarchy","sourceHash":"340ed389c7f17867","problems":[],"model":"claude-code"}
+{"key":"insufficient","sourceHash":"7b747edb4785cf07","problems":[],"model":"claude-code"}
+{"key":"occurrence","sourceHash":"89d4c97f39dbb0b6","problems":[],"model":"claude-code"}
+{"key":"offspring","sourceHash":"118a369c92d4662f","problems":[],"model":"claude-code"}
+{"key":"seminar","sourceHash":"23b33b1539373986","problems":[],"model":"claude-code"}
+{"key":"sustainability","sourceHash":"97872549f37ae5b9","problems":[],"model":"claude-code"}
+{"key":"vegetation","sourceHash":"fc3c6842b11503b5","problems":[],"model":"claude-code"}
+{"key":"extinction","sourceHash":"c4997f409e35da43","problems":[],"model":"claude-code"}
+{"key":"noticeable","sourceHash":"5cf239a331f47d75","problems":[],"model":"claude-code"}
+{"key":"allocation","sourceHash":"0130cea8464b74a7","problems":[],"model":"claude-code"}
+{"key":"emergence","sourceHash":"dd838076bd60c8bd","problems":[],"model":"claude-code"}
+{"key":"initiate","sourceHash":"e41ba928515eff73","problems":[],"model":"claude-code"}
+{"key":"worthwhile","sourceHash":"302edec517133401","problems":[],"model":"claude-code"}
+{"key":"analytical","sourceHash":"59c86341663ae35e","problems":[],"model":"claude-code"}
+{"key":"dilemma","sourceHash":"1972e2218223f3bf","problems":[],"model":"claude-code"}
+{"key":"quantitative","sourceHash":"0c5db1cfb5a7557e","problems":[],"model":"claude-code"}
+{"key":"empathy","sourceHash":"1cc12e1afb796170","problems":[],"model":"claude-code"}
+{"key":"onset","sourceHash":"2b77a5561beaac64","problems":[],"model":"claude-code"}
+{"key":"specimen","sourceHash":"1445ca279a81a3de","problems":[],"model":"claude-code"}
+{"key":"analogy","sourceHash":"f90d10411a1a0591","problems":[],"model":"claude-code"}
+{"key":"downward","sourceHash":"7a667d5d2032d837","problems":[],"model":"claude-code"}
+{"key":"hazardous","sourceHash":"7fa854f784123d07","problems":[],"model":"claude-code"}
+{"key":"linguistic","sourceHash":"d0d2598165199139","problems":[],"model":"claude-code"}
+{"key":"predator","sourceHash":"4f81f52ebea5f46c","problems":[],"model":"claude-code"}
+{"key":"spontaneous","sourceHash":"858edb6a03b0c600","problems":[],"model":"claude-code"}
+{"key":"compulsory","sourceHash":"4717b59f59b402f8","problems":[],"model":"claude-code"}
+{"key":"dietary","sourceHash":"7d30583b44fc103f","problems":[],"model":"claude-code"}
+{"key":"dissertation","sourceHash":"3e3a1c3855d96bfe","problems":[],"model":"claude-code"}
+{"key":"emission","sourceHash":"56ce1add2ba62530","problems":[],"model":"claude-code"}
+{"key":"overlap","sourceHash":"8a6b181495735523","problems":[{"kind":"missing_misspelling","note":"Only two misspellings. Add \"overlep\" (wrongLetter \"e\", rightFix \"a\"), a common a/e confusion."}],"model":"claude-code"}
+{"key":"validity","sourceHash":"38766dd0b427f21e","problems":[],"model":"claude-code"}
+{"key":"irrigation","sourceHash":"465e76d5bca5a660","problems":[],"model":"claude-code"}
+{"key":"manipulate","sourceHash":"917a8cce57f93047","problems":[],"model":"claude-code"}
+{"key":"trait","sourceHash":"f46820d138b2af97","problems":[],"model":"claude-code"}
+{"key":"navigate","sourceHash":"8f94f7a471c1a278","problems":[{"kind":"unnatural_misspelling","note":"\"navigete\": the last syllable is a clear /eɪt/, which learners do not spell \"-ete\". Drop it and use \"navigaite\" (wrongLetter \"i\", rightFix \"\", deletes the extra letter)."},{"kind":"unnatural_misspelling","note":"\"navvigate\": English learners do not double \"v\". Drop it and use \"navegate\" (wrongLetter \"e\", rightFix \"i\")."}],"model":"claude-code"}
+{"key":"sensory","sourceHash":"ec2f080320ac836c","problems":[],"model":"claude-code"}
+{"key":"terminology","sourceHash":"bb03838d1e138a9c","problems":[],"model":"claude-code"}
+{"key":"gradual","sourceHash":"0073b37fb1ced3b2","problems":[{"kind":"missing_misspelling","note":"Only the spot around \"ua\" is covered after the first syllable. Add the common \"graduall\" (wrongLetter \"l\", rightFix \"\"), in place of \"graddual\"."}],"model":"claude-code"}
+{"key":"molecule","sourceHash":"d98ce863302d54b9","problems":[],"model":"claude-code"}
+{"key":"susceptible","sourceHash":"5ad849e2013b501c","problems":[],"model":"claude-code"}
+{"key":"tutor","sourceHash":"e6e3edcafd7018ec","problems":[],"model":"claude-code"}
+{"key":"congestion","sourceHash":"3d5557006fbe6f68","problems":[],"model":"claude-code"}
+{"key":"dependence","sourceHash":"fe20b23ca0735a0b","problems":[],"model":"claude-code"}
+{"key":"extinct","sourceHash":"80ca43dae9013bff","problems":[],"model":"claude-code"}
+{"key":"prevalence","sourceHash":"88adc5a6de4f8e0b","problems":[],"model":"claude-code"}
+{"key":"trivial","sourceHash":"9e833d2edc7ab4fc","problems":[{"kind":"unnatural_misspelling","note":"\"trivvial\": English learners do not double \"v\". Drop it and use \"triviall\" (wrongLetter \"l\", rightFix \"\")."}],"model":"claude-code"}
+{"key":"versatile","sourceHash":"127a0fee8b520117","problems":[],"model":"claude-code"}
+{"key":"anthropology","sourceHash":"ae286877ee88d9e0","problems":[],"model":"claude-code"}
+{"key":"intervene","sourceHash":"d03886956f376555","problems":[],"model":"claude-code"}
+{"key":"obsolete","sourceHash":"29344eb1d43421f9","problems":[],"model":"claude-code"}
+{"key":"undermine","sourceHash":"50ab260e53365e12","problems":[],"model":"claude-code"}
+{"key":"approximate","sourceHash":"40ffa1d3a16eafae","problems":[],"model":"claude-code"}
+{"key":"deficiency","sourceHash":"ab697bc7cd508b4a","problems":[],"model":"claude-code"}
+{"key":"erosion","sourceHash":"64e1bd9eee725f03","problems":[],"model":"claude-code"}
+{"key":"incidence","sourceHash":"1cec5b76cc364d56","problems":[],"model":"claude-code"}
+{"key":"plausible","sourceHash":"8c525af9296a8907","problems":[],"model":"claude-code"}
+{"key":"viewpoint","sourceHash":"7cfe66c331d206a0","problems":[{"kind":"unnatural_misspelling","note":"\"veewpoint\": \"view\" is a basic word and nobody writes it \"veew\"; it looks like a random typo. Drop it."}],"model":"claude-code"}
+{"key":"astronomy","sourceHash":"9d12ca9d1af2cae9","problems":[],"model":"claude-code"}
+{"key":"coherent","sourceHash":"192ed575a7401427","problems":[{"kind":"missing_misspelling","note":"All three misspellings sit on neighbouring letters. Add \"cohirent\" (wrongLetter \"i\", rightFix \"e\"), which follows the sound /hɪr/, in place of \"cohearent\"."}],"model":"claude-code"}
+{"key":"maximize","sourceHash":"582eb60b8911e243","problems":[],"model":"claude-code"}
+{"key":"portray","sourceHash":"4d77b2e20e5a64af","problems":[{"kind":"missing_misspelling","note":"Only two misspellings. Add \"portrai\" (wrongLetter \"i\", rightFix \"y\"), a natural confusion with \"portrait\"."}],"model":"claude-code"}
+{"key":"assert","sourceHash":"8351314516a3ed16","problems":[],"model":"claude-code"}
+{"key":"differentiate","sourceHash":"0deecc9ac0021c6b","problems":[],"model":"claude-code"}
+{"key":"empirical","sourceHash":"6871753e15003ab1","problems":[],"model":"claude-code"}
+{"key":"presume","sourceHash":"5e2324b486410246","problems":[],"model":"claude-code"}
+{"key":"unfamiliar","sourceHash":"5ebcc2bc473ca389","problems":[],"model":"claude-code"}
+{"key":"informative","sourceHash":"2f54c9ef302b9609","problems":[{"kind":"unnatural_misspelling","note":"\"informatave\": nobody writes the ending \"-ive\" as \"-ave\"; it looks like a random typo. Drop it and use \"imformative\" (wrongLetter \"m\", rightFix \"n\")."}],"model":"claude-code"}
+{"key":"internship","sourceHash":"eafa3f1c62bacc1a","problems":[],"model":"claude-code"}
+{"key":"plateau","sourceHash":"baa355d6b6bd3007","problems":[],"model":"claude-code"}
+{"key":"sibling","sourceHash":"55e2163a4c0108d5","problems":[{"kind":"missing_misspelling","note":"Only two misspellings. Add the common \"sibeling\" (wrongLetter \"e\", rightFix \"\")."}],"model":"claude-code"}
+{"key":"degradation","sourceHash":"511da0df34f18f93","problems":[],"model":"claude-code"}
+{"key":"ventilation","sourceHash":"46df941ca42aebc6","problems":[],"model":"claude-code"}
+{"key":"economical","sourceHash":"32a643af0fd971f5","problems":[],"model":"claude-code"}
+{"key":"organism","sourceHash":"33ce4041ded0462f","problems":[],"model":"claude-code"}
+{"key":"redundant","sourceHash":"bb940a08eb4db6ab","problems":[],"model":"claude-code"}
+{"key":"vaccination","sourceHash":"e8c53815855695aa","problems":[],"model":"claude-code"}
+{"key":"adolescent","sourceHash":"531ef3bc7b1dca5c","problems":[],"model":"claude-code"}
+{"key":"catastrophic","sourceHash":"6a854cea38af1d23","problems":[],"model":"claude-code"}
+{"key":"competence","sourceHash":"6e9f3a098213dcc5","problems":[],"model":"claude-code"}
+{"key":"resilience","sourceHash":"8b729f142a856516","problems":[],"model":"claude-code"}
+{"key":"ambiguous","sourceHash":"02a14f7a55b364ad","problems":[],"model":"claude-code"}
+{"key":"archaeology","sourceHash":"bf37c9ae4366d49b","problems":[],"model":"claude-code"}
+{"key":"discourage","sourceHash":"661c911c5f7ce4be","problems":[],"model":"claude-code"}
+{"key":"sanitation","sourceHash":"2ff35225a0419c9c","problems":[],"model":"claude-code"}
+{"key":"commute","sourceHash":"1e049ef55ed8e561","problems":[],"model":"claude-code"}
+{"key":"convict","sourceHash":"2c4a1197270a5f5e","problems":[],"model":"claude-code"}
+{"key":"hardship","sourceHash":"3a15d27898d57a45","problems":[],"model":"claude-code"}
+{"key":"lucrative","sourceHash":"f5593e310bd63f71","problems":[{"kind":"unnatural_misspelling","note":"\"lucratave\": nobody writes the ending \"-ive\" as \"-ave\"; it looks like a random typo. Drop it and use \"lucretive\" (wrongLetter \"e\", rightFix \"a\")."}],"model":"claude-code"}
+{"key":"multinational","sourceHash":"4e543db228c08ed9","problems":[],"model":"claude-code"}
+{"key":"outskirts","sourceHash":"e143ebe25515ea2f","problems":[],"model":"claude-code"}
+{"key":"subsidy","sourceHash":"4899d7e851e4d87b","problems":[],"model":"claude-code"}
+{"key":"superficial","sourceHash":"3c6be096de24a181","problems":[],"model":"claude-code"}
+{"key":"bureaucracy","sourceHash":"52a33d3271d0c1be","problems":[],"model":"claude-code"}
+{"key":"detrimental","sourceHash":"0abf66040cf9e3e2","problems":[],"model":"claude-code"}
+{"key":"replicate","sourceHash":"4d98edf2d00bec3a","problems":[],"model":"claude-code"}
+{"key":"safeguard","sourceHash":"5181e52bb066c70c","problems":[],"model":"claude-code"}
+{"key":"dialect","sourceHash":"b0b824055e4ba80d","problems":[],"model":"claude-code"}
+{"key":"prosecute","sourceHash":"cc446eaaf720ddd1","problems":[],"model":"claude-code"}
+{"key":"flourish","sourceHash":"d44f0d496ffbc0ad","problems":[],"model":"claude-code"}
+{"key":"insignificant","sourceHash":"5abac59b8e384e37","problems":[],"model":"claude-code"}
+{"key":"bilingual","sourceHash":"a469e263d8b6f30e","problems":[],"model":"claude-code"}
+{"key":"accessibility","sourceHash":"d6fe235d49ecef91","problems":[],"model":"claude-code"}
+{"key":"nutrient","sourceHash":"535452316fa6659f","problems":[],"model":"claude-code"}
+{"key":"antibiotic","sourceHash":"76be65a3f58a8360","problems":[],"model":"claude-code"}
+{"key":"resilient","sourceHash":"5714f3f827e02f64","problems":[],"model":"claude-code"}
+{"key":"ancestor","sourceHash":"76cf2d6308ebef90","problems":[],"model":"claude-code"}
+{"key":"dissolve","sourceHash":"2540e3407c4f2922","problems":[],"model":"claude-code"}
+{"key":"abolish","sourceHash":"69b1f25581c40934","problems":[],"model":"claude-code"}
+{"key":"innate","sourceHash":"a5b76d654eb18c6c","problems":[{"kind":"unnatural_misspelling","note":"\"innete\": the stressed syllable is a clear /eɪt/, which learners do not spell \"-ete\". Drop it."}],"model":"claude-code"}
+{"key":"speculate","sourceHash":"7dbd4392f4f0e345","problems":[],"model":"claude-code"}
+{"key":"apprenticeship","sourceHash":"9654c3f5a2ec7ef8","problems":[],"model":"claude-code"}
+{"key":"biodiversity","sourceHash":"de8ff5ea2c92636a","problems":[],"model":"claude-code"}
+{"key":"intrinsic","sourceHash":"71bda0f94bffe187","problems":[],"model":"claude-code"}
+{"key":"globalization","sourceHash":"891347fcb6863961","problems":[],"model":"claude-code"}
+{"key":"stabilize","sourceHash":"3a051086beaa471d","problems":[],"model":"claude-code"}
+{"key":"enroll","sourceHash":"8f2385471e4bd334","problems":[],"model":"claude-code"}
+{"key":"implicit","sourceHash":"ba5bfb8cda8f49b9","problems":[],"model":"claude-code"}
+{"key":"workload","sourceHash":"80925708cd4684f7","problems":[],"model":"claude-code"}
+{"key":"deprivation","sourceHash":"e62b749ef01c3a97","problems":[],"model":"claude-code"}
+{"key":"invariably","sourceHash":"9eab80dda184f7c2","problems":[],"model":"claude-code"}
+{"key":"questionnaire","sourceHash":"6e803d135ed7c300","problems":[],"model":"claude-code"}
+{"key":"relocate","sourceHash":"290f629615812d69","problems":[],"model":"claude-code"}
+{"key":"simulate","sourceHash":"33da3ecc9541e5ab","problems":[],"model":"claude-code"}
+{"key":"homelessness","sourceHash":"4369f35e4b0e6492","problems":[],"model":"claude-code"}
+{"key":"migrate","sourceHash":"c3e581a2707c2b15","problems":[{"kind":"unnatural_misspelling","note":"\"migrete\": the last syllable is a clear /eɪt/, which learners do not spell \"-ete\". Drop it and use \"migraite\" (wrongLetter \"i\", rightFix \"\", deletes the extra letter)."}],"model":"claude-code"}
+{"key":"sanction","sourceHash":"1927517742c2d6f9","problems":[],"model":"claude-code"}
+{"key":"stereotype","sourceHash":"4dabbe389f1adbd5","problems":[],"model":"claude-code"}
+{"key":"stringent","sourceHash":"a008474973390aae","problems":[],"model":"claude-code"}
+{"key":"upbringing","sourceHash":"269c6e9c015db851","problems":[],"model":"claude-code"}
+{"key":"cultivate","sourceHash":"4918b91939e682c5","problems":[{"kind":"unnatural_misspelling","note":"\"cultivete\": the last syllable is a clear /eɪt/, which learners do not spell \"-ete\". Drop it and use \"cultivaite\" (wrongLetter \"i\", rightFix \"\", deletes the extra letter)."}],"model":"claude-code"}
+{"key":"fertilizer","sourceHash":"137a2148d73e1c1c","problems":[],"model":"claude-code"}
+{"key":"prehistoric","sourceHash":"37d97434b5f71bd7","problems":[],"model":"claude-code"}
+{"key":"artifact","sourceHash":"cd0dc0b82e08b630","problems":[],"model":"claude-code"}
+{"key":"depict","sourceHash":"032a6bb9738c7ba3","problems":[],"model":"claude-code"}
+{"key":"diagnose","sourceHash":"7a862896660addf8","problems":[],"model":"claude-code"}
+{"key":"persuasive","sourceHash":"1cefd88042f194a4","problems":[{"kind":"unnatural_misspelling","note":"\"persuasave\": nobody writes the ending \"-ive\" as \"-ave\"; it looks like a random typo. Drop it and use \"persuassive\" (wrongLetter \"s\", rightFix \"\")."}],"model":"claude-code"}
+{"key":"negligible","sourceHash":"f903c03a23f17bbc","problems":[],"model":"claude-code"}
+{"key":"pervasive","sourceHash":"eac2c1737377a9e3","problems":[{"kind":"unnatural_misspelling","note":"\"pervasave\": nobody writes the ending \"-ive\" as \"-ave\"; it looks like a random typo. Drop it and use \"pervassive\" (wrongLetter \"s\", rightFix \"\")."}],"model":"claude-code"}
+{"key":"elevate","sourceHash":"86853c9efaa34fcb","problems":[{"kind":"unnatural_misspelling","note":"\"elevete\": the last syllable is a clear /eɪt/, which learners do not spell \"-ete\". Drop it and use \"elevaite\" (wrongLetter \"i\", rightFix \"\", deletes the extra letter)."}],"model":"claude-code"}
+{"key":"ambiguity","sourceHash":"be9cbf1ab1ca3cf9","problems":[],"model":"claude-code"}
+{"key":"conserve","sourceHash":"583e3c971c87e9c1","problems":[],"model":"claude-code"}
+{"key":"interpersonal","sourceHash":"92c06dfd1328d76a","problems":[],"model":"claude-code"}
+{"key":"microscopic","sourceHash":"cc1ce847e7489d00","problems":[],"model":"claude-code"}
+{"key":"scarcity","sourceHash":"ad485e613f971d37","problems":[],"model":"claude-code"}
+{"key":"censor","sourceHash":"8434e57d5fbb67ea","problems":[],"model":"claude-code"}
+{"key":"cosmopolitan","sourceHash":"d4b402e13d5490d1","problems":[],"model":"claude-code"}
+{"key":"landfill","sourceHash":"558b881a159c1d99","problems":[],"model":"claude-code"}
+{"key":"syllabus","sourceHash":"fe65a4ab4e0f8668","problems":[],"model":"claude-code"}
+{"key":"deterrent","sourceHash":"d9f5fdf2359f224d","problems":[],"model":"claude-code"}
+{"key":"inhabit","sourceHash":"c4a5ee8bbaab5f17","problems":[],"model":"claude-code"}
+{"key":"vandalism","sourceHash":"92ed6423ab441ee1","problems":[],"model":"claude-code"}
+{"key":"redundancy","sourceHash":"c50636b1d7755582","problems":[],"model":"claude-code"}
+{"key":"allocate","sourceHash":"2a592aed0832b32c","problems":[],"model":"claude-code"}
+{"key":"postgraduate","sourceHash":"dd44d2dc48665074","problems":[],"model":"claude-code"}
+{"key":"literate","sourceHash":"bff4a4926b9c433c","problems":[],"model":"claude-code"}
+{"key":"malnutrition","sourceHash":"6bfd7e5d63e1eb3e","problems":[],"model":"claude-code"}
+{"key":"misconception","sourceHash":"68069921b71c8987","problems":[],"model":"claude-code"}
+{"key":"reconstruct","sourceHash":"f35b6d255eb463ec","problems":[],"model":"claude-code"}
+{"key":"aptitude","sourceHash":"4331822f720a0f8e","problems":[],"model":"claude-code"}
+{"key":"exaggerate","sourceHash":"1234891271a87261","problems":[{"kind":"unnatural_misspelling","note":"\"exaggerete\": the last syllable is a clear /eɪt/, which learners do not spell \"-ete\". Drop it and use \"exaggurate\" (wrongLetter \"u\", rightFix \"e\")."}],"model":"claude-code"}
+{"key":"demolish","sourceHash":"faedbdc1b146a815","problems":[],"model":"claude-code"}
+{"key":"nutritious","sourceHash":"f01e7262d1e347be","problems":[],"model":"claude-code"}
+{"key":"sedentary","sourceHash":"b83e6b9c4d06344b","problems":[],"model":"claude-code"}
+{"key":"innovate","sourceHash":"fa8242a78d0f5c66","problems":[{"kind":"unnatural_misspelling","note":"\"innovete\": the last syllable is a clear /eɪt/, which learners do not spell \"-ete\". Drop it and use \"innovaite\" (wrongLetter \"i\", rightFix \"\", deletes the extra letter)."}],"model":"claude-code"}
+{"key":"overcrowded","sourceHash":"5550e239ed866676","problems":[],"model":"claude-code"}
+{"key":"automate","sourceHash":"4992919c5681c433","problems":[{"kind":"unnatural_misspelling","note":"\"automete\": the last syllable is a clear /eɪt/, which learners do not spell \"-ete\". Drop it and use \"automaite\" (wrongLetter \"i\", rightFix \"\", deletes the extra letter)."}],"model":"claude-code"}
+{"key":"industrialization","sourceHash":"ce4cda48b11fde3d","problems":[],"model":"claude-code"}
+{"key":"motorist","sourceHash":"66a286ba26f28128","problems":[],"model":"claude-code"}
+{"key":"renovate","sourceHash":"98a060baf77803d9","problems":[{"kind":"unnatural_misspelling","note":"\"renovete\": the last syllable is a clear /eɪt/, which learners do not spell \"-ete\". Drop it and use \"renovaite\" (wrongLetter \"i\", rightFix \"\", deletes the extra letter)."}],"model":"claude-code"}
+{"key":"immerse","sourceHash":"240d6f3df77126ec","problems":[],"model":"claude-code"}
+{"key":"cybercrime","sourceHash":"29268446e03ade80","problems":[],"model":"claude-code"}
+{"key":"penalize","sourceHash":"ff446bdc44e956a4","problems":[],"model":"claude-code"}
+{"key":"ecotourism","sourceHash":"4e96125b8d6b3f12","problems":[],"model":"claude-code"}
+{"key":"pandemic","sourceHash":"a65776faa5848916","problems":[],"model":"claude-code"}
+{"key":"primitive","sourceHash":"e3215f554aa9969e","problems":[],"model":"claude-code"}
+{"key":"subjective","sourceHash":"cdceda53251ded1d","problems":[],"model":"claude-code"}
+{"key":"overlap","sourceHash":"cfcf536b160522e5","problems":[],"model":"claude-code"}
+{"key":"navigate","sourceHash":"65ccf68783f751a0","problems":[],"model":"claude-code"}
+{"key":"gradual","sourceHash":"6febf1b2ba4df5c9","problems":[],"model":"claude-code"}
+{"key":"trivial","sourceHash":"d980b4165d9e7aa3","problems":[],"model":"claude-code"}
+{"key":"viewpoint","sourceHash":"ace973db2c550e97","problems":[],"model":"claude-code"}
+{"key":"coherent","sourceHash":"1594037e1e5954f3","problems":[],"model":"claude-code"}
+{"key":"portray","sourceHash":"078ddef86af20244","problems":[],"model":"claude-code"}
+{"key":"informative","sourceHash":"fa3c358479b30b32","problems":[],"model":"claude-code"}
+{"key":"sibling","sourceHash":"82b09f551aaadd27","problems":[],"model":"claude-code"}
+{"key":"lucrative","sourceHash":"0d2be651a780488e","problems":[],"model":"claude-code"}
+{"key":"innate","sourceHash":"1001e3a188599de3","problems":[],"model":"claude-code"}
+{"key":"migrate","sourceHash":"b8a80e4aa9665bd3","problems":[],"model":"claude-code"}
+{"key":"cultivate","sourceHash":"55abd93f328b740e","problems":[],"model":"claude-code"}
+{"key":"persuasive","sourceHash":"ed9c9595e8ea2148","problems":[],"model":"claude-code"}
+{"key":"pervasive","sourceHash":"749bd80dc6fd0032","problems":[],"model":"claude-code"}
+{"key":"elevate","sourceHash":"d8760eb780991c08","problems":[],"model":"claude-code"}
+{"key":"exaggerate","sourceHash":"707bedaa64ee3663","problems":[],"model":"claude-code"}
+{"key":"innovate","sourceHash":"b2dd7e1cd36d0112","problems":[],"model":"claude-code"}
+{"key":"automate","sourceHash":"7987d57699a55620","problems":[],"model":"claude-code"}
+{"key":"renovate","sourceHash":"c3b6311514540258","problems":[],"model":"claude-code"}
