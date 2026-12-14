@@ -7730,3 +7730,200 @@
 {"key":"01a269de-2484-7cb4-ae38-f9cfe67bf1ed","sourceHash":"b91261ec9773ba48","problems":[],"model":"claude-code"}
 {"key":"01a269de-2485-715a-acad-ff0fef01302b","sourceHash":"1d9d25a71b838b8b","problems":[],"model":"claude-code"}
 {"key":"01a269de-2486-7756-910a-ee4a0cb34305","sourceHash":"e6cee0a802906ba1","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea8e-77f9-a6cd-e5f218d10da5","sourceHash":"8421ae6e4c663ab6","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea91-70d2-a7dd-c4340d2d7a9e","sourceHash":"f19f03311f032bc8","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea92-7572-b485-5d3e945b40cf","sourceHash":"950cbcd15175543d","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea92-7572-b485-5d41ed8b77d7","sourceHash":"4cffc17ce8641193","problems":[{"kind":"unnatural","note":"\"sự mê tít\" không tự nhiên (\"mê tít\" là động từ khẩu ngữ, không đi với \"sự\"). Sửa meaningText thành \"sự mê thích, sở thích khó cưỡng\"."}],"model":"claude-code"}
+{"key":"01a27299-ea92-7572-b485-5d447a72048a","sourceHash":"48edeb58da945dac","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea93-7b9b-a63b-418ab8608497","sourceHash":"f5e3579648fe31f0","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea94-75ff-a415-3b68e7198d8b","sourceHash":"a2560c8cbbcaa999","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea95-77b9-8b42-c713c3938471","sourceHash":"ad14ed3c5197f160","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea97-7806-b814-ba82104072d7","sourceHash":"522060a541f2a0ac","problems":[{"kind":"unnatural","note":"\"ca kịch\" trong tiếng Việt gợi kịch hát dân tộc (cải lương, kịch dân ca), không phải opera. Sửa meaningText thành \"nhạc kịch, ô-pê-ra\"."}],"model":"claude-code"}
+{"key":"01a27299-ea98-74f3-bd1d-21b309bb7a6f","sourceHash":"f8d6e25c0b0e3e06","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea99-7aea-a41d-418e62598855","sourceHash":"45135afed7b06fcd","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea99-7aea-a41d-419192260aa2","sourceHash":"2dd6cb26f60edfc1","problems":[{"kind":"example","note":"Ví dụ 1: \"lược chải của mình\" không tự nhiên và lược không phải bàn chải. Sửa thành \"Tôi muốn chải tóc cho gọn nhưng không tìm thấy bàn chải tóc của mình.\""}],"model":"claude-code"}
+{"key":"01a27299-ea9a-72fc-866c-c97f3a448d2c","sourceHash":"37c40fd6fd8ff29b","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea9b-7825-8e38-686f65265be7","sourceHash":"2f5fb91f208595c6","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea9d-7123-956a-d4540a51a999","sourceHash":"c33d0b2f1b8ec7ac","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea9f-7b35-b64e-9bf584cef85e","sourceHash":"af3821345039a0d5","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa0-7579-a154-a457e3465a71","sourceHash":"259a713e2b2fc61c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa1-7410-b0b0-e49fe353a2e2","sourceHash":"8637093ffeeb5f06","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa2-7ebe-b902-c5685a59c0e7","sourceHash":"32a9480d91be34e6","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa3-773b-882a-8ebf8384363e","sourceHash":"548e9da9ad1aec68","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa4-70e1-8fc8-04431b41e1dd","sourceHash":"5c77f2fda3dab954","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa4-70e1-8fc8-0446c48d07a8","sourceHash":"8ef3515d21171a1e","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa5-7d6d-99bf-0608cc0243d6","sourceHash":"29e01eaec42937bb","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa6-7f6f-8725-e23cd4350816","sourceHash":"133f70fdb8b71cce","problems":[{"kind":"definition","note":"\"được coi là nghệ thuật hay\" là dịch từng chữ, không tự nhiên. Sửa thành \"liên quan đến sách, thơ và kịch được đánh giá là có giá trị nghệ thuật\"."}],"model":"claude-code"}
+{"key":"01a27299-eaa8-7c12-9a24-11cf22e2ee77","sourceHash":"429c0e330dae5441","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa9-7d3c-bf0d-8a4233c0bf54","sourceHash":"5273e06b927776d3","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaaa-781c-b584-c93ac0b1d5de","sourceHash":"d87ad9ef450b7315","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaac-7df9-9a80-b520156e88f7","sourceHash":"b026a62aa512b658","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaad-7e9a-a281-4c61fe8fbe72","sourceHash":"02f8a616c3715944","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaae-77f6-8821-c020698da860","sourceHash":"fa9005bfefd7e60c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab0-72c2-8534-7139104f19be","sourceHash":"997048d344af428f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab0-72c2-8534-713c65a891b1","sourceHash":"37ddc9b634a4f221","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab1-71cc-8095-37c1d518d14b","sourceHash":"66681386eb751d7d","problems":[{"kind":"definition","note":"\"biên soạn\" nghĩa là tự soạn ra nội dung, sai với \"prepares\". Sửa thành \"công ty hoặc người chuẩn bị, phát hành và bán sách, tạp chí hay âm nhạc\"."}],"model":"claude-code"}
+{"key":"01a27299-eab2-75f9-9195-43e849fad82d","sourceHash":"494fac8a7910604a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab3-7cdc-8347-0692d9b9f276","sourceHash":"506a214a37cf56cd","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab4-7452-8918-b29f4a4e5f60","sourceHash":"50b6b1036a106da3","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab5-7310-8597-f6dbb551a982","sourceHash":"9b19930ede7aeed6","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab6-7bc2-ba9a-74cfc6ee356d","sourceHash":"234f26dfc1160923","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab7-74c1-8bde-fedd054c0104","sourceHash":"9ff0452176fb4e0b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab9-72d7-ba7c-18a1a6e5d296","sourceHash":"b618704cdd28a97e","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaba-7693-ae6e-bd9d7253834b","sourceHash":"6cc418fc237c665b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabb-7ed2-98dc-54e3b11b578a","sourceHash":"7f34da35ca7eac57","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabb-7ed2-98dc-54e647c71dc1","sourceHash":"58c662d209a64c48","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabc-78ee-aaaf-2eb8006b6207","sourceHash":"10bdd8a92c27147f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabd-7b91-87c4-3a64e09651a0","sourceHash":"ccfc6ca91f52ebd8","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabe-747c-af2b-bc506d9a2608","sourceHash":"c8c6ea0515030fa8","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabf-7ecb-b16d-12da115bdc8e","sourceHash":"58dbda250b92e540","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac0-76a8-bad8-c3c115ceeba8","sourceHash":"40844bac6ab40d21","problems":[{"kind":"unnatural","note":"\"phút lóe lên, cơn bất chợt\" không phải cụm người Việt dùng. Sửa meaningText thành \"thoáng (cảm xúc), ý nghĩ lóe lên\"."}],"model":"claude-code"}
+{"key":"01a27299-eac0-76a8-bad8-c3c4d00d4d10","sourceHash":"e7fc96517c845d60","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac0-76a8-bad8-c3c787b2ebaa","sourceHash":"bf2408c68afb1b2c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac1-7d6c-b8e8-ccf25dcf4bcb","sourceHash":"386efe513308c993","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac1-7d6c-b8e8-ccf5f7168726","sourceHash":"68d566f001d8e98f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac2-7985-bb3e-5439b8e9afae","sourceHash":"e3bbb0479819d54a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac3-701b-943d-debc538b378d","sourceHash":"92c6b4eaa8760231","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac3-701b-943d-debf016ab4b4","sourceHash":"f9792ba1e65e5a62","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac4-7839-b82c-2171f2c41391","sourceHash":"bedbb26b42fee8e2","problems":[{"kind":"example","note":"Ví dụ 2: \"Có đến hàng nghìn người thực sự đang chờ\" đặt từ nhấn mạnh sai chỗ. Sửa thành \"Quả thật có đến hàng nghìn người đang chờ bên ngoài sân vận động.\""}],"model":"claude-code"}
+{"key":"01a27299-eac4-7839-b82c-2174c4766e2c","sourceHash":"092ed97f3afbbc79","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac6-7203-837c-19877b9f9d3c","sourceHash":"1615b31f5946e8f2","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac7-7f40-928e-8e3c8cefc603","sourceHash":"505de7c981433dfb","problems":[{"kind":"unnatural","note":"\"hành động bày tỏ\" bị cụt (bày tỏ gì?). Sửa meaningText thành \"nghĩa cử, cử chỉ thể hiện tấm lòng\"."},{"kind":"example","note":"Ví dụ 2: \"Như một nghĩa cử thân thiện\" là dịch từng chữ \"As a gesture\". Sửa thành \"Để tỏ tình thân thiện, họ mời hàng xóm mới đến ăn tối.\""}],"model":"claude-code"}
+{"key":"01a27299-eac8-7852-ac34-0f50858c57e6","sourceHash":"b2f6ec1412c554c6","problems":[{"kind":"example","note":"Ví dụ 2: \"chuyện vặt\" nghĩa là chuyện nhỏ nhặt, không phải \"stories\". Sửa thành \"Anh ấy kể chuyện cười và nhiều câu chuyện để giúp chúng tôi giải khuây trong chuyến đi dài.\""}],"model":"claude-code"}
+{"key":"01a27299-eac9-7865-8ca2-fbf06f520652","sourceHash":"bed0acd948cbf80f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaca-7cef-bffe-b27aa03f6daa","sourceHash":"7e1fef249ea06e2c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eacc-75ce-acdb-b8baa3b0a9a4","sourceHash":"f7868d9a61f975d6","problems":[],"model":"claude-code"}
+{"key":"01a27299-eacd-73e4-9c8e-4df9641631b8","sourceHash":"b2cd4349ec3555fe","problems":[],"model":"claude-code"}
+{"key":"01a27299-eace-7047-aaa7-ebbb866a6e29","sourceHash":"0e5965a955eeaf62","problems":[],"model":"claude-code"}
+{"key":"01a27299-eacf-71a4-8bad-10c60445778b","sourceHash":"f59c4e7c25694806","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead0-747e-8dad-a6631c8f4d2b","sourceHash":"5486a42d51b7241e","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead2-7f77-8f9c-bbca35f904c1","sourceHash":"a997f847907734a0","problems":[{"kind":"example","note":"Cả hai câu dịch không khớp câu tiếng Anh. Sửa thành: (1) \"Chú tôi có một trang trại ở một vùng hẻo lánh không có cửa hàng nào.\" (2) \"Xe của chúng tôi bị chết máy trên một con đường núi hẻo lánh, cách xa mọi nhà cửa.\""}],"model":"claude-code"}
+{"key":"01a27299-ead3-7bd1-b5c3-a6a85a2f5465","sourceHash":"ad8f81a580bd626e","problems":[{"kind":"example","note":"Cả hai câu dịch không khớp câu tiếng Anh. Sửa thành: (1) \"Nhiều công ty hiện có công việc từ xa, nên nhân viên có thể sống ở bất cứ đâu.\" (2) \"Trường đóng cửa trong cơn bão và chuyển sang học từ xa.\""},{"kind":"definition","note":"Định nghĩa nói về việc kết nối với hệ thống máy tính, không đúng định nghĩa tiếng Anh. Sửa thành \"dùng để nói về việc làm hoặc việc học không ở văn phòng hay trường học, thường là trực tuyến\"."}],"model":"claude-code"}
+{"key":"01a27299-ead4-72db-b9f8-b268446f1bb7","sourceHash":"b3471a39ef800885","problems":[{"kind":"example","note":"Cả hai câu dịch không khớp câu tiếng Anh. Sửa thành: (1) \"Khả năng tìm lại được chiếc nhẫn bị mất trên bãi biển của bạn rất mong manh.\" (2) \"Vẫn có một khả năng rất nhỏ là cuộc họp ngày mai sẽ bị hủy.\""}],"model":"claude-code"}
+{"key":"01a27299-ead4-72db-b9f8-b26b5e06a48c","sourceHash":"2397d68fc8df92f4","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead5-7278-986f-26571b6e67b3","sourceHash":"ff73ec24b9735b46","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead6-7a3f-a25d-3c304555348a","sourceHash":"af60228f6a0530e1","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead7-7f67-99d0-39adb17e7171","sourceHash":"c157204c89fc5df2","problems":[{"kind":"unnatural","note":"\"nút thắt\" là chỗ mâu thuẫn, bế tắc của cốt truyện, không phải cú đảo chiều bất ngờ. Sửa meaningText thành \"bước ngoặt bất ngờ, tình tiết bất ngờ\"."},{"kind":"example","note":"Ví dụ 1: thay \"một nút thắt bất ngờ\" bằng \"Cuối phim có một bước ngoặt bất ngờ mà không ai đoán trước được.\""}],"model":"claude-code"}
+{"key":"01a27299-ead8-7b1e-81d6-f3cbf443f2e5","sourceHash":"1c0d87b022ae44bc","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead9-7ade-ad75-464b18229fc7","sourceHash":"d9a45046a8591d8a","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead9-7ade-ad75-464eb1b445bf","sourceHash":"50dc4168294ccbb1","problems":[],"model":"claude-code"}
+{"key":"01a27299-eada-70c1-b278-266f43e6d133","sourceHash":"e6192ecfdd13877d","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadb-7fd4-bd36-b24a5d09a244","sourceHash":"1676041f59879cd9","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadb-7fd4-bd36-b24d4d97dfa6","sourceHash":"69e5e6102a4973ee","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadb-7fd4-bd36-b250e02f106b","sourceHash":"685a20accc02c6d7","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadc-73ec-a773-b7dbcc8b75f7","sourceHash":"d38acd5130db8af4","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadd-7b5e-87e1-fc068cf778e2","sourceHash":"03d1aacb43790674","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadd-7b5e-87e1-fc09c1201b0b","sourceHash":"54294a19e308dd84","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadf-717d-a682-c61800a619fb","sourceHash":"151b36db54fdc80c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae0-72dc-a79f-1dc6cc2f3367","sourceHash":"da21a497e00efa38","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae1-7c15-b7f1-4c831763892c","sourceHash":"7eaffe273796df80","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae2-7af8-9be5-7a7fa8699f59","sourceHash":"7baf60aed2209131","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae3-788c-a149-a91691c0444b","sourceHash":"774ff06e035bc5db","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae4-7b4b-a74f-303ee8a36d97","sourceHash":"51e44641433a449d","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae5-77ab-94b1-a5597806b224","sourceHash":"14bc6f23024d306f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae7-74aa-b4d2-8b93d5c5d3ed","sourceHash":"9e3463049b06008c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae7-74aa-b4d2-8b961ae9e13d","sourceHash":"334daabc02d6bbc4","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae8-7cea-9b97-de467828b64c","sourceHash":"18ba0c979e1bb073","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae9-77a4-9a6c-0a61789e28f7","sourceHash":"f30d682ba392590f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaea-73c8-9ad6-e0f11f6f57e6","sourceHash":"99be9ea58cff0d24","problems":[{"kind":"unnatural","note":"\"líp\" là bộ phận bánh răng ở bánh sau, không phải \"số/tốc độ\". Sửa meaningText thành \"số (xe)\"."},{"kind":"example","note":"Ví dụ 2: \"hai mươi líp\" sai. Sửa thành \"Chiếc xe đạp mới của tôi có hai mươi số nên leo đồi dễ hơn.\""}],"model":"claude-code"}
+{"key":"01a27299-eaeb-755d-b21e-6a2a54cd7083","sourceHash":"ea13749623648c0e","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaeb-755d-b21e-6a2d51eb49df","sourceHash":"ac7047b80e97fe21","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaec-7773-85c2-0dc008f4a60d","sourceHash":"9a294938340344af","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaed-750c-84fb-8e34ad2cddda","sourceHash":"8c8d57f78ce5dc39","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaee-7743-8f69-9a6529c74d02","sourceHash":"b1bcc6f9e179a95a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaef-7527-a2ac-bd4b220825b1","sourceHash":"61660aeb63e01681","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf0-7648-8328-4fd1241f2ace","sourceHash":"37e5b8b5f11f16ce","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf0-7648-8328-4fd4a8f6935e","sourceHash":"9b31c36fa2ad150c","problems":[{"kind":"example","note":"Hai câu dịch gượng. Sửa thành: (1) \"Tôi đã may mắn được học với một người thầy tuyệt vời.\" (2) \"May mắn thay, không ai ở nhà khi mái nhà sập xuống.\""}],"model":"claude-code"}
+{"key":"01a27299-eaf1-7c77-b732-262cad64f6ee","sourceHash":"935b2278db07eeac","problems":[{"kind":"example","note":"Ví dụ 1: \"xem bói vận mệnh cho tôi\" không tự nhiên. Sửa thành \"Một bà lão ở chợ ngỏ ý xem bói cho tôi.\""}],"model":"claude-code"}
+{"key":"01a27299-eaf1-7c77-b732-262f6e6b56ab","sourceHash":"cb33c51d6dec3318","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf3-7542-a6dc-9f6c24b0aba7","sourceHash":"3d7845ef53b73e33","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf4-7320-962b-487cdd829cd1","sourceHash":"e48363c1750a9c3e","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf4-7320-962b-487fa4ebd534","sourceHash":"6ea3cc2c78778f9c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf5-7b9e-99bf-2e1138365137","sourceHash":"dd2fe3b15f6366b7","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf7-7151-a7cb-98f22a4e9d45","sourceHash":"c7d4f625a88137bd","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf7-7151-a7cb-98f58dd422e8","sourceHash":"3267c380aa630f93","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf8-78a9-a7ca-43eb9d1db16b","sourceHash":"69c717a28baa3c5b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf8-78a9-a7ca-43eee505cc7e","sourceHash":"1dc84120a17313cb","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf8-78a9-a7ca-43f1dccb702a","sourceHash":"b0d60dec1b4d7f8a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf9-74e7-b456-1d6d734a628a","sourceHash":"2737e364f882c6ad","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafb-7dd0-9bbc-9f0552dc36c0","sourceHash":"4b490e4e63f462d4","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafb-7dd0-9bbc-9f0834e4428e","sourceHash":"36dfadde97ce29a6","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafb-7dd0-9bbc-9f0bb149bbf3","sourceHash":"541f81e66d30960c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafc-71b9-8827-f99e23c1b25a","sourceHash":"947605e87bdcae31","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafd-710f-8418-62ac9b63dd08","sourceHash":"4e8a8cc9457c9bc7","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafe-7745-b3b4-c67a0473c92c","sourceHash":"6f4b2a3c21eae495","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaff-73e8-9e4b-6071e566fe1f","sourceHash":"5158783f71ba2c1a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0a-7cc7-8c6a-ec477a3cc439","sourceHash":"7a74365865ee61f8","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0c-7e56-82bf-b019298efff7","sourceHash":"1dd108669ead51d0","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0d-7c47-a1b2-b326f646bab8","sourceHash":"9e6305f466c6e5ca","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0d-7c47-a1b2-b3293bfd2473","sourceHash":"523578ab1a79f15a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0e-7522-9309-08c57f817c21","sourceHash":"28522461609fd4f7","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0e-7522-9309-08c8db458e67","sourceHash":"32e0487e6543ccf7","problems":[{"kind":"unnatural","note":"\"kiểu cách\" thường chỉ điệu bộ, cách cư xử màu mè, không dùng cho đồ vật trang trí. Sửa meaningText thành \"cầu kỳ, hoa mỹ\"."},{"kind":"example","note":"Ví dụ 2: \"trông rất kiểu cách\" không tự nhiên. Sửa thành \"Cây bút mới của anh ấy trông rất cầu kỳ, có đường viền vàng và nhiều màu sắc.\""}],"model":"claude-code"}
+{"key":"01a27299-eb0f-7969-80f6-0cec7dedd774","sourceHash":"90690123c405e3c8","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0f-7969-80f6-0cef5fbffbdf","sourceHash":"76cdbfe945d21e08","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb10-70d9-88f4-2f785b25b108","sourceHash":"8b43b24761f2f8ac","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb12-7f89-aa70-3ada9bd55968","sourceHash":"b8e80058c10b5827","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb13-78e9-9be9-df7bc1b6393f","sourceHash":"92186e2ff642ad66","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb13-78e9-9be9-df7e51623d17","sourceHash":"072d06221bc88ba7","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb15-7bce-ad2f-e1f7addb1188","sourceHash":"e2b4e6888a9dd361","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb17-7d16-95b1-b15d853ee4df","sourceHash":"9d35eba1148b60de","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb18-7554-9dfd-7d5f2ab0b263","sourceHash":"291164147fbb4538","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb19-7062-b901-4b862a644873","sourceHash":"1f1dc0c6cd53c040","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1a-7049-8921-23b5b3108cb5","sourceHash":"d1c79a01908d0d1c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1b-757a-a18d-a78a32e89aef","sourceHash":"76cf905c13d9a57c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1c-7539-8fc7-ef7708bfe433","sourceHash":"9ff0d2dc91084c21","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1d-72e6-ae69-87a7cd2f6c80","sourceHash":"41d95d439da9d4d5","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1e-7479-ae08-dc294e1040ae","sourceHash":"ef4a426e03cc7912","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1f-7634-b281-059831ba8db1","sourceHash":"183b5d7f58d4663d","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb20-75b6-88b6-04c558bbbb51","sourceHash":"e52cb901f8b9fe16","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb20-75b6-88b6-04c853c0c344","sourceHash":"3148592f33cb8a5c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb20-75b6-88b6-04cb163b885a","sourceHash":"836ed2fb6b2985a0","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb22-7fa8-a2c2-6a978c9a9510","sourceHash":"d4a541e1ac3d8315","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb23-70d5-b164-919c3696691b","sourceHash":"b3a54927b7a2ea31","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea91-70d2-a7dd-c4340d2d7a9e","sourceHash":"f19f03311f032bc8","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea92-7572-b485-5d3e945b40cf","sourceHash":"950cbcd15175543d","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea92-7572-b485-5d41ed8b77d7","sourceHash":"97b9c7c0d1058e45","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea97-7806-b814-ba82104072d7","sourceHash":"09d3f1a8950d4b8a","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea99-7aea-a41d-419192260aa2","sourceHash":"f6f944ffd3cd1ae3","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea9a-72fc-866c-c97f3a448d2c","sourceHash":"37c40fd6fd8ff29b","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea9b-7825-8e38-686f65265be7","sourceHash":"2f5fb91f208595c6","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa6-7f6f-8725-e23cd4350816","sourceHash":"df35540e3fd31d80","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab1-71cc-8095-37c1d518d14b","sourceHash":"be882ee708e929c6","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabe-747c-af2b-bc506d9a2608","sourceHash":"c8c6ea0515030fa8","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabf-7ecb-b16d-12da115bdc8e","sourceHash":"58dbda250b92e540","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac0-76a8-bad8-c3c115ceeba8","sourceHash":"508b05fab9d2edd9","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac0-76a8-bad8-c3c4d00d4d10","sourceHash":"e7fc96517c845d60","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac0-76a8-bad8-c3c787b2ebaa","sourceHash":"bf2408c68afb1b2c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac1-7d6c-b8e8-ccf25dcf4bcb","sourceHash":"386efe513308c993","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac3-701b-943d-debf016ab4b4","sourceHash":"f9792ba1e65e5a62","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac4-7839-b82c-2171f2c41391","sourceHash":"1db4e102c6a956b8","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac6-7203-837c-19877b9f9d3c","sourceHash":"1615b31f5946e8f2","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac7-7f40-928e-8e3c8cefc603","sourceHash":"5c6754ff38eaa45c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac8-7852-ac34-0f50858c57e6","sourceHash":"08fe10beae482afb","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac9-7865-8ca2-fbf06f520652","sourceHash":"bed0acd948cbf80f","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead2-7f77-8f9c-bbca35f904c1","sourceHash":"ec77a45b3b7f24a5","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead3-7bd1-b5c3-a6a85a2f5465","sourceHash":"658844c2b822f834","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead4-72db-b9f8-b268446f1bb7","sourceHash":"aba0d26ea0151a0f","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead7-7f67-99d0-39adb17e7171","sourceHash":"d43fb846a2699df6","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead8-7b1e-81d6-f3cbf443f2e5","sourceHash":"1c0d87b022ae44bc","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead9-7ade-ad75-464b18229fc7","sourceHash":"d9a45046a8591d8a","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead9-7ade-ad75-464eb1b445bf","sourceHash":"50dc4168294ccbb1","problems":[],"model":"claude-code"}
+{"key":"01a27299-eada-70c1-b278-266f43e6d133","sourceHash":"e6192ecfdd13877d","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadb-7fd4-bd36-b24a5d09a244","sourceHash":"1676041f59879cd9","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadb-7fd4-bd36-b24d4d97dfa6","sourceHash":"69e5e6102a4973ee","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaea-73c8-9ad6-e0f11f6f57e6","sourceHash":"79af37c30a6f4b8b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaeb-755d-b21e-6a2a54cd7083","sourceHash":"ea13749623648c0e","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf0-7648-8328-4fd1241f2ace","sourceHash":"37e5b8b5f11f16ce","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf0-7648-8328-4fd4a8f6935e","sourceHash":"edf09f342d8cc73c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf1-7c77-b732-262cad64f6ee","sourceHash":"bd0a9a3491018d33","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0e-7522-9309-08c8db458e67","sourceHash":"d9ab539ad3aefb79","problems":[{"kind":"unnatural","note":"\"hoa mỹ\" dùng cho lời văn, lời nói (hoa mỹ, bóng bẩy), không dùng cho bánh hay cây bút; bỏ và dùng \"cầu kỳ, kiểu cách\"."}],"model":"claude-code"}
+{"key":"01a27299-eb0f-7969-80f6-0cec7dedd774","sourceHash":"90690123c405e3c8","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0f-7969-80f6-0cef5fbffbdf","sourceHash":"76cdbfe945d21e08","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb10-70d9-88f4-2f785b25b108","sourceHash":"8b43b24761f2f8ac","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0e-7522-9309-08c8db458e67","sourceHash":"9c994ddedcb7800c","problems":[{"kind":"unnatural","note":"Bỏ \"kiểu cách\": từ này chủ yếu tả điệu bộ, cách cư xử làm dáng (affected), không tả đồ vật được trang trí nhiều. Dùng \"cầu kỳ\" hoặc \"cầu kỳ, trang trí công phu\"."}],"model":"claude-code"}
+{"key":"01a27299-eb0f-7969-80f6-0cec7dedd774","sourceHash":"90690123c405e3c8","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0f-7969-80f6-0cef5fbffbdf","sourceHash":"76cdbfe945d21e08","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb10-70d9-88f4-2f785b25b108","sourceHash":"8b43b24761f2f8ac","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa4-70e1-8fc8-0446c48d07a8","sourceHash":"33da94c47d593ce1","problems":[{"kind":"unnatural","note":"meaningText: 'khuôn dạng, thể thức' không tự nhiên ('thể thức' là quy cách/thủ tục, 'khuôn dạng' hiếm dùng). Đổi thành 'định dạng, hình thức'."},{"kind":"definition","note":"'được sản xuất ra' không dùng cho tệp. Đổi thành: 'hình thức hoặc bố cục mà một thứ như tệp, sách hay chương trình được tạo ra'."},{"kind":"example","note":"Câu 1: 'ở một dạng khác' nên là 'Vui lòng lưu tệp ở định dạng khác trước khi gửi đi.' Câu 2: 'Thể thức mới' nên là 'Định dạng mới của chương trình truyền hình cho phép khán giả đặt câu hỏi.'"}],"model":"claude-code"}
+{"key":"01a27299-eaa5-7d6d-99bf-0608cc0243d6","sourceHash":"29e01eaec42937bb","problems":[{"kind":"example","note":"Câu 1: 'cố định dạng văn bản' dễ đọc thành 'cố định | dạng'. Đổi thành 'Tôi đã mất một tiếng cố gắng định dạng văn bản trong báo cáo.'"}],"model":"claude-code"}
+{"key":"01a27299-eaa4-70e1-8fc8-0446c48d07a8","sourceHash":"124d227629e4743e","problems":[],"model":"claude-code"}

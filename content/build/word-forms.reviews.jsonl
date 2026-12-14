@@ -3778,3 +3778,117 @@
 {"key":"infant","sourceHash":"a068353284746606","problems":[],"model":"claude-code"}
 {"key":"constitute","sourceHash":"34ed7074355041b2","problems":[],"model":"claude-code"}
 {"key":"ruin","sourceHash":"68d387b0550c62d7","problems":[],"model":"claude-code"}
+{"key":"accomplish","sourceHash":"2fa5416d179d6071","problems":[],"model":"claude-code"}
+{"key":"weakness","sourceHash":"aa11ad5487cd1a47","problems":[],"model":"claude-code"}
+{"key":"announcement","sourceHash":"a309e72284c9d1ac","problems":[{"kind":"missing_misspelling","note":"Add announsement (wrongLetter s, rightFix c)."}],"model":"claude-code"}
+{"key":"salt","sourceHash":"1faf555b786d20ad","problems":[{"kind":"real_word","note":"Drop sault: it is a dictionary word (a rapids) and a place name (Sault Ste. Marie). Use solt (wrongLetter o, rightFix a) instead."}],"model":"claude-code"}
+{"key":"glance","sourceHash":"db266a1fb109b773","problems":[],"model":"claude-code"}
+{"key":"opera","sourceHash":"9a16d38ae0b45727","problems":[],"model":"claude-code"}
+{"key":"contest","sourceHash":"5a2865f89e9293c0","problems":[],"model":"claude-code"}
+{"key":"brush","sourceHash":"f9a14cd6d3f8e7f5","problems":[],"model":"claude-code"}
+{"key":"embarrass","sourceHash":"aab90298ff733348","problems":[],"model":"claude-code"}
+{"key":"gallery","sourceHash":"bac3bdb004ccda9a","problems":[],"model":"claude-code"}
+{"key":"genetic","sourceHash":"0e19c18e9d8f30e8","problems":[],"model":"claude-code"}
+{"key":"aggressive","sourceHash":"1972a626d34c949d","problems":[{"kind":"unnatural_misspelling","note":"Drop aggressave (-ive written -ave looks like a random typo); use aggresseve (wrongLetter e, rightFix i)."}],"model":"claude-code"}
+{"key":"chest","sourceHash":"8c22eb78ee9cee74","problems":[],"model":"claude-code"}
+{"key":"format","sourceHash":"da6afe3cd6a8a869","problems":[],"model":"claude-code"}
+{"key":"literary","sourceHash":"206bbbc40979c7f4","problems":[],"model":"claude-code"}
+{"key":"govern","sourceHash":"0ec547feadfae971","problems":[{"kind":"unnatural_misspelling","note":"Drop goverm (final n typed as m looks like a random typo); use governe (extra final e, rightFix \"\")."}],"model":"claude-code"}
+{"key":"embrace","sourceHash":"dddd419a83598db4","problems":[],"model":"claude-code"}
+{"key":"praise","sourceHash":"d814f33ff93eb391","problems":[],"model":"claude-code"}
+{"key":"silent","sourceHash":"5f504ebdd0c79f5e","problems":[],"model":"claude-code"}
+{"key":"pump","sourceHash":"97ea5a7221d0ea9d","problems":[],"model":"claude-code"}
+{"key":"publisher","sourceHash":"3967f681f462f90a","problems":[],"model":"claude-code"}
+{"key":"celebration","sourceHash":"77b289986859ca81","problems":[],"model":"claude-code"}
+{"key":"golf","sourceHash":"280eaaa732e0aec2","problems":[],"model":"claude-code"}
+{"key":"compensation","sourceHash":"53f46cb89899ed3d","problems":[],"model":"claude-code"}
+{"key":"classical","sourceHash":"8b42dbd5f7a2a4ac","problems":[{"kind":"missing_misspelling","note":"Add classicall (extra l, rightFix \"\")."}],"model":"claude-code"}
+{"key":"weigh","sourceHash":"a46bc5b63a83049c","problems":[],"model":"claude-code"}
+{"key":"versus","sourceHash":"b0cba12acf170998","problems":[],"model":"claude-code"}
+{"key":"deficit","sourceHash":"c14a9b8b1ad5efcf","problems":[],"model":"claude-code"}
+{"key":"modify","sourceHash":"f133fcad3b10a36a","problems":[],"model":"claude-code"}
+{"key":"flash","sourceHash":"afcbe6a1d44b26f9","problems":[],"model":"claude-code"}
+{"key":"friendship","sourceHash":"c0788958d635e707","problems":[{"kind":"missing_misspelling","note":"Add freendship (wrongLetter e, rightFix i) and friendshep (wrongLetter e, rightFix i)."}],"model":"claude-code"}
+{"key":"profession","sourceHash":"af624384256f7adf","problems":[],"model":"claude-code"}
+{"key":"literally","sourceHash":"718019d821e1b150","problems":[],"model":"claude-code"}
+{"key":"equation","sourceHash":"a53c259cc51c5ae3","problems":[{"kind":"missing_misspelling","note":"Add ecuation (wrongLetter c, rightFix q)."}],"model":"claude-code"}
+{"key":"gesture","sourceHash":"ad58013d5be27142","problems":[{"kind":"missing_misspelling","note":"Add guesture (extra u, rightFix \"\")."}],"model":"claude-code"}
+{"key":"entertain","sourceHash":"4280afaff7ed284f","problems":[],"model":"claude-code"}
+{"key":"fantastic","sourceHash":"329491ecf07f4061","problems":[],"model":"claude-code"}
+{"key":"assign","sourceHash":"752e596148dbda21","problems":[],"model":"claude-code"}
+{"key":"inflation","sourceHash":"e26deaf2340c746f","problems":[{"kind":"missing_misspelling","note":"Add inflacion (wrongLetter c, rightFix t)."}],"model":"claude-code"}
+{"key":"historic","sourceHash":"7c1b5f2445b76242","problems":[],"model":"claude-code"}
+{"key":"injure","sourceHash":"11fda0bfb02e15ff","problems":[{"kind":"missing_misspelling","note":"Add enjure (wrongLetter e, rightFix i)."}],"model":"claude-code"}
+{"key":"remote","sourceHash":"9d60240882cee375","problems":[{"kind":"missing_misspelling","note":"Add rimote (wrongLetter i, rightFix e)."}],"model":"claude-code"}
+{"key":"therapy","sourceHash":"820d9c94102e5e0e","problems":[{"kind":"missing_misspelling","note":"Add theraphy (extra h after p, rightFix \"\")."}],"model":"claude-code"}
+{"key":"orange","sourceHash":"515703c7889b22d8","problems":[],"model":"claude-code"}
+{"key":"twist","sourceHash":"d293ffbddf6ab275","problems":[],"model":"claude-code"}
+{"key":"personnel","sourceHash":"43418759e2a4353e","problems":[],"model":"claude-code"}
+{"key":"imagination","sourceHash":"9afb05b6164f6a21","problems":[],"model":"claude-code"}
+{"key":"disagree","sourceHash":"bba801fd23a37bf4","problems":[],"model":"claude-code"}
+{"key":"throat","sourceHash":"837de20d7e72c9fe","problems":[],"model":"claude-code"}
+{"key":"insight","sourceHash":"c6a0509d2d1b68b8","problems":[],"model":"claude-code"}
+{"key":"tackle","sourceHash":"222cd90043eb09bc","problems":[{"kind":"unnatural_misspelling","note":"Drop tackke (looks like a random typo); use taccle (second c written for k, rightFix k)."}],"model":"claude-code"}
+{"key":"forever","sourceHash":"cb16a5ba6b70f5f5","problems":[{"kind":"missing_misspelling","note":"Both misspellings change the same letter. Add foreever (extra e before v, rightFix \"\")."}],"model":"claude-code"}
+{"key":"exceed","sourceHash":"f2b89d070ea2eaf2","problems":[],"model":"claude-code"}
+{"key":"joy","sourceHash":"a930a452254cf39d","problems":[],"model":"claude-code"}
+{"key":"pregnant","sourceHash":"545630548ca46602","problems":[{"kind":"unnatural_misspelling","note":"Drop pregnint; use pragnant (wrongLetter a, rightFix e)."}],"model":"claude-code"}
+{"key":"reliable","sourceHash":"b419746849d49fa6","problems":[{"kind":"missing_misspelling","note":"Add realiable (extra a after re, rightFix \"\")."}],"model":"claude-code"}
+{"key":"gear","sourceHash":"d3493d47a3c6d739","problems":[],"model":"claude-code"}
+{"key":"click","sourceHash":"2a91c0fa3165c064","problems":[],"model":"claude-code"}
+{"key":"poet","sourceHash":"76c878368fbf489c","problems":[],"model":"claude-code"}
+{"key":"fortune","sourceHash":"b3a2582a5f92d869","problems":[{"kind":"real_word","note":"Drop fortuna: it is a name (the goddess Fortuna) and a word in other languages. Use fourtune (extra u after o, rightFix \"\")."},{"kind":"unnatural_misspelling","note":"Drop fortine (u typed as i looks random); use fortchune (extra c, rightFix \"\")."}],"model":"claude-code"}
+{"key":"ceremony","sourceHash":"d9fdf4b8625975f0","problems":[],"model":"claude-code"}
+{"key":"pile","sourceHash":"2b2053f14b9c4126","problems":[],"model":"claude-code"}
+{"key":"pig","sourceHash":"ecaed4ec361f73db","problems":[],"model":"claude-code"}
+{"key":"mixture","sourceHash":"08838f151f131dcc","problems":[{"kind":"unnatural_misspelling","note":"Drop mixtiure (random extra i); use mixsture (extra s after x, rightFix \"\")."},{"kind":"unnatural_misspelling","note":"Drop micture: writing c for x alone is not a mistake people make."}],"model":"claude-code"}
+{"key":"automatically","sourceHash":"fc23ed31a242942d","problems":[],"model":"claude-code"}
+{"key":"scholar","sourceHash":"eb4f9eccdf912c3c","problems":[{"kind":"missing_misspelling","note":"Add schollar (extra l, rightFix \"\")."}],"model":"claude-code"}
+{"key":"psychological","sourceHash":"a969c52a21d73f7b","problems":[],"model":"claude-code"}
+{"key":"dramatically","sourceHash":"e47624ea84450c4a","problems":[],"model":"claude-code"}
+{"key":"stake","sourceHash":"febe5a66d051d4d6","problems":[],"model":"claude-code"}
+{"key":"creature","sourceHash":"9277f0f4407dedae","problems":[{"kind":"unnatural_misspelling","note":"Drop creatore; use criature (wrongLetter i, rightFix e)."},{"kind":"missing_misspelling","note":"Also add creacture (extra c before t, rightFix \"\")."}],"model":"claude-code"}
+{"key":"partnership","sourceHash":"ffa55c68fd8b62af","problems":[{"kind":"missing_misspelling","note":"Add partenership (extra e after part, rightFix \"\")."}],"model":"claude-code"}
+{"key":"participation","sourceHash":"88b76bdda607afe4","problems":[],"model":"claude-code"}
+{"key":"clause","sourceHash":"eac200c13edadb09","problems":[],"model":"claude-code"}
+{"key":"penalty","sourceHash":"325b09df9d560c3d","problems":[{"kind":"real_word","note":"Drop penality: it is a dictionary word (the state of being penal). Use pennalty (extra n, rightFix \"\")."}],"model":"claude-code"}
+{"key":"fancy","sourceHash":"0a44bb83f91d422e","problems":[],"model":"claude-code"}
+{"key":"poetry","sourceHash":"863abb74ecc5ff5f","problems":[],"model":"claude-code"}
+{"key":"chat","sourceHash":"0b3465aa0f59d832","problems":[],"model":"claude-code"}
+{"key":"clothing","sourceHash":"7e041750fa9eb55c","problems":[],"model":"claude-code"}
+{"key":"evolve","sourceHash":"b2cfa57e4e6c2b7b","problems":[{"kind":"missing_misspelling","note":"Add ivolve (wrongLetter i, rightFix e)."}],"model":"claude-code"}
+{"key":"sake","sourceHash":"7f971fc0876cbd56","problems":[],"model":"claude-code"}
+{"key":"shelf","sourceHash":"00c9e3ed888e47b9","problems":[],"model":"claude-code"}
+{"key":"boost","sourceHash":"58c1f9701d97b6cf","problems":[],"model":"claude-code"}
+{"key":"tail","sourceHash":"9c85c255b819ae1d","problems":[],"model":"claude-code"}
+{"key":"possession","sourceHash":"7be0835f19f04aed","problems":[{"kind":"missing_misspelling","note":"Add possission (wrongLetter i, rightFix e)."}],"model":"claude-code"}
+{"key":"curious","sourceHash":"fe7362b430e4cc68","problems":[{"kind":"missing_misspelling","note":"Add courious (extra o after c, rightFix \"\")."}],"model":"claude-code"}
+{"key":"wooden","sourceHash":"2eb7043cfb9133b9","problems":[],"model":"claude-code"}
+{"key":"boom","sourceHash":"04cb3cf8c65eea36","problems":[],"model":"claude-code"}
+{"key":"announcement","sourceHash":"e37671e34e20c6c8","problems":[],"model":"claude-code"}
+{"key":"salt","sourceHash":"c940b1f7739f9ee2","problems":[],"model":"claude-code"}
+{"key":"aggressive","sourceHash":"c569eb5dec477373","problems":[],"model":"claude-code"}
+{"key":"govern","sourceHash":"b81060387ed58723","problems":[],"model":"claude-code"}
+{"key":"classical","sourceHash":"24a34134b8d16cb5","problems":[],"model":"claude-code"}
+{"key":"friendship","sourceHash":"47f7438f1cb26574","problems":[],"model":"claude-code"}
+{"key":"equation","sourceHash":"39b8c813d9d5182d","problems":[],"model":"claude-code"}
+{"key":"gesture","sourceHash":"ab07534e2f6871a8","problems":[{"kind":"unnatural_misspelling","note":"Drop \"gesturre\": doubling the r in \"-ure\" is a random typo, not a mistake people make."}],"model":"claude-code"}
+{"key":"inflation","sourceHash":"6ec9f378a579f3a9","problems":[],"model":"claude-code"}
+{"key":"injure","sourceHash":"f484009764ea4dba","problems":[],"model":"claude-code"}
+{"key":"remote","sourceHash":"55938edbb2f22321","problems":[],"model":"claude-code"}
+{"key":"therapy","sourceHash":"f7c74d2c6b425951","problems":[{"kind":"missing_misspelling","note":"Add \"theropy\" (wrongLetter \"o\", rightFix \"a\"), a common misspelling of the unstressed second vowel."}],"model":"claude-code"}
+{"key":"tackle","sourceHash":"35c1cfb0c8fc4204","problems":[],"model":"claude-code"}
+{"key":"forever","sourceHash":"8bb577ae155d118a","problems":[],"model":"claude-code"}
+{"key":"pregnant","sourceHash":"a0140e2d95a07245","problems":[],"model":"claude-code"}
+{"key":"reliable","sourceHash":"b0a1d48363243a6a","problems":[],"model":"claude-code"}
+{"key":"fortune","sourceHash":"731acdc07cc58718","problems":[],"model":"claude-code"}
+{"key":"mixture","sourceHash":"6b16fee59b0480aa","problems":[],"model":"claude-code"}
+{"key":"scholar","sourceHash":"f45dbbb394db0f4c","problems":[],"model":"claude-code"}
+{"key":"creature","sourceHash":"0fbbe372fceee9be","problems":[],"model":"claude-code"}
+{"key":"partnership","sourceHash":"870a68a087261903","problems":[],"model":"claude-code"}
+{"key":"penalty","sourceHash":"4403885433e70938","problems":[],"model":"claude-code"}
+{"key":"evolve","sourceHash":"9ff1dfea6d4f1a80","problems":[],"model":"claude-code"}
+{"key":"possession","sourceHash":"512cf2a72ed2d851","problems":[],"model":"claude-code"}
+{"key":"curious","sourceHash":"d24736bd90effba4","problems":[],"model":"claude-code"}
+{"key":"gesture","sourceHash":"4d5f7951cf0fba63","problems":[],"model":"claude-code"}
+{"key":"therapy","sourceHash":"102bbdbae23bc718","problems":[],"model":"claude-code"}

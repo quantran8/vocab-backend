@@ -7934,3 +7934,186 @@
 {"key":"01a269de-2340-7bc9-aaaf-2494e4e4fdaf","sourceHash":"f6f959a6b808d65b","problems":[],"model":"claude-code"}
 {"key":"01a269de-2342-74cf-8940-7ec3d3ba95d5","sourceHash":"07c57346387b5c22","problems":[],"model":"claude-code"}
 {"key":"01a269de-2344-715d-a385-6d419f63889a","sourceHash":"a84d05c6977f2910","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea8e-77f9-a6cd-e5f218d10da5","sourceHash":"f5cee3ae25dc9e22","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea91-70d2-a7dd-c4340d2d7a9e","sourceHash":"934cceabb8895225","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea92-7572-b485-5d3e945b40cf","sourceHash":"bed8bd59491f7e2b","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea92-7572-b485-5d41ed8b77d7","sourceHash":"13444166f460fc78","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea92-7572-b485-5d447a72048a","sourceHash":"b244ef4b71a8c101","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea93-7b9b-a63b-418ab8608497","sourceHash":"387ba27000733247","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea94-75ff-a415-3b68e7198d8b","sourceHash":"3c86e8350f5775d8","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea95-77b9-8b42-c713c3938471","sourceHash":"485ae9a3c0816f87","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea97-7806-b814-ba82104072d7","sourceHash":"c8ff28774f95cb96","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea98-74f3-bd1d-21b309bb7a6f","sourceHash":"edbd74521c0f8842","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea99-7aea-a41d-418e62598855","sourceHash":"97927bcf7a0dfd99","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea99-7aea-a41d-419192260aa2","sourceHash":"21224acf980b2cee","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea9a-72fc-866c-c97f3a448d2c","sourceHash":"f154919168fa2510","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea9b-7825-8e38-686f65265be7","sourceHash":"5930d027ec6e8707","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea9d-7123-956a-d4540a51a999","sourceHash":"cb88afe569ce0443","problems":[],"model":"claude-code"}
+{"key":"01a27299-ea9f-7b35-b64e-9bf584cef85e","sourceHash":"ad00ff643185061b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa0-7579-a154-a457e3465a71","sourceHash":"81208b37462b5ef9","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa1-7410-b0b0-e49fe353a2e2","sourceHash":"8b5ed9428bd1e615","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa2-7ebe-b902-c5685a59c0e7","sourceHash":"ad00e57033403062","problems":[{"kind":"unnatural","note":"Neste sentido o português usa a própria palavra \"agressivo\" (\"campanha de marketing agressiva\", \"jogo agressivo\"); \"arrojado\" significa ousado e \"combativo\" é pouco usado no card. Trocar meaningText para \"agressivo, arrojado\" e nos exemplos usar \"uma campanha de marketing agressiva\" e \"Nosso time fez um jogo agressivo e atacou desde o começo\"."}],"model":"claude-code"}
+{"key":"01a27299-eaa3-773b-882a-8ebf8384363e","sourceHash":"68f0bbdf1cdc3fa4","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa4-70e1-8fc8-04431b41e1dd","sourceHash":"83c44deaf44b940c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa4-70e1-8fc8-0446c48d07a8","sourceHash":"0bab0f1942f3d7f1","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa5-7d6d-99bf-0608cc0243d6","sourceHash":"69ade4c3ebca088a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa6-7f6f-8725-e23cd4350816","sourceHash":"6356a29ca72e0634","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa8-7c12-9a24-11cf22e2ee77","sourceHash":"52da604f0b2ebfbb","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa9-7d3c-bf0d-8a4233c0bf54","sourceHash":"173f0e8e13517c4b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaaa-781c-b584-c93ac0b1d5de","sourceHash":"6a1474bf971becf2","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaac-7df9-9a80-b520156e88f7","sourceHash":"08e8f7d491d819d2","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaad-7e9a-a281-4c61fe8fbe72","sourceHash":"efef1421cc36d534","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaae-77f6-8821-c020698da860","sourceHash":"e598de6783f03cb2","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab0-72c2-8534-7139104f19be","sourceHash":"fab2b9c69cf1d98e","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab0-72c2-8534-713c65a891b1","sourceHash":"cd5b4bdab4b12c5b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab1-71cc-8095-37c1d518d14b","sourceHash":"2adb78d57c4ad6a1","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab2-75f9-9195-43e849fad82d","sourceHash":"fd02009ac6cf329c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab3-7cdc-8347-0692d9b9f276","sourceHash":"c00f13d60e62bdd2","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab4-7452-8918-b29f4a4e5f60","sourceHash":"6f26a8d4b156e364","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab5-7310-8597-f6dbb551a982","sourceHash":"7cc5097ae53e9102","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab6-7bc2-ba9a-74cfc6ee356d","sourceHash":"982c5971e6e36ce7","problems":[{"kind":"example","note":"\"estátuas greco-romanas da Grécia e de Roma\" é redundante. Usar \"O museu tem uma coleção de estátuas clássicas da Grécia e de Roma\"."}],"model":"claude-code"}
+{"key":"01a27299-eab7-74c1-8bde-fedd054c0104","sourceHash":"9fa0795f7917c61b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab9-72d7-ba7c-18a1a6e5d296","sourceHash":"f0912c23a9cda01a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaba-7693-ae6e-bd9d7253834b","sourceHash":"9d9179559a5e1f75","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabb-7ed2-98dc-54e3b11b578a","sourceHash":"3489866ec534960a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabb-7ed2-98dc-54e647c71dc1","sourceHash":"d8411de8d942c26b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabc-78ee-aaaf-2eb8006b6207","sourceHash":"92c62342727ac898","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabd-7b91-87c4-3a64e09651a0","sourceHash":"eab2514c44bea5a2","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabe-747c-af2b-bc506d9a2608","sourceHash":"08f97b8128b41f1d","problems":[],"model":"claude-code"}
+{"key":"01a27299-eabf-7ecb-b16d-12da115bdc8e","sourceHash":"e85a8e129eb1bab5","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac0-76a8-bad8-c3c115ceeba8","sourceHash":"ec6f377d0f0ad5f6","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac0-76a8-bad8-c3c4d00d4d10","sourceHash":"89c057291a58b7b9","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac0-76a8-bad8-c3c787b2ebaa","sourceHash":"3ad529a2a7963a0f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac1-7d6c-b8e8-ccf25dcf4bcb","sourceHash":"167f5e6798d11259","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac1-7d6c-b8e8-ccf5f7168726","sourceHash":"ebccdb28025215fa","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac2-7985-bb3e-5439b8e9afae","sourceHash":"9f2f579050bf5548","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac3-701b-943d-debc538b378d","sourceHash":"256802ecf20727e9","problems":[{"kind":"example","note":"\"categoria jurídica\" soa como \"classificação jurídica\", não como as pessoas da profissão. Usar \"Muitos profissionais da área jurídica discordam da nova lei\"."}],"model":"claude-code"}
+{"key":"01a27299-eac3-701b-943d-debf016ab4b4","sourceHash":"6f61b0f9ffcc7c95","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac4-7839-b82c-2171f2c41391","sourceHash":"18c6a1c6ac54cdf4","problems":[{"kind":"unnatural","note":"Como intensificador, o brasileiro diz \"literalmente\"; \"de verdade\" não funciona nesses contextos. Trocar meaningText para \"literalmente (para enfatizar), mesmo\"."},{"kind":"example","note":"\"dormi em pé de verdade\" e \"milhares de pessoas mesmo\" soam artificiais. Usar \"Eu estava tão cansado que literalmente dormi em pé\" e \"Havia literalmente milhares de pessoas esperando do lado de fora do estádio\"."}],"model":"claude-code"}
+{"key":"01a27299-eac4-7839-b82c-2174c4766e2c","sourceHash":"635af201ed31756a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac6-7203-837c-19877b9f9d3c","sourceHash":"8fa2db6ef6e35f43","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac7-7f40-928e-8e3c8cefc603","sourceHash":"a64fe681afb01a88","problems":[{"kind":"unnatural","note":"A palavra natural também neste sentido é \"gesto\" (\"um gesto muito gentil\", \"como um gesto de amizade\"). Trocar meaningText para \"gesto, atitude\" e usar \"gesto\" ao menos no segundo exemplo."}],"model":"claude-code"}
+{"key":"01a27299-eac8-7852-ac34-0f50858c57e6","sourceHash":"89cc95b7bcad3ae4","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac9-7865-8ca2-fbf06f520652","sourceHash":"afaf7d8947eeb66f","problems":[{"kind":"unnatural","note":"\"oferecer hospitalidade\" é uma paráfrase que ninguém usaria como equivalente. Usar \"receber (convidados), recepcionar\"."}],"model":"claude-code"}
+{"key":"01a27299-eaca-7cef-bffe-b27aa03f6daa","sourceHash":"bbca4b0d052b0b9f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eacc-75ce-acdb-b8baa3b0a9a4","sourceHash":"d0ed6989c1f014cd","problems":[],"model":"claude-code"}
+{"key":"01a27299-eacd-73e4-9c8e-4df9641631b8","sourceHash":"d2591afa5d33d4d7","problems":[],"model":"claude-code"}
+{"key":"01a27299-eace-7047-aaa7-ebbb866a6e29","sourceHash":"b6c6324e28534789","problems":[],"model":"claude-code"}
+{"key":"01a27299-eacf-71a4-8bad-10c60445778b","sourceHash":"05049e3c8c579250","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead0-747e-8dad-a6631c8f4d2b","sourceHash":"ca548a3228d7eb68","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead2-7f77-8f9c-bbca35f904c1","sourceHash":"824725f98468a071","problems":[{"kind":"example","note":"As traduções não correspondem às frases em inglês. Usar \"Meu tio tem uma fazenda em uma região remota, sem nenhuma loja.\" e \"Nosso carro parou numa estrada remota na montanha, longe de qualquer casa.\""}],"model":"claude-code"}
+{"key":"01a27299-ead3-7bd1-b5c3-a6a85a2f5465","sourceHash":"54668d984c106f7c","problems":[{"kind":"example","note":"As traduções não correspondem às frases em inglês. Usar \"Hoje muitas empresas oferecem empregos remotos, então os funcionários podem morar em qualquer lugar.\" e \"A escola fechou durante a tempestade e passou para o ensino remoto.\""},{"kind":"definition","note":"A definição fala em \"conectado ... a um sistema de computadores\" e não corresponde ao original. Usar \"usado para trabalho ou estudo feito longe do escritório ou da escola, geralmente on-line\"."}],"model":"claude-code"}
+{"key":"01a27299-ead4-72db-b9f8-b268446f1bb7","sourceHash":"e1df15a129054955","problems":[{"kind":"unnatural","note":"Falta o equivalente mais natural: \"chance remota\", \"possibilidade remota\". Trocar meaningText para \"remoto, ínfimo\"."},{"kind":"example","note":"As traduções não correspondem às frases em inglês. Usar \"As chances de encontrar o seu anel perdido na praia são remotas.\" e \"Há uma possibilidade remota de que a reunião seja cancelada amanhã.\""}],"model":"claude-code"}
+{"key":"01a27299-ead4-72db-b9f8-b26b5e06a48c","sourceHash":"ce7018dc425c7ece","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead5-7278-986f-26571b6e67b3","sourceHash":"07409ded9e87a28d","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead6-7a3f-a25d-3c304555348a","sourceHash":"a478f05fa6c18f6b","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead7-7f67-99d0-39adb17e7171","sourceHash":"b194f0a2e094d671","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead8-7b1e-81d6-f3cbf443f2e5","sourceHash":"5f8a985df3af57ef","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead9-7ade-ad75-464b18229fc7","sourceHash":"eeef5ca5c899cdde","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead9-7ade-ad75-464eb1b445bf","sourceHash":"1715ee54b4f302d3","problems":[],"model":"claude-code"}
+{"key":"01a27299-eada-70c1-b278-266f43e6d133","sourceHash":"64d1c5461a8a9c48","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadb-7fd4-bd36-b24a5d09a244","sourceHash":"81196adf6f6495b0","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadb-7fd4-bd36-b24d4d97dfa6","sourceHash":"efff4eb8c2ad5ac9","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadb-7fd4-bd36-b250e02f106b","sourceHash":"9256d7f9cd84cf86","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadc-73ec-a773-b7dbcc8b75f7","sourceHash":"96399a852aae4838","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadd-7b5e-87e1-fc068cf778e2","sourceHash":"3e92c342174a021a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadd-7b5e-87e1-fc09c1201b0b","sourceHash":"ecbffa36d0396053","problems":[],"model":"claude-code"}
+{"key":"01a27299-eadf-717d-a682-c61800a619fb","sourceHash":"7de5312d52bdb2d0","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae0-72dc-a79f-1dc6cc2f3367","sourceHash":"7ffb297f0144e48b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae1-7c15-b7f1-4c831763892c","sourceHash":"dcdd2a60e2e5bc08","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae2-7af8-9be5-7a7fa8699f59","sourceHash":"1afa6e6c70e12131","problems":[{"kind":"example","note":"\"bem antes que pudesse marcar\" dá a ideia de muito antes. Usar \"Um zagueiro o desarmou bem na hora em que ele ia marcar\"."}],"model":"claude-code"}
+{"key":"01a27299-eae3-788c-a149-a91691c0444b","sourceHash":"71a989fcaef90b50","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae4-7b4b-a74f-303ee8a36d97","sourceHash":"4756bc6d136971cd","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae5-77ab-94b1-a5597806b224","sourceHash":"7c61c4838e93636f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae7-74aa-b4d2-8b93d5c5d3ed","sourceHash":"edf0a3b554f14137","problems":[{"kind":"unnatural","note":"\"júbilo\" é literário e raro na fala. Usar \"alegria, felicidade\"."}],"model":"claude-code"}
+{"key":"01a27299-eae7-74aa-b4d2-8b961ae9e13d","sourceHash":"bcaeeb43d38b2a80","problems":[{"kind":"example","note":"\"é um encanto de se ter em casa\" é decalque do inglês. Usar \"É um encanto ter minha irmãzinha em casa\"."}],"model":"claude-code"}
+{"key":"01a27299-eae8-7cea-9b97-de467828b64c","sourceHash":"244e36904a4f3baa","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae9-77a4-9a6c-0a61789e28f7","sourceHash":"d2176fc5f3d2ab16","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaea-73c8-9ad6-e0f11f6f57e6","sourceHash":"010c307e302f92ad","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaeb-755d-b21e-6a2a54cd7083","sourceHash":"11f3183c2d30bd1e","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaeb-755d-b21e-6a2d51eb49df","sourceHash":"619d6f028185807c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaec-7773-85c2-0dc008f4a60d","sourceHash":"e0e19132fcabd0af","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaed-750c-84fb-8e34ad2cddda","sourceHash":"94b6c763c7ad7113","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaee-7743-8f69-9a6529c74d02","sourceHash":"6c3fb03547057331","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaef-7527-a2ac-bd4b220825b1","sourceHash":"42cb1dd366c28b1f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf0-7648-8328-4fd1241f2ace","sourceHash":"b8aa58bfe0f35756","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf0-7648-8328-4fd4a8f6935e","sourceHash":"ff72616021b6ddf3","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf1-7c77-b732-262cad64f6ee","sourceHash":"ee11ac66b8585fbd","problems":[{"kind":"example","note":"\"lhe contou o destino dele\" é redundante e não é como se diz. Usar \"Ela olhou as cartas e leu o futuro dele\"."}],"model":"claude-code"}
+{"key":"01a27299-eaf1-7c77-b732-262f6e6b56ab","sourceHash":"fb5da7ad64ac7c83","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf3-7542-a6dc-9f6c24b0aba7","sourceHash":"d1904895b822e26a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf4-7320-962b-487cdd829cd1","sourceHash":"38102d0c506c8d80","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf4-7320-962b-487fa4ebd534","sourceHash":"47115a5ee504ada2","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf5-7b9e-99bf-2e1138365137","sourceHash":"8af9f5f7a5458de0","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf7-7151-a7cb-98f22a4e9d45","sourceHash":"8195e28d180e0b8c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf7-7151-a7cb-98f58dd422e8","sourceHash":"6c943ff1c1e03811","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf8-78a9-a7ca-43eb9d1db16b","sourceHash":"71d1c238b3f50f71","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf8-78a9-a7ca-43eee505cc7e","sourceHash":"5fda3d5b1e6ee827","problems":[{"kind":"unnatural","note":"O equivalente natural neste sentido é \"automaticamente\" (\"não significa automaticamente\", \"tornam-se automaticamente sócios\"); \"por consequência direta\" é uma explicação. Trocar meaningText para \"automaticamente, necessariamente\" e no segundo exemplo usar \"Os filhos dos sócios também se tornam automaticamente sócios do clube\"."}],"model":"claude-code"}
+{"key":"01a27299-eaf8-78a9-a7ca-43f1dccb702a","sourceHash":"1ecc885afda3ffc6","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf9-74e7-b456-1d6d734a628a","sourceHash":"6049fa0cafca20a7","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafb-7dd0-9bbc-9f0552dc36c0","sourceHash":"c5ce3acb7d699c28","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafb-7dd0-9bbc-9f0834e4428e","sourceHash":"71f63a2a294d80e9","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafb-7dd0-9bbc-9f0bb149bbf3","sourceHash":"e51de397627b7a70","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafc-71b9-8827-f99e23c1b25a","sourceHash":"67ac3633fc6d108a","problems":[{"kind":"example","note":"\"O que está em jogo é muito\" não é natural. Usar \"Há muita coisa em jogo, porque milhares de empregos dependem desta decisão\"."}],"model":"claude-code"}
+{"key":"01a27299-eafd-710f-8418-62ac9b63dd08","sourceHash":"5a622e00bbd10a9b","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafe-7745-b3b4-c67a0473c92c","sourceHash":"aa08e8e1af95eb05","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaff-73e8-9e4b-6071e566fe1f","sourceHash":"af87c56dafe35005","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0a-7cc7-8c6a-ec477a3cc439","sourceHash":"29a4fd0b24899f47","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0c-7e56-82bf-b019298efff7","sourceHash":"8c522c8bfa1d721c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0d-7c47-a1b2-b326f646bab8","sourceHash":"5bd6357be7278d12","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0d-7c47-a1b2-b3293bfd2473","sourceHash":"095b5d9caa5c5d16","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0e-7522-9309-08c57f817c21","sourceHash":"c39816de3a6d32c5","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0e-7522-9309-08c8db458e67","sourceHash":"9531475d1cd9b731","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0f-7969-80f6-0cec7dedd774","sourceHash":"d181a48b3fc937af","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb0f-7969-80f6-0cef5fbffbdf","sourceHash":"88d1aa9889d24c41","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb10-70d9-88f4-2f785b25b108","sourceHash":"30bf7c88b8d61fb9","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb12-7f89-aa70-3ada9bd55968","sourceHash":"a1903584a8fb1ace","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb13-78e9-9be9-df7bc1b6393f","sourceHash":"a7b192ffee222001","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb13-78e9-9be9-df7e51623d17","sourceHash":"19aa23243f76ba91","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb15-7bce-ad2f-e1f7addb1188","sourceHash":"eacb7c93d687614f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb17-7d16-95b1-b15d853ee4df","sourceHash":"a0ec0a96c37670cf","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb18-7554-9dfd-7d5f2ab0b263","sourceHash":"69d9bcbcf686a790","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb19-7062-b901-4b862a644873","sourceHash":"6855dde1da62eb15","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1a-7049-8921-23b5b3108cb5","sourceHash":"723122eff8c98c11","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1b-757a-a18d-a78a32e89aef","sourceHash":"b129de80ab0f5775","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1c-7539-8fc7-ef7708bfe433","sourceHash":"9b6c888614e5ffe7","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1d-72e6-ae69-87a7cd2f6c80","sourceHash":"9a0ef8333b9dc292","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1e-7479-ae08-dc294e1040ae","sourceHash":"60a8382d5121f7d0","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb1f-7634-b281-059831ba8db1","sourceHash":"8c8224bb053fb809","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb20-75b6-88b6-04c558bbbb51","sourceHash":"4d30c37671ce1d8f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb20-75b6-88b6-04c853c0c344","sourceHash":"43e6e19aa2616150","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb20-75b6-88b6-04cb163b885a","sourceHash":"ace1781d31d00eee","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb22-7fa8-a2c2-6a978c9a9510","sourceHash":"908680cb4ef53a7e","problems":[{"kind":"example","note":"\"auge da economia\" significa o ponto mais alto, não o período de crescimento rápido. Usar \"Durante a explosão econômica, surgiram milhares de novos empregos na cidade\"."}],"model":"claude-code"}
+{"key":"01a27299-eb23-70d5-b164-919c3696691b","sourceHash":"9d79dd57db65e36c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa1-7410-b0b0-e49fe353a2e2","sourceHash":"8b5ed9428bd1e615","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa2-7ebe-b902-c5685a59c0e7","sourceHash":"fe2dd8e4471829a2","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab5-7310-8597-f6dbb551a982","sourceHash":"7cc5097ae53e9102","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab6-7bc2-ba9a-74cfc6ee356d","sourceHash":"c664e89583e03123","problems":[{"kind":"unnatural","note":"O equivalente padrão é \"clássico\", usado nas próprias traduções dos exemplos (\"estátuas clássicas\", \"literatura clássica\"), mas falta no cartão. Usar \"clássico (greco-romano)\"."}],"model":"claude-code"}
+{"key":"01a27299-eac2-7985-bb3e-5439b8e9afae","sourceHash":"9f2f579050bf5548","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac3-701b-943d-debc538b378d","sourceHash":"39d6c6ad6a66e31f","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac3-701b-943d-debf016ab4b4","sourceHash":"6f61b0f9ffcc7c95","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac4-7839-b82c-2171f2c41391","sourceHash":"1170e9a6f6582157","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac6-7203-837c-19877b9f9d3c","sourceHash":"8fa2db6ef6e35f43","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac7-7f40-928e-8e3c8cefc603","sourceHash":"66ef8cc7c2a2c9be","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac8-7852-ac34-0f50858c57e6","sourceHash":"89cc95b7bcad3ae4","problems":[],"model":"claude-code"}
+{"key":"01a27299-eac9-7865-8ca2-fbf06f520652","sourceHash":"f97ae79b59afcc43","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead2-7f77-8f9c-bbca35f904c1","sourceHash":"c7298f97eceaef56","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead3-7bd1-b5c3-a6a85a2f5465","sourceHash":"25ce277e2d286c2f","problems":[],"model":"claude-code"}
+{"key":"01a27299-ead4-72db-b9f8-b268446f1bb7","sourceHash":"38d2e3a43d6e17a8","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae1-7c15-b7f1-4c831763892c","sourceHash":"dcdd2a60e2e5bc08","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae2-7af8-9be5-7a7fa8699f59","sourceHash":"d522ba2106390256","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae7-74aa-b4d2-8b93d5c5d3ed","sourceHash":"be036a321713b901","problems":[],"model":"claude-code"}
+{"key":"01a27299-eae7-74aa-b4d2-8b961ae9e13d","sourceHash":"e50178798f26da60","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf0-7648-8328-4fd1241f2ace","sourceHash":"b8aa58bfe0f35756","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf0-7648-8328-4fd4a8f6935e","sourceHash":"ff72616021b6ddf3","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf1-7c77-b732-262cad64f6ee","sourceHash":"af642e12c214aab7","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf7-7151-a7cb-98f58dd422e8","sourceHash":"6c943ff1c1e03811","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf8-78a9-a7ca-43eb9d1db16b","sourceHash":"71d1c238b3f50f71","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaf8-78a9-a7ca-43eee505cc7e","sourceHash":"556c57d0477de3a3","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafb-7dd0-9bbc-9f0bb149bbf3","sourceHash":"e51de397627b7a70","problems":[],"model":"claude-code"}
+{"key":"01a27299-eafc-71b9-8827-f99e23c1b25a","sourceHash":"9fc6f5cdb3d969ca","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb22-7fa8-a2c2-6a978c9a9510","sourceHash":"39c1df658a288a4a","problems":[],"model":"claude-code"}
+{"key":"01a27299-eb23-70d5-b164-919c3696691b","sourceHash":"9d79dd57db65e36c","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab5-7310-8597-f6dbb551a982","sourceHash":"7cc5097ae53e9102","problems":[],"model":"claude-code"}
+{"key":"01a27299-eab6-7bc2-ba9a-74cfc6ee356d","sourceHash":"2a7da6a0ff06dc44","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa4-70e1-8fc8-0446c48d07a8","sourceHash":"352193f56f231413","problems":[],"model":"claude-code"}
+{"key":"01a27299-eaa5-7d6d-99bf-0608cc0243d6","sourceHash":"69ade4c3ebca088a","problems":[],"model":"claude-code"}
