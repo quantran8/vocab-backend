@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { AVATAR_KEYS, AvatarKey, LEADERBOARD_VIEW, REPORT_REASONS, ReportReason } from '../../../common/constants/domain';
+import { AVATAR_KEYS, AvatarKey, BASE_AVATAR_KEYS, LEADERBOARD_VIEW, REPORT_REASONS, ReportReason } from '../../../common/constants/domain';
 import { addDays, DAYS_PER_WEEK, startOfUtcDay, utcDay, utcWeekStart } from '../../../common/constants/time';
 import { Clock } from '../../../common/clock';
 import { ApiError } from '../../../common/http/api-error';
@@ -37,7 +37,7 @@ export class RankingService {
       lpPolicyVersion: POLICY.lp.version,
       tiers: TIER_LEVELS.map((l) => ({ level: l.level, key: l.key, minLifetimeLP: l.minLifetimeLP, minLifetimeActiveDays: l.minActiveDays })),
       minQualifiedDayLP: POLICY.lp.minQualifiedDayLP,
-      avatarKeys: AVATAR_KEYS,
+      avatarKeys: this.avatarKeys(),
       reportReasons: REPORT_REASONS,
       usernameChangeDays: POLICY.ranking.usernameChangeDays,
     };
@@ -111,6 +111,10 @@ export class RankingService {
     return { received: true };
   }
 
+  private avatarKeys(): AvatarKey[] {
+    return this.config.avatarPatternsEnabled ? AVATAR_KEYS : BASE_AVATAR_KEYS;
+  }
+
   async updateProfile(userId: string, body: { username?: string; avatarKey?: string }) {
     const now = this.clock.now();
     const current = await this.repository.findIdentity(userId);
@@ -118,7 +122,7 @@ export class RankingService {
     const patch: Parameters<RankingRepository['updateProfile']>[1] = {};
 
     if (body.avatarKey !== undefined) {
-      if (!AVATAR_KEYS.includes(body.avatarKey as AvatarKey)) throw new ApiError('AVATAR_INVALID');
+      if (!this.avatarKeys().includes(body.avatarKey as AvatarKey)) throw new ApiError('AVATAR_INVALID');
       patch.avatarKey = body.avatarKey as AvatarKey;
     }
     if (body.username !== undefined) {
