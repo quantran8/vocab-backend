@@ -39,8 +39,6 @@ const envSchema = z.object({
   ENABLE_CRON: z.stringbool().default(true),
   // Leaderboard launch gate (Ranking spec R14); LP and Tier work either way.
   RANKING_ENABLED: z.stringbool().default(false),
-  // The 12 `pattern_` avatars: turn on once the iOS and Android builds that draw them are out.
-  AVATAR_PATTERNS_ENABLED: z.stringbool().default(false),
   FREE_MAX_TOPICS: z.coerce.number().int().positive().default(9999),
   FREE_MAX_NEW_WORDS: z.coerce.number().int().nonnegative().default(90),
   REDEEM_ENABLED: z.stringbool().default(false),
@@ -144,7 +142,6 @@ export class AppConfig {
   readonly allowPlaceholderAudio = this.env.ALLOW_PLACEHOLDER_AUDIO;
   readonly enableCron = this.env.ENABLE_CRON;
   readonly rankingEnabled = this.env.RANKING_ENABLED;
-  readonly avatarPatternsEnabled = this.env.AVATAR_PATTERNS_ENABLED;
   readonly freeMaxTopics = this.env.FREE_MAX_TOPICS;
   readonly freeMaxNewWords = this.env.FREE_MAX_NEW_WORDS;
   readonly redeemEnabled = this.env.REDEEM_ENABLED;
