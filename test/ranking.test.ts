@@ -64,7 +64,7 @@ describe('LP, Tier and weekly ranking', () => {
     other = await h.token('user-2');
     admin = await h.token('admin-1', 'admin');
   });
-  afterEach(() => { Object.assign(h.app.get(AppConfig), { rankingEnabled: true, avatarPatternsEnabled: false }); });
+  afterEach(() => { Object.assign(h.app.get(AppConfig), { rankingEnabled: true }); });
 
   describe('earning LP on commit', () => {
     it('awards +5 per new Meaning, counts the day, and replays the same answer on retry', async () => {
@@ -170,13 +170,7 @@ describe('LP, Tier and weekly ranking', () => {
       expect((await api('put', '/v1/me/profile', other).send({ username: 'the_4dm1n' }).expect(422)).body.code).toBe('USERNAME_NOT_ALLOWED');
       expect((await api('put', '/v1/me/profile', other).send({ username: 'x' }).expect(422)).body.code).toBe('USERNAME_INVALID');
       expect((await api('put', '/v1/me/profile', other).send({ avatarKey: 'gold_crown' }).expect(422)).body.code).toBe('AVATAR_INVALID');
-
-      // The newer avatars are refused, and not offered, until the apps that draw them are out.
-      const offered = async () => (await api('get', '/v1/ranking/meta').expect(200)).body.avatarKeys as string[];
-      expect(await offered()).toHaveLength(12);
-      await api('put', '/v1/me/profile', other).send({ avatarKey: 'pattern_tide' }).expect(422);
-      Object.assign(h.app.get(AppConfig), { avatarPatternsEnabled: true });
-      expect(await offered()).toHaveLength(24);
+      expect((await api('get', '/v1/ranking/meta').expect(200)).body.avatarKeys).toHaveLength(24);
       await api('put', '/v1/me/profile', other).send({ avatarKey: 'pattern_tide' }).expect(200);
     });
   });

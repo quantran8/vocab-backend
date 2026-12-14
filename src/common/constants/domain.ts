@@ -455,8 +455,6 @@ export const AVATAR_KEY = {
 } as const;
 export type AvatarKey = (typeof AVATAR_KEY)[keyof typeof AVATAR_KEY];
 export const AVATAR_KEYS = Object.values(AVATAR_KEY);
-/** Known to every released app; older builds can't draw the `pattern_` set (AVATAR_PATTERNS_ENABLED). */
-export const BASE_AVATAR_KEYS = AVATAR_KEYS.filter((key) => !key.startsWith('pattern_'));
 
 export const REPORT_REASON = {
   OFFENSIVE_NAME: 'offensive_name',

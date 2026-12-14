@@ -176,7 +176,6 @@ jobs:
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
           ENABLE_CRON: ${{ vars.ENABLE_CRON }}
           RANKING_ENABLED: ${{ vars.RANKING_ENABLED }}
-          AVATAR_PATTERNS_ENABLED: ${{ vars.AVATAR_PATTERNS_ENABLED }}
           FREE_MAX_TOPICS: ${{ vars.FREE_MAX_TOPICS }}
           FREE_MAX_NEW_WORDS: ${{ vars.FREE_MAX_NEW_WORDS }}
           REDEEM_ENABLED: ${{ vars.REDEEM_ENABLED }}
@@ -219,7 +218,7 @@ jobs:
                        PLAYSTORE_PACKAGE_NAME PLAYSTORE_PRODUCT_IDS PLAYSTORE_SERVICE_ACCOUNT_JSON \
                        PLAYSTORE_PUSH_AUDIENCE PLAYSTORE_PUSH_SERVICE_ACCOUNT \
                        APPLE_ANDROID_PACKAGE TRUST_PROXY_HOPS \
-                       ENABLE_CRON RANKING_ENABLED AVATAR_PATTERNS_ENABLED CORS_ORIGINS BACKEND_IMAGE APP_PORT; do
+                       ENABLE_CRON RANKING_ENABLED CORS_ORIGINS BACKEND_IMAGE APP_PORT; do
               # Unset must be absent, not KEY="": optional providers switch on by presence, and "" beats zod defaults.
               if [ -z "${!key}" ]; then continue; fi
               # Compose reads env_file with dotenv rules: escape backslash first, then quote.

@@ -1,4 +1,4 @@
-import { AvatarKey, BASE_AVATAR_KEYS } from '../../../common/constants/domain';
+import { AVATAR_KEYS, AvatarKey } from '../../../common/constants/domain';
 import { addDays } from '../../../common/constants/time';
 import { POLICY } from '../../../config/policy';
 
@@ -33,7 +33,7 @@ const pick = <T>(items: readonly T[], rng: Rng) => items[Math.floor(rng() * item
 export const generateUsername = (rng: Rng = Math.random) =>
   `${pick(ADJECTIVES, rng)}_${pick(ANIMALS, rng)}_${String(Math.floor(rng() * 10_000)).padStart(4, '0')}`;
 
-export const randomAvatar = (rng: Rng = Math.random): AvatarKey => pick(BASE_AVATAR_KEYS, rng);
+export const randomAvatar = (rng: Rng = Math.random): AvatarKey => pick(AVATAR_KEYS, rng);
 
 /** Lowercase, so uniqueness is case-insensitive by construction. */
 export const canonicalUsername = (input: string) => input.trim().toLowerCase();

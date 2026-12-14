@@ -1358,7 +1358,7 @@ Theo "Syll — Ranking & Tier" v1.2. Mọi con số là thử nghiệm và lấy
   - `usernameChangeAvailableAt = null` nghĩa là đổi tên được ngay.
   - Tên tự sinh (`adjective_animal_NNNN`) đổi lần đầu được ngay; sau đó 30 ngày một lần.
 - `PUT /v1/me/profile {username?, avatarKey?}` trả `{username, avatarKey, usernameChangeAvailableAt}`.
-  - `avatarKey` là nền hoạ tiết phía sau chữ đầu của tên, app tự vẽ. Chỉ nhận key trong `avatarKeys` của `/ranking/meta`: 12 key `syllie_*`, thêm 12 key `pattern_*` khi bật `AVATAR_PATTERNS_ENABLED` (sau khi bản iOS và Android vẽ được chúng đã phát hành). Key lạ: hiện chữ trên nền trơn.
+  - `avatarKey` là nền hoạ tiết phía sau chữ đầu của tên, app tự vẽ. Chỉ nhận key trong `avatarKeys` của `/ranking/meta`: 12 key `syllie_*` và 12 key `pattern_*`. Key lạ: hiện chữ trên nền trơn.
   - Username được lưu chữ thường. Hợp lệ khi dài 3–20 ký tự, gồm `a–z 0–9 _ .`, bắt đầu bằng chữ cái và không có `..`.
   - Lỗi: `409 USERNAME_TAKEN`, `422 USERNAME_INVALID`, `422 USERNAME_NOT_ALLOWED`, `422 AVATAR_INVALID`, `429 USERNAME_CHANGE_TOO_SOON` (`details.availableAt`).
 - `PUT /v1/me/settings {leaderboardVisible: true|false}`.
