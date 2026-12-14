@@ -25,8 +25,11 @@ export function singleMainStress(arpabet: string): string {
   return phones.map((p, i) => (p.endsWith('1') && i !== last ? `${p.slice(0, -1)}2` : p)).join(' ');
 }
 
+/** CMUdict marks a secondary stress on a weak first IH right before the main stress (IH2 M EH1 N S); dictionaries do not. */
+const withoutWeakInitialStress = (arpabet: string) => arpabet.replace(/^IH2(?=(?: [A-Z]+)+ [A-Z]{2}1\b)/, 'IH0');
+
 export function arpabetToIpa(arpabet: string): string {
-  const phones = singleMainStress(arpabet).split(/\s+/);
+  const phones = withoutWeakInitialStress(singleMainStress(arpabet)).split(/\s+/);
   const vowelAt = phones.flatMap((p, i) => (isVowel(p) ? [i] : []));
   // Index where each syllable starts, chosen by maximal onset between consecutive vowels.
   const starts = new Map<number, string>();
@@ -38,7 +41,8 @@ export function arpabetToIpa(arpabet: string): string {
       start = v;
       for (let len = cluster.length; len > 0; len -= 1) {
         const onset = cluster.slice(cluster.length - len).join(' ');
-        if (len === 1 || ONSETS.has(onset)) { start = v - len; break; }
+        // NG never starts a syllable: cutt·ing-edge.
+        if (onset !== 'NG' && (len === 1 || ONSETS.has(onset))) { start = v - len; break; }
       }
     } else {
       start = 0;

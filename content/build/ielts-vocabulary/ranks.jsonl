@@ -20,3 +20,15 @@
 {"key":"adaptation","sourceHash":"847038476da22863","model":"claude-code","tiers":{"01a2738b-375f-7e96-8563-8621cf883e7e":"core","01a2738b-3760-7118-9476-b908bdad6d6f":"common"}}
 {"key":"compatible","sourceHash":"a797b948467aa097","model":"claude-code","tiers":{"01a2738b-3765-72b4-a95c-14b120339cc3":"core","01a2738b-3766-7ea9-ab97-3903b0d023ac":"common"}}
 {"key":"complement","sourceHash":"a5ee3d537d14a6fe","model":"claude-code","tiers":{"01a2738b-3773-7023-9303-9ac445036bae":"common","01a2738d-67bd-7568-ac4f-0ef333a64066":"core"}}
+{"key":"abuse","sourceHash":"980d451ebf476266","model":"claude-code","tiers":{"01a273a4-b35f-7131-9baf-42b4082b781f":"core","01a273a4-b361-77a0-aae5-77efa169e331":"common"}}
+{"key":"distinct","sourceHash":"bbfcba53dab4b131","model":"claude-code","tiers":{"01a273a4-b36c-77ab-a399-55203baa8641":"core","01a273a4-b36d-7d91-b3d0-ffe87e11c0ee":"common"}}
+{"key":"thesis","sourceHash":"1030d93f41b723f5","model":"claude-code","tiers":{"01a273a4-b375-7219-9901-00a6ae05b6a8":"core","01a273a4-b376-7dbe-81a3-a69f847ee90c":"common"}}
+{"key":"acute","sourceHash":"4c360d1b0e724762","model":"claude-code","tiers":{"01a273a4-b37d-782c-a862-766d3152e504":"core","01a273a4-b37e-7ede-b61c-b10c2589bbe9":"common"}}
+{"key":"tuition","sourceHash":"70b8a09b8a213051","model":"claude-code","tiers":{"01a273a4-b38e-705d-b0aa-3eac48f3c86a":"core","01a273a4-b38f-70bc-aef1-25905701bab6":"common"}}
+{"key":"norm","sourceHash":"0a339e8974c715ff","model":"claude-code","tiers":{"01a273a4-b39e-7552-be2f-57c5e0c8ae73":"core","01a273a4-b39f-7596-a827-c50762b87aba":"common"}}
+{"key":"necessity","sourceHash":"d04a9adb2f5f59e1","model":"claude-code","tiers":{"01a273a4-b3a4-7971-bfdc-5b5acefb7e0b":"core","01a273a4-b3a5-7c71-bb72-5be62b1790af":"common"}}
+{"key":"hospitality","sourceHash":"76c98ee85c76c058","model":"claude-code","tiers":{"01a273a4-b3ae-7651-b727-a195abc8b9c0":"core","01a273a4-b3af-7762-b0b1-93b11391cb64":"common"}}
+{"key":"landmark","sourceHash":"802847d830b1b65c","model":"claude-code","tiers":{"01a273a4-b3b8-7096-b36d-88e2c1943167":"core","01a273a4-b3b9-7339-8b36-2c56c510f08c":"common"}}
+{"key":"liable","sourceHash":"cf1dcb17caf95030","model":"claude-code","tiers":{"01a273a4-b3ba-74f3-a64c-5bea5a28f262":"core","01a273a4-b3bc-72d8-a4d0-7f8b52699dde":"common"}}
+{"key":"interfere","sourceHash":"2e980dabb2743b5d","model":"claude-code","tiers":{"01a273a4-b3be-7bd5-91af-81848141bbe5":"core","01a273a4-b3bf-752d-9b65-ee06763d1479":"core"}}
+{"key":"juvenile","sourceHash":"d87ed827cf16ca27","model":"claude-code","tiers":{"01a273a4-b3c0-7146-ba27-778678b7a1d1":"core","01a273a4-b3c2-7c83-bc98-a413dbce3646":"common"}}

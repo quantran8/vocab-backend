@@ -27,7 +27,7 @@ const LOCALE_NOTES: Record<string, string> = {
   'zh-CN': 'Simplified Chinese characters as used in mainland China, never Traditional; mainland vocabulary.',
   'zh-TW': 'Traditional Chinese characters as used in Taiwan, never Simplified; Taiwan vocabulary.',
   'th-TH': 'Standard Thai.',
-  'ar-SA': 'Modern Standard Arabic.',
+  'ar-SA': 'Modern Standard Arabic. Give verbs in the present tense (يمنع، يوافق على).',
   'id-ID': 'Standard Indonesian.',
 };
 
