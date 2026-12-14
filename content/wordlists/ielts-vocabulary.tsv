@@ -314,7 +314,7 @@ wage	keep	core	work-economy	noun:B2	cefrj	yes	essential	4.44	3	-	essential-engli
 workforce	keep	core	work-economy	noun:B2	ai	yes	supplement	3.94	3	-	-
 workload	keep	core	work-economy	noun:B2	ai	yes	supplement	3.45	3	-	-
 allowance	keep	extended	work-economy	noun:B1	cefrj	yes	cefrj	3.85	2	-	business-english
-bankrupt	keep	extended	work-economy	verb:B2	cefrj	yes	cefrj	3.73	2	-	-
+bankrupt	keep	extended	work-economy	adjective:B2	ai	yes	cefrj	3.73	2	-	-
 bankruptcy	keep	extended	work-economy	noun:B2	cefrj	yes	cefrj	4.11	2	-	business-english
 breadwinner	keep	extended	work-economy	noun:C2	ovp	yes	ovp	2.66	2	-	-
 bulk	keep	extended	work-economy	noun:C1	ovp	yes	nawl	4.19	2	-	business-english
