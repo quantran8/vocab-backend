@@ -121,10 +121,12 @@ describe('generated tasks', () => {
     const fly = expectClean(buildFlyReorder(snapshot('noon', 'trưa'), ctx, rng));
     expect(fly.clientPayload.tiles!.map((t) => t.id)).toEqual([1, 2, 3, 4]);
     expect(buildFlyReorder(snapshot('a', 'x'), ctx, rng)).toBeNull();
-    expect(buildFlyReorder(snapshot('aa', 'x'), ctx, rng)).toBeNull();
+    expect(buildFlyReorder(snapshot('aaaa', 'x'), ctx, rng)).toBeNull();
   });
 
-  it('flyReorder only takes words up to flyReorderMaxTiles graphemes', () => {
+  it('flyReorder only takes words of flyReorderMinTiles to flyReorderMaxTiles graphemes', () => {
+    expect(buildFlyReorder(snapshot('abc', 'x'), ctx, rng)).toBeNull();
+    expect(buildFlyReorder(snapshot('abcd', 'x'), ctx, rng)).not.toBeNull();
     expect(buildFlyReorder(snapshot('abcdefgh', 'x'), ctx, rng)).not.toBeNull();
     expect(buildFlyReorder(snapshot('abcdefghi', 'x'), ctx, rng)).toBeNull();
   });

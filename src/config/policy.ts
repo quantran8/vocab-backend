@@ -40,7 +40,11 @@ export const POLICY = {
     dailySpeakingCap: 5,
   },
   newLearning: {
-    introBatchSize: 3, selectOptionCount: 4, recallTypingWeight: 0.5, matchPairCount: 4,
+    introBatchSize: 3, selectOptionCount: 4, matchPairCount: 4,
+    // Chance that the first recall is typing, by word length; lengths flyReorder cannot take are always typing [TRIAL].
+    recallTypingByLength: [{ maxLength: 5, weight: 0.7 }, { maxLength: 8, weight: 0.25 }],
+    // Share of first recalls that are typing over the whole catalog, for time estimates [TRIAL].
+    recallTypingShare: 0.6,
     // Wrong options are drawn at random from candidates within this shape distance of the closest ones.
     distractorShapeSlack: 0.35,
   },
@@ -49,6 +53,8 @@ export const POLICY = {
     speakingTaskCap: 10,
     // Longer words get typing instead: tiles past this count render too small on the phone.
     flyReorderMaxTiles: 8,
+    // Shorter words get typing instead: so few tiles give the answer away.
+    flyReorderMinTiles: 4,
     // Retries after a wrong answer before the app moves on. match counts per left item; recording counts speech assessments.
     maxRetries: {
       [TEMPLATE.SELECT]: 1,

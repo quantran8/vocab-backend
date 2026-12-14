@@ -3,7 +3,7 @@ import { POLICY } from '../../../config/policy';
 
 const { reviewShareMax, minNewWordsAuto, maxNewWordsAuto, secondsPerStep: S } = POLICY.sessionBudget;
 const { classPickWeight, dailySpeakingCap } = POLICY.review;
-const { recallTypingWeight } = POLICY.newLearning;
+const { recallTypingShare } = POLICY.newLearning;
 
 // The template a Daily review task of each evidence class mostly is (plan-builder dailyCandidates).
 const CLASS_SECONDS: Record<EvidenceClass, number> = {
@@ -16,7 +16,7 @@ const weights = Object.entries(classPickWeight) as [EvidenceClass, number][];
 /** One due word in Daily: a single task, picked by evidence-class weight. */
 export const REVIEW_TASK_SECONDS = weights.reduce((sum, [cls, w]) => sum + w * CLASS_SECONDS[cls], 0) / weights.reduce((sum, [, w]) => sum + w, 0);
 /** One new word or expansion: learn card, gloss, reverse gloss, typing|fly recall, gloss (interleave planBatch). */
-const NEW_ITEM_SECONDS = S.learnCard + 3 * S[TEMPLATE.SELECT] + recallTypingWeight * S[TEMPLATE.TYPING] + (1 - recallTypingWeight) * S[TEMPLATE.FLY_REORDER];
+const NEW_ITEM_SECONDS = S.learnCard + 3 * S[TEMPLATE.SELECT] + recallTypingShare * S[TEMPLATE.TYPING] + (1 - recallTypingShare) * S[TEMPLATE.FLY_REORDER];
 
 export const newItemSeconds = (speaking: boolean) => NEW_ITEM_SECONDS + (speaking ? S[TEMPLATE.RECORDING] : 0);
 /** With speaking on, the first `dailySpeakingCap` due words also get a recording. */

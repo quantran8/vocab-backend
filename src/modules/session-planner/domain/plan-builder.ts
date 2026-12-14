@@ -1,7 +1,7 @@
 import { ASSESSMENT_INTENT, NEW_ITEM_KIND, NewItemKind, PROMPT_TYPE, PromptType, SESSION_MODE, SessionMode, TASK_PHASE, TaskPhase, TEMPLATE, VARIANT } from '../../../common/constants/domain';
 import { newId } from '../../../common/ids';
 import { POLICY } from '../../../config/policy';
-import { normalizeAnswer } from '../../practice-evaluator/normalizer';
+import { normalizeAnswer, splitGraphemes } from '../../practice-evaluator/normalizer';
 import { CuratedItem, intentOf, isContextEligible, isContextualVariant, resolveCurated, SEMANTIC_INTENTS } from '../../practice-resolver/curated';
 import {
   buildFlyReorder, buildMatch, buildRecording, buildSelectGloss, buildSelectReverse, buildTranscription, buildTypingRecall,
@@ -278,7 +278,7 @@ export function buildPlan(input: PlanInput): PlannedStep[] {
   const isExpansion = (target: MeaningSnapshot) => input.expansions?.has(target.meaningId) ?? false;
   for (const targets of [learnable.filter((t) => !isExpansion(t)), learnable.filter(isExpansion)]) {
     const learnSteps = new Map<number, PlannedLearn>();
-    for (const slot of planNewMeanings(targets.length, input.rng, speaking)) {
+    for (const slot of planNewMeanings(targets.map((t) => splitGraphemes(t.lemma).length), input.rng, speaking)) {
       const target = targets[slot.meaningIndex];
       const known = input.expansions?.get(target.meaningId);
       const syllables = input.syllables?.get(target.meaningId);

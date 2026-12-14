@@ -412,7 +412,7 @@ Từ mới được chia thành nhóm tối đa 3 Meaning (`introBatchSize`); lo
 
 1. `select/gloss`, luôn với prompt text (sau khi cả nhóm đã có `learn` card)
 2. `select/reverseGloss`
-3. Recall: `typing/meaningRecall` hoặc `flyReorder/spellingRecall` (task này là "first recall", **bắt buộc có ít nhất một lần submit**). `flyReorder` chỉ dùng cho từ ≤ 8 grapheme (`POLICY.practice.flyReorderMaxTiles`), từ dài hơn luôn ra `typing` vì tile quá nhỏ trên UI
+3. Recall: `typing/meaningRecall` hoặc `flyReorder/spellingRecall` (task này là "first recall", **bắt buộc có ít nhất một lần submit**). `flyReorder` chỉ dùng cho từ 4–8 grapheme (`POLICY.practice.flyReorderMinTiles`, `flyReorderMaxTiles`), kể cả khi ôn tập: từ ngắn hơn thì vài tile đã lộ đáp án, từ dài hơn thì tile quá nhỏ trên UI. Ở bước này từ ngoài khoảng đó luôn ra `typing`; từ 4–5 grapheme ra `typing` 70%, từ 6–8 ra `typing` 25% (`POLICY.newLearning.recallTypingByLength` [TRIAL])
 4. `recording/scriptedPronunciation`
 5. `select/gloss` lần nữa, luôn với prompt audio (nghe từ rồi chọn nghĩa); từ không có audio thì dùng prompt text
 
