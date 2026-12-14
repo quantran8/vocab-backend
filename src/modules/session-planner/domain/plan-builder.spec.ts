@@ -182,6 +182,13 @@ describe('New learning kinds', () => {
     }
   });
 
+  it('puts the syllables on the card only when the Word has them', () => {
+    const steps = learn({ newTargets: [snapshot('borrow'), snapshot('gather')], syllables: new Map([['m-borrow', ['bor', 'row']]]) });
+    const learns = steps.filter((s): s is PlannedLearn => s.kind === 'learn');
+    expect(learns[0].card).toMatchObject({ word: 'borrow', syllables: ['bor', 'row'] });
+    expect(learns[1].card).not.toHaveProperty('syllables');
+  });
+
   it('a match never pairs two Meanings of one Word', () => {
     const sense = (id: string): MeaningSnapshot => ({ ...snapshot('bank'), meaningId: `m-${id}`, meaningText: `nghĩa ${id}` });
     for (let seed = 0; seed < 20; seed += 1) {

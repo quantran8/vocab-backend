@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { NEW_ITEM_KIND, ORGANIZED_BY, SENSE_TIER, TEMPLATE } from '../src/common/constants/domain';
 import { POLICY } from '../src/config/policy';
 import { collections, learningSessions, userMeaningProgress } from '../src/db/schema';
@@ -63,12 +63,13 @@ describe('new words and expansions', () => {
 
     await settle();
     expect((await home()).sessionSize.content).toMatchObject({ newWords: 0, expansions: 1 });
+    await h.db.execute(sql`UPDATE words SET syllables = '["run"]'::jsonb WHERE lemma = 'run'`);
     const p = await plan();
     expect(p.newWords).toEqual({ requested: 5, issued: 0, expansions: 1, withheldReason: 'scope_exhausted' });
     const [step] = learnSteps(p);
     expect(step).toMatchObject({
       newItemKind: NEW_ITEM_KIND.EXPANSION,
-      card: { meaningId: run.meaningIds[1], newItemKind: NEW_ITEM_KIND.EXPANSION, knownMeanings: ['chạy'] },
+      card: { meaningId: run.meaningIds[1], newItemKind: NEW_ITEM_KIND.EXPANSION, syllables: ['run'], knownMeanings: ['chạy'] },
     });
     // Its tasks carry the kind too, so the app can label them.
     const practice = p.steps.filter((s: Json) => s.phase === 'new_practice');

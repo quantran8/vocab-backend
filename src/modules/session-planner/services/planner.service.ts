@@ -101,6 +101,7 @@ export class PlannerService {
       reviewTargets,
       newTargets,
       expansions: new Map(selected.newTargets.flatMap((t) => (t.kind === NEW_ITEM_KIND.EXPANSION ? [[t.snapshot.meaningId, t.knownMeanings ?? []] as const] : []))),
+      syllables: new Map(selected.newTargets.flatMap((t) => (t.syllables ? [[t.snapshot.meaningId, t.syllables] as const] : []))),
       pool,
       curated,
       proficiency: learner.proficiencyLevel,
