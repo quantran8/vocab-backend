@@ -73,9 +73,15 @@ dùng chung cho `check` và `ingest`.
   khác (custom word "Bank") không nhận phần này.
 - **Đủ mọi ngôn ngữ app hỗ trợ:** `APP_LOCALES` (constants) là danh sách duy nhất. Một task dịch trả về mọi locale còn
   thiếu của các meaning trong task; meaning thiếu bất kỳ locale nào thì không được nạp. Topic không còn meaning nào được chuyển về `draft`.
+- **Dùng lại nghĩa của bộ khác** (`stages/reuse.ts`, `reuseFrom` trong spec): từ mà bộ khác đã dạy thì `tasks reuse` để AI chọn nghĩa nào
+  cũng thuộc bộ này và topic nào; kết quả ở `reuse.jsonl`. Nghĩa được chọn chỉ thêm vào topic, không sinh, dịch hay ghi lại, nên người học
+  không gặp hai thẻ cho một nghĩa và tiến độ dùng chung. Không nghĩa nào hợp thì từ được sinh mới. `tasks generate` từ chối chạy khi
+  còn mục chưa quyết định. Phải `load` bộ gốc trước; nghĩa bộ gốc không còn nạp được đếm ở `reuseMissing`.
+- **Danh sách từ** (`content/wordlists/<slug>.tsv`, `word-list.ts`): bộ không chọn từ bằng luật trên nguồn thì đọc danh sách đã duyệt.
+  Level do AI gán (`cefrSource = ai`) chỉ dùng cho bộ có danh sách, không làm đổi phạm vi các bộ khác. Sửa danh sách thì chạy lại `pnpm content lexicon`.
 - **Nạp:** một transaction, ghi theo lô. Gắn vào từ đã có cùng lemma (seed hoặc custom word) thay vì tạo trùng. Meaning
   có `origin = curated`, nên không lọt vào hàng chờ duyệt AI hay worker tự sinh audio. Pronunciation chỉ ghi IPA, không
-  đụng audio. Thứ tự trong topic: level, rồi thứ hạng NGSL, rồi tier; `topic_meanings` của collection được ghi lại toàn bộ.
+  đụng audio. Thứ tự trong topic: `priority` của spec nếu có, rồi level, rồi thứ hạng NGSL, rồi tier; `topic_meanings` của collection được ghi lại toàn bộ.
   `--prune` xoá trong cùng transaction các meaning curated không còn topic nào chứa, kèm word/type rỗng; meaning còn được
   tham chiếu (progress, override, practice item, challenge, draft, speaking) thì giữ.
 - **Publish:** `--publish` duyệt bản dịch và publish qua cùng hàm `toMeaningSnapshot` mà API admin dùng. Chạy lại

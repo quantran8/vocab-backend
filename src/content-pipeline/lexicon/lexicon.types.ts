@@ -19,10 +19,13 @@ export interface LexiconEntry {
   lemma: string;
   pos: PartOfSpeech;
   cefr: CefrLevel;
-  cefrSource: 'cefrj' | 'ovp';
+  /** `ai`: no source lists the word; the level comes from a reviewed word list. */
+  cefrSource: 'cefrj' | 'ovp' | 'ai';
   ngslRank: number | null;
   /** Business Service List rank; the BSL leaves out NGSL words. */
   bslRank: number | null;
+  /** New Academic Word List rank; the NAWL leaves out NGSL words. */
+  nawlRank: number | null;
   forms: string[];
   /** Most frequent first, as WordNet orders them. */
   senses: LexiconSense[];

@@ -40,6 +40,14 @@
     "sha256": "45055265eb4e74c65f5d26edabbc1a0da38c45bbb924cd9bd01fd391b74ff157"
   },
   {
+    "id": "nawl-stats",
+    "file": "NAWL_12_stats.csv",
+    "url": "https://www.newgeneralservicelist.com/s/NAWL_12_stats.csv",
+    "license": "CC BY-SA 4.0",
+    "attribution": "New Academic Word List 1.2 by Browne, C., Culligan, B., and Phillips, J.",
+    "sha256": "4c99a9512730496fb19b7fbdd69831a1333ac3dd5f10cafb71487dd03c8f41f0"
+  },
+  {
     "id": "oewn",
     "file": "english-wordnet-2025-json.zip",
     "url": "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-json.zip",

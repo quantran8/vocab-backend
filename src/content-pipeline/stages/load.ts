@@ -9,6 +9,7 @@ import { PublicationRepository } from '../../modules/admin/repositories/publicat
 import { toMeaningSnapshot } from '../../modules/admin/services/publication.service';
 import { MeaningSnapshot } from '../../modules/practice-resolver/task.types';
 import { EntryReview, RankedLemma, TranslatedMeaning } from '../build.types';
+import { collectionBySlug } from '../collections';
 import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore, readJson } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
@@ -17,10 +18,21 @@ import { pruneUnlinked, publishSnapshots, writeContent } from './content-load.re
 import { currentEntries } from './generate';
 import { ranksPath } from './rank';
 import { reviewsPath } from './review';
-import { buildLoadPlan, LoadPlan, REQUIRED_LOCALES } from './load-plan';
+import { buildLoadPlan, LoadPlan, PlannedMeaning, REQUIRED_LOCALES } from './load-plan';
+import { reuseStore } from './reuse-store';
 import { translationsPath } from './translate';
 import { translationReviewStores } from './translation-review';
 import { wordFormReviewStore, wordFormStore } from './word-forms';
+
+/** The other collections' loadable meanings this one lists, moved to its topics. Load those collections first. */
+function reusedMeanings(spec: CollectionSpec, lexicon: Lexicon, locales: readonly string[]): { meanings: PlannedMeaning[]; missing: number } {
+  const wanted = new Set(lexicon.entries.filter((e) => spec.select(e)).map((e) => e.key));
+  const rows = spec.reuseFrom ? [...reuseStore(spec).rows.values()].filter((r) => wanted.has(r.key) && r.meanings.length > 0) : [];
+  const loadable = new Map([...new Set(rows.map((r) => r.from))].flatMap((from) => planFromBuild(collectionBySlug(from), locales).meanings.map((m) => [m.meaningId, m] as const)));
+  const picks = rows.flatMap((r) => r.meanings);
+  const meanings = picks.flatMap(({ meaningId, topic }) => { const m = loadable.get(meaningId); return m ? [{ ...m, topic }] : []; });
+  return { meanings, missing: picks.length - meanings.length };
+}
 
 export function planFromBuild(spec: CollectionSpec, locales: readonly string[] = REQUIRED_LOCALES): LoadPlan {
   const lexicon = readJson<Lexicon>(LEXICON_FILE);
@@ -29,6 +41,7 @@ export function planFromBuild(spec: CollectionSpec, locales: readonly string[] =
   return buildLoadPlan(
     spec, lexicon, entries, [...locales], translations, new JsonlStore<RankedLemma>(ranksPath(spec)), new JsonlStore<EntryReview>(reviewsPath(spec)),
     translationReviewStores(spec), { forms: wordFormStore(), reviews: wordFormReviewStore() },
+    reusedMeanings(spec, lexicon, locales),
   );
 }
 

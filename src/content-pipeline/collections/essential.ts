@@ -11,7 +11,7 @@ export const ESSENTIAL: CollectionSpec = {
   description: 'The 2,800 most useful words in everyday English, from A1 to B2.',
   color: '#2F80ED',
   promptVersion: 5,
-  select: (entry) => entry.ngslRank !== null && CEFR_LEVELS.indexOf(entry.cefr) <= B2,
+  select: (entry) => entry.cefrSource !== 'ai' && entry.ngslRank !== null && CEFR_LEVELS.indexOf(entry.cefr) <= B2,
   rank: (entry) => entry.ngslRank,
   maxLevel: 'B2',
   maxMeanings: (entry) => (entry.ngslRank !== null && entry.ngslRank <= CORE_RANK ? 8 : 4),

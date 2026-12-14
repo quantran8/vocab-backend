@@ -34,7 +34,7 @@ Lấy A1–B2 từ CEFR-J, chỉ dùng OVP cho C1–C2, và dùng thứ hạng N
 **Wiktionary/Kaikki, Tatoeba:** chỉ dùng tham khảo khi gen. Wiktionary vướng CC BY-SA kèm GFDL; câu Tatoeba không
 gắn với nghĩa cụ thể nên không khớp được `target_locator` đúng sense.
 
-App phải có trang ghi nguồn: CEFR-J, Octanove, NGSL project (NGSL, BSL), Open English WordNet, Princeton WordNet 3.0, CMUdict, Britfone.
+App phải có trang ghi nguồn: CEFR-J, Octanove, NGSL project (NGSL, BSL, NAWL), Open English WordNet, Princeton WordNet 3.0, CMUdict, Britfone.
 
 ## 2. Hai lớp dữ liệu
 
@@ -79,6 +79,7 @@ mục tiêu học chọn theo thị trường, không suy ngược từ kho từ
 | 1 | Essential English (A1→B2, topic theo chủ đề) | NGSL ∩ CEFR-J | ~2.8k từ | Tất cả |
 | 2 | TOEIC | TSL | ~1.2k từ | JP, KR, TW, VN, TH, ID |
 | 2 | Business English (B1→C1, `business-english`) | BSL ∩ CEFR-J/OVP | ~950 từ tới C1 | IN, MX, BR, SA, ES |
+| 2 | IELTS Vocabulary (B1→C2, topic theo chủ đề) | NAWL + CEFR-J/OVP theo chủ đề + từ bổ sung | ~1.000 từ | VN, IN, SA, KR |
 | 3 | Academic | NAWL | ~960 từ | IN, VN, SA, KR |
 | 3 | Advanced English (C1→C2, `advanced-english`) | OVP, trừ từ Essential/Business đã dạy | ~930 mục | JP, KR |
 
@@ -87,6 +88,26 @@ trong ngữ cảnh chuyên đề (*bill* = hoá đơn) có thể thêm vào topi
 OVP không có thứ hạng tần suất, nên Advanced xếp từ có hạng NGSL trước, rồi tới tổng số đếm SemCor của các nghĩa (cao trước).
 Topic dùng lại danh sách của Essential, bỏ `linking-words`.
 Collection chuyên đề đặt `focus` trong spec: generator chỉ giữ nghĩa thuộc chuyên đề, reviewer không đòi nghĩa đời thường.
+
+### IELTS Vocabulary
+
+Không tìm thấy danh sách từ IELTS chính thức nào, nên danh sách được chọn từ các nguồn ở §1 và lưu ở
+`content/wordlists/ielts-vocabulary.tsv` (bản đọc nhanh: `ielts-vocabulary.review.md`). Mỗi dòng là một từ, gồm cả từ bị loại và lý do.
+
+- **Nguồn (`source`):** `nawl`, `cefrj`, `ovp`, `essential` (dùng lại nghĩa đã có, không sinh lại), `supplement` (không có trong nguồn
+  nào, tối đa 100 từ; 99 từ đã được duyệt ngày 2026-12-14). AI chỉ chọn và xếp topic; từ ngoài nguồn phải vào `supplement`.
+- **Chọn từ:** một lượt AI chọn, một lượt AI khác chấm 1–3. Điểm 1 bị loại (`drop`); điểm 2 yếu nhất để dự phòng (`reserve`).
+- **Không loại từ vì dễ:** từ sát IELTS mà Essential đã dạy (*rise, proportion, climate*) vẫn được giữ và dùng lại nghĩa có sẵn.
+- **Ưu tiên (`priority`):** `core` dạy trước, rồi `extended`, rồi `recognition` (từ chuyên ngành, chủ yếu để nhận ra khi đọc). Tách khỏi CEFR.
+  `zipf` là tần suất từ wordfreq, chỉ dùng nội bộ để soát từ hiếm; không có dữ liệu tần suất từ đề IELTS.
+- **Topic:** 14 topic. Data & Trends (mô tả số liệu), Argument & Opinion (lập luận) và Academic Core (từ học thuật chung) tách riêng.
+- **Cụm từ** (`ielts-phrases.tsv`): làm đợt sau. Pipeline chưa nạp được cụm từ vì CMUdict chỉ có IPA của từ đơn. Mẫu câu
+  (*play a crucial role, pose a threat*) không làm thẻ riêng mà đưa vào câu ví dụ của *role*, *threat*.
+- **Level:** lấy từ CEFR-J/OVP. Từ không có level thì hai lượt AI gán độc lập (`level_source = ai`); lệch nhau (`level_agreed = no`)
+  thì lấy mức thấp hơn, vì level nền chỉ là mức sàn cho các nghĩa.
+- **Danh sách trên mạng** (IDP, ELSA, Smartcom, "33 chủ đề") chỉ dùng để đối chiếu từ nào sát chủ đề: không nêu cách chọn từ,
+  không thấy giấy phép dùng lại, và có lỗi dịch. Không chép từ, nghĩa hay phiên âm từ đó.
+- **Chưa xong trước khi phát hành:** xác nhận nghĩa vụ CC BY-SA của NAWL/OVP; cách dùng tên "IELTS" (nhãn hiệu đã đăng ký).
 
 ## 5. Kiểm tra đầu ra AI bằng code
 

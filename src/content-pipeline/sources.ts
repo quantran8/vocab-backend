@@ -54,6 +54,13 @@ export const SOURCES: SourceSpec[] = [
     attribution: 'Business Service List 1.20 by Browne, C. and Culligan, B.',
   },
   {
+    id: 'nawl-stats',
+    file: 'NAWL_12_stats.csv',
+    url: 'https://www.newgeneralservicelist.com/s/NAWL_12_stats.csv',
+    license: 'CC BY-SA 4.0',
+    attribution: 'New Academic Word List 1.2 by Browne, C., Culligan, B., and Phillips, J.',
+  },
+  {
     id: 'oewn',
     file: 'english-wordnet-2025-json.zip',
     url: 'https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-json.zip',

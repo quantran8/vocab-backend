@@ -18,8 +18,8 @@ export const wordFormReviewStore = () => new JsonlStore<WordFormReview>(WORD_FOR
 const NUCLEUS = /(?:aɪ|aʊ|ɔɪ|eɪ|oʊ|əʊ|[aeiouæɑɒɔəɚɛɜɝɪʊʌɐ])ː?/gu;
 export const syllableCount = (ipa: string) => ipa.match(NUCLEUS)?.length ?? 0;
 
-// CMUdict hears a schwa that dictionaries do not cut on: hour, re·quire, ter·ror·ism.
-const WEAK_SCHWA = /(?<=a[ɪʊ])ə(?=r)|(?<=z)ə(?=m\/$)/gu;
+// CMUdict hears a schwa that dictionaries do not cut on: hour, re·quire, ter·ror·ism, al·go·rithm.
+const WEAK_SCHWA = /(?<=a[ɪʊ])ə(?=r)|(?<=[zð])ə(?=m\/$)/gu;
 /** How many parts the written word may be cut into. */
 export const syllableCounts = (ipa: string) => [...new Set([syllableCount(ipa), syllableCount(ipa.replace(WEAK_SCHWA, ''))])];
 

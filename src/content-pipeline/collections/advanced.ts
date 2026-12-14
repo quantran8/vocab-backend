@@ -15,7 +15,7 @@ export const ADVANCED: CollectionSpec = {
   description: 'Precise, expressive words for confident speakers, from C1 to C2.',
   color: '#7B3FBF',
   promptVersion: 1,
-  select: (entry) => CEFR_LEVELS.indexOf(entry.cefr) >= C1 && !ESSENTIAL.select(entry) && !BUSINESS.select(entry),
+  select: (entry) => entry.cefrSource !== 'ai' && CEFR_LEVELS.indexOf(entry.cefr) >= C1 && !ESSENTIAL.select(entry) && !BUSINESS.select(entry),
   rank: (entry) => entry.ngslRank ?? UNRANKED_BASE - semcorTotal(entry.senses),
   maxLevel: 'C2',
   maxMeanings: () => 3,

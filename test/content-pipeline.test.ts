@@ -23,7 +23,7 @@ const spec: CollectionSpec = {
 };
 
 const entry = (lemma: string, rank: number): LexiconEntry => ({
-  key: `${lemma}|noun`, lemma, pos: 'noun', cefr: 'A1', cefrSource: 'cefrj', ngslRank: rank, bslRank: null,
+  key: `${lemma}|noun`, lemma, pos: 'noun', cefr: 'A1', cefrSource: 'cefrj', ngslRank: rank, bslRank: null, nawlRank: null,
   forms: [lemma, `${lemma}s`], senses: [{ key: `${lemma}%1:14:00::`, gloss: 'a thing', lexname: 'noun.possession', homograph: null, pronunciations: [], count: 3 }],
   ipaUs: [`/${lemma}/`], ipaUk: [], confusables: { homophones: [], spelling: [] },
 });
@@ -221,6 +221,22 @@ describe('content pipeline load', () => {
     const plan = buildLoadPlan(spec, lexicon, entries, LOCALES, translations, noRanks, approved(entries), reviewedTranslations(translations), wordForms);
     expect(plan.report.translationRejected).toMatchObject({ 'vi-VN': 1 });
     expect(plan.meanings.map((m) => m.lemma)).not.toContain('coin');
+  });
+
+  it('lists another collection\'s meanings in its topics without writing them again', async () => {
+    const entries = generated();
+    const source = planOf(entries, translated(entries), approved(entries));
+    await loadPlan(h.db, source, true);
+    const other: CollectionSpec = { ...spec, slug: 'pipeline-reuse', priority: (e) => (e.lemma === 'price' ? 0 : 1) };
+    const reused = source.meanings.filter((m) => ['bank', 'price'].includes(m.lemma));
+    const plan = buildLoadPlan(other, lexicon, [], LOCALES, new Map(), noRanks, approved([]), new Map(), wordForms, { meanings: reused, missing: 1 });
+    expect(plan.report).toMatchObject({ meanings: 0, reused: 2, reuseMissing: 1 });
+
+    expect(await loadPlan(h.db, plan, true)).toMatchObject({ words: 0, published: {} });
+    expect(await h.count(meanings)).toBe(4);
+    expect(await h.count(topicMeanings)).toBe(6);
+    // Priority beats the word-list rank: "price" is last in the source collection.
+    expect(plan.topics[0].meaningIds).toEqual(['price', 'bank'].map((lemma) => entries.find((e) => e.lemma === lemma)!.meanings[0].meaningId));
   });
 
   it('serves loaded content to a learner', async () => {

@@ -11,6 +11,7 @@ import { checkTask, EXPORT_KINDS, ExportKind, exportTasks, ingestTasks } from '.
 const USAGE = `pnpm content <stage> [options]
   fetch      download missing sources into content/sources        [--force]
   lexicon    build content/build/lexicon.json from the sources
+  tasks reuse      write AI task files: which meanings of other collections this one lists  [--limit n] [--batch 25]
   tasks generate   write AI task files: meanings, levels, examples, topics  [--limit n] [--only key,key] [--force] [--retry-issues] [--fixes-only] [--batch 10]
   tasks review     write AI task files: independent check of each word     [--limit n] [--batch 10]
   tasks rank       write AI task files: order of each word's meanings      [--limit n] [--batch 30]
@@ -54,7 +55,7 @@ async function main() {
     case 'tasks':
       if (!EXPORT_KINDS.includes(kind as ExportKind)) break;
       return exportTasks(spec(), kind as ExportKind, {
-        batchSize: Number(values.batch ?? { generate: 10, review: 10, rank: 30, translate: 8, 'translate-review': 10, 'word-forms': 50, 'word-forms-review': 50 }[kind as ExportKind]), limit, force: values.force, retryIssues: values['retry-issues'], fixesOnly: values['fixes-only'],
+        batchSize: Number(values.batch ?? { reuse: 25, generate: 10, review: 10, rank: 30, translate: 8, 'translate-review': 10, 'word-forms': 50, 'word-forms-review': 50 }[kind as ExportKind]), limit, force: values.force, retryIssues: values['retry-issues'], fixesOnly: values['fixes-only'],
         only: values.only?.split(',').map((k) => k.trim()), locales: values.locale?.split(',').map((l) => l.trim()),
       });
     case 'check': if (kind) return checkTask(spec(), kind); break;

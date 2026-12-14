@@ -8,6 +8,7 @@ import { JsonlStore } from '../jsonl';
 import { LexiconEntry, Lexicon } from '../lexicon/lexicon.types';
 import { collectionDir } from '../paths';
 import { glossLeakProblem, headwordForms, leakedForms } from './leaks';
+import { reuseStore, reusedKeys } from './reuse-store';
 import { ABOVE_LEVEL_ALLOWANCE, isLevelAtLeast, isLevelAtMost, isValidIpa, locateTarget, wordsAboveLevel } from '../rules';
 
 export const generatedPath = (spec: CollectionSpec) => join(collectionDir(spec.slug), 'generated.jsonl');
@@ -78,6 +79,7 @@ export const generateInput = (
     forms: e.forms,
     senses: e.senses.map((s, i) => ({ n: i + 1, gloss: s.gloss, ...(s.pronunciations.length ? { pronunciation: s.pronunciations } : {}) })),
     pronunciations: e.ipaUs.map((ipa, i) => ({ n: i + 1, ipa })),
+    ...(spec.topicHint ? { topicHint: spec.topicHint(e) } : {}),
     alsoTaughtAs: (siblings.get(e.lemma) ?? []).filter((pos) => pos !== e.pos),
     maxMeanings: spec.maxMeanings(e),
     ...(fixes.has(e.key) ? { fix: fixes.get(e.key) } : {}),
@@ -88,6 +90,11 @@ export const generateInput = (
 export function siblingsOf(spec: CollectionSpec, lexicon: Lexicon) {
   const out = new Map<string, string[]>();
   for (const e of selectEntries(spec, lexicon)) out.set(e.lemma, [...(out.get(e.lemma) ?? []), e.pos]);
+  if (!spec.reuseFrom) return out;
+  for (const { key, meanings } of reuseStore(spec).rows.values()) {
+    const [lemma, pos] = key.split('|');
+    if (meanings.length > 0) out.set(lemma, [...(out.get(lemma) ?? []), pos]);
+  }
   return out;
 }
 
@@ -98,7 +105,8 @@ export function currentEntries(spec: CollectionSpec, lexicon: Lexicon, store = n
 }
 
 export function selectEntries(spec: CollectionSpec, lexicon: Lexicon) {
-  return lexicon.entries.filter((e) => spec.select(e)).sort((a, b) => (spec.rank(a) ?? 1e9) - (spec.rank(b) ?? 1e9) || a.key.localeCompare(b.key));
+  const reused = reusedKeys(spec);
+  return lexicon.entries.filter((e) => spec.select(e) && !reused.has(e.key)).sort((a, b) => (spec.rank(a) ?? 1e9) - (spec.rank(b) ?? 1e9) || a.key.localeCompare(b.key));
 }
 
 /** Turns model output into a stored entry: ids kept from the previous run of the same sense, and rule checks recorded. */

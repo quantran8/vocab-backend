@@ -21,6 +21,8 @@ import {
   canRetranslate, isTranslationRejected, isTranslationReviewCurrent, reviewableWords, toTranslationReviews, translationReviewInput, translationReviewInstructions,
   translationReviewProblems, translationReviewSchema, translationReviewsPath, translationReviewStores,
 } from './translation-review';
+import { pendingReuse, reuseInput, ReuseInput, reuseInstructions, reuseProblems, reuseSchema, toReusedEntries } from './reuse';
+import { reuseStore } from './reuse-store';
 import { translationRuleProblems } from './translation-rules';
 import {
   isWordFormReviewed, pendingWordForms, toWordForm, toWordFormReviews, wordFormFixes, WordFormInput, wordFormInput, wordFormInstructions, wordFormProblems, WordFormReviewInput,
@@ -32,7 +34,7 @@ const UPGRADE_NOTE = 'rules changed: previous was written under older rules. Red
 /** Who wrote the AI output; the work is done by Claude Code reading task files, not by an API call. */
 export const AUTHOR = 'claude-code';
 
-export const EXPORT_KINDS = ['generate', 'review', 'rank', 'translate', 'translate-review', 'word-forms', 'word-forms-review'] as const;
+export const EXPORT_KINDS = ['reuse', 'generate', 'review', 'rank', 'translate', 'translate-review', 'word-forms', 'word-forms-review'] as const;
 export type ExportKind = (typeof EXPORT_KINDS)[number];
 type TaskKind = ExportKind | 'catalog';
 
@@ -137,9 +139,22 @@ function translationFixes(spec: CollectionSpec, stores: Map<string, JsonlStore<T
 /** Writes task files for work not done and not already waiting in an open task. */
 export function exportTasks(spec: CollectionSpec, kind: ExportKind, options: ExportOptions) {
   const open = openTasks(spec);
+  if (kind === 'reuse') {
+    const waiting = new Set(open.filter((t) => t.kind === 'reuse').flatMap((t) => (t.input as ReuseInput).entries.map((e) => e.key)));
+    const pending = pendingReuse(spec, readJson<Lexicon>(LEXICON_FILE)).filter((c) => !waiting.has(c.entry.key)).slice(0, options.limit);
+    const ids = writeTasks(spec, 'reuse', chunkByLemma(pending, options.batchSize, (c) => c.entry.lemma).map((batch) => ({
+      kind: 'reuse', collection: spec.slug, locales: [], promptVersion: spec.promptVersion,
+      instructions: reuseInstructions(spec), outputSchema: z.toJSONSchema(reuseSchema(spec)), input: reuseInput(spec, batch),
+    })));
+    console.log(`reuse: ${pending.length} entries in ${ids.length} new tasks, ${waiting.size} already waiting`);
+    return;
+  }
+
   if (kind === 'generate') {
     const waiting = new Set(open.filter((t) => t.kind === 'generate').flatMap((t) => (t.input as GenerateInput).entries.map((e) => e.key)));
     const lexicon = readJson<Lexicon>(LEXICON_FILE);
+    const undecided = pendingReuse(spec, lexicon).length;
+    if (undecided > 0) throw new Error(`${undecided} entries are already taught by ${spec.reuseFrom!.join(', ')}: run "tasks reuse" first`);
     const store = new JsonlStore<GeneratedEntry>(generatedPath(spec));
     const reviews = new JsonlStore<EntryReview>(reviewsPath(spec));
     const clashes = clashProblems(translationClashes(currentEntries(spec, lexicon, store), new JsonlStore<TranslatedMeaning>(translationsPath(spec, CLASH_LOCALE))));
@@ -171,7 +186,7 @@ export function exportTasks(spec: CollectionSpec, kind: ExportKind, options: Exp
     const generated = new JsonlStore<GeneratedEntry>(generatedPath(spec));
     const lexicon = readJson<Lexicon>(LEXICON_FILE);
     const reviews = new JsonlStore<EntryReview>(reviewsPath(spec));
-    const ready = completeGroups(spec, lexicon, reviewGroups(spec, generated));
+    const ready = completeGroups(selectEntries(spec, lexicon), reviewGroups(spec, generated));
     const chosen = options.only ? ready.filter((g) => g.entries.some((e) => options.only!.includes(e.key))) : ready;
     const groups = (options.force ? chosen : pendingReviews(chosen, reviews)).filter((g) => !waiting.has(g.lemma)).slice(0, options.limit);
     const ids = writeTasks(spec, 'rev', chunk(groups, options.batchSize).map((batch) => ({
@@ -305,6 +320,7 @@ export function ingestTasks(spec: CollectionSpec) {
       const raw = JSON.parse(readFileSync(join(dir, task.output), 'utf8')) as unknown;
       if (task.kind === 'generate') stored += ingestGenerate(spec, lexicon!, generated, task, raw);
       else if (task.kind === 'translate') stored += ingestTranslate(spec, stores, task, raw);
+      else if (task.kind === 'reuse') stored += ingestReuse(spec, task, raw);
       else if (task.kind === 'rank') stored += ingestRank(spec, task, raw);
       else if (task.kind === 'review') stored += ingestReview(spec, task, raw);
       else if (task.kind === 'translate-review') stored += ingestTranslationReview(spec, task, raw);
@@ -321,11 +337,17 @@ export function ingestTasks(spec: CollectionSpec) {
   for (const failure of failures) console.log(`  failed ${failure}`);
 }
 
-/** Words whose every selected part of speech is generated under the current prompt; a partial word would look incomplete. */
-function completeGroups(spec: CollectionSpec, lexicon: Lexicon, groups: ReviewGroup[]) {
+/**
+ * Words whose every selected part of speech is generated under the current prompt; a partial word would look incomplete.
+ * Stored entries the spec no longer selects are left out.
+ */
+export function completeGroups(selected: { key: string; lemma: string }[], groups: ReviewGroup[]): ReviewGroup[] {
+  const keys = new Set(selected.map((e) => e.key));
   const wanted = new Map<string, number>();
-  for (const e of selectEntries(spec, lexicon)) wanted.set(e.lemma, (wanted.get(e.lemma) ?? 0) + 1);
-  return groups.filter((g) => g.entries.length === wanted.get(g.lemma));
+  for (const e of selected) wanted.set(e.lemma, (wanted.get(e.lemma) ?? 0) + 1);
+  return groups
+    .map((g) => ({ ...g, entries: g.entries.filter((e) => keys.has(e.key)) }))
+    .filter((g) => g.entries.length > 0 && g.entries.length === wanted.get(g.lemma));
 }
 
 /** The groups a review task asked about, as they are now; an entry edited since then gets no verdict. */
@@ -388,6 +410,16 @@ const askedGroups = (spec: CollectionSpec, task: TaskFile): LemmaGroup[] => {
   const asked = new Set((task.input as RankInput).words.map((w) => w.lemma));
   return currentGroups(spec).filter((g) => asked.has(g.lemma));
 };
+
+function ingestReuse(spec: CollectionSpec, task: TaskFile, raw: unknown) {
+  const out = reuseSchema(spec).parse(raw);
+  const input = task.input as ReuseInput;
+  const problems = reuseProblems(input, out);
+  if (problems.length) throw new Error(problems.slice(0, 5).join('; '));
+  const rows = toReusedEntries(input, out, AUTHOR);
+  reuseStore(spec).append(rows);
+  return rows.length;
+}
 
 function ingestRank(spec: CollectionSpec, task: TaskFile, raw: unknown) {
   const out = rankSchema.parse(raw);
@@ -457,6 +489,8 @@ export function checkTask(spec: CollectionSpec, id: string) {
     }
   } else if (task.kind === 'translate') {
     problems.push(...translateProblems(task, meaningSchema.parse(raw)));
+  } else if (task.kind === 'reuse') {
+    problems.push(...reuseProblems(task.input as ReuseInput, reuseSchema(spec).parse(raw)));
   } else if (task.kind === 'rank') {
     problems.push(...rankProblems(askedGroups(spec, task), rankSchema.parse(raw)));
   } else if (task.kind === 'review') {

@@ -2,12 +2,15 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CEFR_LEVELS, CefrLevel, PART_OF_SPEECH } from '../../common/constants/domain';
 import { LEXICON_FILE, SPELLINGS_FILE } from '../paths';
+import { readWordList } from '../word-list';
 import { extractedDir, sourcePath } from '../sources';
 import { posForms, regularForms } from './inflect';
 import { Lexicon, LexiconEntry, entryKey } from './lexicon.types';
 import { cmudictIpa, DETERMINER, parseBritfone, parseCmudict, parseNgslForms, parseListRanks, parseProfile, parseSenseCounts, parseWordnet, parseWordnetLemmas, ProfileRow } from './parse';
 
 const MAX_SENSES = 15;
+// Lists that give a level to words no source has: docs/content-sources.md §4.
+const WORD_LISTS = ['ielts-vocabulary'];
 // NGSL files "won" (from won't) under will and gives win no past form; "lives" is only under live.
 const NGSL_FORM_FIXES: Record<string, { add?: string[]; remove?: string[] }> = {
   win: { add: ['won'] }, will: { remove: ['won'] }, life: { add: ['lives'] },
@@ -29,10 +32,24 @@ export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
   'liberal|adjective': { 'L IH1 B ER2 AH0 L': 'L IH1 B ER0 AH0 L' },
   'liberal|noun': { 'L IH1 B ER2 AH0 L': 'L IH1 B ER0 AH0 L' },
   'existence|noun': { 'EH0 G Z IH1 S T AH0 N S': 'IH0 G Z IH1 S T AH0 N S' },
+  'accountability|noun': {
+    'AH0 K AW1 N T AH0 B IH2 L IH0 T IY0': 'AH0 K AW2 N T AH0 B IH1 L IH0 T IY0',
+    'AH0 K AW1 N AH0 B IH0 L IH0 T IY0': 'AH0 K AW2 N AH0 B IH1 L IH0 T IY0',
+  },
+  'immune|adjective': { 'IH2 M Y UW1 N': 'IH0 M Y UW1 N' },
+  'undermine|verb': { 'AH1 N D ER0 M AY2 N': 'AH2 N D ER0 M AY1 N' },
   'unite|verb': { 'Y UW1 N AY2 T': 'Y UW0 N AY1 T' },
 };
 const CMUDICT_EXTRA_IPA: Record<string, string[]> = {
   'row|noun': ['/ɹaʊ/'],
+  // Compounds CMUdict has only as parts.
+  'cybercrime|noun': ['/ˈsaɪbərˌkraɪm/'],
+  'cybersecurity|noun': ['/ˌsaɪbərsɪˈkjʊrəti/'],
+  'ecotourism|noun': ['/ˈiːkoʊˌtʊrɪzəm/'],
+  'postgraduate|noun': ['/ˌpoʊstˈɡrædʒəwət/'],
+  'postgraduate|adjective': ['/ˌpoʊstˈɡrædʒəwət/'],
+  'self-employed|adjective': ['/ˌselfɪmˈplɔɪd/'],
+  'well-balanced|adjective': ['/ˌwelˈbælənst/'],
 };
 const fixedCmudict = (key: string, arpabets: string[]) => arpabets.map((a) => CMUDICT_FIXES[key]?.[a] ?? a);
 // Determiner-only, but its main use ("I have no time") is A1 and has no other entry to live in.
@@ -54,8 +71,11 @@ const lower = (a: CefrLevel, b: CefrLevel | undefined) => (b && levelIndex(b) <=
 export function buildLexicon(): Lexicon {
   const cefrj = parseProfile(sourcePath('cefrj')).map((r) => ({ ...r, source: 'cefrj' as const }));
   const ovp = parseProfile(sourcePath('ovp')).map((r) => ({ ...r, source: 'ovp' as const }));
+  const listed = WORD_LISTS.flatMap(readWordList).filter((w) => w.aiLevels).flatMap((w) =>
+    [...w.levels].map(([pos, cefr]) => ({ lemma: w.lemma, variants: [w.lemma], sourcePos: pos, pos, cefr, source: 'ai' as const })));
   const ranks = parseListRanks(sourcePath('ngsl-stats'));
   const bslRanks = parseListRanks(sourcePath('bsl-stats'));
+  const nawlRanks = parseListRanks(sourcePath('nawl-stats'));
   const ngslForms = parseNgslForms(sourcePath('ngsl-forms'));
   for (const [lemma, fix] of Object.entries(NGSL_FORM_FIXES)) {
     const forms = (ngslForms.get(lemma) ?? [lemma]).filter((f) => !fix.remove?.includes(f));
@@ -67,10 +87,10 @@ export function buildLexicon(): Lexicon {
   // The app has no determiner: a determiner joins the pronoun entry when the word is also a pronoun (more, this, some),
   // as learner dictionaries list them together. Other determiner-only words (the, a, every, my) are not taught.
   const pronounLemmas = new Set([...TAUGHT_DETERMINERS, ...[...cefrj, ...ovp].filter((r) => r.pos === PART_OF_SPEECH.PRONOUN).map((r) => r.lemma)]);
-  const profile = [...cefrj, ...ovp].map((r) => (r.sourcePos === DETERMINER && pronounLemmas.has(r.lemma) ? { ...r, pos: PART_OF_SPEECH.PRONOUN } : r));
+  const profile = [...cefrj, ...ovp, ...listed].map((r) => (r.sourcePos === DETERMINER && pronounLemmas.has(r.lemma) ? { ...r, pos: PART_OF_SPEECH.PRONOUN } : r));
 
-  // CEFR-J wins over Octanove; within one source the lowest level wins.
-  const rows = new Map<string, ProfileRow & { source: 'cefrj' | 'ovp' }>();
+  // CEFR-J wins over Octanove, and both over a word list; within one source the lowest level wins.
+  const rows = new Map<string, ProfileRow & { source: 'cefrj' | 'ovp' | 'ai' }>();
   for (const row of profile) {
     if (!row.pos) continue;
     const key = entryKey(row.lemma, row.pos);
@@ -80,7 +100,7 @@ export function buildLexicon(): Lexicon {
 
   const levelOfForm: Record<string, CefrLevel> = {};
   const note = (form: string, level: CefrLevel) => { levelOfForm[form] = lower(level, levelOfForm[form]); };
-  for (const row of [...cefrj, ...ovp]) {
+  for (const row of [...cefrj, ...ovp, ...listed]) {
     for (const variant of row.variants) {
       const forms = ngslForms.get(variant) ?? (row.pos ? regularForms(variant, row.pos) : [variant]);
       for (const form of forms) note(form, row.cefr);
@@ -108,6 +128,7 @@ export function buildLexicon(): Lexicon {
       cefrSource: row.source,
       ngslRank: ranks.get(row.lemma) ?? null,
       bslRank: bslRanks.get(row.lemma) ?? null,
+      nawlRank: nawlRanks.get(row.lemma) ?? null,
       forms: posForms(row.lemma, row.pos!, ngslForms.get(row.lemma) ?? (row.pos === PART_OF_SPEECH.VERB ? prefixedFamily(row.lemma, ngslForms) : undefined)),
       senses: wordSenses,
       ipaUs: [...cmudictIpa(fixedCmudict(key, cmu.get(row.lemma) ?? [])), ...(CMUDICT_EXTRA_IPA[key] ?? [])],

@@ -8,7 +8,7 @@ describe('stress', () => {
   });
 
   it('lets a word be cut as dictionaries do where CMUdict adds a schwa', () => {
-    expect(['/ˈaʊər/', '/riˈkwaɪər/', '/ˈterərˌɪzəm/', '/ˈmenʃən/'].map(syllableCounts)).toEqual([[2, 1], [3, 2], [4, 3], [2]]);
+    expect(['/ˈaʊər/', '/riˈkwaɪər/', '/ˈterərˌɪzəm/', '/ˈælɡəˌrɪðəm/', '/ˈmenʃən/'].map(syllableCounts)).toEqual([[2, 1], [3, 2], [4, 3], [4, 3], [2]]);
     expect(meaningStress('/riˈkwaɪər/', ['re', 'quire'])).toBe(1);
     expect(meaningStress('/ˈterərˌɪzəm/', ['ter', 'ror', 'ism'])).toBe(0);
   });

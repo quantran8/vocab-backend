@@ -10,4 +10,7 @@ export const SPELLINGS_FILE = join(BUILD_DIR, 'spellings.json');
 export const WORD_FORMS_FILE = join(BUILD_DIR, 'word-forms.jsonl');
 export const WORD_FORM_REVIEWS_FILE = join(BUILD_DIR, 'word-forms.reviews.jsonl');
 
+/** Reviewed word list of a collection that is not a rule over the sources. */
+export const wordListPath = (slug: string) => join(CONTENT_DIR, 'wordlists', `${slug}.tsv`);
+
 export const collectionDir = (slug: string) => join(BUILD_DIR, slug);

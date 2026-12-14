@@ -18,6 +18,7 @@ fetch → lexicon → tasks generate → ingest → tasks review → ingest ⟲ 
 |---|---|---|
 | `fetch` | Tải nguồn còn thiếu vào `content/sources/` | Không |
 | `lexicon` | Dựng kho tra cứu `content/build/lexicon.json` | Không |
+| `tasks reuse` | Xuất task: chọn nghĩa của bộ khác để dùng lại (bộ có `reuseFrom`), chạy trước `generate` | Tạo việc |
 | `tasks generate` | Xuất task: chọn nghĩa, level, ví dụ, IPA, topic | Tạo việc |
 | `tasks review` | Xuất task: một AI khác soát lại từng từ (gộp mọi từ loại) | Tạo việc |
 | `tasks rank` | Xuất task: gán sense tier (core, common, peripheral) cho các nghĩa của mỗi từ (gộp mọi từ loại) | Tạo việc |
@@ -32,7 +33,7 @@ fetch → lexicon → tasks generate → ingest → tasks review → ingest ⟲ 
 
 Mọi lệnh có dạng `pnpm content <lệnh> [tuỳ chọn]`. Lệnh này build trước rồi chạy `dist/content-pipeline/cli.js`.
 Khi đã build rồi, có thể chạy thẳng `node --env-file=.env dist/content-pipeline/cli.js <lệnh>`.
-Collection mặc định là `essential-english`; collection khác thì thêm `--collection <slug>` (hiện có `business-english`, `advanced-english`).
+Collection mặc định là `essential-english`; collection khác thì thêm `--collection <slug>` (hiện có `business-english`, `advanced-english`, `ielts-vocabulary`).
 Danh sách collection ở `src/content-pipeline/collections/`; mỗi spec chọn mục từ lexicon (`select`) và thứ tự dạy (`rank`).
 
 ## Chạy từ đầu
@@ -207,6 +208,8 @@ content/
   build/lexicon.json             kho tra cứu                                               dựng lại được, không commit
   build/spellings.json           từ có thật, để lỗi chính tả không trùng                   dựng lại được, không commit
   build/word-forms.jsonl         âm tiết và lỗi chính tả theo từ, kèm word-forms.reviews.jsonl   commit
+  wordlists/<slug>.tsv           danh sách từ đã duyệt của bộ không chọn bằng luật            commit
+  build/<slug>/reuse.jsonl       nghĩa dùng lại từ bộ khác                                  commit
   build/<slug>/generated.jsonl   kết quả AI đã kiểm tra, có id                             commit
   build/<slug>/reviews.jsonl     kết quả review theo mục                                   commit
   build/<slug>/ranks.jsonl       sense tier theo từ                                        commit

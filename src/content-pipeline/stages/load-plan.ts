@@ -36,13 +36,16 @@ export interface LoadPlan {
   collection: { slug: string; title: string; color: string };
   topics: { slug: string; title: string; iosIcon: string; meaningIds: string[] }[];
   catalogLocalizations: { locale: string; collection: { title: string; description: string }; topics: Record<string, { title: string; description: string }> }[];
+  /** Written by this load; topics may also list meanings another collection's load wrote. */
   meanings: PlannedMeaning[];
   wordForms: PlannedWordForm[];
   report: {
     entries: number; meanings: number; ruleFailures: number; unreviewed: number;
     /** Meanings whose English gloss shows the headword; translations that break a code rule are counted in translationRejected. */
     headwordLeaks: number; rejectedByReview: number; translationClashes: number; unranked: number;
-    missingRequiredLocale: number; untranslated: Record<string, number>;
+    missingRequiredLocale: number;
+    /** Meanings of other collections listed here, and ones those collections no longer load. */
+    reused: number; reuseMissing: number; untranslated: Record<string, number>;
     /** Translations with no current review, or rejected by it; neither ships. */
     translationUnreviewed: Record<string, number>; translationRejected: Record<string, number>;
     /** withStress counts meanings; stressMismatch lists meanings whose IPA does not fit the word's syllables. */
@@ -55,6 +58,7 @@ export function buildLoadPlan(
   spec: CollectionSpec, lexicon: Lexicon, entries: GeneratedEntry[], locales: string[], translations: Map<string, JsonlStore<TranslatedMeaning>>,
   ranks: JsonlStore<RankedLemma>, reviews: JsonlStore<EntryReview>, translationReviews: Map<string, JsonlStore<TranslationReview>>,
   wordForms: { forms: JsonlStore<WordForm>; reviews: JsonlStore<WordFormReview> },
+  reuse: { meanings: PlannedMeaning[]; missing: number } = { meanings: [], missing: 0 },
 ): LoadPlan {
   const rankOf = new Map(lexicon.entries.map((e) => [e.key, spec.rank(e) ?? Number.MAX_SAFE_INTEGER]));
   const untranslated: Record<string, number> = Object.fromEntries(locales.map((l) => [l, 0]));
@@ -113,10 +117,11 @@ export function buildLoadPlan(
     m.stressedIndex = stressed ?? null;
   }
 
-  // Easier and more frequent words first inside each topic.
+  // Priority first where the collection has one, then easier and more frequent words.
+  const priority = (m: PlannedMeaning) => { const e = lexiconByKey.get(`${m.lemma}|${m.pos}`); return e && spec.priority ? spec.priority(e) : 0; };
   const rank = (m: PlannedMeaning) => rankOf.get(`${m.lemma}|${m.pos}`) ?? Number.MAX_SAFE_INTEGER;
-  const ranked = [...meanings].sort((a, b) =>
-    CEFR_LEVELS.indexOf(a.cefrLevel) - CEFR_LEVELS.indexOf(b.cefrLevel) || rank(a) - rank(b) || tierOrder(a.senseTier) - tierOrder(b.senseTier));
+  const ranked = [...meanings, ...reuse.meanings].sort((a, b) =>
+    priority(a) - priority(b) || CEFR_LEVELS.indexOf(a.cefrLevel) - CEFR_LEVELS.indexOf(b.cefrLevel) || rank(a) - rank(b) || tierOrder(a.senseTier) - tierOrder(b.senseTier));
 
   return {
     collection: { slug: spec.slug, title: spec.title, color: spec.color },
@@ -127,6 +132,6 @@ export function buildLoadPlan(
     }),
     meanings,
     wordForms: forms.planned,
-    report: { entries: entries.length, meanings: meanings.length, ruleFailures, headwordLeaks, unreviewed, rejectedByReview, translationClashes: clashing, unranked, missingRequiredLocale, untranslated, translationUnreviewed, translationRejected, wordForms: { ...forms.report, withStress: meanings.filter((m) => m.stressedIndex !== null).length, stressMismatch } },
+    report: { entries: entries.length, meanings: meanings.length, ruleFailures, headwordLeaks, unreviewed, rejectedByReview, translationClashes: clashing, unranked, missingRequiredLocale, reused: reuse.meanings.length, reuseMissing: reuse.missing, untranslated, translationUnreviewed, translationRejected, wordForms: { ...forms.report, withStress: meanings.filter((m) => m.stressedIndex !== null).length, stressMismatch } },
   };
 }

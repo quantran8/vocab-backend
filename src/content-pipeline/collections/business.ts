@@ -10,7 +10,7 @@ export const BUSINESS: CollectionSpec = {
   description: 'Words for work, money, markets and trade, from B1 to C1.',
   color: '#0E7C66',
   promptVersion: 1,
-  select: (entry) => entry.bslRank !== null && CEFR_LEVELS.indexOf(entry.cefr) <= C1,
+  select: (entry) => entry.cefrSource !== 'ai' && entry.bslRank !== null && CEFR_LEVELS.indexOf(entry.cefr) <= C1,
   rank: (entry) => entry.bslRank,
   maxLevel: 'C1',
   maxMeanings: () => 3,
