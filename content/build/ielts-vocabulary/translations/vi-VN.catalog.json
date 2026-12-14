@@ -1,0 +1,65 @@
+{
+  "sourceHash": "d99ac6de982c3286",
+  "collection": {
+    "title": "Từ vựng IELTS",
+    "description": "Từ vựng học thuật và theo chủ đề hữu ích cho kỳ thi IELTS, từ B1 đến C2. Bạn cần có nền tảng tiếng Anh hằng ngày."
+  },
+  "topics": {
+    "environment-climate": {
+      "title": "Môi trường & Khí hậu",
+      "description": "Thiên nhiên, ô nhiễm, năng lượng và biến đổi khí hậu."
+    },
+    "education-learning": {
+      "title": "Giáo dục & Học tập",
+      "description": "Trường học, đại học và cách con người học tập."
+    },
+    "health-lifestyle": {
+      "title": "Sức khỏe & Lối sống",
+      "description": "Bệnh tật, y học, chế độ ăn uống và thói quen lành mạnh."
+    },
+    "technology-innovation": {
+      "title": "Công nghệ & Đổi mới",
+      "description": "Thiết bị, máy tính và những phát minh mới."
+    },
+    "work-economy": {
+      "title": "Việc làm & Kinh tế",
+      "description": "Việc làm, công ty, tiền bạc và thương mại."
+    },
+    "society-social-issues": {
+      "title": "Xã hội & Vấn đề xã hội",
+      "description": "Con người, các mối quan hệ, bình đẳng và thay đổi xã hội."
+    },
+    "government-law-crime": {
+      "title": "Chính phủ, Luật pháp & Tội phạm",
+      "description": "Chính trị, luật lệ, công lý và tội phạm."
+    },
+    "cities-housing-transport": {
+      "title": "Đô thị, Nhà ở & Giao thông",
+      "description": "Đời sống đô thị, nhà cửa, công trình và việc đi lại."
+    },
+    "media-communication": {
+      "title": "Truyền thông & Giao tiếp",
+      "description": "Tin tức, quảng cáo, ngôn ngữ và cách diễn đạt."
+    },
+    "culture-travel-globalisation": {
+      "title": "Văn hóa, Du lịch & Toàn cầu hóa",
+      "description": "Di sản, nghệ thuật, du lịch và một thế giới kết nối."
+    },
+    "science-research": {
+      "title": "Khoa học & Nghiên cứu",
+      "description": "Thí nghiệm, bằng chứng và khoa học tự nhiên."
+    },
+    "data-trends": {
+      "title": "Số liệu & Xu hướng",
+      "description": "Mô tả biểu đồ, số liệu và sự thay đổi theo thời gian."
+    },
+    "argument-opinion": {
+      "title": "Lập luận & Quan điểm",
+      "description": "Nêu quan điểm, nguyên nhân, kết quả và giải pháp."
+    },
+    "academic-core": {
+      "title": "Từ vựng học thuật cốt lõi",
+      "description": "Những từ thông dụng trong các văn bản học thuật."
+    }
+  }
+}

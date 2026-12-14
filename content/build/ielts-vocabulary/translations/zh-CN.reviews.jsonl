@@ -1,0 +1,139 @@
+{"key":"01a2738b-36f4-7e7b-ab00-4b367173cba8","sourceHash":"2a4ef00b2f7b33d8","problems":[{"kind":"example","note":"Example 2: \"求快的答案\" is not idiomatic Chinese for \"quick answers\". Use: \"各国政府应该寻找应对气候变化的长期解决办法，而不是权宜之计。\""}],"model":"claude-code"}
+{"key":"01a2738b-36f6-78b9-acee-16280b1e63dd","sourceHash":"f4f48b7f3ab2b37a","problems":[{"kind":"unnatural","note":"\"至于\" introduces a new topic (\"as for\") and fits neither example. Replace it: \"关于，有关\"."}],"model":"claude-code"}
+{"key":"01a2738b-36f6-78b9-acee-162b1f3ff111","sourceHash":"049cbbb9c2dd4bae","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f7-75d0-9304-980ab4612221","sourceHash":"7bad98b8035ab9d2","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f8-7ed8-b96e-83cf0c7c7309","sourceHash":"b6d7fbdc36ef5355","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f9-7fc5-9ef3-bfe07d5d068f","sourceHash":"01648f036550251c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fa-784b-b8cc-9dd700e8a54a","sourceHash":"ae625b677ec544f2","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fb-7d65-8d4c-86c11d3096ac","sourceHash":"6cbe3e265a336b2e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fc-76b7-a1dc-d637482ebd86","sourceHash":"866dab235a9f7cbb","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36ff-7ece-aa1f-32e8ac886aa5","sourceHash":"799ec11261671135","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3700-724f-a82f-9169b7d2b837","sourceHash":"f6e46f282e03c90f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3701-7888-82fb-f67fa0e19cf2","sourceHash":"807fbeecde850175","problems":[{"kind":"unnatural","note":"\"疗法\" alone means any treatment (therapy); both examples have to add \"根治\" to express a cure. Use \"根治方法，特效药\"."}],"model":"claude-code"}
+{"key":"01a2738b-3702-7865-a6bd-477c47671fcb","sourceHash":"0ae84e1d5c0b2812","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3703-7a0c-91df-af8819193a3e","sourceHash":"4c7ab3973350d619","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3704-75e2-a828-7e14c97f1c4a","sourceHash":"35145a5a1acc32ed","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3705-7a51-9ce8-8139e61d15df","sourceHash":"4b72df3177b5ab8f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3706-70cc-9139-1449dc18a4ca","sourceHash":"337b54f5bcbd0462","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3706-70cc-9139-144c18c4ac40","sourceHash":"4433d52f074999f7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3707-7514-87bb-3910b1f93027","sourceHash":"fd6b5fdd03bd6e0c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3708-7304-95de-6ce747e26476","sourceHash":"07aca8d77a75def7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3708-7304-95de-6cea491eb741","sourceHash":"47f0a9d8de141b8a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370a-71e9-b00b-73e31e0b171b","sourceHash":"229620c6842b1983","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370c-7071-a710-8d86c03a315d","sourceHash":"f7939a7134b2701c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370d-70f9-82aa-45650f7b58f4","sourceHash":"baba1746770a9b79","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370e-7133-ab2c-60cf1c30bb0e","sourceHash":"4e29244ab1abba52","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370f-771c-bbff-b8c18bf1f985","sourceHash":"6b9ea48b55111d3d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3710-7c8f-8cdf-c7def323b0b9","sourceHash":"de61bc838c22238a","problems":[{"kind":"example","note":"Example 1: \"警方调查了那是合法生意，还是……\" is ungrammatical (调查了 + question clause). Use: \"警方查证那是合法生意，还是犯罪活动的幌子。\""}],"model":"claude-code"}
+{"key":"01a2738b-3712-7b6c-801d-67a2a9cf494d","sourceHash":"f646dd8494d32125","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3712-7b6c-801d-67a57cd2b5e2","sourceHash":"fa2eb5ba5a5fceb2","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3713-70bf-bc8a-711fead9042d","sourceHash":"225295ba2d3f1a51","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3714-78bd-9dcf-d89f16dd7f31","sourceHash":"f91b421c9b649fd2","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3715-770c-ac54-b820ed3fd41c","sourceHash":"4e5b0792cb0955d4","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3716-7f83-b797-c19a1114972b","sourceHash":"61c3464722f07885","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3717-758a-a6b5-c2428a1d9fce","sourceHash":"50b114d2b06f8108","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3719-746a-8601-305b212f3ea5","sourceHash":"f43ffb390963f073","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371a-7f2c-881e-a3bc56e95c5c","sourceHash":"d1fb0cf7304a80e3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371b-7c26-96b8-444cdaf74cad","sourceHash":"122124de3d52d9ad","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371b-7c26-96b8-444f8e32955e","sourceHash":"86741272a4419fe0","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371c-7e2a-ba20-82285906e91f","sourceHash":"f797e6fc9244951b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371d-7222-a7f3-3897461fbbef","sourceHash":"e449d33e1edc06e3","problems":[{"kind":"unnatural","note":"The general equivalent \"探索\" is missing: \"space exploration\" is 太空探索, and neither 探险 (adventure trip) nor 勘探 (prospecting for minerals) fits it. Use \"探索，探险\"."},{"kind":"example","note":"Example 1: \"太空探险\" suggests an adventure. Use: \"太空探索让我们对月球和其他行星有了很多了解。\""}],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba249e0bdca","sourceHash":"90344f219423d3ae","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba58ab529a0","sourceHash":"1bbe1b848b190ee1","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3720-75ff-b4ed-cdf8a3aa8a7d","sourceHash":"4556f2c88487b2ea","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3720-75ff-b4ed-cdfb48f5a8ba","sourceHash":"39ac8ce044e1ffc0","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3721-78b3-8269-af68595103c5","sourceHash":"9a57d85799a938c7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3723-72a9-aabd-2d42c4c0165b","sourceHash":"fc47f3b826937bb5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3723-72a9-aabd-2d457e973371","sourceHash":"a9c2402ebe7893d3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3724-7fe0-be96-59dfc696d58f","sourceHash":"02550ac155a4b4a3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3725-73e7-abb7-9772d100db24","sourceHash":"6327b44f6bcc1ded","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3727-77a0-8081-37400a002e38","sourceHash":"30e663f34f407100","problems":[{"kind":"definition","note":"The sentence is broken: \"为预防或发现犯罪，尤指警方或政府对人或地点进行的严密观察\". Use: \"对人或地点进行的严密观察，尤指警方或政府为预防或发现犯罪而进行的观察。\""},{"kind":"example","note":"Example 2: \"减少他们的隐私\" is a word-for-word collocation. Use: \"许多市民担心摄像头监控会侵犯他们的隐私。\""}],"model":"claude-code"}
+{"key":"01a2738b-3728-7b36-9287-732783fa3c1b","sourceHash":"df3476f46a6fdd1b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba5fb82e116","sourceHash":"3c8d4cf1f79a04b2","problems":[{"kind":"example","note":"Example 2: \"申请录取\" is not idiomatic; one applies for 入学, and 录取 is the school's decision. Use: \"学生申请入学时必须提交自己的学校成绩。\""}],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba82d24e75f","sourceHash":"b9b72d41d788b290","problems":[{"kind":"definition","note":"\"某人同意有关自己的……属实的说法\" mistranslates \"agrees that ... is true\" and is hard to parse. Use: \"某人承认有关自己的不好或丢脸的事情属实的话或声明。\""}],"model":"claude-code"}
+{"key":"01a2738b-372b-74cb-89a4-79b2aca5b075","sourceHash":"328237956509854d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372c-7834-8bfd-87ab85817661","sourceHash":"67fccac61f6745bb","problems":[{"kind":"example","note":"Example 2: for individual employees mainland Chinese says 工作效率, not 生产力 (productive forces). Use: \"定时休息的员工往往比疲惫不堪的同事工作效率更高。\""}],"model":"claude-code"}
+{"key":"01a2738b-372d-77d9-8079-29306cf9d3f5","sourceHash":"573c4171e70b3634","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372e-7244-9263-7033e95e02c4","sourceHash":"bc932ec06d834150","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372e-7244-9263-70361986e2ef","sourceHash":"ad82e99fe5c61887","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372f-70c0-83e0-32d4c26bb65c","sourceHash":"1cb3349c72236300","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3730-74e5-b869-3308b02878d4","sourceHash":"dd7d2a0b3b0145b5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3731-7ccb-92ee-c12fc8402497","sourceHash":"b5700adc31da73f4","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3732-75ca-b26c-99e3e4ee81e3","sourceHash":"38a89d203041b4dc","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3733-736b-9029-3b59986582cd","sourceHash":"ab232601b93affda","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3735-7267-95fa-c2731f195240","sourceHash":"5a6025b07b2df310","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3736-783f-8fbd-9bc39827ee26","sourceHash":"e7c412bc02fb01cd","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3737-75c1-a306-5135c0cfe619","sourceHash":"5833e967f9bb2b6e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3738-7b23-8809-a5b144b66a22","sourceHash":"25d8af58db0c0acd","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3739-7f90-b7b3-9187eccd1056","sourceHash":"3a284216c59c3650","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373a-7631-8caf-350a96f3be6b","sourceHash":"2bd357d85d7fa525","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373b-798d-9e10-518f0ff19a0b","sourceHash":"d443ef5ecc9da846","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373b-798d-9e10-519245cc9a8c","sourceHash":"d733aca2e4ad8228","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373c-7c20-a4c6-336e5f6746f7","sourceHash":"3839dee2091bf708","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373e-74ba-b1d3-4ecf422b41fa","sourceHash":"86b160a5a18c5b8b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373f-7e70-9d71-487ea884a256","sourceHash":"7c4ae65e67b2b8d2","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3741-7bf4-a40b-3b43b9400a4f","sourceHash":"8657c8ec82c75e5d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3742-76a8-8f73-25f38de1f3e7","sourceHash":"86b0bccf20a877f2","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3743-7ddf-9046-1472d04b3339","sourceHash":"0331184e327c2f28","problems":[{"kind":"example","note":"Example 2: \"从事相当的工作\" is unnatural without saying what it is comparable to. Use: \"在许多行业，女性与男性从事相当的工作，收入却仍然低于男性。\""}],"model":"claude-code"}
+{"key":"01a2738b-3744-7abe-aeb7-3505c9d1cb82","sourceHash":"63d1d06fe9dfab92","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3745-7064-bf9d-57c5598d1fb0","sourceHash":"a150d2806eefed49","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3747-7c13-a3fb-15e326f2e639","sourceHash":"f10d4bb764420d00","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3747-7c13-a3fb-15e675b55fb2","sourceHash":"91d6a537e49ca7cd","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3748-772e-af61-75caa88f4b2e","sourceHash":"8cd0ccf891ba1078","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3749-70ad-9d38-c07fd2dde1d7","sourceHash":"6b690be78f68b38e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374a-7112-b495-2b5c5b2c2da5","sourceHash":"e544a52b9c23eb59","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374c-7f98-a238-d2aeb105d7d1","sourceHash":"606887a2ed395aad","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374d-74e1-a5dc-b2425bd5b13b","sourceHash":"21c97fe62b7445eb","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374f-780d-a745-01ce59f6efb6","sourceHash":"6d461e75be19a590","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3750-78d9-b672-a1206f47d603","sourceHash":"fdd2b22c8c67cef8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3750-78d9-b672-a12311e339ab","sourceHash":"7bfd891706d1fbd7","problems":[{"kind":"example","note":"Example 1: \"地球绕太阳的轨道运行一周\" reads as the Earth circling the sun's orbit. Use: \"地球沿轨道绕太阳运行一周需要一年。\""}],"model":"claude-code"}
+{"key":"01a2738b-3751-7c5e-8d30-d0e96524308f","sourceHash":"14549697c2983159","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3752-7684-a3fc-2753de10c8ce","sourceHash":"55ea9185fdbeefe1","problems":[{"kind":"example","note":"Example 2: \"并相应地穿衣\" is word-for-word and unnatural. Use: \"出行前看一下天气预报，并据此选择合适的衣着。\""}],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49e89cd8e340","sourceHash":"805d77a0e25cb9f7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49ebcdf8f914","sourceHash":"4750bb2125d70434","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3754-78aa-b222-42d765b13a98","sourceHash":"570b1eb2efbcd4e5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3755-7018-88b4-bc65097544fb","sourceHash":"8d26bd8feb4dcb97","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3756-7e06-83d9-15911b8fd918","sourceHash":"fb996d5b5ef8e104","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375c-7982-ae0f-90b6bbf1e0be","sourceHash":"76b06802f0ceea2a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375d-7e63-805c-85626896fed4","sourceHash":"3977fc4f02d04af9","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375e-7264-9576-132128f661f1","sourceHash":"0804837119a46683","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375f-7e96-8563-8621cf883e7e","sourceHash":"153c9061db11f700","problems":[{"kind":"example","note":"Example 1: \"形成的一种适应\" is unnatural, since 适应 is not a countable feature. Use: \"厚厚的白色皮毛是帮助北极熊在严寒中生存的一种适应性特征。\" Example 2 is stiff too; use: \"沿海城市要适应海平面上升，将耗资巨大。\""}],"model":"claude-code"}
+{"key":"01a2738b-3760-7118-9476-b908bdad6d6f","sourceHash":"1364644b7ff5cce8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3760-7118-9476-b90bd4c189e6","sourceHash":"ffe6606280b169c7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3761-7b97-bf16-2e5ce18bbfee","sourceHash":"2d0f8f92ae083925","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3762-78fd-ba27-c58ce0758027","sourceHash":"dba1f94b4cbbac0a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3763-7d37-9314-e4b355ae770b","sourceHash":"4451fcf8bc9c296f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3764-7f77-b92a-53d1d1933ebf","sourceHash":"0afbc4f0dcf283bf","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3765-72b4-a95c-14b120339cc3","sourceHash":"9f200c45925bde4a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3766-7ea9-ab97-3903b0d023ac","sourceHash":"d6ab2e264bb892b9","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3768-7ee6-9d08-bbd83ada22c5","sourceHash":"b6015b37a1bf2948","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3769-71cf-aa4d-7f79f052bde3","sourceHash":"365e263b303e8ebf","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376a-7e8c-a966-d6d4d58aa0bc","sourceHash":"1943c3bbed68b7ac","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376b-7b1b-b5f1-ee108f45c5e2","sourceHash":"07e7811406a53c6f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376c-709c-8ce3-d47161d7a54b","sourceHash":"a8d4667e09d69c5a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376d-7424-94d1-0b6c9990f50b","sourceHash":"5e35b4fbe66ab8c2","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376e-794f-b197-2702f2bad89d","sourceHash":"5a563360fd882814","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376f-7c91-8dd8-4ed339c123fb","sourceHash":"8d26e4a3754be1aa","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3770-7c80-a58b-8f4a615b2c6b","sourceHash":"3d0544322e0b06d7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3771-77d0-bad3-809d5c4b692f","sourceHash":"9a7511a516784651","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3773-7023-9303-9ac445036bae","sourceHash":"6f2c036ec78abb2d","problems":[],"model":"claude-code"}
+{"key":"01a2738d-67bd-7568-ac4f-0ef333a64066","sourceHash":"3e6041d5d179104c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3775-73d2-b17c-aecbb9dd1d43","sourceHash":"d4f51884cf964d16","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f4-7e7b-ab00-4b367173cba8","sourceHash":"63d0d5a327c2d2cd","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f6-78b9-acee-16280b1e63dd","sourceHash":"458a8757d9505e3c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3701-7888-82fb-f67fa0e19cf2","sourceHash":"f325c64470738281","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3702-7865-a6bd-477c47671fcb","sourceHash":"0ae84e1d5c0b2812","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3710-7c8f-8cdf-c7def323b0b9","sourceHash":"5d8c475e830dd918","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3712-7b6c-801d-67a2a9cf494d","sourceHash":"f646dd8494d32125","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371d-7222-a7f3-3897461fbbef","sourceHash":"27d99b40f0284ccc","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba249e0bdca","sourceHash":"90344f219423d3ae","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3727-77a0-8081-37400a002e38","sourceHash":"d82beac330325dfe","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba5fb82e116","sourceHash":"1f28c2b53a1c1987","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba82d24e75f","sourceHash":"605a67d0a8d56ea6","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372c-7834-8bfd-87ab85817661","sourceHash":"b57af4a94c1a3818","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3743-7ddf-9046-1472d04b3339","sourceHash":"2851d96a180e5b97","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3750-78d9-b672-a12311e339ab","sourceHash":"51a245089818ba94","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3752-7684-a3fc-2753de10c8ce","sourceHash":"14370a8dda255160","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49e89cd8e340","sourceHash":"805d77a0e25cb9f7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375f-7e96-8563-8621cf883e7e","sourceHash":"e39438c80a7a5398","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3760-7118-9476-b908bdad6d6f","sourceHash":"1364644b7ff5cce8","problems":[],"model":"claude-code"}

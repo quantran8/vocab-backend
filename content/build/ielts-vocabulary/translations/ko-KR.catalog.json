@@ -1,0 +1,65 @@
+{
+  "sourceHash": "d99ac6de982c3286",
+  "collection": {
+    "title": "IELTS 어휘",
+    "description": "IELTS에 유용한 학술 및 주제별 단어 (B1~C2). 일상 영어의 기초가 필요해요."
+  },
+  "topics": {
+    "environment-climate": {
+      "title": "환경과 기후",
+      "description": "자연, 오염, 에너지, 기후 변화."
+    },
+    "education-learning": {
+      "title": "교육과 학습",
+      "description": "학교, 대학, 사람들이 배우는 방식."
+    },
+    "health-lifestyle": {
+      "title": "건강과 생활 방식",
+      "description": "질병, 의학, 식단, 건강한 습관."
+    },
+    "technology-innovation": {
+      "title": "기술과 혁신",
+      "description": "기기, 컴퓨팅, 새로운 발명."
+    },
+    "work-economy": {
+      "title": "일과 경제",
+      "description": "직업, 기업, 돈, 무역."
+    },
+    "society-social-issues": {
+      "title": "사회와 사회 문제",
+      "description": "사람, 인간관계, 평등, 사회 변화."
+    },
+    "government-law-crime": {
+      "title": "정부, 법, 범죄",
+      "description": "정치, 규칙, 정의, 범죄."
+    },
+    "cities-housing-transport": {
+      "title": "도시, 주거, 교통",
+      "description": "도시 생활, 건물, 이동 수단."
+    },
+    "media-communication": {
+      "title": "미디어와 소통",
+      "description": "뉴스, 광고, 언어, 표현."
+    },
+    "culture-travel-globalisation": {
+      "title": "문화, 여행, 세계화",
+      "description": "문화유산, 예술, 관광, 연결된 세계."
+    },
+    "science-research": {
+      "title": "과학과 연구",
+      "description": "실험, 증거, 자연 과학."
+    },
+    "data-trends": {
+      "title": "데이터와 추세",
+      "description": "도표, 수치, 시간에 따른 변화 설명하기."
+    },
+    "argument-opinion": {
+      "title": "논증과 의견",
+      "description": "견해, 원인, 결과, 해결책 제시하기."
+    },
+    "academic-core": {
+      "title": "핵심 학술 어휘",
+      "description": "여러 학술 글에 두루 쓰이는 일반 단어."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "sourceHash": "d99ac6de982c3286",
+  "collection": {
+    "title": "Vocabulário para o IELTS",
+    "description": "Palavras acadêmicas e temáticas úteis para o IELTS, do B1 ao C2. É preciso ter uma base de inglês do dia a dia."
+  },
+  "topics": {
+    "environment-climate": {
+      "title": "Meio ambiente e clima",
+      "description": "Natureza, poluição, energia e mudanças climáticas."
+    },
+    "education-learning": {
+      "title": "Educação e aprendizagem",
+      "description": "Escolas, universidades e como as pessoas aprendem."
+    },
+    "health-lifestyle": {
+      "title": "Saúde e estilo de vida",
+      "description": "Doenças, medicina, alimentação e hábitos saudáveis."
+    },
+    "technology-innovation": {
+      "title": "Tecnologia e inovação",
+      "description": "Dispositivos, computação e novas invenções."
+    },
+    "work-economy": {
+      "title": "Trabalho e economia",
+      "description": "Empregos, empresas, dinheiro e comércio."
+    },
+    "society-social-issues": {
+      "title": "Sociedade e questões sociais",
+      "description": "Pessoas, relacionamentos, igualdade e mudança social."
+    },
+    "government-law-crime": {
+      "title": "Governo, leis e crime",
+      "description": "Política, regras, justiça e crime."
+    },
+    "cities-housing-transport": {
+      "title": "Cidades, moradia e transporte",
+      "description": "Vida urbana, construções e como se locomover."
+    },
+    "media-communication": {
+      "title": "Mídia e comunicação",
+      "description": "Notícias, publicidade, linguagem e expressão."
+    },
+    "culture-travel-globalisation": {
+      "title": "Cultura, viagens e globalização",
+      "description": "Patrimônio, artes, turismo e um mundo conectado."
+    },
+    "science-research": {
+      "title": "Ciência e pesquisa",
+      "description": "Experimentos, evidências e ciências naturais."
+    },
+    "data-trends": {
+      "title": "Dados e tendências",
+      "description": "Como descrever gráficos, números e mudanças ao longo do tempo."
+    },
+    "argument-opinion": {
+      "title": "Argumentos e opiniões",
+      "description": "Como expressar opiniões, causas, efeitos e soluções."
+    },
+    "academic-core": {
+      "title": "Vocabulário acadêmico essencial",
+      "description": "Palavras gerais presentes em todo tipo de texto acadêmico."
+    }
+  }
+}

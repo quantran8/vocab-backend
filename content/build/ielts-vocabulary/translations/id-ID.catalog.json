@@ -1,0 +1,65 @@
+{
+  "sourceHash": "d99ac6de982c3286",
+  "collection": {
+    "title": "Kosakata IELTS",
+    "description": "Kosakata akademik dan tematik yang berguna untuk IELTS, dari B1 hingga C2. Anda memerlukan dasar bahasa Inggris sehari-hari."
+  },
+  "topics": {
+    "environment-climate": {
+      "title": "Lingkungan & Iklim",
+      "description": "Alam, polusi, energi, dan perubahan iklim."
+    },
+    "education-learning": {
+      "title": "Pendidikan & Pembelajaran",
+      "description": "Sekolah, universitas, dan cara orang belajar."
+    },
+    "health-lifestyle": {
+      "title": "Kesehatan & Gaya Hidup",
+      "description": "Penyakit, pengobatan, pola makan, dan kebiasaan sehat."
+    },
+    "technology-innovation": {
+      "title": "Teknologi & Inovasi",
+      "description": "Perangkat, komputasi, dan penemuan baru."
+    },
+    "work-economy": {
+      "title": "Kerja & Ekonomi",
+      "description": "Pekerjaan, perusahaan, uang, dan perdagangan."
+    },
+    "society-social-issues": {
+      "title": "Masyarakat & Isu Sosial",
+      "description": "Manusia, hubungan, kesetaraan, dan perubahan sosial."
+    },
+    "government-law-crime": {
+      "title": "Pemerintah, Hukum & Kejahatan",
+      "description": "Politik, aturan, keadilan, dan kejahatan."
+    },
+    "cities-housing-transport": {
+      "title": "Kota, Hunian & Transportasi",
+      "description": "Kehidupan kota, bangunan, dan cara bepergian."
+    },
+    "media-communication": {
+      "title": "Media & Komunikasi",
+      "description": "Berita, iklan, bahasa, dan ekspresi."
+    },
+    "culture-travel-globalisation": {
+      "title": "Budaya, Wisata & Globalisasi",
+      "description": "Warisan budaya, seni, pariwisata, dan dunia yang saling terhubung."
+    },
+    "science-research": {
+      "title": "Sains & Penelitian",
+      "description": "Eksperimen, bukti, dan ilmu alam."
+    },
+    "data-trends": {
+      "title": "Data & Tren",
+      "description": "Menjelaskan grafik, angka, dan perubahan dari waktu ke waktu."
+    },
+    "argument-opinion": {
+      "title": "Argumen & Opini",
+      "description": "Menyampaikan pandangan, sebab, akibat, dan solusi."
+    },
+    "academic-core": {
+      "title": "Kosakata Akademik Inti",
+      "description": "Kata-kata umum yang ditemukan di berbagai teks akademik."
+    }
+  }
+}

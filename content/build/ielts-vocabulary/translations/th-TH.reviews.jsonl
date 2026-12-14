@@ -1,0 +1,148 @@
+{"key":"01a2738b-36f4-7e7b-ab00-4b367173cba8","sourceHash":"aa5788053e348ec3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f6-78b9-acee-16280b1e63dd","sourceHash":"29680b43d222bb03","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f6-78b9-acee-162b1f3ff111","sourceHash":"5432ba97bd34b3b0","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f7-75d0-9304-980ab4612221","sourceHash":"4dbccd3994b14f10","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f8-7ed8-b96e-83cf0c7c7309","sourceHash":"bd28672db4c31c32","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f9-7fc5-9ef3-bfe07d5d068f","sourceHash":"4691619a34a97f9c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fa-784b-b8cc-9dd700e8a54a","sourceHash":"d112f82ae5a3fb4d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fb-7d65-8d4c-86c11d3096ac","sourceHash":"b0c83a878f3a6d1f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fc-76b7-a1dc-d637482ebd86","sourceHash":"975233cc84bde05a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36ff-7ece-aa1f-32e8ac886aa5","sourceHash":"eb24e631baffd44d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3700-724f-a82f-9169b7d2b837","sourceHash":"6c7ea658da3b3bc4","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3701-7888-82fb-f67fa0e19cf2","sourceHash":"3324d408face9ef4","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3702-7865-a6bd-477c47671fcb","sourceHash":"266bcdf8ac4d010a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3703-7a0c-91df-af8819193a3e","sourceHash":"8c845ab2de187ba9","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3704-75e2-a828-7e14c97f1c4a","sourceHash":"3371b30b6cedf655","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3705-7a51-9ce8-8139e61d15df","sourceHash":"ddc9cf5281f1a2ae","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3706-70cc-9139-1449dc18a4ca","sourceHash":"ce763944dbb1507a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3706-70cc-9139-144c18c4ac40","sourceHash":"174b641a272fc8ee","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3707-7514-87bb-3910b1f93027","sourceHash":"dc4d5d8111d80aff","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3708-7304-95de-6ce747e26476","sourceHash":"437aa582ee90cead","problems":[{"kind":"unnatural","note":"สภาพจิตใจ is a person's emotional or mental condition (good or bad), not how a group thinks. Replace it: 「วิธีคิด, จิตวิทยา (ของคนหรือกลุ่มคน)」."}],"model":"claude-code"}
+{"key":"01a2738b-3708-7304-95de-6cea491eb741","sourceHash":"aa40229dae6e58a9","problems":[{"kind":"wrong_sense","note":"โดยรวม means \"overall, on the whole\", not \"shared or done by all members\". Use 「ร่วมกัน, ของส่วนรวม」."}],"model":"claude-code"}
+{"key":"01a2738b-370a-71e9-b00b-73e31e0b171b","sourceHash":"2e07b8c0c7bd77c5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370c-7071-a710-8d86c03a315d","sourceHash":"1d264b8ce82b1d3d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370d-70f9-82aa-45650f7b58f4","sourceHash":"2da8aa05df7016ef","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370e-7133-ab2c-60cf1c30bb0e","sourceHash":"a4b1797191aa6b3b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370f-771c-bbff-b8c18bf1f985","sourceHash":"d730b4fe0c119388","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3710-7c8f-8cdf-c7def323b0b9","sourceHash":"90acb804800a6f6d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3712-7b6c-801d-67a2a9cf494d","sourceHash":"7887e1256d998a3f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3712-7b6c-801d-67a57cd2b5e2","sourceHash":"2b1b12bde87e73bf","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3713-70bf-bc8a-711fead9042d","sourceHash":"3613d1529ded8a2e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3714-78bd-9dcf-d89f16dd7f31","sourceHash":"ea437d8e77db5fa0","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3715-770c-ac54-b820ed3fd41c","sourceHash":"506bf32f7a2590a8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3716-7f83-b797-c19a1114972b","sourceHash":"a1864e13153a48b2","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3717-758a-a6b5-c2428a1d9fce","sourceHash":"2994c1641e9182e1","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3719-746a-8601-305b212f3ea5","sourceHash":"62f945b144ef9643","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371a-7f2c-881e-a3bc56e95c5c","sourceHash":"5290d12a03596461","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371b-7c26-96b8-444cdaf74cad","sourceHash":"c888511aa5002fcb","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371b-7c26-96b8-444f8e32955e","sourceHash":"00e13150c05f6793","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371c-7e2a-ba20-82285906e91f","sourceHash":"242b6e91dea4cd67","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371d-7222-a7f3-3897461fbbef","sourceHash":"8e682532ca771a9e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba249e0bdca","sourceHash":"e6f5e25b2dd35d87","problems":[{"kind":"example","note":"Example 2: a novel does not 「นำเสนอการศึกษาเจาะลึกที่ชวนคิด」; this reads as a research study. Better: 「นวนิยายเรื่องนี้นำเสนอการสำรวจประเด็นเรื่องอัตลักษณ์และความหมายของการเป็นส่วนหนึ่งของสังคมอย่างลึกซึ้ง」"}],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba58ab529a0","sourceHash":"12e3b89b3bfb3e06","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3720-75ff-b4ed-cdf8a3aa8a7d","sourceHash":"ef29b5c04f411217","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3720-75ff-b4ed-cdfb48f5a8ba","sourceHash":"4047a81c028c7150","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3721-78b3-8269-af68595103c5","sourceHash":"0d27b62feab9be96","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3723-72a9-aabd-2d42c4c0165b","sourceHash":"34ac25c688e7aedf","problems":[{"kind":"example","note":"Both examples attach โดยตั้งใจ mechanically: 「ตัดสินใจโดยตั้งใจว่า」 and 「พยายามโดยตั้งใจที่จะ」 are not natural Thai. Better: 「บางครอบครัวตั้งใจเลือกที่จะใช้ชีวิตโดยไม่มีรถยนต์」 and 「เขาตั้งใจพยายามพูดให้ช้าลงระหว่างการนำเสนอ」."}],"model":"claude-code"}
+{"key":"01a2738b-3723-72a9-aabd-2d457e973371","sourceHash":"2a8e8df019de8893","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3724-7fe0-be96-59dfc696d58f","sourceHash":"a143f00f75d1281b","problems":[{"kind":"unnatural","note":"แปลกใหม่พลิกโฉม is not an expression Thai speakers use; it is two words put together. Use 「ปฏิวัติวงการ, พลิกโฉมวงการ」."}],"model":"claude-code"}
+{"key":"01a2738b-3725-73e7-abb7-9772d100db24","sourceHash":"0d57cd6f14a7f2be","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3727-77a0-8081-37400a002e38","sourceHash":"273704f61888742a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3728-7b36-9287-732783fa3c1b","sourceHash":"2980491f2da12608","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba5fb82e116","sourceHash":"b2bb6d443a512344","problems":[{"kind":"example","note":"Example 1: 「ได้รับเข้าเรียนใน」 is ungrammatical (ได้รับ needs a noun). Better: 「เธอสอบผ่านและได้รับการตอบรับเข้าเรียนในมหาวิทยาลัยที่มีชื่อเสียง」"}],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba82d24e75f","sourceHash":"cc3290baaaf534be","problems":[{"kind":"example","note":"Example 2: 「จากการยอมรับของบริษัทเอง บริษัทได้…」 is word-for-word translationese. Better: 「บริษัทยอมรับเองว่าได้เพิกเฉยต่อคำเตือนด้านความปลอดภัยหลายครั้ง」"}],"model":"claude-code"}
+{"key":"01a2738b-372b-74cb-89a4-79b2aca5b075","sourceHash":"293258c453ea9733","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372c-7834-8bfd-87ab85817661","sourceHash":"5fc4e5ccb1cf55a8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372d-77d9-8079-29306cf9d3f5","sourceHash":"d0821bf9546286a7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372e-7244-9263-7033e95e02c4","sourceHash":"e1f70dcfacb9f9f8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372e-7244-9263-70361986e2ef","sourceHash":"4efed3a895582055","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372f-70c0-83e0-32d4c26bb65c","sourceHash":"f04302639284f634","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3730-74e5-b869-3308b02878d4","sourceHash":"bb894adba3e4ddf0","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3731-7ccb-92ee-c12fc8402497","sourceHash":"7b047370458bee1c","problems":[{"kind":"example","note":"Example 2: 「จะแพร่กระจายได้ไม่ง่ายอีกต่อไป」 has unnatural word order. Better: 「ไวรัสก็จะไม่สามารถแพร่กระจายได้ง่ายอีกต่อไป」"}],"model":"claude-code"}
+{"key":"01a2738b-3732-75ca-b26c-99e3e4ee81e3","sourceHash":"21d05410ec4f143d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3733-736b-9029-3b59986582cd","sourceHash":"26b5a98af16109c7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3735-7267-95fa-c2731f195240","sourceHash":"ef468235cccf82c9","problems":[{"kind":"example","note":"Example 2: แบบสำรวจ is the questionnaire form, not the survey, so 「จำนวนคนในแบบสำรวจ」 is wrong. Better: 「จำนวนผู้ตอบแบบสำรวจน้อยเกินกว่าจะให้ผลลัพธ์ที่มีความหมาย」"}],"model":"claude-code"}
+{"key":"01a2738b-3736-783f-8fbd-9bc39827ee26","sourceHash":"113705711dc48fae","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3737-75c1-a306-5135c0cfe619","sourceHash":"a94cd07829824ff8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3738-7b23-8809-a5b144b66a22","sourceHash":"ec4ee201c0845b81","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3739-7f90-b7b3-9187eccd1056","sourceHash":"66e30a302af4b61a","problems":[{"kind":"unnatural","note":"ฝูง is a herd, flock or swarm; it is not used for plants or coral, nor for an ant colony with its queen. Use 「โคโลนี, กลุ่ม (สัตว์หรือพืช)」, and in example 1 「มดเพียงโคโลนีเดียวอาจมีมดงานหลายพันตัวและนางพญาหนึ่งตัว」."}],"model":"claude-code"}
+{"key":"01a2738b-373a-7631-8caf-350a96f3be6b","sourceHash":"91fcb0d595ebff4c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373b-798d-9e10-518f0ff19a0b","sourceHash":"5f6b7267de886fba","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373b-798d-9e10-519245cc9a8c","sourceHash":"4e32358f579d2d42","problems":[{"kind":"example","note":"Example 2: a news \"story\" is ข่าว, not เรื่องราว (a tale). Better: 「งานข่าวที่ดีจะตรวจสอบข้อเท็จจริงก่อนเผยแพร่ข่าว」"}],"model":"claude-code"}
+{"key":"01a2738b-373c-7c20-a4c6-336e5f6746f7","sourceHash":"06ea285cbee34c9f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373e-74ba-b1d3-4ecf422b41fa","sourceHash":"fd9029ec25fea026","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373f-7e70-9d71-487ea884a256","sourceHash":"c78616a10c412a90","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3741-7bf4-a40b-3b43b9400a4f","sourceHash":"b14979b9008ea036","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3742-76a8-8f73-25f38de1f3e7","sourceHash":"80143d49b3231649","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3743-7ddf-9046-1472d04b3339","sourceHash":"039312ba0b1b3341","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3744-7abe-aeb7-3505c9d1cb82","sourceHash":"415b59a7b7826556","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3745-7064-bf9d-57c5598d1fb0","sourceHash":"20046e9fe763f6a9","problems":[{"kind":"not_an_equivalent","note":"「เล็กน้อยจนสังเกตยาก」 is an explanation, and แยบยล alone means \"ingenious, cunning\". Use 「ละเอียดอ่อน, แนบเนียน」; example 2 can then read 「ความแตกต่างระหว่างสองคำนี้ละเอียดอ่อนมาก ผู้เรียนจึงมักสับสน」."}],"model":"claude-code"}
+{"key":"01a2738b-3747-7c13-a3fb-15e326f2e639","sourceHash":"b7f5f6fd05127914","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3747-7c13-a3fb-15e675b55fb2","sourceHash":"c2df0daee0b1cc18","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3748-772e-af61-75caa88f4b2e","sourceHash":"0b475dee4bd0e541","problems":[{"kind":"not_an_equivalent","note":"「ความสามารถในการทนต่อสิ่งต่าง ๆ」 is a definition, not an equivalent. Use 「ความทนทาน, ความทน (ต่อยาหรือสภาพแวดล้อม)」."}],"model":"claude-code"}
+{"key":"01a2738b-3749-70ad-9d38-c07fd2dde1d7","sourceHash":"1b6252097507b029","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374a-7112-b495-2b5c5b2c2da5","sourceHash":"30ab11a38ef04416","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374c-7f98-a238-d2aeb105d7d1","sourceHash":"91e187d1d08f7853","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374d-74e1-a5dc-b2425bd5b13b","sourceHash":"05636ab3fbe8f70d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374f-780d-a745-01ce59f6efb6","sourceHash":"e5e7b54e177b0555","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3750-78d9-b672-a1206f47d603","sourceHash":"4d9d7288b4b0317b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3750-78d9-b672-a12311e339ab","sourceHash":"fda131c4c2a4d623","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3751-7c5e-8d30-d0e96524308f","sourceHash":"43b5bb8a670578d1","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3752-7684-a3fc-2753de10c8ce","sourceHash":"1def3876bac187c9","problems":[{"kind":"example","note":"Example 1: 「วางแผนบทเรียนให้สอดคล้องกัน」 says the lessons should be consistent with each other, not adapted to the students. Better: 「ครูควรวางแผนบทเรียนให้เหมาะสมกับความแตกต่างนั้น」"},{"kind":"unnatural","note":"For the same reason ให้สอดคล้องกัน (\"consistent with each other\") is misleading in meaningText. Use 「ให้เหมาะสม, ตามความเหมาะสม」."}],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49e89cd8e340","sourceHash":"f7b670c2acd931b8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49ebcdf8f914","sourceHash":"1d591f0576b79818","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3754-78aa-b222-42d765b13a98","sourceHash":"d986cfa3dba1948b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3755-7018-88b4-bc65097544fb","sourceHash":"81d9ef9bc71eca0e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3756-7e06-83d9-15911b8fd918","sourceHash":"ab0d6ecfddbcb5ca","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375c-7982-ae0f-90b6bbf1e0be","sourceHash":"e2000b30762fc356","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375d-7e63-805c-85626896fed4","sourceHash":"957459c185eefe7c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375e-7264-9576-132128f661f1","sourceHash":"dcabba7efcc70537","problems":[{"kind":"example","note":"Example 1: อวยพร is to give good wishes to people; a building is not อวยพร. Better: 「นักบวชประกอบพิธีกรรมโบราณเพื่อความเป็นสิริมงคลแก่วิหารแห่งใหม่」"}],"model":"claude-code"}
+{"key":"01a2738b-375f-7e96-8563-8621cf883e7e","sourceHash":"cc6887bd173158b3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3760-7118-9476-b908bdad6d6f","sourceHash":"2ab7b0376c8bb07c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3760-7118-9476-b90bd4c189e6","sourceHash":"4e1cba04c069fbdf","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3761-7b97-bf16-2e5ce18bbfee","sourceHash":"fc6dcf965ffc8168","problems":[{"kind":"wrong_sense","note":"พอสมควร means \"fairly, to a moderate degree\", weaker than \"by a large amount\"; prices that almost double did not rise พอสมควร. Use 「อย่างมาก, มากทีเดียว」."},{"kind":"example","note":"Example 2: in 「เร็วกว่าขบวนเดิมที่ถูกแทนที่อย่างมาก」, อย่างมาก attaches to ถูกแทนที่. Better: 「รถไฟขบวนใหม่เร็วกว่าขบวนเดิมอย่างมาก」"}],"model":"claude-code"}
+{"key":"01a2738b-3762-78fd-ba27-c58ce0758027","sourceHash":"09900f4c982fff33","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3763-7d37-9314-e4b355ae770b","sourceHash":"c2b9eefc106c855c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3764-7f77-b92a-53d1d1933ebf","sourceHash":"cda1734536de6177","problems":[{"kind":"example","note":"Example 2: 「เป็นเรื่องไม่เกี่ยวข้อง หากเขาหรือเธอมี…」 is translationese. Better: 「อายุของคนทำงานไม่ใช่เรื่องที่เกี่ยวข้อง หากมีทักษะที่เหมาะสม」"}],"model":"claude-code"}
+{"key":"01a2738b-3765-72b4-a95c-14b120339cc3","sourceHash":"fc9324cfea83e232","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3766-7ea9-ab97-3903b0d023ac","sourceHash":"4db5044547097a9d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3768-7ee6-9d08-bbd83ada22c5","sourceHash":"581696d4eaadc3c4","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3769-71cf-aa4d-7f79f052bde3","sourceHash":"cd30d946289ce174","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376a-7e8c-a966-d6d4d58aa0bc","sourceHash":"d46881629b898894","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376b-7b1b-b5f1-ee108f45c5e2","sourceHash":"683bb00a294a0090","problems":[{"kind":"unnatural","note":"ความใกล้ชิด is emotional closeness or intimacy, and the hint does not make it usable for distance. Use 「ความใกล้, การอยู่ใกล้」."},{"kind":"example","note":"Example 2: 「เพราะความใกล้กับมหาวิทยาลัย」 is unnatural. Better: 「นักศึกษาหลายคนเลือกอพาร์ตเมนต์นี้เพราะอยู่ใกล้มหาวิทยาลัย」"}],"model":"claude-code"}
+{"key":"01a2738b-376c-709c-8ce3-d47161d7a54b","sourceHash":"ab1eb4ba1fea290b","problems":[{"kind":"unnatural","note":"ส่วนที่เหลือ normally means \"the rest, the remainder\", not an excess over need. Use 「ส่วนเกิน, ส่วนที่เกินความต้องการ」."}],"model":"claude-code"}
+{"key":"01a2738b-376d-7424-94d1-0b6c9990f50b","sourceHash":"d4a2d6014c397cbe","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376e-794f-b197-2702f2bad89d","sourceHash":"e3bd092ecc83daeb","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376f-7c91-8dd8-4ed339c123fb","sourceHash":"c52d339a8e48ca21","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3770-7c80-a58b-8f4a615b2c6b","sourceHash":"ad75086eda363c11","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3771-77d0-bad3-809d5c4b692f","sourceHash":"607fadf3592de36f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3773-7023-9303-9ac445036bae","sourceHash":"38aea7063d944ed4","problems":[],"model":"claude-code"}
+{"key":"01a2738d-67bd-7568-ac4f-0ef333a64066","sourceHash":"d5f64158b9fcf44a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3775-73d2-b17c-aecbb9dd1d43","sourceHash":"cfb93a0d6bb309c8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3707-7514-87bb-3910b1f93027","sourceHash":"dc4d5d8111d80aff","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3708-7304-95de-6ce747e26476","sourceHash":"ccba409829bb6c74","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3708-7304-95de-6cea491eb741","sourceHash":"a705d19cdb8c0e7d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371d-7222-a7f3-3897461fbbef","sourceHash":"8e682532ca771a9e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba249e0bdca","sourceHash":"89ee93cfb677730e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3721-78b3-8269-af68595103c5","sourceHash":"0d27b62feab9be96","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3723-72a9-aabd-2d42c4c0165b","sourceHash":"e933548841fdd2bc","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3724-7fe0-be96-59dfc696d58f","sourceHash":"c7faf98d934d6254","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3725-73e7-abb7-9772d100db24","sourceHash":"0d57cd6f14a7f2be","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba5fb82e116","sourceHash":"06f6783fd6a2a82e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba82d24e75f","sourceHash":"f1c128292ec24734","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3731-7ccb-92ee-c12fc8402497","sourceHash":"77459109cdb35468","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3732-75ca-b26c-99e3e4ee81e3","sourceHash":"21d05410ec4f143d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3735-7267-95fa-c2731f195240","sourceHash":"e6486c3058291fd9","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3738-7b23-8809-a5b144b66a22","sourceHash":"ec4ee201c0845b81","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3739-7f90-b7b3-9187eccd1056","sourceHash":"f8bbac50b9ebfb07","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373b-798d-9e10-519245cc9a8c","sourceHash":"447d85d59feb8ee3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3745-7064-bf9d-57c5598d1fb0","sourceHash":"ad3bacb1b595401d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3747-7c13-a3fb-15e675b55fb2","sourceHash":"c2df0daee0b1cc18","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3748-772e-af61-75caa88f4b2e","sourceHash":"f1291e833ddd4dbe","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3752-7684-a3fc-2753de10c8ce","sourceHash":"95ae34516cbd0bd2","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49e89cd8e340","sourceHash":"f7b670c2acd931b8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375e-7264-9576-132128f661f1","sourceHash":"2682d8b4dce6eaa8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3761-7b97-bf16-2e5ce18bbfee","sourceHash":"f38816f6e8d68d90","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3764-7f77-b92a-53d1d1933ebf","sourceHash":"fec5f46faf78678c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376b-7b1b-b5f1-ee108f45c5e2","sourceHash":"6a08eb884acc7c44","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376c-709c-8ce3-d47161d7a54b","sourceHash":"2665f7944c9f6426","problems":[],"model":"claude-code"}

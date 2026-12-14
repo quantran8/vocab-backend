@@ -1,0 +1,65 @@
+{
+  "sourceHash": "d99ac6de982c3286",
+  "collection": {
+    "title": "Vocabulario para el IELTS",
+    "description": "Palabras académicas y temáticas útiles para el IELTS, del B1 al C2. Necesitas una base de inglés cotidiano."
+  },
+  "topics": {
+    "environment-climate": {
+      "title": "Medio ambiente y clima",
+      "description": "Naturaleza, contaminación, energía y cambio climático."
+    },
+    "education-learning": {
+      "title": "Educación y aprendizaje",
+      "description": "Escuelas, universidades y cómo aprende la gente."
+    },
+    "health-lifestyle": {
+      "title": "Salud y estilo de vida",
+      "description": "Enfermedades, medicina, alimentación y hábitos saludables."
+    },
+    "technology-innovation": {
+      "title": "Tecnología e innovación",
+      "description": "Dispositivos, informática y nuevos inventos."
+    },
+    "work-economy": {
+      "title": "Trabajo y economía",
+      "description": "Empleos, empresas, dinero y comercio."
+    },
+    "society-social-issues": {
+      "title": "Sociedad y problemas sociales",
+      "description": "Personas, relaciones, igualdad y cambio social."
+    },
+    "government-law-crime": {
+      "title": "Gobierno, leyes y delincuencia",
+      "description": "Política, normas, justicia y delitos."
+    },
+    "cities-housing-transport": {
+      "title": "Ciudades, vivienda y transporte",
+      "description": "Vida urbana, edificios y cómo desplazarse."
+    },
+    "media-communication": {
+      "title": "Medios y comunicación",
+      "description": "Noticias, publicidad, lenguaje y expresión."
+    },
+    "culture-travel-globalisation": {
+      "title": "Cultura, viajes y globalización",
+      "description": "Patrimonio, artes, turismo y un mundo conectado."
+    },
+    "science-research": {
+      "title": "Ciencia e investigación",
+      "description": "Experimentos, evidencia y ciencias naturales."
+    },
+    "data-trends": {
+      "title": "Datos y tendencias",
+      "description": "Cómo describir gráficas, cifras y cambios a lo largo del tiempo."
+    },
+    "argument-opinion": {
+      "title": "Argumentos y opiniones",
+      "description": "Cómo expresar opiniones, causas, efectos y soluciones."
+    },
+    "academic-core": {
+      "title": "Vocabulario académico básico",
+      "description": "Palabras generales presentes en todo tipo de textos académicos."
+    }
+  }
+}

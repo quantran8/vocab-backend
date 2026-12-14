@@ -1,0 +1,144 @@
+{"key":"01a2738b-36f4-7e7b-ab00-4b367173cba8","sourceHash":"d077180aa86bbc03","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f6-78b9-acee-16280b1e63dd","sourceHash":"d3365982d66b0fec","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f6-78b9-acee-162b1f3ff111","sourceHash":"49b01f9239f28d85","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f7-75d0-9304-980ab4612221","sourceHash":"1544dc1a004c0f1b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f8-7ed8-b96e-83cf0c7c7309","sourceHash":"c07c4058633c083c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f9-7fc5-9ef3-bfe07d5d068f","sourceHash":"1311749f2fedff5f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fa-784b-b8cc-9dd700e8a54a","sourceHash":"5d6d52047f78999b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fb-7d65-8d4c-86c11d3096ac","sourceHash":"5ab736ec14cd6f0d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fc-76b7-a1dc-d637482ebd86","sourceHash":"b67886f38db23421","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36ff-7ece-aa1f-32e8ac886aa5","sourceHash":"5a5a58662e1bb011","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3700-724f-a82f-9169b7d2b837","sourceHash":"9b58242b710c00f9","problems":[{"kind":"example","note":"Example 2: \"रिहायशी सड़कों\" is a calque; Hindi says the area is रिहायशी, not the road. Use \"रात में रिहायशी इलाक़ों की सड़कों पर भारी ट्रकों को जाने की अनुमति नहीं है।\""}],"model":"claude-code"}
+{"key":"01a2738b-3701-7888-82fb-f67fa0e19cf2","sourceHash":"ae626911eb2a3420","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3702-7865-a6bd-477c47671fcb","sourceHash":"9f591d41e700fc9a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3703-7a0c-91df-af8819193a3e","sourceHash":"16fdd826d34a138c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3704-75e2-a828-7e14c97f1c4a","sourceHash":"c8d728315c7b42c5","problems":[{"kind":"example","note":"Example 1: \"छोटी कक्षाओं\" normally means lower grades (junior classes), so the sentence says professors will teach younger pupils. Use \"ताकि प्रोफ़ेसर कम छात्रों वाली कक्षाओं को पढ़ा सकें\"."}],"model":"claude-code"}
+{"key":"01a2738b-3705-7a51-9ce8-8139e61d15df","sourceHash":"d7460edaca1ac363","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3706-70cc-9139-1449dc18a4ca","sourceHash":"26889113eb74b27d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3706-70cc-9139-144c18c4ac40","sourceHash":"d7b45d5ec93b6ce0","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3707-7514-87bb-3910b1f93027","sourceHash":"d2e4ef8225164527","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3708-7304-95de-6ce747e26476","sourceHash":"2eace6f9ddf97417","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3708-7304-95de-6cea491eb741","sourceHash":"7d2069098aaab75d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370a-71e9-b00b-73e31e0b171b","sourceHash":"e514970ed2ff6467","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370c-7071-a710-8d86c03a315d","sourceHash":"8c013bc728e6f12d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370d-70f9-82aa-45650f7b58f4","sourceHash":"c68af5529dab9437","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370e-7133-ab2c-60cf1c30bb0e","sourceHash":"d44b6f59ca51f84c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370f-771c-bbff-b8c18bf1f985","sourceHash":"f8f8566bcd77c3ad","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3710-7c8f-8cdf-c7def323b0b9","sourceHash":"64787257e36153f3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3712-7b6c-801d-67a2a9cf494d","sourceHash":"3c6b5a2557ee5dd3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3712-7b6c-801d-67a57cd2b5e2","sourceHash":"34583dcf2aea1154","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3713-70bf-bc8a-711fead9042d","sourceHash":"06816f7469e2f734","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3714-78bd-9dcf-d89f16dd7f31","sourceHash":"3ca9f0da44b7f241","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3715-770c-ac54-b820ed3fd41c","sourceHash":"bc4408cb8f1c86f8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3716-7f83-b797-c19a1114972b","sourceHash":"0815cf5b2a24b095","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3717-758a-a6b5-c2428a1d9fce","sourceHash":"9208c686698141ff","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3719-746a-8601-305b212f3ea5","sourceHash":"1dee56e000148f7c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371a-7f2c-881e-a3bc56e95c5c","sourceHash":"a7c6f503528ba3ae","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371b-7c26-96b8-444cdaf74cad","sourceHash":"987835c279666663","problems":[{"kind":"unnatural","note":"\"आवागमन\" means coming and going, or traffic, not carrying goods from one place to another; it fits neither example. Use \"ढुलाई, पारगमन\"."}],"model":"claude-code"}
+{"key":"01a2738b-371b-7c26-96b8-444f8e32955e","sourceHash":"bfe113560efa8d64","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371c-7e2a-ba20-82285906e91f","sourceHash":"430c82427973485e","problems":[{"kind":"example","note":"Example 2: \"घोटाला\" is a financial scam; a scandal over animal testing is not one. Use \"इस विवाद ने जानवरों पर सौंदर्य प्रसाधनों के परीक्षण की नैतिकता पर सवाल खड़े कर दिए।\""}],"model":"claude-code"}
+{"key":"01a2738b-371d-7222-a7f3-3897461fbbef","sourceHash":"c40d9d485069bce5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba249e0bdca","sourceHash":"a8bda281b19eb60f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba58ab529a0","sourceHash":"346259bb1fcfc311","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3720-75ff-b4ed-cdf8a3aa8a7d","sourceHash":"b3d25446dd0608b7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3720-75ff-b4ed-cdfb48f5a8ba","sourceHash":"ccb72ca048a320ee","problems":[{"kind":"unnatural","note":"\"गृहकार्य\" is only daily school homework, and \"पढ़ाई का काम\" is a vague phrase (study work); neither suits a college assignment. Indians say \"असाइनमेंट\"; use \"असाइनमेंट, सत्रीय कार्य\" and the same word in the examples."}],"model":"claude-code"}
+{"key":"01a2738b-3721-78b3-8269-af68595103c5","sourceHash":"b4a0cccd0ae5eee8","problems":[{"kind":"example","note":"Example 1: \"उनके चुनाव पर्यावरण पर क्या असर डालते हैं\" reads first as \"their elections\". Use \"उनकी पसंद का पर्यावरण पर क्या असर पड़ता है\"."}],"model":"claude-code"}
+{"key":"01a2738b-3723-72a9-aabd-2d42c4c0165b","sourceHash":"a0deb36f8f17eb91","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3723-72a9-aabd-2d457e973371","sourceHash":"8c6b53c98bc060d6","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3724-7fe0-be96-59dfc696d58f","sourceHash":"ae52023d00234e63","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3725-73e7-abb7-9772d100db24","sourceHash":"b83474c25b77625b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3727-77a0-8081-37400a002e38","sourceHash":"4e47ce340d382873","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3728-7b36-9287-732783fa3c1b","sourceHash":"7d6def24dde14d35","problems":[{"kind":"wrong_sense","note":"\"मूल निवासी\" is a noun (native inhabitant), but the headword is an adjective that also describes animals such as the kangaroo. Use \"मूल, देशज\"."}],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba5fb82e116","sourceHash":"71b01dae90c742c3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba82d24e75f","sourceHash":"6c742b694e720b91","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372b-74cb-89a4-79b2aca5b075","sourceHash":"7096e6b2477c1336","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372c-7834-8bfd-87ab85817661","sourceHash":"7d09a28aa02d5981","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372d-77d9-8079-29306cf9d3f5","sourceHash":"c3db531070eb64d5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372e-7244-9263-7033e95e02c4","sourceHash":"a918b9bc3296af13","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372e-7244-9263-70361986e2ef","sourceHash":"4a4b36dcbe107944","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372f-70c0-83e0-32d4c26bb65c","sourceHash":"1803e7e2740bcbf0","problems":[{"kind":"wrong_sense","note":"\"सज़ा\" is the punishment or sentence, not the finding of guilt in the definition. Use \"दोषसिद्धि, दोषी ठहराया जाना\"."}],"model":"claude-code"}
+{"key":"01a2738b-3730-74e5-b869-3308b02878d4","sourceHash":"bea28909e7f59d4b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3731-7ccb-92ee-c12fc8402497","sourceHash":"3812df1875164c86","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3732-75ca-b26c-99e3e4ee81e3","sourceHash":"28890f6045a80ccb","problems":[{"kind":"wrong_sense","note":"\"बेअसर\" means ineffective, having no effect, not unaffected. Keep \"अप्रभावित\" and replace the second equivalent with \"अछूता\"."},{"kind":"definition","note":"\"जिस पर ऐसी चीज़ का असर या नुकसान न हो\" is ungrammatical, since \"नुकसान\" does not go with \"पर ... का\" here. Use \"जिस पर ऐसी चीज़ का असर न हो, या जिसे उससे नुकसान न पहुँचे, जो ज़्यादातर दूसरे लोगों या चीज़ों को प्रभावित करती है।\""}],"model":"claude-code"}
+{"key":"01a2738b-3733-736b-9029-3b59986582cd","sourceHash":"675e327597540e84","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3735-7267-95fa-c2731f195240","sourceHash":"0b5617a01c96b147","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3736-783f-8fbd-9bc39827ee26","sourceHash":"580f469f3b27586d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3737-75c1-a306-5135c0cfe619","sourceHash":"cfee7b29c8703e34","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3738-7b23-8809-a5b144b66a22","sourceHash":"e4e8889d37fdb713","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3739-7f90-b7b3-9187eccd1056","sourceHash":"251d6a36dbd34a26","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373a-7631-8caf-350a96f3be6b","sourceHash":"acbbe55542c1f140","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373b-798d-9e10-518f0ff19a0b","sourceHash":"b6dd56f3cddecbac","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373b-798d-9e10-519245cc9a8c","sourceHash":"59194f4dbb755203","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373c-7c20-a4c6-336e5f6746f7","sourceHash":"7f6f36898fa6ea7a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373e-74ba-b1d3-4ecf422b41fa","sourceHash":"6b832030949fe2ae","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373f-7e70-9d71-487ea884a256","sourceHash":"8e2d5a0dce09cb9f","problems":[{"kind":"unnatural","note":"\"सिंहावलोकन\" is a literary word for a look back over the past, not a short general description. Use \"संक्षिप्त विवरण, सामान्य परिचय\"."}],"model":"claude-code"}
+{"key":"01a2738b-3741-7bf4-a40b-3b43b9400a4f","sourceHash":"7051261d2657e63f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3742-76a8-8f73-25f38de1f3e7","sourceHash":"23dc5607cf301d31","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3743-7ddf-9046-1472d04b3339","sourceHash":"e7f801d4ffe52b0d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3744-7abe-aeb7-3505c9d1cb82","sourceHash":"0deccac001862427","problems":[{"kind":"unnatural","note":"\"नक़्शा\" is first of all a map, and \"बनावट\" is texture or build. Use \"विन्यास, ख़ाका\" (or the common loanword \"लेआउट\")."},{"kind":"example","note":"Example 1: \"शहर का नक़्शा सरल है\" reads as \"the map of the city is simple\". Use \"शहर का विन्यास सरल है, जिसमें एक चौक के चारों ओर सीधी सड़कें हैं।\""}],"model":"claude-code"}
+{"key":"01a2738b-3745-7064-bf9d-57c5598d1fb0","sourceHash":"206325797066f862","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3747-7c13-a3fb-15e326f2e639","sourceHash":"6eb69da042f6937e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3747-7c13-a3fb-15e675b55fb2","sourceHash":"35cb14434ba6e1fd","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3748-772e-af61-75caa88f4b2e","sourceHash":"a3556cb8e217223c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3749-70ad-9d38-c07fd2dde1d7","sourceHash":"061adbb48fb5533c","problems":[{"kind":"unnatural","note":"\"आपस में मिलना-जुलना\" means to meet socially, and also to resemble each other; it does not cover talking, playing or acting on each other. Use \"परस्पर क्रिया करना, (लोगों से) बातचीत करना\"."},{"kind":"example","note":"Example 1: \"बच्चे खेलते समय आपस में कैसे मिलते-जुलते हैं\" can be read as \"how children resemble each other\". Use \"छोटे बच्चे खेलते समय एक-दूसरे से कैसे बातचीत और बर्ताव करते हैं\"."}],"model":"claude-code"}
+{"key":"01a2738b-374a-7112-b495-2b5c5b2c2da5","sourceHash":"826e133bbeea7ee1","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374c-7f98-a238-d2aeb105d7d1","sourceHash":"a17d97ddbdb3a4df","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374d-74e1-a5dc-b2425bd5b13b","sourceHash":"4198153654ecb20c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374f-780d-a745-01ce59f6efb6","sourceHash":"d54d438576af02f9","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3750-78d9-b672-a1206f47d603","sourceHash":"21a038f49a80f042","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3750-78d9-b672-a12311e339ab","sourceHash":"3c77d0bfbae54106","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3751-7c5e-8d30-d0e96524308f","sourceHash":"63a46c70838dfe9d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3752-7684-a3fc-2753de10c8ce","sourceHash":"17dbe0a82c87835f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49e89cd8e340","sourceHash":"c416da7578e22291","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49ebcdf8f914","sourceHash":"c948e19a815057b5","problems":[{"kind":"unnatural","note":"\"कलात्मक\" means artistic, a different idea from concerned with beauty. Use \"सौंदर्यात्मक, सौंदर्य संबंधी\", and \"सौंदर्यात्मक मूल्य\" in example 1."}],"model":"claude-code"}
+{"key":"01a2738b-3754-78aa-b222-42d765b13a98","sourceHash":"c3ad3ff8b07c3343","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3755-7018-88b4-bc65097544fb","sourceHash":"3915cea66c33f0a5","problems":[{"kind":"definition","note":"The headword is an adverb, but \"इरादे से किया गया\" defines an adjective. Use \"सोच-समझकर या इरादे से, गलती से नहीं।\""}],"model":"claude-code"}
+{"key":"01a2738b-3756-7e06-83d9-15911b8fd918","sourceHash":"a618ea790e1be6cc","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375c-7982-ae0f-90b6bbf1e0be","sourceHash":"2754b14a7346b797","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375d-7e63-805c-85626896fed4","sourceHash":"fc79e04b8ba69eb6","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375e-7264-9576-132128f661f1","sourceHash":"2fc0f19c852ff0f0","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375f-7e96-8563-8621cf883e7e","sourceHash":"0d88a2b67d27e779","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3760-7118-9476-b908bdad6d6f","sourceHash":"e9908fd30c8072ed","problems":[{"kind":"example","note":"Example 1: \"विश्वसनीय रूपांतरण\" means a credible or reliable adaptation, not one faithful to the book. Use \"उपन्यास का मूल के प्रति निष्ठावान रूपांतरण है\"."}],"model":"claude-code"}
+{"key":"01a2738b-3760-7118-9476-b90bd4c189e6","sourceHash":"9f5bb7f688440d60","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3761-7b97-bf16-2e5ce18bbfee","sourceHash":"4b02c6ecfee82212","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3762-78fd-ba27-c58ce0758027","sourceHash":"8bddb27a5a2b8e97","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3763-7d37-9314-e4b355ae770b","sourceHash":"b862db6a2371d1ed","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3764-7f77-b92a-53d1d1933ebf","sourceHash":"81f99c38ccccae7a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3765-72b4-a95c-14b120339cc3","sourceHash":"84f5910b345b47a8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3766-7ea9-ab97-3903b0d023ac","sourceHash":"22ffda926134736d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3768-7ee6-9d08-bbd83ada22c5","sourceHash":"ded1874536409acc","problems":[{"kind":"definition","note":"\"उसका ... प्रशिक्षण कर सकें\" is ungrammatical and loses \"train for it\". Use \"ताकि लोग उसका अध्ययन कर सकें या उसके लिए प्रशिक्षण ले सकें\"."}],"model":"claude-code"}
+{"key":"01a2738b-3769-71cf-aa4d-7f79f052bde3","sourceHash":"f37031636a8bc122","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376a-7e8c-a966-d6d4d58aa0bc","sourceHash":"e2204912788f4dda","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376b-7b1b-b5f1-ee108f45c5e2","sourceHash":"2b3f0ce0c4eb2234","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376c-709c-8ce3-d47161d7a54b","sourceHash":"7aff3bd051b05eda","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376d-7424-94d1-0b6c9990f50b","sourceHash":"068026563a9e5be8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376e-794f-b197-2702f2bad89d","sourceHash":"9703cf62b27236d1","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376f-7c91-8dd8-4ed339c123fb","sourceHash":"27cd45371e4b1b0c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3770-7c80-a58b-8f4a615b2c6b","sourceHash":"3081d85c8f6db52b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3771-77d0-bad3-809d5c4b692f","sourceHash":"2af727ea4ed4d00c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3773-7023-9303-9ac445036bae","sourceHash":"0b5ee3ce812bef03","problems":[],"model":"claude-code"}
+{"key":"01a2738d-67bd-7568-ac4f-0ef333a64066","sourceHash":"5c5c2395ebaeb09d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3775-73d2-b17c-aecbb9dd1d43","sourceHash":"a0a032ec1f9f157c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3700-724f-a82f-9169b7d2b837","sourceHash":"a1336fddadf01c89","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3703-7a0c-91df-af8819193a3e","sourceHash":"16fdd826d34a138c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3704-75e2-a828-7e14c97f1c4a","sourceHash":"1e2ecaa709ee89de","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371a-7f2c-881e-a3bc56e95c5c","sourceHash":"a7c6f503528ba3ae","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371b-7c26-96b8-444cdaf74cad","sourceHash":"5c3409657621e6fd","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371c-7e2a-ba20-82285906e91f","sourceHash":"2caa2455d954c4f5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3720-75ff-b4ed-cdfb48f5a8ba","sourceHash":"2936117f4c6725c9","problems":[{"kind":"unnatural","note":"\"सत्रीय कार्य\" is distance-university (IGNOU) office jargon; teachers and students do not say it for work set by a school teacher. Use meaningText \"असाइनमेंट, (पढ़ाई का) दिया गया काम\"."},{"kind":"example","note":"Both translations use \"सत्रीय कार्य\", which sounds wrong for a school history teacher. Write \"छात्रों को लिखित असाइनमेंट पूरा करके शुक्रवार तक अपने शिक्षक को देना होगा।\" and \"हमारे इतिहास के शिक्षक ने हमें प्राचीन रोम के जीवन पर एक असाइनमेंट दिया।\""}],"model":"claude-code"}
+{"key":"01a2738b-3721-78b3-8269-af68595103c5","sourceHash":"c5bec07062ebfd66","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3723-72a9-aabd-2d42c4c0165b","sourceHash":"a0deb36f8f17eb91","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3728-7b36-9287-732783fa3c1b","sourceHash":"052971b1f5839ef1","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372f-70c0-83e0-32d4c26bb65c","sourceHash":"abdac22b401c8bd5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3730-74e5-b869-3308b02878d4","sourceHash":"bea28909e7f59d4b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3731-7ccb-92ee-c12fc8402497","sourceHash":"3812df1875164c86","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3732-75ca-b26c-99e3e4ee81e3","sourceHash":"448265d9ebed93e3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373f-7e70-9d71-487ea884a256","sourceHash":"1129acc5cbad59fa","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3744-7abe-aeb7-3505c9d1cb82","sourceHash":"9da194dc3a2c49fb","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3749-70ad-9d38-c07fd2dde1d7","sourceHash":"8b4daabe1c195f24","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49ebcdf8f914","sourceHash":"5c3fcc06b59a00fb","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3755-7018-88b4-bc65097544fb","sourceHash":"22d1565a9a325909","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375f-7e96-8563-8621cf883e7e","sourceHash":"0d88a2b67d27e779","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3760-7118-9476-b908bdad6d6f","sourceHash":"1c55c5cc19dde135","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3768-7ee6-9d08-bbd83ada22c5","sourceHash":"6ad7ed2dce505fb0","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3720-75ff-b4ed-cdfb48f5a8ba","sourceHash":"8747a04399887336","problems":[],"model":"claude-code"}

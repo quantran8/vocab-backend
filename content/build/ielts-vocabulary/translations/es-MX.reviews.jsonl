@@ -1,0 +1,141 @@
+{"key":"01a2738b-36f4-7e7b-ab00-4b367173cba8","sourceHash":"61872de78d211e7b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f6-78b9-acee-16280b1e63dd","sourceHash":"82e51d606adc7a44","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f6-78b9-acee-162b1f3ff111","sourceHash":"9bba5eddf91fe366","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f7-75d0-9304-980ab4612221","sourceHash":"0e2dddd28e73b9e7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f8-7ed8-b96e-83cf0c7c7309","sourceHash":"4d7ce60476089596","problems":[{"kind":"wrong_sense","note":"\"cumplimiento\" means compliance (people obeying the law), not the act of making them obey, and it fits neither example. Drop it: \"aplicación (de la ley)\"; \"vigilancia del cumplimiento\" if a second equivalent is wanted."}],"model":"claude-code"}
+{"key":"01a2738b-36f9-7fc5-9ef3-bfe07d5d068f","sourceHash":"ae2a4bb474b57eee","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fa-784b-b8cc-9dd700e8a54a","sourceHash":"7fa7ae501533e599","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fb-7d65-8d4c-86c11d3096ac","sourceHash":"f93c1272fe061781","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36fc-76b7-a1dc-d637482ebd86","sourceHash":"1483839957d5b0c4","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36ff-7ece-aa1f-32e8ac886aa5","sourceHash":"6ebe2e7aaa9c4185","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3700-724f-a82f-9169b7d2b837","sourceHash":"b300d16fb2a093ac","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3701-7888-82fb-f67fa0e19cf2","sourceHash":"5b41ab17523d57cf","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3702-7865-a6bd-477c47671fcb","sourceHash":"4e26dfc697f61910","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3703-7a0c-91df-af8819193a3e","sourceHash":"da59eef1975c3a15","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3704-75e2-a828-7e14c97f1c4a","sourceHash":"549b63860e8ac45a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3705-7a51-9ce8-8139e61d15df","sourceHash":"5b40dadb122cf8e7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3706-70cc-9139-1449dc18a4ca","sourceHash":"58601b003729a0dd","problems":[{"kind":"unnatural","note":"\"trato humano\" names a way of treating someone, not the quality, and cannot replace the noun in \"the humanity they showed\". The natural word is \"humanidad\" (\"tratar con humanidad\"): use \"humanidad (hacia los demás), compasión\"."}],"model":"claude-code"}
+{"key":"01a2738b-3706-70cc-9139-144c18c4ac40","sourceHash":"04d17313dd8eb4da","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3707-7514-87bb-3910b1f93027","sourceHash":"e4d80f254f894f75","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3708-7304-95de-6ce747e26476","sourceHash":"16bbe31ce5d5f8b3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3708-7304-95de-6cea491eb741","sourceHash":"b45ccbe5f02a20f5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370a-71e9-b00b-73e31e0b171b","sourceHash":"763660223253852b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370c-7071-a710-8d86c03a315d","sourceHash":"fc89e69e96ceadd5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370d-70f9-82aa-45650f7b58f4","sourceHash":"cd1dde67b2f08e83","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370e-7133-ab2c-60cf1c30bb0e","sourceHash":"6ec4ed7dd1105040","problems":[],"model":"claude-code"}
+{"key":"01a2738b-370f-771c-bbff-b8c18bf1f985","sourceHash":"4bfa72bd81976a84","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3710-7c8f-8cdf-c7def323b0b9","sourceHash":"ca27335681b699db","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3712-7b6c-801d-67a2a9cf494d","sourceHash":"0cf38d071a6be6f0","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3712-7b6c-801d-67a57cd2b5e2","sourceHash":"8156964e68c83ef9","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3713-70bf-bc8a-711fead9042d","sourceHash":"7d3cefc89801f1a8","problems":[{"kind":"unnatural","note":"\"gravitación\" is the physics term for universal attraction and nobody would use it in these examples; the everyday word, \"gravedad\", is missing on its own. Use \"gravedad, fuerza de gravedad\"."}],"model":"claude-code"}
+{"key":"01a2738b-3714-78bd-9dcf-d89f16dd7f31","sourceHash":"166043597f573370","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3715-770c-ac54-b820ed3fd41c","sourceHash":"c08396ad0d4181c6","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3716-7f83-b797-c19a1114972b","sourceHash":"0102f99abc78567a","problems":[{"kind":"definition","note":"\"la manera de ser de algo\" is wrong: \"manera de ser\" refers to a person's character. Use \"Cambio completo en las características de algo, que por lo general lo mejora mucho.\""}],"model":"claude-code"}
+{"key":"01a2738b-3717-758a-a6b5-c2428a1d9fce","sourceHash":"b1074e48691285fe","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3719-746a-8601-305b212f3ea5","sourceHash":"dd817cff8886a732","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371a-7f2c-881e-a3bc56e95c5c","sourceHash":"84760b606a955f7a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371b-7c26-96b8-444cdaf74cad","sourceHash":"7ab790ae2c4d7438","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371b-7c26-96b8-444f8e32955e","sourceHash":"ae37a4f355381bac","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371c-7e2a-ba20-82285906e91f","sourceHash":"582101aa94807500","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371d-7222-a7f3-3897461fbbef","sourceHash":"8b9b3c52a1c6c1cf","problems":[{"kind":"unnatural","note":"\"expedición\" is a single organized trip (an expedition), not the activity, and fits neither \"space exploration\" nor \"the exploration of Africa\". Keep only \"exploración\"."}],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba249e0bdca","sourceHash":"faab5d087bf24d74","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba58ab529a0","sourceHash":"6e1f02b6c0cee949","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3720-75ff-b4ed-cdf8a3aa8a7d","sourceHash":"acd6391d45fa765e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3720-75ff-b4ed-cdfb48f5a8ba","sourceHash":"97f7697cde16939a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3721-78b3-8269-af68595103c5","sourceHash":"83483ebd1f4e4d34","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3723-72a9-aabd-2d42c4c0165b","sourceHash":"f4ead1aacfe4adb8","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3723-72a9-aabd-2d457e973371","sourceHash":"bcf091ceb447c469","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3724-7fe0-be96-59dfc696d58f","sourceHash":"8f1586e2843b98f3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3725-73e7-abb7-9772d100db24","sourceHash":"ce19796bedb509bb","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3727-77a0-8081-37400a002e38","sourceHash":"6e2bcc9a26c04ee9","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3728-7b36-9287-732783fa3c1b","sourceHash":"bbdacf38c664a2b4","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba5fb82e116","sourceHash":"40c9b29fbcef764d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba82d24e75f","sourceHash":"85ad82100f7a23f5","problems":[{"kind":"example","note":"Example 2: \"Según su propio reconocimiento\" is a calque nobody says. Use \"Según admitió la propia empresa, había ignorado varias advertencias de seguridad.\""}],"model":"claude-code"}
+{"key":"01a2738b-372b-74cb-89a4-79b2aca5b075","sourceHash":"e7e4561db4672bec","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372c-7834-8bfd-87ab85817661","sourceHash":"888a276fc256b6d7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372d-77d9-8079-29306cf9d3f5","sourceHash":"fc88cae0cdf6898c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372e-7244-9263-7033e95e02c4","sourceHash":"3a30ad93d4fb017f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372e-7244-9263-70361986e2ef","sourceHash":"bbd7ca6a368b7d9a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372f-70c0-83e0-32d4c26bb65c","sourceHash":"725d6841875c3a38","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3730-74e5-b869-3308b02878d4","sourceHash":"4735ad5adcc8bba5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3731-7ccb-92ee-c12fc8402497","sourceHash":"37023a7d8daa528f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3732-75ca-b26c-99e3e4ee81e3","sourceHash":"ba867d518fd21a5a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3733-736b-9029-3b59986582cd","sourceHash":"6fdc1c233c277512","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3735-7267-95fa-c2731f195240","sourceHash":"726a6b430e1cfa9a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3736-783f-8fbd-9bc39827ee26","sourceHash":"deaf9a2b69863f44","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3737-75c1-a306-5135c0cfe619","sourceHash":"d7527391af2fc4ea","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3738-7b23-8809-a5b144b66a22","sourceHash":"e033ef257957ad14","problems":[{"kind":"not_an_equivalent","note":"\"territorio dominado\" is a paraphrase, not an equivalent a dictionary prints. Use \"colonia (territorio)\"."}],"model":"claude-code"}
+{"key":"01a2738b-3739-7f90-b7b3-9187eccd1056","sourceHash":"9897a95baaea5c41","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373a-7631-8caf-350a96f3be6b","sourceHash":"16843711595f2dfb","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373b-798d-9e10-518f0ff19a0b","sourceHash":"e89fa56b78d0bffc","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373b-798d-9e10-519245cc9a8c","sourceHash":"06b35b55f1bc1739","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373c-7c20-a4c6-336e5f6746f7","sourceHash":"d19cd2a4b42c09cb","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373e-74ba-b1d3-4ecf422b41fa","sourceHash":"d8603875f81f5cbf","problems":[],"model":"claude-code"}
+{"key":"01a2738b-373f-7e70-9d71-487ea884a256","sourceHash":"df5e42d3fc6dd7c4","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3741-7bf4-a40b-3b43b9400a4f","sourceHash":"7ba2e42847e12c4d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3742-76a8-8f73-25f38de1f3e7","sourceHash":"4b4b56d0bcdaec25","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3743-7ddf-9046-1472d04b3339","sourceHash":"1c230d4168942634","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3744-7abe-aeb7-3505c9d1cb82","sourceHash":"30fbf655c386e12d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3745-7064-bf9d-57c5598d1fb0","sourceHash":"506fc6968ff97aa1","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3747-7c13-a3fb-15e326f2e639","sourceHash":"4c1b234ba8cea1c1","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3747-7c13-a3fb-15e675b55fb2","sourceHash":"48e68860f47bff48","problems":[{"kind":"not_an_equivalent","note":"\"respeto a los demás\" is a loose paraphrase with a different meaning (respect for others). Use \"tolerancia (hacia los demás)\"."}],"model":"claude-code"}
+{"key":"01a2738b-3748-772e-af61-75caa88f4b2e","sourceHash":"eb3918205fd9675c","problems":[{"kind":"not_an_equivalent","note":"\"capacidad de soportar algo\" is a definition, not an equivalent. Use \"resistencia, tolerancia (a algo dañino)\"."},{"kind":"example","note":"Example 2: \"menos capacidad de soportar medicamentos fuertes\" is clumsy; with drugs Spanish says \"tolerancia\". Use \"Los pacientes mayores pueden tener una menor tolerancia a los medicamentos fuertes.\""}],"model":"claude-code"}
+{"key":"01a2738b-3749-70ad-9d38-c07fd2dde1d7","sourceHash":"b215f8efc8dc685f","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374a-7112-b495-2b5c5b2c2da5","sourceHash":"8449516c50f4715b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374c-7f98-a238-d2aeb105d7d1","sourceHash":"f55d0247cb56fe7b","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374d-74e1-a5dc-b2425bd5b13b","sourceHash":"f1f3cd50a5edbd2a","problems":[],"model":"claude-code"}
+{"key":"01a2738b-374f-780d-a745-01ce59f6efb6","sourceHash":"8995fe2333ab625c","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3750-78d9-b672-a1206f47d603","sourceHash":"345480560474b805","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3750-78d9-b672-a12311e339ab","sourceHash":"2acc99fa50b33dbc","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3751-7c5e-8d30-d0e96524308f","sourceHash":"761b6463d1675136","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3752-7684-a3fc-2753de10c8ce","sourceHash":"c352b51dcf4545c0","problems":[{"kind":"unnatural","note":"\"de manera acorde\" without a complement is stilted, and the standard equivalent is missing. Use \"en consecuencia, como corresponde\"."},{"kind":"example","note":"Both examples sound translated (\"planear sus clases de manera acorde\", \"vístete según corresponda\"). Use \"...y los maestros deberían planear sus clases en consecuencia\" and \"...y vístete en consecuencia\"."}],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49e89cd8e340","sourceHash":"9f023f48e7391032","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49ebcdf8f914","sourceHash":"da98ec4cb3f18f11","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3754-78aa-b222-42d765b13a98","sourceHash":"291cd2229dbabcaa","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3755-7018-88b4-bc65097544fb","sourceHash":"eda19179acc4fc95","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3756-7e06-83d9-15911b8fd918","sourceHash":"8cc90f0e7c5a69ab","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375c-7982-ae0f-90b6bbf1e0be","sourceHash":"0f6a7c2e1af0dc16","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375d-7e63-805c-85626896fed4","sourceHash":"745e854950f063a3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375e-7264-9576-132128f661f1","sourceHash":"27907456e075014e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-375f-7e96-8563-8621cf883e7e","sourceHash":"d0958551f022f008","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3760-7118-9476-b908bdad6d6f","sourceHash":"890320bce577f8e6","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3760-7118-9476-b90bd4c189e6","sourceHash":"c01e7eb5ba80e4ee","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3761-7b97-bf16-2e5ce18bbfee","sourceHash":"ed0b656d8e62bb17","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3762-78fd-ba27-c58ce0758027","sourceHash":"91c44c393e678a22","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3763-7d37-9314-e4b355ae770b","sourceHash":"6f3f9772808fbdc4","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3764-7f77-b92a-53d1d1933ebf","sourceHash":"24400a23dca936fd","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3765-72b4-a95c-14b120339cc3","sourceHash":"a76ab44549a97c9f","problems":[{"kind":"example","note":"Example 1: \"las escuelas deben actualizarse\" says the schools must bring themselves up to date. Use \"así que las escuelas deben actualizar sus equipos\"."}],"model":"claude-code"}
+{"key":"01a2738b-3766-7ea9-ab97-3903b0d023ac","sourceHash":"6e53d775350412b7","problems":[{"kind":"unnatural","note":"\"conciliable\" is bookish and neither example uses it; Spanish says \"compatible\" in this sense too. Put it first: \"compatible (sin conflicto)\", and drop \"conciliable\" or leave it second."},{"kind":"example","note":"Example 2: \"es difícilmente compatible\" is a calque of \"hardly\". Use \"Trabajar muchas horas es poco compatible con criar hijos pequeños.\""}],"model":"claude-code"}
+{"key":"01a2738b-3768-7ee6-9d08-bbd83ada22c5","sourceHash":"fbadc75003ac4f15","problems":[{"kind":"wrong_sense","note":"\"simulacro\" is a drill or mock exercise (simulacro de sismo), not a computer model, and fits neither example. Keep only \"simulación\"."}],"model":"claude-code"}
+{"key":"01a2738b-3769-71cf-aa4d-7f79f052bde3","sourceHash":"92ae2e9fc700c315","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376a-7e8c-a966-d6d4d58aa0bc","sourceHash":"ee4d67f1f67042be","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376b-7b1b-b5f1-ee108f45c5e2","sourceHash":"c9b9cef9a1d124ff","problems":[{"kind":"example","note":"Example 1: \"situadas en la proximidad inmediata de\" is a calque of \"in close proximity to\". Use \"Las casas muy próximas a una estación de tren suelen costar más.\""}],"model":"claude-code"}
+{"key":"01a2738b-376c-709c-8ce3-d47161d7a54b","sourceHash":"bb4fefebaf3b3f99","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376d-7424-94d1-0b6c9990f50b","sourceHash":"cb7c75aaa0c34539","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376e-794f-b197-2702f2bad89d","sourceHash":"ae5ea05b826b03e0","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376f-7c91-8dd8-4ed339c123fb","sourceHash":"f05bf6b6fbb72c99","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3770-7c80-a58b-8f4a615b2c6b","sourceHash":"fdb47f95ec196309","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3771-77d0-bad3-809d5c4b692f","sourceHash":"441f62b80ba9f400","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3773-7023-9303-9ac445036bae","sourceHash":"dfa818551a4a94a4","problems":[],"model":"claude-code"}
+{"key":"01a2738d-67bd-7568-ac4f-0ef333a64066","sourceHash":"cba05860f248213e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3775-73d2-b17c-aecbb9dd1d43","sourceHash":"d6158874502abca4","problems":[],"model":"claude-code"}
+{"key":"01a2738b-36f8-7ed8-b96e-83cf0c7c7309","sourceHash":"1df55066d38506df","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3705-7a51-9ce8-8139e61d15df","sourceHash":"5b40dadb122cf8e7","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3706-70cc-9139-1449dc18a4ca","sourceHash":"1ec198c6909edbef","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3713-70bf-bc8a-711fead9042d","sourceHash":"5f3287b0367433cf","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3714-78bd-9dcf-d89f16dd7f31","sourceHash":"166043597f573370","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3716-7f83-b797-c19a1114972b","sourceHash":"420c00b59530298e","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371d-7222-a7f3-3897461fbbef","sourceHash":"abb1482a1b9bdce1","problems":[],"model":"claude-code"}
+{"key":"01a2738b-371e-7a7e-897d-cba249e0bdca","sourceHash":"faab5d087bf24d74","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba5fb82e116","sourceHash":"40c9b29fbcef764d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-372a-7c8d-ad91-5ba82d24e75f","sourceHash":"369742e9a847b7a2","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3738-7b23-8809-a5b144b66a22","sourceHash":"a9d5028eea57c2bc","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3739-7f90-b7b3-9187eccd1056","sourceHash":"9897a95baaea5c41","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3747-7c13-a3fb-15e675b55fb2","sourceHash":"c14d0a3f8d0302ff","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3748-772e-af61-75caa88f4b2e","sourceHash":"42ca1c3c1a053b06","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3752-7684-a3fc-2753de10c8ce","sourceHash":"ab81a1e42c4e283d","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3753-7ec0-9955-49e89cd8e340","sourceHash":"9f023f48e7391032","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3765-72b4-a95c-14b120339cc3","sourceHash":"aa430beb51580c37","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3766-7ea9-ab97-3903b0d023ac","sourceHash":"c96e7715bf36d5b3","problems":[],"model":"claude-code"}
+{"key":"01a2738b-3768-7ee6-9d08-bbd83ada22c5","sourceHash":"0503838ba95d44e5","problems":[],"model":"claude-code"}
+{"key":"01a2738b-376b-7b1b-b5f1-ee108f45c5e2","sourceHash":"cec4d350f9e79c9e","problems":[],"model":"claude-code"}
