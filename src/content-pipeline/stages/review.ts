@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { EntryReview, GeneratedEntry } from '../build.types';
+import { EntryReview, GeneratedEntry, GeneratedMeaning } from '../build.types';
 import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore } from '../jsonl';
 import { Lexicon, LexiconEntry } from '../lexicon/lexicon.types';
 import { collectionDir } from '../paths';
-import { FixRequest, previousMeanings } from './generate';
+import { FixRequest, previousMeanings, taughtGlosses } from './generate';
 
 export const reviewsPath = (spec: CollectionSpec) => join(collectionDir(spec.slug), 'reviews.jsonl');
 
@@ -26,7 +26,7 @@ Each word comes with all its entries, one per part of speech, so you can compare
 - missing_core: a meaning that A1–${spec.maxLevel} learners meet often and learner's dictionaries list is missing (get "understand", take "swallow medicine"), even when it is not among the first senses; when the entry is at maxMeanings, name the kept one to drop; or the entry was skipped although it is worth teaching. Never ask for a meaning that learners would translate with the same word as one the word already has (on "on the bus" next to on "on the table": both "trên"); as two cards they could not be told apart.
 - wrong_definition: the definition or gloss is wrong or misleading.
 - wrong_level: the CEFR level is clearly wrong. baselineLevel comes from the CEFR-J word list and is a floor: never ask for a level below it.
-For each problem give the entry key, the gloss of the meaning it concerns (null for a missing meaning or a skip), the kind, and a short note saying what to change. A word with no problems has problems: [].${spec.focus ? `\n${spec.focus}` : ''}`;
+For each problem give the entry key, the gloss of the meaning it concerns (null for a missing meaning or a skip), the kind, and a short note saying what to change. A word with no problems has problems: [].${spec.reuseFrom ? '\nalreadyTaught lists meanings the app already teaches elsewhere. Never report one of them as missing_core; report duplicate when a new meaning has the same core idea as one of them. An entry may be there only to add one use to them, so do not ask for more meanings unless a use this collection needs is in neither list.' : ''}${spec.focus ? `\n${spec.focus}` : ''}`;
 
 export const reviewSchema = z.object({
   words: z.array(z.object({
@@ -51,11 +51,12 @@ export const isReviewCurrent = (e: GeneratedEntry, reviews: JsonlStore<EntryRevi
 export const pendingReviews = (groups: ReviewGroup[], reviews: JsonlStore<EntryReview>) =>
   groups.filter((g) => g.entries.some((e) => !isReviewCurrent(e, reviews)));
 
-export const reviewInput = (spec: CollectionSpec, lexicon: Lexicon, groups: ReviewGroup[]) => {
+export const reviewInput = (spec: CollectionSpec, lexicon: Lexicon, groups: ReviewGroup[], taught: Map<string, { entry: GeneratedEntry; m: GeneratedMeaning }[]> = new Map()) => {
   const byKey = new Map(lexicon.entries.map((e) => [e.key, e]));
   return {
     words: groups.map((g) => ({
       lemma: g.lemma,
+      ...(taught.has(g.lemma) ? { alreadyTaught: taughtGlosses(taught.get(g.lemma)!) } : {}),
       entries: g.entries.map((e) => ({
         key: e.key, partOfSpeech: e.pos, baselineLevel: byKey.get(e.key)?.cefr ?? null,
         maxMeanings: byKey.has(e.key) ? spec.maxMeanings(byKey.get(e.key)!) : null, skipped: e.skipped,

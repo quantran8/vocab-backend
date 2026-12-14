@@ -38,9 +38,9 @@ const VERB_S_FORMS = new Set(['has', 'does', 'is', 'goes']);
 const INFORMAL = new Set(['gonna', 'wanna', 'gotta', 'goin', 'im']);
 const DERIVED = /(ings|ers?|ness|ments?|tions?|ly|ful|able)$/;
 
-// wife: wives, gentleman: gentlemen.
+// wife: wives, gentleman: gentlemen, salesperson: salespeople.
 const irregularPlural = (lemma: string, form: string) =>
-  IRREGULAR_PLURALS.has(form) || form === lemma.replace(/fe?$/, 'ves') || form === lemma.replace(/man$/, 'men') && form !== lemma;
+  IRREGULAR_PLURALS.has(form) || form === lemma.replace(/fe?$/, 'ves') || (form === lemma.replace(/man$/, 'men') || form === lemma.replace(/person$/, 'people')) && form !== lemma;
 
 const PARTICIPLE = /(ed|ing)$/;
 const DEGREE = /(er|est)$/;

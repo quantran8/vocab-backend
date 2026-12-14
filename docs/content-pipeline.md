@@ -75,7 +75,9 @@ dùng chung cho `check` và `ingest`.
   thiếu của các meaning trong task; meaning thiếu bất kỳ locale nào thì không được nạp. Topic không còn meaning nào được chuyển về `draft`.
 - **Dùng lại nghĩa của bộ khác** (`stages/reuse.ts`, `reuseFrom` trong spec): từ mà bộ khác đã dạy thì `tasks reuse` để AI chọn nghĩa nào
   cũng thuộc bộ này và topic nào; kết quả ở `reuse.jsonl`. Nghĩa được chọn chỉ thêm vào topic, không sinh, dịch hay ghi lại, nên người học
-  không gặp hai thẻ cho một nghĩa và tiến độ dùng chung. Không nghĩa nào hợp thì từ được sinh mới. `tasks generate` từ chối chạy khi
+  không gặp hai thẻ cho một nghĩa và tiến độ dùng chung. Không nghĩa nào hợp thì từ được sinh mới. Dùng lại được nhưng còn thiếu một nghĩa bộ này cần
+  (*report* "báo cáo cho cấp trên") thì ghi nghĩa đó vào `missing`: mục được sinh thêm đúng nghĩa ấy, tier tối đa là `common`; bước sinh, review và dịch
+  được xem các thẻ đã có (`alreadyTaught`, `otherCards`). `report` liệt kê nghĩa trùng bản dịch tiếng Việt với thẻ của bộ khác, không chặn nạp. `tasks generate` từ chối chạy khi
   còn mục chưa quyết định. Phải `load` bộ gốc trước; nghĩa bộ gốc không còn nạp được đếm ở `reuseMissing`.
 - **Danh sách từ** (`content/wordlists/<slug>.tsv`, `word-list.ts`): bộ không chọn từ bằng luật trên nguồn thì đọc danh sách đã duyệt.
   Level do AI gán (`cefrSource = ai`) chỉ dùng cho bộ có danh sách, không làm đổi phạm vi các bộ khác. Sửa danh sách thì chạy lại `pnpm content lexicon`.

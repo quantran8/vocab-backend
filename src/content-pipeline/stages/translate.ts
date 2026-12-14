@@ -116,6 +116,13 @@ export function otherCards(entries: GeneratedEntry[], stores: Map<string, JsonlS
   return out;
 }
 
+/** Joins the cards each collection has for the same headwords. */
+export function mergeCards(sources: Record<string, OtherCard[]>[]) {
+  const out: Record<string, OtherCard[]> = {};
+  for (const source of sources) for (const [lemma, cards] of Object.entries(source)) (out[lemma] ??= []).push(...cards);
+  return out;
+}
+
 // Bilingual word lists a translator may consult; see docs/content-sources.md.
 const REFERENCE_FILES: Record<string, string> = {
   'vi-VN': join(CONTENT_DIR, 'reference', 'vi-VN.oxford3000.json'),

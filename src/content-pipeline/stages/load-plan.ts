@@ -1,4 +1,4 @@
-import { APP_LOCALES, CEFR_LEVELS, CefrLevel, PartOfSpeech, SenseTier } from '../../common/constants/domain';
+import { APP_LOCALES, CEFR_LEVELS, CefrLevel, PartOfSpeech, SENSE_TIER, SenseTier } from '../../common/constants/domain';
 import { EntryReview, GeneratedEntry, GeneratedExample, RankedLemma, TranslatedMeaning, TranslationReview, WordForm, WordFormReview } from '../build.types';
 import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore } from '../jsonl';
@@ -58,7 +58,7 @@ export function buildLoadPlan(
   spec: CollectionSpec, lexicon: Lexicon, entries: GeneratedEntry[], locales: string[], translations: Map<string, JsonlStore<TranslatedMeaning>>,
   ranks: JsonlStore<RankedLemma>, reviews: JsonlStore<EntryReview>, translationReviews: Map<string, JsonlStore<TranslationReview>>,
   wordForms: { forms: JsonlStore<WordForm>; reviews: JsonlStore<WordFormReview> },
-  reuse: { meanings: PlannedMeaning[]; missing: number } = { meanings: [], missing: 0 },
+  reuse: { meanings: PlannedMeaning[]; missing: number; extended?: Set<string> } = { meanings: [], missing: 0 },
 ): LoadPlan {
   const rankOf = new Map(lexicon.entries.map((e) => [e.key, spec.rank(e) ?? Number.MAX_SAFE_INTEGER]));
   const untranslated: Record<string, number> = Object.fromEntries(locales.map((l) => [l, 0]));
@@ -100,9 +100,12 @@ export function buildLoadPlan(
       return [{ locale, meaningText: text.meaningText, definitionText: text.definitionText, exampleTranslations: text.exampleTranslations }];
     });
     if (REQUIRED_LOCALES.some((locale) => !localizations.some((l) => l.locale === locale))) { missingRequiredLocale += 1; return []; }
+    // A use added to a word another collection teaches is ranked alone here, but that word's core is elsewhere.
+    const ranked = tiers.get(m.meaningId)!;
+    const senseTier = reuse.extended?.has(entry.key) && ranked === SENSE_TIER.CORE ? SENSE_TIER.COMMON : ranked;
     return [{
       meaningId: m.meaningId, lemma: entry.lemma, pos: entry.pos, cefrLevel: m.cefrLevel, coreDefinition: m.definition,
-      senseTier: tiers.get(m.meaningId)!, ipaUs: m.ipaUs, stressedIndex: null, topic: m.topic, examples: m.examples, localizations,
+      senseTier, ipaUs: m.ipaUs, stressedIndex: null, topic: m.topic, examples: m.examples, localizations,
     }];
   }));
 

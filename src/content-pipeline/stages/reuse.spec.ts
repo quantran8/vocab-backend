@@ -8,7 +8,8 @@ const input: ReuseInput = {
     meanings: ['m1', 'm2'].map((id) => ({ id, gloss: 'go up', definition: 'x', cefrLevel: 'A1' as const, example: 'x' })),
   }],
 };
-const pick = (...ids: string[]) => ({ entries: [{ key: 'climb|verb', meanings: ids.map((id) => ({ id, topic: 'data-trends' })) }] });
+const pick = (...ids: string[]) => ({ entries: [{ key: 'climb|verb', meanings: ids.map((id) => ({ id, topic: 'data-trends' })), missing: null as string | null }] });
+const withMissing = (missing: string, ...ids: string[]) => ({ entries: [{ ...pick(...ids).entries[0], missing }] });
 
 describe('reuse', () => {
   it('rejects a missing entry, an unknown meaning and a repeated one', () => {
@@ -16,6 +17,13 @@ describe('reuse', () => {
     expect(reuseProblems(input, pick('m3'))).toEqual(['climb|verb: unknown meaning m3']);
     expect(reuseProblems(input, pick('m2', 'm2'))).toHaveLength(1);
     expect(reuseProblems(input, pick())).toEqual([]);
+  });
+
+  it('keeps a missing use only next to a reused meaning', () => {
+    expect(reuseProblems(input, withMissing('rise in rank'))).toHaveLength(1);
+    expect(reuseProblems(input, withMissing(' ', 'm1'))).toHaveLength(1);
+    expect(reuseProblems(input, withMissing('rise in rank', 'm1'))).toEqual([]);
+    expect(toReusedEntries(input, withMissing('rise in rank', 'm1'), 'm')[0].missing).toBe('rise in rank');
   });
 
   it('stores which collection the meanings come from', () => {

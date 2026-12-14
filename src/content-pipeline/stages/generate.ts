@@ -29,6 +29,7 @@ For each entry return up to maxMeanings meanings worth teaching to a learner up 
 - examples: exactly ${spec.examplesPerMeaning} natural sentences of 6 to 14 words that use the headword as this part of speech in exactly this meaning, using only words at or below its level, with enough context that only this word fits. target: the exact form of the headword as it appears in the sentence (its first occurrence if it appears twice, as in "as tall as"); it must be one of the listed forms.
 - ipa: the number of the US pronunciation that matches this meaning. Pronunciations given on senses tell homographs apart.
 - topic: the one topic slug that best fits this meaning.
+When an entry has teachOnly, the word's other meanings are already taught: write exactly one meaning, the use teachOnly names, worded so it cannot be confused with those in alreadyTaught. An entry with alreadyTaught but no teachOnly needs a meaning that is not in that list.
 When an entry has fix, a reviewer found these problems in an earlier version (shown as previous); write the entry again so none of them remain.
 Set skip to a short reason, with no meanings, when the entry is not worth teaching as vocabulary in this part of speech (a mistagged part of speech, or a grammar word with nothing to learn). Otherwise skip is null.${spec.focus ? `\n${spec.focus}` : ''}`;
 
@@ -67,8 +68,12 @@ export function previousMeanings(entry: LexiconEntry | undefined, generated: Gen
   }));
 }
 
+export const taughtGlosses = (cards: { entry: GeneratedEntry; m: GeneratedMeaning }[]) =>
+  cards.map(({ entry, m }) => ({ partOfSpeech: entry.pos, gloss: m.gloss, definition: m.definition }));
+
 export const generateInput = (
   spec: CollectionSpec, entries: LexiconEntry[], siblings: Map<string, string[]> = new Map(), fixes: Map<string, FixRequest> = new Map(),
+  missing: Map<string, string> = new Map(), taught: Map<string, { entry: GeneratedEntry; m: GeneratedMeaning }[]> = new Map(),
 ) => ({
   topics: spec.topics.map((t) => ({ slug: t.slug, covers: t.covers })),
   entries: entries.map((e) => ({
@@ -81,7 +86,9 @@ export const generateInput = (
     pronunciations: e.ipaUs.map((ipa, i) => ({ n: i + 1, ipa })),
     ...(spec.topicHint ? { topicHint: spec.topicHint(e) } : {}),
     alsoTaughtAs: (siblings.get(e.lemma) ?? []).filter((pos) => pos !== e.pos),
-    maxMeanings: spec.maxMeanings(e),
+    maxMeanings: missing.has(e.key) ? 1 : spec.maxMeanings(e),
+    ...(missing.has(e.key) ? { teachOnly: missing.get(e.key) } : {}),
+    ...(taught.has(e.lemma) ? { alreadyTaught: taughtGlosses(taught.get(e.lemma)!) } : {}),
     ...(fixes.has(e.key) ? { fix: fixes.get(e.key) } : {}),
   })),
 });
@@ -93,7 +100,7 @@ export function siblingsOf(spec: CollectionSpec, lexicon: Lexicon) {
   if (!spec.reuseFrom) return out;
   for (const { key, meanings } of reuseStore(spec).rows.values()) {
     const [lemma, pos] = key.split('|');
-    if (meanings.length > 0) out.set(lemma, [...(out.get(lemma) ?? []), pos]);
+    if (meanings.length > 0 && !out.get(lemma)?.includes(pos)) out.set(lemma, [...(out.get(lemma) ?? []), pos]);
   }
   return out;
 }

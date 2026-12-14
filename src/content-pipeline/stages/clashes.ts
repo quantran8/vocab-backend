@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE } from '../../common/constants/domain';
-import { GeneratedEntry, TranslatedMeaning } from '../build.types';
+import { GeneratedEntry, GeneratedMeaning, TranslatedMeaning } from '../build.types';
 import { JsonlStore } from '../jsonl';
 import { terms } from './leaks';
 import { meaningSourceHash } from './translate';
@@ -29,6 +29,19 @@ export function translationClashes(entries: GeneratedEntry[], translations: Json
       problem: `duplicate (${a.entry.pos} "${a.gloss}" and ${b.entry.pos} "${b.gloss}"): both translate as "${shared.join(', ')}" in Vietnamese, so a learner cannot tell them apart; merge them into one meaning or drop one`,
     }];
   })));
+}
+
+/** New meanings that share a Vietnamese equivalent with a card another collection has of the same word. */
+export function outsideClashes(entries: GeneratedEntry[], translations: JsonlStore<TranslatedMeaning>, taught: Map<string, { from: string; entry: GeneratedEntry; m: GeneratedMeaning }[]>, textOf: (from: string, meaningId: string) => string | undefined) {
+  return entries.flatMap((entry) => entry.meanings.flatMap((m) => {
+    const t = translations.rows.get(m.meaningId);
+    if (!t || t.sourceHash !== meaningSourceHash(entry, m)) return [];
+    const own = terms(t.meaningText);
+    return (taught.get(entry.lemma) ?? []).flatMap((card) => {
+      const shared = terms(textOf(card.from, card.m.meaningId) ?? '').filter((x) => own.includes(x));
+      return shared.length ? [`${entry.key} "${m.gloss}" and ${card.from} ${card.entry.pos} "${card.m.gloss}": both "${shared.join(', ')}"`] : [];
+    });
+  }));
 }
 
 /** Problems per entry key, fed back to the generator like a reviewer's. */

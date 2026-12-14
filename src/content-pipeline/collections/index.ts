@@ -3,9 +3,10 @@ import { ADVANCED } from './advanced';
 import { BUSINESS } from './business';
 import { ESSENTIAL } from './essential';
 import { IELTS } from './ielts';
+import { TOEIC } from './toeic';
 
 // A new collection is one spec file plus a line here; every stage is shared.
-export const COLLECTIONS: CollectionSpec[] = [ESSENTIAL, BUSINESS, ADVANCED, IELTS];
+export const COLLECTIONS: CollectionSpec[] = [ESSENTIAL, BUSINESS, ADVANCED, IELTS, TOEIC];
 
 export function collectionBySlug(slug: string): CollectionSpec {
   const spec = COLLECTIONS.find((c) => c.slug === slug);

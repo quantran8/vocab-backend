@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { GeneratedEntry } from '../build.types';
 import { CollectionSpec } from '../collections/collection.types';
 import { Lexicon, LexiconEntry } from '../lexicon/lexicon.types';
-import { toGeneratedEntry } from './generate';
+import { generateInput, toGeneratedEntry } from './generate';
 
 const spec = { slug: 's', promptVersion: 3, maxLevel: 'B2', examplesPerMeaning: 1, maxMeanings: () => 5, topics: [] } as unknown as CollectionSpec;
 const entry: LexiconEntry = {
@@ -20,5 +20,15 @@ describe('toGeneratedEntry', () => {
     const second: GeneratedEntry = toGeneratedEntry(spec, lexicon, entry, output, first, 'm');
     expect(second.meanings[0].meaningId).toBe(first.meanings[0].meaningId);
     expect(second.meanings[1].meaningId).not.toBe(first.meanings[0].meaningId);
+  });
+});
+
+describe('generateInput', () => {
+  it('asks for one meaning when only a missing use is added to a word taught elsewhere', () => {
+    const taught = toGeneratedEntry(spec, lexicon, entry, { key: 'get|verb', skip: null, meanings: [meaning('receive', 'I got a letter.')] }, undefined, 'm');
+    const cards = new Map([['get', [{ entry: taught, m: taught.meanings[0] }]]]);
+    const [asked] = generateInput(spec, [entry], new Map(), new Map(), new Map([['get|verb', 'become']]), cards).entries;
+    expect(asked).toMatchObject({ maxMeanings: 1, teachOnly: 'become', alreadyTaught: [{ partOfSpeech: 'verb', gloss: 'receive', definition: 'x' }] });
+    expect(generateInput(spec, [entry]).entries[0]).not.toHaveProperty('teachOnly');
   });
 });

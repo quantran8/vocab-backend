@@ -10,10 +10,12 @@ import { cmudictIpa, DETERMINER, parseBritfone, parseCmudict, parseNgslForms, pa
 
 const MAX_SENSES = 15;
 // Lists that give a level to words no source has: docs/content-sources.md §4.
-const WORD_LISTS = ['ielts-vocabulary'];
+const WORD_LISTS = ['ielts-vocabulary', 'toeic-vocabulary'];
 // NGSL files "won" (from won't) under will and gives win no past form; "lives" is only under live.
 const NGSL_FORM_FIXES: Record<string, { add?: string[]; remove?: string[] }> = {
   win: { add: ['won'] }, will: { remove: ['won'] }, life: { add: ['lives'] }, stimulus: { add: ['stimuli'] }, curriculum: { add: ['curricula'] },
+  equip: { add: ['equipped', 'equipping'] }, proofread: { add: ['proofreading'] }, troubleshoot: { add: ['troubleshot', 'troubleshooting'] },
+  salesperson: { add: ['salespeople'] }, spokesperson: { add: ['spokespeople'] },
 };
 /**
  * CMUdict pronunciations that give the wrong stress for one part of speech, replaced in place so a meaning's chosen
@@ -140,6 +142,29 @@ export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
   'transplant|noun': { 'T R AE0 N S P L AE1 N T': 'T R AE1 N S P L AE2 N T' },
   'unrest|noun': { 'AH0 N R EH1 S T': 'AH2 N R EH1 S T' },
   'variability|noun': { 'V EH0 R IY0 AH0 B IH1 L IH0 T IY0': 'V EH2 R IY0 AH0 B IH1 L IH0 T IY0' },
+  'proceeds|noun': { 'P R OW0 S IY1 D Z': 'P R OW1 S IY2 D Z' },
+  'inventory|noun': { 'IH2 N V AH0 N T AO1 R IY0': 'IH1 N V AH0 N T AO2 R IY0' },
+  'overcharge|verb': { 'OW1 V ER0 CH AA2 R JH': 'OW2 V ER0 CH AA1 R JH' },
+  'lightweight|adjective': { 'L AY1 T W EY1 T': 'L AY1 T W EY2 T' },
+  'outdated|adjective': { 'AW1 T D EY2 T IH0 D': 'AW2 T D EY1 T IH0 D' },
+  'unload|verb': { 'AH0 N L OW1 D': 'AH2 N L OW1 D' },
+  'unattended|adjective': { 'AH0 N AH0 T EH1 N D IH0 D': 'AH2 N AH0 T EH1 N D IH0 D' },
+  'discontinue|verb': { 'D IH0 S K AH0 N T IH1 N Y UW0': 'D IH2 S K AH0 N T IH1 N Y UW0' },
+  'termination|noun': { 'T ER0 M AH0 N EY1 SH AH0 N': 'T ER2 M AH0 N EY1 SH AH0 N' },
+  'crosswalk|noun': { 'K R AA1 S W AA2 K': 'K R AO1 S W AO2 K' },
+  'familiarize|verb': { 'F AH0 M IH1 L Y ER0 AY2 Z': 'F AH0 M IH1 L Y AH0 R AY2 Z' },
+  'unnecessary|adjective': { 'AH0 N N EH1 S AH0 S EH2 R IY0': 'AH2 N N EH1 S AH0 S EH2 R IY0' },
+  'overhead|adjective': { 'OW1 V ER0 HH EH1 D': 'OW1 V ER0 HH EH2 D' },
+  'overhead|noun': { 'OW1 V ER0 HH EH1 D': 'OW1 V ER0 HH EH2 D' },
+  'enjoyable|adjective': { 'EH2 N JH OY1 AH0 B AH0 L': 'IH0 N JH OY1 AH0 B AH0 L' },
+  'violation|noun': { 'V AY0 AH0 L EY1 SH AH0 N': 'V AY2 AH0 L EY1 SH AH0 N' },
+  'coworker|noun': { 'K OW1 W ER1 K ER0': 'K OW1 W ER2 K ER0' },
+  'proficient|adjective': { 'P R AA0 F IH1 SH AH0 N T': 'P R AH0 F IH1 SH AH0 N T' },
+  'surrounding|adjective': { 'S ER0 AW1 N D IH0 NG': 'S AH0 R AW1 N D IH0 NG' },
+  'electrician|noun': { 'IH0 L EH0 K T R IH1 SH AH0 N': 'IH0 L EH2 K T R IH1 SH AH0 N' },
+  'asset|noun': { 'AE1 S EH2 T': 'AE1 S EH0 T' },
+  'coupon|noun': { 'K UW1 P AO2 N': 'K UW1 P AA0 N' },
+  'memo|noun': { 'M EH1 M OW2': 'M EH1 M OW0' },
   'undermine|verb': { 'AH1 N D ER0 M AY2 N': 'AH2 N D ER0 M AY1 N' },
   'unite|verb': { 'Y UW1 N AY2 T': 'Y UW0 N AY1 T' },
 };
@@ -147,6 +172,7 @@ export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
 const IPA_BOUNDARY_FIXES: Record<string, string> = {
   '/ˈwɜːrˌkloʊd/': '/ˈwɜːrkˌloʊd/', '/ˈɑːrˌtwɜːrk/': '/ˈɑːrtˌwɜːrk/', '/ˌaʊˈtweɪ/': '/ˌaʊtˈweɪ/',
   '/ˌmɪˌsʌndərˈstændɪŋ/': '/ˌmɪsˌʌndərˈstændɪŋ/',
+  '/ˈlaɪˌtweɪt/': '/ˈlaɪtˌweɪt/', '/ˈkrɔːˌswɔːk/': '/ˈkrɔːsˌwɔːk/', '/ˈtʃeˌkʌp/': '/ˈtʃekˌʌp/', '/ˈhænˌdaʊt/': '/ˈhændˌaʊt/', '/ˈpruːˌfriːd/': '/ˈpruːfˌriːd/',
   '/ˈfoʊˌklɔːr/': '/ˈfoʊkˌlɔːr/', '/ˈdrɑːˌpaʊt/': '/ˈdrɑːpˌaʊt/',
 };
 const CMUDICT_EXTRA_IPA: Record<string, string[]> = {
@@ -159,6 +185,12 @@ const CMUDICT_EXTRA_IPA: Record<string, string[]> = {
   'postgraduate|adjective': ['/ˌpoʊstˈɡrædʒəwət/'],
   'self-employed|adjective': ['/ˌselfɪmˈplɔɪd/'],
   'well-balanced|adjective': ['/ˌwelˈbælənst/'],
+  'check-in|noun': ['/ˈtʃekˌɪn/'],
+  'carry-on|adjective': ['/ˈkæriˌɑːn/'],
+  'user-friendly|adjective': ['/ˌjuːzərˈfrendli/'],
+  // CMUdict spells these without accents, and has only the verb for resume.
+  'résumé|noun': ['/ˈrezəˌmeɪ/'],
+  'entrée|noun': ['/ˈɑːnˌtreɪ/'],
 };
 const fixedCmudict = (key: string, arpabets: string[]) => arpabets.map((a) => CMUDICT_FIXES[key]?.[a] ?? a);
 // Determiner-only, but its main use ("I have no time") is A1 and has no other entry to live in.

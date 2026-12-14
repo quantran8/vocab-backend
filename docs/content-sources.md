@@ -34,7 +34,7 @@ Lấy A1–B2 từ CEFR-J, chỉ dùng OVP cho C1–C2, và dùng thứ hạng N
 **Wiktionary/Kaikki, Tatoeba:** chỉ dùng tham khảo khi gen. Wiktionary vướng CC BY-SA kèm GFDL; câu Tatoeba không
 gắn với nghĩa cụ thể nên không khớp được `target_locator` đúng sense.
 
-App phải có trang ghi nguồn: CEFR-J, Octanove, NGSL project (NGSL, BSL, NAWL), Open English WordNet, Princeton WordNet 3.0, CMUdict, Britfone.
+App phải có trang ghi nguồn: CEFR-J, Octanove, NGSL project (NGSL, BSL, NAWL, TSL), Open English WordNet, Princeton WordNet 3.0, CMUdict, Britfone.
 
 ## 2. Hai lớp dữ liệu
 
@@ -77,7 +77,7 @@ mục tiêu học chọn theo thị trường, không suy ngược từ kho từ
 | Đợt | Collection | Nguồn | Quy mô | Thị trường chính |
 |---|---|---|---|---|
 | 1 | Essential English (A1→B2, topic theo chủ đề) | NGSL ∩ CEFR-J | ~2.8k từ | Tất cả |
-| 2 | TOEIC | TSL | ~1.2k từ | JP, KR, TW, VN, TH, ID |
+| 2 | TOEIC (A2→C1, topic theo tình huống) | TSL + từ Essential sát đề + từ bổ sung | ~1.200 từ | JP, KR, TW, VN, TH, ID |
 | 2 | Business English (B1→C1, `business-english`) | BSL ∩ CEFR-J/OVP | ~950 từ tới C1 | IN, MX, BR, SA, ES |
 | 2 | IELTS Vocabulary (B1→C2, topic theo chủ đề) | NAWL + CEFR-J/OVP theo chủ đề + từ bổ sung | ~1.000 từ | VN, IN, SA, KR |
 | 3 | Academic | NAWL | ~960 từ | IN, VN, SA, KR |
@@ -108,6 +108,20 @@ Không tìm thấy danh sách từ IELTS chính thức nào, nên danh sách đ�
 - **Danh sách trên mạng** (IDP, ELSA, Smartcom, "33 chủ đề") chỉ dùng để đối chiếu từ nào sát chủ đề: không nêu cách chọn từ,
   không thấy giấy phép dùng lại, và có lỗi dịch. Không chép từ, nghĩa hay phiên âm từ đó.
 - **Chưa xong trước khi phát hành:** xác nhận nghĩa vụ CC BY-SA của NAWL/OVP; cách dùng tên "IELTS" (nhãn hiệu đã đăng ký).
+
+### TOEIC
+
+Danh sách đã duyệt (1.236 từ): `content/wordlists/toeic-vocabulary.tsv` (bản đọc nhanh: `toeic-vocabulary.review.md`), cùng định dạng với IELTS.
+Slug là `toeic-vocabulary` vì seed đã có collection mẫu `toeic`.
+
+- **Nguồn:** TSL 1.2 (CC BY-SA 4.0). TSL bỏ sẵn từ của NGSL, nên từ sát đề mà Essential đã dạy (*schedule, order, available*) được thêm vào và dùng lại nghĩa.
+- **Chọn từ:** như IELTS, hai lượt AI độc lập; lượt sau chấm 1–3 mà không thấy lựa chọn của lượt trước. Từ bị chấm 1 vẫn có thể giữ ở `extended`
+  nếu sát tình huống TOEIC. Từ cả hai lượt không chọn (quá dễ, lạc đề, từ của sách luyện thi như *distractor*) bị loại.
+- **Level:** như IELTS; từ do lượt hai thêm vào mà không nguồn nào có level thì chỉ một lượt gán (`level_agreed = no`).
+- **Topic:** 16 topic. Từ chung chia hai: `linking-time` (từ nối, thời gian, tần suất) và `degree-description` (mức độ, tính từ mô tả).
+- **Ưu tiên:** `priority` là mức cần dạy sớm, `score` là điểm của lượt chấm thứ hai; hai cột được phép lệch nhau.
+- **Cụm từ** (*on behalf of, subject to, tentative schedule*): chưa làm thẻ riêng, đưa vào câu ví dụ của từ chính khi sinh nghĩa.
+- **Chưa xong trước khi phát hành:** cách dùng tên "TOEIC" (nhãn hiệu của ETS).
 
 ## 5. Kiểm tra đầu ra AI bằng code
 

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import { EntryReview, GeneratedEntry, RankedLemma, TranslatedMeaning, TranslationReview } from '../build.types';
 import { CollectionSpec } from '../collections/collection.types';
+import { collectionBySlug } from '../collections';
 import { chunk, JsonlStore, readJson } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
 import { collectionDir, LEXICON_FILE, SPELLINGS_FILE } from '../paths';
@@ -15,20 +16,21 @@ import { glossLeakProblems } from './leaks';
 import { LemmaGroup, lemmaGroups, pendingRanks, rankInput, rankInstructions, rankProblems, ranksPath, rankSchema } from './rank';
 import {
   catalogInput, catalogInstructions, catalogSchema, loadReferences, meaningInstructions, referencesFor, meaningSchema, PendingMeaning, pendingTranslations, RedoCheck, staleCatalogLocales,
-  normalizeMeaningText, otherCards, TARGET_LOCALES, TranslationFix, translationInput, translationsPath, translationStores, writeCatalogs,
+  mergeCards, normalizeMeaningText, otherCards, TARGET_LOCALES, TranslationFix, translationInput, translationsPath, translationStores, writeCatalogs,
 } from './translate';
 import {
   canRetranslate, isTranslationRejected, isTranslationReviewCurrent, reviewableWords, toTranslationReviews, translationReviewInput, translationReviewInstructions,
   translationReviewProblems, translationReviewSchema, translationReviewsPath, translationReviewStores,
 } from './translation-review';
-import { pendingReuse, reuseInput, ReuseInput, reuseInstructions, reuseProblems, reuseSchema, toReusedEntries } from './reuse';
-import { reuseStore } from './reuse-store';
+import { pendingReuse, reuseInput, ReuseInput, reuseInstructions, reuseProblems, reuseSchema, taughtElsewhere, toReusedEntries } from './reuse';
+import { missingUses, reuseStore } from './reuse-store';
 import { translationRuleProblems } from './translation-rules';
 import {
   isWordFormReviewed, pendingWordForms, toWordForm, toWordFormReviews, wordFormFixes, WordFormInput, wordFormInput, wordFormInstructions, wordFormProblems, WordFormReviewInput,
   wordFormReviewInput, wordFormReviewInstructions, wordFormReviewProblems, wordFormReviewSchema, wordFormReviewStore, wordFormSchema, wordFormStore, wordSounds,
 } from './word-forms';
 
+const EXAMPLE_WORDS = { min: 6, max: 14 };
 const UPGRADE_NOTE = 'rules changed: previous was written under older rules. Redo the entry under the current instructions; copy the gloss, definition and examples of any meaning that stays the same word for word.';
 
 /** Who wrote the AI output; the work is done by Claude Code reading task files, not by an API call. */
@@ -173,9 +175,11 @@ export function exportTasks(spec: CollectionSpec, kind: ExportKind, options: Exp
       return old && old.promptVersion !== spec.promptVersion && old.meanings.length ? [[e.key, [UPGRADE_NOTE]]] : [];
     }));
     const fixes = fixRequests(store, reviews, pending.map((e) => e.key), mergeProblems(upgrades, clashes, glossLeaks), new Map(lexicon.entries.map((e) => [e.key, e])));
+    const missing = missingUses(spec);
+    const taught = taughtElsewhere(spec, lexicon);
     const ids = writeTasks(spec, 'gen', chunk(pending, options.batchSize).map((batch) => ({
       kind: 'generate', collection: spec.slug, locales: [], promptVersion: spec.promptVersion,
-      instructions: generateInstructions(spec), outputSchema: z.toJSONSchema(generateSchema(spec)), input: generateInput(spec, batch, siblings, fixes),
+      instructions: generateInstructions(spec), outputSchema: z.toJSONSchema(generateSchema(spec)), input: generateInput(spec, batch, siblings, fixes, missing, taught),
     })));
     console.log(`generate: ${pending.length} entries (${fixes.size} to fix after review) in ${ids.length} new tasks, ${waiting.size} already waiting`);
     return;
@@ -189,9 +193,10 @@ export function exportTasks(spec: CollectionSpec, kind: ExportKind, options: Exp
     const ready = completeGroups(selectEntries(spec, lexicon), reviewGroups(spec, generated));
     const chosen = options.only ? ready.filter((g) => g.entries.some((e) => options.only!.includes(e.key))) : ready;
     const groups = (options.force ? chosen : pendingReviews(chosen, reviews)).filter((g) => !waiting.has(g.lemma)).slice(0, options.limit);
+    const taught = taughtElsewhere(spec, lexicon);
     const ids = writeTasks(spec, 'rev', chunk(groups, options.batchSize).map((batch) => ({
       kind: 'review', collection: spec.slug, locales: [], promptVersion: spec.promptVersion,
-      instructions: reviewInstructions(spec), outputSchema: z.toJSONSchema(reviewSchema), input: reviewInput(spec, lexicon, batch),
+      instructions: reviewInstructions(spec), outputSchema: z.toJSONSchema(reviewSchema), input: reviewInput(spec, lexicon, batch, taught),
     })));
     console.log(`review: ${groups.length} words in ${ids.length} new tasks, ${waiting.size} already waiting`);
     return;
@@ -268,7 +273,10 @@ export function exportTasks(spec: CollectionSpec, kind: ExportKind, options: Exp
   const stores = translationStores(spec);
   const pending = pendingTranslations(spec, stores, translationRedo(spec)).filter(({ m }) => !waiting.has(m.meaningId)).slice(0, options.limit);
   const fixes = translationFixes(spec, stores, pending);
-  const entries = currentEntries(spec, readJson<Lexicon>(LEXICON_FILE));
+  const lexicon = readJson<Lexicon>(LEXICON_FILE);
+  // Cards of the same word in this collection and in the ones it reuses.
+  const cardSources = [spec, ...(spec.reuseFrom ?? []).map(collectionBySlug)]
+    .map((s) => ({ entries: currentEntries(s, lexicon), stores: s === spec ? stores : translationStores(s) }));
   const references = loadReferences();
   // Meanings missing the same locales share a task, so finished locales are not translated again.
   const groups = new Map<string, PendingMeaning[]>();
@@ -277,7 +285,7 @@ export function exportTasks(spec: CollectionSpec, kind: ExportKind, options: Exp
     const locales = key.split(',');
     return {
       kind: 'translate' as const, collection: spec.slug, locales, promptVersion: spec.promptVersion,
-      instructions: meaningInstructions(locales), outputSchema: z.toJSONSchema(meaningSchema), input: translationInput(locales, batch, fixes, otherCards(entries, stores, locales, batch), referencesFor(locales, batch, references)),
+      instructions: meaningInstructions(locales), outputSchema: z.toJSONSchema(meaningSchema), input: translationInput(locales, batch, fixes, mergeCards(cardSources.map((s) => otherCards(s.entries, s.stores, locales, batch))), referencesFor(locales, batch, references)),
     };
   }));
   const ids = writeTasks(spec, 'tr', tasks);
@@ -511,6 +519,11 @@ export function checkTask(spec: CollectionSpec, id: string) {
       const entry = byKey.get(output.key);
       if (!entry) { problems.push(`${output.key}: not in this task`); continue; }
       const row = toGeneratedEntry(spec, lexicon, entry, output, undefined, AUTHOR);
+      // Checked here only: a stored entry keeps the rules it was made under.
+      row.meanings.forEach((m, i) => m.examples.forEach((x) => {
+        const words = x.text.split(/\s+/).length;
+        if (words < EXAMPLE_WORDS.min || words > EXAMPLE_WORDS.max) problems.push(`${output.key} meaning ${i + 1}: example has ${words} words: ${x.text}`);
+      }));
       row.meanings.forEach((m, i) => { for (const issue of row.issues[m.meaningId] ?? []) problems.push(`${output.key} meaning ${i + 1}: ${issue}`); });
     }
   }

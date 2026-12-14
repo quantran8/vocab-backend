@@ -1,7 +1,9 @@
 import { EntryReview, GeneratedEntry, TranslatedMeaning } from '../build.types';
-import { CLASH_LOCALE, translationClashes } from './clashes';
+import { CLASH_LOCALE, outsideClashes, translationClashes } from './clashes';
+import { taughtElsewhere } from './reuse';
 import { localizedMeaning, TARGET_LOCALES, translationsPath, translationStores } from './translate';
 import { canRetranslate, isTranslationRejected, translationReviewStores } from './translation-review';
+import { collectionBySlug } from '../collections';
 import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore, readJson } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
@@ -36,6 +38,12 @@ export function report(spec: CollectionSpec, verbose: boolean) {
   const clashes = translationClashes(live, new JsonlStore<TranslatedMeaning>(translationsPath(spec, CLASH_LOCALE)));
   console.log(`translation clashes (${CLASH_LOCALE}): ${clashes.length}`);
   for (const c of clashes) console.log(`  ${c.problem}`);
+  if (spec.reuseFrom) {
+    const texts = new Map(spec.reuseFrom.map((from) => [from, new JsonlStore<TranslatedMeaning>(translationsPath(collectionBySlug(from), CLASH_LOCALE))]));
+    const outside = outsideClashes(live, new JsonlStore<TranslatedMeaning>(translationsPath(spec, CLASH_LOCALE)), taughtElsewhere(spec, lexicon), (from, id) => texts.get(from)?.rows.get(id)?.meaningText);
+    console.log(`clashes with other collections (${CLASH_LOCALE}, not held back): ${outside.length}`);
+    if (verbose) for (const c of outside) console.log(`  ${c}`);
+  }
   if (verbose || stuck.length) {
     for (const key of verbose ? rejected : stuck) {
       for (const p of reviews.rows.get(key)!.problems) console.log(`  ${key} ${p.kind}${p.gloss ? ` (${p.gloss})` : ''}: ${p.note}`);

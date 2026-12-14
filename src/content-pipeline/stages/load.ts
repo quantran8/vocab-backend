@@ -19,7 +19,7 @@ import { currentEntries } from './generate';
 import { ranksPath } from './rank';
 import { reviewsPath } from './review';
 import { buildLoadPlan, LoadPlan, PlannedMeaning, REQUIRED_LOCALES } from './load-plan';
-import { reuseStore } from './reuse-store';
+import { missingUses, reuseStore } from './reuse-store';
 import { translationsPath } from './translate';
 import { translationReviewStores } from './translation-review';
 import { wordFormReviewStore, wordFormStore } from './word-forms';
@@ -41,7 +41,7 @@ export function planFromBuild(spec: CollectionSpec, locales: readonly string[] =
   return buildLoadPlan(
     spec, lexicon, entries, [...locales], translations, new JsonlStore<RankedLemma>(ranksPath(spec)), new JsonlStore<EntryReview>(reviewsPath(spec)),
     translationReviewStores(spec), { forms: wordFormStore(), reviews: wordFormReviewStore() },
-    reusedMeanings(spec, lexicon, locales),
+    { ...reusedMeanings(spec, lexicon, locales), extended: new Set(missingUses(spec).keys()) },
   );
 }
 

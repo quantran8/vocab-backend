@@ -48,6 +48,14 @@
     "sha256": "4c99a9512730496fb19b7fbdd69831a1333ac3dd5f10cafb71487dd03c8f41f0"
   },
   {
+    "id": "tsl-stats",
+    "file": "TSL_12_stats.csv",
+    "url": "https://www.newgeneralservicelist.com/s/TSL_12_stats.csv",
+    "license": "CC BY-SA 4.0",
+    "attribution": "TOEIC Service List 1.2 by Browne, C. and Culligan, B.",
+    "sha256": "2259df25a1077b04067ef0c0e9e4c98b46c91e4d539741dfaceba88651ff486d"
+  },
+  {
     "id": "oewn",
     "file": "english-wordnet-2025-json.zip",
     "url": "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-json.zip",

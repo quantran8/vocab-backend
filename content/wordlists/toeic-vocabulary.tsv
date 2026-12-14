@@ -1,0 +1,1992 @@
+lemma	decision	priority	topic	levels	level_source	level_agreed	source	zipf	score	reason	already_in
+administrative	keep	core	office-documents	adjective:B2	cefrj	yes	tsl	4.45	3	-	business-english
+arrange	keep	core	office-documents	verb:B1	cefrj	yes	essential	4	3	-	essential-english
+assignment	keep	core	office-documents	noun:B1	cefrj	yes	tsl	4.18	3	-	business-english,ielts-vocabulary
+assist	keep	core	office-documents	verb:B1	cefrj	yes	essential	4.42	3	-	essential-english
+assistance	keep	core	office-documents	noun:B1	cefrj	yes	essential	4.59	3	-	essential-english
+assistant	keep	core	office-documents	noun:B1	cefrj	yes	essential	4.72	3	-	essential-english
+attach	keep	core	office-documents	verb:B1	cefrj	yes	essential	3.75	3	-	essential-english
+attachment	keep	core	office-documents	noun:B1	cefrj	yes	essential	3.88	3	-	essential-english
+branch	keep	core	office-documents	noun:A2	cefrj	yes	essential	4.58	3	-	essential-english
+bulletin	keep	core	office-documents	noun:B1	cefrj	yes	tsl	3.79	3	-	-
+cabinet	keep	core	office-documents	noun:B2	cefrj	yes	tsl	4.49	2	-	business-english
+colleague	keep	core	office-documents	noun:B2	cefrj	yes	essential	3.98	3	-	essential-english
+complete	keep	core	office-documents	verb:B1	cefrj	yes	essential	5.1	3	added after second review	essential-english
+copier	keep	core	office-documents	noun:B1	ai	yes	tsl	2.67	2	-	-
+correspondence	keep	core	office-documents	noun:B2	cefrj	yes	tsl	3.85	3	-	ielts-vocabulary
+coworker	keep	core	office-documents	noun:A2	ai	no	tsl	3.29	2	-	-
+deadline	keep	core	office-documents	noun:B1	cefrj	yes	tsl	4.12	3	-	ielts-vocabulary
+department	keep	core	office-documents	noun:B1	cefrj	yes	essential	5.23	3	-	essential-english
+detailed	keep	core	office-documents	adjective:B2	cefrj	yes	cefrj	4.51	3	added after second review	-
+directory	keep	core	office-documents	noun:B2	ai	yes	tsl	3.93	3	-	-
+document	keep	core	office-documents	noun:B1	cefrj	yes	essential	4.5	3	-	essential-english
+draft	keep	core	office-documents	noun:B2,verb:B2	cefrj,ai	no	essential	4.61	3	-	essential-english
+enclose	keep	core	office-documents	verb:B1	cefrj	yes	tsl	2.77	3	-	-
+extension	keep	core	office-documents	noun:B2	cefrj	yes	essential	4.46	3	-	essential-english
+file	keep	core	office-documents	noun:A1,verb:B2	cefrj	yes	essential	4.75	2	-	essential-english
+folder	keep	core	office-documents	noun:A2	cefrj	yes	tsl	3.74	2	-	-
+form	keep	core	office-documents	noun:A1	cefrj	yes	essential	5.31	1	restored after ChatGPT review	essential-english
+headquarters	keep	core	office-documents	noun:B2	cefrj	yes	cefrj	4.36	3	-	-
+indicate	keep	core	office-documents	verb:A2	cefrj	yes	essential	4.35	3	-	essential-english
+instruct	keep	core	office-documents	verb:B2	cefrj	yes	tsl	3.31	3	-	-
+meet	keep	core	office-documents	verb:A1	cefrj	yes	essential	5.27	-	added in final part-of-speech check	essential-english
+memo	keep	core	office-documents	noun:B1	ai	yes	tsl	3.81	3	-	-
+notice	keep	core	office-documents	noun:A2	cefrj	yes	essential	4.9	-	added after ChatGPT review	essential-english
+organize	keep	core	office-documents	verb:A2	cefrj	yes	essential	3.98	3	-	essential-english
+overtime	keep	core	office-documents	adverb:B2,noun:B2	cefrj	yes	tsl	3.94	3	-	ielts-vocabulary
+paperwork	keep	core	office-documents	noun:B2	cefrj	yes	tsl	3.84	2	-	-
+postpone	keep	core	office-documents	verb:B2	cefrj	yes	tsl	3.48	3	-	-
+prepare	keep	core	office-documents	verb:A2	cefrj	yes	essential	4.55	3	added after second review	essential-english
+proofread	keep	core	office-documents	verb:B2	ai	yes	tsl	2.59	2	-	-
+receptionist	keep	core	office-documents	noun:A2	cefrj	yes	tsl	3.26	3	-	-
+recipient	keep	core	office-documents	noun:B2	ai	yes	tsl	3.94	3	-	-
+record	keep	core	office-documents	noun:B1,verb:A2	cefrj	yes	essential	5.21	2	-	essential-english
+reminder	keep	core	office-documents	noun:B2	cefrj	yes	tsl	4.12	3	-	-
+report	keep	core	office-documents	noun:A2,verb:B1	cefrj	yes	essential	5.32	3	-	essential-english
+reschedule	keep	core	office-documents	verb:B2	ai	yes	tsl	2.92	3	-	-
+revise	keep	core	office-documents	verb:B1	cefrj	yes	essential	3.48	3	-	essential-english
+revision	keep	core	office-documents	noun:B1	cefrj	yes	tsl	3.82	3	-	ielts-vocabulary
+résumé	keep	core	office-documents	noun:B1	ai	no	tsl	2.83	3	-	-
+schedule	keep	core	office-documents	noun:A2,verb:B2	cefrj	yes	essential	4.67	3	-	essential-english
+signature	keep	core	office-documents	noun:B1	cefrj	yes	tsl	4.25	3	-	business-english
+staff	keep	core	office-documents	noun:A2	cefrj	yes	essential	5.08	3	-	essential-english
+stationery	keep	core	office-documents	noun:B1	ai	no	tsl	3.29	2	-	-
+submission	keep	core	office-documents	noun:B2	ai	yes	tsl	4.07	3	-	-
+submit	keep	core	office-documents	verb:B2	cefrj	yes	essential	4.28	3	-	essential-english
+supervisor	keep	core	office-documents	noun:B2	cefrj	yes	tsl	3.95	3	-	business-english
+verify	keep	core	office-documents	verb:B2	ai	no	tsl	3.88	3	-	ielts-vocabulary
+workplace	keep	core	office-documents	noun:B1	cefrj	yes	tsl	4.04	3	-	business-english
+archive	keep	extended	office-documents	noun:C1	ai	yes	tsl	3.98	2	-	-
+calendar	keep	extended	office-documents	noun:A2	cefrj	yes	tsl	4.3	1	restored after ChatGPT review	-
+circulate	keep	extended	office-documents	verb:C1	ovp	yes	tsl	3.17	2	restored after ChatGPT review	-
+clerk	keep	extended	office-documents	noun:A2	cefrj	yes	tsl	4	1	-	-
+compile	keep	extended	office-documents	verb:B2	cefrj	yes	tsl	3.38	2	-	-
+completion	keep	extended	office-documents	noun:B2	cefrj	yes	tsl	4.22	2	-	business-english
+courier	keep	extended	office-documents	noun:B2	ai	yes	tsl	3.68	2	-	-
+discard	keep	extended	office-documents	verb:C1	ovp	yes	tsl	3.37	2	restored after ChatGPT review	-
+discrepancy	keep	extended	office-documents	noun:C1	ai	yes	tsl	3.29	2	-	-
+documentation	keep	extended	office-documents	noun:B2	ai	yes	tsl	3.95	2	-	-
+duplicate	keep	extended	office-documents	noun:B2	cefrj	yes	tsl	3.59	2	-	business-english
+duty	keep	extended	office-documents	noun:B1	cefrj	yes	essential	4.71	3	-	essential-english
+envelope	keep	extended	office-documents	noun:A2	cefrj	yes	essential	3.86	2	-	essential-english
+handbook	keep	extended	office-documents	noun:B2	ai	yes	tsl	3.86	2	-	-
+incoming	keep	extended	office-documents	adjective:B2	ai	yes	tsl	3.93	2	-	-
+incomplete	keep	extended	office-documents	adjective:B2	ai	yes	tsl	3.85	2	-	-
+insert	keep	extended	office-documents	verb:B2	ai	no	tsl	4.01	2	restored after ChatGPT review	-
+mail	keep	extended	office-documents	noun:A1,verb:B1	cefrj	yes	essential	4.72	2	-	essential-english
+omit	keep	extended	office-documents	verb:B2	ai	yes	tsl	3.07	2	-	-
+photocopy	keep	extended	office-documents	noun:B1,verb:B1	cefrj,ai	yes	tsl	2.7	1	-	-
+planner	keep	extended	office-documents	noun:B1	ai	no	tsl	3.53	1	-	-
+postage	keep	extended	office-documents	noun:B1	ai	yes	tsl	3.51	1	-	-
+preview	keep	extended	office-documents	noun:B2	ai	yes	tsl	3.96	2	-	-
+printer	keep	extended	office-documents	noun:A2	cefrj	yes	essential	3.93	1	-	essential-english
+rearrange	keep	extended	office-documents	verb:B1	cefrj	yes	tsl	3.01	2	-	-
+retrieve	keep	extended	office-documents	verb:B2	cefrj	yes	tsl	3.69	2	-	ielts-vocabulary
+spreadsheet	keep	extended	office-documents	noun:B2	cefrj	yes	tsl	3.31	2	-	business-english
+stapler	keep	extended	office-documents	noun:B1	ai	yes	tsl	2.53	1	-	-
+timetable	keep	extended	office-documents	noun:A2	cefrj	yes	tsl	3.44	2	-	-
+workload	keep	extended	office-documents	noun:B2	ai	yes	supplement	3.45	2	-	ielts-vocabulary
+address	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	4.91	-	added in final part-of-speech check	essential-english
+agenda	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	4.3	3	-	essential-english
+agreement	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	4.88	3	-	essential-english
+announce	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	4.26	3	-	essential-english
+announcement	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	4.31	3	-	essential-english
+appreciate	keep	core	meetings-communication	verb:A2	cefrj	yes	essential	4.74	3	-	essential-english
+attend	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	4.55	3	-	essential-english
+attendance	keep	core	meetings-communication	noun:B2	cefrj	yes	essential	4.17	3	-	essential-english
+attendee	keep	core	meetings-communication	noun:B2	ai	yes	tsl	2.72	3	-	-
+clarify	keep	core	meetings-communication	verb:B2	cefrj	yes	tsl	3.85	2	-	ielts-vocabulary
+collaborate	keep	core	meetings-communication	verb:C1	ovp	yes	ovp	3.51	2	-	-
+collaboration	keep	core	meetings-communication	noun:C1	ovp	yes	tsl	4.28	2	-	-
+committee	keep	core	meetings-communication	noun:A2	cefrj	yes	essential	5.01	3	-	essential-english
+conference	keep	core	meetings-communication	noun:B2	cefrj	yes	essential	5.01	3	-	essential-english
+confirm	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	4.4	3	-	essential-english
+confirmation	keep	core	meetings-communication	noun:B1	cefrj	yes	tsl	4.08	3	-	-
+contact	keep	core	meetings-communication	verb:A2,noun:A2	cefrj	yes	essential	4.99	3	added after second review	essential-english
+cooperate	keep	core	meetings-communication	verb:B2	cefrj	yes	tsl	3.79	2	-	-
+cooperation	keep	core	meetings-communication	noun:B2	cefrj	yes	essential	4.3	3	-	essential-english
+coordinate	keep	core	meetings-communication	verb:B2	ai	no	tsl	3.82	3	-	ielts-vocabulary
+discuss	keep	core	meetings-communication	verb:A1	cefrj	yes	essential	4.66	3	-	essential-english
+discussion	keep	core	meetings-communication	noun:A2	cefrj	yes	essential	4.71	2	-	essential-english
+feedback	keep	core	meetings-communication	noun:B2	cefrj	yes	tsl	4.32	3	-	business-english
+handout	keep	core	meetings-communication	noun:B2	cefrj	yes	cefrj	3	2	-	-
+inquire	keep	core	meetings-communication	verb:B2	cefrj	yes	tsl	3.38	3	-	ielts-vocabulary
+inquiry	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	4.25	3	-	essential-english
+invitation	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	4.14	3	-	essential-english
+invite	keep	core	meetings-communication	verb:A2	cefrj	yes	essential	4.3	3	-	essential-english
+meeting	keep	core	meetings-communication	noun:A1	cefrj	yes	cefrj	5.15	2	-	-
+negotiate	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	3.99	3	-	essential-english
+negotiation	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	3.78	3	-	essential-english
+notify	keep	core	meetings-communication	verb:B2	ai	yes	tsl	3.73	3	-	-
+overview	keep	core	meetings-communication	noun:B2	ai	yes	tsl	4.11	2	-	ielts-vocabulary
+participant	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	3.78	3	-	essential-english
+participate	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	4.42	3	-	essential-english
+participation	keep	core	meetings-communication	noun:B2	cefrj	yes	essential	4.33	3	-	essential-english
+persuade	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	3.82	2	-	essential-english
+preliminary	keep	core	meetings-communication	adjective:B2	cefrj	yes	tsl	4.16	3	-	-
+presentation	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	4.31	3	-	essential-english
+presenter	keep	core	meetings-communication	noun:B2	cefrj	yes	tsl	3.77	2	-	-
+proposal	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	4.47	3	-	essential-english
+propose	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	3.99	3	-	essential-english
+recommend	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	4.61	3	added after second review	essential-english
+recommendation	keep	core	meetings-communication	noun:B2	cefrj	yes	essential	4.09	3	added after second review	essential-english
+regarding	keep	core	meetings-communication	preposition:B1	cefrj	yes	cefrj	4.67	3	-	ielts-vocabulary
+remind	keep	core	meetings-communication	verb:A2	cefrj	yes	essential	4.37	3	-	essential-english
+reply	keep	core	meetings-communication	noun:A2,verb:B1	cefrj	yes	essential	4.5	2	-	essential-english
+representative	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	4.57	3	-	essential-english
+request	keep	core	meetings-communication	noun:A2,verb:B1	cefrj	yes	essential	4.76	3	-	essential-english
+respond	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	4.53	3	-	essential-english
+response	keep	core	meetings-communication	noun:A2	cefrj	yes	essential	5.03	3	-	essential-english
+seminar	keep	core	meetings-communication	noun:B2	cefrj	yes	tsl	3.77	3	-	ielts-vocabulary
+session	keep	core	meetings-communication	noun:B1	cefrj	yes	essential	4.72	3	-	essential-english
+suggest	keep	core	meetings-communication	verb:A2	cefrj	yes	essential	4.75	3	-	essential-english
+suggestion	keep	core	meetings-communication	noun:A1	cefrj	yes	essential	4.23	3	-	essential-english
+summarize	keep	core	meetings-communication	verb:B1	cefrj	yes	essential	3.23	2	-	essential-english
+summary	keep	core	meetings-communication	noun:A2	cefrj	yes	essential	4.37	2	-	essential-english
+apologize	keep	extended	meetings-communication	verb:A2	cefrj	yes	essential	4.16	3	-	essential-english
+appendix	keep	extended	meetings-communication	noun:B2	ai	no	tsl	3.51	1	-	-
+appreciation	keep	extended	meetings-communication	noun:B1	cefrj	yes	tsl	4.12	2	-	-
+behalf	keep	extended	meetings-communication	noun:B1	cefrj	yes	tsl	4.42	2	-	-
+boardroom	keep	extended	meetings-communication	noun:B2	ai	yes	tsl	2.96	1	-	-
+brainstorm	keep	extended	meetings-communication	verb:B2	cefrj,ai	yes	tsl	2.85	1	-	-
+consensus	keep	extended	meetings-communication	noun:B2	cefrj	yes	cefrj	4.1	1	-	business-english
+convene	keep	extended	meetings-communication	verb:C1	ai	yes	supplement	3.04	1	-	-
+convey	keep	extended	meetings-communication	verb:B1	cefrj	yes	tsl	3.83	2	-	-
+delegate	keep	extended	meetings-communication	noun:B2	cefrj	yes	tsl	3.7	2	-	business-english
+emphasize	keep	extended	meetings-communication	verb:B1	cefrj	yes	essential	3.69	3	-	essential-english
+encourage	keep	extended	meetings-communication	verb:A2	cefrj	yes	essential	4.45	3	-	essential-english
+insight	keep	extended	meetings-communication	noun:B1	cefrj	yes	essential	4.19	1	-	essential-english
+interrupt	keep	extended	meetings-communication	verb:B1	cefrj	yes	tsl	3.61	2	-	-
+keynote	keep	extended	meetings-communication	noun:C1	ai	yes	supplement	3.48	3	-	-
+mention	keep	extended	meetings-communication	verb:B1	cefrj	yes	essential	4.73	2	-	essential-english
+microphone	keep	extended	meetings-communication	noun:B2	cefrj	yes	tsl	3.72	1	-	-
+outline	keep	extended	meetings-communication	noun:B2,verb:B1	cefrj	yes	essential	3.92	3	-	essential-english
+podium	keep	extended	meetings-communication	noun:B2	ai	yes	supplement	3.63	2	-	-
+projector	keep	extended	meetings-communication	noun:B1	ai	yes	tsl	3.41	1	-	-
+questionnaire	keep	extended	meetings-communication	noun:B1	cefrj	yes	tsl	3.44	3	-	ielts-vocabulary
+reassure	keep	extended	meetings-communication	verb:C1	ovp	yes	tsl	3.3	2	restored after ChatGPT review	-
+reviewer	keep	extended	meetings-communication	noun:B2	ai	yes	tsl	3.47	1	-	-
+sincerely	keep	extended	meetings-communication	adverb:B1	ai	yes	tsl	3.89	1	-	-
+spokesperson	keep	extended	meetings-communication	noun:B2	ai	yes	tsl	3.64	2	-	-
+survey	keep	extended	meetings-communication	noun:A1	cefrj	yes	essential	4.69	3	-	essential-english
+translation	keep	extended	meetings-communication	noun:B2	cefrj	yes	tsl	4.39	2	-	ielts-vocabulary
+applicant	keep	core	hiring-careers	noun:B2	cefrj	yes	tsl	3.64	3	-	business-english
+application	keep	core	hiring-careers	noun:B1	cefrj	yes	essential	4.86	3	-	essential-english
+apply	keep	core	hiring-careers	verb:A2	cefrj	yes	essential	4.81	3	-	essential-english
+appoint	keep	core	hiring-careers	verb:B1	cefrj	yes	essential	3.7	3	-	essential-english
+appointment	keep	core	hiring-careers	noun:A2	cefrj	yes	essential	4.49	3	-	essential-english
+award	keep	core	hiring-careers	noun:A2,verb:B1	cefrj	yes	essential	4.88	3	-	essential-english
+benefit	keep	core	hiring-careers	noun:B1,verb:B2	cefrj	yes	essential	4.82	3	-	essential-english
+bonus	keep	core	hiring-careers	noun:A2	cefrj	yes	tsl	4.45	3	-	business-english
+candidate	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.66	3	-	essential-english
+certificate	keep	core	hiring-careers	noun:B2	cefrj	yes	tsl	4.29	3	-	business-english
+certification	keep	core	hiring-careers	noun:B2	cefrj	yes	tsl	3.97	3	-	-
+certify	keep	core	hiring-careers	verb:B2	cefrj	yes	tsl	3.08	3	-	-
+compensate	keep	core	hiring-careers	verb:B2	cefrj	yes	tsl	3.78	3	-	business-english
+compensation	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.33	3	-	essential-english
+dedicated	keep	core	hiring-careers	adjective:B2	ai	yes	supplement	4.58	3	-	-
+dedication	keep	core	hiring-careers	noun:B2	cefrj	yes	tsl	3.96	3	-	-
+eligible	keep	core	hiring-careers	adjective:B2	cefrj	yes	tsl	4.29	3	-	business-english
+employ	keep	core	hiring-careers	verb:B2	cefrj	yes	essential	3.96	2	-	essential-english
+employee	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.5	3	-	essential-english
+employer	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.22	3	-	essential-english
+employment	keep	core	hiring-careers	noun:B1	cefrj	yes	essential	4.56	3	-	essential-english
+enthusiasm	keep	core	hiring-careers	noun:B1	cefrj	yes	tsl	4.02	2	-	business-english
+enthusiastic	keep	core	hiring-careers	adjective:B1	cefrj	yes	tsl	3.84	3	-	-
+evaluate	keep	core	hiring-careers	verb:B2	cefrj	yes	essential	4.01	3	-	essential-english
+evaluation	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.21	3	-	essential-english
+experienced	keep	core	hiring-careers	adjective:B1	cefrj	yes	cefrj	4.63	3	-	-
+expertise	keep	core	hiring-careers	noun:B2	ai	yes	tsl	4.06	3	-	ielts-vocabulary
+hire	keep	core	hiring-careers	verb:B1	cefrj	yes	essential	4.4	3	-	essential-english
+intern	keep	core	hiring-careers	noun:B2	ai	yes	tsl	3.67	3	-	-
+internship	keep	core	hiring-careers	noun:B2	ai	yes	tsl	3.61	2	-	ielts-vocabulary
+interview	keep	core	hiring-careers	noun:A1,verb:B1	cefrj	yes	essential	4.86	3	-	essential-english
+leave	keep	core	hiring-careers	noun:B1	cefrj	yes	essential	5.34	2	-	essential-english
+motivate	keep	core	hiring-careers	verb:B1	cefrj	yes	essential	3.6	2	-	essential-english
+occupation	keep	core	hiring-careers	noun:A2	cefrj	yes	tsl	4.2	3	-	business-english
+opening	keep	core	hiring-careers	noun:B1	cefrj	yes	cefrj	4.94	-	added in final part-of-speech check	-
+opportunity	keep	core	hiring-careers	noun:A2	cefrj	yes	essential	4.95	3	added after second review	essential-english
+orientation	keep	core	hiring-careers	noun:B2	ai	yes	tsl	4.05	3	-	-
+paycheck	keep	core	hiring-careers	noun:B1	ai	yes	tsl	3.5	2	-	-
+payroll	keep	core	hiring-careers	noun:B2	ai	no	tsl	3.76	3	-	-
+performance	keep	core	hiring-careers	noun:A2	cefrj	yes	essential	5.16	3	-	essential-english
+personnel	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.56	3	-	essential-english
+position	keep	core	hiring-careers	noun:A2	cefrj	yes	essential	5.21	3	-	essential-english
+preferred	keep	core	hiring-careers	adjective:B2	ai	no	supplement	4.35	3	added after second review	-
+professional	keep	core	hiring-careers	adjective:A2,noun:B2	cefrj	yes	essential	5.05	3	-	essential-english
+proficiency	keep	core	hiring-careers	noun:C1	ai	yes	tsl	3.43	2	-	-
+proficient	keep	core	hiring-careers	adjective:C1	ai	yes	supplement	3.29	2	-	-
+promising	keep	core	hiring-careers	adjective:B2	ai	no	supplement	4.11	3	added after second review	-
+promote	keep	core	hiring-careers	verb:B1	cefrj	yes	essential	4.56	3	-	essential-english
+promotion	keep	core	hiring-careers	noun:B1	cefrj	yes	essential	4.41	3	-	essential-english
+qualification	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	3.88	3	-	essential-english
+qualified	keep	core	hiring-careers	adjective:B1	cefrj	yes	cefrj	4.46	3	-	-
+qualify	keep	core	hiring-careers	verb:B1	cefrj	yes	essential	4.19	2	-	essential-english
+recruit	keep	core	hiring-careers	verb:B2	cefrj	yes	essential	3.89	3	-	essential-english
+recruiter	keep	core	hiring-careers	noun:B2	ai	yes	tsl	3.26	2	-	-
+recruitment	keep	core	hiring-careers	noun:B2	ai	yes	tsl	4	2	-	ielts-vocabulary
+reference	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.74	3	-	essential-english
+replace	keep	core	hiring-careers	verb:A2	cefrj	yes	essential	4.58	3	-	essential-english
+replacement	keep	core	hiring-careers	noun:B2	cefrj	yes	tsl	4.44	3	-	business-english
+resign	keep	core	hiring-careers	verb:B2	cefrj	yes	essential	3.97	3	-	essential-english
+resignation	keep	core	hiring-careers	noun:B2	cefrj	yes	tsl	4.02	3	-	ielts-vocabulary
+responsibility	keep	core	hiring-careers	noun:B1	cefrj	yes	essential	4.75	3	-	essential-english
+responsible	keep	core	hiring-careers	adjective:B1	cefrj	yes	essential	4.88	3	-	essential-english
+retire	keep	core	hiring-careers	verb:A2	cefrj	yes	essential	4.05	3	-	essential-english
+retirement	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.53	3	-	essential-english
+reward	keep	core	hiring-careers	noun:B1,verb:B2	cefrj	yes	essential	4.33	3	-	essential-english
+salary	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.36	3	-	essential-english
+senior	keep	core	hiring-careers	adjective:A2	cefrj	yes	essential	4.92	3	added after second review	essential-english
+shift	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.57	3	-	essential-english
+skill	keep	core	hiring-careers	noun:A1	cefrj	yes	essential	4.42	2	-	essential-english
+trainee	keep	core	hiring-careers	noun:B2	cefrj	yes	tsl	3.43	3	-	ielts-vocabulary
+trainer	keep	core	hiring-careers	noun:B2	cefrj	yes	tsl	4.08	3	-	-
+training	keep	core	hiring-careers	noun:A2	cefrj	yes	cefrj	5.18	3	-	-
+transfer	keep	core	hiring-careers	noun:B2,verb:B1	cefrj	yes	essential	4.72	3	-	essential-english
+vacancy	keep	core	hiring-careers	noun:B1	cefrj	yes	tsl	3.65	3	-	ielts-vocabulary
+wage	keep	core	hiring-careers	noun:B2	cefrj	yes	essential	4.44	2	-	essential-english
+workforce	keep	core	hiring-careers	noun:B2	ai	yes	tsl	3.94	2	-	ielts-vocabulary
+accomplish	keep	extended	hiring-careers	verb:B1	cefrj	yes	essential	4.05	2	-	essential-english
+accomplishment	keep	extended	hiring-careers	noun:B2	ai	yes	tsl	3.69	2	-	-
+administer	keep	extended	hiring-careers	verb:C1	ai	yes	tsl	3.54	2	-	-
+administrator	keep	extended	hiring-careers	noun:B2	ai	yes	tsl	4.07	2	-	-
+advancement	keep	extended	hiring-careers	noun:B2	cefrj	yes	tsl	3.81	3	-	-
+advisor	keep	extended	hiring-careers	noun:B1	ai	no	tsl	4.01	2	-	-
+appraisal	keep	extended	hiring-careers	noun:C1	ai	yes	tsl	3.43	2	-	-
+apprentice	keep	extended	hiring-careers	noun:C1	ovp	yes	tsl	3.7	2	-	-
+competent	keep	extended	hiring-careers	adjective:B2	cefrj	yes	cefrj	3.92	3	-	ielts-vocabulary
+contribute	keep	extended	hiring-careers	verb:B1	cefrj	yes	essential	4.34	3	-	essential-english
+contribution	keep	extended	hiring-careers	noun:B1	cefrj	yes	essential	4.34	3	-	essential-english
+coordinator	keep	extended	hiring-careers	noun:B2	ai	yes	tsl	3.91	2	-	-
+credential	keep	extended	hiring-careers	noun:C1	ovp	yes	ovp	2.75	2	-	ielts-vocabulary
+dependable	keep	extended	hiring-careers	adjective:B2	cefrj	yes	tsl	3.25	1	restored after ChatGPT review	-
+diligent	keep	extended	hiring-careers	adjective:B1	cefrj	yes	cefrj	3.23	2	-	ielts-vocabulary
+diploma	keep	extended	hiring-careers	noun:B2	cefrj	yes	tsl	3.76	2	-	ielts-vocabulary
+eager	keep	extended	hiring-careers	adjective:B1	cefrj	yes	tsl	4.03	2	-	-
+enroll	keep	extended	hiring-careers	verb:B2	cefrj	yes	tsl	3.45	3	-	ielts-vocabulary
+enrollment	keep	extended	hiring-careers	noun:B2	ai	yes	tsl	3.92	2	-	-
+flexibility	keep	extended	hiring-careers	noun:B2	cefrj	yes	tsl	4.02	2	-	business-english
+freelance	keep	extended	hiring-careers	adjective:B2	ai	yes	tsl	3.68	2	-	-
+full-time	keep	extended	hiring-careers	adjective:B1	cefrj	yes	cefrj	5.47	2	-	ielts-vocabulary
+graduate	keep	extended	hiring-careers	noun:B1,verb:A2	cefrj	yes	essential	4.5	2	-	essential-english
+graduation	keep	extended	hiring-careers	noun:B1	cefrj	yes	tsl	4.07	1	-	ielts-vocabulary
+guidance	keep	extended	hiring-careers	noun:B1	cefrj	yes	tsl	4.33	2	added after second review	business-english
+instructor	keep	extended	hiring-careers	noun:B1	cefrj	yes	tsl	4.02	3	-	-
+knowledgeable	keep	extended	hiring-careers	adjective:C1	ovp	yes	tsl	3.53	3	-	ielts-vocabulary
+layoff	keep	extended	hiring-careers	noun:C1	ai	yes	tsl	2.79	1	-	-
+mentor	keep	extended	hiring-careers	noun:B2	cefrj	yes	tsl	3.93	3	-	ielts-vocabulary
+morale	keep	extended	hiring-careers	noun:C1	ai	yes	tsl	3.66	2	-	-
+nominate	keep	extended	hiring-careers	verb:B2	ai	yes	tsl	3.57	2	-	-
+nomination	keep	extended	hiring-careers	noun:B2	cefrj	yes	tsl	4.07	1	-	-
+part-time	keep	extended	hiring-careers	adjective:B1	cefrj	yes	cefrj	5.66	2	-	ielts-vocabulary
+pension	keep	extended	hiring-careers	noun:B2	cefrj	yes	essential	4.22	1	-	essential-english
+permanent	keep	extended	hiring-careers	adjective:B1	cefrj	yes	essential	4.57	3	-	essential-english
+placement	keep	extended	hiring-careers	noun:B2	ai	no	tsl	4.04	1	-	-
+productive	keep	extended	hiring-careers	adjective:B1	cefrj	yes	tsl	4.22	3	-	business-english
+punctual	keep	extended	hiring-careers	adjective:B2	cefrj	yes	tsl	2.83	2	-	-
+recognition	keep	extended	hiring-careers	noun:B2	cefrj	yes	essential	4.47	3	-	essential-english
+recognize	keep	extended	hiring-careers	verb:B1	cefrj	yes	essential	4.52	3	-	essential-english
+referral	keep	extended	hiring-careers	noun:C1	ai	yes	tsl	3.6	2	-	-
+reliability	keep	extended	hiring-careers	noun:B2	ai	yes	tsl	3.92	1	-	ielts-vocabulary
+reliable	keep	extended	hiring-careers	adjective:B1	cefrj	yes	essential	4.29	3	-	essential-english
+reluctant	keep	extended	hiring-careers	adjective:B2	cefrj	yes	tsl	3.81	2	-	business-english
+specialist	keep	extended	hiring-careers	noun:B1	cefrj	yes	essential	4.28	3	-	essential-english
+teamwork	keep	extended	hiring-careers	noun:B1	cefrj	yes	cefrj	3.48	2	-	ielts-vocabulary
+temporary	keep	extended	hiring-careers	adjective:B1	cefrj	yes	essential	4.48	3	-	essential-english
+unemployment	keep	extended	hiring-careers	noun:B1	cefrj	yes	essential	4.22	1	-	essential-english
+willingness	keep	extended	hiring-careers	noun:B1	cefrj	yes	tsl	3.82	1	-	business-english
+workshop	keep	extended	hiring-careers	noun:B1	cefrj	yes	tsl	4.15	3	-	ielts-vocabulary
+achievement	keep	core	management-strategy	noun:B1	cefrj	yes	essential	4.36	2	-	essential-english
+acquire	keep	core	management-strategy	verb:B1	cefrj	yes	essential	4.13	3	-	essential-english
+acquisition	keep	core	management-strategy	noun:B2	cefrj	yes	essential	4.26	3	-	essential-english
+assign	keep	core	management-strategy	verb:B1	cefrj	yes	essential	3.66	3	-	essential-english
+authority	keep	core	management-strategy	noun:B1	cefrj	yes	tsl	4.81	2	-	business-english
+authorize	keep	core	management-strategy	verb:B2	cefrj	yes	tsl	3.38	3	-	business-english
+board	keep	core	management-strategy	noun:A1,verb:B1	cefrj	yes	essential	5.24	1	restored after ChatGPT review	essential-english
+competitive	keep	core	management-strategy	adjective:B1	cefrj	yes	essential	4.57	3	-	essential-english
+competitor	keep	core	management-strategy	noun:B1	cefrj	yes	essential	3.81	3	-	essential-english
+consult	keep	core	management-strategy	verb:B2	cefrj	yes	essential	3.87	3	-	essential-english
+consultant	keep	core	management-strategy	noun:B2	cefrj	yes	essential	4.13	3	-	essential-english
+corporate	keep	core	management-strategy	adjective:B2	cefrj	yes	essential	4.64	3	-	essential-english
+corporation	keep	core	management-strategy	noun:B2	cefrj	yes	essential	4.59	3	-	essential-english
+decision	keep	core	management-strategy	noun:B1	cefrj	yes	essential	5.09	2	-	essential-english
+determine	keep	core	management-strategy	verb:B1	cefrj	yes	essential	4.63	3	-	essential-english
+director	keep	core	management-strategy	noun:A2	cefrj	yes	essential	5.15	3	-	essential-english
+effective	keep	core	management-strategy	adjective:B1	cefrj	yes	essential	4.89	3	-	essential-english
+effectiveness	keep	core	management-strategy	noun:B2	cefrj	yes	tsl	4.05	2	-	business-english
+efficiency	keep	core	management-strategy	noun:B1	cefrj	yes	essential	4.38	3	-	essential-english
+efficient	keep	core	management-strategy	adjective:B1	cefrj	yes	essential	4.42	3	-	essential-english
+efficiently	keep	core	management-strategy	adverb:B2	ai	yes	tsl	3.79	3	-	-
+enterprise	keep	core	management-strategy	noun:B2	cefrj	yes	essential	4.38	2	-	essential-english
+establish	keep	core	management-strategy	verb:A2	cefrj	yes	essential	4.46	3	-	essential-english
+executive	keep	core	management-strategy	adjective:B2,noun:B2	cefrj	yes	essential	4.87	3	-	essential-english
+expand	keep	core	management-strategy	verb:B1	cefrj	yes	essential	4.35	3	-	essential-english
+expansion	keep	core	management-strategy	noun:B2	cefrj	yes	essential	4.54	3	-	essential-english
+feasible	keep	core	management-strategy	adjective:C1	ai	no	supplement	3.72	3	added after second review	-
+implement	keep	core	management-strategy	verb:B2	cefrj	yes	essential	4.2	3	-	essential-english
+initiative	keep	core	management-strategy	noun:B2	cefrj	yes	essential	4.36	3	-	essential-english
+innovative	keep	core	management-strategy	adjective:B2	cefrj	yes	tsl	4.1	3	-	business-english
+manage	keep	core	management-strategy	verb:A2	cefrj	yes	essential	4.54	3	-	essential-english
+management	keep	core	management-strategy	noun:B1	cefrj	yes	essential	5.13	3	-	essential-english
+manager	keep	core	management-strategy	noun:A2	cefrj	yes	essential	4.97	3	-	essential-english
+merger	keep	core	management-strategy	noun:B2	cefrj	yes	tsl	3.97	3	-	business-english
+objective	keep	core	management-strategy	noun:B1	cefrj	yes	essential	4.36	3	-	essential-english
+organization	keep	core	management-strategy	noun:B1	cefrj	yes	essential	4.92	3	added after second review	essential-english
+oversee	keep	core	management-strategy	verb:C1	ovp	yes	tsl	3.51	3	-	business-english
+partner	keep	core	management-strategy	noun:A1	cefrj	yes	essential	4.84	2	-	essential-english
+partnership	keep	core	management-strategy	noun:B2	cefrj	yes	essential	4.48	3	-	essential-english
+productivity	keep	core	management-strategy	noun:B2	ai	no	tsl	4.15	3	-	ielts-vocabulary
+project	keep	core	management-strategy	noun:B2	cefrj	yes	essential	5.22	3	added after second review	essential-english
+resource	keep	core	management-strategy	noun:B1	cefrj	yes	essential	4.39	3	added after second review	essential-english
+resume	keep	core	management-strategy	verb:B2	cefrj	yes	tsl	4.12	3	-	-
+secure	keep	core	management-strategy	verb:C2	ovp	yes	essential	4.64	3	added after second review	essential-english,advanced-english
+solution	keep	core	management-strategy	noun:A2	cefrj	yes	essential	4.84	3	added after second review	essential-english
+specialize	keep	core	management-strategy	verb:B1	cefrj	yes	essential	3.28	3	added after second review	essential-english
+status	keep	core	management-strategy	noun:B1	cefrj	yes	essential	4.87	3	added after second review	essential-english
+strategy	keep	core	management-strategy	noun:A2	cefrj	yes	essential	4.74	3	-	essential-english
+streamline	keep	core	management-strategy	verb:C1	ai	yes	tsl	3.18	3	-	-
+supervise	keep	core	management-strategy	verb:B2	cefrj	yes	tsl	3.32	3	-	-
+advisory	keep	extended	management-strategy	adjective:C1	ovp	yes	tsl	4.18	2	-	-
+allocate	keep	extended	management-strategy	verb:C1	ai	yes	tsl	3.31	1	-	ielts-vocabulary
+analysis	keep	extended	management-strategy	noun:B1	cefrj	yes	essential	4.91	3	-	essential-english
+analyst	keep	extended	management-strategy	noun:B2	cefrj	yes	essential	4.03	3	-	essential-english
+analyze	keep	extended	management-strategy	verb:B1	cefrj	yes	essential	3.84	3	-	essential-english
+anticipate	keep	extended	management-strategy	verb:B2	cefrj	yes	essential	3.73	3	-	essential-english
+broaden	keep	extended	management-strategy	verb:B2	cefrj	yes	tsl	3.3	2	-	-
+commitment	keep	extended	management-strategy	noun:A2	cefrj	yes	essential	4.43	3	-	essential-english
+compete	keep	extended	management-strategy	verb:B1	cefrj	yes	essential	4.39	1	-	essential-english
+consultation	keep	extended	management-strategy	noun:C1	ovp	yes	tsl	4.02	1	-	-
+departmental	keep	extended	management-strategy	adjective:B2	ai	no	tsl	3.27	1	-	-
+designate	keep	extended	management-strategy	verb:C1	ai	yes	tsl	3.37	2	-	-
+disrupt	keep	extended	management-strategy	verb:B2	cefrj	yes	tsl	3.59	2	-	-
+disruption	keep	extended	management-strategy	noun:C1	ai	yes	tsl	3.71	2	-	-
+drawback	keep	extended	management-strategy	noun:C1	ovp	yes	tsl	3.21	2	-	ielts-vocabulary
+enhance	keep	extended	management-strategy	verb:B2	cefrj	yes	essential	4.04	3	-	essential-english
+entrepreneur	keep	extended	management-strategy	noun:B2	cefrj	yes	tsl	3.99	2	-	business-english
+expert	keep	extended	management-strategy	noun:A2	cefrj	yes	essential	4.56	3	-	essential-english
+facilitate	keep	extended	management-strategy	verb:B2	cefrj	yes	tsl	3.99	2	-	business-english
+finalize	keep	extended	management-strategy	verb:B2	ai	yes	tsl	2.89	3	-	-
+firm	keep	extended	management-strategy	noun:B1	cefrj	yes	essential	4.79	1	-	essential-english
+forecast	keep	extended	management-strategy	noun:B1,verb:B2	cefrj,ai	no	essential	4.09	2	-	essential-english
+founder	keep	extended	management-strategy	noun:B2	ai	yes	tsl	4.46	1	-	-
+franchise	keep	extended	management-strategy	noun:B2	ai	no	tsl	4.29	2	-	-
+improve	keep	extended	management-strategy	verb:A2	cefrj	yes	essential	4.79	3	-	essential-english
+improvement	keep	extended	management-strategy	noun:B1	cefrj	yes	essential	4.49	3	-	essential-english
+indicator	keep	extended	management-strategy	noun:C1	ai	yes	tsl	3.92	1	-	ielts-vocabulary
+industry	keep	extended	management-strategy	noun:B1	cefrj	yes	essential	5.19	3	-	essential-english
+leading	keep	extended	management-strategy	adjective:B1	cefrj	yes	cefrj	5	2	-	-
+managerial	keep	extended	management-strategy	adjective:C1	ai	yes	tsl	3.56	1	-	-
+maximize	keep	extended	management-strategy	verb:B2	ai	yes	tsl	3.63	2	-	ielts-vocabulary
+merge	keep	extended	management-strategy	verb:B2	cefrj	yes	tsl	3.75	1	-	business-english
+minimize	keep	extended	management-strategy	verb:B1	cefrj	yes	tsl	3.8	2	-	business-english
+organizational	keep	extended	management-strategy	adjective:C1	ovp	yes	tsl	3.83	1	-	business-english
+outlook	keep	extended	management-strategy	noun:B2	cefrj	yes	tsl	4.07	2	-	business-english
+outsourcing	keep	extended	management-strategy	noun:C1	ai	yes	supplement	3.36	1	-	ielts-vocabulary
+prestigious	keep	extended	management-strategy	adjective:B2	cefrj	yes	tsl	3.86	2	-	ielts-vocabulary
+prioritize	keep	extended	management-strategy	verb:B2	ai	yes	supplement	3.31	2	-	-
+priority	keep	extended	management-strategy	noun:B2	cefrj	yes	essential	4.41	3	-	essential-english
+reinforce	keep	extended	management-strategy	verb:B2	cefrj	yes	tsl	3.68	2	-	business-english
+reorganize	keep	extended	management-strategy	verb:B2	cefrj	yes	cefrj	2.8	1	-	-
+reputation	keep	extended	management-strategy	noun:B1	cefrj	yes	essential	4.47	3	-	essential-english
+restructure	keep	extended	management-strategy	verb:C1	ai	yes	supplement	3.01	2	-	-
+sector	keep	extended	management-strategy	noun:B2	cefrj	yes	essential	4.66	2	-	essential-english
+simplify	keep	extended	management-strategy	verb:B1	cefrj	yes	tsl	3.46	2	-	business-english
+strategic	keep	extended	management-strategy	adjective:B1	cefrj	yes	tsl	4.43	3	-	business-english
+subsidiary	keep	extended	management-strategy	noun:C1	ai	yes	supplement	3.92	2	-	-
+succeed	keep	extended	management-strategy	verb:A2	cefrj	yes	essential	4.29	-	added after ChatGPT review	essential-english
+success	keep	extended	management-strategy	noun:A2	cefrj	yes	essential	5.06	-	added after ChatGPT review	essential-english
+takeover	keep	extended	management-strategy	noun:C1	ai	yes	tsl	3.69	1	-	-
+venture	keep	extended	management-strategy	noun:B2	cefrj	yes	essential	4.26	2	-	essential-english
+advertise	keep	core	sales-marketing	verb:B1	cefrj	yes	essential	3.66	3	-	essential-english
+advertisement	keep	core	sales-marketing	noun:A2	cefrj	yes	essential	3.84	3	-	essential-english
+advertising	keep	core	sales-marketing	noun:A2	cefrj	yes	cefrj	4.54	3	-	ielts-vocabulary
+appealing	keep	core	sales-marketing	adjective:B2	ai	yes	supplement	3.95	2	-	-
+attract	keep	core	sales-marketing	verb:B1	cefrj	yes	essential	4.2	3	-	essential-english
+attractive	keep	core	sales-marketing	adjective:A2	cefrj	yes	essential	4.53	2	-	essential-english
+brand	keep	core	sales-marketing	noun:A2	cefrj	yes	essential	4.83	3	-	essential-english
+brochure	keep	core	sales-marketing	noun:B2	cefrj	yes	tsl	3.37	3	-	-
+campaign	keep	core	sales-marketing	noun:B2	cefrj	yes	essential	5	2	-	essential-english,ielts-vocabulary
+catalog	keep	core	sales-marketing	noun:B2	cefrj	yes	essential	3.91	3	-	essential-english
+client	keep	core	sales-marketing	noun:B2	cefrj	yes	tsl	4.54	3	-	business-english
+consumer	keep	core	sales-marketing	noun:B1	cefrj	yes	essential	4.56	3	-	essential-english
+customer	keep	core	sales-marketing	noun:A2	cefrj	yes	essential	4.61	3	-	essential-english
+demand	keep	core	sales-marketing	noun:B1	cefrj	yes	essential	4.84	3	-	essential-english
+demonstrate	keep	core	sales-marketing	verb:B1	cefrj	yes	essential	4.2	3	-	essential-english
+demonstration	keep	core	sales-marketing	noun:B1	cefrj	yes	essential	4.06	3	-	essential-english
+display	keep	core	sales-marketing	noun:A2,verb:B1	cefrj	yes	essential	4.63	3	-	essential-english
+endorse	keep	core	sales-marketing	verb:B2	cefrj	yes	cefrj	3.63	2	-	business-english
+exclusive	keep	core	sales-marketing	adjective:B1	cefrj	yes	tsl	4.56	3	-	business-english
+exclusively	keep	core	sales-marketing	adverb:B2	cefrj	yes	tsl	4.24	3	-	-
+exhibit	keep	core	sales-marketing	verb:B2,noun:B2	cefrj,ai	yes	essential	4.16	2	-	essential-english
+exhibition	keep	core	sales-marketing	noun:A2	cefrj	yes	essential	4.37	3	-	essential-english
+flyer	keep	core	sales-marketing	noun:B1	ai	yes	tsl	3.58	2	-	-
+introductory	keep	core	sales-marketing	adjective:B2	ai	no	tsl	3.51	2	added after second review	-
+launch	keep	core	sales-marketing	noun:C1,verb:B1	ovp,cefrj	yes	essential	4.69	3	-	essential-english
+loyal	keep	core	sales-marketing	adjective:B1	cefrj	yes	tsl	4.2	2	-	-
+loyalty	keep	core	sales-marketing	noun:B1	cefrj	yes	tsl	4.17	2	-	business-english,ielts-vocabulary
+marketing	keep	core	sales-marketing	noun:B2	cefrj	yes	cefrj	4.78	3	-	ielts-vocabulary
+merchandise	keep	core	sales-marketing	noun:B2	cefrj	yes	tsl	3.93	3	-	business-english
+newsletter	keep	core	sales-marketing	noun:B1	ai	yes	tsl	3.76	3	-	-
+promotional	keep	core	sales-marketing	adjective:B2	ai	yes	tsl	3.87	3	-	-
+prospective	keep	core	sales-marketing	adjective:C1	ovp	yes	tsl	3.87	3	-	business-english
+publicity	keep	core	sales-marketing	noun:B2	cefrj	yes	tsl	4	3	-	ielts-vocabulary
+publicize	keep	core	sales-marketing	verb:B2	cefrj	yes	tsl	2.86	2	-	-
+retail	keep	core	sales-marketing	noun:B1	cefrj	yes	essential	4.55	3	-	essential-english
+retailer	keep	core	sales-marketing	noun:B2	cefrj	yes	tsl	3.75	3	-	business-english
+sale	keep	core	sales-marketing	noun:A1	cefrj	yes	essential	4.99	3	-	essential-english
+salesperson	keep	core	sales-marketing	noun:B2	cefrj	yes	tsl	2.84	2	-	-
+sample	keep	core	sales-marketing	noun:A2	cefrj	yes	essential	4.53	2	-	essential-english
+satisfaction	keep	core	sales-marketing	noun:B1	cefrj	yes	essential	4.16	3	-	essential-english
+satisfied	keep	core	sales-marketing	adjective:B1	cefrj	yes	cefrj	4.28	3	-	-
+sponsor	keep	core	sales-marketing	noun:B1,verb:B2	cefrj	yes	essential	4.04	3	-	essential-english
+target	keep	core	sales-marketing	noun:A2	cefrj	yes	essential	4.82	2	-	essential-english
+trend	keep	core	sales-marketing	noun:B1	cefrj	yes	essential	4.51	3	-	essential-english
+vendor	keep	core	sales-marketing	noun:B2	ai	yes	tsl	3.79	3	-	-
+auction	keep	extended	sales-marketing	noun:B2	ai	yes	tsl	4.27	2	-	-
+billboard	keep	extended	sales-marketing	noun:B2	ai	yes	supplement	3.87	2	-	ielts-vocabulary
+booth	keep	extended	sales-marketing	noun:B2	cefrj	yes	tsl	4.1	2	-	-
+competition	keep	extended	sales-marketing	noun:A2	cefrj	yes	essential	4.91	2	-	essential-english
+complement	keep	extended	sales-marketing	verb:C1	ai	no	supplement	3.77	3	added after second review	ielts-vocabulary
+customize	keep	extended	sales-marketing	verb:B2	ai	yes	tsl	3.27	2	-	-
+dealership	keep	extended	sales-marketing	noun:C1	ai	yes	tsl	3.42	2	-	-
+distinctive	keep	extended	sales-marketing	adjective:B2	ai	yes	supplement	4	2	-	-
+distribute	keep	extended	sales-marketing	verb:B1	cefrj	yes	essential	3.79	3	-	essential-english
+distribution	keep	extended	sales-marketing	noun:B1	cefrj	yes	tsl	4.64	3	-	business-english
+distributor	keep	extended	sales-marketing	noun:B2	cefrj	yes	tsl	3.66	3	-	business-english
+informative	keep	extended	sales-marketing	adjective:B1	cefrj	yes	tsl	3.61	3	-	ielts-vocabulary
+logo	keep	extended	sales-marketing	noun:B1	cefrj	yes	tsl	4.28	1	-	-
+merchant	keep	extended	sales-marketing	noun:B1	cefrj	yes	tsl	4.08	2	-	business-english
+outlet	keep	extended	sales-marketing	noun:B2	cefrj	yes	tsl	4	2	-	ielts-vocabulary
+pamphlet	keep	extended	sales-marketing	noun:B2	ai	no	tsl	3.32	2	added after second review	-
+patron	keep	extended	sales-marketing	noun:B2	cefrj	yes	tsl	3.73	3	-	-
+personalize	keep	extended	sales-marketing	verb:C1	ovp	yes	tsl	2.69	2	-	-
+poster	keep	extended	sales-marketing	noun:A1	cefrj	yes	tsl	4.19	1	restored after ChatGPT review	-
+prominent	keep	extended	sales-marketing	adjective:B1	cefrj	yes	tsl	4.33	1	-	business-english
+satisfy	keep	extended	sales-marketing	verb:A2	cefrj	yes	essential	3.98	-	added after ChatGPT review	essential-english
+seasonal	keep	extended	sales-marketing	adjective:B2	cefrj	yes	tsl	3.98	3	-	-
+showroom	keep	extended	sales-marketing	noun:B2	ai	yes	tsl	3.14	1	-	-
+slogan	keep	extended	sales-marketing	noun:B1	cefrj	yes	cefrj	3.72	2	-	ielts-vocabulary
+specialty	keep	extended	sales-marketing	noun:B2	cefrj	yes	tsl	3.89	3	-	ielts-vocabulary
+sponsorship	keep	extended	sales-marketing	noun:C1	ovp	yes	ovp	3.72	2	-	business-english
+trade	keep	extended	sales-marketing	noun:A2	cefrj	yes	essential	5.12	3	-	essential-english
+turnover	keep	extended	sales-marketing	noun:C1	ai	yes	tsl	3.78	2	-	-
+wholesale	keep	extended	sales-marketing	adjective:C1	ai	yes	supplement	3.97	2	-	-
+wholesaler	keep	extended	sales-marketing	noun:C1	ai	yes	supplement	2.86	1	-	-
+additional	keep	core	shopping-orders	adjective:A2	cefrj	yes	essential	4.98	3	-	essential-english
+affordable	keep	core	shopping-orders	adjective:B2	cefrj	yes	tsl	4.22	3	-	ielts-vocabulary
+availability	keep	core	shopping-orders	noun:B2	cefrj	yes	tsl	4.13	3	-	business-english
+available	keep	core	shopping-orders	adjective:B1	cefrj	yes	essential	5.28	3	-	essential-english
+bargain	keep	core	shopping-orders	noun:A2	cefrj	yes	tsl	3.95	2	-	business-english
+cashier	keep	core	shopping-orders	noun:B1	ai	yes	tsl	3.57	2	-	-
+charge	keep	core	shopping-orders	noun:B1,verb:B1	cefrj	yes	essential	5.02	2	-	essential-english
+complain	keep	core	shopping-orders	verb:A2	cefrj	yes	essential	4.23	2	-	essential-english
+complaint	keep	core	shopping-orders	noun:A2	cefrj	yes	essential	4.32	3	-	essential-english
+complimentary	keep	core	shopping-orders	adjective:C1	ovp	yes	tsl	3.35	3	-	-
+cost	keep	core	shopping-orders	noun:A2,verb:A2	cefrj	yes	essential	5.24	3	-	essential-english
+coupon	keep	core	shopping-orders	noun:B1	ai	yes	tsl	3.86	3	-	-
+defect	keep	core	shopping-orders	noun:B2	ai	yes	tsl	3.68	2	-	-
+defective	keep	core	shopping-orders	adjective:B2	ai	no	tsl	3.57	3	-	-
+deliver	keep	core	shopping-orders	verb:B1	cefrj	yes	essential	4.55	3	-	essential-english
+delivery	keep	core	shopping-orders	noun:B1	cefrj	yes	essential	4.59	3	-	essential-english
+deposit	keep	core	shopping-orders	noun:B1,verb:B2	cefrj	yes	essential	4.24	3	-	essential-english
+discount	keep	core	shopping-orders	noun:B1,verb:B2	cefrj,ai	no	essential	4.35	3	-	essential-english
+estimate	keep	core	shopping-orders	noun:B2,verb:B1	cefrj	yes	essential	4.29	3	-	essential-english
+expiration	keep	core	shopping-orders	noun:B2	ai	no	tsl	3.48	2	-	-
+expire	keep	core	shopping-orders	verb:C1	ovp	yes	tsl	3.54	3	-	business-english
+faulty	keep	core	shopping-orders	adjective:B2	cefrj	yes	tsl	3.62	2	-	-
+fee	keep	core	shopping-orders	noun:A2	cefrj	yes	essential	4.51	3	-	essential-english
+guarantee	keep	core	shopping-orders	noun:B1,verb:B2	cefrj	yes	essential	4.44	3	-	essential-english
+inconvenience	keep	core	shopping-orders	noun:B2	ai	yes	tsl	3.69	3	-	-
+inexpensive	keep	core	shopping-orders	adjective:A2	cefrj	yes	tsl	3.57	3	-	-
+invoice	keep	core	shopping-orders	noun:C1	ovp	yes	tsl	3.27	3	-	business-english
+item	keep	core	shopping-orders	noun:A1	cefrj	yes	essential	4.57	3	-	essential-english
+offer	keep	core	shopping-orders	verb:A2,noun:A2	cefrj	yes	essential	5.05	3	added after second review	essential-english
+order	keep	core	shopping-orders	noun:A1,verb:A2	cefrj	yes	essential	5.49	3	-	essential-english
+provide	keep	core	shopping-orders	verb:A2	cefrj	yes	essential	5.15	3	added after second review	essential-english
+purchase	keep	core	shopping-orders	noun:B2,verb:B2	cefrj	yes	essential	4.71	3	-	essential-english
+quotation	keep	core	shopping-orders	noun:B2	cefrj	yes	cefrj	3.51	2	-	ielts-vocabulary
+quote	keep	core	shopping-orders	noun:B2,verb:B2	cefrj	yes	essential	4.51	2	-	essential-english
+rate	keep	core	shopping-orders	noun:A2	cefrj	yes	essential	5.14	3	added after second review	essential-english
+reasonable	keep	core	shopping-orders	adjective:B1	cefrj	yes	essential	4.59	3	-	essential-english
+receipt	keep	core	shopping-orders	noun:A2	cefrj	yes	tsl	3.92	3	-	business-english
+refund	keep	core	shopping-orders	noun:B1,verb:B1	cefrj,ai	no	tsl	3.94	3	-	-
+refundable	keep	core	shopping-orders	adjective:B2	ai	yes	tsl	2.75	2	-	-
+reimburse	keep	core	shopping-orders	verb:C1	ai	yes	tsl	3.06	3	-	-
+reimbursement	keep	core	shopping-orders	noun:C1	ai	yes	tsl	3.35	3	-	-
+return	keep	core	shopping-orders	verb:A2,noun:A2	cefrj	yes	essential	5.19	2	-	essential-english
+satisfactory	keep	core	shopping-orders	adjective:B2	cefrj	yes	tsl	3.57	3	-	-
+service	keep	core	shopping-orders	noun:B1,verb:B1	cefrj	yes	essential	5.49	-	added in final part-of-speech check	essential-english
+subscribe	keep	core	shopping-orders	verb:B1	ai	no	tsl	4.02	3	-	-
+subscriber	keep	core	shopping-orders	noun:B2	ai	yes	tsl	3.52	2	-	-
+subscription	keep	core	shopping-orders	noun:B2	ai	yes	tsl	4.06	3	-	-
+supplier	keep	core	shopping-orders	noun:B2	cefrj	yes	essential	3.84	3	-	essential-english
+supply	keep	core	shopping-orders	noun:B1,verb:B2	cefrj	yes	essential	4.81	3	-	essential-english
+unavailable	keep	core	shopping-orders	adjective:B2	cefrj	yes	tsl	3.63	3	-	-
+valid	keep	core	shopping-orders	adjective:B2	cefrj	yes	tsl	4.38	3	-	business-english
+voucher	keep	core	shopping-orders	noun:B2	ai	yes	tsl	3.47	3	-	-
+warranty	keep	core	shopping-orders	noun:B1	cefrj	yes	tsl	3.73	3	-	business-english
+accessory	keep	extended	shopping-orders	noun:B1	cefrj	yes	tsl	3.63	2	-	-
+aisle	keep	extended	shopping-orders	noun:A2	cefrj	yes	tsl	3.72	2	-	-
+apparel	keep	extended	shopping-orders	noun:C1	ai	yes	supplement	3.72	2	-	-
+appliance	keep	extended	shopping-orders	noun:C1	ovp	yes	tsl	3.35	3	-	-
+assure	keep	extended	shopping-orders	verb:B2	cefrj	yes	essential	4.06	2	-	essential-english
+brand-new	keep	extended	shopping-orders	adjective:B1	cefrj	yes	cefrj	4.81	2	-	-
+browse	keep	extended	shopping-orders	verb:B2	cefrj	yes	tsl	3.59	2	restored after ChatGPT review	ielts-vocabulary
+bulk	keep	extended	shopping-orders	noun:C1	ovp	yes	tsl	4.19	3	-	business-english
+cart	keep	extended	shopping-orders	noun:B1	ai	yes	tsl	3.98	2	-	-
+checkout	keep	extended	shopping-orders	noun:B1	cefrj	yes	tsl	3.64	2	-	-
+clearance	keep	extended	shopping-orders	noun:C1	ai	yes	supplement	3.96	2	-	-
+courteous	keep	extended	shopping-orders	adjective:C1	ai	yes	supplement	3.2	2	-	-
+courtesy	keep	extended	shopping-orders	noun:B2	cefrj	yes	tsl	4.13	3	-	-
+dissatisfied	keep	extended	shopping-orders	adjective:B2	cefrj	yes	cefrj	3.31	2	-	-
+durable	keep	extended	shopping-orders	adjective:C1	ovp	yes	tsl	3.68	3	-	-
+exchange	keep	extended	shopping-orders	noun:A2,verb:B1	cefrj	yes	essential	4.85	1	-	essential-english
+fabric	keep	extended	shopping-orders	noun:B2	cefrj	yes	tsl	4.08	2	-	-
+favorable	keep	extended	shopping-orders	adjective:B1	cefrj	yes	tsl	3.85	2	-	business-english
+garment	keep	extended	shopping-orders	noun:B1	cefrj	yes	tsl	3.59	2	-	-
+grocery	keep	extended	shopping-orders	noun:A2	ai	no	tsl	4.06	2	-	-
+installment	keep	extended	shopping-orders	noun:C1	ai	yes	supplement	3.58	2	-	-
+membership	keep	extended	shopping-orders	noun:B1	cefrj	yes	essential	4.47	3	-	essential-english
+opt	keep	extended	shopping-orders	verb:B2	ai	no	tsl	3.9	2	added after second review	-
+overcharge	keep	extended	shopping-orders	verb:B2	ai	no	tsl	2.49	2	-	-
+package	keep	extended	shopping-orders	noun:B1	cefrj	yes	essential	4.46	3	-	essential-english
+premium	keep	extended	shopping-orders	adjective:B2,noun:B2	ai	no	tsl	4.33	2	-	-
+reasonably	keep	extended	shopping-orders	adverb:B2	cefrj	yes	essential	4.03	3	-	essential-english
+rebate	keep	extended	shopping-orders	noun:C1	ai	yes	tsl	3.31	2	-	-
+seller	keep	extended	shopping-orders	noun:B2	cefrj	yes	tsl	4.01	2	-	business-english
+shelf	keep	extended	shopping-orders	noun:A1	cefrj	yes	essential	4.02	2	-	essential-english
+shopper	keep	extended	shopping-orders	noun:B1	cefrj	yes	tsl	3.19	1	-	-
+tag	keep	extended	shopping-orders	noun:B2	cefrj	yes	tsl	4.44	2	-	-
+tailor	keep	extended	shopping-orders	verb:C1	ovp	yes	tsl	3.61	2	restored after ChatGPT review	-
+assemble	keep	core	shipping-production	verb:B2	cefrj	yes	tsl	3.64	3	-	business-english
+assembly	keep	core	shipping-production	noun:B2	cefrj	yes	tsl	4.61	2	-	business-english
+capacity	keep	core	shipping-production	noun:B1	cefrj	yes	essential	4.71	3	-	essential-english
+component	keep	core	shipping-production	noun:B2	cefrj	yes	essential	4.32	3	-	essential-english
+container	keep	core	shipping-production	noun:A2	cefrj	yes	tsl	4.03	2	-	-
+delay	keep	core	shipping-production	noun:A2,verb:B1	cefrj	yes	essential	4.4	3	-	essential-english
+dispatch	keep	core	shipping-production	verb:C1	ai	yes	tsl	3.76	2	-	-
+equip	keep	core	shipping-production	verb:B2	cefrj	yes	tsl	3.5	2	-	-
+equipment	keep	core	shipping-production	noun:B1	cefrj	yes	essential	4.88	3	-	essential-english
+expedite	keep	core	shipping-production	verb:C1	ovp	yes	tsl	3.05	2	-	-
+factory	keep	core	shipping-production	noun:A1	cefrj	yes	essential	4.55	3	-	essential-english
+fragile	keep	core	shipping-production	adjective:B2	ai	yes	supplement	3.86	2	-	-
+freight	keep	core	shipping-production	noun:C1	ai	yes	tsl	3.99	2	-	-
+goods	keep	core	shipping-production	noun:B1	cefrj	yes	tsl	4.6	3	-	business-english
+inspect	keep	core	shipping-production	verb:B2	cefrj	yes	tsl	3.63	3	-	-
+inspection	keep	core	shipping-production	noun:B1	cefrj	yes	tsl	4.14	3	-	business-english
+inspector	keep	core	shipping-production	noun:B2	cefrj	yes	tsl	4.25	3	-	-
+inventory	keep	core	shipping-production	noun:B2	ai	yes	tsl	4.14	3	-	-
+load	keep	core	shipping-production	noun:A2,verb:B2	cefrj	yes	essential	4.58	2	-	essential-english
+logistics	keep	core	shipping-production	noun:C1	ai	yes	supplement	3.86	2	-	-
+malfunction	keep	core	shipping-production	verb:C1,noun:C1	ovp,ai	yes	tsl	3.29	2	-	ielts-vocabulary
+manufacture	keep	core	shipping-production	noun:B2,verb:B2	cefrj	yes	essential	3.98	3	-	essential-english
+manufacturer	keep	core	shipping-production	noun:B2	cefrj	yes	essential	4.21	3	-	essential-english
+manufacturing	keep	core	shipping-production	noun:B2	cefrj	yes	cefrj	4.56	3	-	ielts-vocabulary
+material	keep	core	shipping-production	noun:A2	cefrj	yes	essential	4.95	3	-	essential-english
+operate	keep	core	shipping-production	verb:A2	cefrj	yes	essential	4.5	3	-	essential-english
+operation	keep	core	shipping-production	noun:B1	cefrj	yes	essential	4.92	2	-	essential-english
+operational	keep	core	shipping-production	adjective:C1	ai	yes	tsl	4.21	2	-	-
+output	keep	core	shipping-production	noun:B2	cefrj	yes	essential	4.43	2	-	essential-english
+plant	keep	core	shipping-production	noun:A2	cefrj	yes	essential	4.89	1	restored after ChatGPT review	essential-english
+produce	keep	core	shipping-production	verb:A2	cefrj	yes	essential	4.78	3	-	essential-english
+product	keep	core	shipping-production	noun:A2	cefrj	yes	essential	4.95	3	-	essential-english
+production	keep	core	shipping-production	noun:A2	cefrj	yes	essential	5.14	3	-	essential-english
+quality	keep	core	shipping-production	noun:A2	cefrj	yes	essential	5.11	3	-	essential-english
+quantity	keep	core	shipping-production	noun:B1	cefrj	yes	essential	4.07	3	-	essential-english
+ship	keep	core	shipping-production	verb:B1	cefrj	yes	essential	4.93	3	-	essential-english
+shipment	keep	core	shipping-production	noun:B2	ai	yes	tsl	3.76	3	-	-
+shipping	keep	core	shipping-production	noun:B2	cefrj	yes	cefrj	4.52	3	-	-
+shortage	keep	core	shipping-production	noun:B1	cefrj	yes	tsl	3.91	3	-	business-english
+specification	keep	core	shipping-production	noun:C1	ovp	yes	tsl	3.75	3	-	business-english
+stock	keep	core	shipping-production	noun:B2	cefrj	yes	essential	4.93	2	-	essential-english
+storage	keep	core	shipping-production	noun:B1	cefrj	yes	essential	4.57	3	-	essential-english
+store	keep	core	shipping-production	verb:B2	cefrj	yes	essential	5.02	2	-	essential-english
+track	keep	core	shipping-production	verb:B2	cefrj	yes	essential	5.02	2	-	essential-english
+warehouse	keep	core	shipping-production	noun:B2	ai	yes	tsl	4.08	3	-	-
+adjacent	keep	extended	shipping-production	adjective:B2	ai	no	tsl	4.12	3	-	-
+backlog	keep	extended	shipping-production	noun:C1	ai	yes	supplement	3.21	2	-	-
+batch	keep	extended	shipping-production	noun:A2	cefrj	yes	cefrj	3.91	2	-	-
+cargo	keep	extended	shipping-production	noun:B2	ai	yes	tsl	4.19	1	-	-
+carrier	keep	extended	shipping-production	noun:C1	ovp	yes	tsl	4.29	1	-	business-english
+carton	keep	extended	shipping-production	noun:B1	cefrj	yes	tsl	3.19	2	-	-
+crate	keep	extended	shipping-production	noun:B2	ai	no	supplement	3.47	1	-	-
+customs	keep	extended	shipping-production	noun:B1	cefrj	yes	cefrj	4.19	3	-	-
+discontinue	keep	extended	shipping-production	verb:C1	ai	yes	tsl	3.11	3	-	-
+dock	keep	extended	shipping-production	noun:B2	cefrj	yes	tsl	3.99	1	-	-
+export	keep	extended	shipping-production	noun:B2,verb:B2	cefrj	yes	essential	4.24	2	-	essential-english
+fleet	keep	extended	shipping-production	noun:B2	cefrj	yes	tsl	4.33	2	-	-
+forklift	keep	extended	shipping-production	noun:C1	ai	yes	supplement	2.87	1	-	-
+generator	keep	extended	shipping-production	noun:B2	ai	yes	tsl	3.94	1	-	-
+handle	keep	extended	shipping-production	verb:B1	cefrj	yes	essential	4.79	2	-	essential-english
+hardware	keep	extended	shipping-production	noun:B2	cefrj	yes	tsl	4.3	2	-	business-english
+import	keep	extended	shipping-production	verb:B2,noun:B2	cefrj,ai	yes	essential	4.1	2	-	essential-english
+label	keep	extended	shipping-production	noun:B2	cefrj	yes	essential	4.43	2	-	essential-english
+lightweight	keep	extended	shipping-production	adjective:B2	ai	yes	tsl	3.78	2	-	-
+machinery	keep	extended	shipping-production	noun:B2	ai	yes	tsl	4.02	1	-	ielts-vocabulary
+obtain	keep	extended	shipping-production	verb:B1	cefrj	yes	tsl	4.4	3	-	business-english
+prototype	keep	extended	shipping-production	noun:C1	ai	yes	supplement	3.83	2	-	-
+rack	keep	extended	shipping-production	noun:B2	cefrj	yes	tsl	3.9	1	-	-
+stack	keep	extended	shipping-production	noun:B2,verb:B2	cefrj,ai	yes	tsl	4.05	2	-	-
+transport	keep	extended	shipping-production	noun:B1,verb:B2	cefrj	yes	essential	4.68	3	-	essential-english
+transportation	keep	extended	shipping-production	noun:B1	cefrj	yes	essential	4.57	3	-	essential-english
+unload	keep	extended	shipping-production	verb:B2	cefrj	yes	tsl	3.24	1	-	-
+wrap	keep	extended	shipping-production	verb:B1	cefrj	yes	essential	4.2	2	-	essential-english
+account	keep	core	finance-banking	noun:A2	cefrj	yes	essential	5.21	3	-	essential-english,ielts-vocabulary
+accountant	keep	core	finance-banking	noun:B1	cefrj	yes	tsl	3.76	3	-	business-english
+accounting	keep	core	finance-banking	noun:B2	ai	yes	supplement	4.29	3	-	-
+annual	keep	core	finance-banking	adjective:B1	cefrj	yes	essential	4.94	3	-	essential-english
+annually	keep	core	finance-banking	adverb:B1	cefrj	yes	tsl	4.16	3	-	business-english
+balance	keep	core	finance-banking	noun:B1	cefrj	yes	essential	4.76	3	-	essential-english
+budget	keep	core	finance-banking	noun:A2	cefrj	yes	essential	4.82	3	-	essential-english
+credit	keep	core	finance-banking	noun:A2	cefrj	yes	essential	5	3	-	essential-english
+decline	keep	core	finance-banking	noun:B1,verb:B2	cefrj	yes	essential	4.4	3	-	essential-english
+decrease	keep	core	finance-banking	noun:B1,verb:B1	cefrj	yes	essential	4.17	3	-	essential-english
+deduct	keep	core	finance-banking	verb:C1	ai	yes	tsl	3.09	2	-	-
+economic	keep	core	finance-banking	adjective:B1	cefrj	yes	essential	5.1	3	-	essential-english
+exceed	keep	core	finance-banking	verb:B2	cefrj	yes	essential	3.92	3	-	essential-english
+expenditure	keep	core	finance-banking	noun:C1	ai	yes	supplement	3.74	2	-	-
+expense	keep	core	finance-banking	noun:B1	cefrj	yes	essential	4.23	3	-	essential-english
+finance	keep	core	finance-banking	noun:B2,verb:B1	cefrj	yes	essential	4.65	3	-	essential-english
+financial	keep	core	finance-banking	adjective:B1	cefrj	yes	essential	5.08	3	-	essential-english
+fiscal	keep	core	finance-banking	adjective:B2	cefrj	yes	tsl	4.26	2	-	business-english
+fund	keep	core	finance-banking	noun:B1,verb:B1	cefrj	yes	essential	4.82	3	-	essential-english
+increase	keep	core	finance-banking	noun:B1,verb:A2	cefrj	yes	essential	5.08	3	-	essential-english
+interest	keep	core	finance-banking	noun:A2	cefrj	yes	essential	5.17	2	-	essential-english
+invest	keep	core	finance-banking	verb:B1	cefrj	yes	essential	4.32	3	-	essential-english
+investment	keep	core	finance-banking	noun:B2	cefrj	yes	essential	4.84	3	-	essential-english
+investor	keep	core	finance-banking	noun:B2	cefrj	yes	essential	3.96	3	-	essential-english
+loan	keep	core	finance-banking	noun:B2	cefrj	yes	essential	4.68	3	-	essential-english
+mortgage	keep	core	finance-banking	noun:B2	cefrj	yes	essential	4.39	2	-	essential-english
+overdue	keep	core	finance-banking	adjective:B2	ai	yes	tsl	3.5	2	-	-
+pay	keep	core	finance-banking	verb:A1	cefrj	yes	essential	5.4	2	-	essential-english
+payable	keep	core	finance-banking	adjective:C1	ai	yes	tsl	3.5	2	-	-
+payment	keep	core	finance-banking	noun:B2	cefrj	yes	essential	4.66	3	-	essential-english
+proceeds	keep	core	finance-banking	noun:C1	ai	no	supplement	4.05	3	added after second review	-
+profit	keep	core	finance-banking	noun:B2	cefrj	yes	essential	4.7	3	-	essential-english
+profitable	keep	core	finance-banking	adjective:B2	cefrj	yes	tsl	4.03	3	-	business-english
+quarter	keep	core	finance-banking	noun:A1	cefrj	yes	essential	4.72	3	-	essential-english
+quarterly	keep	core	finance-banking	adjective:B2	ai	yes	tsl	3.99	3	-	-
+reduce	keep	core	finance-banking	verb:B1	cefrj	yes	essential	4.73	3	added after second review	essential-english
+revenue	keep	core	finance-banking	noun:B2	cefrj	yes	essential	4.64	3	-	essential-english
+statement	keep	core	finance-banking	noun:A2	cefrj	yes	essential	4.97	3	-	essential-english
+tax	keep	core	finance-banking	noun:B1	cefrj	yes	essential	5.14	2	-	essential-english
+total	keep	core	finance-banking	adjective:B1,noun:B1	cefrj	yes	essential	5.21	2	-	essential-english
+transaction	keep	core	finance-banking	noun:B2	ai	no	tsl	4.21	3	-	ielts-vocabulary
+withdraw	keep	core	finance-banking	verb:B2	cefrj	yes	essential	4.05	3	-	essential-english
+withdrawal	keep	core	finance-banking	noun:B2	cefrj	yes	tsl	4.05	2	-	business-english
+accumulate	keep	extended	finance-banking	verb:B2	cefrj	yes	tsl	3.48	1	-	business-english
+allowance	keep	extended	finance-banking	noun:B1	cefrj	yes	cefrj	3.85	2	-	business-english
+approximately	keep	extended	finance-banking	adverb:B1	cefrj	yes	essential	4.64	3	-	essential-english
+asset	keep	extended	finance-banking	noun:B2	ai	yes	supplement	4.23	1	-	-
+audit	keep	extended	finance-banking	noun:B2	cefrj	yes	tsl	4.04	1	-	business-english
+auditor	keep	extended	finance-banking	noun:C1	ai	yes	tsl	3.48	1	-	-
+bankruptcy	keep	extended	finance-banking	noun:B2	cefrj	yes	tsl	4.11	2	-	business-english
+broker	keep	extended	finance-banking	noun:C1	ai	yes	tsl	3.89	1	-	-
+calculate	keep	extended	finance-banking	verb:B1	cefrj	yes	essential	3.87	2	-	essential-english
+calculation	keep	extended	finance-banking	noun:B1	cefrj	yes	tsl	3.76	2	-	business-english
+currency	keep	extended	finance-banking	noun:B1	cefrj	yes	essential	4.37	3	-	essential-english
+debit	keep	extended	finance-banking	noun:B2	cefrj	yes	tsl	3.62	2	-	business-english
+debt	keep	extended	finance-banking	noun:B1	cefrj	yes	essential	4.69	1	-	essential-english
+deduction	keep	extended	finance-banking	noun:B2	cefrj	yes	tsl	3.46	1	-	business-english
+dividend	keep	extended	finance-banking	noun:C1	ai	yes	tsl	3.82	1	-	-
+donate	keep	extended	finance-banking	verb:B2	cefrj	yes	tsl	4.04	2	-	-
+donation	keep	extended	finance-banking	noun:B2	cefrj	yes	tsl	4	2	-	-
+economical	keep	extended	finance-banking	adjective:B2	cefrj	yes	tsl	3.59	3	-	ielts-vocabulary
+economy	keep	extended	finance-banking	noun:B1	cefrj	yes	essential	4.87	1	-	essential-english
+fundraiser	keep	extended	finance-banking	noun:B2	ai	yes	supplement	3.59	3	-	-
+grant	keep	extended	finance-banking	noun:B1,verb:B1	cefrj	yes	essential	4.67	3	-	essential-english
+hourly	keep	extended	finance-banking	adjective:B2	cefrj	yes	tsl	3.71	2	-	-
+income	keep	extended	finance-banking	noun:B1	cefrj	yes	essential	4.97	1	-	essential-english
+incur	keep	extended	finance-banking	verb:B2	cefrj	yes	tsl	3.3	2	-	business-english
+inflation	keep	extended	finance-banking	noun:B2	cefrj	yes	essential	4.14	2	-	essential-english
+insurance	keep	extended	finance-banking	noun:B1	cefrj	yes	essential	4.94	3	-	essential-english
+insure	keep	extended	finance-banking	verb:B2	ai	yes	supplement	3.4	2	-	-
+liability	keep	extended	finance-banking	noun:C1	ai	yes	supplement	4.16	1	-	-
+portfolio	keep	extended	finance-banking	noun:B2	ai	no	tsl	4.15	2	-	ielts-vocabulary
+portion	keep	extended	finance-banking	noun:B2	cefrj	yes	essential	4.53	1	-	essential-english
+projection	keep	extended	finance-banking	noun:B2	cefrj	yes	tsl	3.79	2	-	business-english
+recession	keep	extended	finance-banking	noun:B2	cefrj	yes	tsl	3.85	2	-	business-english
+remainder	keep	extended	finance-banking	noun:B1	cefrj	yes	tsl	4.03	2	-	-
+savings	keep	extended	finance-banking	noun:B1	ai	yes	supplement	4.44	2	-	-
+shareholder	keep	extended	finance-banking	noun:C1	ai	yes	supplement	3.63	2	-	-
+surplus	keep	extended	finance-banking	noun:C1	ai	yes	supplement	3.87	1	-	ielts-vocabulary
+value	keep	extended	finance-banking	noun:A2	cefrj	yes	essential	5.15	3	-	essential-english
+yearly	keep	extended	finance-banking	adjective:B1	ai	yes	tsl	3.88	1	-	-
+accommodate	keep	core	travel-transport	verb:B2	ai	yes	tsl	4.02	3	-	-
+accommodation	keep	core	travel-transport	noun:B2	cefrj	yes	essential	4.06	3	-	essential-english
+airfare	keep	core	travel-transport	noun:B1	ai	no	tsl	2.83	2	-	-
+baggage	keep	core	travel-transport	noun:B1	cefrj	yes	tsl	3.74	3	-	-
+boarding	keep	core	travel-transport	noun:B1	ai	yes	supplement	3.96	1	restored after ChatGPT review	-
+book	keep	core	travel-transport	verb:B1	cefrj	yes	essential	5.43	1	restored after ChatGPT review	essential-english
+cancel	keep	core	travel-transport	verb:B1	cefrj	yes	essential	4.18	2	-	essential-english
+cancellation	keep	core	travel-transport	noun:B2	ai	yes	tsl	3.76	3	-	-
+check-in	keep	core	travel-transport	noun:B1	ai	yes	supplement	5.31	2	-	-
+commute	keep	core	travel-transport	verb:B2	cefrj	yes	tsl	3.56	2	-	ielts-vocabulary
+commuter	keep	core	travel-transport	noun:B2	ai	yes	tsl	3.44	2	-	-
+congestion	keep	core	travel-transport	noun:B2	ai	yes	tsl	3.66	2	-	ielts-vocabulary
+connecting	keep	core	travel-transport	adjective:B1	ai	yes	supplement	4.16	2	-	-
+depart	keep	core	travel-transport	verb:B1	cefrj	yes	tsl	3.67	3	-	-
+departure	keep	core	travel-transport	noun:B1	cefrj	yes	tsl	4.22	3	-	business-english
+destination	keep	core	travel-transport	noun:B1	cefrj	yes	tsl	4.24	3	-	ielts-vocabulary
+detour	keep	core	travel-transport	noun:B2	ai	no	supplement	3.2	3	-	-
+fare	keep	core	travel-transport	noun:A2	cefrj	yes	tsl	3.94	3	-	business-english
+flight	keep	core	travel-transport	noun:A2	cefrj	yes	essential	4.86	2	-	essential-english
+itinerary	keep	core	travel-transport	noun:C1	ovp	yes	tsl	3.23	3	-	ielts-vocabulary
+luggage	keep	core	travel-transport	noun:B1	cefrj	yes	tsl	3.8	3	-	-
+overseas	keep	core	travel-transport	adjective:B2,adverb:A2	cefrj	yes	essential	4.29	3	-	essential-english
+passenger	keep	core	travel-transport	noun:A2	cefrj	yes	essential	4.38	2	-	essential-english
+rent	keep	core	travel-transport	noun:A2,verb:A2	cefrj	yes	essential	4.58	3	-	essential-english
+rental	keep	core	travel-transport	noun:B2	cefrj	yes	tsl	4.1	3	-	business-english
+reservation	keep	core	travel-transport	noun:B1	cefrj	yes	tsl	3.95	3	-	-
+reserve	keep	core	travel-transport	verb:B1	cefrj	yes	essential	4.6	3	-	essential-english
+route	keep	core	travel-transport	noun:B2	cefrj	yes	essential	4.67	3	-	essential-english
+shuttle	keep	core	travel-transport	noun:B1	ai	no	tsl	3.9	3	-	-
+tour	keep	core	travel-transport	noun:A2	cefrj	yes	essential	4.99	3	-	essential-english
+transit	keep	core	travel-transport	noun:C1	ovp	yes	tsl	4.2	3	-	ielts-vocabulary
+travel	keep	core	travel-transport	noun:A2,verb:A1	cefrj	yes	essential	5	2	-	essential-english
+traveler	keep	core	travel-transport	noun:A2	cefrj	yes	tsl	3.57	2	-	-
+vehicle	keep	core	travel-transport	noun:B1	cefrj	yes	essential	4.76	3	-	essential-english
+aboard	keep	extended	travel-transport	adverb:B1	cefrj,ovp	yes	tsl	4.14	1	restored after ChatGPT review	-
+aircraft	keep	extended	travel-transport	noun:B2	cefrj	yes	essential	4.64	1	restored after ChatGPT review	essential-english
+airline	keep	extended	travel-transport	noun:B1	cefrj	yes	essential	4.04	1	restored after ChatGPT review	essential-english
+arrival	keep	extended	travel-transport	noun:B1	cefrj	yes	essential	4.44	1	-	essential-english
+attendant	keep	extended	travel-transport	noun:B1	ai	no	tsl	3.6	2	-	-
+automotive	keep	extended	travel-transport	adjective:C1	ai	yes	tsl	3.93	1	-	-
+cabin	keep	extended	travel-transport	noun:B1	cefrj	yes	tsl	4.13	2	-	-
+carry-on	keep	extended	travel-transport	adjective:B1	ai	yes	supplement	4.89	2	-	-
+compartment	keep	extended	travel-transport	noun:B2	ai	yes	tsl	3.64	2	-	-
+crew	keep	extended	travel-transport	noun:B2	cefrj	yes	essential	4.7	2	-	essential-english
+crosswalk	keep	extended	travel-transport	noun:B1	ai	yes	supplement	2.63	1	-	-
+cruise	keep	extended	travel-transport	noun:A2	cefrj	yes	tsl	4.22	1	restored after ChatGPT review	-
+district	keep	extended	travel-transport	noun:B1	cefrj	yes	essential	5.04	3	-	essential-english
+escort	keep	extended	travel-transport	verb:B2	ai	no	tsl	4	2	-	-
+excursion	keep	extended	travel-transport	noun:B2	cefrj	yes	tsl	3.33	1	-	ielts-vocabulary
+ferry	keep	extended	travel-transport	noun:B1	cefrj	yes	tsl	4.02	1	restored after ChatGPT review	-
+highway	keep	extended	travel-transport	noun:A2	cefrj	yes	tsl	4.49	1	-	-
+layover	keep	extended	travel-transport	noun:B2	ai	no	supplement	2.67	2	-	-
+mechanic	keep	extended	travel-transport	noun:B1	cefrj	yes	tsl	3.79	2	-	-
+mileage	keep	extended	travel-transport	noun:B2	ai	no	tsl	3.64	2	-	-
+misplace	keep	extended	travel-transport	verb:C1	ovp	yes	tsl	2.28	2	-	-
+overhead	keep	extended	travel-transport	adjective:B2,noun:C1	ai	no	tsl	3.93	2	-	-
+passport	keep	extended	travel-transport	noun:B1	cefrj	yes	tsl	4.05	1	restored after ChatGPT review	-
+pedestrian	keep	extended	travel-transport	noun:B2	cefrj	yes	tsl	3.71	1	-	ielts-vocabulary
+scenic	keep	extended	travel-transport	adjective:B1	cefrj	yes	cefrj	3.67	2	-	ielts-vocabulary
+sidewalk	keep	extended	travel-transport	noun:B1	cefrj	yes	tsl	3.68	1	-	-
+sightseeing	keep	extended	travel-transport	noun:A2	cefrj	yes	cefrj	3.14	2	-	ielts-vocabulary
+stopover	keep	extended	travel-transport	noun:B2	cefrj	yes	cefrj	2.7	2	-	-
+suitcase	keep	extended	travel-transport	noun:A2	cefrj	yes	tsl	3.55	1	restored after ChatGPT review	-
+surrounding	keep	extended	travel-transport	adjective:B1	cefrj	yes	cefrj	4.49	3	-	-
+terminal	keep	extended	travel-transport	noun:B1	cefrj	yes	tsl	4.31	1	-	-
+toll	keep	extended	travel-transport	noun:B2	cefrj	yes	tsl	4.08	1	-	-
+tow	keep	extended	travel-transport	verb:B2	ai	yes	tsl	3.72	1	-	-
+vacation	keep	extended	travel-transport	noun:A1	cefrj	yes	tsl	4.4	1	-	-
+visa	keep	extended	travel-transport	noun:B1	cefrj	yes	tsl	4.13	2	-	-
+amenity	keep	core	dining-hospitality-events	noun:C1	ai	yes	tsl	2.75	3	-	ielts-vocabulary
+anniversary	keep	core	dining-hospitality-events	noun:A2	cefrj	yes	tsl	4.53	3	-	-
+appetizer	keep	core	dining-hospitality-events	noun:B1	ai	no	tsl	2.86	2	-	-
+banquet	keep	core	dining-hospitality-events	noun:B2	ai	no	tsl	3.59	3	-	-
+beverage	keep	core	dining-hospitality-events	noun:B2	ai	yes	tsl	3.69	3	-	-
+buffet	keep	core	dining-hospitality-events	noun:B1	ai	no	tsl	3.54	2	-	-
+cafeteria	keep	core	dining-hospitality-events	noun:A2	cefrj	yes	tsl	3.44	3	-	-
+cater	keep	core	dining-hospitality-events	verb:C1	ai	yes	tsl	3.55	2	-	-
+caterer	keep	core	dining-hospitality-events	noun:B2	ai	no	tsl	2.73	3	-	-
+catering	keep	core	dining-hospitality-events	noun:B2	cefrj	yes	cefrj	3.64	2	-	-
+ceremony	keep	core	dining-hospitality-events	noun:B1	cefrj	yes	essential	4.42	1	restored after ChatGPT review	essential-english
+dine	keep	core	dining-hospitality-events	verb:B1	ai	no	tsl	3.49	2	-	-
+diner	keep	core	dining-hospitality-events	noun:B2	ai	yes	tsl	3.48	2	-	-
+entertainment	keep	core	dining-hospitality-events	noun:A2	cefrj	yes	essential	4.6	2	-	essential-english
+event	keep	core	dining-hospitality-events	noun:A1	cefrj	yes	essential	5.18	3	-	essential-english
+guest	keep	core	dining-hospitality-events	noun:A1	cefrj	yes	essential	4.58	1	restored after ChatGPT review	essential-english
+hospitality	keep	core	dining-hospitality-events	noun:B2	cefrj	yes	tsl	3.9	3	-	ielts-vocabulary
+host	keep	core	dining-hospitality-events	noun:A2,verb:B2	cefrj,ai	yes	essential	4.77	2	-	essential-english
+ingredient	keep	core	dining-hospitality-events	noun:B1	cefrj	yes	tsl	3.74	2	-	-
+lobby	keep	core	dining-hospitality-events	noun:B2	cefrj	yes	tsl	4.03	2	-	business-english
+luncheon	keep	core	dining-hospitality-events	noun:B2	ai	no	tsl	3.31	2	-	-
+organizer	keep	core	dining-hospitality-events	noun:B2	cefrj	yes	tsl	3.57	3	-	-
+overnight	keep	core	dining-hospitality-events	adjective:B1	cefrj	yes	tsl	4.19	3	-	-
+reception	keep	core	dining-hospitality-events	noun:B1	cefrj	yes	tsl	4.23	3	-	-
+refreshment	keep	core	dining-hospitality-events	noun:B2	ai	yes	tsl	2.94	3	-	-
+register	keep	core	dining-hospitality-events	verb:B1	cefrj	yes	essential	4.59	3	-	essential-english
+registration	keep	core	dining-hospitality-events	noun:B1	cefrj	yes	essential	4.32	3	-	essential-english
+suite	keep	core	dining-hospitality-events	noun:B2	ai	yes	tsl	4.18	2	-	-
+ticket	keep	core	dining-hospitality-events	noun:A1	cefrj	yes	essential	4.61	2	-	essential-english
+venue	keep	core	dining-hospitality-events	noun:B2	cefrj	yes	tsl	4.25	3	-	ielts-vocabulary
+admission	keep	extended	dining-hospitality-events	noun:B1	cefrj	yes	tsl	4.15	2	-	ielts-vocabulary
+audience	keep	extended	dining-hospitality-events	noun:A2	cefrj	yes	essential	4.73	3	-	essential-english
+auditorium	keep	extended	dining-hospitality-events	noun:B2	ai	yes	tsl	3.51	2	-	-
+bill	keep	extended	dining-hospitality-events	noun:A2	cefrj	yes	essential	5.15	1	restored after ChatGPT review	essential-english
+chef	keep	extended	dining-hospitality-events	noun:A2	cefrj	yes	tsl	4.23	1	restored after ChatGPT review	-
+concert	keep	extended	dining-hospitality-events	noun:A1	cefrj	yes	essential	4.55	1	restored after ChatGPT review	essential-english
+concierge	keep	extended	dining-hospitality-events	noun:B2	ai	no	tsl	3.13	1	restored after ChatGPT review	-
+cuisine	keep	extended	dining-hospitality-events	noun:B2	ai	yes	supplement	3.81	2	-	ielts-vocabulary
+culinary	keep	extended	dining-hospitality-events	adjective:C1	ai	yes	tsl	3.56	2	-	-
+dessert	keep	extended	dining-hospitality-events	noun:A2	cefrj	yes	tsl	3.83	1	restored after ChatGPT review	-
+entertain	keep	extended	dining-hospitality-events	verb:B1	cefrj	yes	essential	3.83	1	-	essential-english
+entrée	keep	extended	dining-hospitality-events	noun:B2	ai	yes	tsl	2.47	2	-	-
+housekeeper	keep	extended	dining-hospitality-events	noun:B2	cefrj	yes	tsl	3.29	2	-	-
+housekeeping	keep	extended	dining-hospitality-events	noun:B2	ai	yes	supplement	3.24	2	-	-
+laundry	keep	extended	dining-hospitality-events	noun:B2	cefrj	yes	tsl	4.06	2	-	-
+lounge	keep	extended	dining-hospitality-events	noun:B2	ai	yes	tsl	3.92	2	-	-
+occupancy	keep	extended	dining-hospitality-events	noun:C1	ai	yes	tsl	3.36	1	-	-
+rehearsal	keep	extended	dining-hospitality-events	noun:B2	cefrj	yes	tsl	3.68	2	-	-
+spouse	keep	extended	dining-hospitality-events	noun:B2	ai	yes	tsl	3.95	1	-	-
+utensil	keep	extended	dining-hospitality-events	noun:C1	ovp	yes	ovp	2.52	2	-	-
+accessible	keep	core	property-maintenance	adjective:B1	cefrj	yes	tsl	4.18	3	-	ielts-vocabulary
+architect	keep	core	property-maintenance	noun:B1	cefrj	yes	tsl	4.08	3	-	ielts-vocabulary
+construct	keep	core	property-maintenance	verb:B1	cefrj	yes	essential	3.98	2	-	essential-english
+construction	keep	core	property-maintenance	noun:B1	cefrj	yes	essential	4.97	3	-	essential-english
+contractor	keep	core	property-maintenance	noun:C1	ovp	yes	tsl	4.08	3	-	business-english
+electrician	keep	core	property-maintenance	noun:B2	cefrj	yes	tsl	3.26	2	-	-
+entrance	keep	core	property-maintenance	noun:A2	cefrj	yes	essential	4.39	3	-	essential-english
+exit	keep	core	property-maintenance	noun:B1,verb:B1	cefrj	yes	tsl	4.35	1	restored after ChatGPT review	business-english
+facility	keep	core	property-maintenance	noun:B1	cefrj	yes	essential	4.6	3	-	essential-english
+fixture	keep	core	property-maintenance	noun:C1	ovp	yes	tsl	3.67	2	-	-
+furnish	keep	core	property-maintenance	verb:B1	cefrj	yes	tsl	3.14	2	-	-
+furniture	keep	core	property-maintenance	noun:A2	cefrj	yes	essential	4.29	2	-	essential-english
+hallway	keep	core	property-maintenance	noun:B1	ai	no	tsl	3.72	2	-	-
+install	keep	core	property-maintenance	verb:B1	cefrj	yes	essential	4.14	3	-	essential-english
+installation	keep	core	property-maintenance	noun:B2	ai	yes	tsl	4.16	3	-	-
+landlord	keep	core	property-maintenance	noun:B1	cefrj	yes	tsl	3.89	2	-	business-english
+lease	keep	core	property-maintenance	noun:B2	cefrj	yes	tsl	4.17	3	-	business-english
+locate	keep	core	property-maintenance	verb:B1	cefrj	yes	essential	3.94	3	-	essential-english
+location	keep	core	property-maintenance	noun:B1	cefrj	yes	essential	4.86	3	-	essential-english
+maintain	keep	core	property-maintenance	verb:B1	cefrj	yes	essential	4.65	3	-	essential-english
+maintenance	keep	core	property-maintenance	noun:B1	cefrj	yes	essential	4.55	3	-	essential-english
+nearby	keep	core	property-maintenance	adjective:B1	cefrj	yes	essential	4.55	3	added after second review	essential-english
+outage	keep	core	property-maintenance	noun:C1	ai	yes	tsl	3.26	2	-	-
+plumber	keep	core	property-maintenance	noun:B2	cefrj	yes	tsl	3.36	2	-	-
+premises	keep	core	property-maintenance	noun:C1	ovp	yes	ovp	4.02	3	-	-
+property	keep	core	property-maintenance	noun:B1	cefrj	yes	essential	5.11	3	-	essential-english
+proximity	keep	core	property-maintenance	noun:B2	cefrj	yes	cefrj	3.88	3	added after second review	ielts-vocabulary
+relocate	keep	core	property-maintenance	verb:B2	ai	no	tsl	3.44	3	-	ielts-vocabulary
+relocation	keep	core	property-maintenance	noun:B2	ai	no	tsl	3.57	2	-	-
+remodel	keep	core	property-maintenance	verb:B2	ai	yes	tsl	2.92	2	-	-
+renovate	keep	core	property-maintenance	verb:B2	ai	yes	tsl	3.05	3	-	ielts-vocabulary
+renovation	keep	core	property-maintenance	noun:B2	ai	yes	tsl	3.74	3	-	-
+repair	keep	core	property-maintenance	noun:A2,verb:A2	cefrj	yes	essential	4.41	3	-	essential-english
+resident	keep	core	property-maintenance	noun:B2	cefrj	yes	essential	4.38	3	-	essential-english
+residential	keep	core	property-maintenance	adjective:B1	cefrj	yes	tsl	4.33	3	-	ielts-vocabulary
+site	keep	core	property-maintenance	noun:A1	cefrj	yes	essential	5.22	3	-	essential-english
+spacious	keep	core	property-maintenance	adjective:C1	ovp	yes	tsl	3.41	3	-	ielts-vocabulary
+tenant	keep	core	property-maintenance	noun:B2	ai	yes	tsl	3.78	3	-	ielts-vocabulary
+undergo	keep	core	property-maintenance	verb:B1	cefrj	yes	essential	3.81	3	added after second review	essential-english
+utility	keep	core	property-maintenance	noun:B2	cefrj	yes	tsl	4.27	3	-	business-english
+vacant	keep	core	property-maintenance	adjective:B2	cefrj	yes	tsl	3.8	3	-	-
+vacate	keep	core	property-maintenance	verb:C1	ai	yes	tsl	3.14	2	-	-
+basement	keep	extended	property-maintenance	noun:B1	cefrj	yes	tsl	4.18	1	restored after ChatGPT review	-
+carpenter	keep	extended	property-maintenance	noun:C1	ovp	yes	tsl	3.81	2	-	-
+ceiling	keep	extended	property-maintenance	noun:B2	cefrj	yes	tsl	4.18	1	restored after ChatGPT review	-
+demolish	keep	extended	property-maintenance	verb:B2	cefrj	yes	tsl	3.18	2	-	ielts-vocabulary
+disposal	keep	extended	property-maintenance	noun:B2	cefrj	yes	tsl	4	1	-	business-english
+dispose	keep	extended	property-maintenance	verb:B2	ai	yes	tsl	3.53	2	-	-
+electrical	keep	extended	property-maintenance	adjective:B1	cefrj	yes	tsl	4.42	1	-	-
+elevator	keep	extended	property-maintenance	noun:A2	cefrj	yes	tsl	3.95	1	-	-
+escalator	keep	extended	property-maintenance	noun:A2	cefrj	yes	tsl	3.02	1	-	-
+housing	keep	extended	property-maintenance	noun:B1	ai	yes	supplement	4.77	2	-	-
+ladder	keep	extended	property-maintenance	noun:B1	cefrj	yes	tsl	4.03	1	-	-
+landscaping	keep	extended	property-maintenance	noun:B2	ai	no	supplement	3.22	3	-	-
+layout	keep	extended	property-maintenance	noun:B2	ai	no	tsl	4.08	2	restored after ChatGPT review	ielts-vocabulary
+leak	keep	extended	property-maintenance	noun:B2,verb:B2	cefrj	yes	tsl	4.09	1	-	-
+lock	keep	extended	property-maintenance	noun:A2,verb:B1	cefrj	yes	essential	4.51	2	-	essential-english
+neighborhood	keep	extended	property-maintenance	noun:B1	cefrj	yes	essential	4.5	3	-	essential-english
+occupant	keep	extended	property-maintenance	noun:C1	ovp	yes	tsl	3.11	1	-	-
+parking	keep	extended	property-maintenance	noun:B1	cefrj	yes	cefrj	4.47	1	-	-
+plumbing	keep	extended	property-maintenance	noun:C1	ovp	yes	ovp	3.59	1	-	-
+ramp	keep	extended	property-maintenance	noun:B2	cefrj	yes	cefrj	3.83	1	-	-
+realtor	keep	extended	property-maintenance	noun:B2	ai	no	tsl	3.25	1	-	-
+refurbish	keep	extended	property-maintenance	verb:C1	ovp	yes	ovp	2.57	3	-	ielts-vocabulary
+removal	keep	extended	property-maintenance	noun:B2	ai	yes	tsl	4.35	1	-	-
+renter	keep	extended	property-maintenance	noun:B2	ai	yes	tsl	2.77	1	-	-
+reopen	keep	extended	property-maintenance	verb:B1	ai	yes	tsl	3.42	2	-	-
+residence	keep	extended	property-maintenance	noun:B2	cefrj	yes	tsl	4.36	1	-	ielts-vocabulary
+restroom	keep	extended	property-maintenance	noun:A2	ai	yes	tsl	3.39	1	-	-
+sweep	keep	extended	property-maintenance	verb:B2	cefrj	yes	essential	3.97	1	-	essential-english
+ventilation	keep	extended	property-maintenance	noun:C1	ovp	yes	ovp	3.6	2	-	ielts-vocabulary
+accordance	keep	core	contracts-rules	noun:C1	ai	no	supplement	4.13	-	added in final part-of-speech check	-
+adhere	keep	core	contracts-rules	verb:C2	ovp	yes	tsl	3.57	2	-	advanced-english
+amend	keep	core	contracts-rules	verb:C1	ai	yes	supplement	3.55	2	-	-
+applicable	keep	core	contracts-rules	adjective:C1	ai	yes	tsl	4.13	2	-	-
+approval	keep	core	contracts-rules	noun:B1	cefrj	yes	essential	4.5	3	-	essential-english
+approve	keep	core	contracts-rules	verb:B1	cefrj	yes	essential	4.08	3	-	essential-english
+authorization	keep	core	contracts-rules	noun:C1	ai	yes	tsl	3.74	3	-	-
+bid	keep	core	contracts-rules	verb:B2,noun:C1	cefrj,ai	no	essential	4.4	3	added after second review	essential-english
+clause	keep	core	contracts-rules	noun:B2	cefrj	yes	essential	3.99	2	-	essential-english
+commence	keep	core	contracts-rules	verb:C1	ai	no	supplement	3.59	3	added after second review	-
+compliance	keep	core	contracts-rules	noun:C1	ovp	yes	tsl	4.17	3	-	business-english
+comply	keep	core	contracts-rules	verb:C1	ovp	yes	tsl	4.04	3	-	business-english
+confidential	keep	core	contracts-rules	adjective:B2	ai	yes	tsl	3.9	3	-	-
+consent	keep	core	contracts-rules	noun:B2,verb:C1	cefrj,ai	yes	tsl	4.36	2	-	business-english,ielts-vocabulary
+contract	keep	core	contracts-rules	noun:B2	cefrj	yes	essential	4.94	3	-	essential-english
+effect	keep	core	contracts-rules	noun:A2	cefrj	yes	essential	5.02	-	added after ChatGPT review	essential-english
+ensure	keep	core	contracts-rules	verb:B1	cefrj	yes	essential	4.7	3	-	essential-english
+guideline	keep	core	contracts-rules	noun:B2	cefrj	yes	essential	3.25	3	-	essential-english
+identification	keep	core	contracts-rules	noun:B2	cefrj	yes	tsl	4.18	3	-	business-english
+legal	keep	core	contracts-rules	adjective:B1	cefrj	yes	essential	5.08	3	-	essential-english
+mandatory	keep	core	contracts-rules	adjective:B2	ai	no	tsl	4.13	3	-	-
+modification	keep	core	contracts-rules	noun:B2	cefrj	yes	tsl	3.77	2	-	ielts-vocabulary
+modify	keep	core	contracts-rules	verb:B1	cefrj	yes	essential	3.79	3	-	essential-english
+obligation	keep	core	contracts-rules	noun:B2	cefrj	yes	essential	4.07	2	-	essential-english
+permission	keep	core	contracts-rules	noun:A2	cefrj	yes	essential	4.5	3	-	essential-english
+permit	keep	core	contracts-rules	verb:B1,noun:B2	cefrj,ai	yes	essential	4.22	3	-	essential-english
+policy	keep	core	contracts-rules	noun:B1	cefrj	yes	essential	5.17	3	-	essential-english
+procedure	keep	core	contracts-rules	noun:B2	cefrj	yes	essential	4.44	3	-	essential-english
+prohibit	keep	core	contracts-rules	verb:B2	cefrj	yes	tsl	3.51	3	-	business-english
+regulate	keep	core	contracts-rules	verb:B2	cefrj	yes	essential	3.87	2	-	essential-english
+regulation	keep	core	contracts-rules	noun:B1	cefrj	yes	essential	4.38	3	-	essential-english
+renew	keep	core	contracts-rules	verb:B1	cefrj	yes	tsl	3.73	3	-	business-english
+renewal	keep	core	contracts-rules	noun:B2	ai	yes	tsl	3.84	2	-	-
+require	keep	core	contracts-rules	verb:B1	cefrj	yes	essential	4.78	3	-	essential-english
+requirement	keep	core	contracts-rules	noun:B1	cefrj	yes	essential	4.26	3	-	essential-english
+restrict	keep	core	contracts-rules	verb:B1	cefrj	yes	essential	3.8	3	-	essential-english
+restriction	keep	core	contracts-rules	noun:B2	cefrj	yes	essential	3.76	3	-	essential-english
+safety	keep	core	contracts-rules	noun:B1	cefrj	yes	essential	4.97	3	-	essential-english
+security	keep	core	contracts-rules	noun:B1	cefrj	yes	essential	5.2	3	-	essential-english
+sign	keep	core	contracts-rules	verb:B1	cefrj	yes	essential	5.08	2	-	essential-english
+specify	keep	core	contracts-rules	verb:B2	cefrj	yes	essential	3.78	2	-	essential-english
+standard	keep	core	contracts-rules	adjective:B2,noun:B1	cefrj	yes	essential	5.03	3	-	essential-english
+strictly	keep	core	contracts-rules	adverb:B2	cefrj	yes	tsl	4.16	2	-	business-english
+subject	keep	core	contracts-rules	adjective:B2	ai	no	essential	4.96	-	added after ChatGPT review	essential-english
+terminate	keep	core	contracts-rules	verb:C1	ai	yes	tsl	3.65	2	-	-
+waive	keep	core	contracts-rules	verb:C1	ai	yes	tsl	3.24	2	-	-
+access	keep	extended	contracts-rules	noun:B1,verb:B2	cefrj	yes	essential	5.05	3	-	essential-english
+advisable	keep	extended	contracts-rules	adjective:B2	ai	yes	tsl	3.26	2	-	-
+alert	keep	extended	contracts-rules	verb:B2	cefrj	yes	tsl	4.33	1	-	-
+amendment	keep	extended	contracts-rules	noun:C1	ai	yes	supplement	4.38	1	-	-
+attorney	keep	extended	contracts-rules	noun:B2	ai	yes	tsl	4.69	1	-	-
+avoid	keep	extended	contracts-rules	verb:A2	cefrj	yes	essential	4.87	2	-	essential-english
+badge	keep	extended	contracts-rules	noun:B2	cefrj	yes	tsl	4.02	3	-	-
+caution	keep	extended	contracts-rules	noun:B1	cefrj	yes	tsl	3.97	3	-	-
+cautious	keep	extended	contracts-rules	adjective:B1	cefrj	yes	tsl	3.79	2	-	-
+conform	keep	extended	contracts-rules	verb:C1	ovp	yes	tsl	3.53	2	-	-
+disclose	keep	extended	contracts-rules	verb:C1	ai	yes	supplement	3.84	2	-	-
+dispute	keep	extended	contracts-rules	noun:B2	cefrj	yes	essential	4.27	1	-	essential-english
+emergency	keep	extended	contracts-rules	noun:A2	cefrj	yes	essential	4.72	2	-	essential-english
+evacuate	keep	extended	contracts-rules	verb:B2	cefrj	yes	tsl	3.53	1	restored after ChatGPT review	-
+exempt	keep	extended	contracts-rules	adjective:C1	ai	yes	supplement	3.78	2	-	-
+extinguisher	keep	extended	contracts-rules	noun:B2	ai	yes	tsl	2.92	1	restored after ChatGPT review	-
+fine	keep	extended	contracts-rules	noun:B1	cefrj	yes	essential	5.23	2	-	essential-english
+hazard	keep	extended	contracts-rules	noun:B1	cefrj	yes	tsl	3.98	1	-	ielts-vocabulary
+hazardous	keep	extended	contracts-rules	adjective:B2	cefrj	yes	tsl	3.71	2	-	ielts-vocabulary
+incident	keep	extended	contracts-rules	noun:B1	cefrj	yes	essential	4.54	2	-	essential-english
+lawsuit	keep	extended	contracts-rules	noun:B2	cefrj	yes	cefrj	4.09	2	-	business-english
+liable	keep	extended	contracts-rules	adjective:C1	ai	yes	supplement	3.89	1	-	ielts-vocabulary
+license	keep	extended	contracts-rules	verb:A2,noun:B1	cefrj,ai	yes	essential	4.52	3	-	essential-english
+official	keep	extended	contracts-rules	adjective:A2	cefrj	yes	essential	5.14	3	-	essential-english
+patent	keep	extended	contracts-rules	noun:C1	ai	yes	tsl	4.18	2	-	-
+penalize	keep	extended	contracts-rules	verb:B2	cefrj	yes	tsl	2.74	1	-	ielts-vocabulary
+penalty	keep	extended	contracts-rules	noun:B2	cefrj	yes	essential	4.45	2	-	essential-english
+precaution	keep	extended	contracts-rules	noun:B2	ai	yes	supplement	3.4	2	-	-
+prevent	keep	extended	contracts-rules	verb:A2	cefrj	yes	essential	4.79	3	-	essential-english
+privacy	keep	extended	contracts-rules	noun:B1	cefrj	yes	cefrj	4.36	2	-	ielts-vocabulary
+protective	keep	extended	contracts-rules	adjective:B1	cefrj	yes	tsl	4.13	2	-	-
+settlement	keep	extended	contracts-rules	noun:B1	cefrj	yes	essential	4.49	2	-	essential-english
+termination	keep	extended	contracts-rules	noun:C1	ai	yes	tsl	3.73	1	-	-
+theft	keep	extended	contracts-rules	noun:B1	cefrj	yes	tsl	4.13	1	-	ielts-vocabulary
+unattended	keep	extended	contracts-rules	adjective:B2	ai	no	tsl	3.18	2	-	-
+unauthorized	keep	extended	contracts-rules	adjective:B2	cefrj	yes	tsl	3.57	2	-	-
+violate	keep	extended	contracts-rules	verb:B2	cefrj	yes	tsl	3.75	1	-	business-english
+violation	keep	extended	contracts-rules	noun:C1	ai	yes	tsl	4.15	1	-	-
+advanced	keep	core	technology-media	adjective:A2	cefrj	yes	cefrj	4.71	2	-	-
+broadcast	keep	core	technology-media	noun:B1,verb:B2	cefrj	yes	essential	4.39	2	-	essential-english
+compatible	keep	core	technology-media	adjective:B2	cefrj	yes	tsl	3.97	3	-	ielts-vocabulary
+data	keep	core	technology-media	noun:B2	cefrj	yes	essential	5.34	3	-	essential-english
+develop	keep	core	technology-media	verb:A2	cefrj	yes	essential	4.75	3	-	essential-english
+developer	keep	core	technology-media	noun:B2	ai	yes	tsl	4.2	2	-	-
+development	keep	core	technology-media	noun:B1	cefrj	yes	essential	5.31	3	-	essential-english
+device	keep	core	technology-media	noun:B1	cefrj	yes	essential	4.67	3	-	essential-english
+download	keep	core	technology-media	noun:B2,verb:A2	cefrj	yes	tsl	4.68	2	-	business-english
+edit	keep	core	technology-media	verb:B2	cefrj	yes	essential	4.3	2	-	essential-english
+edition	keep	core	technology-media	noun:B1	cefrj	yes	essential	4.8	3	-	essential-english
+editor	keep	core	technology-media	noun:A2	cefrj	yes	essential	4.62	3	-	essential-english
+electronic	keep	core	technology-media	adjective:B1	cefrj	yes	essential	4.55	3	-	essential-english
+feature	keep	core	technology-media	noun:A2,verb:B2	cefrj	yes	essential	4.82	3	-	essential-english
+function	keep	core	technology-media	noun:B1	cefrj	yes	essential	4.78	3	-	essential-english
+innovation	keep	core	technology-media	noun:B2	cefrj	yes	essential	4.32	3	-	essential-english
+laboratory	keep	core	technology-media	noun:B1	cefrj	yes	essential	4.31	2	-	essential-english
+online	keep	core	technology-media	adjective:A2	cefrj	yes	essential	5.19	2	-	essential-english
+press	keep	core	technology-media	noun:B1	cefrj	yes	essential	5.16	2	-	essential-english
+process	keep	core	technology-media	noun:B1,verb:B2	cefrj	yes	essential	5.26	2	-	essential-english
+provider	keep	core	technology-media	noun:B2	ai	yes	tsl	4.1	2	-	-
+publication	keep	core	technology-media	noun:B2	cefrj	yes	essential	4.45	3	-	essential-english
+publish	keep	core	technology-media	verb:A2	cefrj	yes	tsl	4.1	3	-	business-english
+research	keep	core	technology-media	noun:A2,verb:B2	cefrj	yes	essential	5.39	3	-	essential-english
+software	keep	core	technology-media	noun:A2	cefrj	yes	essential	4.77	3	-	essential-english
+technical	keep	core	technology-media	adjective:B2	cefrj	yes	essential	4.75	2	-	essential-english
+technician	keep	core	technology-media	noun:B2	ai	yes	tsl	3.7	3	-	-
+update	keep	core	technology-media	noun:B2,verb:B1	cefrj	yes	essential	4.69	3	-	essential-english
+upgrade	keep	core	technology-media	noun:B2,verb:B2	cefrj	yes	tsl	4.24	3	-	business-english
+user-friendly	keep	core	technology-media	adjective:B2	ai	yes	supplement	4.36	2	-	-
+activate	keep	extended	technology-media	verb:B2	ai	yes	tsl	3.76	2	-	ielts-vocabulary
+automated	keep	extended	technology-media	adjective:B2	ai	yes	supplement	3.91	2	-	-
+automatic	keep	extended	technology-media	adjective:A2	cefrj,ovp	yes	tsl	4.36	2	-	-
+automatically	keep	extended	technology-media	adverb:A2	cefrj	yes	essential	4.52	2	-	essential-english
+database	keep	extended	technology-media	noun:B2	cefrj	yes	essential	4.31	2	-	essential-english
+delete	keep	extended	technology-media	verb:B1	cefrj	yes	tsl	4.22	2	-	-
+editorial	keep	extended	technology-media	noun:B2	cefrj	yes	tsl	4.11	2	-	ielts-vocabulary
+engineer	keep	extended	technology-media	noun:A1	cefrj	yes	essential	4.5	1	restored after ChatGPT review	essential-english
+interactive	keep	extended	technology-media	adjective:B2	cefrj	yes	tsl	4.06	2	-	-
+issue	keep	extended	technology-media	noun:A2,verb:B2	cefrj	yes	essential	5.23	3	-	essential-english
+journal	keep	extended	technology-media	noun:B1	cefrj	yes	essential	4.77	1	-	essential-english
+manual	keep	extended	technology-media	adjective:B2,noun:B2	cefrj	yes	tsl	4.32	3	-	business-english
+monitor	keep	extended	technology-media	noun:B1,verb:B1	cefrj	yes	essential	4.37	3	-	essential-english
+network	keep	extended	technology-media	noun:B1	cefrj	yes	essential	5.02	2	-	essential-english
+password	keep	extended	technology-media	noun:B1	cefrj	yes	tsl	4.06	1	restored after ChatGPT review	-
+photographer	keep	extended	technology-media	noun:A2	cefrj	yes	tsl	4.28	2	-	-
+photography	keep	extended	technology-media	noun:A2	cefrj	yes	tsl	4.45	2	-	-
+publisher	keep	extended	technology-media	noun:B1	cefrj	yes	essential	4.13	3	-	essential-english
+telecommunications	keep	extended	technology-media	noun:B1	cefrj	yes	cefrj	3.83	2	-	ielts-vocabulary
+troubleshoot	keep	extended	technology-media	verb:C1	ai	yes	supplement	2.55	1	-	-
+wireless	keep	extended	technology-media	adjective:B1	ai	no	tsl	4.2	1	restored after ChatGPT review	ielts-vocabulary
+charitable	keep	core	health-daily-life	adjective:B2	ai	yes	tsl	3.91	2	-	-
+charity	keep	core	health-daily-life	noun:B1	cefrj	yes	essential	4.45	2	-	essential-english
+checkup	keep	core	health-daily-life	noun:B1	ai	yes	tsl	2.88	2	-	-
+clinic	keep	core	health-daily-life	noun:B1	cefrj	yes	tsl	4.21	2	-	-
+community	keep	core	health-daily-life	noun:B2	cefrj	yes	essential	5.34	2	-	essential-english
+environmental	keep	core	health-daily-life	adjective:B1	cefrj	yes	essential	4.7	3	-	essential-english
+medical	keep	core	health-daily-life	adjective:A2	cefrj	yes	essential	5.16	3	-	essential-english
+medication	keep	core	health-daily-life	noun:B2	cefrj	yes	tsl	4.15	2	-	ielts-vocabulary
+patient	keep	core	health-daily-life	noun:A2	cefrj	yes	essential	4.77	3	-	essential-english
+pharmacy	keep	core	health-daily-life	noun:B1	cefrj	yes	tsl	3.87	2	-	-
+prescribe	keep	core	health-daily-life	verb:B2	cefrj	yes	tsl	3.39	2	-	-
+prescription	keep	core	health-daily-life	noun:B1	cefrj	yes	tsl	4	3	-	ielts-vocabulary
+recycle	keep	core	health-daily-life	verb:A2	cefrj	yes	tsl	3.35	2	-	-
+volunteer	keep	core	health-daily-life	noun:B2,verb:B1	cefrj	yes	essential	4.28	3	-	essential-english
+weather	keep	core	health-daily-life	noun:A1	cefrj	yes	essential	4.87	2	-	essential-english
+attire	keep	extended	health-daily-life	noun:C1	ai	yes	tsl	3.49	2	-	-
+casual	keep	extended	health-daily-life	adjective:B1	cefrj	yes	tsl	4.23	2	-	-
+dental	keep	extended	health-daily-life	adjective:B2	cefrj	yes	tsl	4.11	1	restored after ChatGPT review	-
+dentist	keep	extended	health-daily-life	noun:A2	cefrj	yes	tsl	3.86	1	restored after ChatGPT review	-
+gallery	keep	extended	health-daily-life	noun:A2	cefrj	yes	essential	4.49	1	restored after ChatGPT review	essential-english
+healthcare	keep	extended	health-daily-life	noun:B2	ai	yes	tsl	4.47	1	-	-
+injury	keep	extended	health-daily-life	noun:B1	cefrj	yes	essential	4.74	1	-	essential-english
+leisure	keep	extended	health-daily-life	noun:A2	cefrj	yes	tsl	3.92	2	-	ielts-vocabulary
+library	keep	extended	health-daily-life	noun:A1	cefrj	yes	essential	4.86	1	restored after ChatGPT review	essential-english
+museum	keep	extended	health-daily-life	noun:A2	cefrj	yes	essential	4.71	1	restored after ChatGPT review	essential-english
+outfit	keep	extended	health-daily-life	noun:B2	cefrj	yes	tsl	4.22	2	-	-
+pharmaceutical	keep	extended	health-daily-life	adjective:C1	ai	yes	tsl	3.9	2	-	-
+pharmacist	keep	extended	health-daily-life	noun:B2	cefrj	yes	tsl	3.34	1	-	-
+physician	keep	extended	health-daily-life	noun:B2	cefrj	yes	tsl	4.18	1	restored after ChatGPT review	ielts-vocabulary
+recreation	keep	extended	health-daily-life	noun:B2	cefrj	yes	tsl	4.04	1	-	-
+recreational	keep	extended	health-daily-life	adjective:B2	ai	yes	tsl	3.91	2	-	-
+scholarship	keep	extended	health-daily-life	noun:B1	cefrj	yes	tsl	4.15	2	-	ielts-vocabulary
+treatment	keep	extended	health-daily-life	noun:B1	cefrj	yes	essential	5.01	1	restored after ChatGPT review	essential-english
+tuition	keep	extended	health-daily-life	noun:B2	cefrj	yes	tsl	3.97	2	-	ielts-vocabulary
+uniform	keep	extended	health-daily-life	noun:A2	cefrj	yes	essential	4.33	2	-	essential-english
+accordingly	keep	core	linking-time	adverb:B2	cefrj	yes	tsl	4.02	3	-	ielts-vocabulary
+advance	keep	core	linking-time	noun:B2	cefrj	yes	essential	4.65	3	added after second review	essential-english
+alternatively	keep	core	linking-time	adverb:B2	cefrj	yes	tsl	3.81	2	-	-
+although	keep	core	linking-time	conjunction:A2	cefrj	yes	essential	5.3	2	-	essential-english
+beforehand	keep	core	linking-time	adverb:C1	ovp	yes	tsl	3.62	3	-	-
+consecutive	keep	core	linking-time	adjective:B2	ai	no	tsl	4.18	2	-	-
+current	keep	core	linking-time	adjective:B1	cefrj	yes	essential	5.27	3	-	essential-english
+currently	keep	core	linking-time	adverb:B1	cefrj	yes	essential	5.08	3	-	essential-english
+despite	keep	core	linking-time	preposition:B1	cefrj	yes	essential	5	3	-	essential-english
+due	keep	core	linking-time	adjective:A1	cefrj	yes	essential	5.35	3	-	essential-english
+eventually	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.88	2	-	essential-english
+extend	keep	core	linking-time	verb:B1	cefrj	yes	essential	4.34	3	-	essential-english
+former	keep	core	linking-time	adjective:B1	cefrj	yes	essential	5.28	3	added after second review	essential-english
+frequent	keep	core	linking-time	adjective:B1	cefrj	yes	essential	4.27	3	-	essential-english
+frequently	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.56	3	-	essential-english
+furthermore	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.23	2	-	essential-english
+gradually	keep	core	linking-time	adverb:A2	cefrj	yes	essential	4.21	2	-	essential-english
+however	keep	core	linking-time	adverb:A2	cefrj	yes	essential	5.58	2	-	essential-english
+immediate	keep	core	linking-time	adjective:B1	cefrj	yes	essential	4.52	3	-	essential-english
+immediately	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.98	3	-	essential-english
+initial	keep	core	linking-time	adjective:B2	cefrj	yes	essential	4.72	3	-	essential-english
+initially	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.49	3	-	essential-english
+meanwhile	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.48	2	-	essential-english
+moreover	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.16	2	-	essential-english
+nevertheless	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.25	2	-	essential-english
+ongoing	keep	core	linking-time	adjective:B2	ai	yes	tsl	4.32	2	-	-
+otherwise	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.88	2	-	essential-english
+permanently	keep	core	linking-time	adverb:B1	cefrj	yes	tsl	4.08	2	-	-
+previous	keep	core	linking-time	adjective:B1	cefrj	yes	essential	5	3	-	essential-english
+previously	keep	core	linking-time	adverb:B2	cefrj	yes	essential	4.83	3	-	essential-english
+primarily	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.48	3	-	essential-english
+prior	keep	core	linking-time	adjective:B2	cefrj	yes	essential	4.85	3	-	essential-english
+promptly	keep	core	linking-time	adverb:B2	cefrj	yes	tsl	3.84	3	-	-
+rapidly	keep	core	linking-time	adverb:B1	cefrj	yes	essential	4.34	3	-	essential-english
+recently	keep	core	linking-time	adverb:A2	cefrj	yes	essential	5.02	3	-	essential-english
+regardless	keep	core	linking-time	adverb:B2	cefrj	yes	essential	4.48	3	-	essential-english
+remain	keep	core	linking-time	verb:A2	cefrj	yes	essential	4.83	3	-	essential-english
+shortly	keep	core	linking-time	adverb:B1	cefrj	yes	tsl	4.47	3	-	-
+steadily	keep	core	linking-time	adverb:B1	cefrj	yes	tsl	3.84	2	-	ielts-vocabulary
+temporarily	keep	core	linking-time	adverb:B2	cefrj	yes	tsl	4.06	3	-	-
+tentative	keep	core	linking-time	adjective:C1	ai	yes	supplement	3.45	2	-	-
+therefore	keep	core	linking-time	adverb:A2	cefrj	yes	essential	4.87	3	-	essential-english
+timely	keep	core	linking-time	adjective:B1	cefrj	yes	tsl	3.85	3	-	-
+unfortunately	keep	core	linking-time	adverb:A2	cefrj	yes	essential	4.62	3	added after second review	essential-english
+unless	keep	core	linking-time	conjunction:B1	cefrj	yes	essential	4.98	3	-	essential-english
+upcoming	keep	core	linking-time	adjective:B2	ai	yes	tsl	4.34	3	-	-
+urgent	keep	core	linking-time	adjective:B1	cefrj	yes	tsl	4.15	3	-	-
+urgently	keep	core	linking-time	adverb:B2	cefrj	yes	tsl	3.48	1	restored after ChatGPT review	-
+whether	keep	core	linking-time	conjunction:B1	cefrj	yes	essential	5.32	3	-	essential-english
+additionally	keep	extended	linking-time	adverb:B2	cefrj	yes	tsl	4.2	3	-	-
+consequently	keep	extended	linking-time	adverb:B1	cefrj	yes	essential	3.94	2	-	essential-english
+duration	keep	extended	linking-time	noun:C1	ovp	yes	tsl	4.14	3	-	business-english
+generally	keep	extended	linking-time	adverb:B1	cefrj	yes	essential	4.95	2	-	essential-english
+hardly	keep	extended	linking-time	adverb:A2	cefrj	yes	essential	4.53	2	-	essential-english
+lately	keep	extended	linking-time	adverb:B1	cefrj	yes	tsl	4.41	2	-	-
+likewise	keep	extended	linking-time	adverb:B2	cefrj	yes	tsl	4.04	2	-	ielts-vocabulary
+occasionally	keep	extended	linking-time	adverb:B1	cefrj	yes	essential	4.39	3	-	essential-english
+outdated	keep	extended	linking-time	adjective:B2	ai	yes	tsl	3.66	2	-	-
+periodically	keep	extended	linking-time	adverb:C1	ai	yes	tsl	3.59	3	-	-
+rarely	keep	extended	linking-time	adverb:B1	cefrj	yes	essential	4.42	2	-	essential-english
+regularly	keep	extended	linking-time	adverb:A2	cefrj	yes	essential	4.52	3	-	essential-english
+respectively	keep	extended	linking-time	adverb:C1	ai	yes	supplement	4.45	1	-	ielts-vocabulary
+seldom	keep	extended	linking-time	adverb:B2	cefrj	yes	tsl	3.63	2	-	-
+simultaneously	keep	extended	linking-time	adverb:B1	cefrj	yes	cefrj	4.17	2	-	business-english
+tentatively	keep	extended	linking-time	adverb:C1	ai	yes	supplement	3.14	1	-	-
+throughout	keep	extended	linking-time	preposition:B1	cefrj	yes	essential	4.99	3	-	essential-english
+underway	keep	extended	linking-time	adjective:C1	ai	yes	tsl	3.87	2	-	-
+upon	keep	extended	linking-time	preposition:A2	cefrj	yes	essential	5.12	3	-	essential-english
+whereas	keep	extended	linking-time	conjunction:B2	cefrj	yes	essential	4.41	2	-	essential-english
+accuracy	keep	core	degree-description	noun:B1	cefrj	yes	tsl	4.24	2	-	business-english
+accurate	keep	core	degree-description	adjective:B1	cefrj	yes	essential	4.57	3	-	essential-english
+accurately	keep	core	degree-description	adverb:B1	cefrj	yes	tsl	3.99	3	-	-
+adequate	keep	core	degree-description	adjective:B2	cefrj	yes	essential	4.05	3	-	essential-english
+appropriate	keep	core	degree-description	adjective:A2	cefrj	yes	essential	4.67	3	-	essential-english
+considerable	keep	core	degree-description	adjective:B1	cefrj	yes	essential	4.25	3	-	essential-english
+considerably	keep	core	degree-description	adverb:B2	cefrj	yes	tsl	4	3	-	ielts-vocabulary
+consistent	keep	core	degree-description	adjective:B2	cefrj	yes	essential	4.48	3	-	essential-english
+consistently	keep	core	degree-description	adverb:B2	ai	yes	tsl	4.24	3	-	-
+convenience	keep	core	degree-description	noun:A2	cefrj	yes	tsl	4.02	3	-	-
+convenient	keep	core	degree-description	adjective:A2	cefrj	yes	tsl	4.15	3	-	-
+conveniently	keep	core	degree-description	adverb:B2	cefrj	yes	tsl	3.58	3	-	-
+effectively	keep	core	degree-description	adverb:B2	cefrj	yes	essential	4.49	3	added after second review	essential-english
+entire	keep	core	degree-description	adjective:B1	cefrj	yes	essential	5.09	3	-	essential-english
+entirely	keep	core	degree-description	adverb:B1	cefrj	yes	essential	4.72	2	-	essential-english
+essential	keep	core	degree-description	adjective:B1	cefrj	yes	essential	4.61	3	-	essential-english
+exceptional	keep	core	degree-description	adjective:B2	cefrj	yes	tsl	4.05	3	-	-
+extensive	keep	core	degree-description	adjective:B2	cefrj	yes	essential	4.49	3	added after second review	essential-english
+highly	keep	core	degree-description	adverb:B1	cefrj	yes	essential	4.89	3	-	essential-english
+inappropriate	keep	core	degree-description	adjective:B2	ai	yes	tsl	3.99	2	-	-
+insufficient	keep	core	degree-description	adjective:B2	cefrj	yes	tsl	3.77	2	-	ielts-vocabulary
+nationwide	keep	core	degree-description	adjective:B2	cefrj	yes	tsl	4.07	2	-	-
+nearly	keep	core	degree-description	adverb:A2	cefrj	yes	essential	5	3	-	essential-english
+necessary	keep	core	degree-description	adjective:A2	cefrj	yes	essential	4.91	3	-	essential-english
+optional	keep	core	degree-description	adjective:B2	cefrj	yes	tsl	3.91	2	-	-
+outstanding	keep	core	degree-description	adjective:B1	cefrj	yes	tsl	4.5	3	-	business-english
+particularly	keep	core	degree-description	adverb:B1	cefrj	yes	essential	4.96	3	-	essential-english
+potential	keep	core	degree-description	adjective:B2,noun:B1	cefrj	yes	essential	5.01	3	-	essential-english
+practical	keep	core	degree-description	adjective:B1	cefrj	yes	essential	4.48	3	added after second review	essential-english
+precisely	keep	core	degree-description	adverb:B2	cefrj	yes	essential	4.2	2	-	essential-english
+relevant	keep	core	degree-description	adjective:B2	cefrj	yes	essential	4.61	2	-	essential-english
+significant	keep	core	degree-description	adjective:A2	cefrj	yes	essential	4.98	3	-	essential-english
+significantly	keep	core	degree-description	adverb:B2	cefrj	yes	essential	4.54	3	-	essential-english
+specific	keep	core	degree-description	adjective:A2	cefrj	yes	essential	5.03	3	-	essential-english
+specifically	keep	core	degree-description	adverb:B2	cefrj	yes	essential	4.65	3	-	essential-english
+substantial	keep	core	degree-description	adjective:B1	cefrj	yes	essential	4.33	3	-	essential-english
+substantially	keep	core	degree-description	adverb:C1	ovp	yes	tsl	3.96	3	-	business-english
+sufficient	keep	core	degree-description	adjective:B1	cefrj	yes	essential	4.32	3	-	essential-english
+thorough	keep	core	degree-description	adjective:B1	cefrj	yes	tsl	3.97	3	-	-
+thoroughly	keep	core	degree-description	adverb:B2	cefrj	yes	tsl	4.09	3	-	-
+unnecessary	keep	core	degree-description	adjective:A2	cefrj	yes	tsl	4.18	2	-	-
+variety	keep	core	degree-description	noun:B1	cefrj	yes	essential	4.75	2	-	essential-english
+various	keep	core	degree-description	adjective:B1	cefrj	yes	essential	5.12	3	-	essential-english
+vary	keep	core	degree-description	verb:B1	cefrj	yes	essential	4.25	3	added after second review	essential-english
+widely	keep	core	degree-description	adverb:A2	cefrj	yes	essential	4.54	3	added after second review	essential-english
+alternative	keep	extended	degree-description	adjective:B1,noun:B1	cefrj	yes	essential	4.71	3	-	essential-english
+ample	keep	extended	degree-description	adjective:B2	cefrj	yes	tsl	3.71	2	-	-
+beneficial	keep	extended	degree-description	adjective:B2	cefrj	yes	tsl	4.08	2	-	ielts-vocabulary
+carefully	keep	extended	degree-description	adverb:A1	cefrj	yes	essential	4.46	2	-	essential-english
+costly	keep	extended	degree-description	adjective:B2	cefrj	yes	tsl	3.93	2	-	business-english
+enjoyable	keep	extended	degree-description	adjective:B1	cefrj	yes	tsl	3.91	2	-	-
+evenly	keep	extended	degree-description	adverb:B1	cefrj	yes	tsl	3.65	2	-	-
+excessive	keep	extended	degree-description	adjective:B2	cefrj	yes	tsl	4.12	2	-	business-english
+expect	keep	extended	degree-description	verb:A2	cefrj	yes	essential	5.01	3	-	essential-english
+extremely	keep	extended	degree-description	adverb:A2	cefrj	yes	essential	4.79	2	-	essential-english
+familiarize	keep	extended	degree-description	verb:B2	cefrj	yes	tsl	2.79	2	-	-
+formally	keep	extended	degree-description	adverb:B1	cefrj	yes	tsl	4.01	1	-	-
+generous	keep	extended	degree-description	adjective:B1	cefrj	yes	tsl	4.2	3	-	business-english
+hesitant	keep	extended	degree-description	adjective:B2	ai	no	tsl	3.41	2	-	-
+hesitate	keep	extended	degree-description	verb:B1	cefrj	yes	essential	3.79	3	-	essential-english
+ideally	keep	extended	degree-description	adverb:B2	cefrj	yes	tsl	3.75	2	-	ielts-vocabulary
+impressive	keep	extended	degree-description	adjective:B1	cefrj	yes	essential	4.47	3	-	essential-english
+individually	keep	extended	degree-description	adverb:B2	ai	yes	tsl	3.9	1	-	-
+internationally	keep	extended	degree-description	adverb:B1	cefrj	yes	tsl	3.95	2	-	-
+invaluable	keep	extended	degree-description	adjective:C1	ai	yes	tsl	3.54	2	-	-
+lengthy	keep	extended	degree-description	adjective:B2	cefrj	yes	tsl	3.85	1	-	-
+locally	keep	extended	degree-description	adverb:B1	ai	no	tsl	4.11	2	-	-
+majority	keep	extended	degree-description	noun:B1	cefrj	yes	essential	4.94	1	-	essential-english
+mostly	keep	extended	degree-description	adverb:A2	cefrj	yes	essential	4.83	2	-	essential-english
+necessity	keep	extended	degree-description	noun:B2	cefrj	yes	tsl	3.91	1	-	ielts-vocabulary
+officially	keep	extended	degree-description	adverb:B1	cefrj	yes	tsl	4.53	2	-	-
+partial	keep	extended	degree-description	adjective:B1	cefrj	yes	tsl	4.17	2	-	business-english
+partially	keep	extended	degree-description	adverb:B2	ai	yes	tsl	4.19	2	-	-
+properly	keep	extended	degree-description	adverb:B1	cefrj	yes	essential	4.64	2	-	essential-english
+range	keep	extended	degree-description	noun:A2,verb:B2	cefrj	yes	essential	5.12	3	-	essential-english
+realistic	keep	extended	degree-description	adjective:B1	cefrj	yes	tsl	4.16	2	-	-
+relatively	keep	extended	degree-description	adverb:B1	cefrj	yes	essential	4.66	2	-	essential-english
+rely	keep	extended	degree-description	verb:B1	cefrj	yes	essential	4.29	2	-	essential-english
+safely	keep	extended	degree-description	adverb:B1	cefrj	yes	tsl	4.22	1	-	-
+separately	keep	extended	degree-description	adverb:B2	cefrj	yes	tsl	4.08	1	-	business-english
+sharply	keep	extended	degree-description	adverb:B2	cefrj	yes	tsl	3.89	2	-	business-english
+slightly	keep	extended	degree-description	adverb:B1	cefrj	yes	essential	4.75	2	-	essential-english
+smoothly	keep	extended	degree-description	adverb:A2	cefrj	yes	tsl	3.68	1	-	-
+successful	keep	extended	degree-description	adjective:A1	cefrj	yes	essential	4.94	3	-	essential-english
+successfully	keep	extended	degree-description	adverb:A2	cefrj	yes	essential	4.45	3	-	essential-english
+suitable	keep	extended	degree-description	adjective:A2	cefrj	yes	essential	4.38	3	-	essential-english
+superior	keep	extended	degree-description	adjective:B1	cefrj	yes	tsl	4.46	2	-	business-english
+unexpected	keep	extended	degree-description	adjective:B1	cefrj	yes	tsl	4.23	3	-	business-english
+unfamiliar	keep	extended	degree-description	adjective:B2	cefrj	yes	tsl	3.62	2	-	ielts-vocabulary
+unlimited	keep	extended	degree-description	adjective:B2	cefrj	yes	tsl	4.1	3	-	-
+unreliable	keep	extended	degree-description	adjective:B2	cefrj	yes	tsl	3.53	1	-	-
+unusually	keep	extended	degree-description	adverb:B1	cefrj	yes	tsl	3.76	2	-	-
+worldwide	keep	extended	degree-description	adjective:B2,adverb:A2	cefrj	yes	tsl	4.54	3	-	business-english
+worthwhile	keep	extended	degree-description	adjective:B1	cefrj	yes	tsl	3.74	2	-	ielts-vocabulary
+drawer	reserve	-	office-documents	noun:A2	cefrj	yes	tsl	3.78	1	second reviewer: not worth a card	-
+agree	reserve	-	meetings-communication	verb:A1	cefrj	yes	essential	4.97	1	second reviewer: not worth a card	essential-english
+postponement	reserve	-	meetings-communication	noun:B2	ai	yes	supplement	3.03	1	second reviewer: not worth a card	-
+vote	reserve	-	meetings-communication	noun:A1,verb:B1	cefrj	yes	essential	5.11	1	second reviewer: not worth a card	essential-english
+career	reserve	-	hiring-careers	noun:B1	cefrj	yes	essential	5.07	1	second reviewer: not worth a card	essential-english
+achieve	reserve	-	management-strategy	verb:A2	cefrj	yes	essential	4.57	1	second reviewer: not worth a card	essential-english
+chairman	reserve	-	management-strategy	noun:A2	cefrj	yes	essential	4.8	1	second reviewer: not worth a card	essential-english
+found	reserve	-	management-strategy	verb:B2	cefrj	yes	essential	5.68	1	second reviewer: not worth a card	essential-english
+goal	reserve	-	management-strategy	noun:A1	cefrj	yes	essential	5.06	1	second reviewer: not worth a card	essential-english
+tactic	reserve	-	management-strategy	noun:C2	ovp	yes	tsl	3.71	2	lower priority after ChatGPT review	advanced-english
+demographic	reserve	-	sales-marketing	adjective:C1,noun:C1	ovp	yes	ovp	3.92	1	second reviewer: not worth a card	business-english
+price	reserve	-	shopping-orders	noun:A1	cefrj	yes	essential	5.23	1	second reviewer: not worth a card	essential-english
+textile	reserve	-	shipping-production	noun:B2	ai	no	supplement	3.75	1	lower priority after ChatGPT review	-
+bankrupt	reserve	-	finance-banking	adjective:B2	ai	yes	tsl	3.73	1	second reviewer: not worth a card	ielts-vocabulary
+figure	reserve	-	finance-banking	noun:A2	cefrj	yes	essential	5.07	1	second reviewer: not worth a card	essential-english
+fundraise	reserve	-	finance-banking	verb:B2	ai	yes	tsl	2.43	1	lower priority after ChatGPT review	-
+inflate	reserve	-	finance-banking	verb:B2	cefrj	yes	tsl	3.01	1	lower priority after ChatGPT review	-
+stockholder	reserve	-	finance-banking	noun:C1	ai	yes	tsl	2.62	1	lower priority after ChatGPT review	-
+subsidize	reserve	-	finance-banking	verb:C2	ovp	yes	tsl	2.93	1	lower priority after ChatGPT review	advanced-english
+airport	reserve	-	travel-transport	noun:A1	cefrj	yes	tsl	4.84	1	second reviewer: not worth a card	-
+arrive	reserve	-	travel-transport	verb:A1	cefrj	yes	essential	4.38	1	second reviewer: not worth a card	essential-english
+souvenir	reserve	-	travel-transport	noun:B1	cefrj	yes	cefrj	3.36	1	second reviewer: not worth a card	-
+tourist	reserve	-	travel-transport	noun:A2	cefrj	yes	essential	4.2	1	second reviewer: not worth a card	essential-english
+traffic	reserve	-	travel-transport	noun:A2	cefrj	yes	essential	4.85	1	second reviewer: not worth a card	essential-english
+celebrate	reserve	-	dining-hospitality-events	verb:A1	cefrj	yes	essential	4.49	1	second reviewer: not worth a card	essential-english
+celebration	reserve	-	dining-hospitality-events	noun:A1	cefrj	yes	essential	4.29	1	second reviewer: not worth a card	essential-english
+occasion	reserve	-	dining-hospitality-events	noun:B1	cefrj	yes	essential	4.38	1	second reviewer: not worth a card	essential-english
+recipe	reserve	-	dining-hospitality-events	noun:B2	cefrj	yes	tsl	4.23	1	second reviewer: not worth a card	-
+apartment	reserve	-	property-maintenance	noun:A2	cefrj	yes	essential	4.65	1	second reviewer: not worth a card	essential-english
+landscape	reserve	-	property-maintenance	noun:A2	cefrj	yes	essential	4.36	3	landscaping covers the TOEIC use	essential-english
+imperative	reserve	-	contracts-rules	adjective:C1	ovp	yes	tsl	3.66	2	lower priority after ChatGPT review	-
+lawyer	reserve	-	contracts-rules	noun:A2	cefrj	yes	essential	4.67	1	second reviewer: not worth a card	essential-english
+legislation	reserve	-	contracts-rules	noun:B2	cefrj	yes	essential	4.55	1	lower priority after ChatGPT review	essential-english
+article	reserve	-	technology-media	noun:A1	cefrj	yes	essential	5.09	1	second reviewer: not worth a card	essential-english
+electronically	reserve	-	technology-media	adverb:B2	cefrj	yes	tsl	3.28	1	second reviewer: not worth a card	-
+invention	reserve	-	technology-media	noun:A2	cefrj	yes	tsl	4.04	1	second reviewer: not worth a card	ielts-vocabulary
+journalist	reserve	-	technology-media	noun:B1	cefrj	yes	essential	4.38	1	second reviewer: not worth a card	essential-english
+keyboard	reserve	-	technology-media	noun:B1	cefrj	yes	tsl	4.11	1	second reviewer: not worth a card	-
+laptop	reserve	-	technology-media	noun:B2	cefrj	yes	tsl	4.23	1	second reviewer: not worth a card	-
+environment	reserve	-	health-daily-life	noun:B2	cefrj	yes	essential	4.87	1	second reviewer: not worth a card	essential-english
+fitness	reserve	-	health-daily-life	noun:B1	cefrj	yes	tsl	4.39	1	second reviewer: not worth a card	ielts-vocabulary
+librarian	reserve	-	health-daily-life	noun:B1	cefrj	yes	tsl	3.59	1	second reviewer: not worth a card	-
+nutrition	reserve	-	health-daily-life	noun:B1	cefrj	yes	tsl	4.1	1	second reviewer: not worth a card	ielts-vocabulary
+symptom	reserve	-	health-daily-life	noun:B1	cefrj	yes	essential	3.64	1	second reviewer: not worth a card	essential-english
+temperature	reserve	-	health-daily-life	noun:A2	cefrj	yes	essential	4.64	1	second reviewer: not worth a card	essential-english
+acceptance	reserve	-	-	noun:B1	cefrj	yes	tsl	4.16	2	second reviewer would keep it	business-english
+alternate	reserve	-	-	verb:B2	cefrj	yes	tsl	4.11	2	second reviewer would keep it	-
+compact	reserve	-	-	adjective:B2	ai	no	tsl	4.06	3	second reviewer would keep it	ielts-vocabulary
+congratulation	reserve	-	-	-	-	yes	tsl	2.73	2	second reviewer would keep it	-
+considerate	reserve	-	-	-	-	yes	tsl	3.3	2	second reviewer would keep it	-
+consumption	reserve	-	-	noun:B1	cefrj	yes	tsl	4.35	2	second reviewer would keep it	business-english
+drastically	reserve	-	-	-	-	yes	tsl	3.65	2	second reviewer would keep it	-
+energetic	reserve	-	-	adjective:A2	cefrj	yes	tsl	3.71	2	second reviewer would keep it	-
+engagement	reserve	-	-	noun:B2	cefrj	yes	tsl	4.31	2	second reviewer would keep it	business-english
+excellence	reserve	-	-	noun:B1	cefrj	yes	tsl	4.07	2	second reviewer would keep it	ielts-vocabulary
+flaw	reserve	-	-	noun:B2	cefrj	yes	tsl	3.6	2	second reviewer would keep it	business-english
+fortunately	reserve	-	-	adverb:A2	cefrj	yes	tsl	3.97	2	second reviewer would keep it	-
+foster	reserve	-	-	-	-	yes	tsl	4.33	2	second reviewer would keep it	-
+inclusive	reserve	-	-	adjective:C1	ovp	yes	tsl	3.97	2	second reviewer would keep it	ielts-vocabulary
+influential	reserve	-	-	adjective:B2	cefrj	yes	tsl	4.09	2	second reviewer would keep it	ielts-vocabulary
+informal	reserve	-	-	adjective:B2	cefrj	yes	tsl	3.87	2	second reviewer would keep it	business-english
+interfere	reserve	-	-	verb:B2	cefrj	yes	tsl	3.88	2	second reviewer would keep it	ielts-vocabulary
+jewelry	reserve	-	-	noun:A1	cefrj	yes	tsl	4.12	2	second reviewer would keep it	-
+optimistic	reserve	-	-	adjective:B2	cefrj	yes	tsl	3.87	2	second reviewer would keep it	business-english
+outdoor	reserve	-	-	adjective:B1	cefrj	yes	tsl	4.23	3	second reviewer would keep it	-
+probable	reserve	-	-	adjective:B2	cefrj	yes	tsl	3.79	2	second reviewer would keep it	-
+repeatedly	reserve	-	-	adverb:B1	cefrj	yes	tsl	4.21	2	second reviewer would keep it	-
+sometime	reserve	-	-	adverb:B1	cefrj	yes	tsl	4.16	2	second reviewer would keep it	-
+statistics	reserve	-	-	noun:B2	cefrj	yes	tsl	4.6	2	second reviewer would keep it	business-english
+stimulus	reserve	-	-	noun:C1	ai	no	tsl	3.82	2	second reviewer would keep it	ielts-vocabulary
+terrific	reserve	-	-	adjective:B1	cefrj	yes	tsl	3.9	2	second reviewer would keep it	-
+tremendous	reserve	-	-	adjective:B1	cefrj	yes	tsl	4.07	2	second reviewer would keep it	ielts-vocabulary
+unsure	reserve	-	-	adjective:B2	cefrj	yes	tsl	3.75	2	second reviewer would keep it	-
+usage	reserve	-	-	noun:B1	cefrj	yes	tsl	4.23	2	second reviewer would keep it	business-english
+bookcase	drop	-	office-documents	noun:A2	cefrj	yes	tsl	2.78	1	weak for TOEIC	-
+booklet	drop	-	office-documents	noun:B2	cefrj	yes	tsl	3.53	1	weak for TOEIC	-
+briefcase	drop	-	office-documents	noun:B1	ai	yes	tsl	3.09	1	weak for TOEIC	-
+cartridge	drop	-	office-documents	noun:B2	ai	yes	tsl	3.57	1	weak for TOEIC	-
+desktop	drop	-	office-documents	noun:B2	cefrj	yes	tsl	3.93	1	weak for TOEIC	-
+fax	drop	-	office-documents	noun:B1,verb:B1	cefrj	yes	tsl	3.63	1	weak for TOEIC	business-english
+ink	drop	-	office-documents	noun:B1	cefrj	yes	tsl	4.07	1	weak for TOEIC	-
+letterhead	drop	-	office-documents	noun:C1	ai	yes	tsl	2.6	1	weak for TOEIC	-
+memorandum	drop	-	office-documents	noun:C1	ai	yes	tsl	3.47	1	weak for TOEIC	-
+occurrence	drop	-	office-documents	noun:C1	ai	yes	tsl	3.77	1	weak for TOEIC	ielts-vocabulary
+outgoing	drop	-	office-documents	adjective:B2	ai	yes	supplement	3.59	1	weak for TOEIC	-
+pad	drop	-	office-documents	noun:B2	cefrj	yes	tsl	4.01	1	weak for TOEIC	-
+parcel	drop	-	office-documents	noun:B1	cefrj	yes	tsl	3.67	1	weak for TOEIC	-
+photocopier	drop	-	office-documents	noun:B1	ai	yes	tsl	2.14	1	weak for TOEIC	-
+postal	drop	-	office-documents	adjective:B2	cefrj	yes	tsl	3.94	1	weak for TOEIC	-
+rewrite	drop	-	office-documents	verb:B1	cefrj	yes	tsl	3.47	1	weak for TOEIC	-
+sender	drop	-	office-documents	noun:B1	ai	yes	tsl	3.21	1	weak for TOEIC	-
+staple	drop	-	office-documents	noun:C1	ovp	yes	tsl	3.68	1	weak for TOEIC	-
+toner	drop	-	office-documents	noun:B2	ai	yes	tsl	3.07	1	weak for TOEIC	-
+affirmative	drop	-	meetings-communication	adjective:C1	ai	yes	tsl	3.57	1	weak for TOEIC	-
+apology	drop	-	meetings-communication	noun:B1	cefrj	yes	tsl	4.05	1	weak for TOEIC	-
+caller	drop	-	meetings-communication	noun:B1	cefrj	yes	tsl	3.61	1	weak for TOEIC	-
+chairperson	drop	-	meetings-communication	noun:B2	ai	yes	tsl	3.15	1	weak for TOEIC	-
+concerning	drop	-	meetings-communication	preposition:B2	cefrj	yes	cefrj	4.31	1	weak for TOEIC	-
+congratulate	drop	-	meetings-communication	verb:B1	cefrj	yes	tsl	3.59	1	weak for TOEIC	-
+contradict	drop	-	meetings-communication	verb:B2	cefrj	yes	tsl	3.35	1	weak for TOEIC	ielts-vocabulary
+delegation	drop	-	meetings-communication	noun:C1	ai	yes	supplement	3.92	1	weak for TOEIC	-
+disagreement	drop	-	meetings-communication	noun:B1	cefrj	yes	tsl	3.66	1	weak for TOEIC	-
+gratitude	drop	-	meetings-communication	noun:B1	cefrj	yes	cefrj	3.92	1	weak for TOEIC	-
+interpreter	drop	-	meetings-communication	noun:B2	cefrj	yes	tsl	3.54	1	weak for TOEIC	ielts-vocabulary
+lectern	drop	-	meetings-communication	noun:C1	ai	no	supplement	2.44	1	weak for TOEIC	-
+lecture	drop	-	meetings-communication	noun:B1	cefrj	yes	essential	4.14	1	weak for TOEIC	essential-english
+lecturer	drop	-	meetings-communication	noun:B2	cefrj	yes	tsl	3.72	1	weak for TOEIC	ielts-vocabulary
+moderator	drop	-	meetings-communication	noun:C1	ai	yes	supplement	3.41	1	weak for TOEIC	-
+remark	drop	-	meetings-communication	noun:B2	cefrj	yes	essential	3.66	1	weak for TOEIC	essential-english
+respondent	drop	-	meetings-communication	noun:C1	ai	yes	tsl	3.09	1	weak for TOEIC	-
+speech	drop	-	meetings-communication	noun:A1	cefrj	yes	essential	4.85	1	weak for TOEIC	essential-english
+translator	drop	-	meetings-communication	noun:B2	cefrj	yes	tsl	3.67	1	weak for TOEIC	-
+videoconference	drop	-	meetings-communication	noun:B2	ai	yes	tsl	1.92	1	weak for TOEIC	-
+ambitious	drop	-	hiring-careers	adjective:B1	cefrj	yes	tsl	3.95	1	weak for TOEIC	business-english
+counselor	drop	-	hiring-careers	noun:B2	ai	yes	tsl	3.79	1	weak for TOEIC	-
+flextime	drop	-	hiring-careers	noun:C1	ai	yes	tsl	1.34	1	weak for TOEIC	-
+hardworking	drop	-	hiring-careers	adjective:B1	ai	yes	tsl	3.29	1	weak for TOEIC	-
+inexperience	drop	-	hiring-careers	noun:C1	ai	yes	tsl	2.97	1	weak for TOEIC	-
+merit	drop	-	hiring-careers	noun:C2,verb:C2	ovp	yes	tsl	4.08	1	weak for TOEIC	advanced-english
+probationary	drop	-	hiring-careers	adjective:C1	ai	yes	supplement	2.72	1	weak for TOEIC	-
+unemployed	drop	-	hiring-careers	adjective:B1	cefrj	yes	tsl	3.9	1	weak for TOEIC	ielts-vocabulary
+downsize	drop	-	management-strategy	verb:B2	cefrj	yes	tsl	2.65	1	weak for TOEIC	ielts-vocabulary
+inefficient	drop	-	management-strategy	adjective:B2	ai	yes	tsl	3.46	1	weak for TOEIC	-
+reconsider	drop	-	management-strategy	verb:B2	cefrj	yes	tsl	3.63	1	weak for TOEIC	-
+advertiser	drop	-	sales-marketing	noun:B2	ai	yes	tsl	3.38	1	weak for TOEIC	-
+commerce	drop	-	sales-marketing	noun:B2	cefrj	yes	tsl	4.37	1	weak for TOEIC	business-english
+popularity	drop	-	sales-marketing	noun:B2	cefrj	yes	tsl	4.24	1	weak for TOEIC	business-english
+telemarketing	drop	-	sales-marketing	noun:C1	ai	yes	supplement	2.49	1	weak for TOEIC	-
+testimonial	drop	-	sales-marketing	noun:C2	ovp	yes	ovp	3.07	1	weak for TOEIC	-
+trademark	drop	-	sales-marketing	noun:C1	ai	yes	tsl	3.89	1	weak for TOEIC	-
+cosmetic	drop	-	shopping-orders	noun:B2	ai	yes	tsl	3.71	1	weak for TOEIC	-
+deluxe	drop	-	shopping-orders	adjective:B2	ai	yes	tsl	3.72	1	weak for TOEIC	-
+footwear	drop	-	shopping-orders	noun:B1	ai	no	tsl	3.42	1	weak for TOEIC	-
+packet	drop	-	shopping-orders	noun:B2	cefrj	yes	tsl	3.77	1	weak for TOEIC	-
+purchaser	drop	-	shopping-orders	noun:B2	ai	yes	tsl	3.36	1	weak for TOEIC	-
+toiletry	drop	-	shopping-orders	noun:B2	ai	yes	tsl	2.08	1	weak for TOEIC	-
+bulky	drop	-	shipping-production	adjective:C1	ovp	yes	ovp	3.3	1	weak for TOEIC	-
+consignment	drop	-	shipping-production	noun:C2	ovp	yes	tsl	3	1	weak for TOEIC	-
+crane	drop	-	shipping-production	noun:B2	ai	yes	tsl	3.92	1	weak for TOEIC	-
+foreman	drop	-	shipping-production	noun:B2	cefrj	yes	tsl	3.58	1	weak for TOEIC	-
+raw	drop	-	shipping-production	adjective:A2	cefrj	yes	essential	4.53	1	weak for TOEIC	essential-english
+refinery	drop	-	shipping-production	noun:B2	cefrj	yes	tsl	3.49	1	weak for TOEIC	-
+reproduce	drop	-	shipping-production	verb:B1	cefrj	yes	tsl	3.63	1	weak for TOEIC	business-english,ielts-vocabulary
+rubber	drop	-	shipping-production	noun:B1	cefrj	yes	tsl	4.23	1	weak for TOEIC	-
+tool	drop	-	shipping-production	noun:A1	cefrj	yes	essential	4.56	1	weak for TOEIC	essential-english
+afford	drop	-	finance-banking	verb:B1	cefrj	yes	essential	4.57	1	weak for TOEIC	essential-english
+approximate	drop	-	finance-banking	adjective:B2,verb:C1	cefrj,ai	yes	tsl	3.64	1	weak for TOEIC	ielts-vocabulary
+banker	drop	-	finance-banking	noun:B2	cefrj	yes	tsl	3.78	1	weak for TOEIC	business-english
+calculator	drop	-	finance-banking	noun:B1	cefrj	yes	tsl	3.56	1	weak for TOEIC	business-english
+cumulative	drop	-	finance-banking	adjective:C1	ai	yes	tsl	3.55	1	weak for TOEIC	-
+downturn	drop	-	finance-banking	noun:C1	ai	yes	tsl	3.19	1	weak for TOEIC	-
+economist	drop	-	finance-banking	noun:B2	cefrj	yes	tsl	3.87	1	weak for TOEIC	business-english
+exemption	drop	-	finance-banking	noun:C1	ai	yes	tsl	3.65	1	weak for TOEIC	-
+fluctuate	drop	-	finance-banking	verb:C2	ovp	yes	tsl	2.99	1	weak for TOEIC	ielts-vocabulary
+fluctuation	drop	-	finance-banking	noun:C2	ovp	yes	ovp	2.89	1	weak for TOEIC	ielts-vocabulary
+soar	drop	-	finance-banking	verb:B2	cefrj	yes	tsl	3.39	1	weak for TOEIC	business-english
+stockbroker	drop	-	finance-banking	noun:C1	ai	yes	tsl	2.76	1	weak for TOEIC	-
+teller	drop	-	finance-banking	noun:B1	cefrj	yes	tsl	3.49	1	weak for TOEIC	-
+wealth	drop	-	finance-banking	noun:A2	cefrj	yes	essential	4.51	1	weak for TOEIC	essential-english
+abroad	drop	-	travel-transport	adverb:A2	cefrj	yes	essential	4.39	1	weak for TOEIC	essential-english
+automobile	drop	-	travel-transport	noun:B1	ai	yes	tsl	3.94	1	weak for TOEIC	-
+bound	drop	-	travel-transport	adjective:B1	cefrj	yes	tsl	4.46	1	weak for TOEIC	business-english
+brake	drop	-	travel-transport	noun:A2,verb:B2	cefrj	yes	tsl	3.95	1	weak for TOEIC	-
+cab	drop	-	travel-transport	noun:A2	cefrj	yes	tsl	3.95	1	weak for TOEIC	-
+captain	drop	-	travel-transport	noun:A2	cefrj	yes	tsl	4.89	1	weak for TOEIC	-
+deck	drop	-	travel-transport	noun:B2	cefrj	yes	tsl	4.41	1	weak for TOEIC	-
+downtown	drop	-	travel-transport	adverb:A2	cefrj	yes	tsl	4.4	1	weak for TOEIC	-
+embassy	drop	-	travel-transport	noun:B2	cefrj	yes	tsl	4.13	1	weak for TOEIC	-
+gasoline	drop	-	travel-transport	noun:B1	ai	yes	tsl	3.85	1	weak for TOEIC	-
+intersection	drop	-	travel-transport	noun:B2	cefrj	yes	tsl	3.88	1	weak for TOEIC	ielts-vocabulary
+journey	drop	-	travel-transport	noun:A2	cefrj	yes	essential	4.65	1	weak for TOEIC	essential-english
+lane	drop	-	travel-transport	noun:A2	cefrj	yes	tsl	4.57	1	weak for TOEIC	-
+motorcycle	drop	-	travel-transport	noun:B1	cefrj	yes	tsl	4.07	1	weak for TOEIC	-
+railway	drop	-	travel-transport	noun:B1	cefrj	yes	tsl	4.46	1	weak for TOEIC	business-english
+resort	drop	-	travel-transport	noun:B1	cefrj	yes	essential	4.37	1	weak for TOEIC	essential-english
+runway	drop	-	travel-transport	noun:B1	cefrj	yes	cefrj	3.92	1	weak for TOEIC	-
+scenery	drop	-	travel-transport	noun:A2	cefrj	yes	tsl	3.68	1	weak for TOEIC	-
+seaside	drop	-	travel-transport	noun:A2	cefrj	yes	tsl	3.58	1	weak for TOEIC	-
+steer	drop	-	travel-transport	verb:B2	cefrj	yes	tsl	3.72	1	weak for TOEIC	-
+trail	drop	-	travel-transport	noun:B1	cefrj	yes	essential	4.45	1	weak for TOEIC	essential-english
+trip	drop	-	travel-transport	noun:A1	cefrj	yes	essential	4.9	1	weak for TOEIC	essential-english
+tunnel	drop	-	travel-transport	noun:B2	cefrj	yes	tsl	4.24	1	weak for TOEIC	-
+turbulence	drop	-	travel-transport	noun:B1	cefrj	yes	cefrj	3.55	1	weak for TOEIC	-
+audition	drop	-	dining-hospitality-events	noun:B2	cefrj	yes	tsl	3.77	1	weak for TOEIC	-
+bakery	drop	-	dining-hospitality-events	noun:B1	cefrj	yes	tsl	3.67	1	weak for TOEIC	-
+ballroom	drop	-	dining-hospitality-events	noun:B2	ai	yes	tsl	3.52	1	weak for TOEIC	-
+barbecue	drop	-	dining-hospitality-events	noun:A2,verb:B1	cefrj	yes	tsl	3.62	1	weak for TOEIC	-
+farewell	drop	-	dining-hospitality-events	noun:B1	cefrj	yes	tsl	3.89	1	weak for TOEIC	-
+festival	drop	-	dining-hospitality-events	noun:A1	cefrj	yes	essential	4.72	1	weak for TOEIC	essential-english
+fireworks	drop	-	dining-hospitality-events	noun:A2	ai	no	supplement	3.83	1	weak for TOEIC	-
+flavor	drop	-	dining-hospitality-events	noun:B1	cefrj	yes	tsl	4.04	1	weak for TOEIC	-
+fountain	drop	-	dining-hospitality-events	noun:B1	cefrj	yes	tsl	3.91	1	weak for TOEIC	-
+gala	drop	-	dining-hospitality-events	noun:C1	ai	yes	supplement	3.67	1	weak for TOEIC	-
+gourmet	drop	-	dining-hospitality-events	adjective:C1,noun:C1	ovp	yes	ovp	3.36	1	weak for TOEIC	-
+grill	drop	-	dining-hospitality-events	noun:B1,verb:B1	cefrj	yes	tsl	3.84	1	weak for TOEIC	-
+orchestra	drop	-	dining-hospitality-events	noun:B1	cefrj	yes	tsl	4.01	1	weak for TOEIC	-
+parade	drop	-	dining-hospitality-events	noun:B2	cefrj	yes	tsl	4.16	1	weak for TOEIC	-
+pastry	drop	-	dining-hospitality-events	noun:B1	ai	no	tsl	3.53	1	weak for TOEIC	-
+performer	drop	-	dining-hospitality-events	noun:B1	cefrj	yes	tsl	3.8	1	weak for TOEIC	-
+rehearse	drop	-	dining-hospitality-events	verb:B2	ai	yes	tsl	2.94	1	weak for TOEIC	-
+reunion	drop	-	dining-hospitality-events	noun:A2	cefrj	yes	tsl	3.93	1	weak for TOEIC	-
+sculpture	drop	-	dining-hospitality-events	noun:B1	cefrj	yes	tsl	3.92	1	weak for TOEIC	ielts-vocabulary
+serve	drop	-	dining-hospitality-events	verb:A2	cefrj	yes	essential	4.85	1	weak for TOEIC	essential-english
+server	drop	-	dining-hospitality-events	noun:B1	cefrj	yes	essential	4.46	1	weak for TOEIC	essential-english
+spa	drop	-	dining-hospitality-events	noun:B2	cefrj	yes	tsl	3.96	1	weak for TOEIC	-
+spectator	drop	-	dining-hospitality-events	noun:B1	cefrj	yes	tsl	3.51	1	weak for TOEIC	-
+stadium	drop	-	dining-hospitality-events	noun:A2	cefrj	yes	tsl	4.63	1	weak for TOEIC	-
+statue	drop	-	dining-hospitality-events	noun:A2	cefrj	yes	tsl	4.09	1	weak for TOEIC	-
+tablecloth	drop	-	dining-hospitality-events	noun:B2	cefrj	yes	tsl	2.69	1	weak for TOEIC	-
+tray	drop	-	dining-hospitality-events	noun:B2	cefrj	yes	tsl	3.75	1	weak for TOEIC	-
+vegetarian	drop	-	dining-hospitality-events	adjective:B1,noun:B1	cefrj	yes	tsl	3.78	1	weak for TOEIC	ielts-vocabulary
+architectural	drop	-	property-maintenance	adjective:B2	ai	no	tsl	3.96	1	weak for TOEIC	-
+balcony	drop	-	property-maintenance	noun:A2	cefrj	yes	tsl	3.78	1	weak for TOEIC	-
+bench	drop	-	property-maintenance	noun:A2	cefrj	yes	tsl	4.39	1	weak for TOEIC	-
+blueprint	drop	-	property-maintenance	noun:B2	ai	no	tsl	3.48	1	weak for TOEIC	-
+broom	drop	-	property-maintenance	noun:B1	ai	yes	tsl	3.42	1	weak for TOEIC	-
+carpet	drop	-	property-maintenance	noun:B1	cefrj	yes	essential	4.18	1	weak for TOEIC	essential-english
+closet	drop	-	property-maintenance	noun:A2	ai	no	tsl	4.13	1	weak for TOEIC	-
+closure	drop	-	property-maintenance	noun:B2	cefrj	yes	tsl	4.11	1	weak for TOEIC	-
+condominium	drop	-	property-maintenance	noun:B2	ai	yes	tsl	3.1	1	weak for TOEIC	-
+custodian	drop	-	property-maintenance	noun:C1	ai	yes	supplement	3.12	1	weak for TOEIC	-
+demolition	drop	-	property-maintenance	noun:C1	ovp	yes	ovp	3.62	1	weak for TOEIC	ielts-vocabulary
+dishwasher	drop	-	property-maintenance	noun:B1	cefrj	yes	tsl	3.29	1	weak for TOEIC	-
+fence	drop	-	property-maintenance	noun:A2	cefrj	yes	essential	4.21	1	weak for TOEIC	essential-english
+gardener	drop	-	property-maintenance	noun:B2	cefrj	yes	tsl	3.49	1	weak for TOEIC	-
+heater	drop	-	property-maintenance	noun:B1	cefrj	yes	tsl	3.55	1	weak for TOEIC	-
+homeowner	drop	-	property-maintenance	noun:B2	ai	yes	tsl	3.2	1	weak for TOEIC	-
+hose	drop	-	property-maintenance	noun:B2	ai	yes	supplement	3.73	1	weak for TOEIC	-
+janitor	drop	-	property-maintenance	noun:B2	ai	yes	supplement	3.2	1	weak for TOEIC	-
+lamp	drop	-	property-maintenance	noun:A2	cefrj	yes	tsl	4.05	1	weak for TOEIC	-
+lawn	drop	-	property-maintenance	noun:B2	cefrj	yes	tsl	3.98	1	weak for TOEIC	-
+locker	drop	-	property-maintenance	noun:B1	ai	yes	tsl	3.95	1	weak for TOEIC	-
+mower	drop	-	property-maintenance	noun:B2	ai	yes	tsl	3.1	1	weak for TOEIC	-
+pipe	drop	-	property-maintenance	noun:B1	cefrj	yes	essential	4.25	1	weak for TOEIC	essential-english
+plug	drop	-	property-maintenance	noun:B1,verb:B2	cefrj	yes	tsl	4.14	1	weak for TOEIC	-
+pole	drop	-	property-maintenance	noun:B1	cefrj	yes	tsl	4.23	1	weak for TOEIC	-
+redecorate	drop	-	property-maintenance	verb:B1	ai	no	tsl	2.35	1	weak for TOEIC	-
+refrigerator	drop	-	property-maintenance	noun:A2	cefrj	yes	tsl	3.61	1	weak for TOEIC	-
+rug	drop	-	property-maintenance	noun:B2	cefrj	yes	tsl	3.72	1	weak for TOEIC	-
+scaffolding	drop	-	property-maintenance	noun:C1	ai	yes	supplement	3.1	1	weak for TOEIC	-
+sewer	drop	-	property-maintenance	noun:C1	ai	yes	tsl	3.64	1	weak for TOEIC	-
+stair	drop	-	property-maintenance	noun:A2	cefrj	yes	essential	3.26	1	weak for TOEIC	essential-english
+storeroom	drop	-	property-maintenance	noun:B2	ai	yes	tsl	2.61	1	weak for TOEIC	-
+suburb	drop	-	property-maintenance	noun:B2	cefrj	yes	tsl	3.81	1	weak for TOEIC	ielts-vocabulary
+switch	drop	-	property-maintenance	noun:B1,verb:B1	cefrj	yes	essential	4.6	1	weak for TOEIC	essential-english
+tile	drop	-	property-maintenance	noun:B1	cefrj	yes	tsl	3.72	1	weak for TOEIC	-
+unplug	drop	-	property-maintenance	verb:C1	ovp	yes	tsl	2.95	1	weak for TOEIC	-
+vacuum	drop	-	property-maintenance	noun:B1,verb:B1	ai	yes	tsl	4.09	1	weak for TOEIC	-
+walkway	drop	-	property-maintenance	noun:B2	ai	yes	tsl	3.16	1	weak for TOEIC	-
+abide	drop	-	contracts-rules	verb:C1	ai	yes	tsl	3.59	1	weak for TOEIC	-
+copyright	drop	-	contracts-rules	noun:B1	cefrj	yes	tsl	4.24	1	weak for TOEIC	business-english
+disclosure	drop	-	contracts-rules	noun:C1	ai	yes	supplement	4	1	weak for TOEIC	-
+helmet	drop	-	contracts-rules	noun:B1	cefrj	yes	tsl	4.02	1	weak for TOEIC	-
+infringement	drop	-	contracts-rules	noun:B2	cefrj	yes	cefrj	3.61	1	weak for TOEIC	-
+petition	drop	-	contracts-rules	noun:B2	ai	no	tsl	4.3	1	weak for TOEIC	-
+settle	drop	-	contracts-rules	verb:B1	cefrj	yes	essential	4.37	1	weak for TOEIC	essential-english
+sue	drop	-	contracts-rules	verb:B2	cefrj	yes	tsl	4.22	1	weak for TOEIC	business-english
+adapter	drop	-	technology-media	noun:B2	ai	yes	tsl	3.6	1	weak for TOEIC	-
+announcer	drop	-	technology-media	noun:B2	ai	yes	tsl	3.58	1	weak for TOEIC	-
+author	drop	-	technology-media	noun:A2	cefrj	yes	essential	4.95	1	weak for TOEIC	essential-english
+automate	drop	-	technology-media	verb:C2	ovp	yes	tsl	3.08	1	weak for TOEIC	ielts-vocabulary
+backup	drop	-	technology-media	noun:B2	cefrj	yes	cefrj	4.21	1	weak for TOEIC	-
+battery	drop	-	technology-media	noun:A2	cefrj	yes	tsl	4.52	1	weak for TOEIC	-
+circuit	drop	-	technology-media	noun:B2	cefrj	yes	tsl	4.47	1	weak for TOEIC	-
+cord	drop	-	technology-media	noun:B2	ai	yes	tsl	3.98	1	weak for TOEIC	-
+cordless	drop	-	technology-media	adjective:B2	ai	yes	tsl	2.73	1	weak for TOEIC	-
+correspondent	drop	-	technology-media	noun:B2	cefrj	yes	cefrj	3.86	1	weak for TOEIC	-
+digital	drop	-	technology-media	adjective:B1	cefrj	yes	essential	4.83	1	weak for TOEIC	essential-english
+disconnect	drop	-	technology-media	verb:B2	cefrj	yes	tsl	3.46	1	weak for TOEIC	-
+documentary	drop	-	technology-media	noun:B1	cefrj	yes	tsl	4.31	1	weak for TOEIC	ielts-vocabulary
+experiment	drop	-	technology-media	noun:B1	cefrj	yes	essential	4.38	1	weak for TOEIC	essential-english
+forum	drop	-	technology-media	noun:B2	ai	yes	tsl	4.38	1	weak for TOEIC	ielts-vocabulary
+graphic	drop	-	technology-media	adjective:B1	cefrj	yes	tsl	4.23	1	weak for TOEIC	-
+graphics	drop	-	technology-media	noun:B1	cefrj	yes	tsl	4.19	1	weak for TOEIC	-
+headline	drop	-	technology-media	noun:B1	cefrj	yes	cefrj	4.03	1	weak for TOEIC	business-english
+headphone	drop	-	technology-media	noun:A2	cefrj	yes	tsl	3.3	1	weak for TOEIC	-
+kit	drop	-	technology-media	noun:A2	cefrj	yes	tsl	4.42	1	weak for TOEIC	-
+login	drop	-	technology-media	noun:A2	ai	no	tsl	3.49	1	weak for TOEIC	-
+media	drop	-	technology-media	noun:B2	cefrj	yes	tsl	5.3	1	weak for TOEIC	business-english
+periodical	drop	-	technology-media	noun:C1	ai	yes	tsl	3.14	1	weak for TOEIC	-
+programmer	drop	-	technology-media	noun:B2	cefrj	yes	tsl	3.56	1	weak for TOEIC	-
+satellite	drop	-	technology-media	noun:B1	cefrj	yes	tsl	4.33	1	weak for TOEIC	business-english
+screen	drop	-	technology-media	noun:A2	cefrj	yes	essential	4.85	1	weak for TOEIC	essential-english
+smartphone	drop	-	technology-media	noun:A1	ai	no	tsl	4.06	1	weak for TOEIC	-
+transmission	drop	-	technology-media	noun:B2	cefrj	yes	tsl	4.33	1	weak for TOEIC	ielts-vocabulary
+transmit	drop	-	technology-media	verb:B2	cefrj	yes	tsl	3.67	1	weak for TOEIC	business-english
+webpage	drop	-	technology-media	noun:A2	ai	yes	tsl	3.36	1	weak for TOEIC	-
+allergy	drop	-	health-daily-life	noun:B1	ai	no	tsl	3.6	1	weak for TOEIC	ielts-vocabulary
+athletic	drop	-	health-daily-life	adjective:B1	cefrj	yes	tsl	4.12	1	weak for TOEIC	-
+campus	drop	-	health-daily-life	noun:A2	cefrj	yes	tsl	4.51	1	weak for TOEIC	ielts-vocabulary
+chilly	drop	-	health-daily-life	adjective:C1	ovp	yes	tsl	3.5	1	weak for TOEIC	-
+citizen	drop	-	health-daily-life	noun:A2	cefrj	yes	essential	4.39	1	weak for TOEIC	essential-english
+citywide	drop	-	health-daily-life	adjective:B2	cefrj	yes	cefrj	2.81	1	weak for TOEIC	-
+cleanliness	drop	-	health-daily-life	noun:B2	ai	yes	tsl	3.26	1	weak for TOEIC	-
+conservation	drop	-	health-daily-life	noun:B1	cefrj	yes	cefrj	4.33	1	weak for TOEIC	ielts-vocabulary
+council	drop	-	health-daily-life	noun:B1	cefrj	yes	essential	5.08	1	weak for TOEIC	essential-english
+disease	drop	-	health-daily-life	noun:B1	cefrj	yes	essential	4.9	1	weak for TOEIC	essential-english
+dose	drop	-	health-daily-life	noun:B2	cefrj	yes	tsl	4.2	1	weak for TOEIC	ielts-vocabulary
+drought	drop	-	health-daily-life	noun:B2	cefrj	yes	tsl	3.9	1	weak for TOEIC	ielts-vocabulary
+earthquake	drop	-	health-daily-life	noun:A2	cefrj	yes	tsl	4.15	1	weak for TOEIC	-
+election	drop	-	health-daily-life	noun:B1	cefrj	yes	essential	5.08	1	weak for TOEIC	essential-english
+faculty	drop	-	health-daily-life	noun:B2	cefrj	yes	tsl	4.32	1	weak for TOEIC	ielts-vocabulary
+fatigue	drop	-	health-daily-life	noun:C1	ovp	yes	tsl	3.86	1	weak for TOEIC	ielts-vocabulary
+flu	drop	-	health-daily-life	noun:B1	cefrj	yes	tsl	3.96	1	weak for TOEIC	-
+fog	drop	-	health-daily-life	noun:A2	cefrj	yes	tsl	3.9	1	weak for TOEIC	-
+formal	drop	-	health-daily-life	adjective:B1	cefrj	yes	essential	4.45	1	weak for TOEIC	essential-english
+gym	drop	-	health-daily-life	noun:B1	cefrj	yes	tsl	4.43	1	weak for TOEIC	-
+hiker	drop	-	health-daily-life	noun:B1	ai	yes	tsl	2.78	1	weak for TOEIC	-
+humidity	drop	-	health-daily-life	noun:B2	ai	yes	tsl	3.83	1	weak for TOEIC	-
+hurricane	drop	-	health-daily-life	noun:B1	ai	yes	tsl	4.1	1	weak for TOEIC	-
+hygiene	drop	-	health-daily-life	noun:B2	cefrj	yes	tsl	3.79	1	weak for TOEIC	ielts-vocabulary
+jog	drop	-	health-daily-life	noun:B2,verb:B1	cefrj	yes	tsl	3.3	1	weak for TOEIC	-
+massage	drop	-	health-daily-life	noun:B2	cefrj	yes	tsl	4.01	1	weak for TOEIC	-
+mayor	drop	-	health-daily-life	noun:B1	cefrj	yes	essential	4.62	1	weak for TOEIC	essential-english
+park	drop	-	health-daily-life	verb:A2	cefrj	yes	essential	5.16	1	weak for TOEIC	essential-english
+pollution	drop	-	health-daily-life	noun:A1	cefrj	yes	essential	4.2	1	weak for TOEIC	essential-english
+rainfall	drop	-	health-daily-life	noun:B1	cefrj	yes	tsl	3.82	1	weak for TOEIC	ielts-vocabulary
+semester	drop	-	health-daily-life	noun:A2	cefrj	yes	tsl	4.03	1	weak for TOEIC	ielts-vocabulary
+sunscreen	drop	-	health-daily-life	noun:B1	ai	yes	tsl	3.29	1	weak for TOEIC	-
+surgeon	drop	-	health-daily-life	noun:B1	cefrj	yes	cefrj	4.13	1	weak for TOEIC	ielts-vocabulary
+surgery	drop	-	health-daily-life	noun:B1	cefrj	yes	essential	4.63	1	weak for TOEIC	essential-english
+thunderstorm	drop	-	health-daily-life	noun:A2	cefrj	yes	tsl	3.25	1	weak for TOEIC	-
+vitamin	drop	-	health-daily-life	noun:B2	cefrj	yes	tsl	4.01	1	weak for TOEIC	-
+wellness	drop	-	health-daily-life	noun:B2	ai	yes	tsl	3.57	1	weak for TOEIC	-
+wildlife	drop	-	health-daily-life	noun:B1	cefrj	yes	tsl	4.33	1	weak for TOEIC	ielts-vocabulary
+afterward	drop	-	degree-description	adverb:B1	cefrj	yes	tsl	3.83	1	weak for TOEIC	-
+aspect	drop	-	degree-description	noun:B1	cefrj	yes	tsl	4.41	1	weak for TOEIC	business-english
+attain	drop	-	degree-description	verb:B1	cefrj	yes	tsl	3.6	1	weak for TOEIC	-
+await	drop	-	degree-description	verb:B2	cefrj	yes	tsl	3.63	1	weak for TOEIC	-
+commonly	drop	-	degree-description	adverb:B1	cefrj	yes	tsl	4.38	1	weak for TOEIC	business-english
+desirable	drop	-	degree-description	adjective:B2	cefrj	yes	tsl	3.85	1	weak for TOEIC	business-english
+deteriorate	drop	-	degree-description	verb:C1	ai	yes	tsl	3.15	1	weak for TOEIC	-
+ideal	drop	-	degree-description	adjective:A1	cefrj	yes	essential	4.44	1	weak for TOEIC	essential-english
+mislead	drop	-	degree-description	verb:B1	cefrj	yes	tsl	3.22	1	weak for TOEIC	business-english
+overlook	drop	-	degree-description	verb:B2	cefrj	yes	tsl	3.53	1	weak for TOEIC	-
+remarkable	drop	-	degree-description	adjective:B1	cefrj	yes	essential	4.29	1	weak for TOEIC	essential-english
+remarkably	drop	-	degree-description	adverb:B2	cefrj	yes	cefrj	3.77	1	weak for TOEIC	ielts-vocabulary
+shorten	drop	-	degree-description	verb:B1	ai	yes	tsl	3.38	1	weak for TOEIC	-
+similarity	drop	-	degree-description	noun:B1	cefrj	yes	tsl	3.58	1	weak for TOEIC	-
+spite	drop	-	degree-description	noun:B2	cefrj	yes	tsl	4.04	1	weak for TOEIC	-
+absent	drop	-	-	adjective:B1	cefrj	yes	tsl	3.98	1	basic, off-topic or test-book word	-
+absorb	drop	-	-	verb:B1	cefrj	yes	tsl	3.81	1	basic, off-topic or test-book word	business-english,ielts-vocabulary
+accent	drop	-	-	noun:B1	cefrj	yes	tsl	4.14	1	basic, off-topic or test-book word	-
+acclaim	drop	-	-	-	-	yes	tsl	3.29	1	basic, off-topic or test-book word	-
+accustom	drop	-	-	verb:B1	cefrj	yes	tsl	2.06	1	basic, off-topic or test-book word	-
+actively	drop	-	-	adverb:B2	cefrj	yes	tsl	4.23	1	basic, off-topic or test-book word	business-english
+actress	drop	-	-	noun:B1	cefrj	yes	tsl	4.45	1	basic, off-topic or test-book word	-
+airplane	drop	-	-	noun:A1	cefrj	yes	tsl	3.92	1	basic, off-topic or test-book word	-
+alike	drop	-	-	adjective:B1,adverb:B1	cefrj	yes	tsl	4.13	1	basic, off-topic or test-book word	-
+amateur	drop	-	-	adjective:C1,noun:C1	ovp	yes	tsl	4.22	1	basic, off-topic or test-book word	-
+ambassador	drop	-	-	noun:B2	cefrj	yes	tsl	4.35	1	basic, off-topic or test-book word	-
+amuse	drop	-	-	verb:B2	cefrj	yes	tsl	3.12	1	basic, off-topic or test-book word	-
+anew	drop	-	-	-	-	yes	tsl	3.2	1	basic, off-topic or test-book word	-
+annoy	drop	-	-	verb:A2	cefrj	yes	tsl	3.46	1	basic, off-topic or test-book word	-
+antique	drop	-	-	adjective:B2,noun:B1	cefrj	yes	tsl	3.86	1	basic, off-topic or test-book word	-
+anyhow	drop	-	-	adverb:B1	cefrj	yes	tsl	3.48	1	basic, off-topic or test-book word	-
+anytime	drop	-	-	-	-	yes	tsl	4.19	1	basic, off-topic or test-book word	-
+apple	drop	-	-	noun:A1	cefrj	yes	tsl	4.76	1	basic, off-topic or test-book word	-
+apprehensive	drop	-	-	adjective:C1	ovp	yes	tsl	3.03	1	basic, off-topic or test-book word	-
+arc	drop	-	-	-	-	yes	tsl	4.21	1	basic, off-topic or test-book word	-
+artistic	drop	-	-	adjective:B1	cefrj	yes	tsl	4.17	1	basic, off-topic or test-book word	-
+asleep	drop	-	-	adjective:A2	cefrj	yes	tsl	4.36	1	basic, off-topic or test-book word	-
+assurance	drop	-	-	noun:B2	cefrj	yes	tsl	3.81	1	basic, off-topic or test-book word	business-english
+authentic	drop	-	-	adjective:B2	ai	no	tsl	4.04	1	basic, off-topic or test-book word	ielts-vocabulary
+auto	drop	-	-	-	-	yes	tsl	4.48	1	basic, off-topic or test-book word	-
+backpack	drop	-	-	noun:B1	cefrj	yes	tsl	3.78	1	basic, off-topic or test-book word	-
+bacteria	drop	-	-	noun:B2	ai	no	tsl	4.19	1	basic, off-topic or test-book word	ielts-vocabulary
+bake	drop	-	-	verb:A2	cefrj	yes	tsl	3.91	1	basic, off-topic or test-book word	-
+baker	drop	-	-	noun:B1	cefrj	yes	tsl	4.23	1	basic, off-topic or test-book word	-
+balloon	drop	-	-	noun:A2	cefrj	yes	tsl	3.9	1	basic, off-topic or test-book word	-
+baseball	drop	-	-	noun:A1	cefrj	yes	tsl	4.54	1	basic, off-topic or test-book word	-
+basket	drop	-	-	noun:A2	cefrj	yes	tsl	4.07	1	basic, off-topic or test-book word	-
+basketball	drop	-	-	noun:A1	cefrj	yes	tsl	4.56	1	basic, off-topic or test-book word	-
+bathroom	drop	-	-	noun:A1	cefrj	yes	tsl	4.54	1	basic, off-topic or test-book word	-
+bean	drop	-	-	noun:A1	cefrj	yes	tsl	3.98	1	basic, off-topic or test-book word	-
+beginner	drop	-	-	noun:A2	cefrj	yes	tsl	3.52	1	basic, off-topic or test-book word	-
+bicycle	drop	-	-	noun:A1	cefrj	yes	tsl	3.98	1	basic, off-topic or test-book word	-
+biography	drop	-	-	noun:B1	cefrj	yes	tsl	3.89	1	basic, off-topic or test-book word	-
+biology	drop	-	-	noun:B1	cefrj	yes	tsl	4.22	1	basic, off-topic or test-book word	-
+birthday	drop	-	-	noun:A1	cefrj	yes	tsl	4.76	1	basic, off-topic or test-book word	-
+blanket	drop	-	-	noun:A2	cefrj	yes	tsl	4.07	1	basic, off-topic or test-book word	-
+bookstore	drop	-	-	noun:A1	cefrj	yes	tsl	3.42	1	basic, off-topic or test-book word	-
+bug	drop	-	-	noun:A2	cefrj	yes	tsl	4.2	1	basic, off-topic or test-book word	-
+bulb	drop	-	-	noun:A2	cefrj	yes	tsl	3.66	1	basic, off-topic or test-book word	-
+businessman	drop	-	-	noun:A2	cefrj	yes	tsl	3.95	1	basic, off-topic or test-book word	business-english
+businessperson	drop	-	-	-	-	yes	tsl	2.11	1	basic, off-topic or test-book word	-
+butter	drop	-	-	noun:A1	cefrj	yes	tsl	4.4	1	basic, off-topic or test-book word	-
+by-law	drop	-	-	-	-	yes	tsl	5.43	1	basic, off-topic or test-book word	-
+bye	drop	-	-	noun:A1	cefrj	yes	tsl	4.39	1	basic, off-topic or test-book word	-
+café	drop	-	-	-	-	yes	tsl	3.75	1	basic, off-topic or test-book word	-
+cage	drop	-	-	noun:B1	cefrj	yes	tsl	4.13	1	basic, off-topic or test-book word	-
+candy	drop	-	-	noun:A1	cefrj	yes	tsl	4.29	1	basic, off-topic or test-book word	-
+careless	drop	-	-	adjective:B1	cefrj	yes	tsl	3.6	1	basic, off-topic or test-book word	-
+celebrity	drop	-	-	noun:B1	cefrj	yes	tsl	4.29	1	basic, off-topic or test-book word	-
+cellphone	drop	-	-	-	-	yes	tsl	3.65	1	basic, off-topic or test-book word	-
+centimeter	drop	-	-	noun:A2	cefrj	yes	tsl	2.89	1	basic, off-topic or test-book word	-
+cheer	drop	-	-	verb:A2	cefrj	yes	tsl	4.06	1	basic, off-topic or test-book word	-
+cheeseburger	drop	-	-	-	-	yes	tsl	3.12	1	basic, off-topic or test-book word	-
+chemistry	drop	-	-	noun:B1	cefrj	yes	tsl	4.35	1	basic, off-topic or test-book word	-
+chronic	drop	-	-	adjective:C1	ai	no	tsl	4.2	1	basic, off-topic or test-book word	ielts-vocabulary
+cinema	drop	-	-	noun:A1	cefrj	yes	tsl	4.17	1	basic, off-topic or test-book word	-
+circulation	drop	-	-	noun:C1	ovp	yes	tsl	3.96	1	basic, off-topic or test-book word	-
+circus	drop	-	-	noun:B1	cefrj	yes	tsl	3.98	1	basic, off-topic or test-book word	-
+clap	drop	-	-	verb:B2	cefrj	yes	tsl	3.54	1	basic, off-topic or test-book word	-
+classify	drop	-	-	verb:B1	cefrj	yes	tsl	3.39	1	basic, off-topic or test-book word	business-english
+classmate	drop	-	-	noun:A1	cefrj	yes	tsl	3.34	1	basic, off-topic or test-book word	-
+cleaner	drop	-	-	noun:A2	cefrj	yes	tsl	3.9	1	basic, off-topic or test-book word	-
+clip	drop	-	-	noun:B1	cefrj	yes	tsl	4.26	1	basic, off-topic or test-book word	-
+cloth	drop	-	-	noun:A1	cefrj	yes	tsl	4.03	1	basic, off-topic or test-book word	-
+cloudy	drop	-	-	adjective:A1	cefrj	yes	tsl	3.55	1	basic, off-topic or test-book word	-
+clue	drop	-	-	noun:A2	cefrj	yes	tsl	4.18	1	basic, off-topic or test-book word	-
+collector	drop	-	-	noun:B2	cefrj	yes	tsl	3.91	1	basic, off-topic or test-book word	-
+colorful	drop	-	-	adjective:A2	cefrj	yes	tsl	3.8	1	basic, off-topic or test-book word	-
+comb	drop	-	-	noun:A2,verb:B2	cefrj	yes	tsl	3.52	1	basic, off-topic or test-book word	-
+comfortably	drop	-	-	adverb:B2	cefrj	yes	tsl	3.74	1	basic, off-topic or test-book word	-
+complication	drop	-	-	noun:B2	ai	no	tsl	3.31	1	basic, off-topic or test-book word	ielts-vocabulary
+compliment	drop	-	-	noun:B1	cefrj	yes	tsl	3.91	1	basic, off-topic or test-book word	-
+comprehension	drop	-	-	noun:B2	cefrj	yes	tsl	3.57	1	basic, off-topic or test-book word	ielts-vocabulary
+conditioner	drop	-	-	-	-	yes	tsl	3.39	1	basic, off-topic or test-book word	-
+conductor	drop	-	-	noun:B2	cefrj	yes	tsl	3.8	1	basic, off-topic or test-book word	-
+contestant	drop	-	-	-	-	yes	tsl	3.48	1	basic, off-topic or test-book word	-
+continental	drop	-	-	-	-	yes	tsl	4.02	1	basic, off-topic or test-book word	-
+contraction	drop	-	-	-	-	yes	tsl	3.46	1	basic, off-topic or test-book word	-
+contradiction	drop	-	-	noun:B2	cefrj	yes	tsl	3.45	1	basic, off-topic or test-book word	ielts-vocabulary
+contrary	drop	-	-	adjective:B1	cefrj	yes	tsl	4.17	1	basic, off-topic or test-book word	business-english
+cookbook	drop	-	-	-	-	yes	tsl	3.36	1	basic, off-topic or test-book word	-
+cookie	drop	-	-	noun:A1	cefrj	yes	tsl	4.07	1	basic, off-topic or test-book word	-
+cooler	drop	-	-	noun:A2	cefrj	yes	tsl	3.96	1	basic, off-topic or test-book word	-
+correction	drop	-	-	noun:B1	cefrj	yes	tsl	3.95	1	basic, off-topic or test-book word	-
+correctly	drop	-	-	adverb:A2	cefrj	yes	tsl	4.21	1	basic, off-topic or test-book word	business-english
+costume	drop	-	-	noun:B2	cefrj	yes	tsl	4.18	1	basic, off-topic or test-book word	-
+countryside	drop	-	-	noun:A2	cefrj	yes	tsl	3.92	1	basic, off-topic or test-book word	-
+creativity	drop	-	-	noun:A2	cefrj	yes	tsl	4.01	1	basic, off-topic or test-book word	-
+cushion	drop	-	-	noun:B1	cefrj	yes	tsl	3.58	1	basic, off-topic or test-book word	-
+daytime	drop	-	-	noun:B2	cefrj	yes	tsl	3.66	1	basic, off-topic or test-book word	-
+decorate	drop	-	-	verb:B2	cefrj	yes	tsl	3.36	1	basic, off-topic or test-book word	-
+decoration	drop	-	-	noun:B2	cefrj	yes	tsl	3.82	1	basic, off-topic or test-book word	-
+definite	drop	-	-	adjective:B1	cefrj	yes	tsl	3.78	1	basic, off-topic or test-book word	ielts-vocabulary
+delicate	drop	-	-	adjective:B1	cefrj	yes	tsl	4.01	1	basic, off-topic or test-book word	-
+delicious	drop	-	-	adjective:A1	cefrj	yes	tsl	4.34	1	basic, off-topic or test-book word	-
+dependence	drop	-	-	noun:C1	ai	no	tsl	3.66	1	basic, off-topic or test-book word	ielts-vocabulary
+descriptive	drop	-	-	adjective:B2	cefrj	yes	tsl	3.54	1	basic, off-topic or test-book word	-
+desperate	drop	-	-	adjective:B1	cefrj	yes	tsl	4.32	1	basic, off-topic or test-book word	-
+detach	drop	-	-	verb:B2	cefrj	yes	tsl	2.99	1	basic, off-topic or test-book word	-
+devastate	drop	-	-	verb:B1	cefrj	yes	tsl	2.62	1	basic, off-topic or test-book word	ielts-vocabulary
+diagnose	drop	-	-	verb:B2	ai	no	tsl	3.41	1	basic, off-topic or test-book word	ielts-vocabulary
+diagnostic	drop	-	-	-	-	yes	tsl	3.83	1	basic, off-topic or test-book word	-
+diagram	drop	-	-	noun:B1	cefrj	yes	tsl	3.85	1	basic, off-topic or test-book word	business-english
+dial	drop	-	-	noun:B1,verb:B1	cefrj	yes	tsl	3.93	1	basic, off-topic or test-book word	-
+diamond	drop	-	-	noun:A2	cefrj	yes	tsl	4.42	1	basic, off-topic or test-book word	-
+disable	drop	-	-	verb:B1	cefrj	yes	tsl	3.52	1	basic, off-topic or test-book word	-
+disappointment	drop	-	-	noun:B1	cefrj	yes	tsl	4.01	1	basic, off-topic or test-book word	-
+disgust	drop	-	-	-	-	yes	tsl	3.61	1	basic, off-topic or test-book word	-
+dislike	drop	-	-	noun:A2,verb:B1	cefrj	yes	tsl	3.89	1	basic, off-topic or test-book word	-
+dissatisfy	drop	-	-	-	-	yes	tsl	0	1	basic, off-topic or test-book word	-
+distract	drop	-	-	verb:B2	cefrj	yes	tsl	3.71	1	basic, off-topic or test-book word	-
+distraction	drop	-	-	noun:B2	cefrj	yes	tsl	3.78	1	basic, off-topic or test-book word	-
+distractor	drop	-	-	-	-	yes	tsl	1.77	1	basic, off-topic or test-book word	-
+dive	drop	-	-	noun:B1,verb:B1	cefrj	yes	tsl	4.12	1	basic, off-topic or test-book word	-
+donut	drop	-	-	-	-	yes	tsl	3.31	1	basic, off-topic or test-book word	-
+doorman	drop	-	-	-	-	yes	tsl	2.79	1	basic, off-topic or test-book word	-
+downstairs	drop	-	-	adjective:B1,adverb:A2	cefrj	yes	tsl	3.72	1	basic, off-topic or test-book word	-
+drill	drop	-	-	noun:A2,verb:C1	cefrj,ovp	yes	tsl	4.09	1	basic, off-topic or test-book word	-
+drum	drop	-	-	noun:A1	cefrj	yes	tsl	4.11	1	basic, off-topic or test-book word	-
+dull	drop	-	-	adjective:B1	cefrj	yes	tsl	3.94	1	basic, off-topic or test-book word	-
+dynamic	drop	-	-	adjective:B2	cefrj	yes	tsl	4.31	1	basic, off-topic or test-book word	business-english
+e-book	drop	-	-	-	-	yes	tsl	5.05	1	basic, off-topic or test-book word	-
+economically	drop	-	-	adverb:B2	ai	no	tsl	3.83	1	basic, off-topic or test-book word	ielts-vocabulary
+economize	drop	-	-	verb:C2	ovp	yes	tsl	2	1	basic, off-topic or test-book word	advanced-english
+elegant	drop	-	-	adjective:B2	cefrj	yes	tsl	3.95	1	basic, off-topic or test-book word	-
+elephant	drop	-	-	noun:A2	cefrj	yes	tsl	4.08	1	basic, off-topic or test-book word	-
+elevate	drop	-	-	verb:C1	ovp	yes	tsl	3.38	1	basic, off-topic or test-book word	ielts-vocabulary
+embed	drop	-	-	verb:C2	ovp	yes	tsl	2.94	1	basic, off-topic or test-book word	-
+enthusiast	drop	-	-	noun:B1	cefrj	yes	tsl	3.46	1	basic, off-topic or test-book word	-
+enthusiastically	drop	-	-	adverb:B2	cefrj	yes	tsl	3.25	1	basic, off-topic or test-book word	-
+environmentally	drop	-	-	adverb:B2	cefrj	yes	tsl	3.44	1	basic, off-topic or test-book word	-
+erase	drop	-	-	-	-	yes	tsl	3.66	1	basic, off-topic or test-book word	-
+ethics	drop	-	-	noun:C1	ai	no	tsl	4.19	1	basic, off-topic or test-book word	ielts-vocabulary
+euro	drop	-	-	noun:A2	cefrj	yes	tsl	4.09	1	basic, off-topic or test-book word	business-english
+evident	drop	-	-	adjective:B1	cefrj	yes	tsl	3.99	1	basic, off-topic or test-book word	ielts-vocabulary
+exotic	drop	-	-	adjective:B2	cefrj	yes	tsl	3.91	1	basic, off-topic or test-book word	-
+explanatory	drop	-	-	adjective:C1	ovp	yes	tsl	3.31	1	basic, off-topic or test-book word	-
+explorer	drop	-	-	noun:B2	cefrj	yes	tsl	3.85	1	basic, off-topic or test-book word	-
+factual	drop	-	-	-	-	yes	tsl	3.61	1	basic, off-topic or test-book word	-
+familiarity	drop	-	-	-	-	yes	tsl	3.4	1	basic, off-topic or test-book word	-
+fasten	drop	-	-	verb:B1	cefrj	yes	tsl	2.98	1	basic, off-topic or test-book word	-
+firefighter	drop	-	-	noun:B1	cefrj	yes	tsl	3.37	1	basic, off-topic or test-book word	-
+firework	drop	-	-	noun:B1	cefrj	yes	tsl	2.96	1	basic, off-topic or test-book word	-
+flour	drop	-	-	noun:A2	cefrj	yes	tsl	4	1	basic, off-topic or test-book word	-
+fluent	drop	-	-	adjective:B1	cefrj	yes	tsl	3.52	1	basic, off-topic or test-book word	-
+forbid	drop	-	-	verb:A2	cefrj	yes	tsl	3.66	1	basic, off-topic or test-book word	-
+fork	drop	-	-	noun:A2	cefrj	yes	tsl	4.03	1	basic, off-topic or test-book word	-
+freighter	drop	-	-	-	-	yes	tsl	3.05	1	basic, off-topic or test-book word	-
+frustrate	drop	-	-	-	-	yes	tsl	2.99	1	basic, off-topic or test-book word	-
+fry	drop	-	-	noun:A2,verb:B1	cefrj	yes	tsl	3.89	1	basic, off-topic or test-book word	-
+gallon	drop	-	-	noun:B1	cefrj	yes	tsl	3.75	1	basic, off-topic or test-book word	-
+garage	drop	-	-	noun:A2	cefrj	yes	tsl	4.25	1	basic, off-topic or test-book word	-
+garbage	drop	-	-	noun:A1	cefrj	yes	tsl	4.18	1	basic, off-topic or test-book word	-
+generalization	drop	-	-	noun:B2	cefrj	yes	tsl	3.21	1	basic, off-topic or test-book word	ielts-vocabulary
+generic	drop	-	-	-	-	yes	tsl	4.11	1	basic, off-topic or test-book word	-
+genre	drop	-	-	noun:B2	cefrj	yes	tsl	4.17	1	basic, off-topic or test-book word	ielts-vocabulary
+getaway	drop	-	-	noun:B2	cefrj	yes	tsl	3.51	1	basic, off-topic or test-book word	-
+glove	drop	-	-	noun:A2	cefrj	yes	tsl	3.73	1	basic, off-topic or test-book word	-
+gossip	drop	-	-	noun:B1,verb:B2	cefrj	yes	tsl	3.88	1	basic, off-topic or test-book word	-
+gram	drop	-	-	noun:A2	cefrj	yes	tsl	3.76	1	basic, off-topic or test-book word	-
+graph	drop	-	-	noun:B1	cefrj	yes	tsl	4.05	1	basic, off-topic or test-book word	business-english
+gum	drop	-	-	noun:B2	cefrj	yes	tsl	3.94	1	basic, off-topic or test-book word	-
+gymnasium	drop	-	-	-	-	yes	tsl	3.19	1	basic, off-topic or test-book word	-
+habitual	drop	-	-	-	-	yes	tsl	3.14	1	basic, off-topic or test-book word	-
+hacker	drop	-	-	-	-	yes	tsl	3.67	1	basic, off-topic or test-book word	-
+hamburger	drop	-	-	noun:A1	cefrj	yes	tsl	3.45	1	basic, off-topic or test-book word	-
+handy	drop	-	-	adjective:B1	cefrj	yes	tsl	3.97	1	basic, off-topic or test-book word	-
+harmful	drop	-	-	adjective:A2	cefrj	yes	tsl	3.97	1	basic, off-topic or test-book word	-
+headache	drop	-	-	noun:A1	cefrj	yes	tsl	3.97	1	basic, off-topic or test-book word	-
+headquarter	drop	-	-	-	-	yes	tsl	2.54	1	basic, off-topic or test-book word	-
+healthful	drop	-	-	-	-	yes	tsl	2.8	1	basic, off-topic or test-book word	-
+hereby	drop	-	-	-	-	yes	tsl	3.6	1	basic, off-topic or test-book word	-
+hesitation	drop	-	-	noun:B2	cefrj	yes	tsl	3.55	1	basic, off-topic or test-book word	-
+hike	drop	-	-	noun:A2	cefrj	yes	tsl	3.95	1	basic, off-topic or test-book word	-
+hobby	drop	-	-	noun:A1	cefrj	yes	tsl	3.94	1	basic, off-topic or test-book word	-
+homeless	drop	-	-	adjective:B1	cefrj	yes	tsl	4.26	1	basic, off-topic or test-book word	-
+homemade	drop	-	-	-	-	yes	tsl	3.81	1	basic, off-topic or test-book word	-
+homework	drop	-	-	noun:A1	cefrj	yes	tsl	4.13	1	basic, off-topic or test-book word	-
+honestly	drop	-	-	adverb:B1	cefrj	yes	tsl	4.69	1	basic, off-topic or test-book word	-
+hotline	drop	-	-	-	-	yes	tsl	3.39	1	basic, off-topic or test-book word	-
+housekeep	drop	-	-	-	-	yes	tsl	0	1	basic, off-topic or test-book word	-
+hungry	drop	-	-	adjective:A1	cefrj	yes	tsl	4.45	1	basic, off-topic or test-book word	-
+ice cream	drop	-	-	noun:A1	cefrj	yes	tsl	4.47	1	basic, off-topic or test-book word	-
+icy	drop	-	-	adjective:B2	cefrj	yes	tsl	3.54	1	basic, off-topic or test-book word	-
+illogical	drop	-	-	-	-	yes	tsl	3.09	1	basic, off-topic or test-book word	-
+impact	drop	-	-	noun:A2	cefrj	yes	tsl	4.92	1	basic, off-topic or test-book word	business-english
+impatient	drop	-	-	adjective:A2	cefrj	yes	tsl	3.55	1	basic, off-topic or test-book word	-
+indirect	drop	-	-	adjective:B1	cefrj	yes	tsl	4	1	basic, off-topic or test-book word	business-english
+indoor	drop	-	-	adjective:A2	cefrj	yes	tsl	4.09	1	basic, off-topic or test-book word	-
+induction	drop	-	-	noun:C1	ovp	yes	tsl	3.71	1	basic, off-topic or test-book word	-
+infer	drop	-	-	verb:B2	cefrj	yes	tsl	3.16	1	basic, off-topic or test-book word	-
+inference	drop	-	-	noun:B2	cefrj	yes	tsl	3.25	1	basic, off-topic or test-book word	ielts-vocabulary
+inspiration	drop	-	-	noun:A2	cefrj	yes	tsl	4.41	1	basic, off-topic or test-book word	-
+institute	drop	-	-	noun:B1,verb:C1	cefrj,ovp	yes	tsl	4.8	1	basic, off-topic or test-book word	ielts-vocabulary
+integral	drop	-	-	adjective:C1	ovp	yes	tsl	3.96	1	basic, off-topic or test-book word	ielts-vocabulary
+intently	drop	-	-	-	-	yes	tsl	2.97	1	basic, off-topic or test-book word	-
+internet	drop	-	-	noun:A1	cefrj	yes	tsl	5.06	1	basic, off-topic or test-book word	business-english
+intonation	drop	-	-	-	-	yes	tsl	2.84	1	basic, off-topic or test-book word	-
+irregular	drop	-	-	adjective:B1	cefrj	yes	tsl	3.7	1	basic, off-topic or test-book word	-
+irrelevant	drop	-	-	adjective:B2	ai	no	tsl	3.98	1	basic, off-topic or test-book word	ielts-vocabulary
+irritate	drop	-	-	verb:B1	cefrj	yes	tsl	3.08	1	basic, off-topic or test-book word	-
+jam	drop	-	-	noun:A2,verb:B2	cefrj	yes	tsl	4.17	1	basic, off-topic or test-book word	-
+jazz	drop	-	-	noun:B1	cefrj	yes	tsl	4.31	1	basic, off-topic or test-book word	-
+jeans	drop	-	-	noun:A1	cefrj	yes	tsl	4.09	1	basic, off-topic or test-book word	-
+jet	drop	-	-	noun:A1	cefrj	yes	tsl	4.29	1	basic, off-topic or test-book word	-
+journalism	drop	-	-	noun:B2	cefrj	yes	tsl	4.12	1	basic, off-topic or test-book word	ielts-vocabulary
+juice	drop	-	-	noun:A1	cefrj	yes	tsl	4.36	1	basic, off-topic or test-book word	-
+junior	drop	-	-	adjective:A2	cefrj	yes	tsl	4.49	1	basic, off-topic or test-book word	-
+junk	drop	-	-	noun:A2	cefrj	yes	tsl	4.03	1	basic, off-topic or test-book word	-
+kilogram	drop	-	-	noun:A2	cefrj	yes	tsl	3.01	1	basic, off-topic or test-book word	-
+kilometer	drop	-	-	noun:A2	cefrj	yes	tsl	3.19	1	basic, off-topic or test-book word	-
+lab	drop	-	-	noun:B1	cefrj	yes	tsl	4.42	1	basic, off-topic or test-book word	-
+lifeguard	drop	-	-	noun:B1	cefrj	yes	tsl	3.07	1	basic, off-topic or test-book word	-
+lifestyle	drop	-	-	noun:A2	cefrj	yes	tsl	4.29	1	basic, off-topic or test-book word	ielts-vocabulary
+lifetime	drop	-	-	noun:B2	cefrj	yes	tsl	4.39	1	basic, off-topic or test-book word	ielts-vocabulary
+lighter	drop	-	-	noun:B1	cefrj	yes	tsl	4.09	1	basic, off-topic or test-book word	-
+liter	drop	-	-	noun:A2	cefrj	yes	tsl	3.46	1	basic, off-topic or test-book word	-
+logical	drop	-	-	adjective:A2	cefrj	yes	tsl	4.14	1	basic, off-topic or test-book word	ielts-vocabulary
+loudly	drop	-	-	adverb:A2	cefrj	yes	tsl	3.79	1	basic, off-topic or test-book word	-
+lunchtime	drop	-	-	noun:A2	cefrj	yes	tsl	3.33	1	basic, off-topic or test-book word	-
+ma'am	drop	-	-	-	-	yes	tsl	4.6	1	basic, off-topic or test-book word	-
+mall	drop	-	-	noun:A2	cefrj	yes	tsl	4.29	1	basic, off-topic or test-book word	-
+mask	drop	-	-	noun:B2	cefrj	yes	tsl	4.31	1	basic, off-topic or test-book word	-
+meaningful	drop	-	-	adjective:B1	cefrj	yes	tsl	4.14	1	basic, off-topic or test-book word	ielts-vocabulary
+meantime	drop	-	-	-	-	yes	tsl	4.04	1	basic, off-topic or test-book word	-
+mechanical	drop	-	-	adjective:B1	cefrj	yes	tsl	4.33	1	basic, off-topic or test-book word	ielts-vocabulary
+memorize	drop	-	-	verb:B1	cefrj	yes	tsl	3.22	1	basic, off-topic or test-book word	ielts-vocabulary
+messenger	drop	-	-	noun:B2	cefrj	yes	tsl	3.95	1	basic, off-topic or test-book word	-
+microscope	drop	-	-	noun:B2	cefrj	yes	tsl	3.5	1	basic, off-topic or test-book word	ielts-vocabulary
+microwave	drop	-	-	noun:B2	cefrj	yes	tsl	3.8	1	basic, off-topic or test-book word	-
+midnight	drop	-	-	noun:A2	cefrj	yes	tsl	4.31	1	basic, off-topic or test-book word	-
+mild	drop	-	-	adjective:B1	cefrj	yes	tsl	4.11	1	basic, off-topic or test-book word	-
+mineral	drop	-	-	noun:B1	cefrj	yes	tsl	4.03	1	basic, off-topic or test-book word	ielts-vocabulary
+mini	drop	-	-	-	-	yes	tsl	4.44	1	basic, off-topic or test-book word	-
+misidentify	drop	-	-	-	-	yes	tsl	1.43	1	basic, off-topic or test-book word	-
+mister	drop	-	-	-	-	yes	tsl	3.56	1	basic, off-topic or test-book word	-
+modem	drop	-	-	noun:B1	cefrj	yes	tsl	3.4	1	basic, off-topic or test-book word	-
+monument	drop	-	-	noun:B1	cefrj	yes	tsl	3.9	1	basic, off-topic or test-book word	-
+mosquito	drop	-	-	noun:B1	cefrj	yes	tsl	3.61	1	basic, off-topic or test-book word	-
+nail	drop	-	-	noun:B1	cefrj	yes	tsl	4.21	1	basic, off-topic or test-book word	-
+nap	drop	-	-	noun:B1	cefrj	yes	tsl	3.82	1	basic, off-topic or test-book word	-
+neat	drop	-	-	adjective:B2	cefrj	yes	tsl	3.99	1	basic, off-topic or test-book word	-
+necklace	drop	-	-	noun:B1	cefrj	yes	tsl	3.85	1	basic, off-topic or test-book word	-
+needy	drop	-	-	adjective:B2	cefrj	yes	tsl	3.58	1	basic, off-topic or test-book word	-
+newsstand	drop	-	-	-	-	yes	tsl	2.58	1	basic, off-topic or test-book word	-
+noisy	drop	-	-	adjective:A2	cefrj	yes	tsl	3.67	1	basic, off-topic or test-book word	-
+noon	drop	-	-	noun:A2	cefrj	yes	tsl	4.11	1	basic, off-topic or test-book word	-
+o'clock	drop	-	-	adverb:A1	cefrj	yes	tsl	4.04	1	basic, off-topic or test-book word	-
+obligate	drop	-	-	-	-	yes	tsl	2.57	1	basic, off-topic or test-book word	-
+oblige	drop	-	-	verb:C1	ovp	yes	tsl	3.1	1	basic, off-topic or test-book word	-
+oval	drop	-	-	adjective:B2	cefrj	yes	tsl	3.98	1	basic, off-topic or test-book word	-
+oven	drop	-	-	noun:A2	cefrj	yes	tsl	4.05	1	basic, off-topic or test-book word	-
+overcrowd	drop	-	-	-	-	yes	tsl	1.61	1	basic, off-topic or test-book word	-
+overpay	drop	-	-	-	-	yes	tsl	2.36	1	basic, off-topic or test-book word	-
+painter	drop	-	-	noun:A2	cefrj	yes	tsl	3.93	1	basic, off-topic or test-book word	-
+pan	drop	-	-	noun:A2	cefrj	yes	tsl	4.39	1	basic, off-topic or test-book word	-
+pant	drop	-	-	-	-	yes	tsl	3.18	1	basic, off-topic or test-book word	-
+paperback	drop	-	-	-	-	yes	tsl	3.62	1	basic, off-topic or test-book word	-
+paralegal	drop	-	-	-	-	yes	tsl	2.75	1	basic, off-topic or test-book word	-
+paraphrase	drop	-	-	-	-	yes	tsl	3.07	1	basic, off-topic or test-book word	-
+pasta	drop	-	-	noun:A2	cefrj	yes	tsl	3.92	1	basic, off-topic or test-book word	-
+patience	drop	-	-	noun:B1	cefrj	yes	tsl	4.2	1	basic, off-topic or test-book word	-
+pepper	drop	-	-	noun:A2	cefrj	yes	tsl	4.14	1	basic, off-topic or test-book word	-
+pet	drop	-	-	noun:A1	cefrj	yes	tsl	4.45	1	basic, off-topic or test-book word	-
+physics	drop	-	-	noun:B1	cefrj	yes	tsl	4.39	1	basic, off-topic or test-book word	-
+picnic	drop	-	-	noun:A1	cefrj	yes	tsl	3.8	1	basic, off-topic or test-book word	-
+pie	drop	-	-	noun:B1	cefrj	yes	tsl	4.19	1	basic, off-topic or test-book word	-
+pill	drop	-	-	noun:A2	cefrj	yes	tsl	4.03	1	basic, off-topic or test-book word	-
+pillow	drop	-	-	noun:B1	cefrj	yes	tsl	3.96	1	basic, off-topic or test-book word	-
+pizza	drop	-	-	noun:A1	cefrj	yes	tsl	4.43	1	basic, off-topic or test-book word	-
+plausible	drop	-	-	adjective:C1	ovp	yes	tsl	3.64	1	basic, off-topic or test-book word	ielts-vocabulary
+plow	drop	-	-	-	-	yes	tsl	3.21	1	basic, off-topic or test-book word	-
+polish	drop	-	-	noun:B2	cefrj	yes	tsl	4.29	1	basic, off-topic or test-book word	-
+polite	drop	-	-	adjective:A2	cefrj	yes	tsl	3.92	1	basic, off-topic or test-book word	-
+pollute	drop	-	-	verb:A2	cefrj	yes	tsl	2.86	1	basic, off-topic or test-book word	-
+poorly	drop	-	-	-	-	yes	tsl	4.1	1	basic, off-topic or test-book word	-
+popcorn	drop	-	-	noun:B1	cefrj	yes	tsl	3.73	1	basic, off-topic or test-book word	-
+portable	drop	-	-	adjective:C1,noun:C1	ovp	yes	tsl	3.97	1	basic, off-topic or test-book word	ielts-vocabulary
+postcard	drop	-	-	noun:B1	cefrj	yes	tsl	3.44	1	basic, off-topic or test-book word	-
+pottery	drop	-	-	noun:B1	cefrj	yes	tsl	3.7	1	basic, off-topic or test-book word	-
+precede	drop	-	-	verb:B2	cefrj	yes	tsl	2.86	1	basic, off-topic or test-book word	business-english
+prediction	drop	-	-	noun:A2	cefrj	yes	tsl	3.96	1	basic, off-topic or test-book word	business-english
+professionally	drop	-	-	-	-	yes	tsl	3.76	1	basic, off-topic or test-book word	-
+purse	drop	-	-	noun:B1	cefrj	yes	tsl	3.95	1	basic, off-topic or test-book word	-
+purser	drop	-	-	-	-	yes	tsl	2.39	1	basic, off-topic or test-book word	-
+puzzle	drop	-	-	noun:B1,verb:C1	cefrj,ovp	yes	tsl	3.96	1	basic, off-topic or test-book word	-
+query	drop	-	-	noun:B2,verb:C1	cefrj,ovp	yes	tsl	3.64	1	basic, off-topic or test-book word	business-english
+quit	drop	-	-	adjective:B2,verb:A2	cefrj	yes	tsl	4.54	1	basic, off-topic or test-book word	-
+raincoat	drop	-	-	noun:A2	cefrj	yes	tsl	2.68	1	basic, off-topic or test-book word	-
+rainy	drop	-	-	adjective:A1	cefrj	yes	tsl	3.74	1	basic, off-topic or test-book word	-
+ray	drop	-	-	noun:A2	cefrj	yes	tsl	4.69	1	basic, off-topic or test-book word	-
+recur	drop	-	-	-	-	yes	tsl	2.65	1	basic, off-topic or test-book word	-
+redesign	drop	-	-	-	-	yes	tsl	3.42	1	basic, off-topic or test-book word	-
+referee	drop	-	-	noun:B1	cefrj	yes	tsl	3.86	1	basic, off-topic or test-book word	-
+reflexive	drop	-	-	-	-	yes	tsl	2.84	1	basic, off-topic or test-book word	-
+refresh	drop	-	-	noun:B2,verb:C1	cefrj,ovp	yes	tsl	3.65	1	basic, off-topic or test-book word	-
+relaxation	drop	-	-	noun:B2	cefrj	yes	tsl	3.71	1	basic, off-topic or test-book word	-
+relieve	drop	-	-	verb:B2	cefrj	yes	tsl	3.77	1	basic, off-topic or test-book word	-
+renown	drop	-	-	noun:C1	ovp	yes	tsl	3.11	1	basic, off-topic or test-book word	-
+repairperson	drop	-	-	-	-	yes	tsl	0	1	basic, off-topic or test-book word	-
+repetition	drop	-	-	noun:B2	cefrj	yes	tsl	3.48	1	basic, off-topic or test-book word	-
+resemble	drop	-	-	verb:B1	cefrj	yes	tsl	3.73	1	basic, off-topic or test-book word	-
+restatement	drop	-	-	-	-	yes	tsl	2.37	1	basic, off-topic or test-book word	-
+retreat	drop	-	-	noun:B2,verb:B2	cefrj	yes	tsl	4.13	1	basic, off-topic or test-book word	-
+revolutionize	drop	-	-	verb:B2	cefrj	yes	tsl	2.85	1	basic, off-topic or test-book word	-
+rider	drop	-	-	noun:B2	cefrj	yes	tsl	4.02	1	basic, off-topic or test-book word	-
+rumor	drop	-	-	noun:A2	cefrj	yes	tsl	3.73	1	basic, off-topic or test-book word	business-english
+runner	drop	-	-	noun:A2	cefrj	yes	tsl	4.18	1	basic, off-topic or test-book word	-
+salad	drop	-	-	noun:A1	cefrj	yes	tsl	4.15	1	basic, off-topic or test-book word	-
+salesman	drop	-	-	noun:B1	cefrj	yes	tsl	3.64	1	basic, off-topic or test-book word	-
+salespeople	drop	-	-	-	-	yes	tsl	2.83	1	basic, off-topic or test-book word	-
+salon	drop	-	-	noun:B2	cefrj	yes	tsl	3.87	1	basic, off-topic or test-book word	-
+sandwich	drop	-	-	noun:A1	cefrj	yes	tsl	4.13	1	basic, off-topic or test-book word	-
+sauna	drop	-	-	noun:C1	ovp	yes	tsl	3.25	1	basic, off-topic or test-book word	-
+scarf	drop	-	-	noun:A2	cefrj	yes	tsl	3.68	1	basic, off-topic or test-book word	-
+seafood	drop	-	-	noun:A2	cefrj	yes	tsl	3.65	1	basic, off-topic or test-book word	-
+sedan	drop	-	-	-	-	yes	tsl	3.55	1	basic, off-topic or test-book word	-
+seeker	drop	-	-	-	-	yes	tsl	3.41	1	basic, off-topic or test-book word	-
+serial	drop	-	-	adjective:B2	cefrj	yes	tsl	4.23	1	basic, off-topic or test-book word	-
+sew	drop	-	-	verb:A2	cefrj	yes	tsl	3.45	1	basic, off-topic or test-book word	-
+sightsee	drop	-	-	-	-	yes	tsl	1.69	1	basic, off-topic or test-book word	-
+signify	drop	-	-	verb:B2	cefrj	yes	tsl	3.22	1	basic, off-topic or test-book word	-
+silently	drop	-	-	adverb:A2	cefrj	yes	tsl	3.58	1	basic, off-topic or test-book word	-
+skate	drop	-	-	noun:A2,verb:B1	cefrj	yes	tsl	3.74	1	basic, off-topic or test-book word	-
+skateboard	drop	-	-	noun:B2	cefrj	yes	tsl	3.21	1	basic, off-topic or test-book word	-
+sketch	drop	-	-	noun:C1,verb:B2	ovp,cefrj	yes	tsl	4.04	1	basic, off-topic or test-book word	-
+skim	drop	-	-	verb:B2	cefrj	yes	tsl	3.17	1	basic, off-topic or test-book word	-
+sleepy	drop	-	-	adjective:A2	cefrj	yes	tsl	3.68	1	basic, off-topic or test-book word	-
+sleeve	drop	-	-	noun:B1	cefrj	yes	tsl	3.93	1	basic, off-topic or test-book word	-
+slot	drop	-	-	noun:B1	cefrj	yes	tsl	4.09	1	basic, off-topic or test-book word	-
+snack	drop	-	-	noun:A2	cefrj	yes	tsl	3.9	1	basic, off-topic or test-book word	-
+snowy	drop	-	-	adjective:A1	cefrj	yes	tsl	3.46	1	basic, off-topic or test-book word	-
+soap	drop	-	-	noun:A2	cefrj	yes	tsl	4.18	1	basic, off-topic or test-book word	-
+soccer	drop	-	-	noun:A1	cefrj	yes	tsl	4.48	1	basic, off-topic or test-book word	-
+sock	drop	-	-	noun:A2	cefrj	yes	tsl	3.61	1	basic, off-topic or test-book word	-
+sofa	drop	-	-	noun:A1	cefrj	yes	tsl	3.81	1	basic, off-topic or test-book word	-
+someday	drop	-	-	adverb:A2	cefrj	yes	tsl	4.05	1	basic, off-topic or test-book word	-
+soup	drop	-	-	noun:A1	cefrj	yes	tsl	4.15	1	basic, off-topic or test-book word	-
+spam	drop	-	-	-	-	yes	tsl	4.05	1	basic, off-topic or test-book word	-
+specially	drop	-	-	adverb:B1	cefrj	yes	tsl	4.01	1	basic, off-topic or test-book word	-
+spill	drop	-	-	verb:A2	cefrj	yes	tsl	3.84	1	basic, off-topic or test-book word	-
+spray	drop	-	-	noun:B2,verb:B2	cefrj	yes	tsl	4.18	1	basic, off-topic or test-book word	-
+steak	drop	-	-	noun:A2	cefrj	yes	tsl	3.97	1	basic, off-topic or test-book word	-
+stereo	drop	-	-	-	-	yes	tsl	3.77	1	basic, off-topic or test-book word	-
+sticker	drop	-	-	noun:B1	cefrj	yes	tsl	3.71	1	basic, off-topic or test-book word	-
+stripe	drop	-	-	noun:B1	cefrj	yes	tsl	3.51	1	basic, off-topic or test-book word	-
+subtract	drop	-	-	verb:B2	cefrj	yes	tsl	3.1	1	basic, off-topic or test-book word	-
+subway	drop	-	-	noun:A1	cefrj	yes	tsl	4.05	1	basic, off-topic or test-book word	-
+sunny	drop	-	-	adjective:A1	cefrj	yes	tsl	4.07	1	basic, off-topic or test-book word	-
+sunshine	drop	-	-	noun:A1	cefrj	yes	tsl	4.16	1	basic, off-topic or test-book word	-
+superb	drop	-	-	adjective:B2	cefrj	yes	tsl	3.96	1	basic, off-topic or test-book word	-
+supermarket	drop	-	-	noun:A1	cefrj	yes	tsl	3.78	1	basic, off-topic or test-book word	business-english
+surf	drop	-	-	noun:A1,verb:A2	cefrj	yes	tsl	3.86	1	basic, off-topic or test-book word	-
+suspicious	drop	-	-	adjective:B2	cefrj	yes	tsl	4.09	1	basic, off-topic or test-book word	-
+sweater	drop	-	-	noun:A2	cefrj	yes	tsl	3.78	1	basic, off-topic or test-book word	-
+tablet	drop	-	-	noun:B1	cefrj	yes	tsl	4.05	1	basic, off-topic or test-book word	-
+taker	drop	-	-	-	-	yes	tsl	3.23	1	basic, off-topic or test-book word	-
+tasty	drop	-	-	adjective:B1	cefrj	yes	tsl	3.84	1	basic, off-topic or test-book word	-
+tech	drop	-	-	-	-	yes	tsl	4.69	1	basic, off-topic or test-book word	-
+teen	drop	-	-	noun:B1	cefrj	yes	tsl	4.33	1	basic, off-topic or test-book word	-
+telecommunication	drop	-	-	-	-	yes	tsl	3.16	1	basic, off-topic or test-book word	-
+tempt	drop	-	-	verb:B1	cefrj	yes	tsl	3.22	1	basic, off-topic or test-book word	business-english
+textbook	drop	-	-	noun:A2	cefrj	yes	tsl	3.77	1	basic, off-topic or test-book word	ielts-vocabulary
+thirsty	drop	-	-	adjective:A2	cefrj	yes	tsl	3.74	1	basic, off-topic or test-book word	-
+thrill	drop	-	-	noun:B2	cefrj	yes	tsl	3.72	1	basic, off-topic or test-book word	-
+tidy	drop	-	-	adjective:A2,verb:A2	cefrj	yes	tsl	3.53	1	basic, off-topic or test-book word	-
+timeline	drop	-	-	-	-	yes	tsl	4.15	1	basic, off-topic or test-book word	-
+timer	drop	-	-	-	-	yes	tsl	3.68	1	basic, off-topic or test-book word	-
+tomato	drop	-	-	noun:A1	cefrj	yes	tsl	3.85	1	basic, off-topic or test-book word	-
+ton	drop	-	-	noun:B2	cefrj	yes	tsl	4.29	1	basic, off-topic or test-book word	-
+towel	drop	-	-	noun:A1	cefrj	yes	tsl	3.94	1	basic, off-topic or test-book word	-
+traditionally	drop	-	-	adverb:B1	cefrj	yes	tsl	4.06	1	basic, off-topic or test-book word	business-english
+trash	drop	-	-	noun:B1	cefrj	yes	tsl	4.42	1	basic, off-topic or test-book word	-
+tropical	drop	-	-	adjective:B1	cefrj	yes	tsl	4.18	1	basic, off-topic or test-book word	ielts-vocabulary
+tuna	drop	-	-	noun:B1	cefrj	yes	tsl	3.64	1	basic, off-topic or test-book word	-
+umbrella	drop	-	-	noun:A1	cefrj	yes	tsl	3.89	1	basic, off-topic or test-book word	-
+uncomfortable	drop	-	-	adjective:A2	cefrj	yes	tsl	4.19	1	basic, off-topic or test-book word	-
+underground	drop	-	-	adjective:B2,adverb:B2	cefrj	yes	tsl	4.32	1	basic, off-topic or test-book word	-
+underline	drop	-	-	noun:A1,verb:B1	cefrj	yes	tsl	2.98	1	basic, off-topic or test-book word	-
+unhappy	drop	-	-	adjective:A2	cefrj	yes	tsl	4.06	1	basic, off-topic or test-book word	-
+unpaid	drop	-	-	-	-	yes	tsl	3.73	1	basic, off-topic or test-book word	-
+unpleasant	drop	-	-	adjective:A2	cefrj	yes	tsl	3.8	1	basic, off-topic or test-book word	-
+unreal	drop	-	-	-	-	yes	tsl	3.59	1	basic, off-topic or test-book word	-
+unspecified	drop	-	-	-	-	yes	tsl	3.3	1	basic, off-topic or test-book word	-
+unused	drop	-	-	-	-	yes	tsl	3.64	1	basic, off-topic or test-book word	-
+upstairs	drop	-	-	adjective:B1,adverb:A2,noun:B1	cefrj	yes	tsl	3.87	1	basic, off-topic or test-book word	-
+validate	drop	-	-	-	-	yes	tsl	3.4	1	basic, off-topic or test-book word	-
+vanilla	drop	-	-	-	-	yes	tsl	3.84	1	basic, off-topic or test-book word	-
+vase	drop	-	-	noun:A1	cefrj	yes	tsl	3.54	1	basic, off-topic or test-book word	-
+vend	drop	-	-	-	-	yes	tsl	2	1	basic, off-topic or test-book word	-
+verbal	drop	-	-	adjective:B2	cefrj	yes	tsl	3.91	1	basic, off-topic or test-book word	ielts-vocabulary
+violin	drop	-	-	noun:A2	cefrj	yes	tsl	3.74	1	basic, off-topic or test-book word	-
+volleyball	drop	-	-	noun:A1	cefrj	yes	tsl	3.85	1	basic, off-topic or test-book word	-
+waiter	drop	-	-	noun:A1	cefrj	yes	tsl	3.61	1	basic, off-topic or test-book word	-
+waitress	drop	-	-	noun:A1	cefrj	yes	tsl	3.56	1	basic, off-topic or test-book word	-
+wallet	drop	-	-	noun:A2	cefrj	yes	tsl	4.15	1	basic, off-topic or test-book word	-
+ward	drop	-	-	noun:B1	cefrj	yes	tsl	4.37	1	basic, off-topic or test-book word	-
+weekday	drop	-	-	noun:A2	cefrj	yes	tsl	3.31	1	basic, off-topic or test-book word	-
+whale	drop	-	-	noun:B1	cefrj	yes	tsl	3.98	1	basic, off-topic or test-book word	-
+wheelchair	drop	-	-	noun:A2	cefrj	yes	tsl	3.86	1	basic, off-topic or test-book word	-
+whoever	drop	-	-	pronoun:B1	cefrj	yes	tsl	4.42	1	basic, off-topic or test-book word	-
+windy	drop	-	-	adjective:A2	cefrj	yes	tsl	3.57	1	basic, off-topic or test-book word	-
+wisely	drop	-	-	-	-	yes	tsl	3.62	1	basic, off-topic or test-book word	-
+wool	drop	-	-	noun:A2	cefrj	yes	tsl	3.91	1	basic, off-topic or test-book word	-
+workbook	drop	-	-	-	-	yes	tsl	2.85	1	basic, off-topic or test-book word	-
+wrinkle	drop	-	-	-	-	yes	tsl	3.12	1	basic, off-topic or test-book word	-
+wristwatch	drop	-	-	noun:B1	cefrj	yes	tsl	2.7	1	basic, off-topic or test-book word	-
+yen	drop	-	-	-	-	yes	tsl	3.73	1	basic, off-topic or test-book word	-
+yoga	drop	-	-	noun:B1	cefrj	yes	tsl	4.2	1	basic, off-topic or test-book word	-
+zoo	drop	-	-	noun:A1	cefrj	yes	tsl	4.14	1	basic, off-topic or test-book word	-
