@@ -11,8 +11,8 @@ const CONSONANTS: Record<string, string> = {
 // Maximal onset: the longest consonant cluster that can start an English syllable joins the next vowel.
 const ONSETS = new Set([
   'P R', 'P L', 'B R', 'B L', 'T R', 'D R', 'K R', 'K L', 'G R', 'G L', 'F R', 'F L', 'TH R', 'SH R', 'S P', 'S T', 'S K',
-  // No D W: it starts no common word, and goodwill or worldwide would be cut ɡʊ·dwɪl.
-  'S M', 'S N', 'S L', 'S W', 'S P R', 'S P L', 'S T R', 'S K R', 'S K W', 'K W', 'T W', 'G W', 'TH W', 'P Y',
+  // No D W or TH W: goodwill, worldwide and worthwhile would be cut ɡʊ·dwɪl.
+  'S M', 'S N', 'S L', 'S W', 'S P R', 'S P L', 'S T R', 'S K R', 'S K W', 'K W', 'T W', 'G W', 'P Y',
   'B Y', 'K Y', 'F Y', 'M Y', 'V Y', 'HH Y', 'S K Y',
 ]);
 

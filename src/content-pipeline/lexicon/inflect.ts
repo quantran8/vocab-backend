@@ -32,7 +32,7 @@ export function regularForms(lemma: string, pos: PartOfSpeech): string[] {
   return [...forms];
 }
 
-const IRREGULAR_PLURALS = new Set(['men', 'women', 'children', 'feet', 'teeth', 'mice', 'geese', 'people', 'data', 'criteria', 'phenomena', 'media']);
+const IRREGULAR_PLURALS = new Set(['men', 'women', 'children', 'feet', 'teeth', 'mice', 'geese', 'people', 'data', 'criteria', 'phenomena', 'media', 'stimuli', 'curricula']);
 const IRREGULAR_DEGREES = new Set(['better', 'best', 'worse', 'worst', 'more', 'most', 'less', 'least', 'further', 'furthest', 'farther', 'farthest', 'elder', 'eldest']);
 const VERB_S_FORMS = new Set(['has', 'does', 'is', 'goes']);
 const INFORMAL = new Set(['gonna', 'wanna', 'gotta', 'goin', 'im']);

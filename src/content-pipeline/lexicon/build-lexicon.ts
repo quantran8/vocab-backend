@@ -13,7 +13,7 @@ const MAX_SENSES = 15;
 const WORD_LISTS = ['ielts-vocabulary'];
 // NGSL files "won" (from won't) under will and gives win no past form; "lives" is only under live.
 const NGSL_FORM_FIXES: Record<string, { add?: string[]; remove?: string[] }> = {
-  win: { add: ['won'] }, will: { remove: ['won'] }, life: { add: ['lives'] },
+  win: { add: ['won'] }, will: { remove: ['won'] }, life: { add: ['lives'] }, stimulus: { add: ['stimuli'] }, curriculum: { add: ['curricula'] },
 };
 /**
  * CMUdict pronunciations that give the wrong stress for one part of speech, replaced in place so a meaning's chosen
@@ -54,9 +54,31 @@ export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
   'recession|noun': { 'R IY2 S EH1 SH AH0 N': 'R IH0 S EH1 SH AH0 N' },
   'tuition|noun': { 'T Y UW0 IH1 SH AH0 N': 'T UW0 IH1 SH AH0 N' },
   'vaccine|noun': { 'V AE2 K S IY1 N': 'V AE0 K S IY1 N' },
+  'accessibility|noun': { 'AE2 K S EH0 S AH0 B IH1 L IH0 T IY0': 'AH0 K S EH2 S AH0 B IH1 L AH0 T IY0' },
+  'deterrent|noun': { 'D IH0 T ER1 R AH0 N T': 'D IH0 T ER1 AH0 N T' },
+  'exaggerate|verb': { 'IH0 G Z AE1 JH ER0 EY2 T': 'IH0 G Z AE1 JH AH0 R EY2 T' },
+  'industrialization|noun': { 'IH2 N D AH2 S T R IY0 AH0 L IH0 Z EY1 SH AH0 N': 'IH0 N D AH2 S T R IY0 AH0 L IH0 Z EY1 SH AH0 N' },
+  'insignificant|adjective': { 'IH2 N S IH0 G N Y IH1 F IH0 K AH0 N T': 'IH2 N S IH0 G N IH1 F IH0 K AH0 N T' },
+  'misconception|noun': { 'M IH0 S K AH0 N S EH1 P SH AH0 N': 'M IH2 S K AH0 N S EH1 P SH AH0 N' },
+  'multinational|adjective': {
+    'M AH2 L T AY2 N AE1 SH AH0 N AH0 L': 'M AH2 L T AY0 N AE1 SH AH0 N AH0 L',
+    'M AH2 L T IY2 N AE1 SH AH0 N AH0 L': 'M AH2 L T IY0 N AE1 SH AH0 N AH0 L',
+  },
+  'multinational|noun': {
+    'M AH2 L T AY2 N AE1 SH AH0 N AH0 L': 'M AH2 L T AY0 N AE1 SH AH0 N AH0 L',
+    'M AH2 L T IY2 N AE1 SH AH0 N AH0 L': 'M AH2 L T IY0 N AE1 SH AH0 N AH0 L',
+  },
+  'overcrowded|adjective': { 'OW1 V ER0 K R AW2 D IH0 D': 'OW2 V ER0 K R AW1 D IH0 D' },
+  'overlap|verb': { 'OW1 V ER0 L AE2 P': 'OW2 V ER0 L AE1 P' },
+  'prestigious|adjective': { 'P ER0 S T IY1 JH AH0 S': 'P R EH0 S T IY1 JH AH0 S' },
+  'relocate|verb': { 'R IY2 L OW1 K EY0 T': 'R IY0 L OW1 K EY0 T' },
+  'unprecedented|adjective': { 'AH0 N P R EH1 S IH0 D EH2 N T IH0 D': 'AH2 N P R EH1 S IH0 D EH2 N T IH0 D' },
+  'vaccination|noun': { 'V AE0 K S AH0 N EY1 SH AH0 N': 'V AE2 K S AH0 N EY1 SH AH0 N' },
   'undermine|verb': { 'AH1 N D ER0 M AY2 N': 'AH2 N D ER0 M AY1 N' },
   'unite|verb': { 'Y UW1 N AY2 T': 'Y UW0 N AY1 T' },
 };
+// Compounds whose parts the syllable rule cuts in the wrong place.
+const IPA_BOUNDARY_FIXES: Record<string, string> = { '/ˈwɜːrˌkloʊd/': '/ˈwɜːrkˌloʊd/' };
 const CMUDICT_EXTRA_IPA: Record<string, string[]> = {
   'row|noun': ['/ɹaʊ/'],
   // Compounds CMUdict has only as parts.
@@ -148,7 +170,7 @@ export function buildLexicon(): Lexicon {
       nawlRank: nawlRanks.get(row.lemma) ?? null,
       forms: posForms(row.lemma, row.pos!, ngslForms.get(row.lemma) ?? (row.pos === PART_OF_SPEECH.VERB ? prefixedFamily(row.lemma, ngslForms) : undefined)),
       senses: wordSenses,
-      ipaUs: [...cmudictIpa(fixedCmudict(key, cmu.get(row.lemma) ?? [])), ...(CMUDICT_EXTRA_IPA[key] ?? [])],
+      ipaUs: [...cmudictIpa(fixedCmudict(key, cmu.get(row.lemma) ?? [])).map((ipa) => IPA_BOUNDARY_FIXES[ipa] ?? ipa), ...(CMUDICT_EXTRA_IPA[key] ?? [])],
       ipaUk: britfone.get(row.lemma) ?? [],
       confusables: { homophones: [], spelling: [] },
     };

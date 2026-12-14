@@ -170,7 +170,7 @@ nutrition	keep	core	health-lifestyle	noun:B1	cefrj	yes	cefrj	4.1	3	-	-
 nutritious	keep	core	health-lifestyle	adjective:B1	cefrj	yes	cefrj	3.18	3	-	-
 obesity	keep	core	health-lifestyle	noun:B2	ai	yes	supplement	3.81	3	-	-
 outbreak	keep	core	health-lifestyle	noun:B2	cefrj	yes	cefrj	3.99	3	-	-
-pandemic	keep	core	health-lifestyle	adjective:B2	cefrj	yes	cefrj	3.68	3	-	-
+pandemic	keep	core	health-lifestyle	noun:B2	ai	yes	cefrj	3.68	3	-	-
 prescription	keep	core	health-lifestyle	noun:B1	cefrj	yes	cefrj	4	3	-	-
 prevalence	keep	core	health-lifestyle	noun:C1	ai	yes	nawl	3.66	3	-	-
 rehabilitation	keep	core	health-lifestyle	noun:C1	ai	yes	nawl	3.99	3	-	-
