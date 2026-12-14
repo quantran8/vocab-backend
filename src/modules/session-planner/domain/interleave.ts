@@ -27,8 +27,15 @@ function roundOrder(count: number, previousLast: number | undefined, rng: Rng) {
   return order;
 }
 
-const pickRecall = (rng: Rng) =>
-  rng() < POLICY.newLearning.recallTypingWeight
+/** Chance that a word of this many graphemes is typed at the first recall rather than reordered. */
+export function recallTypingWeight(length: number) {
+  const { flyReorderMinTiles, flyReorderMaxTiles } = POLICY.practice;
+  if (length < flyReorderMinTiles || length > flyReorderMaxTiles) return 1;
+  return POLICY.newLearning.recallTypingByLength.find((band) => length <= band.maxLength)?.weight ?? 1;
+}
+
+const pickRecall = (length: number, rng: Rng) =>
+  rng() < recallTypingWeight(length)
     ? { template: TEMPLATE.TYPING, variant: VARIANT.MEANING_RECALL }
     : { template: TEMPLATE.FLY_REORDER, variant: VARIANT.SPELLING_RECALL };
 
@@ -38,19 +45,20 @@ function batchSizes(count: number) {
   return Array.from({ length: batches }, (_, i) => Math.floor((count + i) / batches));
 }
 
-/** Per batch of up to 3 Meanings: their learn cards back to back, then the trial cycle interleaved. */
-export function planNewMeanings(count: number, rng: Rng, speaking = false): PlanSlot[] {
+/** Per batch of up to 3 Meanings: their learn cards back to back, then the trial cycle interleaved. `wordLengths` has one entry per Meaning, in graphemes. */
+export function planNewMeanings(wordLengths: readonly number[], rng: Rng, speaking = false): PlanSlot[] {
   const slots: PlanSlot[] = [];
   let offset = 0;
-  for (const size of batchSizes(count)) {
-    slots.push(...planBatch(size, offset, rng, speaking));
+  for (const size of batchSizes(wordLengths.length)) {
+    slots.push(...planBatch(wordLengths.slice(offset, offset + size), offset, rng, speaking));
     offset += size;
   }
   return slots;
 }
 
 /** Trial cycle per Meaning: text gloss -> reverseGloss -> typing|flyReorder -> [recording] -> audio gloss, interleaved. */
-function planBatch(count: number, offset: number, rng: Rng, speaking: boolean): PlanSlot[] {
+function planBatch(wordLengths: readonly number[], offset: number, rng: Rng, speaking: boolean): PlanSlot[] {
+  const count = wordLengths.length;
   const slots: PlanSlot[] = [];
   const task = (meaningIndex: number, template: Template, variant: Variant, isFirstRecall = false, prompt?: PromptType): TaskSlot => ({
     kind: 'task', meaningIndex: meaningIndex + offset, template, variant, isFirstRecall, ...(prompt && { prompt }),
@@ -68,7 +76,7 @@ function planBatch(count: number, offset: number, rng: Rng, speaking: boolean): 
   round((i) => slots.push(task(i, TEMPLATE.SELECT, VARIANT.GLOSS, false, PROMPT_TYPE.TEXT)));
   round((i) => slots.push(task(i, TEMPLATE.SELECT, VARIANT.REVERSE_GLOSS)));
   round((i) => {
-    const recall = pickRecall(rng);
+    const recall = pickRecall(wordLengths[i], rng);
     slots.push(task(i, recall.template, recall.variant, true));
   });
   if (speaking) round((i) => slots.push(task(i, TEMPLATE.RECORDING, VARIANT.SCRIPTED_PRONUNCIATION)));

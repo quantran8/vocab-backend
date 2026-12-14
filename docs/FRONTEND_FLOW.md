@@ -412,7 +412,7 @@ Từ mới được chia thành nhóm tối đa 3 Meaning (`introBatchSize`); lo
 
 1. `select/gloss`, luôn với prompt text (sau khi cả nhóm đã có `learn` card)
 2. `select/reverseGloss`
-3. Recall: `typing/meaningRecall` hoặc `flyReorder/spellingRecall` (task này là "first recall", **bắt buộc có ít nhất một lần submit**). `flyReorder` chỉ dùng cho từ ≤ 8 grapheme (`POLICY.practice.flyReorderMaxTiles`), từ dài hơn luôn ra `typing` vì tile quá nhỏ trên UI
+3. Recall: `typing/meaningRecall` hoặc `flyReorder/spellingRecall` (task này là "first recall", **bắt buộc có ít nhất một lần submit**). `flyReorder` chỉ dùng cho từ 4–8 grapheme (`POLICY.practice.flyReorderMinTiles`, `flyReorderMaxTiles`), kể cả khi ôn tập: từ ngắn hơn thì vài tile đã lộ đáp án, từ dài hơn thì tile quá nhỏ trên UI. Ở bước này từ ngoài khoảng đó luôn ra `typing`; từ 4–5 grapheme ra `typing` 70%, từ 6–8 ra `typing` 25% (`POLICY.newLearning.recallTypingByLength` [TRIAL])
 4. `recording/scriptedPronunciation`
 5. `select/gloss` lần nữa, luôn với prompt audio (nghe từ rồi chọn nghĩa); từ không có audio thì dùng prompt text
 
@@ -1358,6 +1358,7 @@ Theo "Syll — Ranking & Tier" v1.2. Mọi con số là thử nghiệm và lấy
   - `usernameChangeAvailableAt = null` nghĩa là đổi tên được ngay.
   - Tên tự sinh (`adjective_animal_NNNN`) đổi lần đầu được ngay; sau đó 30 ngày một lần.
 - `PUT /v1/me/profile {username?, avatarKey?}` trả `{username, avatarKey, usernameChangeAvailableAt}`.
+  - `avatarKey` là nền hoạ tiết phía sau chữ đầu của tên, app tự vẽ. Chỉ nhận key trong `avatarKeys` của `/ranking/meta`: 12 key `syllie_*`, thêm 12 key `pattern_*` khi bật `AVATAR_PATTERNS_ENABLED` (sau khi bản iOS và Android vẽ được chúng đã phát hành). Key lạ: hiện chữ trên nền trơn.
   - Username được lưu chữ thường. Hợp lệ khi dài 3–20 ký tự, gồm `a–z 0–9 _ .`, bắt đầu bằng chữ cái và không có `..`.
   - Lỗi: `409 USERNAME_TAKEN`, `422 USERNAME_INVALID`, `422 USERNAME_NOT_ALLOWED`, `422 AVATAR_INVALID`, `429 USERNAME_CHANGE_TOO_SOON` (`details.availableAt`).
 - `PUT /v1/me/settings {leaderboardVisible: true|false}`.

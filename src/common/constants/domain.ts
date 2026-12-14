@@ -426,6 +426,7 @@ export type TierKey = (typeof TIER_KEY)[keyof typeof TIER_KEY];
 export const TIER_UNLOCK_SOURCE = { LIVE: 'live', BACKFILL: 'backfill', POLICY_MIGRATION: 'policy_migration' } as const;
 export type TierUnlockSource = (typeof TIER_UNLOCK_SOURCE)[keyof typeof TIER_UNLOCK_SOURCE];
 
+// Each key is a background pattern behind the name's first letter; the first set kept the names of the art it replaced.
 export const AVATAR_KEY = {
   SYLLIE_SUNNY: 'syllie_sunny',
   SYLLIE_SLEEPY: 'syllie_sleepy',
@@ -439,9 +440,23 @@ export const AVATAR_KEY = {
   SYLLIE_ARTIST: 'syllie_artist',
   SYLLIE_SPORTY: 'syllie_sporty',
   SYLLIE_STARRY: 'syllie_starry',
+  PATTERN_SUNRISE: 'pattern_sunrise',
+  PATTERN_HILLS: 'pattern_hills',
+  PATTERN_WEAVE: 'pattern_weave',
+  PATTERN_DIAMOND: 'pattern_diamond',
+  PATTERN_ORBIT: 'pattern_orbit',
+  PATTERN_SASH: 'pattern_sash',
+  PATTERN_SUNBURST: 'pattern_sunburst',
+  PATTERN_TIDE: 'pattern_tide',
+  PATTERN_ARCH: 'pattern_arch',
+  PATTERN_CORNERS: 'pattern_corners',
+  PATTERN_SPARKLES: 'pattern_sparkles',
+  PATTERN_DUNES: 'pattern_dunes',
 } as const;
 export type AvatarKey = (typeof AVATAR_KEY)[keyof typeof AVATAR_KEY];
 export const AVATAR_KEYS = Object.values(AVATAR_KEY);
+/** Known to every released app; older builds can't draw the `pattern_` set (AVATAR_PATTERNS_ENABLED). */
+export const BASE_AVATAR_KEYS = AVATAR_KEYS.filter((key) => !key.startsWith('pattern_'));
 
 export const REPORT_REASON = {
   OFFENSIVE_NAME: 'offensive_name',
