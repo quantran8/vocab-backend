@@ -29,6 +29,7 @@ export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
   'liberal|adjective': { 'L IH1 B ER2 AH0 L': 'L IH1 B ER0 AH0 L' },
   'liberal|noun': { 'L IH1 B ER2 AH0 L': 'L IH1 B ER0 AH0 L' },
   'existence|noun': { 'EH0 G Z IH1 S T AH0 N S': 'IH0 G Z IH1 S T AH0 N S' },
+  'unite|verb': { 'Y UW1 N AY2 T': 'Y UW0 N AY1 T' },
 };
 const CMUDICT_EXTRA_IPA: Record<string, string[]> = {
   'row|noun': ['/ɹaʊ/'],
