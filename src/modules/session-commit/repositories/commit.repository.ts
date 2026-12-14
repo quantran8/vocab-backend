@@ -100,6 +100,8 @@ export class CommitRepository {
 
   // One statement reads the session and everything it needs, LP history included. Progress rows are locked here, so no separate lock query.
   async loadSession(tx: Tx, userId: string, sessionId: string, now: Date) {
+    // Ids are compared as `= ANY(ARRAY(...))`: the planner guesses thousands of rows for jsonb_array_elements, and with IN it
+    // hash-joins the whole catalog's snapshots instead of using the primary keys.
     const planMeanings = sql`
       SELECT (g->>'meaningId')::uuid
       FROM jsonb_array_elements(s.plan->'tasks') t, jsonb_array_elements(t->'targets') g
@@ -124,7 +126,7 @@ export class CommitRepository {
       ${planMeanings}
       UNION SELECT ump.meaning_id FROM pronunciations pr
       JOIN user_meaning_progress ump ON ump.meaning_id = pr.meaning_id AND ump.user_id = ${userId}::uuid
-      WHERE pr.id IN (${planPronunciations})`;
+      WHERE pr.id = ANY(ARRAY(${planPronunciations}))`;
     const { rows } = await tx.execute<RawLpContext & {
       userId: string; mode: SessionMode; status: string; issuedAt: string; expiresAt: string; scopeSnapshot: { challengeId?: string };
       commitRequestSha256: string | null; commitResponse: unknown;
@@ -149,7 +151,7 @@ export class CommitRepository {
             'stability', p.stability, 'difficulty', p.difficulty, 'lapseCount', p.lapse_count))
           FROM (
             SELECT * FROM user_meaning_progress
-            WHERE user_id = ${userId}::uuid AND meaning_id IN (${planMeanings})
+            WHERE user_id = ${userId}::uuid AND meaning_id = ANY(ARRAY(${planMeanings}))
             FOR UPDATE) p), '[]'::json) AS progress,
         COALESCE((SELECT json_agg(json_build_object(
             'meaningId', m.id, 'wordId', wt.word_id, 'lemma', pub.snapshot->>'lemma',
@@ -160,7 +162,7 @@ export class CommitRepository {
           JOIN active_meaning_publications a ON a.meaning_id = m.id AND a.locale = ${settingsLocale(userId)}
           JOIN meaning_publications pub ON pub.id = a.publication_id
           LEFT JOIN user_meaning_overrides o ON o.user_id = ${userId}::uuid AND o.meaning_id = m.id AND o.locale = a.locale
-          WHERE m.id IN (${labelMeanings})), '[]'::json) AS labels,
+          WHERE m.id = ANY(ARRAY(${labelMeanings}))), '[]'::json) AS labels,
         COALESCE((SELECT json_agg(json_build_object(
             'pronunciationId', sp.pronunciation_id, 'status', sp.status, 'deviceSessions', sp.device_sessions, 'deviceStreak', sp.device_streak,
             'scoredSessions', sp.scored_sessions, 'scoreAvg', sp.score_avg, 'lastScore', sp.last_score, 'bestScore', sp.best_score,
@@ -168,7 +170,7 @@ export class CommitRepository {
           FROM (
             SELECT * FROM user_speaking_progress
             WHERE user_id = ${userId}::uuid
-              AND pronunciation_id IN (${recordedPronunciations} UNION SELECT sibling FROM (${recordedSiblings}) rs)
+              AND pronunciation_id = ANY(ARRAY(${recordedPronunciations} UNION SELECT sibling FROM (${recordedSiblings}) rs))
             FOR UPDATE) sp), '[]'::json) AS speaking,
         COALESCE((SELECT json_object_agg(rs.recorded, rs.siblings)
           FROM (SELECT recorded, json_agg(sibling) AS siblings FROM (${recordedSiblings}) x GROUP BY recorded) rs), '{}'::json) AS "speakingSiblings",

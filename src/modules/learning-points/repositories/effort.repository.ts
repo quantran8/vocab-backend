@@ -28,10 +28,10 @@ export function lpContextColumnsSql(userId: string, meaningIds: SQL, now: Date) 
       FROM learning_point_awards a
       WHERE a.user_id = ${userId}::uuid
         AND (a.scoring_day = ${utcDay(now)}::date
-          OR (a.meaning_id IN (${meaningIds})
+          OR (a.meaning_id = ANY(ARRAY(${meaningIds}))
             AND (a.awarded_at > ${windowFrom}::timestamptz OR a.award_type = ${LP_AWARD_TYPE.NEW_MEANING_COMPLETED})))), '[]'::json) AS "lpPrior",
     COALESCE((SELECT json_agg(m.id) FROM meanings m
-      WHERE m.id IN (${meaningIds}) AND m.owner_user_id = ${userId}::uuid), '[]'::json) AS "lpCustom"`;
+      WHERE m.id = ANY(ARRAY(${meaningIds})) AND m.owner_user_id = ${userId}::uuid), '[]'::json) AS "lpCustom"`;
 }
 
 export const parseLpContext = (row: RawLpContext) => ({

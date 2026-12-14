@@ -62,7 +62,7 @@ Cột "sau mục 3–4" đo trước khi thêm Meaning thứ hai, nên pool expa
 
 ## 4. Ghi chú thiết kế các mục đã làm
 
-**Mục 1.** Truy vấn con chỉ đọc `active_meaning_publications` và `meaning_localizations` (bảng hẹp), sort ngẫu nhiên lấy `limit` dòng, rồi mới join `meaning_publications` để lấy `snapshot`. Kết quả giữ nguyên nghĩa: vẫn chỉ nội dung curated của locale, vẫn ngẫu nhiên đều.
+**Mục 1.** Truy vấn con chỉ đọc `active_meaning_publications` và `meaning_localizations` (bảng hẹp), sort ngẫu nhiên lấy `limit` dòng, rồi mới join `meaning_publications` để lấy `snapshot`. Từ 2026-12-14: xáo trộn `meanings` trước rồi tra hai bảng kia theo khoá chính tới khi đủ `limit`, nên không còn duyệt cả catalog của locale. Kết quả giữ nguyên nghĩa: vẫn chỉ nội dung curated của locale, vẫn ngẫu nhiên đều.
 
 **Mục 7.** Hai partial index với điều kiện `plan IS NOT NULL`: một cho nhánh committed (`committed_at`), một cho nhánh expired (`expires_at`). Dòng nào đã dọn sẽ rời index, nên index chỉ chứa khoảng 30 ngày gần nhất (`POLICY.session.retentionHours`). `EXPLAIN` xác nhận câu dọn dùng `BitmapOr` trên cả hai index. Truy vấn con lấy session cần xoá receipt cũng lọc `plan IS NOT NULL` để dùng index; session đã dọn thì receipt đã bị xoá cùng lúc nên kết quả không đổi.
 

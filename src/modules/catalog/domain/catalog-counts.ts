@@ -40,6 +40,22 @@ export interface TopicCounts extends Counts { lastLearnedAt: string | null }
 const ZERO: Counts = { totalWords: 0, learnedWords: 0, totalMeanings: 0, learnedMeanings: 0 };
 const counts = ({ totalWords, learnedWords, totalMeanings, learnedMeanings }: Counts): Counts => ({ totalWords, learnedWords, totalMeanings, learnedMeanings });
 
+const rowKey = (r: CountRow) => [r.grain, r.collectionId, r.topicId, r.level].join('|');
+
+/** Puts the learner's counts on the cached totals. Capped at the total: content may have changed since the totals were read. */
+export function withLearned(totals: CountRow[], learned: CountRow[]): CountRow[] {
+  const byKey = new Map(learned.map((r) => [rowKey(r), r]));
+  return totals.map((total) => {
+    const own = byKey.get(rowKey(total));
+    return own ? {
+      ...total,
+      learnedWords: Math.min(own.learnedWords, total.totalWords),
+      learnedMeanings: Math.min(own.learnedMeanings, total.totalMeanings),
+      lastLearnedAt: own.lastLearnedAt,
+    } : total;
+  });
+}
+
 export function catalogCounts(rows: CountRow[]) {
   const topics = new Map<string, TopicCounts>();
   const collections = new Map<string, CollectionCounts>();

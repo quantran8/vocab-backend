@@ -8,8 +8,7 @@ import { MeaningOverride } from '../../practice-resolver/meaning-override';
 import { MeaningSnapshot } from '../../practice-resolver/task.types';
 import { needPracticeWordsSql, weakMeaningsSql, weakSince } from '../../review-load/repositories/weak-scope.sql';
 import {
-  backlogSql, expansionCountsSql, knownWordSql, pendingCustomSql, pendingCustomWordsSql, remainingNewSql, remainingNewWordsSql, scopeLevelSql, scopeMembershipSql,
-  tierRankSql, unlearnedSql,
+  backlogSql, expansionCountsSql, pendingCustomSql, pendingCustomWordsSql, scopeCountsSql, scopeLevelSql, scopeWordsCte, tierRankSql,
 } from '../../review-load/repositories/review-scope.sql';
 
 export type LearnHomeRow = {
@@ -73,6 +72,7 @@ export class ProgressRepository {
   async learnHomeCounts(userId: string, now: Date) {
     const locale = sql`(SELECT explanation_locale FROM user_settings WHERE user_id = ${userId}::uuid)`;
     const { rows: [row] } = await this.db.execute<LearnHomeRow>(sql`
+      WITH ${scopeWordsCte(userId, locale)}
       SELECT
         ${backlogSql(userId, locale, now)} AS "dueCount",
         (SELECT count(*)::int FROM checkpoint_challenges
@@ -87,9 +87,9 @@ export class ProgressRepository {
              WHERE c.user_id = p.user_id AND m.meaning_id = p.meaning_id)) AS "checkpointSessionsDone",
         us.weekly_session_goal::int AS "checkpointSessionsRequired",
         (SELECT count(*)::int FROM user_meaning_progress WHERE user_id = ${userId}::uuid) AS "learnedTotal",
-        ${remainingNewSql(userId, locale)} AS remaining,
+        (SELECT ${scopeCountsSql.meanings} FROM scope_words) AS remaining,
         ${pendingCustomSql(userId, locale)} AS "pendingCustom",
-        ${remainingNewWordsSql(userId, locale)} AS "remainingNewWords",
+        (SELECT ${scopeCountsSql.words} FROM scope_words) AS "remainingNewWords",
         ${pendingCustomWordsSql(userId, locale)} AS "pendingCustomWords",
         ex.remaining AS "remainingExpansions",
         ex.ready AS "expansionsReady",
@@ -99,16 +99,11 @@ export class ProgressRepository {
             'priority', EXISTS (SELECT 1 FROM user_priority_topics pt WHERE pt.user_id = ${userId}::uuid AND pt.topic_id = x.topic_id))
           ORDER BY x.topic_id), '[]'::json)
          FROM (
-           SELECT sm.topic_id, count(DISTINCT sm.meaning_id)::int AS total,
-             (count(DISTINCT sm.meaning_id) FILTER (WHERE ${unlearnedSql(userId, sql`sm.meaning_id`)}))::int AS remaining,
-             (count(DISTINCT wt.word_id) FILTER (WHERE NOT k.known))::int AS new_words,
+           SELECT topic_id, count(DISTINCT meaning_id)::int AS total, ${scopeCountsSql.meanings} AS remaining, ${scopeCountsSql.words} AS new_words,
              -- A topic Meaning of a known Word is an expansion of any tier, but only while the toggle is on.
-             (count(DISTINCT sm.meaning_id) FILTER (WHERE k.known AND us.expand_known_words AND ${unlearnedSql(userId, sql`sm.meaning_id`)}))::int AS expansions
-           FROM (${scopeMembershipSql(userId, locale)}) sm
-           JOIN meanings m ON m.id = sm.meaning_id
-           JOIN word_types wt ON wt.id = m.type_id
-           CROSS JOIN LATERAL (SELECT ${knownWordSql(userId, sql`wt.word_id`)} AS known) k
-           GROUP BY sm.topic_id) x) AS topics,
+             (count(DISTINCT meaning_id) FILTER (WHERE known AND NOT learned AND us.expand_known_words))::int AS expansions
+           FROM scope_words
+           GROUP BY topic_id) x) AS topics,
         us.daily_new_word_goal::int AS "dailyNewWordGoal", us.reviews_per_session::int AS "reviewsPerSession", us.auto_balance_new_words AS "autoBalanceNewWords",
         us.session_minutes::int AS "sessionMinutes", us.daily_speaking AS "dailySpeaking", us.expand_known_words AS "expandKnownWords",
         us.new_word_override::int AS "overrideValue", us.new_word_override_mode AS "overrideMode", us.new_word_override_until AS "overrideUntil",

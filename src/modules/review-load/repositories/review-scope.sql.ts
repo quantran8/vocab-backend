@@ -117,10 +117,25 @@ export const expansionCountsSql = (userId: string, locale: SQL, expand: SQL, lev
   SELECT count(*)::int AS remaining, (count(DISTINCT ep.word_id) FILTER (WHERE ep.roadmap OR ep.settled))::int AS ready
   FROM (${expansionPoolSql(userId, locale, expand, level)}) ep`;
 
-/** R: distinct scope Meanings not learned yet. */
-export const remainingNewSql = (userId: string, locale: SQL) => sql`(
-  SELECT count(DISTINCT sm.meaning_id)::int FROM (${scopeMembershipSql(userId, locale)}) sm
-  WHERE ${unlearnedSql(userId, sql`sm.meaning_id`)})`;
+/**
+ * CTE `scope_words`: one row per scope topic Meaning with its Word, `learned` (the Meaning) and `known` (the Word).
+ * A screen that needs R in several shapes reads the scope once through it, then counts with `scopeCountsSql`.
+ */
+export const scopeWordsCte = (userId: string, locale: SQL) => sql`
+  known_words AS MATERIALIZED (${knownWordsSql(userId)}),
+  scope_words AS MATERIALIZED (
+    SELECT sm.topic_id, sm.meaning_id, wt_s.word_id, ump_s.meaning_id IS NOT NULL AS learned, kw_s.word_id IS NOT NULL AS known
+    FROM (${scopeMembershipSql(userId, locale)}) sm
+    JOIN meanings m_s ON m_s.id = sm.meaning_id
+    JOIN word_types wt_s ON wt_s.id = m_s.type_id
+    LEFT JOIN user_meaning_progress ump_s ON ump_s.user_id = ${userId}::uuid AND ump_s.meaning_id = sm.meaning_id
+    LEFT JOIN known_words kw_s ON kw_s.word_id = wt_s.word_id)`;
+
+/** R over `scope_words`: distinct Meanings not learned yet, and unknown Words (as `remainingNewWordsSql`). */
+export const scopeCountsSql = {
+  meanings: sql`(count(DISTINCT meaning_id) FILTER (WHERE NOT learned))::int`,
+  words: sql`(count(DISTINCT word_id) FILTER (WHERE NOT known))::int`,
+};
 
 /** C: the learner's own words not learned yet. */
 export const pendingCustomSql = (userId: string, locale: SQL) => sql`(
@@ -157,6 +172,8 @@ export const backlogSql = (userId: string, locale: SQL, now: Date) => sql`(
   WHERE ump_b.user_id = ${userId}::uuid AND ump_b.next_review_at <= ${now}::timestamptz
     AND ${reviewableSql(userId, sql`ump_b.meaning_id`)})`;
 
-/** Why Daily has no new words at all; checkpoint_gate is reserved because nothing gates Daily. */
+/** Why Daily has no new words at all (R and C are both 0; EXISTS stops at the first unlearned Meaning); checkpoint_gate is reserved because nothing gates Daily. */
 export const newWordsBlockedSql = (userId: string, locale: SQL) => sql`
-  CASE WHEN ${remainingNewSql(userId, locale)} + ${pendingCustomSql(userId, locale)} = 0 THEN ${NEW_WORDS_BLOCKED_REASON.SCOPE_EXHAUSTED}::text END`;
+  CASE WHEN NOT EXISTS (SELECT 1 FROM (${scopeMembershipSql(userId, locale)}) sm WHERE ${unlearnedSql(userId, sql`sm.meaning_id`)})
+    AND NOT EXISTS (SELECT 1 FROM (${customMembershipSql(userId, locale)}) cm WHERE ${unlearnedSql(userId, sql`cm.meaning_id`)})
+    THEN ${NEW_WORDS_BLOCKED_REASON.SCOPE_EXHAUSTED}::text END`;

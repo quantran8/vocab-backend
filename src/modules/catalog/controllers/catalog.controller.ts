@@ -10,6 +10,7 @@ import { toDate } from '../../../db/db';
 import { hasLocaleCopy } from '../../practice-resolver/locale-copy';
 import { catalogCounts, CollectionCounts, CountRow, TopicCounts } from '../domain/catalog-counts';
 import { CatalogRepository } from '../repositories/catalog.repository';
+import { CatalogCountsService } from '../services/catalog-counts.service';
 
 type Localized = { id: string; slug: string; title: string; localizations: { title: string; description: string | null }[] };
 type PublishedCollection = Awaited<ReturnType<CatalogRepository['listPublished']>>[number];
@@ -74,14 +75,14 @@ const wordCountQuerySchema = z.strictObject({
 
 @Controller('v1/catalog')
 export class CatalogController {
-  constructor(private readonly repository: CatalogRepository) {}
+  constructor(private readonly repository: CatalogRepository, private readonly counts: CatalogCountsService) {}
 
   @Get('collections')
   async collections(@CurrentUser() user: AuthUser) {
     const locales = await this.repository.locales(user.id);
     if (!locales) throw new ApiError('NOT_FOUND', 'Settings not found');
     const [rows, counts] = await Promise.all([
-      this.repository.listPublished(locales.uiLocale), this.repository.counts(locales.explanationLocale, user.id),
+      this.repository.listPublished(locales.uiLocale), this.counts.forLearner(locales.explanationLocale, user.id),
     ]);
     return { collections: collectionsView(rows, counts, true) };
   }
@@ -92,11 +93,15 @@ export class CatalogController {
 @RateLimit(RATE_LIMIT_BUCKET.PUBLIC)
 @Controller('v1/public/catalog')
 export class PublicCatalogController {
-  constructor(private readonly repository: CatalogRepository, private readonly config: AppConfig) {}
+  constructor(
+    private readonly repository: CatalogRepository,
+    private readonly counts: CatalogCountsService,
+    private readonly config: AppConfig,
+  ) {}
 
   @Get('collections')
   async collections(@Query(new ZodPipe(publicCatalogQuerySchema)) query: z.infer<typeof publicCatalogQuerySchema>) {
-    const [rows, counts] = await Promise.all([this.repository.listPublished(query.locale), this.repository.counts(query.locale)]);
+    const [rows, counts] = await Promise.all([this.repository.listPublished(query.locale), this.counts.totals(query.locale)]);
     return { collections: collectionsView(rows, counts, false), freeLimits: { maxTopics: this.config.freeMaxTopics } };
   }
 

@@ -192,6 +192,7 @@ From `ios_app/docs/scope-and-level-proposal.md` (decided 2026-12-09). Values `[T
 | Word level in a collection | The level of the Meaning Daily would teach first (tier, then lowest CEFR, then curated rank), so each Word sits in one level and the rows add up | Counting a Word in every level of its Meanings would make "B1 · 312 / 980" overlap |
 | Featured topics of a level | Up to `featuredTopicsPerLevel` = 3 topics with at least `featuredTopicMinWords` = 5 Words there, by lift (share of the level's words over share of the other levels', add-one smoothed) | The largest topics are the same at every level |
 | Level range | Lowest to highest level holding ≥ `levelRangeMinShare` = 2% of the levelled Words | A few stray Meanings must not stretch "A1–C2" |
+| Catalog counts may lag | Totals per locale are cached in process memory for `POLICY.catalog.totalsCacheMinutes` = 5 (`CatalogCountsService`), so an admin's publish or topic edit shows in the counts within 5 minutes. A learner's progress is read live and capped at the cached total | Totals are the same for everyone and cost a pass over the whole catalog per request (decided 2026-12-14) |
 | Level-fit metrics | `user_meaning_progress.learned_level` (`scopeLevelSql` at learn time) and `declared_known`; `GET /admin/metrics/level-fit?days=` reports per level the "I know this meaning" count and first graded review outcomes. Nothing goes back to the app | Groundwork for deciding a level hint or the deferred "exact level" mode (proposal §5.2) |
 
 ## Onboarding before sign-up

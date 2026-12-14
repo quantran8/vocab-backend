@@ -32,6 +32,7 @@ import { IdentityRepository } from './modules/identity/repositories/identity.rep
 import { CheckpointRepository } from './modules/checkpoint/repositories/checkpoint.repository';
 import { MaintenanceRepository } from './modules/maintenance/repositories/maintenance.repository';
 import { CatalogRepository } from './modules/catalog/repositories/catalog.repository';
+import { CatalogCountsService } from './modules/catalog/services/catalog-counts.service';
 import { SpeechRepository } from './modules/speech/repositories/speech.repository';
 import { UserProvisioningRepository } from './common/auth/user-provisioning.repository';
 import { CommitRepository } from './modules/session-commit/repositories/commit.repository';
@@ -132,7 +133,7 @@ import { PlayStoreService } from './modules/entitlement/services/playstore.servi
     SpeechService, SpeechQuotaService, CheckpointService, JourneyService, ChallengeMapService, ChallengeRunService, ChallengeRepository, MaintenanceService, AdminService, PublicationService,
     AdminRepository, PublicationRepository, AdminWordsRepository, AdminPracticeItemsRepository, AdminCatalogRepository, AdminUsersRepository,
     AdminWordsService, AdminPracticeItemsService, AdminCatalogService, AdminUsersService,
-    CommitRepository, ProgressRepository, IdentityRepository, AccountDeletionRepository, CheckpointRepository, JourneyRepository, MaintenanceRepository, CatalogRepository,
+    CommitRepository, ProgressRepository, IdentityRepository, AccountDeletionRepository, CheckpointRepository, JourneyRepository, MaintenanceRepository, CatalogRepository, CatalogCountsService,
     CustomWordsRepository, CustomWordsService, CustomWordsWorker, PronunciationAudio, ReviewLoadRepository, ReviewLoadService,
     EffortRepository, RankingRepository, RankingService, AdminRankingService, AdminAudioRepository, AdminAudioService,
     EntitlementRepository, EntitlementService, AppStoreService, LearningHistoryRepository, LearningHistoryService, YearReviewRepository, YearReviewService,
