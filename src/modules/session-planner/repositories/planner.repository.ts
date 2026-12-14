@@ -21,8 +21,8 @@ type SnapshotRow = { snapshot: MeaningSnapshot };
 export interface SourceTopic { id: string; name: string; personal: boolean }
 // speakingOrder: position among the due words by their spoken form's speakingRankSql, for picking Daily recordings.
 export type DueTarget = { snapshot: MeaningSnapshot; sourceTopic: SourceTopic | null; speakingOrder: number; stability: number };
-// knownMeanings: expansion only, the Word's learned Meanings as the learner sees them.
-export type NewTarget = { snapshot: MeaningSnapshot; viaTopicId: string | null; kind: NewItemKind; knownMeanings: string[] | null };
+// knownMeanings: expansion only, the Word's learned Meanings as the learner sees them. syllables: null when the Word has no data yet.
+export type NewTarget = { snapshot: MeaningSnapshot; viaTopicId: string | null; kind: NewItemKind; syllables: string[] | null; knownMeanings: string[] | null };
 
 /** Random practice source (§9); unset means every reviewable learned Meaning. */
 export type PracticeFilter = { collectionId: string } | { topicIds: string[] } | { customOnly: true };
@@ -189,7 +189,7 @@ export class PlannerRepository {
   async newTargets(userId: string, locale: string, level: string | null, goal: number, expansions: { limit: number; expand: boolean; spill: number }): Promise<NewTarget[]> {
     if (goal <= 0 && expansions.limit <= 0) return [];
     const cefrGap = (cefr: SQL) => sql`array_position(${CEFR_ARRAY}, ${cefr}) - array_position(${CEFR_ARRAY}, ${level}::text)`;
-    const { rows } = await this.db.execute<{ snapshot: MeaningSnapshot; viaTopicId: string | null; kind: NewItemKind; knownMeanings: string[] | null }>(sql`
+    const { rows } = await this.db.execute<NewTarget>(sql`
       WITH st AS (
         ${scopeTopicsSql(userId)}
         UNION ALL
@@ -236,7 +236,7 @@ export class PlannerRepository {
         UNION ALL
         SELECT * FROM exp_picked
       )
-      SELECT p.snapshot, pk.via_topic_id AS "viaTopicId", pk.kind,
+      SELECT p.snapshot, pk.via_topic_id AS "viaTopicId", pk.kind, w.syllables,
         CASE WHEN pk.kind = ${NEW_ITEM_KIND.EXPANSION}::text THEN ARRAY(
           SELECT COALESCE(o.content->>'meaningText', lp.snapshot->>'meaningText')
           FROM user_meaning_progress ump
@@ -249,6 +249,7 @@ export class PlannerRepository {
           ORDER BY ump.learned_at, ump.meaning_id) END AS "knownMeanings"
       FROM picked pk
       JOIN meaning_publications p ON p.id = pk.publication_id
+      JOIN words w ON w.id = pk.word_id
       ORDER BY pk.kind = ${NEW_ITEM_KIND.EXPANSION}::text, pk.ord`);
     return rows;
   }

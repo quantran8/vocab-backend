@@ -17,6 +17,8 @@ export interface PlanInput {
   newTargets: MeaningSnapshot[];
   // New targets that are expansions, with the Word's Meanings the learner already knows; the rest are new words.
   expansions?: Map<string, string[]>;
+  // The written word's syllables per new Meaning, for the card's intro motion; absent when the Word has no data.
+  syllables?: Map<string, string[]>;
   reviewTargets: MeaningSnapshot[];
   pool: DistractorView[];
   curated: CuratedItem[];
@@ -279,6 +281,7 @@ export function buildPlan(input: PlanInput): PlannedStep[] {
     for (const slot of planNewMeanings(targets.length, input.rng, speaking)) {
       const target = targets[slot.meaningIndex];
       const known = input.expansions?.get(target.meaningId);
+      const syllables = input.syllables?.get(target.meaningId);
       const newItemKind = known ? NEW_ITEM_KIND.EXPANSION : NEW_ITEM_KIND.NEW_WORD;
       if (slot.kind === 'learn') {
         // Placed right before the card, so nothing has shown the answer yet.
@@ -286,7 +289,7 @@ export function buildPlan(input: PlanInput): PlannedStep[] {
         const knownCheckTaskId = check ? addTask(check, TASK_PHASE.KNOWN_CHECK, newItemKind).id : undefined;
         const learn: PlannedLearn = {
           kind: 'learn', id: newId(), ordinal: steps.length, meaningId: target.meaningId, newItemKind,
-          card: { ...buildCard(target, input.ctx), newItemKind, ...(known && { knownMeanings: known }) }, firstRecallTaskId: '',
+          card: { ...buildCard(target, input.ctx), newItemKind, ...(syllables && { syllables }), ...(known && { knownMeanings: known }) }, firstRecallTaskId: '',
           ...(knownCheckTaskId && { knownCheckTaskId }),
         };
         steps.push(learn);

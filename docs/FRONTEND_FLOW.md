@@ -387,6 +387,7 @@ Response:
     "wordId": "01a0...",
     "meaningId": "01a1...",
     "word": "clarify",
+    "syllables": ["clar", "i", "fy"], // có thể vắng
     "partOfSpeech": "verb",
     "meaning": "làm rõ",
     "definition": "...",
@@ -398,6 +399,8 @@ Response:
 ```
 
 Hiển thị thẻ, người dùng bấm tiếp tục. Chỉ cần ghi nhớ `id` để đưa vào `learnStepsCompleted` khi commit. `ipa` và `audio` có thể vắng.
+
+`syllables` là `words.syllables`: từ tách theo chữ viết, ghép lại đúng bằng từ; từ một âm tiết thì có một phần tử. Chỉ để làm hiệu ứng hiện từ (app ghép các âm tiết thành từ). Vắng khi từ chưa có dữ liệu (cụm từ, từ user tự thêm, plan cũ): app dùng hiệu ứng khác.
 
 `newItemKind` (ở step và trong `card`) cho biết loại item học mới: `new_word` là nghĩa đầu tiên của một từ user chưa biết (nhãn _Từ mới_); `expansion` là một nghĩa chưa học của từ user đã biết (nhãn _Nghĩa mới của từ đã biết_). Hai loại học y hệt nhau (cùng bài, cùng luật commit, cùng "Tôi biết từ này"). `card.knownMeanings` chỉ là ngữ cảnh, app iOS không hiện. Plan cũ không có `newItemKind`: coi là `new_word`.
 
