@@ -76,7 +76,7 @@ export class AdminWordsRepository {
               with: {
                 pronunciations: { columns: { id: true, accentLocale: true, ipa: true, audioAssetKey: true } },
                 localizations: { columns: { locale: true, meaningText: true, definitionText: true, editorialState: true, origin: true, updatedAt: true } },
-                examples: { columns: { id: true, sourceText: true, targetLocator: true }, with: { localizations: { columns: { locale: true, translationText: true } } } },
+                examples: { orderBy: (e, { asc }) => asc(e.id), columns: { id: true, sourceText: true, targetLocator: true }, with: { localizations: { columns: { locale: true, translationText: true } } } },
               },
             },
           },

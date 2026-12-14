@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { and, AnyColumn, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { DB, Db, Executor } from '../../../db/db';
 import { activeMeaningPublications, exampleLocalizations, meaningLocalizations } from '../../../db/schema';
 import { MeaningSnapshot } from '../../practice-resolver/task.types';
@@ -8,7 +8,9 @@ const snapshotShape = (locale: string) => ({
   columns: { id: true, cefrLevel: true },
   with: {
     localizations: { where: eq(meaningLocalizations.locale, locale) },
+    // Ids are time-ordered, so this is the order they were written in; without it a reload shuffles them into a new revision.
     examples: {
+      orderBy: (e: { id: AnyColumn }) => asc(e.id),
       columns: { sourceText: true, targetLocator: true },
       with: { localizations: { where: eq(exampleLocalizations.locale, locale), columns: { translationText: true } } },
     },

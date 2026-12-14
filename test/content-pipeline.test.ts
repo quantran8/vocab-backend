@@ -14,6 +14,8 @@ import { entryHash } from '../src/content-pipeline/stages/review';
 import { meaningSourceHash, TARGET_LOCALES } from '../src/content-pipeline/stages/translate';
 import { translationHash } from '../src/content-pipeline/stages/translation-review';
 import { wordFormHash } from '../src/content-pipeline/stages/word-forms';
+import { AdminWordsRepository } from '../src/modules/admin/repositories/admin-words.repository';
+import { PublicationRepository } from '../src/modules/admin/repositories/publication.repository';
 import { CAPS, createHarness, Harness } from './support/app';
 
 const spec: CollectionSpec = {
@@ -115,6 +117,24 @@ describe('content pipeline load', () => {
     expect(third.published).toEqual({ ...everyLocale(4), 'en-US': 0 });
     expect(await h.count(meaningPublications)).toBe(4 * LOCALES.length + 4 * TARGET_LOCALES.length);
     expect(await h.count(activeMeaningPublications)).toBe(4 * LOCALES.length);
+  });
+
+  it('keeps a meaning\'s examples in the order they were written, whatever order the rows are stored in', async () => {
+    const entries = generated();
+    const plan = planOf(entries, translated(entries), approved(entries));
+    const [bank] = plan.meanings;
+    const second = { exampleId: newId(), text: 'The bank is in my town.', start: 4, end: 8 };
+    bank.examples = [bank.examples[0], second];
+    for (const l of bank.localizations) l.exampleTranslations = ['One.', 'Two.'];
+    await loadPlan(h.db, plan, true);
+
+    // An update moves the first example's row behind the second.
+    await h.db.update(meaningExamples).set({ meaningId: bank.meaningId }).where(eq(meaningExamples.id, bank.examples[0].exampleId));
+    const snapshot = await new PublicationRepository(h.db).findMeaningForSnapshot(bank.meaningId, 'vi-VN');
+    expect(snapshot!.examples.map((e) => e.sourceText)).toEqual(bank.examples.map((e) => e.text));
+    const { id: wordId } = (await h.first(words, eq(words.lemma, 'bank')))!;
+    const detail = await new AdminWordsRepository(h.db).findWordTree(wordId);
+    expect(detail!.types[0].meanings[0].examples.map((e) => e.sourceText)).toEqual(bank.examples.map((e) => e.text));
   });
 
   it('writes syllables and misspellings to words and each meaning\'s stress to its pronunciation, keeping misspelling ids', async () => {
