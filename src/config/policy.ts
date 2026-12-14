@@ -218,7 +218,7 @@ export const POLICY = {
   placement: { questionsPerLevel: 4, minCorrectRatio: 0.75 },
   // Level collections in the catalog [TRIAL]. levelRangeMinShare: a level joins "A1–C2" only with this share of the
   // collection's levelled words. Featured topics: the ones most typical of a level, each with at least minWords there.
-  catalog: { levelRangeMinShare: 0.02, featuredTopicsPerLevel: 3, featuredTopicMinWords: 5 },
+  catalog: { levelRangeMinShare: 0.02, featuredTopicsPerLevel: 3, featuredTopicMinWords: 5, totalsCacheMinutes: 5 },
   // Per client IP. Generous because carrier NAT puts many learners behind one address.
   rateLimit: {
     public: { max: 60, windowSeconds: 60 },

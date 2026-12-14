@@ -1,5 +1,5 @@
 import { eq } from 'drizzle-orm';
-import { appUsers, collections, userSettings } from '../src/db/schema';
+import { appUsers, collections, topicMeanings, userSettings } from '../src/db/schema';
 import { CEFR_LEVELS, ORGANIZED_BY } from '../src/common/constants/domain';
 import { POLICY } from '../src/config/policy';
 import { createHarness, Harness, seedWord } from './support/app';
@@ -92,6 +92,19 @@ describe('onboarding before sign-up', () => {
       const { body } = await h.http().get(`/v1/public/catalog/collections/${seeded.collectionId}/word-count?topicIds=${seeded.topicId}`).expect(200);
       expect(body).toEqual({ totalWords: CEFR_LEVELS.length * WORDS_PER_LEVEL });
       await h.http().get(`/v1/public/catalog/collections/${seeded.collectionId}/word-count?topicIds=nope`).expect(400);
+    });
+
+    it('caches the totals per locale and reads them again once they expire', async () => {
+      const total = async () => {
+        const { result, queries } = await h.countQueries(() => h.http().get('/v1/public/catalog/collections').expect(200));
+        return { words: result.body.collections.find((c: { id: string }) => c.id === seeded.collectionId).totalWords, queries };
+      };
+      const first = await total();
+      const [dropped] = await h.db.select({ meaningId: topicMeanings.meaningId }).from(topicMeanings).limit(1);
+      await h.db.delete(topicMeanings).where(eq(topicMeanings.meaningId, dropped.meaningId));
+      expect(await total()).toEqual({ words: first.words, queries: first.queries - 1 });
+      h.clock.advance(1);
+      expect(await total()).toEqual({ words: first.words - 1, queries: first.queries });
     });
 
     it('falls back to the default locale like a signed-in learner', async () => {

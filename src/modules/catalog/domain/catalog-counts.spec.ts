@@ -1,5 +1,5 @@
 import { CefrLevel } from '../../../common/constants/domain';
-import { catalogCounts, COUNT_GRAIN, CountGrain, CountRow } from './catalog-counts';
+import { catalogCounts, COUNT_GRAIN, CountGrain, CountRow, withLearned } from './catalog-counts';
 
 const row = (grain: CountGrain, totalWords: number, topicId: string | null = null, level: CefrLevel | null = null): CountRow => ({
   grain, collectionId: 'c', topicId, level, totalWords, learnedWords: 0, totalMeanings: totalWords, learnedMeanings: 0, lastLearnedAt: null,
@@ -52,5 +52,20 @@ describe('catalogCounts', () => {
     const { collections } = catalogCounts(rows({ t: { A1: 1, A2: 100, B1: 100, C2: 1 } }, 7));
     expect(collections.get('c')).toMatchObject({ levelRange: { from: 'A2', to: 'B1' }, unleveledWords: 7, totalWords: 209 });
     expect(collections.get('c')!.levels.map((l) => l.level)).toEqual(['A1', 'A2', 'B1', 'C2']);
+  });
+});
+
+describe('withLearned', () => {
+  it('puts progress on the matching grain only and never above the cached total', () => {
+    const totals = [row(COUNT_GRAIN.COLLECTION, 5), row(COUNT_GRAIN.TOPIC, 2, 'a'), row(COUNT_GRAIN.TOPIC, 3, 'b')];
+    const lastLearnedAt = '2026-12-01 00:00:00+00';
+    const learned = [
+      { ...row(COUNT_GRAIN.COLLECTION, 4), learnedWords: 4, learnedMeanings: 4, lastLearnedAt },
+      { ...row(COUNT_GRAIN.TOPIC, 4, 'a'), learnedWords: 4, learnedMeanings: 4, lastLearnedAt },
+      { ...row(COUNT_GRAIN.TOPIC, 1, 'new'), learnedWords: 1, learnedMeanings: 1, lastLearnedAt },
+    ];
+    expect(withLearned(totals, learned).map((r) => [r.topicId, r.totalWords, r.learnedWords, r.lastLearnedAt])).toEqual([
+      [null, 5, 4, lastLearnedAt], ['a', 2, 2, lastLearnedAt], ['b', 3, 0, null],
+    ]);
   });
 });
