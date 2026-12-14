@@ -74,11 +74,42 @@ export const CMUDICT_FIXES: Record<string, Record<string, string>> = {
   'relocate|verb': { 'R IY2 L OW1 K EY0 T': 'R IY0 L OW1 K EY0 T' },
   'unprecedented|adjective': { 'AH0 N P R EH1 S IH0 D EH2 N T IH0 D': 'AH2 N P R EH1 S IH0 D EH2 N T IH0 D' },
   'vaccination|noun': { 'V AE0 K S AH0 N EY1 SH AH0 N': 'V AE2 K S AH0 N EY1 SH AH0 N' },
+  'accelerate|verb': { 'AE0 K S EH1 L ER0 EY2 T': 'AE0 K S EH1 L AH0 R EY2 T' },
+  'acceleration|noun': { 'AE2 K S EH2 L ER0 EY1 SH AH0 N': 'AH0 K S EH2 L AH0 R EY1 SH AH0 N' },
+  'algorithm|noun': { 'AE1 L G ER0 IH2 DH AH0 M': 'AE1 L G AH0 R IH2 DH AH0 M' },
+  'consumerism|noun': { 'K AH0 N S UW1 M ER0 IH2 Z AH0 M': 'K AH0 N S UW1 M AH0 R IH2 Z AH0 M' },
+  'counterproductive|adjective': { 'K AW1 N T ER0 P R AH0 D AH2 K T IH0 V': 'K AW2 N T ER0 P R AH0 D AH1 K T IH0 V' },
+  'curriculum|noun': { 'K ER0 IH1 K Y AH0 L AH0 M': 'K AH0 R IH1 K Y AH0 L AH0 M' },
+  'deforestation|noun': { 'D IH0 F AO2 R IH0 S T EY1 SH AH0 N': 'D IY2 F AO2 R IH0 S T EY1 SH AH0 N' },
+  'differentiate|verb': {
+    'D IH2 F ER0 EH1 N SH IY0 EY2 T': 'D IH2 F AH0 R EH1 N SH IY0 EY2 T',
+    'D IH2 F ER0 EH1 N CH IY0 EY2 T': 'D IH2 F AH0 R EH1 N CH IY0 EY2 T',
+  },
+  'evaporate|verb': { 'IH0 V AE1 P ER0 EY2 T': 'IH0 V AE1 P AH0 R EY2 T' },
+  'exploration|noun': { 'EH2 K S P L ER0 EY1 SH AH0 N': 'EH2 K S P L AH0 R EY1 SH AH0 N' },
+  'extracurricular|adjective': { 'EH2 K S T R AH0 K ER0 IH1 K Y AH0 L ER0': 'EH2 K S T R AH0 K AH0 R IH1 K Y AH0 L ER0' },
+  'full-time|adjective': { 'F UH1 L T AY2 M': 'F UH2 L T AY1 M' },
+  'full-time|adverb': { 'F UH1 L T AY2 M': 'F UH2 L T AY1 M' },
+  'harassment|noun': { 'HH ER0 AE1 S M AH0 N T': 'HH AH0 R AE1 S M AH0 N T' },
+  'marine|adjective': { 'M ER0 IY1 N': 'M AH0 R IY1 N' },
+  'outweigh|verb': { 'AW1 T W EY2': 'AW2 T W EY1' },
+  'racism|noun': { 'R EY1 S IH2 Z AH0 M': 'R EY1 S IH0 Z AH0 M' },
+  'revision|noun': { 'R IY0 V IH1 ZH AH0 N': 'R IH0 V IH1 ZH AH0 N' },
+  'spiritual|adjective': { 'S P IH1 R IH0 CH UW2 AH0 L': 'S P IH1 R IH0 CH UW0 AH0 L' },
+  'terrain|noun': { 'T ER0 EY1 N': 'T AH0 R EY1 N' },
+  'theoretical|adjective': { 'TH IY2 ER0 EH1 T IH0 K AH0 L': 'TH IY2 AH0 R EH1 T IH0 K AH0 L' },
+  'undoubtedly|adverb': { 'AH0 N D AW1 T IH0 D L IY0': 'AH2 N D AW1 T IH0 D L IY0' },
+  'unemployed|adjective': { 'AH2 N EH0 M P L OY1 D': 'AH2 N IH0 M P L OY1 D' },
+  'unstable|adjective': { 'AH0 N S T EY1 B AH0 L': 'AH2 N S T EY1 B AH0 L' },
+  'vegetarian|adjective': { 'V EH2 JH AH0 T EH1 R IY2 AH0 N': 'V EH2 JH AH0 T EH1 R IY0 AH0 N' },
+  'vegetarian|noun': { 'V EH2 JH AH0 T EH1 R IY2 AH0 N': 'V EH2 JH AH0 T EH1 R IY0 AH0 N' },
   'undermine|verb': { 'AH1 N D ER0 M AY2 N': 'AH2 N D ER0 M AY1 N' },
   'unite|verb': { 'Y UW1 N AY2 T': 'Y UW0 N AY1 T' },
 };
 // Compounds whose parts the syllable rule cuts in the wrong place.
-const IPA_BOUNDARY_FIXES: Record<string, string> = { '/ˈwɜːrˌkloʊd/': '/ˈwɜːrkˌloʊd/' };
+const IPA_BOUNDARY_FIXES: Record<string, string> = {
+  '/ˈwɜːrˌkloʊd/': '/ˈwɜːrkˌloʊd/', '/ˈɑːrˌtwɜːrk/': '/ˈɑːrtˌwɜːrk/', '/ˌaʊˈtweɪ/': '/ˌaʊtˈweɪ/',
+};
 const CMUDICT_EXTRA_IPA: Record<string, string[]> = {
   'row|noun': ['/ɹaʊ/'],
   // Compounds CMUdict has only as parts.
