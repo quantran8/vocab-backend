@@ -1,0 +1,73 @@
+{
+  "sourceHash": "1547cc777ce1b8dd",
+  "collection": {
+    "title": "Vocabulário TOEIC",
+    "description": "Palavras para as situações de trabalho, negócios e viagens do TOEIC Listening and Reading, do A2 ao C1."
+  },
+  "topics": {
+    "office-documents": {
+      "title": "Escritório e documentos",
+      "description": "Arquivos, formulários, materiais e tarefas do dia a dia no escritório."
+    },
+    "meetings-communication": {
+      "title": "Reuniões e comunicação",
+      "description": "Reuniões, apresentações, pedidos e respostas."
+    },
+    "hiring-careers": {
+      "title": "Contratação e carreira",
+      "description": "Candidaturas a vagas, salário, treinamento e promoção."
+    },
+    "management-strategy": {
+      "title": "Gestão e estratégia",
+      "description": "Administração de empresas, planejamento e crescimento."
+    },
+    "sales-marketing": {
+      "title": "Vendas e marketing",
+      "description": "Clientes, publicidade e promoções."
+    },
+    "shopping-orders": {
+      "title": "Compras e pedidos",
+      "description": "Pedidos, preços, reembolsos e atendimento ao cliente."
+    },
+    "shipping-production": {
+      "title": "Transporte de cargas e produção",
+      "description": "Fabricação, armazenamento e entrega de mercadorias."
+    },
+    "finance-banking": {
+      "title": "Finanças e bancos",
+      "description": "Orçamentos, contas, empréstimos e investimentos."
+    },
+    "travel-transport": {
+      "title": "Viagens e transporte",
+      "description": "Voos, reservas, trânsito e deslocamento para o trabalho."
+    },
+    "dining-hospitality-events": {
+      "title": "Restaurantes, hotéis e eventos",
+      "description": "Restaurantes, hotéis, festas e espetáculos."
+    },
+    "property-maintenance": {
+      "title": "Imóveis e manutenção",
+      "description": "Prédios, aluguéis, reparos e construção."
+    },
+    "contracts-rules": {
+      "title": "Contratos, regras e segurança",
+      "description": "Acordos, políticas, permissões e segurança."
+    },
+    "technology-media": {
+      "title": "Tecnologia e mídia",
+      "description": "Dispositivos, software, pesquisa e imprensa."
+    },
+    "health-daily-life": {
+      "title": "Saúde e comunidade",
+      "description": "Assistência médica, clima, vida local e meio ambiente."
+    },
+    "linking-time": {
+      "title": "Conectivos e tempo",
+      "description": "Ligar ideias e dizer quando ou com que frequência."
+    },
+    "degree-description": {
+      "title": "Grau e descrição",
+      "description": "Dizer quanto, quão bem e como algo é."
+    }
+  }
+}

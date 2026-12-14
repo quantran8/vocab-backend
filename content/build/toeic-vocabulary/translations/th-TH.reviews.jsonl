@@ -1,0 +1,109 @@
+{"key":"01a2750b-88bf-7ccd-b232-18eecfe522d1","sourceHash":"bec16fc2f50c02de","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c4-779b-b669-f3ecd5a57ce9","sourceHash":"c5a742bbcaac09b4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c5-708c-932f-4f05803996b1","sourceHash":"ae931ee730a914fa","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c7-72a8-8276-b4ee6666a8a9","sourceHash":"72478bcbc88ffad0","problems":[],"model":"claude-code"}
+{"key":"01a27511-b14b-7ed0-8583-8d256de2c903","sourceHash":"0bb518e4e91a01e4","problems":[{"kind":"unnatural","note":"meaningText 「อาจมี (การเปลี่ยนแปลง)」 is built from one example ('subject to change') and puts 'change' into the meaning of 'subject'. Better general equivalent: 「มีโอกาสที่จะเกิด, เสี่ยงต่อ」"},{"kind":"example","note":"Example 2: 「มักมีโอกาสเกิดความล่าช้า」 ('often has a chance of') is not natural Thai. Better: 「เที่ยวบินในฤดูหนาวมักเสี่ยงที่จะล่าช้าเพราะหิมะตกหนัก」"}],"model":"claude-code"}
+{"key":"01a2750b-88c8-7988-bd4e-49c738afa20c","sourceHash":"8504a9c0c71a19c3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c9-753a-b1c8-363f80bf4501","sourceHash":"0f4c4f934b012390","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ca-7c17-9560-966099ee6027","sourceHash":"01b40e76585d32a8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cb-7b97-94f4-719501981883","sourceHash":"a644504058000b04","problems":[{"kind":"wrong_sense","note":"「จัดงานต้อนรับ」 means 'to hold a welcome reception', one kind of event, not 'to host an event', and fits neither example. Better meaningText: 「เป็นเจ้าภาพ, จัดงาน (ในฐานะเจ้าภาพ)」"}],"model":"claude-code"}
+{"key":"01a2750b-88ce-7bbb-bec9-fb08682a1588","sourceHash":"8257146038cdc3c1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cf-7701-a7bb-8f7020909a9a","sourceHash":"52bc5cc114a4daa0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d1-7b0f-a171-fc23a3b218ac","sourceHash":"ba0478d955917d4a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d3-720d-a379-ec8a3c3cbd24","sourceHash":"be57e9482a4cd661","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d5-7855-a230-9fd6a53e3f39","sourceHash":"66a904d3f0a567b5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d7-79ca-83c9-6891b4e1af73","sourceHash":"00ec61866ea33371","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d9-76f7-a62d-fdb2c93730cf","sourceHash":"875915a0f20d5d70","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e0-7ee2-99af-ec24597dee7f","sourceHash":"eabfde2fa02463a7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e2-7f08-82b1-bc62cf0a9dbf","sourceHash":"bfdb3973d9c2b22c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e3-71c0-8d5d-926b5190a1ce","sourceHash":"81ffb50f89123eef","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e5-72a2-8481-d927e009e08c","sourceHash":"848f94184496cfdd","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e6-743d-9ad8-f13bacc11758","sourceHash":"bc881eb90c712ef5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e7-712b-9c58-2e53467f42fc","sourceHash":"37696b689be0ed79","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e9-7097-9278-4fabb3b24b02","sourceHash":"a3d9c103b52539c1","problems":[{"kind":"example","note":"Example 2: 「ทางเมือง」 for a city government is a calque. Better: 「ทางเทศบาลจะรับข้อเสนอราคาต่ำสุดที่ตรงตามข้อกำหนดด้านความปลอดภัยทั้งหมด」"}],"model":"claude-code"}
+{"key":"01a2750b-88eb-73bd-b732-f7739bc7ba99","sourceHash":"5e9c41ad71705e2f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ec-786f-867d-2512c654f7ba","sourceHash":"380af3cd906cb364","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ed-797e-b98a-8f02ced84dc8","sourceHash":"bffbc65e12f82409","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ef-7df6-9134-64295d9fc6d4","sourceHash":"d3886bf28212e329","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f1-7902-8832-60db7ad499a3","sourceHash":"dbc5c60e1a044c33","problems":[{"kind":"example","note":"Example 1: 「ออกจากอาคารทางทางออก」 doubles ทาง and reads like a typing error. Better: 「ในกรณีเกิดเพลิงไหม้ ให้ใช้ทางออกที่ใกล้ที่สุดเพื่อออกจากอาคาร」"}],"model":"claude-code"}
+{"key":"01a2750b-88f3-7e11-9af4-2eb9a8fa26e5","sourceHash":"3b41d95c2ca190f2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f5-7e3a-8227-91c7afd644ec","sourceHash":"226cb3f0b4558218","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f7-72ac-bb92-06d6f4f4e0df","sourceHash":"1f958b413184eac2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fc-7d4d-b55d-432d72dcc7b7","sourceHash":"9bf7d46c01498802","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fe-784e-a919-c660291a0c6d","sourceHash":"00cc88980e0e7da1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ff-7bd0-8bcf-019bb9730609","sourceHash":"6c303d4f8c3bdea9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8900-736c-a4fa-036c40cdf629","sourceHash":"d3ba1283d6a6f504","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8902-7543-b7cc-6b44b408428a","sourceHash":"3cde8f9363feccc2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8903-7528-b556-85180f548a43","sourceHash":"9adedde3a72308b6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8904-7c6a-80e1-ec22f6639251","sourceHash":"0ca75a68626c2a2b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8905-7ed7-8309-700eecedccbc","sourceHash":"26dee60851dcd808","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e17533ce4e1","sourceHash":"f3975cb02fa5233d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e1aaf77354e","sourceHash":"791df3114bb435cc","problems":[{"kind":"example","note":"Example 2: 「ทางเมือง」 for the city authority is a calque. Better: 「ผู้รับเหมาเริ่มงานไม่ได้จนกว่าทางเทศบาลจะออกใบอนุญาตก่อสร้าง」"}],"model":"claude-code"}
+{"key":"01a2750b-8909-78f5-9ab9-9abd720d536e","sourceHash":"1b8097e60ba8ad17","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890a-7e82-bd1a-f4c1b3b0c0c3","sourceHash":"bc5afc901583bd53","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890c-7312-bf2d-76bec2929342","sourceHash":"5d2ac49e376a223f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890d-7b60-9262-ed935dfdc32a","sourceHash":"1dd41d287061bf8c","problems":[{"kind":"example","note":"Example 2: 「ให้คำมั่นกับทางเมือง」 is a calque for the city government. Better: 「ให้คำมั่นกับทางเทศบาลว่าจะสร้างสวนสาธารณะเล็ก ๆ ข้างศูนย์การค้าแห่งใหม่」"}],"model":"claude-code"}
+{"key":"01a2750b-890e-7bc6-905f-e1cea8279dce","sourceHash":"f2eac64eb614a562","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8910-78cc-8748-772b3810a084","sourceHash":"a277ae277af3f3a7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8915-7e13-a4f2-7ec80313d250","sourceHash":"4550b5378e22c961","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8925-7ecf-b371-593fbdf240ac","sourceHash":"daf78eb644df1903","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8927-7279-b765-b869af77f41e","sourceHash":"ddfbcb3927038980","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8928-7e80-816c-558d8e5ba003","sourceHash":"c98dd32ba0e2f0e3","problems":[{"kind":"unnatural","note":"「ที่ใช้บังคับ」 is legal wording for laws in force; a bill does not say 「ภาษีทั้งหมดที่ใช้บังคับ」. Better meaningText: 「ที่เกี่ยวข้อง, ที่ใช้ได้กับ」, and in example 1 「รวมค่าห้องและภาษีที่เกี่ยวข้องทั้งหมดแล้ว」"}],"model":"claude-code"}
+{"key":"01a2750b-892a-7119-8023-57c2c27c5d39","sourceHash":"08a0a53e184cf610","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892c-7c0e-8f43-2b52a7e3517e","sourceHash":"309a0e7498d0244f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892d-70a8-9c0c-457ea6a1f4fd","sourceHash":"b401c672b8b82382","problems":[{"kind":"wrong_sense","note":"「เริ่มใหม่อีกครั้ง」 means to start over from the beginning, but 'resume' is to go on after a pause; neither example uses it. Better meaningText: 「กลับมาดำเนินการต่อ, ทำต่อ (หลังหยุดพัก)」"}],"model":"claude-code"}
+{"key":"01a2750b-8933-7f82-8b0d-cfa90a9c1e5f","sourceHash":"05f6b1ea851d4faa","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8935-7944-94e7-aeb257ea9767","sourceHash":"cf6a52bfd2a3afc2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8936-7916-869e-5bc0be71b163","sourceHash":"688e97b75b1461e4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8937-7f31-903d-d25110a65494","sourceHash":"2f5d3a41d90bb76e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8939-7578-ae74-5517241e965f","sourceHash":"76e4c7cd8b76b9c6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893a-7be2-81da-7bf21ffa3f2f","sourceHash":"53172910a58ebe0c","problems":[{"kind":"unnatural","note":"「ผู้ฝึกสอน」 is mainly a sports coach; the person who trains new cashiers is 「ผู้ฝึกอบรม」 (compare 'training' = การฝึกอบรม). Better meaningText: 「ผู้ฝึกอบรม, เทรนเนอร์」, and in example 1 「ผู้ฝึกอบรมสาธิตให้พนักงานแคชเชียร์ใหม่ดู...」"}],"model":"claude-code"}
+{"key":"01a2750b-893b-7cb8-925f-6dc84a86f086","sourceHash":"021f484deace5490","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893c-707a-b8da-cf9bc5c51bae","sourceHash":"19ffb079293774c8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893e-78cc-878e-5ee0c1735bd2","sourceHash":"9112c20a048729b8","problems":[],"model":"claude-code"}
+{"key":"01a27511-b164-78a6-90a6-ce2e751c536d","sourceHash":"79e3d00dae78c135","problems":[{"kind":"definition","note":"「การกระทำที่ส่งเอกสาร...」 is a word-for-word copy of 'the act of sending' and is not natural Thai. Better: 「การส่งเอกสารให้แก่ผู้ที่มีหน้าที่ตรวจสอบ」"}],"model":"claude-code"}
+{"key":"01a2750b-8940-7ac1-902d-b3e33ce34210","sourceHash":"36a3bc5f4dafda4a","problems":[{"kind":"example","note":"Example 1: 「การสมัครสมาชิก」 is the act of signing up, so it cannot 'end next month'; what ends is the membership. Better: 「การเป็นสมาชิกนิตยสารของคุณจะสิ้นสุดเดือนหน้า เว้นแต่คุณจะต่ออายุ」. Add 「การเป็นสมาชิก」 to meaningText so that the card covers this use."}],"model":"claude-code"}
+{"key":"01a2750b-8941-74cf-94a5-ba81e084d4af","sourceHash":"0261c9b2ff63c386","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8942-7fe0-bf0d-5fd978e33bbc","sourceHash":"f8133cf130da6a6a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8944-7489-a71f-b11e246bbd6a","sourceHash":"a6f62f93836aff81","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8945-7b46-9f5a-c851095b8f73","sourceHash":"9a96963f121b2cc6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894a-76ea-acc9-7f3169f59a1d","sourceHash":"7299ece8b2c8aebf","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894c-7721-baf2-4636007e1453","sourceHash":"efba577e61b1f9f9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894d-7f82-b06a-e6b3cdffd62a","sourceHash":"0ea5032c3c2ae494","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894f-72ec-8e7c-4efe21815328","sourceHash":"91cf9c5481aa5be8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8951-7081-a7ab-f34fe786ed4d","sourceHash":"2882ed66235ab77c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8952-78e0-b7c3-3069b60eda08","sourceHash":"99eb0546a2d62479","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8954-718a-8547-8b57d796e2b6","sourceHash":"a8bd3cec81596e75","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8956-7ecb-a25e-966d0f0f124f","sourceHash":"530cc1fec225cb23","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8957-7616-80d0-c4fe6704a130","sourceHash":"bb2af845aeb30e35","problems":[{"kind":"unnatural","note":"「สินค้าบรรทุก」 is not a usual Thai collocation. Better meaningText: 「สินค้าขนส่ง, สินค้า (ที่ขนส่งคราวละมาก ๆ)」"}],"model":"claude-code"}
+{"key":"01a2750b-8958-7a01-a22e-fd678be8f1b5","sourceHash":"c6cb525de77f102f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895a-7d97-9319-ca54b977beb4","sourceHash":"56b4a759a29c1656","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895c-7b5e-a6cd-4db11fd903f9","sourceHash":"5f4061a8c3adddb0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895d-7f77-827f-4713a87d229d","sourceHash":"2cf7c80af808cac5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895f-77c0-b4c8-864c4c541972","sourceHash":"bdabd5513eb2e594","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8960-7427-9e7b-d4c7dcf29832","sourceHash":"88a42c922e78638b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8962-7808-84b3-c31d88ae5ebf","sourceHash":"df4d07c29d84822e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8967-77b3-abc2-af917ace968c","sourceHash":"a6f405e72c990ad1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8968-7e2a-b8a1-c8a06670908e","sourceHash":"84e7e5d434438f4b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896a-7e6e-b437-c5a18272e728","sourceHash":"03770abbc55c08fb","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896b-7391-9a09-b513a6e5ba62","sourceHash":"78510b3d3c39312c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896d-7bfa-a9e5-2c8610a0cbc6","sourceHash":"0d9ee984fac1424c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896e-754d-9cb2-eec61d29a4d2","sourceHash":"9fa414fcbeba8b07","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8970-734c-b7a5-b237599e5abe","sourceHash":"791ee13e920bb009","problems":[],"model":"claude-code"}
+{"key":"01a27511-b14b-7ed0-8583-8d256de2c903","sourceHash":"d699d697b3c08a85","problems":[{"kind":"wrong_sense","note":"\"มีโอกาสที่จะเกิด\" means \"likely to occur\" and describes the event (the change, the delay), while \"subject to\" describes the thing affected (the price, the flight). Better: \"อาจได้รับผลกระทบจาก, เสี่ยงต่อ\"."}],"model":"claude-code"}
+{"key":"01a2750b-88c8-7988-bd4e-49c738afa20c","sourceHash":"8504a9c0c71a19c3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cb-7b97-94f4-719501981883","sourceHash":"dcae04662d14cbce","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e9-7097-9278-4fabb3b24b02","sourceHash":"a18a2e9ac50227c2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88eb-73bd-b732-f7739bc7ba99","sourceHash":"5e9c41ad71705e2f","problems":[{"kind":"example","note":"Example 2: \"ประมูลงานตามสัญญาทำความสะอาดโรงเรียน\" reads as work under a contract that already exists; the company is still competing for it. Better: \"บริษัทของเรากำลังเข้าร่วมประมูลงานทำความสะอาดโรงเรียนในเมือง\""}],"model":"claude-code"}
+{"key":"01a2750b-88f1-7902-8832-60db7ad499a3","sourceHash":"4e664c5c9516bb9b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f3-7e11-9af4-2eb9a8fa26e5","sourceHash":"3b41d95c2ca190f2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e1aaf77354e","sourceHash":"65c60588c04923e1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890c-7312-bf2d-76bec2929342","sourceHash":"5d2ac49e376a223f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890d-7b60-9262-ed935dfdc32a","sourceHash":"77cc94c4956ab10e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8928-7e80-816c-558d8e5ba003","sourceHash":"905f10f0399ada78","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892d-70a8-9c0c-457ea6a1f4fd","sourceHash":"64efc37b29ed9e3c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893a-7be2-81da-7bf21ffa3f2f","sourceHash":"bddf96ce58fae7e0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893e-78cc-878e-5ee0c1735bd2","sourceHash":"9112c20a048729b8","problems":[],"model":"claude-code"}
+{"key":"01a27511-b164-78a6-90a6-ce2e751c536d","sourceHash":"7c7f4fd10f8236a4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8940-7ac1-902d-b3e33ce34210","sourceHash":"9cc7e570cebe67c9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8957-7616-80d0-c4fe6704a130","sourceHash":"15e52ab5e0c430f0","problems":[],"model":"claude-code"}

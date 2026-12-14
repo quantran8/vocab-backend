@@ -1,0 +1,73 @@
+{
+  "sourceHash": "1547cc777ce1b8dd",
+  "collection": {
+    "title": "托业词汇",
+    "description": "托业听力与阅读考试中职场、商务和旅行场景的词汇，从A2到C1。"
+  },
+  "topics": {
+    "office-documents": {
+      "title": "办公与文件",
+      "description": "文件、表格、办公用品和日常办公事务。"
+    },
+    "meetings-communication": {
+      "title": "会议与沟通",
+      "description": "会议、演示、请求和回复。"
+    },
+    "hiring-careers": {
+      "title": "招聘与职业发展",
+      "description": "求职申请、薪酬、培训和晋升。"
+    },
+    "management-strategy": {
+      "title": "管理与战略",
+      "description": "公司经营、规划和发展。"
+    },
+    "sales-marketing": {
+      "title": "销售与营销",
+      "description": "客户、广告和促销。"
+    },
+    "shopping-orders": {
+      "title": "购物与订单",
+      "description": "订单、价格、退款和客户服务。"
+    },
+    "shipping-production": {
+      "title": "运输与生产",
+      "description": "商品的制造、仓储和配送。"
+    },
+    "finance-banking": {
+      "title": "金融与银行",
+      "description": "预算、账户、贷款和投资。"
+    },
+    "travel-transport": {
+      "title": "旅行与交通",
+      "description": "航班、预订、交通和通勤。"
+    },
+    "dining-hospitality-events": {
+      "title": "餐饮、酒店与活动",
+      "description": "餐厅、酒店、聚会和演出。"
+    },
+    "property-maintenance": {
+      "title": "房产与维护",
+      "description": "建筑、租赁、维修和施工。"
+    },
+    "contracts-rules": {
+      "title": "合同、规章与安全",
+      "description": "协议、政策、许可和安全。"
+    },
+    "technology-media": {
+      "title": "科技与媒体",
+      "description": "设备、软件、研究和新闻界。"
+    },
+    "health-daily-life": {
+      "title": "健康与社区",
+      "description": "医疗、天气、本地生活和环境。"
+    },
+    "linking-time": {
+      "title": "连接词与时间词",
+      "description": "连接观点，表达时间或频率。"
+    },
+    "degree-description": {
+      "title": "程度与描述",
+      "description": "表达程度、好坏以及事物的特点。"
+    }
+  }
+}

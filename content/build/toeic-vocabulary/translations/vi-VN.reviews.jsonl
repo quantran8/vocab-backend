@@ -1,0 +1,106 @@
+{"key":"01a2750b-88bf-7ccd-b232-18eecfe522d1","sourceHash":"c73a72943dc647de","problems":[{"kind":"unnatural","note":"\"làm thủ tục (chuyến bay)\" is a verb phrase on a noun card and not how Vietnamese names airport check-in. Use \"thủ tục nhận phòng, thủ tục lên máy bay\"."},{"kind":"example","note":"Example 1: \"Thủ tục trực tuyến mở\" does not say which procedure and procedures do not \"mở\". Use \"Có thể làm thủ tục lên máy bay trực tuyến từ 24 tiếng trước giờ khởi hành.\""}],"model":"claude-code"}
+{"key":"01a2750b-88c4-779b-b669-f3ecd5a57ce9","sourceHash":"4fafd644fe0bf623","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c5-708c-932f-4f05803996b1","sourceHash":"27f1826b937e12e0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c7-72a8-8276-b4ee6666a8a9","sourceHash":"bc87a6d3b7c19a7b","problems":[],"model":"claude-code"}
+{"key":"01a27511-b14b-7ed0-8583-8d256de2c903","sourceHash":"614c55cdb292bea9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c8-7988-bd4e-49c738afa20c","sourceHash":"c69f3b70f8212dbc","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c9-753a-b1c8-363f80bf4501","sourceHash":"829e19362818c83e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ca-7c17-9560-966099ee6027","sourceHash":"c26924dbc8133172","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cb-7b97-94f4-719501981883","sourceHash":"15a651988fdc0b5c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ce-7bbb-bec9-fb08682a1588","sourceHash":"2bb6250cae917b11","problems":[{"kind":"example","note":"Example 2: \"học viên trình độ cao học ở Phòng 5\" reads as \"trình độ cao học\" (postgraduate level). Use \"còn học viên trình độ nâng cao thì học ở Phòng 5\"."}],"model":"claude-code"}
+{"key":"01a2750b-88cf-7701-a7bb-8f7020909a9a","sourceHash":"2e1f52927db1450f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d1-7b0f-a171-fc23a3b218ac","sourceHash":"e628e756603b9f90","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d3-720d-a379-ec8a3c3cbd24","sourceHash":"d5235757c4c338d5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d5-7855-a230-9fd6a53e3f39","sourceHash":"1a6c1f0c7e5f8e36","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d7-79ca-83c9-6891b4e1af73","sourceHash":"b70b613e73671022","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d9-76f7-a62d-fdb2c93730cf","sourceHash":"d82362df9b81978b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e0-7ee2-99af-ec24597dee7f","sourceHash":"7e70c6eca0a604b4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e2-7f08-82b1-bc62cf0a9dbf","sourceHash":"79fdd6fc9555383a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e3-71c0-8d5d-926b5190a1ce","sourceHash":"fc4601bc2b602db3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e5-72a2-8481-d927e009e08c","sourceHash":"757870639334f599","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e6-743d-9ad8-f13bacc11758","sourceHash":"836c6bc909ab591b","problems":[{"kind":"unnatural","note":"\"không lâu\" alone means \"not for long\", not \"soon\". Use \"sắp, ngay sau đây, không lâu nữa\"."}],"model":"claude-code"}
+{"key":"01a2750b-88e7-712b-9c58-2e53467f42fc","sourceHash":"ba71ea1d8df95ffd","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e9-7097-9278-4fabb3b24b02","sourceHash":"67d94980b15d337f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88eb-73bd-b732-f7739bc7ba99","sourceHash":"514188ffa1c15cb7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ec-786f-867d-2512c654f7ba","sourceHash":"9595c0b376ac0bae","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ed-797e-b98a-8f02ced84dc8","sourceHash":"3efed121ea918b84","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ef-7df6-9134-64295d9fc6d4","sourceHash":"6e1ff25b83b2d755","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f1-7902-8832-60db7ad499a3","sourceHash":"b132f0732e80b859","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f3-7e11-9af4-2eb9a8fa26e5","sourceHash":"81f8d01e647bd409","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f5-7e3a-8227-91c7afd644ec","sourceHash":"e2682165639ccc35","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f7-72ac-bb92-06d6f4f4e0df","sourceHash":"df564401fdf58a21","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fc-7d4d-b55d-432d72dcc7b7","sourceHash":"a356f924e4ed8a15","problems":[{"kind":"example","note":"Example 1: \"công trình xây dựng đang diễn ra\" is a wrong collocation (a công trình is a structure, it does not \"diễn ra\"). Use \"Do việc xây dựng đang diễn ra, lối vào chính sẽ đóng cửa đến tháng Sáu.\""}],"model":"claude-code"}
+{"key":"01a2750b-88fe-784e-a919-c660291a0c6d","sourceHash":"e246cadd31e1acb8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ff-7bd0-8bcf-019bb9730609","sourceHash":"0cd4044d25c05b47","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8900-736c-a4fa-036c40cdf629","sourceHash":"7846ee38792f56a3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8902-7543-b7cc-6b44b408428a","sourceHash":"ba27a9e2f86f6878","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8903-7528-b556-85180f548a43","sourceHash":"4dc961df2e3004cb","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8904-7c6a-80e1-ec22f6639251","sourceHash":"22aa38419bcb236f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8905-7ed7-8309-700eecedccbc","sourceHash":"fd2f4452b3dc90ea","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e17533ce4e1","sourceHash":"471b7a47b8df7fb5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e1aaf77354e","sourceHash":"bfc225e5361c2903","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8909-78f5-9ab9-9abd720d536e","sourceHash":"acf97ce9ee3a9413","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890a-7e82-bd1a-f4c1b3b0c0c3","sourceHash":"603039f1a44f72a7","problems":[{"kind":"example","note":"Example 1: \"sẽ hoạt động hoàn toàn\" is a word-for-word copy of \"fully operational\". Use \"Dây chuyền lắp ráp mới sẽ đi vào hoạt động toàn bộ trước cuối tháng Ba.\""}],"model":"claude-code"}
+{"key":"01a2750b-890c-7312-bf2d-76bec2929342","sourceHash":"51b7d98411328eec","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890d-7b60-9262-ed935dfdc32a","sourceHash":"29c8213c9a88b7e1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890e-7bc6-905f-e1cea8279dce","sourceHash":"65fba281ca8d8aa8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8910-78cc-8748-772b3810a084","sourceHash":"e00a641c1463bcb7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8915-7e13-a4f2-7ec80313d250","sourceHash":"bb5aa28f180b4ac9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8925-7ecf-b371-593fbdf240ac","sourceHash":"169b818f9c0acb17","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8927-7279-b765-b869af77f41e","sourceHash":"a3aee7749ab5db01","problems":[{"kind":"unnatural","note":"The word is only met in \"in accordance with\", and neither example can use \"sự tuân theo, sự phù hợp\"; both say \"theo (đúng)\". Use \"(theo) đúng, phù hợp với\", as the card for \"advance\" does with \"trước\"."}],"model":"claude-code"}
+{"key":"01a2750b-8928-7e80-816c-558d8e5ba003","sourceHash":"8366b1fa5c4e6f6c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892a-7119-8023-57c2c27c5d39","sourceHash":"2273f65575757060","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892c-7c0e-8f43-2b52a7e3517e","sourceHash":"74cf7ad634148970","problems":[{"kind":"unnatural","note":"\"tin nhắn nhắc\" is clipped and not said. Use \"lời nhắc, tin nhắn nhắc nhở\"."}],"model":"claude-code"}
+{"key":"01a2750b-892d-70a8-9c0c-457ea6a1f4fd","sourceHash":"8270c34e18e84b78","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8933-7f82-8b0d-cfa90a9c1e5f","sourceHash":"d1e8444004bb0c63","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8935-7944-94e7-aeb257ea9767","sourceHash":"68006c68be24f01e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8936-7916-869e-5bc0be71b163","sourceHash":"7d263a889d5c2b2c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8937-7f31-903d-d25110a65494","sourceHash":"2fb2c274ab3abe17","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8939-7578-ae74-5517241e965f","sourceHash":"b66a45e66cdfceb5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893a-7be2-81da-7bf21ffa3f2f","sourceHash":"f9a75ce55ffe3317","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893b-7cb8-925f-6dc84a86f086","sourceHash":"1f6dc1ac02d85144","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893c-707a-b8da-cf9bc5c51bae","sourceHash":"06e66e21a2b633b5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893e-78cc-878e-5ee0c1735bd2","sourceHash":"0e8b0848d448a2ff","problems":[{"kind":"unnatural","note":"\"tác phẩm gửi đến\" is a descriptive phrase, not a term. Use \"bài dự thi, bài nộp\"."}],"model":"claude-code"}
+{"key":"01a27511-b164-78a6-90a6-ce2e751c536d","sourceHash":"b58a678b98a1674c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8940-7ac1-902d-b3e33ce34210","sourceHash":"bbbbd2ba7ff4e2cb","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8941-74cf-94a5-ba81e084d4af","sourceHash":"16469223e70c2835","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8942-7fe0-bf0d-5fd978e33bbc","sourceHash":"b68f2cd533ed63c8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8944-7489-a71f-b11e246bbd6a","sourceHash":"6133e2e3cf42dd89","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8945-7b46-9f5a-c851095b8f73","sourceHash":"aad068188bb3b3e7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894a-76ea-acc9-7f3169f59a1d","sourceHash":"d9ade12ab0e963e7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894c-7721-baf2-4636007e1453","sourceHash":"ff56a7eb4ce8da64","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894d-7f82-b06a-e6b3cdffd62a","sourceHash":"8b0e706686465ea1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894f-72ec-8e7c-4efe21815328","sourceHash":"6852caaa873828c9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8951-7081-a7ab-f34fe786ed4d","sourceHash":"630baf6637a8aeb2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8952-78e0-b7c3-3069b60eda08","sourceHash":"359011f2dc77a9a1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8954-718a-8547-8b57d796e2b6","sourceHash":"91503440927b650d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8956-7ecb-a25e-966d0f0f124f","sourceHash":"61af16680ded4ff3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8957-7616-80d0-c4fe6704a130","sourceHash":"755eaebe976810f9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8958-7a01-a22e-fd678be8f1b5","sourceHash":"3ab5fe26721f6bbb","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895a-7d97-9319-ca54b977beb4","sourceHash":"eb769f6e461e5fa4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895c-7b5e-a6cd-4db11fd903f9","sourceHash":"a85091c938df2a94","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895d-7f77-827f-4713a87d229d","sourceHash":"d9c7cd17f50d2a87","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895f-77c0-b4c8-864c4c541972","sourceHash":"56c0a2197234895c","problems":[{"kind":"example","note":"Example 1: \"Việc lên máy bay cho chuyến bay 27 ... sẽ bắt đầu\" is stilted for an announcement. Use \"Chuyến bay 27 đi Madrid sẽ bắt đầu cho hành khách lên máy bay tại cửa số 12 sau mười phút nữa.\" Example 2: \"trước khi bắt đầu giờ lên máy bay\" should be \"trước giờ lên máy bay\"."}],"model":"claude-code"}
+{"key":"01a2750b-8960-7427-9e7b-d4c7dcf29832","sourceHash":"2a72eece1cee588f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8962-7808-84b3-c31d88ae5ebf","sourceHash":"ab621b68c9b225ab","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8967-77b3-abc2-af917ace968c","sourceHash":"27ea280d1986045c","problems":[{"kind":"example","note":"Example 1: \"đặt phòng trước hai đêm\" reads as booking two nights ahead, not a two-night stay. Use \"Tôi muốn đặt phòng hai đêm tại khách sạn của quý vị.\""}],"model":"claude-code"}
+{"key":"01a2750b-8968-7e2a-b8a1-c8a06670908e","sourceHash":"406bcf2b1fb464af","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896a-7e6e-b437-c5a18272e728","sourceHash":"bf682d9eab932cc7","problems":[{"kind":"example","note":"Example 2: \"đưa ra khoản hoàn tiền cho\" is a literal copy of \"offered refunds\". Use \"Hãng hàng không đã đề nghị trả khoản hoàn tiền cho tất cả hành khách có chuyến bay bị hủy.\""}],"model":"claude-code"}
+{"key":"01a2750b-896b-7391-9a09-b513a6e5ba62","sourceHash":"a75692f388f3905b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896d-7bfa-a9e5-2c8610a0cbc6","sourceHash":"8d8c395076312299","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896e-754d-9cb2-eec61d29a4d2","sourceHash":"b35a713ee2b53c47","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8970-734c-b7a5-b237599e5abe","sourceHash":"ebe662f4b2fb5eb5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88bf-7ccd-b232-18eecfe522d1","sourceHash":"659cc386057a3a01","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ce-7bbb-bec9-fb08682a1588","sourceHash":"b800b2a39c2bd6f8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cf-7701-a7bb-8f7020909a9a","sourceHash":"2e1f52927db1450f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e6-743d-9ad8-f13bacc11758","sourceHash":"d51e940fbef1d602","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fc-7d4d-b55d-432d72dcc7b7","sourceHash":"f5db207693c2e976","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890a-7e82-bd1a-f4c1b3b0c0c3","sourceHash":"04af602dbf4f1e96","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8927-7279-b765-b869af77f41e","sourceHash":"d22f644665c1b96b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892c-7c0e-8f43-2b52a7e3517e","sourceHash":"7c6b30e0e1c8bcd3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893e-78cc-878e-5ee0c1735bd2","sourceHash":"c4db391af05acb5d","problems":[],"model":"claude-code"}
+{"key":"01a27511-b164-78a6-90a6-ce2e751c536d","sourceHash":"b58a678b98a1674c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895f-77c0-b4c8-864c4c541972","sourceHash":"45e26a6b3e2c991b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8967-77b3-abc2-af917ace968c","sourceHash":"023cd631d78075b4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896a-7e6e-b437-c5a18272e728","sourceHash":"f9333f8d0f1d4ead","problems":[{"kind":"example","note":"Example 2: \"đã đề nghị trả khoản hoàn tiền\" is redundant (trả + hoàn) and no Vietnamese editor would write it. Better: \"Hãng hàng không đã đề nghị hoàn lại tiền cho tất cả hành khách có chuyến bay bị hủy.\""}],"model":"claude-code"}
+{"key":"01a2750b-896b-7391-9a09-b513a6e5ba62","sourceHash":"a75692f388f3905b","problems":[],"model":"claude-code"}

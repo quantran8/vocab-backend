@@ -30,3 +30,5 @@
 {"key":"planner","sourceHash":"b61f7c8783da55a7","model":"claude-code","tiers":{"01a2750b-8d65-7f64-8131-bb766c0bb1e2":"common","01a2750b-8d66-7629-9640-0b902a62d8b0":"core"}}
 {"key":"appraisal","sourceHash":"3667e7d0f9455a3e","model":"claude-code","tiers":{"01a2750b-8d88-7b99-8b53-4b6d7dcc570e":"core","01a2750b-8d8b-7bc5-b211-372830f9a1b8":"common"}}
 {"key":"photocopy","sourceHash":"034b216eb2b84cea","model":"claude-code","tiers":{"01a2750b-8e27-7700-a00d-d773b8e556ea":"core","01a2750b-8e28-76b7-bd04-d1b623383767":"common"}}
+{"key":"payable","sourceHash":"d07d983e83404f26","model":"claude-code","tiers":{"01a27517-75d1-7588-8fdf-0831379d59da":"core","01a2751d-9336-7abc-b138-8708cec52fe6":"common"}}
+{"key":"diner","sourceHash":"a6ab2568e458b341","model":"claude-code","tiers":{"01a27517-75d8-71a7-96fe-dc5322324c9f":"core","01a2751d-9339-7210-b530-171a2c363667":"common"}}

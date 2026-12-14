@@ -1,0 +1,101 @@
+{"key":"01a2750b-88bf-7ccd-b232-18eecfe522d1","sourceHash":"3d2de5e9fa7d6029","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c4-779b-b669-f3ecd5a57ce9","sourceHash":"b1f1ac0d09995eab","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c5-708c-932f-4f05803996b1","sourceHash":"27a2a56351b1dbce","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c7-72a8-8276-b4ee6666a8a9","sourceHash":"731f063cee31dd98","problems":[],"model":"claude-code"}
+{"key":"01a27511-b14b-7ed0-8583-8d256de2c903","sourceHash":"57fd73105ab9a8ec","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c8-7988-bd4e-49c738afa20c","sourceHash":"41d94a7be4db9c92","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c9-753a-b1c8-363f80bf4501","sourceHash":"90368632fd499c54","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ca-7c17-9560-966099ee6027","sourceHash":"375242ca1b03a0ff","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cb-7b97-94f4-719501981883","sourceHash":"9851f3b8ff3381e3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ce-7bbb-bec9-fb08682a1588","sourceHash":"6d6f87cb173e89a7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cf-7701-a7bb-8f7020909a9a","sourceHash":"ecf7f4f901427215","problems":[{"kind":"definition","note":"\"最发达的理念、方法\" is a wrong collocation: 发达 describes economies, industries or muscles, not ideas or methods. Better: \"采用最新、最前沿的理念、方法或设备的。\""}],"model":"claude-code"}
+{"key":"01a2750b-88d1-7b0f-a171-fc23a3b218ac","sourceHash":"b695b412ed374b60","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d3-720d-a379-ec8a3c3cbd24","sourceHash":"790c2c2c00ee632b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d5-7855-a230-9fd6a53e3f39","sourceHash":"59118b82efeb43b2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d7-79ca-83c9-6891b4e1af73","sourceHash":"230552ef48b1fec5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d9-76f7-a62d-fdb2c93730cf","sourceHash":"bbd7cee24f01c0e7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e0-7ee2-99af-ec24597dee7f","sourceHash":"8a18ee9f8365ca03","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e2-7f08-82b1-bc62cf0a9dbf","sourceHash":"4493300f20242c5e","problems":[{"kind":"example","note":"Example 1: \"满五十美元以上\" is a redundant, faulty pattern (满 and 以上 say the same thing). Better: \"订单金额超过五十美元，全国各地均可免费配送。\""}],"model":"claude-code"}
+{"key":"01a2750b-88e3-71c0-8d5d-926b5190a1ce","sourceHash":"a20d9e421f30ae31","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e5-72a2-8481-d927e009e08c","sourceHash":"94e46145ec953e59","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e6-743d-9ad8-f13bacc11758","sourceHash":"ee54e47d4a978945","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e7-712b-9c58-2e53467f42fc","sourceHash":"4923b996b1b3edd3","problems":[{"kind":"example","note":"Example 2: \"完全合格的技工\" is a calque of \"fully qualified\"; Chinese does not grade 合格 like this for people. Better: \"我们修理厂的所有维修工作都由具备专业资格的技工完成。\""}],"model":"claude-code"}
+{"key":"01a2750b-88e9-7097-9278-4fabb3b24b02","sourceHash":"6c7175dc5cfb5e8a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88eb-73bd-b732-f7739bc7ba99","sourceHash":"39a59958269e878e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ec-786f-867d-2512c654f7ba","sourceHash":"85968b6eb88b11e5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ed-797e-b98a-8f02ced84dc8","sourceHash":"c1870333ecb6a927","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ef-7df6-9134-64295d9fc6d4","sourceHash":"29457eca8437298f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f1-7902-8832-60db7ad499a3","sourceHash":"95b83d8db364fbe9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f3-7e11-9af4-2eb9a8fa26e5","sourceHash":"7910d0dc734d9ad5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f5-7e3a-8227-91c7afd644ec","sourceHash":"c8b0453bee7fbc77","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f7-72ac-bb92-06d6f4f4e0df","sourceHash":"ec1875e64db6d2b9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fc-7d4d-b55d-432d72dcc7b7","sourceHash":"7c9b6eda88a217b6","problems":[{"kind":"example","note":"Example 1: \"由于正在进行的施工\" is a word-for-word calque. Better: \"由于施工仍在进行，正门将关闭到六月。\""}],"model":"claude-code"}
+{"key":"01a2750b-88fe-784e-a919-c660291a0c6d","sourceHash":"ad91162f349b7a54","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ff-7bd0-8bcf-019bb9730609","sourceHash":"9742513c4bfd5304","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8900-736c-a4fa-036c40cdf629","sourceHash":"d13e8da31f281f15","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8902-7543-b7cc-6b44b408428a","sourceHash":"d0a40c440ce4b932","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8903-7528-b556-85180f548a43","sourceHash":"ff8c47a6e695e20c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8904-7c6a-80e1-ec22f6639251","sourceHash":"4087e7135162d516","problems":[{"kind":"unnatural","note":"\"仅仅\" means \"merely, no more than\", not \"only for this group\"; it cannot be used in either example, which rightly say 仅供 and 专供. Better: \"专门，仅限，独家\"."}],"model":"claude-code"}
+{"key":"01a2750b-8905-7ed7-8309-700eecedccbc","sourceHash":"2236067c0c358781","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e17533ce4e1","sourceHash":"08aa9ab6ddfc9155","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e1aaf77354e","sourceHash":"c29820c0ba120e67","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8909-78f5-9ab9-9abd720d536e","sourceHash":"2bdeceb94a7b1686","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890a-7e82-bd1a-f4c1b3b0c0c3","sourceHash":"6af52328e0d46d5c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890c-7312-bf2d-76bec2929342","sourceHash":"c4aa192f9a5c8709","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890d-7b60-9262-ed935dfdc32a","sourceHash":"b18f3cb26e37eaaa","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890e-7bc6-905f-e1cea8279dce","sourceHash":"b43892949ecbdfff","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8910-78cc-8748-772b3810a084","sourceHash":"9f50047d77c69946","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8915-7e13-a4f2-7ec80313d250","sourceHash":"48b249d3b075133a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8925-7ecf-b371-593fbdf240ac","sourceHash":"de983393c801290b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8927-7279-b765-b869af77f41e","sourceHash":"3f62d5cf265dccb6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8928-7e80-816c-558d8e5ba003","sourceHash":"9f1ad22fd2186bea","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892a-7119-8023-57c2c27c5d39","sourceHash":"6d94e14a13a88120","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892c-7c0e-8f43-2b52a7e3517e","sourceHash":"ec032651760ecc91","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892d-70a8-9c0c-457ea6a1f4fd","sourceHash":"71a9c72ef1df97f2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8933-7f82-8b0d-cfa90a9c1e5f","sourceHash":"04e16d2573be405e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8935-7944-94e7-aeb257ea9767","sourceHash":"07ac38c68360696f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8936-7916-869e-5bc0be71b163","sourceHash":"60b0a53b54a40a20","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8937-7f31-903d-d25110a65494","sourceHash":"41195fff11d07e90","problems":[{"kind":"example","note":"Example 2: \"等待演讲者能于5月5日前来的确认\" is a calque with a heavy modifier, and \"5月5日前来\" can be misread as \"come before May 5\". Better: \"我们仍在等待演讲者确认能在5月5日到场。\""}],"model":"claude-code"}
+{"key":"01a2750b-8939-7578-ae74-5517241e965f","sourceHash":"ae4a2b94ea0c4e1d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893a-7be2-81da-7bf21ffa3f2f","sourceHash":"9a319687659600d1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893b-7cb8-925f-6dc84a86f086","sourceHash":"58e4b2691ad5282b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893c-707a-b8da-cf9bc5c51bae","sourceHash":"fbb9ebbc1b14c048","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893e-78cc-878e-5ee0c1735bd2","sourceHash":"fae9aa6207ac9978","problems":[],"model":"claude-code"}
+{"key":"01a27511-b164-78a6-90a6-ce2e751c536d","sourceHash":"854b5c7cedcf047d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8940-7ac1-902d-b3e33ce34210","sourceHash":"8920351e3b011653","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8941-74cf-94a5-ba81e084d4af","sourceHash":"bde3595d04fab0fe","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8942-7fe0-bf0d-5fd978e33bbc","sourceHash":"b988b4a27354a714","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8944-7489-a71f-b11e246bbd6a","sourceHash":"eaf75a0cb1b334f6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8945-7b46-9f5a-c851095b8f73","sourceHash":"2c4fe3afea51a35a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894a-76ea-acc9-7f3169f59a1d","sourceHash":"37707560e36243b3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894c-7721-baf2-4636007e1453","sourceHash":"83e02ca158c9151b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894d-7f82-b06a-e6b3cdffd62a","sourceHash":"73b138e43b58c082","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894f-72ec-8e7c-4efe21815328","sourceHash":"9e510d2629cf5695","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8951-7081-a7ab-f34fe786ed4d","sourceHash":"fe96cb45763907f2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8952-78e0-b7c3-3069b60eda08","sourceHash":"a61af03e1ec3fd47","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8954-718a-8547-8b57d796e2b6","sourceHash":"73471dc14b189c5a","problems":[{"kind":"example","note":"Example 2: \"并通过邮寄收到它\" is translated word for word and unnatural. Better: \"有5,000多人订阅这本杂志，杂志会邮寄到他们手中。\""}],"model":"claude-code"}
+{"key":"01a2750b-8956-7ecb-a25e-966d0f0f124f","sourceHash":"c676e0d571571eac","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8957-7616-80d0-c4fe6704a130","sourceHash":"7f2a272d0c476b1b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8958-7a01-a22e-fd678be8f1b5","sourceHash":"5ff268ce1e063ed1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895a-7d97-9319-ca54b977beb4","sourceHash":"dff5fdfa672183c2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895c-7b5e-a6cd-4db11fd903f9","sourceHash":"69ae14d181520da2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895d-7f77-827f-4713a87d229d","sourceHash":"2e6d7953d4087fac","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895f-77c0-b4c8-864c4c541972","sourceHash":"c3a8305597c0c6f6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8960-7427-9e7b-d4c7dcf29832","sourceHash":"1babce7ce0d98e01","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8962-7808-84b3-c31d88ae5ebf","sourceHash":"63a860de7a4c7b0f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8967-77b3-abc2-af917ace968c","sourceHash":"22d0fc0a2e30689b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8968-7e2a-b8a1-c8a06670908e","sourceHash":"a075be7d198acec3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896a-7e6e-b437-c5a18272e728","sourceHash":"be12117b7e3573d6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896b-7391-9a09-b513a6e5ba62","sourceHash":"8ea0fd1030598e8d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896d-7bfa-a9e5-2c8610a0cbc6","sourceHash":"44beab1b31876498","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896e-754d-9cb2-eec61d29a4d2","sourceHash":"7a03326093fab9a1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8970-734c-b7a5-b237599e5abe","sourceHash":"4fb1cb21532deefc","problems":[{"kind":"example","note":"Example 1: \"研讨会是非强制参加的\" is not natural Chinese. Better: \"星期五的研讨会可自愿参加，有兴趣再来即可。\""}],"model":"claude-code"}
+{"key":"01a2750b-88ce-7bbb-bec9-fb08682a1588","sourceHash":"6d6f87cb173e89a7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cf-7701-a7bb-8f7020909a9a","sourceHash":"a59fb5b43598305c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e2-7f08-82b1-bc62cf0a9dbf","sourceHash":"95ddad18dee598d1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e7-712b-9c58-2e53467f42fc","sourceHash":"0fa76c23bfaf0b94","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fc-7d4d-b55d-432d72dcc7b7","sourceHash":"91597681a4d42534","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8904-7c6a-80e1-ec22f6639251","sourceHash":"819d0c06bf9b395e","problems":[{"kind":"definition","note":"The sentence has no verb after 只为/只由, so it is incomplete: \"只为或只由特定的人、群体、地点或事物，而不包括其他。\" Better: \"仅供特定的人、群体、地点或事物使用，或仅由其进行，而不包括其他。\""}],"model":"claude-code"}
+{"key":"01a2750b-8937-7f31-903d-d25110a65494","sourceHash":"543a00f7d4269f13","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8954-718a-8547-8b57d796e2b6","sourceHash":"cab0a80db543fe0e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8970-734c-b7a5-b237599e5abe","sourceHash":"feb161df7a59b98a","problems":[],"model":"claude-code"}

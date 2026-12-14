@@ -1,0 +1,73 @@
+{
+  "sourceHash": "1547cc777ce1b8dd",
+  "collection": {
+    "title": "TOEIC 어휘",
+    "description": "TOEIC 듣기·읽기에 나오는 직장, 비즈니스, 여행 상황의 단어를 A2부터 C1까지 담았어요."
+  },
+  "topics": {
+    "office-documents": {
+      "title": "사무실·문서",
+      "description": "파일, 양식, 사무용품과 일상적인 사무 업무."
+    },
+    "meetings-communication": {
+      "title": "회의·커뮤니케이션",
+      "description": "회의, 발표, 요청과 답변."
+    },
+    "hiring-careers": {
+      "title": "채용·커리어",
+      "description": "입사 지원, 급여, 교육과 승진."
+    },
+    "management-strategy": {
+      "title": "경영·전략",
+      "description": "회사 운영, 계획과 성장."
+    },
+    "sales-marketing": {
+      "title": "영업·마케팅",
+      "description": "고객, 광고와 판촉."
+    },
+    "shopping-orders": {
+      "title": "쇼핑·주문",
+      "description": "주문, 가격, 환불과 고객 서비스."
+    },
+    "shipping-production": {
+      "title": "배송·생산",
+      "description": "상품의 제조, 보관과 배송."
+    },
+    "finance-banking": {
+      "title": "금융·은행",
+      "description": "예산, 계좌, 대출과 투자."
+    },
+    "travel-transport": {
+      "title": "여행·교통",
+      "description": "항공편, 예약, 교통과 통근."
+    },
+    "dining-hospitality-events": {
+      "title": "외식·호텔·행사",
+      "description": "식당, 호텔, 파티와 공연."
+    },
+    "property-maintenance": {
+      "title": "부동산·유지 보수",
+      "description": "건물, 임대, 수리와 건설."
+    },
+    "contracts-rules": {
+      "title": "계약·규정·안전",
+      "description": "합의, 방침, 허가와 안전."
+    },
+    "technology-media": {
+      "title": "기술·미디어",
+      "description": "기기, 소프트웨어, 연구와 언론."
+    },
+    "health-daily-life": {
+      "title": "건강·지역 사회",
+      "description": "의료, 날씨, 지역 생활과 환경."
+    },
+    "linking-time": {
+      "title": "연결어·시간 표현",
+      "description": "생각을 연결하고 시기나 빈도를 나타내는 말."
+    },
+    "degree-description": {
+      "title": "정도·묘사",
+      "description": "얼마나 많은지, 얼마나 잘하는지, 어떤 모습인지 나타내는 말."
+    }
+  }
+}

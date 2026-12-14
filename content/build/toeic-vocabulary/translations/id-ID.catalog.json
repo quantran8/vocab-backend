@@ -1,0 +1,73 @@
+{
+  "sourceHash": "1547cc777ce1b8dd",
+  "collection": {
+    "title": "Kosakata TOEIC",
+    "description": "Kata-kata untuk situasi kerja, bisnis, dan perjalanan dalam TOEIC Listening and Reading, dari A2 hingga C1."
+  },
+  "topics": {
+    "office-documents": {
+      "title": "Kantor & Dokumen",
+      "description": "Berkas, formulir, perlengkapan, dan tugas kantor sehari-hari."
+    },
+    "meetings-communication": {
+      "title": "Rapat & Komunikasi",
+      "description": "Rapat, presentasi, permintaan, dan balasan."
+    },
+    "hiring-careers": {
+      "title": "Rekrutmen & Karier",
+      "description": "Lamaran kerja, gaji, pelatihan, dan promosi jabatan."
+    },
+    "management-strategy": {
+      "title": "Manajemen & Strategi",
+      "description": "Menjalankan perusahaan, perencanaan, dan pertumbuhan."
+    },
+    "sales-marketing": {
+      "title": "Penjualan & Pemasaran",
+      "description": "Pelanggan, iklan, dan promosi."
+    },
+    "shopping-orders": {
+      "title": "Belanja & Pesanan",
+      "description": "Pesanan, harga, pengembalian dana, dan layanan pelanggan."
+    },
+    "shipping-production": {
+      "title": "Pengiriman & Produksi",
+      "description": "Membuat, menyimpan, dan mengirimkan barang."
+    },
+    "finance-banking": {
+      "title": "Keuangan & Perbankan",
+      "description": "Anggaran, rekening, pinjaman, dan investasi."
+    },
+    "travel-transport": {
+      "title": "Perjalanan & Transportasi",
+      "description": "Penerbangan, pemesanan, lalu lintas, dan perjalanan ke tempat kerja."
+    },
+    "dining-hospitality-events": {
+      "title": "Restoran, Hotel & Acara",
+      "description": "Restoran, hotel, pesta, dan pertunjukan."
+    },
+    "property-maintenance": {
+      "title": "Properti & Pemeliharaan",
+      "description": "Bangunan, penyewaan, perbaikan, dan konstruksi."
+    },
+    "contracts-rules": {
+      "title": "Kontrak, Aturan & Keselamatan",
+      "description": "Perjanjian, kebijakan, izin, dan keselamatan."
+    },
+    "technology-media": {
+      "title": "Teknologi & Media",
+      "description": "Perangkat, perangkat lunak, riset, dan pers."
+    },
+    "health-daily-life": {
+      "title": "Kesehatan & Komunitas",
+      "description": "Layanan kesehatan, cuaca, kehidupan setempat, dan lingkungan."
+    },
+    "linking-time": {
+      "title": "Kata Penghubung & Waktu",
+      "description": "Menghubungkan gagasan serta menyatakan kapan atau seberapa sering."
+    },
+    "degree-description": {
+      "title": "Tingkat & Deskripsi",
+      "description": "Menyatakan seberapa banyak, seberapa baik, dan seperti apa sesuatu."
+    }
+  }
+}

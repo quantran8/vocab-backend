@@ -573,3 +573,20 @@
 {"key":"qualification|noun","sourceHash":"af0eb4737beb3be9","model":"claude-code","problems":[]}
 {"key":"admission|noun","sourceHash":"bdf2f7ec92fa38a6","model":"claude-code","problems":[]}
 {"key":"rebate|noun","sourceHash":"af0361b046862101","model":"claude-code","problems":[]}
+{"key":"payable|adjective","sourceHash":"62ecff8fed1214bb","model":"claude-code","problems":[{"key":"payable|adjective","gloss":"that must be paid","kind":"merged","note":"Two uses are joined: money that is due (payable within 30 days) and a check with a name on it showing who gets the money (make a check payable to someone). The check example says nothing about an obligation or a time, and needs a different translation. Split them. 1: gloss \"that must be paid\", definition \"That must be paid, usually by a particular date.\", with the invoice example and \"A deposit of $200 is payable when you sign the lease.\" 2: gloss \"made out to someone\", definition \"Used for a check that has the name of the person or company who will receive the money.\", with the Riverside Community Center example and \"Checks should be made payable to the hotel, not to the manager.\""}]}
+{"key":"paycheck|noun","sourceHash":"473dbea31b5969c6","model":"claude-code","problems":[]}
+{"key":"dine|verb","sourceHash":"5eb5144e32f89798","model":"claude-code","problems":[]}
+{"key":"diner|noun","sourceHash":"ff0bc4871fa6d653","model":"claude-code","problems":[{"key":"diner|noun","gloss":null,"kind":"missing_core","note":"Add the common American meaning, which travel and restaurant texts use and learners would translate with a different word: gloss \"small casual restaurant\", definition \"A small restaurant that serves simple, cheap meals.\", B2, with examples such as \"We stopped at a diner near the highway for pancakes and coffee.\" and \"The diner across from the office opens at 6 a.m. for breakfast.\" The entry has room for it."}]}
+{"key":"expiration|noun","sourceHash":"f6e38538cad87da8","model":"claude-code","problems":[]}
+{"key":"postpone|verb","sourceHash":"823f0b79791272b7","model":"claude-code","problems":[]}
+{"key":"urgently|adverb","sourceHash":"742324848bd80a94","model":"claude-code","problems":[]}
+{"key":"voucher|noun","sourceHash":"ebd2f32d77a5825f","model":"claude-code","problems":[]}
+{"key":"tentative|adjective","sourceHash":"5085eadab33539ae","model":"claude-code","problems":[]}
+{"key":"cafeteria|noun","sourceHash":"05cc5a4917fa402a","model":"claude-code","problems":[]}
+{"key":"commuter|noun","sourceHash":"9af0cdfc6717fb2b","model":"claude-code","problems":[]}
+{"key":"proficiency|noun","sourceHash":"016c1575169740d8","model":"claude-code","problems":[]}
+{"key":"prescribe|verb","sourceHash":"8cbe513301dc5904","model":"claude-code","problems":[]}
+{"key":"brochure|noun","sourceHash":"47196573db02387e","model":"claude-code","problems":[]}
+{"key":"plumber|noun","sourceHash":"cb7b51ed5b69dc6a","model":"claude-code","problems":[]}
+{"key":"payable|adjective","sourceHash":"302fb05141ccf844","model":"claude-code","problems":[]}
+{"key":"diner|noun","sourceHash":"7512fc4804420805","model":"claude-code","problems":[]}

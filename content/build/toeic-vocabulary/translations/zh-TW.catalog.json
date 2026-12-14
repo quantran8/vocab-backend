@@ -1,0 +1,73 @@
+{
+  "sourceHash": "1547cc777ce1b8dd",
+  "collection": {
+    "title": "多益單字",
+    "description": "多益聽力與閱讀測驗中職場、商務和旅遊情境的單字，從A2到C1。"
+  },
+  "topics": {
+    "office-documents": {
+      "title": "辦公室與文件",
+      "description": "檔案、表格、辦公用品和日常辦公事務。"
+    },
+    "meetings-communication": {
+      "title": "會議與溝通",
+      "description": "會議、簡報、請求和回覆。"
+    },
+    "hiring-careers": {
+      "title": "招募與職涯",
+      "description": "求職應徵、薪資、培訓和升遷。"
+    },
+    "management-strategy": {
+      "title": "管理與策略",
+      "description": "公司經營、規劃和成長。"
+    },
+    "sales-marketing": {
+      "title": "銷售與行銷",
+      "description": "顧客、廣告和促銷。"
+    },
+    "shopping-orders": {
+      "title": "購物與訂單",
+      "description": "訂單、價格、退款和客戶服務。"
+    },
+    "shipping-production": {
+      "title": "運送與生產",
+      "description": "商品的製造、倉儲和配送。"
+    },
+    "finance-banking": {
+      "title": "金融與銀行",
+      "description": "預算、帳戶、貸款和投資。"
+    },
+    "travel-transport": {
+      "title": "旅遊與交通",
+      "description": "航班、預訂、交通和通勤。"
+    },
+    "dining-hospitality-events": {
+      "title": "餐飲、飯店與活動",
+      "description": "餐廳、飯店、派對和表演。"
+    },
+    "property-maintenance": {
+      "title": "房地產與維修",
+      "description": "建築物、租賃、修繕和施工。"
+    },
+    "contracts-rules": {
+      "title": "合約、規定與安全",
+      "description": "協議、政策、許可和安全。"
+    },
+    "technology-media": {
+      "title": "科技與媒體",
+      "description": "裝置、軟體、研究和新聞界。"
+    },
+    "health-daily-life": {
+      "title": "健康與社區",
+      "description": "醫療保健、天氣、在地生活和環境。"
+    },
+    "linking-time": {
+      "title": "連接詞與時間詞",
+      "description": "連接想法，表達時間或頻率。"
+    },
+    "degree-description": {
+      "title": "程度與描述",
+      "description": "表達程度、好壞以及事物的特色。"
+    }
+  }
+}
