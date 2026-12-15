@@ -28,7 +28,7 @@ import { wordFormReviewStore, wordFormStore } from './word-forms';
 function reusedMeanings(spec: CollectionSpec, lexicon: Lexicon, locales: readonly string[]): { meanings: PlannedMeaning[]; missing: number } {
   const wanted = new Set(lexicon.entries.filter((e) => spec.select(e)).map((e) => e.key));
   const rows = spec.reuseFrom ? [...reuseStore(spec).rows.values()].filter((r) => wanted.has(r.key) && r.meanings.length > 0) : [];
-  const loadable = new Map([...new Set(rows.map((r) => r.from))].flatMap((from) => planFromBuild(collectionBySlug(from), locales).meanings.map((m) => [m.meaningId, m] as const)));
+  const loadable = new Map((rows.length ? spec.reuseFrom ?? [] : []).flatMap((from) => planFromBuild(collectionBySlug(from), locales).meanings.map((m) => [m.meaningId, m] as const)));
   const picks = rows.flatMap((r) => r.meanings);
   const meanings = picks.flatMap(({ meaningId, topic }) => { const m = loadable.get(meaningId); return m ? [{ ...m, topic }] : []; });
   return { meanings, missing: picks.length - meanings.length };

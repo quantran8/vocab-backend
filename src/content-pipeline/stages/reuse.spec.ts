@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ReuseInput, reuseProblems, toReusedEntries } from './reuse';
+import { GeneratedEntry } from '../build.types';
+import { mergeTaught, ReuseInput, reuseProblems, toReusedEntries } from './reuse';
 
 const input: ReuseInput = {
   topics: [],
@@ -30,5 +31,15 @@ describe('reuse', () => {
     expect(toReusedEntries(input, pick('m2'), 'm')).toEqual([
       { key: 'climb|verb', from: 'essential-english', meanings: [{ meaningId: 'm2', topic: 'data-trends' }], model: 'm' },
     ]);
+  });
+
+  it('offers the meanings of every source, not only the first that teaches the word', () => {
+    const entry = (...ids: string[]) => ({ key: 'absorb|verb', meanings: ids.map((meaningId) => ({ meaningId })) }) as unknown as GeneratedEntry;
+    const taught = mergeTaught([
+      { from: 'business-english', entries: [entry('cost')] },
+      { from: 'ielts-vocabulary', entries: [entry('cost', 'liquid')] },
+    ]).get('absorb|verb')!;
+    expect(taught.from).toBe('business-english');
+    expect(taught.generated.meanings.map((m) => m.meaningId)).toEqual(['cost', 'liquid']);
   });
 });

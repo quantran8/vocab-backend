@@ -14,16 +14,26 @@ export function pendingReuse(spec: CollectionSpec, lexicon: Lexicon): ReuseCandi
   if (!spec.reuseFrom) return [];
   const decided = reuseStore(spec).rows;
   const own = new JsonlStore<GeneratedEntry>(generatedPath(spec)).rows;
-  const taught = new Map<string, { from: string; generated: GeneratedEntry }>();
-  for (const from of spec.reuseFrom) {
-    for (const generated of currentEntries(collectionBySlug(from), lexicon)) {
-      if (generated.meanings.length > 0 && !taught.has(generated.key)) taught.set(generated.key, { from, generated });
-    }
-  }
+  const taught = mergeTaught(spec.reuseFrom.map((from) => ({ from, entries: currentEntries(collectionBySlug(from), lexicon) })));
   return lexicon.entries.flatMap((entry) => {
     const hit = taught.get(entry.key);
     return hit && spec.select(entry) && !decided.has(entry.key) && !own.has(entry.key) ? [{ entry, ...hit }] : [];
   });
+}
+
+/** Every source's meanings of an entry, so a sense only a later source teaches is offered too; `from` is the first source. */
+export function mergeTaught(sources: { from: string; entries: GeneratedEntry[] }[]): Map<string, { from: string; generated: GeneratedEntry }> {
+  const taught = new Map<string, { from: string; generated: GeneratedEntry }>();
+  for (const { from, entries } of sources) {
+    for (const generated of entries) {
+      if (generated.meanings.length === 0) continue;
+      const hit = taught.get(generated.key);
+      if (!hit) { taught.set(generated.key, { from, generated }); continue; }
+      const seen = new Set(hit.generated.meanings.map((m) => m.meaningId));
+      hit.generated = { ...hit.generated, meanings: [...hit.generated.meanings, ...generated.meanings.filter((m) => !seen.has(m.meaningId))] };
+    }
+  }
+  return taught;
 }
 
 export interface TaughtCard { from: string; entry: GeneratedEntry; m: GeneratedMeaning }
