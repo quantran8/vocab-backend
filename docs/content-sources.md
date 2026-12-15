@@ -119,6 +119,18 @@ loads of, don't mention it, never mind, on purpose, would rather, make sense, be
 CEFR-J xếp số đếm, *be/do/have*, động từ khuyết thiếu, mạo từ và *every* vào từ loại pipeline chưa hỗ trợ (`number`,
 `modal auxiliary`, `determiner`…), còn *okay* không có trong CEFR-J.
 
+### Academic English
+
+Danh sách đã duyệt ở `content/wordlists/academic-english.tsv`, cùng định dạng với IELTS/TOEIC (chưa lập). Không chọn bằng luật
+như Daily, vì 211/957 từ NAWL (*adjacent, aggregate, array, cue, defect*) không có level trong CEFR-J/OVP nên chỉ vào lexicon
+qua danh sách có level AI gán. Trong 787 mục NAWL đã có trong lexicon, 535 mục bộ khác đã dạy (IELTS 371), nên dùng lại nghĩa.
+
+- **Nguồn:** NAWL, cùng từ NGSL dùng nhiều trong văn học thuật (*analysis, evidence, theory*) mà Essential đã dạy.
+- **Khác IELTS:** IELTS chia topic theo chủ đề đề thi; Academic chia theo chức năng học thuật (13 topic: nghiên cứu, số liệu,
+  phân tích, lập luận, nhân quả, quá trình, phân loại, mức độ và độ chắc chắn, viết và trình bày, đời sống đại học, và ba khối
+  ngành). Câu ví dụ theo văn bài báo, bài giảng, tiểu luận.
+- **Chọn từ, level, ưu tiên:** như IELTS (hai lượt AI độc lập, `core`/`extended`/`recognition`).
+
 ### TOEFL
 
 Không có danh sách TOEFL chính thức hay danh sách mở nào. Lập danh sách theo cách của IELTS (mục dưới), lấy NAWL làm nền.
