@@ -85,7 +85,7 @@ mục tiêu học chọn theo thị trường, không suy ngược từ kho từ
 | 2 | IELTS Vocabulary (B1→C2, topic theo chủ đề) | NAWL + CEFR-J/OVP theo chủ đề + từ bổ sung | ~1.000 từ | VN, IN, SA, KR |
 | 3 | Daily English | NGSL-Spoken, topic theo tình huống giao tiếp | 721 từ | Tất cả |
 | 3 | Academic English | NAWL | ~960 từ | IN, VN, SA, KR |
-| 3 | TOEFL (B1→C2, topic theo môn bài giảng và đời sống đại học) | NAWL + CEFR-J/OVP theo môn + từ bổ sung, lập danh sách như IELTS | ~1.000–1.200 từ | VN, IN, SA, KR |
+| 3 | TOEFL (B1→C2, topic theo môn bài giảng và đời sống đại học) | NAWL + NGSL + CEFR-J/OVP theo môn + từ bổ sung, lập danh sách như IELTS | 1.297 từ | VN, IN, SA, KR |
 | 3 | Phần C1→C2 của Essential (`advanced-english`) | OVP, trừ từ Essential/Business đã dạy | ~930 mục | JP, KR |
 
 TSL, BSL, NAWL loại sẵn các từ đã có trong NGSL, nên giả định người học biết từ cơ bản. Nghĩa NGSL mang nghĩa riêng
@@ -145,7 +145,7 @@ Daily, vì 211/957 từ NAWL (*adjacent, aggregate, array, cue*) không có leve
 Không có danh sách TOEFL chính thức hay danh sách mở nào. Lập danh sách theo cách của IELTS (mục dưới), lấy NAWL làm nền.
 Danh sách TOEFL trên mạng chỉ dùng để đối chiếu.
 
-Spec: `toefl-vocabulary`, từ lấy từ `content/wordlists/toefl-vocabulary.tsv` (chưa lập), B1→C2, tối đa 2 nghĩa một mục,
+Spec: `toefl-vocabulary`, từ lấy từ `content/wordlists/toefl-vocabulary.tsv`, B1→C2, tối đa 2 nghĩa một mục,
 dùng lại nghĩa của mọi bộ đã có (cả IELTS, TOEIC, Academic). Viết ngày 2026-12-15.
 
 - **Đề bám theo:** TOEFL iBT từ 21/01/2026. Đọc gồm đoạn học thuật và văn bản đời sống (thông báo, e-mail); Nghe gồm bài giảng
@@ -158,8 +158,17 @@ dùng lại nghĩa của mọi bộ đã có (cả IELTS, TOEIC, Academic). Vi�
 - **Nghĩa:** chọn nghĩa theo môn mà từ được chọn (*colony* là quần thể sinh vật, *mantle* là lớp manti), câu ví dụ theo giọng giáo
   sư giảng cho sinh viên năm nhất, đoạn sách giáo khoa, và hội thoại hay thông báo trong trường.
 - **12 topic:** Campus Life & Services, Courses & Assignments, 8 topic theo môn, Discussion & Opinion, Academic Core.
-- **Lập danh sách:** như Academic. Ứng viên là NAWL, NGSL, từ CEFR-J/OVP gắn với các môn trên và từ bổ sung. Hai lượt AI chọn
-  và chấm, một lượt xếp lại theo topic. Từ học thuật chung đã có ở Academic/IELTS vẫn giữ nếu sát đề, và sẽ dùng lại nghĩa.
+- **Danh sách đã duyệt** (lập ngày 2026-12-15): 1.297 từ (core 260, extended 848, recognition 189; 1.573 dự phòng), 1.410
+  mục từ loại; bản đọc nhanh `toefl-vocabulary.review.md`. 980 từ đã có nghĩa ở bộ khác nên phần lớn sẽ dùng lại.
+- **Ứng viên:** cả NAWL (957) và NGSL (2.809) qua lượt chọn; 5.263 từ CEFR-J/OVP còn lại thì mỗi topic một lượt quét cả danh
+  sách và chỉ nhặt từ của môn mình (*fossil, orbit, registrar*), kèm tối đa 30 từ bổ sung ngoài mọi nguồn (*photosynthesis,
+  erosion, plagiarism*). Một lượt rà lại các từ bị loại ở lượt chọn, từ được cứu đi lại hai lượt như từ khác.
+- **Chọn:** lượt chọn keep/reserve/drop, lượt chấm độc lập 1–3. Giữ khi chấm ≥ 2. Hai lượt lệch nhau (người chọn giữ, người chấm
+  cho 1) thì vào dự phòng chứ không loại: người chấm vài lô coi thuật ngữ môn nhập môn là hẹp. Lượt theo topic có chỉ tiêu số từ
+  giữ cho từng topic (Academic Core 300, mỗi môn 40–130) để cả bộ khoảng 1.300 từ.
+- **Bỏ tay:** cụm nhiều chữ (*carbon dioxide, exchange rate*), cặp số ít/số nhiều (giữ *criterion, bacteria, alumni*), chính
+  tả Anh (*enrolment*), và 13 từ không có IPA Mỹ trong CMUdict, Britfone hay WordNet (*omnivore, permafrost, coursework,
+  hunter-gatherer, exoplanet, bursar…*). Các từ này chờ nguồn IPA khác.
 
 ### IELTS Vocabulary
 
