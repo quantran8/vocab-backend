@@ -10,7 +10,7 @@ import { cmudictIpa, DETERMINER, parseBritfone, parseCmudict, parseNgslForms, pa
 
 const MAX_SENSES = 15;
 // Lists that give a level to words no source has: docs/content-sources.md §4.
-const WORD_LISTS = ['ielts-vocabulary', 'toeic-vocabulary', 'academic-english'];
+const WORD_LISTS = ['ielts-vocabulary', 'toeic-vocabulary', 'academic-english', 'toefl-vocabulary'];
 // NGSL files "won" (from won't) under will and gives win no past form; "lives" is only under live.
 const NGSL_FORM_FIXES: Record<string, { add?: string[]; remove?: string[] }> = {
   win: { add: ['won'] }, will: { remove: ['won'] }, life: { add: ['lives'] }, stimulus: { add: ['stimuli'] }, curriculum: { add: ['curricula'] },
