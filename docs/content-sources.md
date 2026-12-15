@@ -85,7 +85,7 @@ mục tiêu học chọn theo thị trường, không suy ngược từ kho từ
 | 2 | IELTS Vocabulary (B1→C2, topic theo chủ đề) | NAWL + CEFR-J/OVP theo chủ đề + từ bổ sung | ~1.000 từ | VN, IN, SA, KR |
 | 3 | Daily English | NGSL-Spoken, topic theo tình huống giao tiếp | 721 từ | Tất cả |
 | 3 | Academic English | NAWL | ~960 từ | IN, VN, SA, KR |
-| 3 | TOEFL (B1→C2, topic theo môn bài giảng và đời sống đại học) | NAWL + NGSL + CEFR-J/OVP theo môn + từ bổ sung, lập danh sách như IELTS | 1.297 từ | VN, IN, SA, KR |
+| 3 | TOEFL (B1→C2, topic theo môn bài giảng và đời sống đại học) | NAWL + NGSL + CEFR-J/OVP theo môn + từ bổ sung, lập danh sách như IELTS | 1.460 từ | VN, IN, SA, KR |
 | 3 | Phần C1→C2 của Essential (`advanced-english`) | OVP, trừ từ Essential/Business đã dạy | ~930 mục | JP, KR |
 
 TSL, BSL, NAWL loại sẵn các từ đã có trong NGSL, nên giả định người học biết từ cơ bản. Nghĩa NGSL mang nghĩa riêng
@@ -157,18 +157,29 @@ dùng lại nghĩa của mọi bộ đã có (cả IELTS, TOEIC, Academic). Vi�
   pigment, artifact*) và ở từ trong trường (*registrar, prerequisite, dorm, tuition*).
 - **Nghĩa:** chọn nghĩa theo môn mà từ được chọn (*colony* là quần thể sinh vật, *mantle* là lớp manti), câu ví dụ theo giọng giáo
   sư giảng cho sinh viên năm nhất, đoạn sách giáo khoa, và hội thoại hay thông báo trong trường.
-- **12 topic:** Campus Life & Services, Courses & Assignments, 8 topic theo môn, Discussion & Opinion, Academic Core.
-- **Danh sách đã duyệt** (lập ngày 2026-12-15): 1.297 từ (core 260, extended 848, recognition 189; 1.573 dự phòng), 1.410
-  mục từ loại; bản đọc nhanh `toefl-vocabulary.review.md`. 980 từ đã có nghĩa ở bộ khác nên phần lớn sẽ dùng lại.
+- **13 topic:** Campus Life & Services, Courses & Assignments, Requests, E-mails & Notices (`practical-communication`, cho phần đọc
+  đời sống, viết e-mail, chọn câu đáp và phỏng vấn của đề 2026), 8 topic theo môn, Discussion & Opinion, Academic Core.
+- **Danh sách đã duyệt** (lập ngày 2026-12-15): 1.460 từ (core 338, extended 968, recognition 154; 1.633 dự phòng); bản đọc
+  nhanh `toefl-vocabulary.review.md`. Cột `already_in` ghi mọi bộ đã sinh hoặc liệt kê lại nghĩa của từ.
 - **Ứng viên:** cả NAWL (957) và NGSL (2.809) qua lượt chọn; 5.263 từ CEFR-J/OVP còn lại thì mỗi topic một lượt quét cả danh
   sách và chỉ nhặt từ của môn mình (*fossil, orbit, registrar*), kèm tối đa 30 từ bổ sung ngoài mọi nguồn (*photosynthesis,
   erosion, plagiarism*). Một lượt rà lại các từ bị loại ở lượt chọn, từ được cứu đi lại hai lượt như từ khác.
 - **Chọn:** lượt chọn keep/reserve/drop, lượt chấm độc lập 1–3. Giữ khi chấm ≥ 2. Hai lượt lệch nhau (người chọn giữ, người chấm
   cho 1) thì vào dự phòng chứ không loại: người chấm vài lô coi thuật ngữ môn nhập môn là hẹp. Lượt theo topic có chỉ tiêu số từ
   giữ cho từng topic (Academic Core 300, mỗi môn 40–130) để cả bộ khoảng 1.300 từ.
+- **Lượt sửa sau đánh giá ngoài:** lượt chọn đầu loại nhầm từ dễ (A1–A2) chỉ vì dễ (*paper, study, result, however, apologize*):
+  từ dễ không tốn gì vì dùng lại nghĩa, và nhiều từ dễ là từ lõi của đề. Một lượt rà lại toàn bộ từ bị loại theo tiêu chí đã sửa,
+  rồi mỗi topic một agent xét lại từ dự phòng và từ được cứu, với số từ được thêm giới hạn (Academic Core 35, Discussion 12, Campus
+  và Courses 8, mỗi môn 5; hạ một từ yếu thì được thêm một từ), và chỉnh priority. Practical Communication do một agent lập
+  (78 từ: chuyển từ topic khác, lấy từ dự phòng/bị loại, và từ mới như *reschedule, inconvenience, notify*).
 - **Bỏ tay:** cụm nhiều chữ (*carbon dioxide, exchange rate*), cặp số ít/số nhiều (giữ *criterion, bacteria, alumni*), chính
   tả Anh (*enrolment*), và 13 từ không có IPA Mỹ trong CMUdict, Britfone hay WordNet (*omnivore, permafrost, coursework,
   hunter-gatherer, exoplanet, bursar…*). Các từ này chờ nguồn IPA khác.
+- **Từ loại chỉnh tay:** *hatch* là động từ (không phải danh từ), thêm động từ cho *orbit, major, worship*, danh từ cho *elective*;
+  bỏ danh từ của *durable, extracurricular*, chỉ giữ danh từ của *light*. *dormitory* vào dự phòng vì trùng nghĩa với *dorm*.
+- **Cụm chờ thẻ cụm từ:** *office hours, financial aid, drop a course, sign up for, turn in, make up an exam, meet a deadline,
+  get back to someone, be eligible for, I was wondering if…, I would appreciate it if…*. Từ đồng nghĩa để nhận diện cách diễn
+  đạt khác (*abundant/plentiful, postpone/put off*) đưa vào câu ví dụ, không làm thẻ riêng.
 
 ### IELTS Vocabulary
 
