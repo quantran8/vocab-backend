@@ -1,0 +1,61 @@
+{
+  "sourceHash": "fb5aae25b13522ef",
+  "collection": {
+    "title": "Kosakata TOEFL",
+    "description": "Kata untuk kuliah, bacaan akademik, dan kehidupan kampus di TOEFL iBT, dari B1 sampai C2."
+  },
+  "topics": {
+    "campus-life": {
+      "title": "Kehidupan & layanan kampus",
+      "description": "Tempat tinggal, kantor, biaya, dan kegiatan mahasiswa."
+    },
+    "courses-assignments": {
+      "title": "Mata kuliah & tugas",
+      "description": "Kelas, dosen, tenggat, dan nilai."
+    },
+    "practical-communication": {
+      "title": "Permintaan, e-mail & pengumuman",
+      "description": "Meminta, mengonfirmasi, menjadwal ulang, dan membalas dengan sopan."
+    },
+    "biology-ecology": {
+      "title": "Biologi & ekologi",
+      "description": "Hewan, tumbuhan, evolusi, dan ekosistem."
+    },
+    "earth-science": {
+      "title": "Ilmu Kebumian",
+      "description": "Batuan, air, cuaca, dan planet yang berubah."
+    },
+    "astronomy-space": {
+      "title": "Astronomi & antariksa",
+      "description": "Planet, bintang, dan alam semesta."
+    },
+    "physical-sciences": {
+      "title": "Ilmu fisika & teknologi",
+      "description": "Materi, energi, kimia, dan penemuan."
+    },
+    "history-archaeology": {
+      "title": "Sejarah & arkeologi",
+      "description": "Masyarakat masa lalu, artefak, dan perubahan sejarah."
+    },
+    "arts-literature": {
+      "title": "Seni, sastra & arsitektur",
+      "description": "Lukisan, musik, tulisan, dan bangunan."
+    },
+    "human-behavior-society": {
+      "title": "Psikologi & masyarakat",
+      "description": "Cara orang berpikir, belajar, dan hidup bersama."
+    },
+    "economics-business": {
+      "title": "Ekonomi & bisnis",
+      "description": "Pasar, perdagangan, uang, dan industri."
+    },
+    "discussion-opinion": {
+      "title": "Diskusi & pendapat",
+      "description": "Menyampaikan pendapat, alasan, dan contoh di kelas."
+    },
+    "academic-core": {
+      "title": "Inti akademik",
+      "description": "Kata umum dalam kuliah dan buku teks."
+    }
+  }
+}

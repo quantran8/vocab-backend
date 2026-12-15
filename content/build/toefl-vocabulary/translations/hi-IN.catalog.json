@@ -1,0 +1,61 @@
+{
+  "sourceHash": "fb5aae25b13522ef",
+  "collection": {
+    "title": "TOEFL शब्दावली",
+    "description": "TOEFL iBT में लेक्चर, अकादमिक पठन और कैंपस जीवन के लिए शब्द, B1 से C2 तक।"
+  },
+  "topics": {
+    "campus-life": {
+      "title": "कैंपस जीवन और सेवाएँ",
+      "description": "आवास, ऑफ़िस, फ़ीस और छात्र गतिविधियाँ।"
+    },
+    "courses-assignments": {
+      "title": "कोर्स और असाइनमेंट",
+      "description": "कक्षाएँ, प्रोफ़ेसर, डेडलाइन और ग्रेड।"
+    },
+    "practical-communication": {
+      "title": "अनुरोध, ई-मेल और सूचनाएँ",
+      "description": "विनम्रता से पूछना, पुष्टि करना, समय बदलना और जवाब देना।"
+    },
+    "biology-ecology": {
+      "title": "जीव विज्ञान और पारिस्थितिकी",
+      "description": "जानवर, पौधे, विकास और पारिस्थितिकी तंत्र।"
+    },
+    "earth-science": {
+      "title": "पृथ्वी विज्ञान",
+      "description": "चट्टानें, पानी, मौसम और बदलती पृथ्वी।"
+    },
+    "astronomy-space": {
+      "title": "खगोल विज्ञान और अंतरिक्ष",
+      "description": "ग्रह, तारे और ब्रह्मांड।"
+    },
+    "physical-sciences": {
+      "title": "भौतिक विज्ञान और तकनीक",
+      "description": "पदार्थ, ऊर्जा, रसायन विज्ञान और आविष्कार।"
+    },
+    "history-archaeology": {
+      "title": "इतिहास और पुरातत्व",
+      "description": "प्राचीन समाज, कलाकृतियाँ और ऐतिहासिक बदलाव।"
+    },
+    "arts-literature": {
+      "title": "कला, साहित्य और वास्तुकला",
+      "description": "चित्रकला, संगीत, लेखन और इमारतें।"
+    },
+    "human-behavior-society": {
+      "title": "मनोविज्ञान और समाज",
+      "description": "लोग कैसे सोचते, सीखते और साथ रहते हैं।"
+    },
+    "economics-business": {
+      "title": "अर्थशास्त्र और व्यापार",
+      "description": "बाज़ार, व्यापार, पैसा और उद्योग।"
+    },
+    "discussion-opinion": {
+      "title": "चर्चा और राय",
+      "description": "कक्षा में विचार, कारण और उदाहरण देना।"
+    },
+    "academic-core": {
+      "title": "अकादमिक मुख्य शब्द",
+      "description": "लेक्चर और पाठ्यपुस्तकों में आम तौर पर मिलने वाले शब्द।"
+    }
+  }
+}

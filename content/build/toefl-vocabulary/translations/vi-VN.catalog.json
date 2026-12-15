@@ -1,0 +1,61 @@
+{
+  "sourceHash": "fb5aae25b13522ef",
+  "collection": {
+    "title": "Từ vựng TOEFL",
+    "description": "Từ vựng cho bài giảng, bài đọc học thuật và đời sống đại học trong TOEFL iBT, từ B1 đến C2."
+  },
+  "topics": {
+    "campus-life": {
+      "title": "Đời sống & dịch vụ ở trường",
+      "description": "Nhà ở, văn phòng, học phí và hoạt động sinh viên."
+    },
+    "courses-assignments": {
+      "title": "Môn học & bài tập",
+      "description": "Lớp học, giảng viên, hạn nộp và điểm số."
+    },
+    "practical-communication": {
+      "title": "Yêu cầu, e-mail & thông báo",
+      "description": "Hỏi, xác nhận, đổi lịch và trả lời lịch sự."
+    },
+    "biology-ecology": {
+      "title": "Sinh học & sinh thái",
+      "description": "Động vật, thực vật, tiến hóa và hệ sinh thái."
+    },
+    "earth-science": {
+      "title": "Khoa học Trái Đất",
+      "description": "Đá, nước, thời tiết và hành tinh đang thay đổi."
+    },
+    "astronomy-space": {
+      "title": "Thiên văn & vũ trụ",
+      "description": "Hành tinh, ngôi sao và vũ trụ."
+    },
+    "physical-sciences": {
+      "title": "Khoa học tự nhiên & công nghệ",
+      "description": "Vật chất, năng lượng, hóa học và phát minh."
+    },
+    "history-archaeology": {
+      "title": "Lịch sử & khảo cổ",
+      "description": "Các xã hội xưa, hiện vật và biến đổi lịch sử."
+    },
+    "arts-literature": {
+      "title": "Nghệ thuật, văn học & kiến trúc",
+      "description": "Hội họa, âm nhạc, văn chương và công trình."
+    },
+    "human-behavior-society": {
+      "title": "Tâm lý & xã hội",
+      "description": "Cách con người suy nghĩ, học hỏi và chung sống."
+    },
+    "economics-business": {
+      "title": "Kinh tế & kinh doanh",
+      "description": "Thị trường, thương mại, tiền tệ và công nghiệp."
+    },
+    "discussion-opinion": {
+      "title": "Thảo luận & ý kiến",
+      "description": "Nêu quan điểm, lý do và ví dụ trong lớp."
+    },
+    "academic-core": {
+      "title": "Từ học thuật cốt lõi",
+      "description": "Từ phổ biến trong bài giảng và giáo trình."
+    }
+  }
+}

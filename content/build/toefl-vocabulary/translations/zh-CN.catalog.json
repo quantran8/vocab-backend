@@ -1,0 +1,61 @@
+{
+  "sourceHash": "fb5aae25b13522ef",
+  "collection": {
+    "title": "托福词汇",
+    "description": "涵盖托福 iBT 讲座、学术阅读和校园生活的词汇，从 B1 到 C2。"
+  },
+  "topics": {
+    "campus-life": {
+      "title": "校园生活与服务",
+      "description": "住宿、办公室、费用和学生活动。"
+    },
+    "courses-assignments": {
+      "title": "课程与作业",
+      "description": "课堂、教授、截止日期和成绩。"
+    },
+    "practical-communication": {
+      "title": "请求、邮件与通知",
+      "description": "礼貌地询问、确认、改期和回复。"
+    },
+    "biology-ecology": {
+      "title": "生物与生态",
+      "description": "动物、植物、进化和生态系统。"
+    },
+    "earth-science": {
+      "title": "地球科学",
+      "description": "岩石、水、天气和不断变化的地球。"
+    },
+    "astronomy-space": {
+      "title": "天文与太空",
+      "description": "行星、恒星和宇宙。"
+    },
+    "physical-sciences": {
+      "title": "物理科学与技术",
+      "description": "物质、能量、化学和发明。"
+    },
+    "history-archaeology": {
+      "title": "历史与考古",
+      "description": "古代社会、文物和历史变迁。"
+    },
+    "arts-literature": {
+      "title": "艺术、文学与建筑",
+      "description": "绘画、音乐、写作和建筑。"
+    },
+    "human-behavior-society": {
+      "title": "心理与社会",
+      "description": "人们如何思考、学习和共同生活。"
+    },
+    "economics-business": {
+      "title": "经济与商业",
+      "description": "市场、贸易、货币和工业。"
+    },
+    "discussion-opinion": {
+      "title": "讨论与观点",
+      "description": "在课堂上表达看法、理由和举例。"
+    },
+    "academic-core": {
+      "title": "学术核心词",
+      "description": "讲座和教材中常见的通用词。"
+    }
+  }
+}

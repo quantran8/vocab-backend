@@ -1,0 +1,61 @@
+{
+  "sourceHash": "fb5aae25b13522ef",
+  "collection": {
+    "title": "托福字彙",
+    "description": "涵蓋托福 iBT 講座、學術閱讀與校園生活的字彙，從 B1 到 C2。"
+  },
+  "topics": {
+    "campus-life": {
+      "title": "校園生活與服務",
+      "description": "住宿、辦公室、費用與學生活動。"
+    },
+    "courses-assignments": {
+      "title": "課程與作業",
+      "description": "課堂、教授、截止日期與成績。"
+    },
+    "practical-communication": {
+      "title": "請求、郵件與通知",
+      "description": "禮貌地詢問、確認、改期與回覆。"
+    },
+    "biology-ecology": {
+      "title": "生物與生態",
+      "description": "動物、植物、演化與生態系統。"
+    },
+    "earth-science": {
+      "title": "地球科學",
+      "description": "岩石、水、天氣與不斷變化的地球。"
+    },
+    "astronomy-space": {
+      "title": "天文與太空",
+      "description": "行星、恆星與宇宙。"
+    },
+    "physical-sciences": {
+      "title": "物理科學與科技",
+      "description": "物質、能量、化學與發明。"
+    },
+    "history-archaeology": {
+      "title": "歷史與考古",
+      "description": "古代社會、文物與歷史變遷。"
+    },
+    "arts-literature": {
+      "title": "藝術、文學與建築",
+      "description": "繪畫、音樂、寫作與建築。"
+    },
+    "human-behavior-society": {
+      "title": "心理與社會",
+      "description": "人們如何思考、學習與共同生活。"
+    },
+    "economics-business": {
+      "title": "經濟與商業",
+      "description": "市場、貿易、貨幣與產業。"
+    },
+    "discussion-opinion": {
+      "title": "討論與意見",
+      "description": "在課堂上表達看法、理由與舉例。"
+    },
+    "academic-core": {
+      "title": "學術核心字",
+      "description": "講座與教科書中常見的通用字彙。"
+    }
+  }
+}

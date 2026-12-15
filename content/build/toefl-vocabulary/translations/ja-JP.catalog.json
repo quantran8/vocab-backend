@@ -1,0 +1,61 @@
+{
+  "sourceHash": "fb5aae25b13522ef",
+  "collection": {
+    "title": "TOEFL 語彙",
+    "description": "TOEFL iBT の講義、アカデミックな読解、キャンパスライフで使う単語です。B1 から C2 まで。"
+  },
+  "topics": {
+    "campus-life": {
+      "title": "キャンパスライフとサービス",
+      "description": "住まい、事務室、費用、学生活動。"
+    },
+    "courses-assignments": {
+      "title": "授業と課題",
+      "description": "授業、教授、締め切り、成績。"
+    },
+    "practical-communication": {
+      "title": "依頼・メール・お知らせ",
+      "description": "丁寧に頼む、確認する、日程を変更する、返信する。"
+    },
+    "biology-ecology": {
+      "title": "生物学と生態学",
+      "description": "動物、植物、進化、生態系。"
+    },
+    "earth-science": {
+      "title": "地球科学",
+      "description": "岩石、水、天気、変化する地球。"
+    },
+    "astronomy-space": {
+      "title": "天文学と宇宙",
+      "description": "惑星、恒星、宇宙。"
+    },
+    "physical-sciences": {
+      "title": "物理科学とテクノロジー",
+      "description": "物質、エネルギー、化学、発明。"
+    },
+    "history-archaeology": {
+      "title": "歴史と考古学",
+      "description": "過去の社会、遺物、歴史の変化。"
+    },
+    "arts-literature": {
+      "title": "芸術・文学・建築",
+      "description": "絵画、音楽、文章、建物。"
+    },
+    "human-behavior-society": {
+      "title": "心理学と社会",
+      "description": "人の考え方、学び方、共生のしかた。"
+    },
+    "economics-business": {
+      "title": "経済とビジネス",
+      "description": "市場、貿易、お金、産業。"
+    },
+    "discussion-opinion": {
+      "title": "ディスカッションと意見",
+      "description": "授業で意見、理由、例を述べます。"
+    },
+    "academic-core": {
+      "title": "アカデミック基本語",
+      "description": "講義や教科書によく出る一般的な単語です。"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "sourceHash": "fb5aae25b13522ef",
+  "collection": {
+    "title": "Vocabulário TOEFL",
+    "description": "Palavras para aulas, leituras acadêmicas e vida no campus no TOEFL iBT, de B1 a C2."
+  },
+  "topics": {
+    "campus-life": {
+      "title": "Vida e serviços no campus",
+      "description": "Moradia, secretarias, taxas e atividades estudantis."
+    },
+    "courses-assignments": {
+      "title": "Disciplinas e trabalhos",
+      "description": "Aulas, professores, prazos e notas."
+    },
+    "practical-communication": {
+      "title": "Pedidos, e-mails e avisos",
+      "description": "Pedir, confirmar, remarcar e responder com educação."
+    },
+    "biology-ecology": {
+      "title": "Biologia e ecologia",
+      "description": "Animais, plantas, evolução e ecossistemas."
+    },
+    "earth-science": {
+      "title": "Ciências da Terra",
+      "description": "Rochas, água, clima e o planeta em mudança."
+    },
+    "astronomy-space": {
+      "title": "Astronomia e espaço",
+      "description": "Planetas, estrelas e o universo."
+    },
+    "physical-sciences": {
+      "title": "Ciências físicas e tecnologia",
+      "description": "Matéria, energia, química e invenções."
+    },
+    "history-archaeology": {
+      "title": "História e arqueologia",
+      "description": "Sociedades antigas, artefatos e mudança histórica."
+    },
+    "arts-literature": {
+      "title": "Artes, literatura e arquitetura",
+      "description": "Pintura, música, escrita e edifícios."
+    },
+    "human-behavior-society": {
+      "title": "Psicologia e sociedade",
+      "description": "Como as pessoas pensam, aprendem e convivem."
+    },
+    "economics-business": {
+      "title": "Economia e negócios",
+      "description": "Mercados, comércio, dinheiro e indústria."
+    },
+    "discussion-opinion": {
+      "title": "Debate e opinião",
+      "description": "Dar opiniões, motivos e exemplos em aula."
+    },
+    "academic-core": {
+      "title": "Núcleo acadêmico",
+      "description": "Palavras gerais de aulas e livros didáticos."
+    }
+  }
+}

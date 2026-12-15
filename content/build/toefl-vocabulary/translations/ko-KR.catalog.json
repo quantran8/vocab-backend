@@ -1,0 +1,61 @@
+{
+  "sourceHash": "fb5aae25b13522ef",
+  "collection": {
+    "title": "TOEFL 어휘",
+    "description": "TOEFL iBT의 강의, 학술 읽기, 캠퍼스 생활에 나오는 단어예요. B1부터 C2까지."
+  },
+  "topics": {
+    "campus-life": {
+      "title": "캠퍼스 생활과 서비스",
+      "description": "주거, 사무실, 수업료, 학생 활동."
+    },
+    "courses-assignments": {
+      "title": "수업과 과제",
+      "description": "수업, 교수, 마감일, 성적."
+    },
+    "practical-communication": {
+      "title": "요청, 이메일, 공지",
+      "description": "정중하게 요청하고, 확인하고, 일정을 바꾸고, 답장해요."
+    },
+    "biology-ecology": {
+      "title": "생물학과 생태학",
+      "description": "동물, 식물, 진화, 생태계."
+    },
+    "earth-science": {
+      "title": "지구과학",
+      "description": "암석, 물, 날씨, 변화하는 지구."
+    },
+    "astronomy-space": {
+      "title": "천문학과 우주",
+      "description": "행성, 별, 우주."
+    },
+    "physical-sciences": {
+      "title": "물리 과학과 기술",
+      "description": "물질, 에너지, 화학, 발명."
+    },
+    "history-archaeology": {
+      "title": "역사와 고고학",
+      "description": "과거 사회, 유물, 역사적 변화."
+    },
+    "arts-literature": {
+      "title": "예술, 문학, 건축",
+      "description": "그림, 음악, 글쓰기, 건물."
+    },
+    "human-behavior-society": {
+      "title": "심리학과 사회",
+      "description": "사람들이 생각하고 배우고 함께 사는 방식."
+    },
+    "economics-business": {
+      "title": "경제와 경영",
+      "description": "시장, 무역, 돈, 산업."
+    },
+    "discussion-opinion": {
+      "title": "토론과 의견",
+      "description": "수업에서 의견, 이유, 예시를 말해요."
+    },
+    "academic-core": {
+      "title": "학술 핵심 어휘",
+      "description": "강의와 교재에 두루 나오는 일반 단어예요."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "sourceHash": "fb5aae25b13522ef",
+  "collection": {
+    "title": "Vocabulario TOEFL",
+    "description": "Palabras para clases magistrales, lecturas académicas y vida universitaria en el TOEFL iBT, de B1 a C2."
+  },
+  "topics": {
+    "campus-life": {
+      "title": "Vida y servicios del campus",
+      "description": "Alojamiento, oficinas, cuotas y actividades estudiantiles."
+    },
+    "courses-assignments": {
+      "title": "Cursos y tareas",
+      "description": "Clases, profesores, fechas límite y calificaciones."
+    },
+    "practical-communication": {
+      "title": "Solicitudes, correos y avisos",
+      "description": "Pedir, confirmar, reprogramar y responder con cortesía."
+    },
+    "biology-ecology": {
+      "title": "Biología y ecología",
+      "description": "Animales, plantas, evolución y ecosistemas."
+    },
+    "earth-science": {
+      "title": "Ciencias de la Tierra",
+      "description": "Rocas, agua, clima y el planeta cambiante."
+    },
+    "astronomy-space": {
+      "title": "Astronomía y espacio",
+      "description": "Planetas, estrellas y el universo."
+    },
+    "physical-sciences": {
+      "title": "Ciencias físicas y tecnología",
+      "description": "Materia, energía, química e inventos."
+    },
+    "history-archaeology": {
+      "title": "Historia y arqueología",
+      "description": "Sociedades antiguas, artefactos y cambio histórico."
+    },
+    "arts-literature": {
+      "title": "Arte, literatura y arquitectura",
+      "description": "Pintura, música, escritura y edificios."
+    },
+    "human-behavior-society": {
+      "title": "Psicología y sociedad",
+      "description": "Cómo piensan, aprenden y conviven las personas."
+    },
+    "economics-business": {
+      "title": "Economía y negocios",
+      "description": "Mercados, comercio, dinero e industria."
+    },
+    "discussion-opinion": {
+      "title": "Debate y opinión",
+      "description": "Dar opiniones, razones y ejemplos en clase."
+    },
+    "academic-core": {
+      "title": "Núcleo académico",
+      "description": "Palabras generales de clases y libros de texto."
+    }
+  }
+}
