@@ -1,12 +1,10 @@
 {"key":"ability|noun","from":"essential-english","meanings":[{"meaningId":"01a254e6-90e8-7346-8813-da537386de53","topic":"social-sciences"}],"model":"claude-code"}
 {"key":"absence|noun","from":"essential-english","meanings":[{"meaningId":"01a25f60-81bd-790f-b315-6a821a3e52e3","topic":"comparison-degree"}],"model":"claude-code"}
-{"key":"absorb|verb","from":"business-english","meanings":[],"model":"claude-code"}
 {"key":"abstract|adjective","from":"essential-english","meanings":[{"meaningId":"01a272d4-7c69-77ec-9122-6703966679f5","topic":"academic-writing"}],"model":"claude-code"}
 {"key":"academic|adjective","from":"essential-english","meanings":[{"meaningId":"01a25f60-81b3-7339-b76e-a9fb472827c4","topic":"university-study"}],"model":"claude-code"}
 {"key":"accelerate|verb","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273a4-b3e1-7262-8ebc-2472f3190777","topic":"change-process"}],"model":"claude-code"}
 {"key":"accept|verb","from":"essential-english","meanings":[{"meaningId":"01a2414a-41b6-7158-a15a-d2deabd95540","topic":"argument-evidence"}],"model":"claude-code"}
 {"key":"accompany|verb","from":"essential-english","meanings":[{"meaningId":"01a25f60-820f-76c3-8dc5-256a0316dd4f","topic":"cause-effect"}],"model":"claude-code"}
-{"key":"account|noun","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cfd8-73c1-8b7a-9bd28917c75e","topic":"academic-writing"}],"model":"claude-code"}
 {"key":"accumulate|verb","from":"business-english","meanings":[{"meaningId":"01a22578-05ce-7aaa-96b2-938ead194558","topic":"change-process"}],"model":"claude-code"}
 {"key":"accuracy|noun","from":"business-english","meanings":[{"meaningId":"01a22578-063b-7c03-992f-e3c3aa7b0495","topic":"data-statistics"}],"model":"claude-code"}
 {"key":"accurate|adjective","from":"essential-english","meanings":[{"meaningId":"01a269de-2311-7d90-8e9e-49fefc171f76","topic":"data-statistics"}],"model":"claude-code"}
@@ -24,7 +22,6 @@
 {"key":"adequate|adjective","from":"essential-english","meanings":[{"meaningId":"01a269de-23c4-71fc-90b5-a6738d6205a1","topic":"analysis-evaluation"}],"model":"claude-code"}
 {"key":"adjust|verb","from":"essential-english","meanings":[{"meaningId":"01a269af-1290-7243-bc8d-0345530ecc49","topic":"change-process"}],"model":"claude-code"}
 {"key":"adopt|verb","from":"essential-english","meanings":[{"meaningId":"01a2587a-a74f-771f-81de-4eab452a3b4b","topic":"research-methods"}],"model":"claude-code"}
-{"key":"advance|noun","from":"essential-english","meanings":[{"meaningId":"01a254fb-6fdb-75ea-b606-6f1b0f44d684","topic":"change-process"}],"model":"claude-code"}
 {"key":"advance|verb","from":"essential-english","meanings":[{"meaningId":"01a254fb-6fdd-732e-b726-2a01965c1fb6","topic":"change-process"}],"model":"claude-code"}
 {"key":"advantage|noun","from":"essential-english","meanings":[{"meaningId":"01a254e6-90da-7bfc-9a5e-f673117bf520","topic":"analysis-evaluation"}],"model":"claude-code"}
 {"key":"adverse|adjective","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273a4-b3b5-745c-a719-c5b575d07208","topic":"cause-effect"}],"model":"claude-code"}
@@ -335,7 +332,6 @@
 {"key":"edition|noun","from":"essential-english","meanings":[{"meaningId":"01a26827-1bd3-707a-b551-3418ffff4317","topic":"academic-writing"}],"model":"claude-code"}
 {"key":"education|noun","from":"essential-english","meanings":[{"meaningId":"01a2414a-4156-7e3e-a73b-1718bfc37b8a","topic":"social-sciences"}],"model":"claude-code"}
 {"key":"effect|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-031f-7508-817d-5b3e2c05f33d","topic":"cause-effect"}],"model":"claude-code"}
-{"key":"effective|adjective","from":"essential-english","meanings":[{"meaningId":"01a25853-4314-7d31-8223-3c1932541bc0","topic":"analysis-evaluation"}],"model":"claude-code"}
 {"key":"effectiveness|noun","from":"business-english","meanings":[{"meaningId":"01a22578-0583-79bc-a8ef-0c5f63c6c930","topic":"analysis-evaluation"}],"model":"claude-code"}
 {"key":"efficient|adjective","from":"essential-english","meanings":[{"meaningId":"01a26827-1b55-7aea-9b57-f3ebc8e84f3b","topic":"mathematics-technology"}],"model":"claude-code"}
 {"key":"element|noun","from":"essential-english","meanings":[{"meaningId":"01a25853-430d-77dd-9585-16682e2be054","topic":"structure-classification"}],"model":"claude-code"}
@@ -403,7 +399,6 @@
 {"key":"expose|verb","from":"essential-english","meanings":[{"meaningId":"01a25f60-81d3-747e-8feb-e733e186eb23","topic":"cause-effect"}],"model":"claude-code"}
 {"key":"express|verb","from":"essential-english","meanings":[{"meaningId":"01a254e6-912e-7d40-a306-539853dfac28","topic":"academic-writing"}],"model":"claude-code"}
 {"key":"expression|noun","from":"essential-english","meanings":[{"meaningId":"01a2587a-a769-71c8-b0c9-ed758dc55ad7","topic":"mathematics-technology"}],"model":"claude-code"}
-{"key":"extend|verb","from":"essential-english","meanings":[{"meaningId":"01a25509-af10-7ddc-849f-d45d88689b5d","topic":"change-process"},{"meaningId":"01a25509-af11-7fa2-b4bd-e3cb6cbe6327","topic":"change-process"}],"model":"claude-code"}
 {"key":"extensive|adjective","from":"essential-english","meanings":[{"meaningId":"01a269af-12ba-71a5-85fb-e928b3c15c03","topic":"comparison-degree"}],"model":"claude-code"}
 {"key":"extent|noun","from":"essential-english","meanings":[{"meaningId":"01a2587a-a6d8-753c-b98a-cc5393cd0777","topic":"comparison-degree"}],"model":"claude-code"}
 {"key":"external|adjective","from":"essential-english","meanings":[{"meaningId":"01a269af-11ec-74df-92be-6d82c9633359","topic":"structure-classification"}],"model":"claude-code"}
@@ -803,7 +798,6 @@
 {"key":"question|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0166-7963-bcc9-6c9da28571f7","topic":"research-methods"}],"model":"claude-code"}
 {"key":"question|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-0168-7234-b510-697ce535c3a5","topic":"research-methods"}],"model":"claude-code"}
 {"key":"questionnaire|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273c7-679c-78ac-8628-1df3d4200fb0","topic":"research-methods"}],"model":"claude-code"}
-{"key":"quotation|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273f3-5fc7-7765-8ad5-6923b2fcd941","topic":"academic-writing"}],"model":"claude-code"}
 {"key":"quote|noun","from":"essential-english","meanings":[{"meaningId":"01a2590f-9f84-70f1-b363-a96fc85c4839","topic":"academic-writing"}],"model":"claude-code"}
 {"key":"quote|verb","from":"essential-english","meanings":[{"meaningId":"01a2590f-9f87-7b8b-b5e0-6ef52c73118f","topic":"academic-writing"}],"model":"claude-code"}
 {"key":"range|noun","from":"essential-english","meanings":[{"meaningId":"01a23c56-7b3d-7c2c-94cf-72bb2dd7d3f4","topic":"data-statistics"},{"meaningId":"01a23c56-7b3b-7453-ad97-a4778bf325d3","topic":"comparison-degree"}],"model":"claude-code"}
@@ -821,7 +815,6 @@
 {"key":"recent|adjective","from":"essential-english","meanings":[{"meaningId":"01a2549c-ed89-72ec-b9dc-111bc9e49939","topic":"academic-writing"}],"model":"claude-code"}
 {"key":"recently|adverb","from":"essential-english","meanings":[{"meaningId":"01a2549c-ed80-7d4b-818e-ea7f7e6a9381","topic":"change-process"}],"model":"claude-code"}
 {"key":"recognition|noun","from":"essential-english","meanings":[{"meaningId":"01a26827-1bb5-7167-9711-573f034ed9b2","topic":"analysis-evaluation"}],"model":"claude-code"}
-{"key":"recognize|verb","from":"essential-english","meanings":[{"meaningId":"01a254bd-72dd-7e4e-b62a-729ba57e44f9","topic":"analysis-evaluation"}],"model":"claude-code"}
 {"key":"recommend|verb","from":"essential-english","meanings":[{"meaningId":"01a25853-421a-7e51-b91a-a422df4e8e82","topic":"argument-evidence"}],"model":"claude-code"}
 {"key":"recommendation|noun","from":"essential-english","meanings":[{"meaningId":"01a259e4-9ee0-74b0-aa8d-71e05d069b35","topic":"academic-writing"}],"model":"claude-code"}
 {"key":"record|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0383-7d80-a111-ee3096bd4386","topic":"research-methods"}],"model":"claude-code"}
@@ -855,7 +848,6 @@
 {"key":"replace|verb","from":"essential-english","meanings":[{"meaningId":"01a25853-4199-752d-b7f7-e1e55c4d0414","topic":"change-process"}],"model":"claude-code"}
 {"key":"replicate|verb","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273c7-6774-7d76-ad35-87de32660fb9","topic":"research-methods"}],"model":"claude-code"}
 {"key":"report|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0138-7e1b-a28c-54d910e433cb","topic":"academic-writing"}],"model":"claude-code"}
-{"key":"report|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-013a-7595-b638-342a14bc0145","topic":"academic-writing"}],"model":"claude-code"}
 {"key":"represent|verb","from":"essential-english","meanings":[{"meaningId":"01a2549c-edb9-707e-bf97-90f8a1b91a28","topic":"structure-classification"},{"meaningId":"01a2549c-edba-7b86-95ad-b4022980caac","topic":"structure-classification"}],"model":"claude-code"}
 {"key":"representative|noun","from":"essential-english","meanings":[],"model":"claude-code"}
 {"key":"require|verb","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cf6f-7d4c-bb4d-7f4c83426f74","topic":"analysis-evaluation"}],"model":"claude-code"}
@@ -1093,3 +1085,11 @@
 {"key":"widely|adverb","from":"essential-english","meanings":[{"meaningId":"01a25f60-81cc-7a6b-93c1-18327a715fc6","topic":"comparison-degree"}],"model":"claude-code"}
 {"key":"widespread|adjective","from":"business-english","meanings":[{"meaningId":"01a22578-0654-76f0-9d12-39a5ded807ae","topic":"comparison-degree"}],"model":"claude-code"}
 {"key":"yield|verb","from":"essential-english","meanings":[{"meaningId":"01a25f60-8193-74e7-adf2-1a50ab4393c2","topic":"cause-effect"}],"model":"claude-code"}
+{"key":"absorb|verb","from":"business-english","meanings":[{"meaningId":"01a273c7-66e0-7651-b493-880f80ffd2a8","topic":"natural-sciences"}],"model":"claude-code"}
+{"key":"account|noun","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cfd8-73c1-8b7a-9bd28917c75e","topic":"academic-writing"}],"model":"claude-code"}
+{"key":"advance|noun","from":"essential-english","meanings":[{"meaningId":"01a254fb-6fdb-75ea-b606-6f1b0f44d684","topic":"change-process"}],"model":"claude-code"}
+{"key":"effective|adjective","from":"essential-english","meanings":[{"meaningId":"01a25853-4314-7d31-8223-3c1932541bc0","topic":"analysis-evaluation"}],"model":"claude-code"}
+{"key":"extend|verb","from":"essential-english","meanings":[{"meaningId":"01a25509-af11-7fa2-b4bd-e3cb6cbe6327","topic":"comparison-degree"}],"missing":"build on earlier findings or apply them more widely","model":"claude-code"}
+{"key":"quotation|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273f3-5fc7-7765-8ad5-6923b2fcd941","topic":"academic-writing"}],"model":"claude-code"}
+{"key":"recognize|verb","from":"essential-english","meanings":[{"meaningId":"01a254bd-72dd-7e4e-b62a-729ba57e44f9","topic":"analysis-evaluation"}],"model":"claude-code"}
+{"key":"report|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-013a-7595-b638-342a14bc0145","topic":"academic-writing"}],"model":"claude-code"}

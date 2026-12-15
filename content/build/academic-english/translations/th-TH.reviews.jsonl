@@ -293,3 +293,4 @@
 {"key":"01a2780e-90a9-763a-acec-0823ff67af7f","sourceHash":"66a4b2765b548bd0","problems":[],"model":"claude-code"}
 {"key":"01a2780e-90ac-7bee-aff4-aae684eb1c69","sourceHash":"3b447dda56d58387","problems":[],"model":"claude-code"}
 {"key":"01a2780e-92ea-7181-ae8f-43f399f08004","sourceHash":"7981a95ac111cba7","problems":[{"kind":"unnatural","note":"\"ดูเหมือนว่า\" is plain \"it seems\" and loses the \"but not truly\" nuance of ostensibly; use \"ตามที่อ้างว่า\" or \"ดูเผิน ๆ ว่า\"/\"โดยอ้างว่า\", and adjust the examples accordingly."}],"model":"claude-code"}
+{"key":"01a278a2-ca3e-7568-8fae-0be391a022b0","sourceHash":"dfa5e658b97de04c","problems":[],"model":"claude-code"}

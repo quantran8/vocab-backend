@@ -291,3 +291,4 @@
 {"key":"01a2780e-912d-7133-b805-36129de11a58","sourceHash":"662aecdf4845f686","problems":[],"model":"claude-code"}
 {"key":"01a2780e-9132-7e90-ba99-edbf23d8dd40","sourceHash":"de79c345a930ab18","problems":[{"kind":"example","note":"\"अनियमित शब्दावली\" (irregular terminology) is unnatural for inconsistent terms; use \"असंगत शब्दावली\" or \"एकरूपता-रहित शब्दावली\", and for the first example \"अलग-अलग अध्ययनों में एक जैसे नहीं रहे हैं\"."}],"model":"claude-code"}
 {"key":"01a2780e-937f-7a57-819e-cdcc689503d3","sourceHash":"29a29a29efd6db4c","problems":[],"model":"claude-code"}
+{"key":"01a278a2-ca3e-7568-8fae-0be391a022b0","sourceHash":"dd3448e19885fcf0","problems":[],"model":"claude-code"}
