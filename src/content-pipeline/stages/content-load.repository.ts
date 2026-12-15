@@ -22,8 +22,8 @@ const lemmaKey = sql`lower(btrim(${words.lemma}))`;
 export async function writeContent(tx: Tx, plan: LoadPlan, editorialState: string) {
   const [collection] = await tx
     .insert(collections)
-    .values({ slug: plan.collection.slug, title: plan.collection.title, color: plan.collection.color, status: CONTENT_STATUS.PUBLISHED })
-    .onConflictDoUpdate({ target: collections.slug, set: { title: plan.collection.title, color: plan.collection.color, status: CONTENT_STATUS.PUBLISHED } })
+    .values({ ...plan.collection, status: CONTENT_STATUS.PUBLISHED })
+    .onConflictDoUpdate({ target: collections.slug, set: { title: plan.collection.title, color: plan.collection.color, organizedBy: plan.collection.organizedBy, status: CONTENT_STATUS.PUBLISHED } })
     .returning({ id: collections.id });
   const topicRows = await tx
     .insert(topics)

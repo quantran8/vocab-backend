@@ -1,15 +1,16 @@
-import { CEFR_LEVELS } from '../../common/constants/domain';
+import { CEFR_LEVELS, ORGANIZED_BY } from '../../common/constants/domain';
 import { CollectionSpec } from './collection.types';
 
 const B2 = CEFR_LEVELS.indexOf('B2');
 const CORE_RANK = 500;
 
-// NGSL core words with a CEFR-J level up to B2: docs/content-sources.md §4.
+// NGSL core words with a CEFR-J level up to B2; C1–C2 come from ADVANCED, loaded into this collection: docs/content-sources.md §4.
 export const ESSENTIAL: CollectionSpec = {
   slug: 'essential-english',
   title: 'Essential English',
-  description: 'The 2,800 most useful words in everyday English, from A1 to B2.',
+  description: 'The most useful words in English, level by level from A1 to C2.',
   color: '#2F80ED',
+  organizedBy: ORGANIZED_BY.LEVEL,
   promptVersion: 5,
   select: (entry) => entry.cefrSource !== 'ai' && entry.ngslRank !== null && CEFR_LEVELS.indexOf(entry.cefr) <= B2,
   rank: (entry) => entry.ngslRank,

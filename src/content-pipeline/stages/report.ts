@@ -10,7 +10,7 @@ import { Lexicon } from '../lexicon/lexicon.types';
 import { LEXICON_FILE } from '../paths';
 import { currentEntries, generatedPath, MAX_ATTEMPTS, selectEntries } from './generate';
 import { rejectedKeys, reviewsPath } from './review';
-import { planFromBuild } from './load';
+import { collectionPlan } from './load';
 
 /** What a load would write now, and which generated meanings need another run or a human look. */
 export function report(spec: CollectionSpec, verbose: boolean) {
@@ -64,7 +64,7 @@ export function report(spec: CollectionSpec, verbose: boolean) {
       for (const p of reviewsOf.rows.get(m.meaningId)!.problems) console.log(`  ${locale} ${e.lemma} "${m.gloss}" = "${t.meaningText}": ${p.kind}: ${p.note}`);
     }
   }
-  const plan = planFromBuild(spec);
+  const plan = collectionPlan(spec);
   console.log('load plan:', JSON.stringify(plan.report));
   console.log('topics:', Object.fromEntries(plan.topics.map((t) => [t.slug, t.meaningIds.length])));
 }

@@ -9,7 +9,7 @@ import { PublicationRepository } from '../../modules/admin/repositories/publicat
 import { toMeaningSnapshot } from '../../modules/admin/services/publication.service';
 import { MeaningSnapshot } from '../../modules/practice-resolver/task.types';
 import { EntryReview, RankedLemma, TranslatedMeaning } from '../build.types';
-import { collectionBySlug } from '../collections';
+import { collectionBySlug, COLLECTIONS } from '../collections';
 import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore, readJson } from '../jsonl';
 import { Lexicon } from '../lexicon/lexicon.types';
@@ -18,7 +18,7 @@ import { pruneUnlinked, publishSnapshots, writeContent } from './content-load.re
 import { currentEntries } from './generate';
 import { ranksPath } from './rank';
 import { reviewsPath } from './review';
-import { buildLoadPlan, LoadPlan, PlannedMeaning, REQUIRED_LOCALES } from './load-plan';
+import { buildLoadPlan, LoadPlan, PlannedMeaning, REQUIRED_LOCALES, withParts } from './load-plan';
 import { missingUses, reuseStore } from './reuse-store';
 import { translationsPath } from './translate';
 import { translationReviewStores } from './translation-review';
@@ -43,6 +43,12 @@ export function planFromBuild(spec: CollectionSpec, locales: readonly string[] =
     translationReviewStores(spec), { forms: wordFormStore(), reviews: wordFormReviewStore() },
     { ...reusedMeanings(spec, lexicon, locales), extended: new Set(missingUses(spec).keys()) },
   );
+}
+
+/** What `load` writes for the collection: its own build plus the builds of its parts. */
+export function collectionPlan(spec: CollectionSpec): LoadPlan {
+  const parts = COLLECTIONS.filter((c) => c.partOf === spec.slug).map((c) => ({ slug: c.slug, plan: planFromBuild(c) }));
+  return withParts(planFromBuild(spec), parts);
 }
 
 /**
@@ -80,7 +86,8 @@ export async function loadPlan(db: Db, plan: LoadPlan, publish: boolean, { prune
 export interface LoadOptions { publish: boolean; dryRun: boolean; prune: boolean }
 
 export async function load(spec: CollectionSpec, options: LoadOptions) {
-  const plan = planFromBuild(spec);
+  if (spec.partOf) throw new Error(`${spec.slug} is loaded with ${spec.partOf}: run load --collection ${spec.partOf}`);
+  const plan = collectionPlan(spec);
   const linked = plan.topics.reduce((n, t) => n + t.meaningIds.length, 0);
   console.log(`load ${spec.slug}:`, JSON.stringify(plan.report), `→ ${plan.meanings.length} meanings, ${linked} topic links`);
   if (options.dryRun) return;

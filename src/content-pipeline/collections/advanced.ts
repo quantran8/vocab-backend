@@ -8,12 +8,13 @@ const UNRANKED_BASE = 10_000;
 
 const semcorTotal = (senses: { count: number }[]) => senses.reduce((n, s) => n + s.count, 0);
 
-// OVP C1–C2 words not taught by another collection; OVP has no frequency rank: docs/content-sources.md §4.
+// OVP C1–C2 words not taught by another collection, the C1–C2 part of Essential; OVP has no frequency rank: docs/content-sources.md §4.
 export const ADVANCED: CollectionSpec = {
   slug: 'advanced-english',
   title: 'Advanced English',
   description: 'Precise, expressive words for confident speakers, from C1 to C2.',
   color: '#7B3FBF',
+  partOf: ESSENTIAL.slug,
   promptVersion: 1,
   select: (entry) => entry.cefrSource !== 'ai' && CEFR_LEVELS.indexOf(entry.cefr) >= C1 && !ESSENTIAL.select(entry) && !BUSINESS.select(entry),
   rank: (entry) => entry.ngslRank ?? UNRANKED_BASE - semcorTotal(entry.senses),

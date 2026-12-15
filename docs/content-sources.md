@@ -76,15 +76,18 @@ mục tiêu học chọn theo thị trường, không suy ngược từ kho từ
 
 | Đợt | Collection | Nguồn | Quy mô | Thị trường chính |
 |---|---|---|---|---|
-| 1 | Essential English (A1→B2, topic theo chủ đề) | NGSL ∩ CEFR-J | ~2.8k từ | Tất cả |
+| 1 | Essential English (A1→C2, theo trình độ) | A1→B2: NGSL ∩ CEFR-J; C1→C2: phần Advanced bên dưới | ~2.8k + ~930 từ | Tất cả |
 | 2 | TOEIC (A2→C1, topic theo tình huống) | TSL + từ Essential sát đề + từ bổ sung | ~1.200 từ | JP, KR, TW, VN, TH, ID |
 | 2 | Business English (B1→C1, `business-english`) | BSL ∩ CEFR-J/OVP | ~950 từ tới C1 | IN, MX, BR, SA, ES |
 | 2 | IELTS Vocabulary (B1→C2, topic theo chủ đề) | NAWL + CEFR-J/OVP theo chủ đề + từ bổ sung | ~1.000 từ | VN, IN, SA, KR |
 | 3 | Academic | NAWL | ~960 từ | IN, VN, SA, KR |
-| 3 | Advanced English (C1→C2, `advanced-english`) | OVP, trừ từ Essential/Business đã dạy | ~930 mục | JP, KR |
+| 3 | Phần C1→C2 của Essential (`advanced-english`) | OVP, trừ từ Essential/Business đã dạy | ~930 mục | JP, KR |
 
 TSL, BSL, NAWL loại sẵn các từ đã có trong NGSL, nên giả định người học biết từ cơ bản. Nghĩa NGSL mang nghĩa riêng
 trong ngữ cảnh chuyên đề (*bill* = hoá đơn) có thể thêm vào topic của collection đó.
+Essential là bộ theo trình độ (`organizedBy: level`): người học học cả bộ, app xếp từ theo trình độ của họ. Phần C1→C2
+(`advanced-english`) sinh theo luật riêng (mức trần C2, `focus` riêng) nhưng không nạp thành bộ riêng: spec có `partOf`, và
+`load` của Essential ghi luôn nghĩa của phần này vào các topic của Essential, sau nghĩa của chính Essential. Quyết định ngày 2026-12-15.
 OVP không có thứ hạng tần suất, nên Advanced xếp từ có hạng NGSL trước, rồi tới tổng số đếm SemCor của các nghĩa (cao trước).
 Topic dùng lại danh sách của Essential, bỏ `linking-words`.
 Collection chuyên đề đặt `focus` trong spec: generator chỉ giữ nghĩa thuộc chuyên đề, reviewer không đòi nghĩa đời thường.

@@ -1,15 +1,15 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
-import { APP_LOCALES, LEARNING_LANGUAGE } from '../src/common/constants/domain';
+import { APP_LOCALES, LEARNING_LANGUAGE, ORGANIZED_BY } from '../src/common/constants/domain';
 import { newId } from '../src/common/ids';
-import { activeMeaningPublications, appUsers, meaningExamples, meaningPublications, meanings, pronunciations, topicMeanings, userMeaningOverrides, wordMisspellings, words, wordTypes } from '../src/db/schema';
+import { activeMeaningPublications, appUsers, collections, meaningExamples, meaningPublications, meanings, pronunciations, topicMeanings, userMeaningOverrides, wordMisspellings, words, wordTypes } from '../src/db/schema';
 import { EntryReview, GeneratedEntry, RankedLemma, TranslatedMeaning, TranslationReview, WordForm, WordFormReview } from '../src/content-pipeline/build.types';
 import { CollectionSpec } from '../src/content-pipeline/collections/collection.types';
 import { JsonlStore } from '../src/content-pipeline/jsonl';
 import { Lexicon, LexiconEntry } from '../src/content-pipeline/lexicon/lexicon.types';
 import { toGeneratedEntry } from '../src/content-pipeline/stages/generate';
 import { loadPlan } from '../src/content-pipeline/stages/load';
-import { buildLoadPlan } from '../src/content-pipeline/stages/load-plan';
+import { buildLoadPlan, withParts } from '../src/content-pipeline/stages/load-plan';
 import { entryHash } from '../src/content-pipeline/stages/review';
 import { meaningSourceHash, TARGET_LOCALES } from '../src/content-pipeline/stages/translate';
 import { translationHash } from '../src/content-pipeline/stages/translation-review';
@@ -257,6 +257,23 @@ describe('content pipeline load', () => {
     expect(await h.count(topicMeanings)).toBe(6);
     // Priority beats the word-list rank: "price" is last in the source collection.
     expect(plan.topics[0].meaningIds).toEqual(['price', 'bank'].map((lemma) => entries.find((e) => e.lemma === lemma)!.meanings[0].meaningId));
+  });
+
+  it('loads a part into the main collection after its own meanings', async () => {
+    const entries = generated();
+    const [own, rest] = [entries.slice(0, 2), entries.slice(2)];
+    const plan = (part: CollectionSpec, es: GeneratedEntry[]) => {
+      const translations = translated(es);
+      return buildLoadPlan(part, lexicon, es, LOCALES, translations, noRanks, approved(es), reviewedTranslations(translations), wordForms);
+    };
+    const main = { ...spec, organizedBy: ORGANIZED_BY.LEVEL };
+    const merged = withParts(plan(main, own), [{ slug: 'pipeline-part', plan: plan({ ...spec, slug: 'pipeline-part', partOf: spec.slug }, rest) }]);
+    expect(merged.report.parts?.['pipeline-part']).toMatchObject({ meanings: 2 });
+
+    await loadPlan(h.db, merged, true);
+    expect(await h.db.select({ slug: collections.slug, organizedBy: collections.organizedBy }).from(collections)).toEqual([{ slug: spec.slug, organizedBy: ORGANIZED_BY.LEVEL }]);
+    expect(merged.topics[0].meaningIds).toEqual([...own, ...rest].map((e) => e.meanings[0].meaningId));
+    expect(await h.count(topicMeanings)).toBe(4);
   });
 
   it('serves loaded content to a learner', async () => {

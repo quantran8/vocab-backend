@@ -1,4 +1,4 @@
-import { CefrLevel } from '../../common/constants/domain';
+import { CefrLevel, OrganizedBy } from '../../common/constants/domain';
 import { LexiconEntry } from '../lexicon/lexicon.types';
 
 export interface TopicSpec {
@@ -16,6 +16,10 @@ export interface CollectionSpec {
   title: string;
   description: string;
   color: string;
+  /** Default topic: the learner picks topics. A level collection is learned whole, ordered by the learner's level. */
+  organizedBy?: OrganizedBy;
+  /** Generated on its own rules but loaded into that collection, never alone (stages/load.ts). */
+  partOf?: string;
   /** Bump to regenerate cached AI output after changing prompts or rules. */
   promptVersion: number;
   select(entry: LexiconEntry): boolean;

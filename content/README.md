@@ -34,6 +34,7 @@ fetch → lexicon → tasks generate → ingest → tasks review → ingest ⟲ 
 Mọi lệnh có dạng `pnpm content <lệnh> [tuỳ chọn]`. Lệnh này build trước rồi chạy `dist/content-pipeline/cli.js`.
 Khi đã build rồi, có thể chạy thẳng `node --env-file=.env dist/content-pipeline/cli.js <lệnh>`.
 Collection mặc định là `essential-english`; collection khác thì thêm `--collection <slug>` (hiện có `business-english`, `advanced-english`, `ielts-vocabulary`, `toeic-vocabulary`).
+`advanced-english` là phần C1–C2 của Essential: sinh nội dung bằng `--collection advanced-english`, nhưng `load` thì chạy cho `essential-english`.
 Danh sách collection ở `src/content-pipeline/collections/`; mỗi spec chọn mục từ lexicon (`select`) và thứ tự dạy (`rank`).
 
 ## Chạy từ đầu

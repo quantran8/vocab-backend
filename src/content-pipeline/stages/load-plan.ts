@@ -1,4 +1,4 @@
-import { APP_LOCALES, CEFR_LEVELS, CefrLevel, PartOfSpeech, SENSE_TIER, SenseTier } from '../../common/constants/domain';
+import { APP_LOCALES, CEFR_LEVELS, CefrLevel, ORGANIZED_BY, OrganizedBy, PartOfSpeech, SENSE_TIER, SenseTier } from '../../common/constants/domain';
 import { EntryReview, GeneratedEntry, GeneratedExample, RankedLemma, TranslatedMeaning, TranslationReview, WordForm, WordFormReview } from '../build.types';
 import { CollectionSpec } from '../collections/collection.types';
 import { JsonlStore } from '../jsonl';
@@ -33,7 +33,7 @@ export interface PlannedMeaning {
 }
 
 export interface LoadPlan {
-  collection: { slug: string; title: string; color: string };
+  collection: { slug: string; title: string; color: string; organizedBy: OrganizedBy };
   topics: { slug: string; title: string; iosIcon: string; meaningIds: string[] }[];
   catalogLocalizations: { locale: string; collection: { title: string; description: string }; topics: Record<string, { title: string; description: string }> }[];
   /** Written by this load; topics may also list meanings another collection's load wrote. */
@@ -50,6 +50,8 @@ export interface LoadPlan {
     translationUnreviewed: Record<string, number>; translationRejected: Record<string, number>;
     /** withStress counts meanings; stressMismatch lists meanings whose IPA does not fit the word's syllables. */
     wordForms: ReturnType<typeof plannedWordForms>['report'] & { withStress: number; stressMismatch: string[] };
+    /** Reports of the collections loaded into this one (`partOf`). */
+    parts?: Record<string, LoadPlan['report']>;
   };
 }
 
@@ -127,7 +129,7 @@ export function buildLoadPlan(
     priority(a) - priority(b) || CEFR_LEVELS.indexOf(a.cefrLevel) - CEFR_LEVELS.indexOf(b.cefrLevel) || rank(a) - rank(b) || tierOrder(a.senseTier) - tierOrder(b.senseTier));
 
   return {
-    collection: { slug: spec.slug, title: spec.title, color: spec.color },
+    collection: { slug: spec.slug, title: spec.title, color: spec.color, organizedBy: spec.organizedBy ?? ORGANIZED_BY.TOPIC },
     topics: spec.topics.map((t) => ({ slug: t.slug, title: t.title, iosIcon: t.iosIcon, meaningIds: ranked.filter((m) => m.topic === t.slug).map((m) => m.meaningId) })),
     catalogLocalizations: locales.flatMap((locale) => {
       const catalog = localizedCatalog(spec, locale);
@@ -136,5 +138,26 @@ export function buildLoadPlan(
     meanings,
     wordForms: forms.planned,
     report: { entries: entries.length, meanings: meanings.length, ruleFailures, headwordLeaks, unreviewed, rejectedByReview, translationClashes: clashing, unranked, missingRequiredLocale, reused: reuse.meanings.length, reuseMissing: reuse.missing, untranslated, translationUnreviewed, translationRejected, wordForms: { ...forms.report, withStress: meanings.filter((m) => m.stressedIndex !== null).length, stressMismatch } },
+  };
+}
+
+/**
+ * Adds the meanings of collections generated apart (`partOf`) to the main plan's topics, after its own: a part starts
+ * at the level where the main collection stops. The main collection keeps its catalog and a word's forms.
+ */
+export function withParts(main: LoadPlan, parts: { slug: string; plan: LoadPlan }[]): LoadPlan {
+  const slugs = new Set(main.topics.map((t) => t.slug));
+  for (const { slug, plan } of parts) {
+    const stray = plan.topics.filter((t) => t.meaningIds.length > 0 && !slugs.has(t.slug)).map((t) => t.slug);
+    if (stray.length) throw new Error(`${slug} lists topics ${main.collection.slug} lacks: ${stray.join(', ')}`);
+  }
+  const formLemmas = new Set(main.wordForms.map((f) => f.lemma));
+  const partForms = parts.flatMap(({ plan }) => plan.wordForms).filter((f) => !formLemmas.has(f.lemma) && formLemmas.add(f.lemma));
+  return {
+    ...main,
+    topics: main.topics.map((t) => ({ ...t, meaningIds: [...t.meaningIds, ...parts.flatMap(({ plan }) => plan.topics.find((p) => p.slug === t.slug)?.meaningIds ?? [])] })),
+    meanings: [...main.meanings, ...parts.flatMap(({ plan }) => plan.meanings)],
+    wordForms: [...main.wordForms, ...partForms],
+    report: { ...main.report, parts: Object.fromEntries(parts.map(({ slug, plan }) => [slug, plan.report])) },
   };
 }
