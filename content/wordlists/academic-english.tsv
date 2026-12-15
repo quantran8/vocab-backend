@@ -269,7 +269,7 @@ controversial	keep	extended	argument-evidence	adjective:B1	cefrj	yes	essential	4
 controversy	keep	extended	argument-evidence	noun:B2	cefrj	yes	nawl	4.26	2	-	ielts-vocabulary
 convince	keep	extended	argument-evidence	verb:B1	cefrj	yes	essential	4.26	2	-	essential-english
 convincing	keep	extended	argument-evidence	adjective:B2	ai	yes	supplement	3.97	2	-	-
-counterargument	keep	extended	argument-evidence	noun:C1	ai	no	supplement	1.96	-	-	-
+counterargument	drop	-	-	-	-	-	supplement	1.96	-	no US IPA in CMUdict, Britfone or WordNet	-
 credibility	keep	extended	argument-evidence	noun:C1	ovp	yes	nawl	3.88	2	-	business-english
 crucial	keep	extended	argument-evidence	adjective:B2	cefrj	yes	essential	4.28	3	-	essential-english
 debate	keep	extended	argument-evidence	noun:A2	cefrj	yes	essential	4.64	3	-	essential-english
@@ -961,13 +961,13 @@ confounding	keep	recognition	research-methods	adjective:C1	ai	no	supplement	2.83
 detection	keep	recognition	research-methods	noun:B2	ai	yes	nawl	4.06	2	-	ielts-vocabulary
 disprove	keep	recognition	research-methods	verb:C1	ai	yes	supplement	2.93	2	-	-
 falsify	keep	recognition	research-methods	verb:C2	ai	yes	supplement	2.55	2	-	-
-generalizability	keep	recognition	research-methods	noun:C1	ai	no	supplement	1.73	-	-	-
+generalizability	drop	-	-	-	-	-	supplement	1.73	-	no US IPA in CMUdict, Britfone or WordNet	-
 inquiry	keep	recognition	research-methods	noun:B1	cefrj	yes	essential	4.25	2	-	essential-english
 null	keep	recognition	research-methods	adjective:C1	ai	no	nawl	3.73	2	-	-
 participation	keep	recognition	research-methods	noun:B2	cefrj	yes	essential	4.33	2	-	essential-english
 randomize	keep	recognition	research-methods	verb:C1	ai	yes	nawl	1.9	2	-	-
-reproducibility	keep	recognition	research-methods	noun:C1	ai	no	supplement	2.46	-	-	-
-reproducible	keep	recognition	research-methods	adjective:C1	ai	no	supplement	2.7	-	-	-
+reproducibility	drop	-	-	-	-	-	supplement	2.46	-	no US IPA in CMUdict, Britfone or WordNet	-
+reproducible	drop	-	-	-	-	-	supplement	2.7	-	no US IPA in CMUdict, Britfone or WordNet	-
 robustness	keep	recognition	research-methods	noun:C1	ai	no	supplement	2.83	-	-	-
 selection	keep	recognition	research-methods	noun:B1	cefrj	yes	essential	4.62	2	-	essential-english
 setting	keep	recognition	research-methods	noun:B1	cefrj	yes	supplement	4.77	-	-	-
@@ -1137,7 +1137,7 @@ composite	keep	recognition	structure-classification	noun:C1,adjective:C1	ai,ai	n
 configure	keep	recognition	structure-classification	verb:C1	ai	no	supplement	3.03	-	-	-
 hierarchical	keep	recognition	structure-classification	adjective:C2	ai	no	supplement	3.26	-	-	-
 layout	keep	recognition	structure-classification	noun:B2	ai	no	nawl	4.08	-	-	ielts-vocabulary
-subcategory	keep	recognition	structure-classification	noun:C1	ai	no	supplement	2.37	-	-	-
+subcategory	drop	-	-	-	-	-	supplement	2.37	-	no US IPA in CMUdict, Britfone or WordNet	-
 subdivide	keep	recognition	structure-classification	verb:C1	ai	no	supplement	2.27	-	-	-
 academic	keep	core	university-study	adjective:B1,noun:C1	cefrj,ai	no	essential	4.57	3	-	essential-english
 assignment	keep	core	university-study	noun:B1	cefrj	yes	nawl	4.18	2	-	business-english,ielts-vocabulary
