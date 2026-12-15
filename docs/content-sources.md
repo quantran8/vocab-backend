@@ -121,15 +121,24 @@ CEFR-J xếp số đếm, *be/do/have*, động từ khuyết thiếu, mạo t�
 
 ### Academic English
 
-Danh sách đã duyệt ở `content/wordlists/academic-english.tsv`, cùng định dạng với IELTS/TOEIC (chưa lập). Không chọn bằng luật
-như Daily, vì 211/957 từ NAWL (*adjacent, aggregate, array, cue, defect*) không có level trong CEFR-J/OVP nên chỉ vào lexicon
-qua danh sách có level AI gán. Trong 787 mục NAWL đã có trong lexicon, 535 mục bộ khác đã dạy (IELTS 371), nên dùng lại nghĩa.
+Danh sách đã duyệt (1.177 từ: core 246, extended 740, recognition 191; 596 dự phòng): `content/wordlists/academic-english.tsv`
+(bản đọc nhanh: `academic-english.review.md`), cùng định dạng với IELTS/TOEIC. Lập ngày 2026-12-15. Không chọn bằng luật như
+Daily, vì 211/957 từ NAWL (*adjacent, aggregate, array, cue*) không có level trong CEFR-J/OVP nên chỉ vào lexicon qua danh sách.
 
-- **Nguồn:** NAWL, cùng từ NGSL dùng nhiều trong văn học thuật (*analysis, evidence, theory*) mà Essential đã dạy.
-- **Khác IELTS:** IELTS chia topic theo chủ đề đề thi; Academic chia theo chức năng học thuật (13 topic: nghiên cứu, số liệu,
-  phân tích, lập luận, nhân quả, quá trình, phân loại, mức độ và độ chắc chắn, viết và trình bày, đời sống đại học, và ba khối
-  ngành). Câu ví dụ theo văn bài báo, bài giảng, tiểu luận.
-- **Chọn từ, level, ưu tiên:** như IELTS (hai lượt AI độc lập, `core`/`extended`/`recognition`).
+- **Ứng viên:** cả NAWL (957) và cả NGSL (2.809), mọi level. Từ dễ (*evidence, study, compare, however*) thường là từ học thuật
+  lõi: lần lập đầu lọc NGSL từ B1 nên mất các từ này. Cộng 142 từ bổ sung ngoài hai nguồn (`supplement`: *criterion, bias, infer,
+  citation, variable* là NGSL nhưng không có level), do AI đề xuất rồi lượt sau chấm.
+- **Chọn:** lượt 1 chọn keep/reserve/drop, priority, topic, level cho từ loại không có level; lượt 2 độc lập chấm 1–3 (1 chỉ khi
+  không có nghĩa học thuật hoặc là thuật ngữ hẹp, không vì dễ). Giữ khi lượt 1 keep hoặc reserve và lượt 2 chấm ≥ 2.
+- **Lượt theo topic:** một agent mỗi topic xếp lại priority theo tần suất học thuật và độ phủ liên ngành (không theo CEFR), đưa
+  phần yếu sang dự phòng, chuyển từ chỉ mức chắc chắn sang Hedging, bổ sung từ loại và họ từ còn thiếu. Bỏ hư từ, động từ khuyết
+  thiếu, và từ chỉ giữ vì một cụm cố định (*accord* trong *according to*, *due to*, *play a role*).
+- **Hai lượt đánh giá ngoài** áp tay: nâng/hạ priority, đưa lại vài từ dự phòng, thêm *baseline, methodological, precision…*,
+  chuyển topic theo nghĩa học thuật (*population, treatment* sang Research & Methods).
+- **Khác IELTS:** IELTS chia topic theo chủ đề đề thi; Academic chia theo chức năng học thuật (14 topic: chung, khối ngành, đời
+  sống đại học). Câu ví dụ theo văn bài báo, bài giảng, tiểu luận, có collocation và hedging.
+- **Cụm học thuật chờ thẻ cụm từ:** *in terms of, with respect to, to some extent, in contrast to, on the basis of, the extent to
+  which, account for, according to, due to, play a role, systematic review, peer review, peer-reviewed, cross-sectional*.
 
 ### TOEFL
 

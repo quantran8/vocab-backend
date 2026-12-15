@@ -16,6 +16,7 @@ const NGSL_FORM_FIXES: Record<string, { add?: string[]; remove?: string[] }> = {
   win: { add: ['won'] }, will: { remove: ['won'] }, life: { add: ['lives'] }, stimulus: { add: ['stimuli'] }, curriculum: { add: ['curricula'] },
   equip: { add: ['equipped', 'equipping'] }, proofread: { add: ['proofreading'] }, troubleshoot: { add: ['troubleshot', 'troubleshooting'] },
   salesperson: { add: ['salespeople'] }, spokesperson: { add: ['spokespeople'] },
+  criterion: { add: ['criteria'] }, index: { add: ['indices'] }, spectrum: { add: ['spectra'] },
 };
 /**
  * CMUdict pronunciations that give the wrong stress for one part of speech, replaced in place so a meaning's chosen
