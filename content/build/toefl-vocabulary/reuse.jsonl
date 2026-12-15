@@ -1,6 +1,5 @@
 {"key":"abroad|adverb","from":"essential-english","meanings":[{"meaningId":"01a26827-1a92-75b1-890a-b97353197b3b","topic":"campus-life"}],"model":"claude-code"}
 {"key":"absence|noun","from":"essential-english","meanings":[{"meaningId":"01a25f60-81bc-7fc1-8f1c-8db3ad326545","topic":"practical-communication"}],"model":"claude-code"}
-{"key":"absorb|verb","from":"business-english","meanings":[],"model":"claude-code"}
 {"key":"abstract|adjective","from":"essential-english","meanings":[{"meaningId":"01a272d4-7c69-77ec-9122-6703966679f5","topic":"arts-literature"}],"model":"claude-code"}
 {"key":"abstract|noun","from":"academic-english","meanings":[{"meaningId":"01a2780e-8f95-7f95-9d2f-210e48dbb503","topic":"courses-assignments"}],"model":"claude-code"}
 {"key":"academic|adjective","from":"essential-english","meanings":[{"meaningId":"01a25f60-81b3-7339-b76e-a9fb472827c4","topic":"campus-life"}],"model":"claude-code"}
@@ -23,9 +22,7 @@
 {"key":"addiction|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a2738b-372e-7244-9263-70361986e2ef","topic":"human-behavior-society"}],"model":"claude-code"}
 {"key":"adequate|adjective","from":"essential-english","meanings":[{"meaningId":"01a269de-23c4-71fc-90b5-a6738d6205a1","topic":"academic-core"}],"model":"claude-code"}
 {"key":"administration|noun","from":"essential-english","meanings":[{"meaningId":"01a25853-43b9-7043-8642-e342de2ae34f","topic":"campus-life"}],"model":"claude-code"}
-{"key":"admission|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a2738b-372a-7c8d-ad91-5ba5fb82e116","topic":"campus-life"}],"model":"claude-code"}
 {"key":"adopt|verb","from":"essential-english","meanings":[{"meaningId":"01a2587a-a74f-771f-81de-4eab452a3b4b","topic":"academic-core"}],"model":"claude-code"}
-{"key":"advance|noun","from":"essential-english","meanings":[{"meaningId":"01a254fb-6fdb-75ea-b606-6f1b0f44d684","topic":"academic-core"}],"model":"claude-code"}
 {"key":"advance|verb","from":"essential-english","meanings":[{"meaningId":"01a254fb-6fdd-732e-b726-2a01965c1fb6","topic":"academic-core"}],"model":"claude-code"}
 {"key":"advantage|noun","from":"essential-english","meanings":[{"meaningId":"01a254e6-90da-7bfc-9a5e-f673117bf520","topic":"discussion-opinion"}],"model":"claude-code"}
 {"key":"adverse|adjective","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273a4-b3b5-745c-a719-c5b575d07208","topic":"academic-core"}],"model":"claude-code"}
@@ -96,7 +93,6 @@
 {"key":"assess|verb","from":"essential-english","meanings":[{"meaningId":"01a259e4-9ea3-7484-95b2-1890a135c0af","topic":"courses-assignments"}],"model":"claude-code"}
 {"key":"assessment|noun","from":"essential-english","meanings":[{"meaningId":"01a259e4-9e7b-72a5-8ec7-943a6df8c8f8","topic":"courses-assignments"}],"model":"claude-code"}
 {"key":"assign|verb","from":"essential-english","meanings":[{"meaningId":"01a27299-eacc-75ce-acdb-b8baa3b0a9a4","topic":"courses-assignments"}],"model":"claude-code"}
-{"key":"assignment|noun","from":"business-english","meanings":[],"model":"claude-code"}
 {"key":"assimilate|verb","from":"advanced-english","meanings":[{"meaningId":"01a25397-7145-75a0-8405-aaaa44e2e6a1","topic":"human-behavior-society"}],"model":"claude-code"}
 {"key":"assist|verb","from":"essential-english","meanings":[{"meaningId":"01a269af-11b0-7d37-9a13-1ff104520158","topic":"practical-communication"}],"model":"claude-code"}
 {"key":"assistance|noun","from":"essential-english","meanings":[{"meaningId":"01a26827-1bb6-7503-838d-ba153614827c","topic":"practical-communication"}],"model":"claude-code"}
@@ -284,7 +280,6 @@
 {"key":"consumer|noun","from":"essential-english","meanings":[{"meaningId":"01a2587a-a685-7b72-96f1-f7c22e1f8d38","topic":"economics-business"}],"model":"claude-code"}
 {"key":"consumerism|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273d5-d676-753a-93df-def9e82ec295","topic":"economics-business"}],"model":"claude-code"}
 {"key":"consumption|noun","from":"business-english","meanings":[{"meaningId":"01a22578-053f-70a2-8664-43b3f714f1de","topic":"economics-business"}],"model":"claude-code"}
-{"key":"contact|noun","from":"essential-english","meanings":[{"meaningId":"01a2549c-ed27-70c0-ac59-a12c3d0efb44","topic":"practical-communication"}],"model":"claude-code"}
 {"key":"contact|verb","from":"essential-english","meanings":[{"meaningId":"01a2549c-ed29-7465-a716-c90e6a51bc5e","topic":"practical-communication"}],"model":"claude-code"}
 {"key":"contain|verb","from":"essential-english","meanings":[{"meaningId":"01a2549c-edc3-794a-b4b5-6706c6a91544","topic":"academic-core"}],"model":"claude-code"}
 {"key":"contemporary|adjective","from":"essential-english","meanings":[{"meaningId":"01a26827-1c13-788a-9a9b-b15867679c5a","topic":"arts-literature"}],"model":"claude-code"}
@@ -317,7 +312,6 @@
 {"key":"cost|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-025f-74cf-b30f-0189f42d2da2","topic":"economics-business"}],"model":"claude-code"}
 {"key":"craft|noun","from":"essential-english","meanings":[{"meaningId":"01a272d4-7b7d-71ff-aeea-3326c83b0dc8","topic":"arts-literature"}],"model":"claude-code"}
 {"key":"credibility|noun","from":"business-english","meanings":[{"meaningId":"01a22578-0760-7739-969c-edd78344d4d8","topic":"discussion-opinion"}],"model":"claude-code"}
-{"key":"credit|noun","from":"essential-english","meanings":[{"meaningId":"01a25509-af04-78ce-ad39-e3a2a95af496","topic":"courses-assignments"}],"model":"claude-code"}
 {"key":"criterion|noun","from":"academic-english","meanings":[{"meaningId":"01a2780e-8fc6-7f3f-b8dd-1ba9def8c550","topic":"academic-core"}],"model":"claude-code"}
 {"key":"critic|noun","from":"essential-english","meanings":[{"meaningId":"01a25f60-81dd-7731-8ac6-41a3822ae636","topic":"arts-literature"}],"model":"claude-code"}
 {"key":"critical|adjective","from":"essential-english","meanings":[{"meaningId":"01a2589f-bb4d-7c69-95db-3e46d973600b","topic":"academic-core"},{"meaningId":"01a2589f-bb4b-7b51-9eee-7b8d6895dbd8","topic":"academic-core"}],"model":"claude-code"}
@@ -436,7 +430,6 @@
 {"key":"economy|noun","from":"essential-english","meanings":[{"meaningId":"01a254bd-7284-717e-8628-f60925695148","topic":"economics-business"}],"model":"claude-code"}
 {"key":"ecosystem|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273a4-b3d6-7658-83f3-31fdf7ce1f1f","topic":"biology-ecology"}],"model":"claude-code"}
 {"key":"effect|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-031f-7508-817d-5b3e2c05f33d","topic":"academic-core"}],"model":"claude-code"}
-{"key":"effective|adjective","from":"essential-english","meanings":[{"meaningId":"01a25853-4314-7d31-8223-3c1932541bc0","topic":"academic-core"}],"model":"claude-code"}
 {"key":"efficiency|noun","from":"essential-english","meanings":[{"meaningId":"01a269af-12ee-7561-957d-3f5661b9968f","topic":"economics-business"}],"model":"claude-code"}
 {"key":"efficient|adjective","from":"essential-english","meanings":[{"meaningId":"01a26827-1b55-7aea-9b57-f3ebc8e84f3b","topic":"economics-business"}],"model":"claude-code"}
 {"key":"elaborate|adjective","from":"academic-english","meanings":[{"meaningId":"01a2780e-926b-7852-a52a-36a80e359d76","topic":"academic-core"}],"model":"claude-code"}
@@ -654,7 +647,6 @@
 {"key":"inconvenience|noun","from":"toeic-vocabulary","meanings":[{"meaningId":"01a2750b-89b3-78cb-a7d8-dacdfb35099f","topic":"practical-communication"}],"model":"claude-code"}
 {"key":"increase|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0208-78fe-95d7-c65c2401fcb4","topic":"academic-core"}],"model":"claude-code"}
 {"key":"increase|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-0209-767d-aa3f-edb8e37bf6ba","topic":"academic-core"}],"model":"claude-code"}
-{"key":"independent|adjective","from":"essential-english","meanings":[{"meaningId":"01a25853-4213-7500-add1-1e5fbee49171","topic":"academic-core"},{"meaningId":"01a25853-420f-7501-8251-87f4c9c373a8","topic":"human-behavior-society"}],"model":"claude-code"}
 {"key":"indicate|verb","from":"essential-english","meanings":[{"meaningId":"01a254e6-912f-775a-bf8a-045eca5c7d93","topic":"academic-core"}],"model":"claude-code"}
 {"key":"indicator|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273a4-b3a0-73b7-b78a-2b0a8a739636","topic":"academic-core"}],"model":"claude-code"}
 {"key":"indigenous|adjective","from":"ielts-vocabulary","meanings":[{"meaningId":"01a2738b-3728-7b36-9287-732783fa3c1b","topic":"human-behavior-society"}],"model":"claude-code"}
@@ -679,7 +671,6 @@
 {"key":"innate|adjective","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273c7-678c-7c06-8719-97e41bdc8561","topic":"human-behavior-society"}],"model":"claude-code"}
 {"key":"innovation|noun","from":"essential-english","meanings":[{"meaningId":"01a269af-1257-7c3d-8a83-d2f73260a4db","topic":"economics-business"}],"model":"claude-code"}
 {"key":"inquire|verb","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273f3-600b-7d0f-b60b-7a60aa951390","topic":"practical-communication"}],"model":"claude-code"}
-{"key":"inquiry|noun","from":"essential-english","meanings":[{"meaningId":"01a272d4-7b7a-7c3a-8455-833c9c3b60c4","topic":"practical-communication"}],"model":"claude-code"}
 {"key":"insight|noun","from":"essential-english","meanings":[{"meaningId":"01a27299-eae0-72dc-a79f-1dc6cc2f3367","topic":"academic-core"}],"model":"claude-code"}
 {"key":"insist|verb","from":"essential-english","meanings":[{"meaningId":"01a259e4-9f01-74d3-9beb-c0c354e3a02e","topic":"discussion-opinion"}],"model":"claude-code"}
 {"key":"instance|noun","from":"essential-english","meanings":[{"meaningId":"01a254fb-7001-7255-a033-12f2f2c6913f","topic":"academic-core"}],"model":"claude-code"}
@@ -792,7 +783,6 @@
 {"key":"mistake|noun","from":"essential-english","meanings":[{"meaningId":"01a2587a-a6aa-7263-9950-caeac03fed60","topic":"practical-communication"}],"model":"claude-code"}
 {"key":"mixture|noun","from":"essential-english","meanings":[{"meaningId":"01a27299-eaf7-7151-a7cb-98f22a4e9d45","topic":"physical-sciences"}],"model":"claude-code"}
 {"key":"model|noun","from":"essential-english","meanings":[{"meaningId":"01a23c56-7ad7-741c-a069-8fa7bd5efc29","topic":"academic-core"}],"missing":"simplified representation of a system or theory","model":"claude-code"}
-{"key":"model|verb","from":"essential-english","meanings":[],"model":"claude-code"}
 {"key":"modification|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273a4-b3da-7e8a-b883-c9d54444bd0e","topic":"academic-core"}],"model":"claude-code"}
 {"key":"modify|verb","from":"essential-english","meanings":[{"meaningId":"01a27299-eabd-7b91-87c4-3a64e09651a0","topic":"academic-core"}],"model":"claude-code"}
 {"key":"molecule|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273c7-6727-7dde-8756-c7388e4909f3","topic":"physical-sciences"}],"model":"claude-code"}
@@ -1017,7 +1007,6 @@
 {"key":"relate|verb","from":"essential-english","meanings":[{"meaningId":"01a2549c-ed8a-7ce2-9d99-d0f05bf58504","topic":"academic-core"}],"model":"claude-code"}
 {"key":"relationship|noun","from":"essential-english","meanings":[{"meaningId":"01a23c56-7b0f-726d-842f-5a5bd70795da","topic":"academic-core"}],"model":"claude-code"}
 {"key":"relative|adjective","from":"essential-english","meanings":[{"meaningId":"01a25853-4549-75be-8bb0-e3c85b6f2196","topic":"academic-core"}],"model":"claude-code"}
-{"key":"relative|noun","from":"essential-english","meanings":[{"meaningId":"01a25853-454b-79be-943f-2edc8b48bbb4","topic":"human-behavior-society"}],"model":"claude-code"}
 {"key":"relatively|adverb","from":"essential-english","meanings":[{"meaningId":"01a2589f-bb9b-720e-95ed-fd1f58d1d5f4","topic":"academic-core"}],"model":"claude-code"}
 {"key":"relevant|adjective","from":"essential-english","meanings":[{"meaningId":"01a259e4-9eac-7d84-bff8-f786fc2b5758","topic":"academic-core"}],"model":"claude-code"}
 {"key":"reliable|adjective","from":"essential-english","meanings":[{"meaningId":"01a27299-eae9-77a4-9a6c-0a61789e28f7","topic":"academic-core"}],"model":"claude-code"}
@@ -1032,9 +1021,7 @@
 {"key":"reply|noun","from":"essential-english","meanings":[{"meaningId":"01a25853-4623-796e-9c3e-be7129a915d6","topic":"practical-communication"}],"model":"claude-code"}
 {"key":"reply|verb","from":"essential-english","meanings":[{"meaningId":"01a25853-4626-754b-af4c-92390b8e9d52","topic":"practical-communication"}],"model":"claude-code"}
 {"key":"report|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0138-7e1b-a28c-54d910e433cb","topic":"courses-assignments"}],"model":"claude-code"}
-{"key":"report|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-013a-7595-b638-342a14bc0145","topic":"courses-assignments"}],"model":"claude-code"}
 {"key":"represent|verb","from":"essential-english","meanings":[{"meaningId":"01a2549c-edb9-707e-bf97-90f8a1b91a28","topic":"academic-core"}],"model":"claude-code"}
-{"key":"reproduce|verb","from":"business-english","meanings":[],"model":"claude-code"}
 {"key":"reproduction|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273c7-66ed-7b83-8521-7225d207e6b0","topic":"biology-ecology"}],"model":"claude-code"}
 {"key":"request|noun","from":"essential-english","meanings":[{"meaningId":"01a25853-4245-7835-a0da-707f8cf76a4d","topic":"practical-communication"}],"model":"claude-code"}
 {"key":"request|verb","from":"essential-english","meanings":[{"meaningId":"01a25853-424b-7e38-bf6c-f8bb38b60088","topic":"practical-communication"}],"model":"claude-code"}
@@ -1078,7 +1065,6 @@
 {"key":"scholarship|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a2738b-372d-77d9-8079-29306cf9d3f5","topic":"campus-life"}],"model":"claude-code"}
 {"key":"scope|noun","from":"essential-english","meanings":[{"meaningId":"01a272d4-7b74-79d9-a984-bc80636a4f68","topic":"academic-core"}],"model":"claude-code"}
 {"key":"score|noun","from":"essential-english","meanings":[{"meaningId":"01a254e6-9136-76ea-9587-835fbbe1388b","topic":"courses-assignments"}],"model":"claude-code"}
-{"key":"score|verb","from":"essential-english","meanings":[{"meaningId":"01a254e6-9137-70e9-8439-09251a271925","topic":"courses-assignments"}],"model":"claude-code"}
 {"key":"sculpture|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273d5-d719-7cb4-943f-35602eafda1a","topic":"arts-literature"}],"model":"claude-code"}
 {"key":"section|noun","from":"essential-english","meanings":[{"meaningId":"01a254bd-7247-7c65-b802-403dea8c5674","topic":"courses-assignments"}],"model":"claude-code"}
 {"key":"sector|noun","from":"essential-english","meanings":[{"meaningId":"01a2587a-a6a9-7dd0-a476-a4de849f4cee","topic":"economics-business"}],"model":"claude-code"}
@@ -1102,7 +1088,6 @@
 {"key":"shuttle|noun","from":"toeic-vocabulary","meanings":[{"meaningId":"01a2750b-8973-7eba-9c62-1c2cd53b8bdb","topic":"campus-life"}],"model":"claude-code"}
 {"key":"sibling|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273c7-6753-7e64-bf47-865fe6e8e0e0","topic":"human-behavior-society"}],"model":"claude-code"}
 {"key":"significance|noun","from":"essential-english","meanings":[{"meaningId":"01a269de-23b3-7213-adc5-fb560a2c5ff9","topic":"academic-core"}],"model":"claude-code"}
-{"key":"significant|adjective","from":"essential-english","meanings":[{"meaningId":"01a254bd-72b8-758e-9520-1fd6fb046531","topic":"academic-core"},{"meaningId":"01a254bd-72b9-75cd-9753-97f71c4d4c90","topic":"academic-core"}],"model":"claude-code"}
 {"key":"significantly|adverb","from":"essential-english","meanings":[{"meaningId":"01a25d94-5503-742b-ab0f-35e06884cd25","topic":"academic-core"}],"model":"claude-code"}
 {"key":"similarly|adverb","from":"essential-english","meanings":[{"meaningId":"01a269af-12e2-7a42-8998-0cf155ff9fbf","topic":"academic-core"}],"model":"claude-code"}
 {"key":"simultaneously|adverb","from":"business-english","meanings":[{"meaningId":"01a22578-0751-7d0a-9a69-de63ae0fada2","topic":"academic-core"}],"model":"claude-code"}
@@ -1296,3 +1281,18 @@
 {"key":"worship|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273d5-d6ae-7bf1-a63e-456f8c48880a","topic":"history-archaeology"}],"model":"claude-code"}
 {"key":"worship|verb","from":"ielts-vocabulary","meanings":[{"meaningId":"01a273d5-d6af-7c02-ba14-45b5fd3af538","topic":"history-archaeology"}],"model":"claude-code"}
 {"key":"yield|verb","from":"essential-english","meanings":[{"meaningId":"01a25f60-8193-74e7-adf2-1a50ab4393c2","topic":"economics-business"}],"model":"claude-code"}
+{"key":"absorb|verb","from":"business-english","meanings":[{"meaningId":"01a273c7-66e0-7651-b493-880f80ffd2a8","topic":"physical-sciences"}],"model":"claude-code"}
+{"key":"admission|noun","from":"ielts-vocabulary","meanings":[{"meaningId":"01a2738b-372a-7c8d-ad91-5ba5fb82e116","topic":"campus-life"}],"model":"claude-code"}
+{"key":"advance|noun","from":"essential-english","meanings":[{"meaningId":"01a254fb-6fdb-75ea-b606-6f1b0f44d684","topic":"academic-core"}],"model":"claude-code"}
+{"key":"assignment|noun","from":"business-english","meanings":[{"meaningId":"01a2738b-3720-75ff-b4ed-cdfb48f5a8ba","topic":"courses-assignments"}],"model":"claude-code"}
+{"key":"contact|noun","from":"essential-english","meanings":[{"meaningId":"01a2750c-87fe-70f2-893b-335358fed4d9","topic":"practical-communication"}],"model":"claude-code"}
+{"key":"credit|noun","from":"essential-english","meanings":[{"meaningId":"01a25509-af04-78ce-ad39-e3a2a95af496","topic":"courses-assignments"}],"model":"claude-code"}
+{"key":"effective|adjective","from":"essential-english","meanings":[{"meaningId":"01a25853-4314-7d31-8223-3c1932541bc0","topic":"academic-core"},{"meaningId":"01a2750c-8800-77a1-9de0-10545258d10b","topic":"practical-communication"}],"model":"claude-code"}
+{"key":"independent|adjective","from":"essential-english","meanings":[{"meaningId":"01a2780e-8f31-7cee-b049-025249cef5b0","topic":"academic-core"}],"model":"claude-code"}
+{"key":"inquiry|noun","from":"essential-english","meanings":[{"meaningId":"01a272d4-7b7a-7c3a-8455-833c9c3b60c4","topic":"practical-communication"}],"model":"claude-code"}
+{"key":"model|verb","from":"essential-english","meanings":[{"meaningId":"01a2780e-8f0b-791a-97d1-10a421b2a09c","topic":"academic-core"}],"model":"claude-code"}
+{"key":"relative|noun","from":"essential-english","meanings":[{"meaningId":"01a2780e-8f5d-74d8-8079-bc13c16b3e7b","topic":"biology-ecology"}],"model":"claude-code"}
+{"key":"report|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-013a-7595-b638-342a14bc0145","topic":"courses-assignments"}],"model":"claude-code"}
+{"key":"reproduce|verb","from":"business-english","meanings":[{"meaningId":"01a273d5-d757-7b2e-80e2-d0aae4ccfc30","topic":"biology-ecology"}],"model":"claude-code"}
+{"key":"score|verb","from":"essential-english","meanings":[{"meaningId":"01a2780e-9010-793a-90a8-c790b1104fb9","topic":"courses-assignments"}],"model":"claude-code"}
+{"key":"significant|adjective","from":"essential-english","meanings":[{"meaningId":"01a2780e-8f16-7baa-8e3c-1d6cf9ec367f","topic":"academic-core"},{"meaningId":"01a254bd-72b9-75cd-9753-97f71c4d4c90","topic":"academic-core"}],"model":"claude-code"}
