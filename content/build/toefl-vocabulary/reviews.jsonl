@@ -335,3 +335,4 @@
 {"key":"lyric|adjective","sourceHash":"c00ccabc3f450806","model":"claude-code","problems":[]}
 {"key":"lyric|noun","sourceHash":"62eb439ecd95784d","model":"claude-code","problems":[]}
 {"key":"dormant|adjective","sourceHash":"2070b104db8973b9","model":"claude-code","problems":[]}
+{"key":"tragedy|noun","sourceHash":"ed32d1e7eab77ded","model":"claude-code","problems":[]}
