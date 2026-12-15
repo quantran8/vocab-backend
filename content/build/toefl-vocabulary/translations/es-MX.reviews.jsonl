@@ -337,3 +337,12 @@
 {"key":"01a2788a-4115-71df-8777-3b412ad1d5db","sourceHash":"b7035d340aa464d5","problems":[],"model":"claude-code"}
 {"key":"01a2788a-4116-7ef6-9d27-87e5ef43b503","sourceHash":"ff0c82f151418dee","problems":[],"model":"claude-code"}
 {"key":"01a2788a-4118-7e23-b21d-537101b0dd0a","sourceHash":"481dff44fd5e8d2e","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fae-74ba-ad84-8cb621172e27","sourceHash":"2929eb4ac42b639a","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3faf-713e-9845-421e6b58ba1f","sourceHash":"d56f6e60dc43da39","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3feb-7224-999c-c2a54e4640e8","sourceHash":"70aacef7ec6b90ab","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3ffe-7ab2-bf51-57b1767ee82e","sourceHash":"004382d41546ffbc","problems":[],"model":"claude-code"}
+{"key":"01a2788a-402c-76dd-a562-f516262c5517","sourceHash":"abf2bb82eb0e7490","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4046-7305-9b35-2209575aee04","sourceHash":"3bc88e23a6529305","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4048-75c6-bfe5-30083c9cc341","sourceHash":"ed7332c24f3ccbb6","problems":[],"model":"claude-code"}
+{"key":"01a2788a-405e-7f21-845e-1ede5aaf5497","sourceHash":"bc526e44a40b9e87","problems":[{"kind":"example","note":"Example 1 renders \"transcript\" as \"certificado oficial de calificaciones\", a different document; in Mexico use \"historial académico\" (or \"kárdex\")."}],"model":"claude-code"}
+{"key":"01a2788a-405e-7f21-845e-1ede5aaf5497","sourceHash":"50ebf33981cc18ec","problems":[],"model":"claude-code"}

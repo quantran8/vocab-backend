@@ -337,3 +337,14 @@
 {"key":"01a2788a-4115-71df-8777-3b412ad1d5db","sourceHash":"8ab5ada92955450e","problems":[],"model":"claude-code"}
 {"key":"01a2788a-4116-7ef6-9d27-87e5ef43b503","sourceHash":"1337800a03027cec","problems":[],"model":"claude-code"}
 {"key":"01a2788a-4118-7e23-b21d-537101b0dd0a","sourceHash":"0899de1e06173725","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fab-7c6c-beee-8a279bae901d","sourceHash":"83923e183443cdd1","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fbc-7f6b-b2ef-2fa430a68791","sourceHash":"1a92653f21038ea9","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fc2-739f-a641-dd774cf420cd","sourceHash":"5167466af2269f8a","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fc3-742f-92c9-8a951b409a7e","sourceHash":"c307240b4801f33c","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fec-73fe-9194-d28b56cc74b5","sourceHash":"dd05746c07f7293a","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4042-7fd8-b8cb-181d1dc4a88f","sourceHash":"442f52150d5b94ce","problems":[{"kind":"unnatural","note":"«samawi» bernuansa religius/kuno, dan «langit» berupa nomina; gunakan «langit, angkasa» dalam frasa «benda langit», atau «astronomis»."}],"model":"claude-code"}
+{"key":"01a2788a-404f-7ce2-88f8-9154a534f059","sourceHash":"a3207419b497e1dd","problems":[],"model":"claude-code"}
+{"key":"01a2788a-408d-7a18-8c2a-b6b07184e3dd","sourceHash":"5a7c5cd43c654bdc","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40b4-736c-81e5-6cdbe31bd725","sourceHash":"ef54f68d85044dac","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4114-73d2-8652-e953c3ec56db","sourceHash":"6dd0ef8e91fedca9","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4042-7fd8-b8cb-181d1dc4a88f","sourceHash":"4d29c3309d859c71","problems":[],"model":"claude-code"}

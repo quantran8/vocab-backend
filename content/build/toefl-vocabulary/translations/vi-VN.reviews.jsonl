@@ -337,3 +337,32 @@
 {"key":"01a2788a-4115-71df-8777-3b412ad1d5db","sourceHash":"c10a93d23f050a67","problems":[],"model":"claude-code"}
 {"key":"01a2788a-4116-7ef6-9d27-87e5ef43b503","sourceHash":"b63a0fd578a64d50","problems":[],"model":"claude-code"}
 {"key":"01a2788a-4118-7e23-b21d-537101b0dd0a","sourceHash":"6ea366288196535b","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3f88-79a6-afda-74c6a60d388e","sourceHash":"de1a10641d69d412","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3f89-7fa5-b4b4-66ddf1bde26f","sourceHash":"438e06944ed368dc","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3f8c-765d-a16a-d6d657916724","sourceHash":"544f127ae583f698","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3f96-7914-83c5-a2a02332d7e5","sourceHash":"dcc61d7c603784f8","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3f9b-7c5b-a422-0d8a78107a0b","sourceHash":"9169b21b2c54d265","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3f9c-73be-ac49-f343ae462764","sourceHash":"73a724262a1ce8de","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fae-74ba-ad84-8cb621172e27","sourceHash":"6ec75949aecbc41c","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3faf-713e-9845-421e6b58ba1f","sourceHash":"a4b314cee93c0730","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fb9-71fd-b970-264de9663933","sourceHash":"d1b0df0c2881b3c6","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fba-7f8a-9a72-b02488d82788","sourceHash":"83654aa2fc61a70e","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fec-73fe-9194-d28b56cc74b5","sourceHash":"12e9799520779991","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4007-76e1-ab9d-10c5eb52130f","sourceHash":"eb46992be5336851","problems":[{"kind":"not_an_equivalent","note":"\"hạt mang điện âm\" is a definition; use just \"điện tử\" (or \"điện tử (êlectron)\")."}],"model":"claude-code"}
+{"key":"01a2788a-402c-76dd-a562-f516262c5517","sourceHash":"58b69191fb2f26ee","problems":[{"kind":"wrong_sense","note":"\"tá điền\" means tenant farmer, a narrower sense; example 2 has peasants owning farms. Use \"nông dân (thời xưa)\" only."}],"model":"claude-code"}
+{"key":"01a2788a-4033-756a-b6c7-2d3929c29b48","sourceHash":"c95fd51deee85c9e","problems":[],"model":"claude-code"}
+{"key":"01a2788a-404c-71c1-bab7-8636ea110ddd","sourceHash":"76da04ee24c436b0","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4054-7192-bdbb-75317a5bf41e","sourceHash":"44c4084c282ce8e2","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4076-7e1c-9fcf-8cbea4a99352","sourceHash":"ebb7317a1aada7e5","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4084-7a28-b8a5-8b002662029a","sourceHash":"edd0f293cfb569c5","problems":[{"kind":"example","note":"\"một phúng dụ\" is ungrammatical; write \"như một câu chuyện phúng dụ về sự thay đổi chính trị\"."}],"model":"claude-code"}
+{"key":"01a2788a-408e-78bf-96f0-3ef045cfd880","sourceHash":"534aaa34e27d54d0","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40b2-7b50-ac72-73cb490d30ac","sourceHash":"57a94ec4f884d804","problems":[{"kind":"unnatural","note":"\"siêu bão\" means a super typhoon, a different intensity; use \"bão lớn (vùng Đại Tây Dương)\" or \"bão nhiệt đới mạnh\"."}],"model":"claude-code"}
+{"key":"01a2788a-40e1-7b61-9cbe-5001aa506c72","sourceHash":"1858358e9d293cf3","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4101-77ba-96a5-a17c4d5d03c2","sourceHash":"aecfb722ab98d8bc","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4102-78cf-b3a6-f7911dd435ac","sourceHash":"bb9c8cf972a13e88","problems":[],"model":"claude-code"}
+{"key":"01a2788a-410a-7775-854c-00131b0697e8","sourceHash":"6c59aca69e0881e7","problems":[],"model":"claude-code"}
+{"key":"01a2788a-410f-7fee-8b95-dc073bd55931","sourceHash":"85c1b42e63bb4d0f","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4007-76e1-ab9d-10c5eb52130f","sourceHash":"fe5f6676dfd2257e","problems":[],"model":"claude-code"}
+{"key":"01a2788a-402c-76dd-a562-f516262c5517","sourceHash":"55a409d3ef278da2","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4084-7a28-b8a5-8b002662029a","sourceHash":"2f668b6e42807787","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40b2-7b50-ac72-73cb490d30ac","sourceHash":"0ec952c0cde94597","problems":[],"model":"claude-code"}

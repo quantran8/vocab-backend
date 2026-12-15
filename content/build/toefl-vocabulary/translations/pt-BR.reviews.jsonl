@@ -337,3 +337,24 @@
 {"key":"01a2788a-4115-71df-8777-3b412ad1d5db","sourceHash":"b1f6a9ad990bfe22","problems":[],"model":"claude-code"}
 {"key":"01a2788a-4116-7ef6-9d27-87e5ef43b503","sourceHash":"696b1de2198e2e55","problems":[],"model":"claude-code"}
 {"key":"01a2788a-4118-7e23-b21d-537101b0dd0a","sourceHash":"80338eaf23a54b41","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3f8c-765d-a16a-d6d657916724","sourceHash":"7886116fdb584467","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fae-74ba-ad84-8cb621172e27","sourceHash":"f2007df9715909c3","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3faf-713e-9845-421e6b58ba1f","sourceHash":"e472d62f7ceac636","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fc9-75f8-8188-e96752c7a15f","sourceHash":"d62bb1978538ead6","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3feb-7224-999c-c2a54e4640e8","sourceHash":"f8ed13d98f9df106","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3ff3-7d14-86e2-bfae2a199e0e","sourceHash":"013ea29c00a3434c","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4011-7379-bdb5-ed85fe1dfe28","sourceHash":"d1d12ecbd0587a56","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4015-7b1f-9c63-30a3f53731fc","sourceHash":"8d9602c72af16f91","problems":[],"model":"claude-code"}
+{"key":"01a2788a-402e-7410-a050-4d8b3125016d","sourceHash":"283cdfc650c598cb","problems":[{"kind":"example","note":"\"uma onda de fome\" is not idiomatic; use \"Uma longa seca causou uma grande fome na região\" or \"causou fome generalizada\"."}],"model":"claude-code"}
+{"key":"01a2788a-405e-7f21-845e-1ede5aaf5497","sourceHash":"9c0e5cd55db05b89","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4071-7f91-91b1-7e2844fd929c","sourceHash":"f854f53112d4900d","problems":[],"model":"claude-code"}
+{"key":"01a2788a-407a-7527-999a-0fd2513eab18","sourceHash":"5fc08820691aa007","problems":[],"model":"claude-code"}
+{"key":"01a2788a-408d-7a18-8c2a-b6b07184e3dd","sourceHash":"6b1f8df035391c4f","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4092-7344-807f-c8cbfc35b5f3","sourceHash":"a89f6503dbca3eb3","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40bc-7b1b-918f-748a86097d5e","sourceHash":"7d02467aaf8b27fe","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40c4-7e9e-a0ec-2a6772f3f783","sourceHash":"19cee646bb61995c","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40ca-702b-ad35-1bb8e0a55dab","sourceHash":"cd6311bd2fa2c22f","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40cb-7902-b4c1-ff28fd84e6ed","sourceHash":"fe7ce44ac8ea7fbf","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40f9-7d71-8b2e-68c30a5d4f5e","sourceHash":"bff26c62fc9b044e","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40fa-7668-96d5-37301a3c312e","sourceHash":"571a31ad164ede5f","problems":[],"model":"claude-code"}
+{"key":"01a2788a-402e-7410-a050-4d8b3125016d","sourceHash":"55abf016526eb210","problems":[],"model":"claude-code"}

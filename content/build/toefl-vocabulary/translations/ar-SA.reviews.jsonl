@@ -337,3 +337,26 @@
 {"key":"01a2788a-4115-71df-8777-3b412ad1d5db","sourceHash":"bc31a236b7c1f078","problems":[],"model":"claude-code"}
 {"key":"01a2788a-4116-7ef6-9d27-87e5ef43b503","sourceHash":"261cb324919ab4df","problems":[],"model":"claude-code"}
 {"key":"01a2788a-4118-7e23-b21d-537101b0dd0a","sourceHash":"bcbf5add9ff6054e","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fc4-7e49-9f58-021e21260a98","sourceHash":"6f00de720f7fbf81","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fcd-7962-9e78-e354608c0c99","sourceHash":"2ebe00bcc50caea3","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fec-73fe-9194-d28b56cc74b5","sourceHash":"ca5f7acebf2ab7ed","problems":[{"kind":"unnatural","note":"التخوم جمع أدبي قديم؛ الأنسب «منطقة الحدود» أو «الحدود المتقدمة» (انتقل المستوطنون غربًا إلى منطقة الحدود)."}],"model":"claude-code"}
+{"key":"01a2788a-3ffc-7f1d-b935-43f307170ef4","sourceHash":"320b5716e188ff67","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4005-74bf-a8d6-47bcc660081a","sourceHash":"f21ce1ff042bc623","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4013-7fdf-80d0-0a54e6f8d2c0","sourceHash":"9fe05b7256f0d6a3","problems":[],"model":"claude-code"}
+{"key":"01a2788a-402c-76dd-a562-f516262c5517","sourceHash":"57fa00755a00cb2d","problems":[],"model":"claude-code"}
+{"key":"01a2788a-404a-79df-917d-6cfddfe8d13b","sourceHash":"35d45cab3b87b1af","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4061-7ee6-90ab-69b8eaa6da75","sourceHash":"05fee6e6d4271486","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4074-74f9-8236-367826a79f76","sourceHash":"cb844a1ab6d7374f","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4075-722c-84a6-9f90529b7951","sourceHash":"ca7d74a6864c083d","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4079-73c2-811d-1a2772644c27","sourceHash":"f2ead93fdd9b9efd","problems":[],"model":"claude-code"}
+{"key":"01a2788a-407c-7b48-ac5e-cb7bbbb90f66","sourceHash":"4878fbdb019bad3a","problems":[{"kind":"unnatural","note":"«رحّال» تعني المسافر كثير التنقل و«ترحالي» غير شائعة؛ الأنسب «رُحَّل، بدوي»."}],"model":"claude-code"}
+{"key":"01a2788a-4080-74ff-97e7-56f658a0a2fb","sourceHash":"e3caea09ecc94f51","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40be-7bbd-816f-c66434b69970","sourceHash":"e9eeb50eff6a01bf","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40ed-7bd4-9f9e-e0267d2497ba","sourceHash":"8273392aa2ea0887","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40f8-7d6f-842f-356f3bcc9ef9","sourceHash":"7b75925713ae966e","problems":[{"kind":"not_an_equivalent","note":"«منحدر من» صفة تتبعها حرف جر وليست اسمًا يقابل descendant؛ الأنسب «سليل، حفيد، من الأحفاد»."}],"model":"claude-code"}
+{"key":"01a2788a-40fc-79cb-bd03-91f18424a2e1","sourceHash":"51233701fdabb9cc","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4107-796a-be8a-f2b5d46b82ae","sourceHash":"d7b64f6c42936dcc","problems":[],"model":"claude-code"}
+{"key":"01a2788a-4109-72ac-90ba-9152a237b90c","sourceHash":"acd6f9cf62dc34a0","problems":[],"model":"claude-code"}
+{"key":"01a2788a-3fec-73fe-9194-d28b56cc74b5","sourceHash":"612d7694bf4799de","problems":[{"kind":"unnatural","note":"\"الحدود المتقدمة\" is not a real term and \"منطقة الحدود\" reads as a border zone; use \"التخوم\" or \"الحدود الاستيطانية\" for the settlement frontier."}],"model":"claude-code"}
+{"key":"01a2788a-407c-7b48-ac5e-cb7bbbb90f66","sourceHash":"2562f4b0e97c0b47","problems":[],"model":"claude-code"}
+{"key":"01a2788a-40f8-7d6f-842f-356f3bcc9ef9","sourceHash":"51ac2e3dd5979d3b","problems":[{"kind":"unnatural","note":"\"حفيد\" means grandchild specifically, not any descendant; use \"سليل، خَلَف\"."}],"model":"claude-code"}
