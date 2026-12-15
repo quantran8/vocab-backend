@@ -273,3 +273,5 @@
 {"key":"coincide|verb","sourceHash":"39678148ca3c5487","model":"claude-code","problems":[]}
 {"key":"extrapolate|verb","sourceHash":"e59a48597cf1903a","model":"claude-code","problems":[]}
 {"key":"root|noun","sourceHash":"f06a19187a1dce83","model":"claude-code","problems":[{"key":"root|noun","gloss":"number that solves equation","kind":"merged","note":"Covers two ideas with different translations: square root (the number multiplied by itself, as in the square root of 144) and root of an equation (a value that solves it). Keep one, preferably the equation root, and move the other to a second meaning."}]}
+{"key":"biology|noun","sourceHash":"af32e873ddf4322c","model":"claude-code","problems":[]}
+{"key":"catalyst|noun","sourceHash":"387cb644d36c85d0","model":"claude-code","problems":[]}
