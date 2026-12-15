@@ -109,6 +109,13 @@ Essential nên dùng lại nghĩa sẵn có; bộ này khác Essential ở topic
 trợ động từ, động từ khuyết thiếu, *every*, *okay*. Cụm động từ, thành ngữ và mẫu câu chưa có nguồn mở và pipeline chưa nạp
 được cụm từ, nên làm đợt sau, cùng phần cụm từ của IELTS.
 
+Spec: `daily-english`, mọi từ loại A1–B2 của 683 lemma NGSL-Spoken có trong lexicon (1.012 mục), xếp theo thứ hạng văn nói.
+977 mục dùng lại nghĩa của Essential qua `tasks reuse`: AI chọn nghĩa dùng khi nói chuyện, gán topic, và ghi `missing` cho cách
+dùng hội thoại Essential chưa dạy (*I bet, hang on*). 35 mục Essential đã bỏ qua (*fine* trạng từ, *till*) thì sinh mới.
+17 topic theo tình huống; Conversation Words gom từ đệm, từ nối và đại từ dùng khi nói. 38 lemma không có trong lexicon chưa dạy được:
+CEFR-J xếp số đếm, *be/do/have*, động từ khuyết thiếu, mạo từ và *every* vào từ loại pipeline chưa hỗ trợ (`number`,
+`modal auxiliary`, `determiner`…), còn *okay* không có trong CEFR-J.
+
 ### TOEFL
 
 Không có danh sách TOEFL chính thức hay danh sách mở nào. Lập danh sách theo cách của IELTS (mục dưới), lấy NAWL làm nền.
