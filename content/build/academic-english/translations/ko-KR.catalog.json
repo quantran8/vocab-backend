@@ -1,0 +1,65 @@
+{
+  "sourceHash": "090b27621d4fe5a0",
+  "collection": {
+    "title": "학술 영어",
+    "description": "대학에서 읽고, 쓰고, 연구할 때 필요한 B1부터 C2까지의 단어예요."
+  },
+  "topics": {
+    "academic-writing": {
+      "title": "학술 글쓰기와 출판",
+      "description": "초안 작성, 인용, 요약, 연구 결과 출판을 다뤄요."
+    },
+    "argument-evidence": {
+      "title": "논증과 근거",
+      "description": "주장을 펴고, 뒷받침하고, 반론에 답해요."
+    },
+    "analysis-evaluation": {
+      "title": "분석과 평가",
+      "description": "아이디어를 살펴보고 해석하고 판단해요."
+    },
+    "research-methods": {
+      "title": "연구와 방법",
+      "description": "연구를 설계하고 데이터를 모으고 가설을 검증해요."
+    },
+    "data-statistics": {
+      "title": "데이터와 통계",
+      "description": "숫자와 측정, 수치가 보여 주는 것을 다뤄요."
+    },
+    "cause-effect": {
+      "title": "원인, 결과, 관계",
+      "description": "한 가지가 다른 것으로 이어지거나 의존하는 방식이에요."
+    },
+    "comparison-degree": {
+      "title": "비교와 정도",
+      "description": "유사점, 차이점, 범위를 다뤄요."
+    },
+    "hedging-stance": {
+      "title": "완곡 표현과 학술적 입장",
+      "description": "주장이 얼마나 확실한지, 글쓴이가 어떻게 입장을 밝히는지 다뤄요."
+    },
+    "change-process": {
+      "title": "변화와 과정",
+      "description": "사물이 발전하고 성장하고 단계를 거치는 방식이에요."
+    },
+    "structure-classification": {
+      "title": "구조와 분류",
+      "description": "부분, 범주, 체계, 그리고 그것들이 맞물리는 방식이에요."
+    },
+    "social-sciences": {
+      "title": "사회와 행동",
+      "description": "사람, 집단, 경제, 제도를 다뤄요."
+    },
+    "natural-sciences": {
+      "title": "자연과학",
+      "description": "생물, 화학, 물리, 지구를 다뤄요."
+    },
+    "mathematics-technology": {
+      "title": "수학과 기술",
+      "description": "수, 모형, 컴퓨팅, 공학을 다뤄요."
+    },
+    "university-study": {
+      "title": "대학과 학업",
+      "description": "수업, 강의, 평가, 대학 생활을 다뤄요."
+    }
+  }
+}

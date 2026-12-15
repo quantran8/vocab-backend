@@ -1,0 +1,65 @@
+{
+  "sourceHash": "090b27621d4fe5a0",
+  "collection": {
+    "title": "学术英语",
+    "description": "大学阅读、写作和研究所需的词汇，涵盖 B1 到 C2。"
+  },
+  "topics": {
+    "academic-writing": {
+      "title": "学术写作与发表",
+      "description": "起草、引用、概括和发表成果。"
+    },
+    "argument-evidence": {
+      "title": "论证与证据",
+      "description": "提出观点、加以支持并回应反驳。"
+    },
+    "analysis-evaluation": {
+      "title": "分析与评价",
+      "description": "审视、解读和评判观点。"
+    },
+    "research-methods": {
+      "title": "研究与方法",
+      "description": "设计研究、收集数据并检验想法。"
+    },
+    "data-statistics": {
+      "title": "数据与统计",
+      "description": "数字、测量以及数据所显示的信息。"
+    },
+    "cause-effect": {
+      "title": "因果与关系",
+      "description": "一件事如何导致另一件事或依赖于另一件事。"
+    },
+    "comparison-degree": {
+      "title": "比较与程度",
+      "description": "相似、差异和范围。"
+    },
+    "hedging-stance": {
+      "title": "委婉表达与学术立场",
+      "description": "论断有多确定，作者如何表明立场。"
+    },
+    "change-process": {
+      "title": "变化与过程",
+      "description": "事物如何发展、增长并经历各个阶段。"
+    },
+    "structure-classification": {
+      "title": "结构与分类",
+      "description": "部分、类别、系统及其如何组合在一起。"
+    },
+    "social-sciences": {
+      "title": "社会与行为",
+      "description": "人、群体、经济和机构。"
+    },
+    "natural-sciences": {
+      "title": "自然科学",
+      "description": "生物、化学、物理和地球科学。"
+    },
+    "mathematics-technology": {
+      "title": "数学与技术",
+      "description": "数字、模型、计算机和工程。"
+    },
+    "university-study": {
+      "title": "大学与学习",
+      "description": "课程、讲座、考核和学术生活。"
+    }
+  }
+}

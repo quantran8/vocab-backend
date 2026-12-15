@@ -1,0 +1,65 @@
+{
+  "sourceHash": "090b27621d4fe5a0",
+  "collection": {
+    "title": "アカデミック英語",
+    "description": "大学での読み書きや研究に役立つ単語を、B1からC2まで集めています。"
+  },
+  "topics": {
+    "academic-writing": {
+      "title": "学術論文の執筆と出版",
+      "description": "下書き、引用、要約、成果の発表について学びます。"
+    },
+    "argument-evidence": {
+      "title": "論証と根拠",
+      "description": "主張を述べ、裏付け、反論に答えます。"
+    },
+    "analysis-evaluation": {
+      "title": "分析と評価",
+      "description": "考えを検討し、解釈し、判断します。"
+    },
+    "research-methods": {
+      "title": "研究と方法",
+      "description": "研究の設計、データ収集、仮説の検証を扱います。"
+    },
+    "data-statistics": {
+      "title": "データと統計",
+      "description": "数値、測定、数字が示すことを扱います。"
+    },
+    "cause-effect": {
+      "title": "原因・結果・関係",
+      "description": "あるものが別のものにどう結びつき、依存するかを扱います。"
+    },
+    "comparison-degree": {
+      "title": "比較と程度",
+      "description": "類似、相違、範囲を扱います。"
+    },
+    "hedging-stance": {
+      "title": "ぼかし表現と学術的な立場",
+      "description": "主張の確かさと、書き手の立ち位置の示し方を扱います。"
+    },
+    "change-process": {
+      "title": "変化とプロセス",
+      "description": "ものごとが発展し、成長し、段階を経る様子を扱います。"
+    },
+    "structure-classification": {
+      "title": "構造と分類",
+      "description": "部分、カテゴリー、システム、その組み合わせを扱います。"
+    },
+    "social-sciences": {
+      "title": "社会と行動",
+      "description": "人、集団、経済、制度を扱います。"
+    },
+    "natural-sciences": {
+      "title": "自然科学",
+      "description": "生物、化学、物理、地球を扱います。"
+    },
+    "mathematics-technology": {
+      "title": "数学とテクノロジー",
+      "description": "数、モデル、コンピューティング、工学を扱います。"
+    },
+    "university-study": {
+      "title": "大学と学習",
+      "description": "授業、講義、評価、大学生活を扱います。"
+    }
+  }
+}

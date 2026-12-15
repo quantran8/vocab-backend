@@ -1,0 +1,65 @@
+{
+  "sourceHash": "090b27621d4fe5a0",
+  "collection": {
+    "title": "Bahasa Inggris Akademik",
+    "description": "Kosakata untuk membaca, menulis, dan meneliti di perguruan tinggi, dari B1 sampai C2."
+  },
+  "topics": {
+    "academic-writing": {
+      "title": "Penulisan dan Publikasi Akademik",
+      "description": "Menyusun draf, mengutip, meringkas, dan menerbitkan karya."
+    },
+    "argument-evidence": {
+      "title": "Argumen dan Bukti",
+      "description": "Mengajukan klaim, mendukungnya, dan menanggapi keberatan."
+    },
+    "analysis-evaluation": {
+      "title": "Analisis dan Evaluasi",
+      "description": "Menelaah, menafsirkan, dan menilai gagasan."
+    },
+    "research-methods": {
+      "title": "Penelitian dan Metode",
+      "description": "Merancang studi, mengumpulkan data, dan menguji gagasan."
+    },
+    "data-statistics": {
+      "title": "Data dan Statistik",
+      "description": "Angka, pengukuran, dan apa yang ditunjukkan data."
+    },
+    "cause-effect": {
+      "title": "Sebab, Akibat, dan Hubungan",
+      "description": "Bagaimana satu hal mengarah pada atau bergantung pada hal lain."
+    },
+    "comparison-degree": {
+      "title": "Perbandingan dan Tingkat",
+      "description": "Kesamaan, perbedaan, dan cakupan."
+    },
+    "hedging-stance": {
+      "title": "Kehati-hatian dan Sikap Akademik",
+      "description": "Seberapa yakin sebuah klaim dan bagaimana penulis menempatkannya."
+    },
+    "change-process": {
+      "title": "Perubahan dan Proses",
+      "description": "Bagaimana sesuatu berkembang, tumbuh, dan melewati tahap-tahap."
+    },
+    "structure-classification": {
+      "title": "Struktur dan Klasifikasi",
+      "description": "Bagian, kategori, sistem, dan cara semuanya saling terkait."
+    },
+    "social-sciences": {
+      "title": "Masyarakat dan Perilaku",
+      "description": "Orang, kelompok, ekonomi, dan lembaga."
+    },
+    "natural-sciences": {
+      "title": "Ilmu Alam",
+      "description": "Biologi, kimia, fisika, dan bumi."
+    },
+    "mathematics-technology": {
+      "title": "Matematika dan Teknologi",
+      "description": "Angka, model, komputasi, dan rekayasa."
+    },
+    "university-study": {
+      "title": "Universitas dan Studi",
+      "description": "Mata kuliah, kuliah, penilaian, dan kehidupan akademik."
+    }
+  }
+}

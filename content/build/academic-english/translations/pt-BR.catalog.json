@@ -1,0 +1,65 @@
+{
+  "sourceHash": "090b27621d4fe5a0",
+  "collection": {
+    "title": "Inglês acadêmico",
+    "description": "Palavras para ler, escrever e pesquisar na faculdade e na universidade, de B1 a C2."
+  },
+  "topics": {
+    "academic-writing": {
+      "title": "Escrita e publicação acadêmica",
+      "description": "Redigir, citar, resumir e publicar trabalhos."
+    },
+    "argument-evidence": {
+      "title": "Argumentos e evidências",
+      "description": "Fazer afirmações, sustentá-las e responder a objeções."
+    },
+    "analysis-evaluation": {
+      "title": "Análise e avaliação",
+      "description": "Examinar, interpretar e julgar ideias."
+    },
+    "research-methods": {
+      "title": "Pesquisa e métodos",
+      "description": "Planejar estudos, coletar dados e testar ideias."
+    },
+    "data-statistics": {
+      "title": "Dados e estatística",
+      "description": "Números, medição e o que os valores mostram."
+    },
+    "cause-effect": {
+      "title": "Causa, efeito e relações",
+      "description": "Como uma coisa leva a outra ou depende dela."
+    },
+    "comparison-degree": {
+      "title": "Comparação e grau",
+      "description": "Semelhança, diferença e extensão."
+    },
+    "hedging-stance": {
+      "title": "Cautela e postura acadêmica",
+      "description": "O grau de certeza de uma afirmação e como o autor a posiciona."
+    },
+    "change-process": {
+      "title": "Mudança e processos",
+      "description": "Como as coisas se desenvolvem, crescem e passam por etapas."
+    },
+    "structure-classification": {
+      "title": "Estrutura e classificação",
+      "description": "Partes, categorias, sistemas e como se encaixam."
+    },
+    "social-sciences": {
+      "title": "Sociedade e comportamento",
+      "description": "Pessoas, grupos, economias e instituições."
+    },
+    "natural-sciences": {
+      "title": "Ciências naturais",
+      "description": "Biologia, química, física e a Terra."
+    },
+    "mathematics-technology": {
+      "title": "Matemática e tecnologia",
+      "description": "Números, modelos, computação e engenharia."
+    },
+    "university-study": {
+      "title": "Universidade e estudos",
+      "description": "Disciplinas, aulas, avaliações e vida acadêmica."
+    }
+  }
+}

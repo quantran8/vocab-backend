@@ -1,0 +1,65 @@
+{
+  "sourceHash": "090b27621d4fe5a0",
+  "collection": {
+    "title": "學術英文",
+    "description": "大學閱讀、寫作與研究所需的字彙，涵蓋 B1 到 C2。"
+  },
+  "topics": {
+    "academic-writing": {
+      "title": "學術寫作與發表",
+      "description": "起草、引用、摘要與發表成果。"
+    },
+    "argument-evidence": {
+      "title": "論證與證據",
+      "description": "提出主張、加以佐證並回應反駁。"
+    },
+    "analysis-evaluation": {
+      "title": "分析與評估",
+      "description": "檢視、詮釋與評斷想法。"
+    },
+    "research-methods": {
+      "title": "研究與方法",
+      "description": "設計研究、蒐集資料並檢驗想法。"
+    },
+    "data-statistics": {
+      "title": "資料與統計",
+      "description": "數字、測量與數據所呈現的訊息。"
+    },
+    "cause-effect": {
+      "title": "因果與關係",
+      "description": "一件事如何導致另一件事或依賴另一件事。"
+    },
+    "comparison-degree": {
+      "title": "比較與程度",
+      "description": "相似、差異與範圍。"
+    },
+    "hedging-stance": {
+      "title": "委婉語氣與學術立場",
+      "description": "論斷有多確定，作者如何表明立場。"
+    },
+    "change-process": {
+      "title": "變化與過程",
+      "description": "事物如何發展、成長並經歷各個階段。"
+    },
+    "structure-classification": {
+      "title": "結構與分類",
+      "description": "部分、類別、系統及其如何組合。"
+    },
+    "social-sciences": {
+      "title": "社會與行為",
+      "description": "人、群體、經濟與機構。"
+    },
+    "natural-sciences": {
+      "title": "自然科學",
+      "description": "生物、化學、物理與地球科學。"
+    },
+    "mathematics-technology": {
+      "title": "數學與科技",
+      "description": "數字、模型、運算與工程。"
+    },
+    "university-study": {
+      "title": "大學與學習",
+      "description": "課程、講座、評量與學術生活。"
+    }
+  }
+}

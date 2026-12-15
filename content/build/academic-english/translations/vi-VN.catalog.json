@@ -1,0 +1,65 @@
+{
+  "sourceHash": "090b27621d4fe5a0",
+  "collection": {
+    "title": "Tiếng Anh học thuật",
+    "description": "Từ vựng để đọc, viết và nghiên cứu ở bậc cao đẳng, đại học, từ B1 đến C2."
+  },
+  "topics": {
+    "academic-writing": {
+      "title": "Viết và công bố học thuật",
+      "description": "Soạn thảo, trích dẫn, tóm tắt và công bố công trình."
+    },
+    "argument-evidence": {
+      "title": "Lập luận và bằng chứng",
+      "description": "Đưa ra luận điểm, chứng minh và phản biện các ý kiến trái chiều."
+    },
+    "analysis-evaluation": {
+      "title": "Phân tích và đánh giá",
+      "description": "Xem xét, diễn giải và nhận định các ý tưởng."
+    },
+    "research-methods": {
+      "title": "Nghiên cứu và phương pháp",
+      "description": "Thiết kế nghiên cứu, thu thập dữ liệu và kiểm chứng ý tưởng."
+    },
+    "data-statistics": {
+      "title": "Dữ liệu và thống kê",
+      "description": "Con số, phép đo và điều các số liệu cho thấy."
+    },
+    "cause-effect": {
+      "title": "Nguyên nhân, kết quả và mối quan hệ",
+      "description": "Việc này dẫn đến hoặc phụ thuộc vào việc kia như thế nào."
+    },
+    "comparison-degree": {
+      "title": "So sánh và mức độ",
+      "description": "Sự giống nhau, khác nhau và phạm vi."
+    },
+    "hedging-stance": {
+      "title": "Dè dặt và lập trường học thuật",
+      "description": "Mức độ chắc chắn của một nhận định và cách người viết định vị nó."
+    },
+    "change-process": {
+      "title": "Thay đổi và quá trình",
+      "description": "Cách sự vật phát triển, tăng trưởng và trải qua các giai đoạn."
+    },
+    "structure-classification": {
+      "title": "Cấu trúc và phân loại",
+      "description": "Các bộ phận, nhóm loại, hệ thống và cách chúng khớp với nhau."
+    },
+    "social-sciences": {
+      "title": "Xã hội và hành vi",
+      "description": "Con người, nhóm, nền kinh tế và thể chế."
+    },
+    "natural-sciences": {
+      "title": "Khoa học tự nhiên",
+      "description": "Sinh học, hóa học, vật lý và trái đất."
+    },
+    "mathematics-technology": {
+      "title": "Toán học và công nghệ",
+      "description": "Con số, mô hình, tin học và kỹ thuật."
+    },
+    "university-study": {
+      "title": "Đại học và học tập",
+      "description": "Khóa học, bài giảng, đánh giá và đời sống học đường."
+    }
+  }
+}

@@ -886,7 +886,7 @@
 {"key":"risk|noun","from":"essential-english","meanings":[{"meaningId":"01a2414a-4181-7bd0-afc1-0aa45dfd9857","topic":"social-sciences"}],"model":"claude-code"}
 {"key":"risk|verb","from":"essential-english","meanings":[{"meaningId":"01a2414a-4182-7563-9879-b777e978f395","topic":"social-sciences"}],"model":"claude-code"}
 {"key":"role|noun","from":"essential-english","meanings":[{"meaningId":"01a23c56-7a7b-7811-beb2-6485dbe660b6","topic":"social-sciences"}],"model":"claude-code"}
-{"key":"root|noun","from":"essential-english","meanings":[{"meaningId":"01a259e4-9edb-75b6-b70e-a7f63f5009ab","topic":"cause-effect"}],"missing":"a number that solves an equation (square root)","model":"claude-code"}
+{"key":"root|noun","from":"essential-english","meanings":[{"meaningId":"01a259e4-9edb-75b6-b70e-a7f63f5009ab","topic":"cause-effect"}],"model":"claude-code"}
 {"key":"roughly|adverb","from":"essential-english","meanings":[{"meaningId":"01a269de-2496-79b2-8350-63d640732adc","topic":"comparison-degree"}],"model":"claude-code"}
 {"key":"same|adjective","from":"essential-english","meanings":[{"meaningId":"01a22578-00b2-743c-a3a2-4ac98bca682e","topic":"comparison-degree"}],"model":"claude-code"}
 {"key":"same|pronoun","from":"essential-english","meanings":[{"meaningId":"01a22578-00b3-7107-ab05-0c8830484dc1","topic":"comparison-degree"}],"model":"claude-code"}
