@@ -9,7 +9,7 @@ và thứ tự làm curated template. App phát hành công khai nên mọi ngu�
 |---|---|---|
 | CEFR-J Wordlist (Tono Lab, TUFS) | Lemma, từ loại, CEFR A1–B2 | Free cả thương mại, phải ghi nguồn |
 | Octanove Vocabulary Profile | CEFR C1–C2 | CC BY-SA 4.0 |
-| NGSL 1.2, NAWL, TSL, BSL | Tập từ lõi, thứ hạng dạy, collection theo mục tiêu | CC BY-SA 4.0 (đã xác nhận trên trang NGSL 1.2) |
+| NGSL 1.2, NGSL-Spoken 1.2, NAWL, TSL, BSL | Tập từ lõi, thứ hạng dạy, collection theo mục tiêu | CC BY-SA 4.0 (đã xác nhận trên trang NGSL 1.2 và NGSL-Spoken) |
 | Open English WordNet 2025 | Danh sách nghĩa theo thứ tự phổ biến, lexname, cách đọc của từ đồng tự | CC BY 4.0 |
 | Princeton WordNet 3.0 (`index.sense`) | Số đếm SemCor theo nghĩa, để xếp nghĩa phổ biến trước | WordNet 3.0 license (kiểu BSD) |
 | CMUdict | IPA US (đổi từ ARPAbet), trọng âm | Kiểu BSD |
@@ -20,7 +20,10 @@ Cần đọc lại văn bản gốc trước khi phát hành: điều khoản tr
 `openlanguageprofiles/olp-en-cefrj`). Bản tải về và license từng nguồn nằm trong `content/sources/manifest.json`.
 
 **Không dùng:** Oxford 3000/5000, English Vocabulary Profile (Cambridge), COCA, Longman, Collins, list chính thức
-của các kỳ thi riêng từng nước (Eiken, GEPT, 수능), và mọi repo scrape lại các nguồn này. CEFRLex/EFLLex nghi là
+của các kỳ thi riêng từng nước (Eiken, GEPT, 수능), và mọi repo scrape lại các nguồn này. Cũng không dùng, vì không thấy
+giấy phép mở (soát ngày 2026-12-15): Academic Word List (Coxhead), Academic Vocabulary List (Gardner & Davies, từ COCA),
+Academic Spoken Word List (Dang, Coxhead & Webb 2017, chỉ có bản bài báo "© Language Learning Research Club"), và các
+danh sách TOEFL trên mạng (PrepScholar, bộ Mendeley của WordLevel, danh sách 1.023 từ dựng từ tài liệu luyện thi ETS). CEFRLex/EFLLex nghi là
 license phi thương mại, chưa dùng.
 
 **Ngoại lệ:** `content/reference/vi-VN.oxford3000.json` là bản Việt hóa Oxford 3000 của Effortless English Club
@@ -34,7 +37,7 @@ Lấy A1–B2 từ CEFR-J, chỉ dùng OVP cho C1–C2, và dùng thứ hạng N
 **Wiktionary/Kaikki, Tatoeba:** chỉ dùng tham khảo khi gen. Wiktionary vướng CC BY-SA kèm GFDL; câu Tatoeba không
 gắn với nghĩa cụ thể nên không khớp được `target_locator` đúng sense.
 
-App phải có trang ghi nguồn: CEFR-J, Octanove, NGSL project (NGSL, BSL, NAWL, TSL), Open English WordNet, Princeton WordNet 3.0, CMUdict, Britfone.
+App phải có trang ghi nguồn: CEFR-J, Octanove, NGSL project (NGSL, NGSL-Spoken, BSL, NAWL, TSL), Open English WordNet, Princeton WordNet 3.0, CMUdict, Britfone.
 
 ## 2. Hai lớp dữ liệu
 
@@ -80,7 +83,9 @@ mục tiêu học chọn theo thị trường, không suy ngược từ kho từ
 | 2 | TOEIC (A2→C1, topic theo tình huống) | TSL + từ Essential sát đề + từ bổ sung | ~1.200 từ | JP, KR, TW, VN, TH, ID |
 | 2 | Business English (B1→C1, `business-english`) | BSL ∩ CEFR-J/OVP | ~950 từ tới C1 | IN, MX, BR, SA, ES |
 | 2 | IELTS Vocabulary (B1→C2, topic theo chủ đề) | NAWL + CEFR-J/OVP theo chủ đề + từ bổ sung | ~1.000 từ | VN, IN, SA, KR |
-| 3 | Academic | NAWL | ~960 từ | IN, VN, SA, KR |
+| 3 | Daily English | NGSL-Spoken, topic theo tình huống giao tiếp | 721 từ | Tất cả |
+| 3 | Academic English | NAWL | ~960 từ | IN, VN, SA, KR |
+| 3 | TOEFL | NAWL + CEFR-J/OVP theo chủ đề + từ bổ sung, lập danh sách như IELTS | chưa chốt | VN, IN, SA, KR |
 | 3 | Phần C1→C2 của Essential (`advanced-english`) | OVP, trừ từ Essential/Business đã dạy | ~930 mục | JP, KR |
 
 TSL, BSL, NAWL loại sẵn các từ đã có trong NGSL, nên giả định người học biết từ cơ bản. Nghĩa NGSL mang nghĩa riêng
@@ -90,7 +95,24 @@ Essential là bộ theo trình độ (`organizedBy: level`): người học họ
 `load` của Essential ghi luôn nghĩa của phần này vào các topic của Essential, sau nghĩa của chính Essential. Quyết định ngày 2026-12-15.
 OVP không có thứ hạng tần suất, nên Advanced xếp từ có hạng NGSL trước, rồi tới tổng số đếm SemCor của các nghĩa (cao trước).
 Topic dùng lại danh sách của Essential, bỏ `linking-words`.
+Các bộ được dạy lại nghĩa của nhau (quyết định ngày 2026-12-15). Nghĩa là đơn vị học và chỉ có một bản: bộ sau liệt kê
+lại nghĩa đó (`reuseFrom`), không sinh bản sao, và tiến độ học gắn với nghĩa nên người chuyển bộ không học lại. Trong một
+bộ, mỗi nghĩa nằm ở đúng một topic. Bộ có nền trùng nhau (IELTS, TOEFL, Academic cùng dùng NAWL) phải khác nhau ở topic
+và ở từ riêng: TOEFL thêm bài giảng và đời sống đại học, Academic thêm viết và nghiên cứu. Câu ví dụ đi theo nghĩa, nên
+nghĩa mượn từ Essential giữ câu ví dụ đời thường; ví dụ riêng theo bộ chưa làm.
 Collection chuyên đề đặt `focus` trong spec: generator chỉ giữ nghĩa thuộc chuyên đề, reviewer không đòi nghĩa đời thường.
+
+### Daily English
+
+NGSL-Spoken 1.2 (Browne & Culligan, 721 từ, phủ khoảng 90% từ của văn nói tự nhiên) là danh sách từ. 685 từ đã có trong
+Essential nên dùng lại nghĩa sẵn có; bộ này khác Essential ở topic theo tình huống giao tiếp. 36 từ còn lại là số đếm,
+trợ động từ, động từ khuyết thiếu, *every*, *okay*. Cụm động từ, thành ngữ và mẫu câu chưa có nguồn mở và pipeline chưa nạp
+được cụm từ, nên làm đợt sau, cùng phần cụm từ của IELTS.
+
+### TOEFL
+
+Không có danh sách TOEFL chính thức hay danh sách mở nào. Lập danh sách theo cách của IELTS (mục dưới), lấy NAWL làm nền.
+Danh sách TOEFL trên mạng chỉ dùng để đối chiếu.
 
 ### IELTS Vocabulary
 

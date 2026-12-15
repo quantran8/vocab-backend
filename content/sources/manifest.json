@@ -40,6 +40,14 @@
     "sha256": "45055265eb4e74c65f5d26edabbc1a0da38c45bbb924cd9bd01fd391b74ff157"
   },
   {
+    "id": "ngsl-spoken-stats",
+    "file": "NGSL-Spoken_12_stats.csv",
+    "url": "https://www.newgeneralservicelist.com/s/NGSL-Spoken_12_stats.csv",
+    "license": "CC BY-SA 4.0",
+    "attribution": "New General Service List-Spoken 1.2 by Browne, C. and Culligan, B.",
+    "sha256": "07708940c50a07cac4f507fd1e87bdd50081d7b87713a66a99beb3c8c4d11ac8"
+  },
+  {
     "id": "nawl-stats",
     "file": "NAWL_12_stats.csv",
     "url": "https://www.newgeneralservicelist.com/s/NAWL_12_stats.csv",

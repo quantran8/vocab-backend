@@ -54,6 +54,13 @@ export const SOURCES: SourceSpec[] = [
     attribution: 'Business Service List 1.20 by Browne, C. and Culligan, B.',
   },
   {
+    id: 'ngsl-spoken-stats',
+    file: 'NGSL-Spoken_12_stats.csv',
+    url: 'https://www.newgeneralservicelist.com/s/NGSL-Spoken_12_stats.csv',
+    license: 'CC BY-SA 4.0',
+    attribution: 'New General Service List-Spoken 1.2 by Browne, C. and Culligan, B.',
+  },
+  {
     id: 'nawl-stats',
     file: 'NAWL_12_stats.csv',
     url: 'https://www.newgeneralservicelist.com/s/NAWL_12_stats.csv',
