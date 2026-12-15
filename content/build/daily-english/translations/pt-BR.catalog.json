@@ -1,0 +1,77 @@
+{
+  "sourceHash": "62f6069d2b2ccc72",
+  "collection": {
+    "title": "Inglês do dia a dia",
+    "description": "As palavras mais usadas ao conversar, para as conversas do cotidiano."
+  },
+  "topics": {
+    "greetings-small-talk": {
+      "title": "Cumprimentos e papo",
+      "description": "Dizer oi, tchau, obrigado e desculpa, e bater papo."
+    },
+    "conversation-words": {
+      "title": "Palavras de conversa",
+      "description": "Palavrinhas que mantêm a conversa fluindo."
+    },
+    "feelings-reactions": {
+      "title": "Sentimentos e reações",
+      "description": "Dizer como você se sente e reagir a notícias."
+    },
+    "people-relationships": {
+      "title": "Família, amigos e pessoas",
+      "description": "Falar sobre as pessoas da sua vida."
+    },
+    "home-routines": {
+      "title": "Casa e rotina diária",
+      "description": "Sua casa, tarefas domésticas e hábitos do dia a dia."
+    },
+    "everyday-actions": {
+      "title": "Ações do cotidiano",
+      "description": "Verbos comuns para fazer, criar e mover coisas."
+    },
+    "food-eating-out": {
+      "title": "Comida e restaurantes",
+      "description": "Refeições, cozinha, cafés e restaurantes."
+    },
+    "shopping-money": {
+      "title": "Compras e dinheiro",
+      "description": "Comprar coisas, preços e pagamentos."
+    },
+    "getting-around": {
+      "title": "Deslocamento",
+      "description": "Direções, transporte e como se localizar."
+    },
+    "travel-holidays": {
+      "title": "Viagens e férias",
+      "description": "Passeios, hotéis, reservas e turismo."
+    },
+    "plans-time": {
+      "title": "Planos e horários",
+      "description": "Fazer planos, marcar encontros e dizer quando."
+    },
+    "work-study": {
+      "title": "Trabalho e estudos",
+      "description": "Empregos, colegas, aulas e o seu dia."
+    },
+    "health-body": {
+      "title": "Saúde e corpo",
+      "description": "Passar mal, ir ao médico e cuidar da saúde."
+    },
+    "free-time": {
+      "title": "Lazer e hobbies",
+      "description": "Esportes, jogos, música, filmes e fins de semana."
+    },
+    "phone-messages": {
+      "title": "Celular, mensagens e tecnologia",
+      "description": "Ligações, mensagens, e-mail e internet."
+    },
+    "opinions-requests": {
+      "title": "Opiniões, pedidos e conselhos",
+      "description": "Perguntar, oferecer, sugerir e dar sua opinião."
+    },
+    "describing-things": {
+      "title": "Descrever coisas e quantidades",
+      "description": "Como são as coisas, quanto e onde."
+    }
+  }
+}

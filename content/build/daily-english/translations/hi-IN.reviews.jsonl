@@ -1,0 +1,34 @@
+{"key":"01a277c7-f89f-7829-b926-eca32287b579","sourceHash":"c0cd69f7a4e156d2","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a2-72cd-a5ba-a115165a9d1e","sourceHash":"7865c5fe1034e32e","problems":[{"kind":"example","note":"\"आज रात खाने में क्या करें?\" is unnatural; use \"आज रात खाने में क्या बनाएँ/खाएँ?\""}],"model":"claude-code"}
+{"key":"01a277c7-f8a5-7b22-b82d-ab3e7d10ef71","sourceHash":"23734ccbb0ce6462","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a8-7968-9374-29943f8d290b","sourceHash":"79b2119fe6d45db4","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8aa-73c2-a0cf-6507e906daea","sourceHash":"7b1bdd1642173ff0","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8ae-70d9-815e-4befef0b5de6","sourceHash":"436b0350ba8d9204","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b1-7d1e-b9e8-6d4f766344b2","sourceHash":"742efeb9e50ffd30","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b5-7c07-99a5-06ffac4f1103","sourceHash":"30cd0f4f63188da4","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7502bf61b5","sourceHash":"9c94d4ee8a9ad613","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7834c2dc16","sourceHash":"b694a31be436be70","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b9-72d6-ab2c-7d4fad0ebe73","sourceHash":"6bcd2ba5ab7202a1","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8be-73cc-b107-e16d2f4f48e3","sourceHash":"37af95c9efdbf7a4","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"037f00b824a1738a","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d0-77f6-abe5-86120eea6651","sourceHash":"69702db72e62baa0","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba173de24ae","sourceHash":"7cc0c27d1c5197ac","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba4da21c824","sourceHash":"88952a6fd000f28c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d5-7112-9989-ddd667dfc33d","sourceHash":"f02f7d462c7d6348","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d6-7ec0-b082-ba08bd18f0b5","sourceHash":"f1568198f44bdbad","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e3-73b6-a565-272cfbe2470a","sourceHash":"4c06a52dd642c3e2","problems":[{"kind":"unnatural","note":"\"खुले में का\" is ungrammatical/unnatural; use \"बाहर का, खुले में बना\" or \"बाहरी, खुले में रखा\"."}],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"18ee592247a36f74","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8eb-7af1-987f-0249802fa21e","sourceHash":"63cd18115c275423","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f3-7d18-8665-95b4cf58e36e","sourceHash":"65722128910d1eb8","problems":[{"kind":"unnatural","note":"Hindi speakers say \"व्हाइट वाइन\" (as the examples do); \"सफ़ेद शराब\" is unnatural and \"सफ़ेद अंगूर\" misstates green/yellow grapes."}],"model":"claude-code"}
+{"key":"01a277c7-f8f8-753e-bd12-8687b108650b","sourceHash":"dfb8eda5cc60aa1c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fa-7b43-a745-79f51979f2d8","sourceHash":"7045f7c01ffa8f8a","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fd-717f-9fcd-5c4fd7a0f3ef","sourceHash":"c7b14b118f53e223","problems":[{"kind":"unnatural","note":"Natural wording is \"सिंगल रूम\"; \"एक व्यक्ति का कमरा\" reads as an explanation."}],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbce3c0feb21","sourceHash":"e4106b8837334362","problems":[{"kind":"example","note":"Second example is clumsy; use \"क्या आप इस बीस डॉलर के नोट के खुले एक-एक डॉलर के नोट दे सकते हैं?\""}],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbd1cf204607","sourceHash":"e9475656475cc8aa","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f900-7614-83c3-e937e41aecc9","sourceHash":"d1eba4ea67ca52e1","problems":[{"kind":"unnatural","note":"Use \"रेड वाइन\" as in the examples; \"लाल शराब (लाल अंगूर की)\" is unnatural and grapes are purple/dark."}],"model":"claude-code"}
+{"key":"01a277c7-f8a2-72cd-a5ba-a115165a9d1e","sourceHash":"0eb50666d7df2117","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e3-73b6-a565-272cfbe2470a","sourceHash":"8f4b3b506b3bff05","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f3-7d18-8665-95b4cf58e36e","sourceHash":"38c1e462533fa443","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fd-717f-9fcd-5c4fd7a0f3ef","sourceHash":"883246813a43c908","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbce3c0feb21","sourceHash":"81dd22d2d66eb5c9","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f900-7614-83c3-e937e41aecc9","sourceHash":"eb35b8b22e131ad3","problems":[],"model":"claude-code"}

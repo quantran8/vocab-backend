@@ -1,0 +1,31 @@
+{"key":"01a277c7-f89f-7829-b926-eca32287b579","sourceHash":"9f8d9907cbdb6767","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a2-72cd-a5ba-a115165a9d1e","sourceHash":"3431a2fd20e3808f","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a5-7b22-b82d-ab3e7d10ef71","sourceHash":"bc50ed1e894c56ac","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a8-7968-9374-29943f8d290b","sourceHash":"c599047bafa62bde","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8aa-73c2-a0cf-6507e906daea","sourceHash":"27ba16075db3e4b4","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8ae-70d9-815e-4befef0b5de6","sourceHash":"e4c30432dc564ddf","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b1-7d1e-b9e8-6d4f766344b2","sourceHash":"a18017cd36e0e060","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b5-7c07-99a5-06ffac4f1103","sourceHash":"e43146e08c836f0c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7502bf61b5","sourceHash":"6088776c52f1727c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7834c2dc16","sourceHash":"ebef602abfac46a9","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b9-72d6-ab2c-7d4fad0ebe73","sourceHash":"2d13e535e758d7fa","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8be-73cc-b107-e16d2f4f48e3","sourceHash":"46d4d23be61fc1fe","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"d70a3fc0f05dee86","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d0-77f6-abe5-86120eea6651","sourceHash":"08f8ab29abaa7da2","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba173de24ae","sourceHash":"a474c270021eec97","problems":[{"kind":"example","note":"Example 1 does not render 'past' (went past without stopping). Better: 'Acaba de pasar un autobús de largo y no se detuvo para nosotros.'"}],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba4da21c824","sourceHash":"13a85585cf9db20c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d5-7112-9989-ddd667dfc33d","sourceHash":"1b39b1a1d2c03400","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d6-7ec0-b082-ba08bd18f0b5","sourceHash":"e06cc9a62d74a33c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e3-73b6-a565-272cfbe2470a","sourceHash":"b2bae39f581116bb","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"aa7fadba945cb30b","problems":[{"kind":"unnatural","note":"'declinar' is formal and 'rechazar con cortesía' is an explanation, not an equivalent. Better: 'pasar (de algo)' or 'declinar' alone."},{"kind":"example","note":"Example 2 drops 'pass' (just says it won't go). Better: 'Creo que esta noche paso de la película. Estoy cansado.'"}],"model":"claude-code"}
+{"key":"01a277c7-f8eb-7af1-987f-0249802fa21e","sourceHash":"a161c6c6b18a55ad","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f3-7d18-8665-95b4cf58e36e","sourceHash":"de54ccd730fcec1e","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f8-753e-bd12-8687b108650b","sourceHash":"4e828a425e7d488a","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fa-7b43-a745-79f51979f2d8","sourceHash":"054350f108ba6ab3","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fd-717f-9fcd-5c4fd7a0f3ef","sourceHash":"3ba826bc5ed6b443","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbce3c0feb21","sourceHash":"471560c152c602c5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbd1cf204607","sourceHash":"9b4846ea3836d7e6","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f900-7614-83c3-e937e41aecc9","sourceHash":"a41b91c5375ccadc","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba173de24ae","sourceHash":"1f4362e8eb0c2161","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"65527f337e3f8f0c","problems":[{"kind":"unnatural","note":"'pasar de algo' / 'paso de la película' is Peninsular Spanish; in Mexico use 'Creo que esta noche mejor no voy a ver la película' (or 'me la salto'), and meaningText 'declinar, rechazar con cortesía'. 'paso' alone in example 1 is fine."}],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"2c712aca8837a342","problems":[],"model":"claude-code"}

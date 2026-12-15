@@ -1,0 +1,170 @@
+{"key":"it|noun","sourceHash":"5f7c44f6ad30050d","model":"claude-code","problems":[]}
+{"key":"go|noun","sourceHash":"0f42303082658267","model":"claude-code","problems":[{"key":"go|noun","gloss":"brief attempt","kind":"example_mismatch","note":"Example 'Can I have a go on your new bike?' shows the taught 'turn' sense, not a brief attempt; replace it with an attempt example like 'Let me have a go at fixing it.'"}]}
+{"key":"so|adverb","sourceHash":"cededf6464ccd42c","model":"claude-code","problems":[]}
+{"key":"for|conjunction","sourceHash":"cf1af113de0f18fb","model":"claude-code","problems":[]}
+{"key":"like|verb","sourceHash":"47e6ac363626974c","model":"claude-code","problems":[]}
+{"key":"will|noun","sourceHash":"f4a5ae3a3ac086b6","model":"claude-code","problems":[]}
+{"key":"up|adverb","sourceHash":"72e370adfcc2764b","model":"claude-code","problems":[]}
+{"key":"mean|noun","sourceHash":"698a15d8bc400ce7","model":"claude-code","problems":[]}
+{"key":"really|adverb","sourceHash":"03874299575771f3","model":"claude-code","problems":[]}
+{"key":"want|noun","sourceHash":"5b3c48dddbe4c533","model":"claude-code","problems":[]}
+{"key":"good|noun","sourceHash":"63a34b39f74c08ba","model":"claude-code","problems":[]}
+{"key":"time|verb","sourceHash":"d2c6a33da1cf677c","model":"claude-code","problems":[]}
+{"key":"very|adjective","sourceHash":"8dbdd65cd7d8cda5","model":"claude-code","problems":[]}
+{"key":"where|conjunction","sourceHash":"5c3803191b3ab6a4","model":"claude-code","problems":[]}
+{"key":"use|noun","sourceHash":"64391d40fa1f09ec","model":"claude-code","problems":[]}
+{"key":"back|adjective","sourceHash":"9c725dfabfe25585","model":"claude-code","problems":[]}
+{"key":"back|verb","sourceHash":"3fa4c07d4caac32e","model":"claude-code","problems":[]}
+{"key":"sort|noun","sourceHash":"804f788d3e9fcd01","model":"claude-code","problems":[]}
+{"key":"much|adverb","sourceHash":"307e72a18aeca6f1","model":"claude-code","problems":[]}
+{"key":"kind|noun","sourceHash":"a47cc08ee8e5e312","model":"claude-code","problems":[]}
+{"key":"bit|noun","sourceHash":"a86989aa1f964eb0","model":"claude-code","problems":[{"key":"bit|noun","gloss":"slightly","kind":"duplicate","note":"Same core idea as taught 'small piece' (a small amount); learners would translate both 'a bit' the same, so fold into one meaning or drop."}]}
+{"key":"than|conjunction","sourceHash":"4461ed0fccdcc782","model":"claude-code","problems":[]}
+{"key":"even|adjective","sourceHash":"263a5b6573d0cbc7","model":"claude-code","problems":[]}
+{"key":"through|adverb","sourceHash":"a716818a3b8d4803","model":"claude-code","problems":[]}
+{"key":"before|conjunction","sourceHash":"b03e03396f3d5494","model":"claude-code","problems":[]}
+{"key":"same|adverb","sourceHash":"41ea48c3b131a540","model":"claude-code","problems":[{"key":"same|adverb","gloss":"in a matching way","kind":"duplicate","note":"Same core idea and translation as taught 'exactly alike'; examples use 'the same' as in that meaning."}]}
+{"key":"feel|noun","sourceHash":"c742f13e219111c2","model":"claude-code","problems":[]}
+{"key":"feel|verb","sourceHash":"e474c4e997f3a185","model":"claude-code","problems":[{"key":"feel|verb","gloss":"want something","kind":"wrong_definition","note":"This is the phrase 'feel like' (want/in the mood for), not a meaning of 'feel' alone; define it as a phrase use or move to a phrase entry."}]}
+{"key":"long|adverb","sourceHash":"3944a229009724bb","model":"claude-code","problems":[]}
+{"key":"after|conjunction","sourceHash":"4461ed0fccdcc782","model":"claude-code","problems":[]}
+{"key":"stuff|verb","sourceHash":"0b06be676e9c0f4b","model":"claude-code","problems":[]}
+{"key":"next|adverb","sourceHash":"98cef0b6c2efbebb","model":"claude-code","problems":[]}
+{"key":"part|verb","sourceHash":"8c502a006f99bbe2","model":"claude-code","problems":[]}
+{"key":"today|noun","sourceHash":"ca3c638fd2b9289a","model":"claude-code","problems":[]}
+{"key":"issue|verb","sourceHash":"3679a285ed237442","model":"claude-code","problems":[]}
+{"key":"half|pronoun","sourceHash":"991ab651895c56fa","model":"claude-code","problems":[{"key":"half|pronoun","gloss":"fifty percent","kind":"duplicate","note":"Same core idea and translation as the already taught noun 'one of two parts'; drop this entry or give it a distinct use."}]}
+{"key":"round|verb","sourceHash":"3832a6c94a3762a6","model":"claude-code","problems":[]}
+{"key":"whole|noun","sourceHash":"1ac691b1aaa98bd3","model":"claude-code","problems":[]}
+{"key":"may|noun","sourceHash":"f57074be7009e0ca","model":"claude-code","problems":[]}
+{"key":"whatever|pronoun","sourceHash":"5ecd982e8e9d84aa","model":"claude-code","problems":[]}
+{"key":"show|noun","sourceHash":"f56e6f05f0d0212d","model":"claude-code","problems":[{"key":"show|noun","gloss":"TV program","kind":"duplicate","note":"Same idea as the already taught noun 'performance' (a programme on TV or radio); drop this meaning."}]}
+{"key":"suppose|verb","sourceHash":"f6bef9b431c93672","model":"claude-code","problems":[{"key":"suppose|verb","gloss":"be expected to","kind":"wrong_definition","note":"'be supposed to' is a grammar pattern/fixed phrase, out of scope as a meaning of the single word; skip the entry or teach it as a phrase entry."}]}
+{"key":"enough|adverb","sourceHash":"bb7c540616e96840","model":"claude-code","problems":[]}
+{"key":"late|adverb","sourceHash":"3e6d8db124299bb0","model":"claude-code","problems":[{"key":"late|adverb","gloss":"after the usual time","kind":"duplicate","note":"Same core idea and translation as the already taught adjective 'after the usual time'."}]}
+{"key":"term|noun","sourceHash":"84682f49439c99d2","model":"claude-code","problems":[]}
+{"key":"sorry|adjective","sourceHash":"a88f9c8be6a68757","model":"claude-code","problems":[{"key":"sorry|adjective","gloss":"pardon","kind":"wrong_part_of_speech","note":"'Sorry?' used to ask for repetition is an interjection, not the adjective."}]}
+{"key":"second|pronoun","sourceHash":"3092bfba14292cd5","model":"claude-code","problems":[]}
+{"key":"mind|verb","sourceHash":"737b4a76cc6b92c4","model":"claude-code","problems":[{"key":"mind|verb","gloss":"forget it","kind":"wrong_definition","note":"'Never mind' is a fixed phrase, out of scope as a meaning of 'mind'; teach it as a phrase entry."}]}
+{"key":"group|verb","sourceHash":"b3994cde64dd4f91","model":"claude-code","problems":[]}
+{"key":"high|adverb","sourceHash":"b71d8b4f58abe941","model":"claude-code","problems":[{"key":"high|adverb","gloss":"far up","kind":"duplicate","note":"Same core idea and translation as the already taught adjective 'far up' sense of high."}]}
+{"key":"yet|conjunction","sourceHash":"c48b96fa1fa406ce","model":"claude-code","problems":[]}
+{"key":"deal|noun","sourceHash":"62171ed6a179b3b7","model":"claude-code","problems":[{"key":"deal|noun","gloss":"important matter","kind":"wrong_definition","note":"'big deal' is a fixed phrase, out of scope as a meaning of 'deal'; teach as a phrase entry."}]}
+{"key":"deal|verb","sourceHash":"dc8c258e6cd1bd5e","model":"claude-code","problems":[{"key":"deal|verb","gloss":"handle a problem","kind":"wrong_definition","note":"'deal with' is a phrasal verb, out of scope as a meaning of 'deal'; teach as a phrase entry."}]}
+{"key":"room|verb","sourceHash":"11d373d46c51664a","model":"claude-code","problems":[]}
+{"key":"rather|adverb","sourceHash":"b181b935e332280e","model":"claude-code","problems":[{"key":"rather|adverb","gloss":"prefer to","kind":"wrong_definition","note":"'would rather' is a grammar pattern/fixed phrase, out of scope as a meaning of 'rather'."}]}
+{"key":"early|adjective","sourceHash":"600f0da98ef17e65","model":"claude-code","problems":[{"key":"early|adjective","gloss":"before expected time","kind":"duplicate","note":"Same core idea as the already taught adverb 'before the usual time'."},{"key":"early|adjective","gloss":"near the start","kind":"duplicate","note":"Same core idea as the already taught adverb 'near the beginning'."}]}
+{"key":"care|noun","sourceHash":"7823d306e6c693a4","model":"claude-code","problems":[{"key":"care|noun","gloss":"goodbye wish","kind":"wrong_definition","note":"'Take care' is a fixed phrase, out of scope as a meaning of 'care'; teach as a phrase entry."}]}
+{"key":"until|conjunction","sourceHash":"90189134cbdffa9d","model":"claude-code","problems":[{"key":"until|conjunction","gloss":"up to when","kind":"duplicate","note":"Same core idea and translation as the already taught preposition 'up to a time'."}]}
+{"key":"level|adjective","sourceHash":"caa89c7e4faf6ef2","model":"claude-code","problems":[]}
+{"key":"level|verb","sourceHash":"728290e66e6b67e2","model":"claude-code","problems":[]}
+{"key":"line|verb","sourceHash":"23fef7916bde341a","model":"claude-code","problems":[]}
+{"key":"least|adverb","sourceHash":"8a67e194fb3a64e3","model":"claude-code","problems":[]}
+{"key":"least|pronoun","sourceHash":"c50fad4acc506133","model":"claude-code","problems":[{"key":"least|pronoun","gloss":"on the bright side","kind":"wrong_definition","note":"'at least' is a fixed phrase, out of scope as a meaning of 'least'; teach as a phrase entry."}]}
+{"key":"system|noun","sourceHash":"63a34b39f74c08ba","model":"claude-code","problems":[]}
+{"key":"state|adjective","sourceHash":"cacc8fb55086b0e2","model":"claude-code","problems":[]}
+{"key":"state|verb","sourceHash":"9da8e78ed2489366","model":"claude-code","problems":[]}
+{"key":"government|noun","sourceHash":"1fda9ce15ed95da7","model":"claude-code","problems":[]}
+{"key":"sound|adjective","sourceHash":"1bfa1ca2df66f4b1","model":"claude-code","problems":[]}
+{"key":"tomorrow|noun","sourceHash":"b93a12f69fadf517","model":"claude-code","problems":[{"key":"tomorrow|noun","gloss":"day after today","kind":"duplicate","note":"Same core idea as the already taught adverb 'on the day after today' (both ngay mai); drop or skip this entry."}]}
+{"key":"within|preposition","sourceHash":"71dc35bc5544b9cb","model":"claude-code","problems":[]}
+{"key":"sense|noun","sourceHash":"f90d8c9531f443f7","model":"claude-code","problems":[]}
+{"key":"hold|noun","sourceHash":"7c6ab54854e7ae82","model":"claude-code","problems":[]}
+{"key":"past|adverb","sourceHash":"5eec84b80dc9418b","model":"claude-code","problems":[]}
+{"key":"fine|adverb","sourceHash":"e41a4460ecdcceb5","model":"claude-code","problems":[{"key":"fine|adverb","gloss":"all right, reluctantly","kind":"wrong_part_of_speech","note":"'Fine, ...' agreeing is an interjection, not an adverb use of the headword."}]}
+{"key":"fine|verb","sourceHash":"8abac704bf3ce8d8","model":"claude-code","problems":[]}
+{"key":"view|verb","sourceHash":"28b61af9ba5b87b3","model":"claude-code","problems":[]}
+{"key":"finish|noun","sourceHash":"e54ad552d252568f","model":"claude-code","problems":[]}
+{"key":"form|verb","sourceHash":"45d13873fe6fa609","model":"claude-code","problems":[]}
+{"key":"figure|noun","sourceHash":"64391d40fa1f09ec","model":"claude-code","problems":[]}
+{"key":"wonder|noun","sourceHash":"10679b32bea1abdf","model":"claude-code","problems":[]}
+{"key":"less|adverb","sourceHash":"b30549784bf3147a","model":"claude-code","problems":[]}
+{"key":"worry|noun","sourceHash":"69a2482016ae82f0","model":"claude-code","problems":[{"key":"worry|noun","gloss":"it's fine","kind":"wrong_definition","note":"Teaches the fixed phrase 'no worries' as a meaning of the single word; phrases are separate entries. Skip this entry."}]}
+{"key":"across|adverb","sourceHash":"c0f0f2aa5205ce46","model":"claude-code","problems":[{"key":"across|adverb","gloss":"to the other side","kind":"duplicate","note":"Same core idea as the taught preposition 'from side to side of' (swim across / across the river); one meaning."}]}
+{"key":"short|adverb","sourceHash":"c5bef9f2228a651c","model":"claude-code","problems":[]}
+{"key":"mine|noun","sourceHash":"383a9ddae1b388ec","model":"claude-code","problems":[]}
+{"key":"comment|verb","sourceHash":"96083eec9ae3604f","model":"claude-code","problems":[]}
+{"key":"cover|verb","sourceHash":"171e226a8e72fda6","model":"claude-code","problems":[{"key":"cover|verb","gloss":"do someone's work","kind":"example_mismatch","note":"Both examples use the phrasal verb 'cover for'; show the verb alone, e.g. 'Can you cover my shift tomorrow?'"}]}
+{"key":"list|verb","sourceHash":"7ad874d48d1dbccc","model":"claude-code","problems":[]}
+{"key":"tape|verb","sourceHash":"caae8922f4536bac","model":"claude-code","problems":[]}
+{"key":"forward|adverb","sourceHash":"130d23c8b97148a0","model":"claude-code","problems":[]}
+{"key":"mention|noun","sourceHash":"6a7c4aff21e8985b","model":"claude-code","problems":[]}
+{"key":"mention|verb","sourceHash":"ff063dd1bfa6c480","model":"claude-code","problems":[{"key":"mention|verb","gloss":"reply to thanks","kind":"wrong_definition","note":"Teaches the fixed phrase 'don't mention it' and does not define the verb; phrases are separate entries. Skip, or teach the verb sense already taught."}]}
+{"key":"bloody|adjective","sourceHash":"a2e893191f5e7684","model":"claude-code","problems":[]}
+{"key":"bloody|adverb","sourceHash":"1e8849c953186782","model":"claude-code","problems":[]}
+{"key":"outside|adjective","sourceHash":"e97aa205e1ef63f5","model":"claude-code","problems":[]}
+{"key":"stick|noun","sourceHash":"953e66f73ac80d1e","model":"claude-code","problems":[]}
+{"key":"base|noun","sourceHash":"bbb5c13adaae2cc9","model":"claude-code","problems":[]}
+{"key":"pass|verb","sourceHash":"4bc1280adad0d64b","model":"claude-code","problems":[]}
+{"key":"general|noun","sourceHash":"e7667521ee0952f9","model":"claude-code","problems":[]}
+{"key":"low|adverb","sourceHash":"5ce86262c9c7f57b","model":"claude-code","problems":[]}
+{"key":"market|verb","sourceHash":"24ee400737ae5af7","model":"claude-code","problems":[]}
+{"key":"address|verb","sourceHash":"4e0c5d42e001e1e5","model":"claude-code","problems":[]}
+{"key":"win|noun","sourceHash":"7fccf5c213eed1e0","model":"claude-code","problems":[]}
+{"key":"tonight|noun","sourceHash":"944efa71ff57fe8d","model":"claude-code","problems":[{"key":"tonight|noun","gloss":"this evening","kind":"duplicate","note":"Same core idea and translation as the taught adverb 'during this evening'; drop the noun entry."}]}
+{"key":"notice|noun","sourceHash":"e914f356a6e02e26","model":"claude-code","problems":[]}
+{"key":"standard|noun","sourceHash":"e914f356a6e02e26","model":"claude-code","problems":[]}
+{"key":"till|preposition","sourceHash":"770040ce7d714912","model":"claude-code","problems":[{"key":"till|preposition","gloss":"up to a time","kind":"duplicate","note":"Same core idea and translation as the taught conjunction 'up to the time'; drop it."}]}
+{"key":"black|noun","sourceHash":"7b7564755b1287f0","model":"claude-code","problems":[{"key":"black|noun","gloss":"dark color","kind":"duplicate","note":"Same core idea as the taught adjective 'having the darkest colour'; same translation, so drop it."}]}
+{"key":"result|verb","sourceHash":"f21048a39522dc16","model":"claude-code","problems":[]}
+{"key":"further|adjective","sourceHash":"32e4e6606092639a","model":"claude-code","problems":[]}
+{"key":"straight|adverb","sourceHash":"e2638046497913fa","model":"claude-code","problems":[]}
+{"key":"free|adverb","sourceHash":"0fb72c79132979b5","model":"claude-code","problems":[]}
+{"key":"free|verb","sourceHash":"8bcae3f7d25f45f4","model":"claude-code","problems":[]}
+{"key":"near|adjective","sourceHash":"7578b79d73796d38","model":"claude-code","problems":[{"key":"near|adjective","gloss":"close by","kind":"duplicate","note":"Same core idea and translation as the taught preposition 'not far from'."}]}
+{"key":"near|adverb","sourceHash":"ac0c8ad6aadd68fa","model":"claude-code","problems":[{"key":"near|adverb","gloss":"to a short distance","kind":"duplicate","note":"Same core idea and translation as the taught preposition 'not far from'."}]}
+{"key":"bear|noun","sourceHash":"30c8c42c033f44cd","model":"claude-code","problems":[]}
+{"key":"grade|verb","sourceHash":"9f4ae736bd4cad19","model":"claude-code","problems":[]}
+{"key":"war|noun","sourceHash":"792ac0ecff8ad1cd","model":"claude-code","problems":[]}
+{"key":"throw|noun","sourceHash":"56cce36f701f60cc","model":"claude-code","problems":[]}
+{"key":"force|noun","sourceHash":"e914f356a6e02e26","model":"claude-code","problems":[]}
+{"key":"force|verb","sourceHash":"87ad24d509f9cb7a","model":"claude-code","problems":[]}
+{"key":"load|noun","sourceHash":"30234db4df9658ab","model":"claude-code","problems":[{"key":"load|noun","gloss":"a lot of","kind":"example_mismatch","note":"'loads of' is British; use American 'a lot of' or 'tons of' in the examples."}]}
+{"key":"future|adjective","sourceHash":"1c491532c1eae25b","model":"claude-code","problems":[]}
+{"key":"white|noun","sourceHash":"2e2f95c78844c1cc","model":"claude-code","problems":[{"key":"white|noun","gloss":"color of snow","kind":"duplicate","note":"Same core idea as the taught adjective 'having the lightest colour'."},{"key":"white|noun","gloss":"color of snow","kind":"wrong_part_of_speech","note":"'paint the kitchen white' uses white as an adjective."}]}
+{"key":"project|verb","sourceHash":"285aa3cb856985df","model":"claude-code","problems":[]}
+{"key":"fair|adjective","sourceHash":"57e8af08e353b2f5","model":"claude-code","problems":[]}
+{"key":"note|verb","sourceHash":"285aa3cb856985df","model":"claude-code","problems":[]}
+{"key":"land|noun","sourceHash":"f51e6748b8af2b23","model":"claude-code","problems":[]}
+{"key":"benefit|verb","sourceHash":"79d1ddde62a7c24a","model":"claude-code","problems":[]}
+{"key":"vote|verb","sourceHash":"1d55dfa77617eadb","model":"claude-code","problems":[]}
+{"key":"hang|noun","sourceHash":"88244bbaa38a113a","model":"claude-code","problems":[]}
+{"key":"hang|verb","sourceHash":"fd524c2bfeb1318f","model":"claude-code","problems":[]}
+{"key":"catch|verb","sourceHash":"78e288b15cccdaf7","model":"claude-code","problems":[]}
+{"key":"account|verb","sourceHash":"8504b60722df0377","model":"claude-code","problems":[]}
+{"key":"fund|noun","sourceHash":"5efe460dd3b2f46b","model":"claude-code","problems":[]}
+{"key":"fund|verb","sourceHash":"216e55969bbf239c","model":"claude-code","problems":[]}
+{"key":"hate|noun","sourceHash":"2e603bae9a746caf","model":"claude-code","problems":[]}
+{"key":"rule|verb","sourceHash":"454b43260ab06745","model":"claude-code","problems":[]}
+{"key":"ahead|adverb","sourceHash":"07a534f41d26bd3d","model":"claude-code","problems":[]}
+{"key":"value|noun","sourceHash":"cd6c3abf4a5e85d3","model":"claude-code","problems":[]}
+{"key":"value|verb","sourceHash":"6806ba47305d528f","model":"claude-code","problems":[]}
+{"key":"single|noun","sourceHash":"f9d25f9b88ccbe57","model":"claude-code","problems":[]}
+{"key":"trade|noun","sourceHash":"026c513e1b4af17a","model":"claude-code","problems":[]}
+{"key":"totally|adverb","sourceHash":"ba21ca267e0e7b91","model":"claude-code","problems":[]}
+{"key":"therefore|adverb","sourceHash":"3a64e5fee0909214","model":"claude-code","problems":[]}
+{"key":"red|noun","sourceHash":"4823786e6586a436","model":"claude-code","problems":[{"key":"red|noun","gloss":"color of blood","kind":"duplicate","note":"Same core idea and same translation as the already-taught adjective 'having the colour of blood'; drop this meaning and keep the wine meaning."}]}
+{"key":"focus|noun","sourceHash":"026c513e1b4af17a","model":"claude-code","problems":[]}
+{"key":"various|adjective","sourceHash":"d185b1bbcfbb619e","model":"claude-code","problems":[]}
+{"key":"purpose|noun","sourceHash":"07a02c80cdde37fe","model":"claude-code","problems":[{"key":"purpose|noun","gloss":"deliberate intention","kind":"wrong_definition","note":"Both examples teach the fixed phrase 'on purpose', which is a separate phrase entry; the noun sense is already taught as 'reason or aim'. Remove this meaning and skip the entry."}]}
+{"key":"go|noun","sourceHash":"0e3048964a24fe31","model":"claude-code","problems":[]}
+{"key":"same|adverb","sourceHash":"68d711fae9b71f37","model":"claude-code","problems":[]}
+{"key":"half|pronoun","sourceHash":"320c245f3d7a754a","model":"claude-code","problems":[]}
+{"key":"show|noun","sourceHash":"399e0a6dc61fbaab","model":"claude-code","problems":[]}
+{"key":"late|adverb","sourceHash":"68d711fae9b71f37","model":"claude-code","problems":[]}
+{"key":"high|adverb","sourceHash":"68d711fae9b71f37","model":"claude-code","problems":[]}
+{"key":"deal|verb","sourceHash":"bb7db36f2bd1d00b","model":"claude-code","problems":[]}
+{"key":"early|adjective","sourceHash":"3e3c7f0e9bf1d3cf","model":"claude-code","problems":[]}
+{"key":"until|conjunction","sourceHash":"77f253ffd24e351e","model":"claude-code","problems":[]}
+{"key":"tomorrow|noun","sourceHash":"399e0a6dc61fbaab","model":"claude-code","problems":[]}
+{"key":"fine|adverb","sourceHash":"bab5bb2e5e44fc25","model":"claude-code","problems":[]}
+{"key":"fine|verb","sourceHash":"8abac704bf3ce8d8","model":"claude-code","problems":[]}
+{"key":"worry|noun","sourceHash":"392890db78d9c114","model":"claude-code","problems":[]}
+{"key":"across|adverb","sourceHash":"792e96e84228baaa","model":"claude-code","problems":[]}
+{"key":"tonight|noun","sourceHash":"1849109e49a39a90","model":"claude-code","problems":[]}
+{"key":"till|preposition","sourceHash":"f7d1f09fb373369d","model":"claude-code","problems":[]}
+{"key":"black|noun","sourceHash":"a78cede1189b72fe","model":"claude-code","problems":[]}
+{"key":"near|adjective","sourceHash":"0505772876e509c6","model":"claude-code","problems":[]}
+{"key":"near|adverb","sourceHash":"af705d284d845d11","model":"claude-code","problems":[]}
+{"key":"white|noun","sourceHash":"710287bcdbd96914","model":"claude-code","problems":[]}
+{"key":"red|noun","sourceHash":"d8a12c20719e740d","model":"claude-code","problems":[]}

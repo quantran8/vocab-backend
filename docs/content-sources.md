@@ -111,7 +111,10 @@ trợ động từ, động từ khuyết thiếu, *every*, *okay*. Cụm độn
 
 Spec: `daily-english`, mọi từ loại A1–B2 của 683 lemma NGSL-Spoken có trong lexicon (1.012 mục), xếp theo thứ hạng văn nói.
 977 mục dùng lại nghĩa của Essential qua `tasks reuse`: AI chọn nghĩa dùng khi nói chuyện, gán topic, và ghi `missing` cho cách
-dùng hội thoại Essential chưa dạy (*I bet, hang on*). 35 mục Essential đã bỏ qua (*fine* trạng từ, *till*) thì sinh mới.
+dùng của từ đơn mà Essential chưa dạy (*catch* "nghe ra", *pass* "từ chối"). 35 mục Essential đã bỏ qua (*fine* trạng từ, *till*) thì sinh mới.
+Cụm cố định theo luật chung không phải nghĩa của từ đơn, nên chờ thẻ cụm từ. Danh sách cụm hội thoại gom được khi làm bộ này:
+*go ahead, a bit, take care, cover for, no big deal, fair enough, feel like, hang on, kind of, sort of, at least, would like,
+loads of, don't mention it, never mind, on purpose, would rather, make sense, be supposed to, what's up, Sorry?, deal with, no worries*.
 17 topic theo tình huống; Conversation Words gom từ đệm, từ nối và đại từ dùng khi nói. 38 lemma không có trong lexicon chưa dạy được:
 CEFR-J xếp số đếm, *be/do/have*, động từ khuyết thiếu, mạo từ và *every* vào từ loại pipeline chưa hỗ trợ (`number`,
 `modal auxiliary`, `determiner`…), còn *okay* không có trong CEFR-J.

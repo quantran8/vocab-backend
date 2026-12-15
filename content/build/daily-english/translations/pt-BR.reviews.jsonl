@@ -1,0 +1,30 @@
+{"key":"01a277c7-f89f-7829-b926-eca32287b579","sourceHash":"e0fe0aacbffec83f","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a2-72cd-a5ba-a115165a9d1e","sourceHash":"89f5e55932da4522","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a5-7b22-b82d-ab3e7d10ef71","sourceHash":"c4ae378e263b28f2","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a8-7968-9374-29943f8d290b","sourceHash":"fb434bb7ff33dfb6","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8aa-73c2-a0cf-6507e906daea","sourceHash":"8279af37e09b0099","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8ae-70d9-815e-4befef0b5de6","sourceHash":"49dcf796888b53c5","problems":[{"kind":"unnatural","note":"'em paz' is not a Portuguese equivalent of 'even' (owing nothing). Use 'quite' / 'quites' (estar quite), optionally 'empatado'."}],"model":"claude-code"}
+{"key":"01a277c7-f8b1-7d1e-b9e8-6d4f766344b2","sourceHash":"f176ae0192d354a5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b5-7c07-99a5-06ffac4f1103","sourceHash":"2e71bd4dc2265a34","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7502bf61b5","sourceHash":"473cad651252e4c5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7834c2dc16","sourceHash":"fb49f203b6803128","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b9-72d6-ab2c-7d4fad0ebe73","sourceHash":"4170b0e951dbafaa","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8be-73cc-b107-e16d2f4f48e3","sourceHash":"56bee4ce0cebf2de","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"4556abe9f9f9feb8","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d0-77f6-abe5-86120eea6651","sourceHash":"96f1087dfdf0a89a","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba173de24ae","sourceHash":"3e1c5bc855ca7501","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba4da21c824","sourceHash":"bac47e3d5785c4ab","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d5-7112-9989-ddd667dfc33d","sourceHash":"969fe6b201508e6c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d6-7ec0-b082-ba08bd18f0b5","sourceHash":"de589ac46d860001","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e3-73b6-a565-272cfbe2470a","sourceHash":"637cce679c656a52","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"f3f5c10a1cba0277","problems":[{"kind":"example","note":"Example 2 'deixar o filme ... para lá' is unnatural. Better: 'Acho que vou pular o filme hoje à noite. Estou cansado.'"}],"model":"claude-code"}
+{"key":"01a277c7-f8eb-7af1-987f-0249802fa21e","sourceHash":"cd63b8feaa075c62","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f3-7d18-8665-95b4cf58e36e","sourceHash":"aa667d9d21ec1248","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f8-753e-bd12-8687b108650b","sourceHash":"36623e02c551d1bd","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fa-7b43-a745-79f51979f2d8","sourceHash":"cfd629dd344fc0c0","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fd-717f-9fcd-5c4fd7a0f3ef","sourceHash":"2b84630a94a0c7d5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbce3c0feb21","sourceHash":"f2fab335e28d2171","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbd1cf204607","sourceHash":"0ef5b03c7bd81d9b","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f900-7614-83c3-e937e41aecc9","sourceHash":"bc18884c04ddd50a","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8ae-70d9-815e-4befef0b5de6","sourceHash":"dbb7d86fe917c2b5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"c57178f985ded460","problems":[],"model":"claude-code"}

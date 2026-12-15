@@ -1,0 +1,77 @@
+{
+  "sourceHash": "62f6069d2b2ccc72",
+  "collection": {
+    "title": "日常英语",
+    "description": "聊天时最常用的词汇，适用于日常对话。"
+  },
+  "topics": {
+    "greetings-small-talk": {
+      "title": "问候与闲聊",
+      "description": "打招呼、道别、道谢、道歉，以及闲聊。"
+    },
+    "conversation-words": {
+      "title": "会话常用词",
+      "description": "让对话继续下去的小词。"
+    },
+    "feelings-reactions": {
+      "title": "情绪与反应",
+      "description": "表达感受，对消息作出反应。"
+    },
+    "people-relationships": {
+      "title": "家人、朋友与他人",
+      "description": "谈论你生活中的人。"
+    },
+    "home-routines": {
+      "title": "家居与日常作息",
+      "description": "你的家、家务和日常习惯。"
+    },
+    "everyday-actions": {
+      "title": "日常动作",
+      "description": "用来做事、制作和移动物品的常用动词。"
+    },
+    "food-eating-out": {
+      "title": "饮食与外出就餐",
+      "description": "餐食、烹饪、咖啡馆和餐厅。"
+    },
+    "shopping-money": {
+      "title": "购物与金钱",
+      "description": "买东西、价格和付款。"
+    },
+    "getting-around": {
+      "title": "出行",
+      "description": "问路、交通和找路。"
+    },
+    "travel-holidays": {
+      "title": "旅行与假期",
+      "description": "行程、酒店、预订和观光。"
+    },
+    "plans-time": {
+      "title": "计划与时间",
+      "description": "制定计划、约见面、说时间。"
+    },
+    "work-study": {
+      "title": "工作与学习",
+      "description": "工作、同事、课程和你的一天。"
+    },
+    "health-body": {
+      "title": "健康与身体",
+      "description": "身体不适、看医生和保持健康。"
+    },
+    "free-time": {
+      "title": "休闲与爱好",
+      "description": "运动、游戏、音乐、电影和周末。"
+    },
+    "phone-messages": {
+      "title": "电话、消息与科技",
+      "description": "通话、短信、电子邮件和互联网。"
+    },
+    "opinions-requests": {
+      "title": "意见、请求与建议",
+      "description": "询问、提供、建议和表达看法。"
+    },
+    "describing-things": {
+      "title": "描述事物与数量",
+      "description": "事物是什么样、有多少、在哪里。"
+    }
+  }
+}

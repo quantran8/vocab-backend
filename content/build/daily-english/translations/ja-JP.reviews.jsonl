@@ -1,0 +1,30 @@
+{"key":"01a277c7-f89f-7829-b926-eca32287b579","sourceHash":"03efc2d118f0a87f","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a2-72cd-a5ba-a115165a9d1e","sourceHash":"3e9a2cb7b463aeb3","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a5-7b22-b82d-ab3e7d10ef71","sourceHash":"6378b57cc60fdeaf","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a8-7968-9374-29943f8d290b","sourceHash":"cc89db524bd5b71d","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8aa-73c2-a0cf-6507e906daea","sourceHash":"92856f7f646fb47d","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8ae-70d9-815e-4befef0b5de6","sourceHash":"c0ddf6034d51b38c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b1-7d1e-b9e8-6d4f766344b2","sourceHash":"4b81627da8d36b85","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b5-7c07-99a5-06ffac4f1103","sourceHash":"f124fd2deee987bd","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7502bf61b5","sourceHash":"f94fad6b529a26e6","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7834c2dc16","sourceHash":"d790bce0198dd9a2","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b9-72d6-ab2c-7d4fad0ebe73","sourceHash":"1b76f22da3aa5499","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8be-73cc-b107-e16d2f4f48e3","sourceHash":"9e57fe1cfd1ab1f8","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"7efd895f6b801b41","problems":[{"kind":"example","note":"Example 2 \"どちらのほうが好きではありませんか\" is unnatural; use \"赤と青では、どちらのほうがあまり好きではないですか？\"."}],"model":"claude-code"}
+{"key":"01a277c7-f8d0-77f6-abe5-86120eea6651","sourceHash":"b83a75ba8e015d67","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba173de24ae","sourceHash":"a516569c32a5a616","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba4da21c824","sourceHash":"3da09c5093a1b532","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d5-7112-9989-ddd667dfc33d","sourceHash":"9a73229c3cc219e4","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d6-7ec0-b082-ba08bd18f0b5","sourceHash":"e290eba9702988af","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e3-73b6-a565-272cfbe2470a","sourceHash":"13685d9c6e9b0fe6","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"4afd4d8ee740ad29","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8eb-7af1-987f-0249802fa21e","sourceHash":"2fc3ba3e26c8bb96","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f3-7d18-8665-95b4cf58e36e","sourceHash":"5cfcc7099c7bee96","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f8-753e-bd12-8687b108650b","sourceHash":"03dfbd66c62192d7","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fa-7b43-a745-79f51979f2d8","sourceHash":"26c0bcf58f6c246a","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fd-717f-9fcd-5c4fd7a0f3ef","sourceHash":"18aec59371506c23","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbce3c0feb21","sourceHash":"039a38c0887fef67","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbd1cf204607","sourceHash":"5e57de5969fad947","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f900-7614-83c3-e937e41aecc9","sourceHash":"f8b23aa44e99ecbd","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"4c4dcf17e0c1e1ad","problems":[{"kind":"example","note":"Second example is unnatural: 'どちらのほうがあまり好きではないですか'. Say '赤と青では、どちらがあまり好きではないですか？' (or 'どちらのほうが好きではないですか？')."}],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"95159682a945721c","problems":[],"model":"claude-code"}

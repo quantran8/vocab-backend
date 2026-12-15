@@ -1,0 +1,77 @@
+{
+  "sourceHash": "62f6069d2b2ccc72",
+  "collection": {
+    "title": "日常英会話",
+    "description": "会話でいちばんよく使われる単語を、日常のやり取りに合わせて学びます。"
+  },
+  "topics": {
+    "greetings-small-talk": {
+      "title": "あいさつ・雑談",
+      "description": "あいさつ、お礼、おわびのほか、世間話を学びます。"
+    },
+    "conversation-words": {
+      "title": "会話のつなぎ言葉",
+      "description": "会話を続けるための小さな言葉です。"
+    },
+    "feelings-reactions": {
+      "title": "気持ち・リアクション",
+      "description": "気持ちを伝えたり、ニュースに反応したりします。"
+    },
+    "people-relationships": {
+      "title": "家族・友だち・人",
+      "description": "身のまわりの人について話します。"
+    },
+    "home-routines": {
+      "title": "家・毎日の習慣",
+      "description": "家のこと、家事、毎日の習慣です。"
+    },
+    "everyday-actions": {
+      "title": "日常の動作",
+      "description": "する、作る、動かすときによく使う動詞です。"
+    },
+    "food-eating-out": {
+      "title": "食事・外食",
+      "description": "食事、料理、カフェ、レストランです。"
+    },
+    "shopping-money": {
+      "title": "買い物・お金",
+      "description": "買い物、値段、支払いです。"
+    },
+    "getting-around": {
+      "title": "移動・道案内",
+      "description": "道順、交通手段、道を探すときの表現です。"
+    },
+    "travel-holidays": {
+      "title": "旅行・休暇",
+      "description": "旅、ホテル、予約、観光です。"
+    },
+    "plans-time": {
+      "title": "予定・時間",
+      "description": "予定を立てる、待ち合わせる、時間を伝える表現です。"
+    },
+    "work-study": {
+      "title": "仕事・勉強の話",
+      "description": "仕事、同僚、授業、一日の過ごし方です。"
+    },
+    "health-body": {
+      "title": "健康・体",
+      "description": "具合が悪いとき、病院、健康を保つ表現です。"
+    },
+    "free-time": {
+      "title": "余暇・趣味",
+      "description": "スポーツ、ゲーム、音楽、映画、週末です。"
+    },
+    "phone-messages": {
+      "title": "電話・メッセージ・IT",
+      "description": "通話、メッセージ、メール、インターネットです。"
+    },
+    "opinions-requests": {
+      "title": "意見・依頼・アドバイス",
+      "description": "たずねる、申し出る、提案する、意見を言う表現です。"
+    },
+    "describing-things": {
+      "title": "物の特徴・量の表現",
+      "description": "物のようす、量、場所を表します。"
+    }
+  }
+}

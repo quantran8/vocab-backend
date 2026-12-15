@@ -1,0 +1,77 @@
+{
+  "sourceHash": "62f6069d2b2ccc72",
+  "collection": {
+    "title": "日常英語",
+    "description": "聊天時最常用的字詞，適用於日常對話。"
+  },
+  "topics": {
+    "greetings-small-talk": {
+      "title": "問候與閒聊",
+      "description": "打招呼、道別、道謝、道歉，以及閒聊。"
+    },
+    "conversation-words": {
+      "title": "會話常用字",
+      "description": "讓對話延續下去的小詞。"
+    },
+    "feelings-reactions": {
+      "title": "情緒與反應",
+      "description": "表達感受，對消息做出反應。"
+    },
+    "people-relationships": {
+      "title": "家人、朋友與他人",
+      "description": "談論你生活中的人。"
+    },
+    "home-routines": {
+      "title": "居家與日常作息",
+      "description": "你的家、家事和日常習慣。"
+    },
+    "everyday-actions": {
+      "title": "日常動作",
+      "description": "用來做事、製作和移動物品的常用動詞。"
+    },
+    "food-eating-out": {
+      "title": "飲食與外出用餐",
+      "description": "餐點、烹飪、咖啡廳和餐廳。"
+    },
+    "shopping-money": {
+      "title": "購物與金錢",
+      "description": "買東西、價格和付款。"
+    },
+    "getting-around": {
+      "title": "交通與問路",
+      "description": "問路、交通和找路。"
+    },
+    "travel-holidays": {
+      "title": "旅行與假期",
+      "description": "行程、飯店、訂位和觀光。"
+    },
+    "plans-time": {
+      "title": "計畫與時間",
+      "description": "訂定計畫、約見面、說時間。"
+    },
+    "work-study": {
+      "title": "工作與學習",
+      "description": "工作、同事、課程和你的一天。"
+    },
+    "health-body": {
+      "title": "健康與身體",
+      "description": "身體不適、看醫生和保持健康。"
+    },
+    "free-time": {
+      "title": "休閒與興趣",
+      "description": "運動、遊戲、音樂、電影和週末。"
+    },
+    "phone-messages": {
+      "title": "電話、訊息與科技",
+      "description": "通話、簡訊、電子郵件和網路。"
+    },
+    "opinions-requests": {
+      "title": "意見、請求與建議",
+      "description": "詢問、提供、建議和表達看法。"
+    },
+    "describing-things": {
+      "title": "描述事物與數量",
+      "description": "事物是什麼樣子、有多少、在哪裡。"
+    }
+  }
+}

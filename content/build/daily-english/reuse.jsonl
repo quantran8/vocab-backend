@@ -20,7 +20,7 @@
 {"key":"age|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-02b9-7b9d-b031-c621a22ddfba","topic":"greetings-small-talk"},{"meaningId":"01a22578-02b7-797c-b859-8578ce32f855","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"ago|adverb","from":"essential-english","meanings":[{"meaningId":"01a22578-03e9-7a2b-ae92-193c9773c2c4","topic":"plans-time"}],"model":"claude-code"}
 {"key":"agree|verb","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cfad-76a4-811e-33fa4c411b49","topic":"opinions-requests"}],"model":"claude-code"}
-{"key":"ahead|adverb","from":"essential-english","meanings":[{"meaningId":"01a25509-af37-7c44-b191-e3113d4993c2","topic":"getting-around"}],"missing":"go ahead: you may do it","model":"claude-code"}
+{"key":"ahead|adverb","from":"essential-english","meanings":[{"meaningId":"01a25509-af37-7c44-b191-e3113d4993c2","topic":"getting-around"}],"model":"claude-code"}
 {"key":"air|noun","from":"essential-english","meanings":[{"meaningId":"01a2414a-4172-73cc-b1f2-1e4f24ec9449","topic":"home-routines"}],"model":"claude-code"}
 {"key":"all|adverb","from":"essential-english","meanings":[{"meaningId":"01a1f1b9-05c0-7494-9a0c-b8e718b8dea1","topic":"describing-things"}],"model":"claude-code"}
 {"key":"all|pronoun","from":"essential-english","meanings":[{"meaningId":"01a1f1b9-05c0-7494-9a0c-b8ead477bdcd","topic":"conversation-words"},{"meaningId":"01a1f1b9-05c0-7494-9a0c-b8ed641e5eb1","topic":"plans-time"}],"model":"claude-code"}
@@ -83,7 +83,7 @@
 {"key":"big|adjective","from":"essential-english","meanings":[{"meaningId":"01a22578-016b-77e9-b414-42a134ba6612","topic":"describing-things"},{"meaningId":"01a22578-016d-76f1-9627-d3a962746b46","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"bill|noun","from":"essential-english","meanings":[{"meaningId":"01a254fb-7034-72fd-b7d5-1f6ac19b4a2e","topic":"food-eating-out"},{"meaningId":"01a254fb-7035-7fc0-9670-437f13548d21","topic":"shopping-money"}],"model":"claude-code"}
 {"key":"bill|verb","from":"essential-english","meanings":[{"meaningId":"01a254fb-7036-7979-9264-c964b388ab4a","topic":"travel-holidays"}],"model":"claude-code"}
-{"key":"bit|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-03aa-793b-9b1e-1f464f70f835","topic":"plans-time"}],"missing":"a bit: slightly, a little (a bit tired)","model":"claude-code"}
+{"key":"bit|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-03aa-793b-9b1e-1f464f70f835","topic":"plans-time"}],"model":"claude-code"}
 {"key":"black|adjective","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cf8c-72eb-9bbd-80b620b0640b","topic":"describing-things"},{"meaningId":"01a23c3b-cf8d-7166-8872-2d3a0515ab2f","topic":"food-eating-out"}],"model":"claude-code"}
 {"key":"bloody|adjective","from":"essential-english","meanings":[],"model":"claude-code"}
 {"key":"board|noun","from":"essential-english","meanings":[{"meaningId":"01a254bd-72ef-72b3-8dcc-594eb708d6b2","topic":"free-time"}],"model":"claude-code"}
@@ -118,7 +118,7 @@
 {"key":"can|noun","from":"essential-english","meanings":[{"meaningId":"01a1f1b9-05c4-7b3b-ab23-a541b2609351","topic":"food-eating-out"}],"model":"claude-code"}
 {"key":"car|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0277-764a-91f7-e4b99d3344a1","topic":"getting-around"}],"model":"claude-code"}
 {"key":"card|noun","from":"essential-english","meanings":[{"meaningId":"01a254e6-90ec-775c-a4be-b7151f791f1f","topic":"shopping-money"},{"meaningId":"01a254e6-90eb-79f9-b7c8-b38885841ad6","topic":"free-time"}],"model":"claude-code"}
-{"key":"care|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0318-7adc-98c7-f1e05da2a2af","topic":"people-relationships"}],"missing":"take care: said when saying goodbye","model":"claude-code"}
+{"key":"care|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0318-7adc-98c7-f1e05da2a2af","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"care|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-031a-7af3-9e88-90550ef24193","topic":"feelings-reactions"}],"model":"claude-code"}
 {"key":"carry|verb","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cff3-7102-bf5f-e6d812453484","topic":"everyday-actions"}],"model":"claude-code"}
 {"key":"case|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-013f-73d4-a85e-6b35bad5dccb","topic":"conversation-words"},{"meaningId":"01a22578-0140-7378-adbb-4783ed8c3a87","topic":"everyday-actions"}],"model":"claude-code"}
@@ -186,7 +186,7 @@
 {"key":"couple|noun","from":"essential-english","meanings":[{"meaningId":"01a23c56-7b32-7259-b9a6-88ca39561002","topic":"describing-things"},{"meaningId":"01a23c56-7b33-7285-bb1f-dbc54be881ed","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"course|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0134-7cda-9c4e-76e45a755379","topic":"work-study"},{"meaningId":"01a22578-0135-7d53-ba5d-2c7972d815f3","topic":"food-eating-out"}],"model":"claude-code"}
 {"key":"cover|noun","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cfbc-7a44-a511-7cfbdba62912","topic":"everyday-actions"}],"model":"claude-code"}
-{"key":"cover|verb","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cfbd-7afb-b32e-da49a78d616a","topic":"everyday-actions"},{"meaningId":"01a23c3b-cfc0-7a21-8d80-84c21e46123a","topic":"shopping-money"}],"missing":"do someone's work while they're away (cover for me)","model":"claude-code"}
+{"key":"cover|verb","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cfbd-7afb-b32e-da49a78d616a","topic":"everyday-actions"},{"meaningId":"01a23c3b-cfc0-7a21-8d80-84c21e46123a","topic":"shopping-money"}],"model":"claude-code"}
 {"key":"create|verb","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cf38-7dff-8b82-86573e15e55f","topic":"work-study"}],"model":"claude-code"}
 {"key":"cut|noun","from":"essential-english","meanings":[{"meaningId":"01a23c56-7a56-74e5-947a-48c8a8505a15","topic":"health-body"}],"model":"claude-code"}
 {"key":"cut|verb","from":"essential-english","meanings":[{"meaningId":"01a23c56-7a58-79b2-a21e-fa9093c73014","topic":"everyday-actions"},{"meaningId":"01a23c56-7a5a-70e9-bcb9-5a73d86be0c6","topic":"health-body"}],"model":"claude-code"}
@@ -194,7 +194,7 @@
 {"key":"date|noun","from":"essential-english","meanings":[{"meaningId":"01a23c56-7ac7-7318-ba15-74a491277aa9","topic":"plans-time"},{"meaningId":"01a23c56-7ac8-70fa-ac1a-eed5b8f0f4c8","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"date|verb","from":"essential-english","meanings":[{"meaningId":"01a23c56-7acd-7e8c-b2e9-378bb57c09fe","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"day|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0040-7ef4-83c8-3533ae727f65","topic":"plans-time"}],"model":"claude-code"}
-{"key":"deal|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0331-7c5b-9fa4-83bb45febb8a","topic":"opinions-requests"},{"meaningId":"01a22578-0332-7c23-877d-829142a53a40","topic":"shopping-money"}],"missing":"something important (it's no big deal)","model":"claude-code"}
+{"key":"deal|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0331-7c5b-9fa4-83bb45febb8a","topic":"opinions-requests"},{"meaningId":"01a22578-0332-7c23-877d-829142a53a40","topic":"shopping-money"}],"model":"claude-code"}
 {"key":"deal|verb","from":"essential-english","meanings":[],"model":"claude-code"}
 {"key":"dear|adjective","from":"essential-english","meanings":[{"meaningId":"01a2590f-9f43-7061-87d9-8cab70eb70ee","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"dear|noun","from":"essential-english","meanings":[{"meaningId":"01a2590f-9f47-756c-96d8-d5fea66110db","topic":"people-relationships"}],"model":"claude-code"}
@@ -266,7 +266,7 @@
 {"key":"face|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0252-76b1-9ab3-dd92dcf4378f","topic":"health-body"}],"model":"claude-code"}
 {"key":"face|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-0255-7bf1-8f96-0ce9a23d5534","topic":"feelings-reactions"}],"model":"claude-code"}
 {"key":"fact|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-01ae-7551-87c4-446e5ed04634","topic":"conversation-words"}],"model":"claude-code"}
-{"key":"fair|adjective","from":"essential-english","meanings":[{"meaningId":"01a25853-4505-71aa-b3e3-d8b365b4ae61","topic":"feelings-reactions"},{"meaningId":"01a25853-450c-75af-b627-1f532d36bf95","topic":"shopping-money"}],"missing":"fair enough (I accept that)","model":"claude-code"}
+{"key":"fair|adjective","from":"essential-english","meanings":[{"meaningId":"01a25853-4505-71aa-b3e3-d8b365b4ae61","topic":"feelings-reactions"},{"meaningId":"01a25853-450c-75af-b627-1f532d36bf95","topic":"shopping-money"}],"model":"claude-code"}
 {"key":"fair|noun","from":"essential-english","meanings":[{"meaningId":"01a25853-450d-70f7-834b-79e6dc2e8481","topic":"free-time"}],"model":"claude-code"}
 {"key":"fairly|adverb","from":"essential-english","meanings":[{"meaningId":"01a259e4-9e68-7296-afac-e0659ce200d2","topic":"describing-things"}],"model":"claude-code"}
 {"key":"fall|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-032b-76e7-a1c4-22a128b6f5fc","topic":"plans-time"}],"model":"claude-code"}
@@ -276,7 +276,7 @@
 {"key":"far|adverb","from":"essential-english","meanings":[{"meaningId":"01a22578-024c-71a0-bdd3-52d34c2f4c8f","topic":"getting-around"},{"meaningId":"01a22578-024c-71a0-bdd3-52d6f6792892","topic":"describing-things"}],"model":"claude-code"}
 {"key":"father|noun","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cff9-7774-a126-2488ebc69d9d","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"feel|noun","from":"essential-english","meanings":[],"model":"claude-code"}
-{"key":"feel|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-00a0-7563-ae4e-e6d76b16a497","topic":"feelings-reactions"},{"meaningId":"01a22578-00a2-7062-acfe-0d8ed489e604","topic":"opinions-requests"}],"missing":"want something (feel like)","model":"claude-code"}
+{"key":"feel|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-00a0-7563-ae4e-e6d76b16a497","topic":"feelings-reactions"},{"meaningId":"01a22578-00a2-7062-acfe-0d8ed489e604","topic":"opinions-requests"}],"model":"claude-code"}
 {"key":"few|pronoun","from":"essential-english","meanings":[{"meaningId":"01a22578-0197-7f31-8435-30c7166fd6f2","topic":"describing-things"}],"model":"claude-code"}
 {"key":"figure|noun","from":"essential-english","meanings":[],"model":"claude-code"}
 {"key":"figure|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-03c1-775d-86f9-ac5b61b2b316","topic":"opinions-requests"}],"model":"claude-code"}
@@ -349,7 +349,7 @@
 {"key":"half|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-03d4-741b-9297-b4d597fea144","topic":"describing-things"}],"model":"claude-code"}
 {"key":"hand|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-019f-7d7a-9665-ae0c3b03a148","topic":"health-body"},{"meaningId":"01a22578-01a0-7e50-bef9-43d8db966b7b","topic":"opinions-requests"}],"model":"claude-code"}
 {"key":"hand|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-01a2-7239-978e-5a3ee03a1d9b","topic":"everyday-actions"}],"model":"claude-code"}
-{"key":"hang|verb","from":"essential-english","meanings":[{"meaningId":"01a25853-4537-756c-afd8-52348c1bb7bb","topic":"home-routines"}],"missing":"wait a moment (hang on)","model":"claude-code"}
+{"key":"hang|verb","from":"essential-english","meanings":[{"meaningId":"01a25853-4537-756c-afd8-52348c1bb7bb","topic":"home-routines"}],"model":"claude-code"}
 {"key":"happen|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-021c-7878-b78e-afa2a737e02b","topic":"conversation-words"}],"model":"claude-code"}
 {"key":"happy|adjective","from":"essential-english","meanings":[{"meaningId":"01a23c56-7b2f-7c4d-ba5b-b7fb1395af07","topic":"feelings-reactions"},{"meaningId":"01a23c56-7b32-7259-b9a6-88c7047e1803","topic":"opinions-requests"}],"model":"claude-code"}
 {"key":"hard|adjective","from":"essential-english","meanings":[{"meaningId":"01a22578-02e7-7837-9938-0d8fb84f82a1","topic":"describing-things"}],"model":"claude-code"}
@@ -410,7 +410,7 @@
 {"key":"kid|verb","from":"essential-english","meanings":[{"meaningId":"01a2414a-4152-7b2a-8cef-d6931813faef","topic":"conversation-words"}],"model":"claude-code"}
 {"key":"kill|verb","from":"essential-english","meanings":[{"meaningId":"01a2414a-415b-7867-91b2-e7959093c2fc","topic":"everyday-actions"},{"meaningId":"01a2414a-415d-75c4-b8b4-32fd33df2063","topic":"health-body"}],"model":"claude-code"}
 {"key":"kind|adjective","from":"essential-english","meanings":[{"meaningId":"01a22578-0155-714a-bafd-3d119f51165c","topic":"people-relationships"}],"model":"claude-code"}
-{"key":"kind|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0156-7813-948d-438148f3acbe","topic":"describing-things"}],"missing":"kind of: a little, somewhat","model":"claude-code"}
+{"key":"kind|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0156-7813-948d-438148f3acbe","topic":"describing-things"}],"model":"claude-code"}
 {"key":"know|verb","from":"essential-english","meanings":[{"meaningId":"01a1f1b9-05c5-73fd-a2a3-4b78a58b4233","topic":"conversation-words"},{"meaningId":"01a1f1e0-4a77-757c-851d-d69ed26e5960","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"lady|noun","from":"essential-english","meanings":[{"meaningId":"01a2587a-a772-7277-a59e-426c833e4ca8","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"land|noun","from":"essential-english","meanings":[],"model":"claude-code"}
@@ -429,7 +429,7 @@
 {"key":"lead|noun","from":"essential-english","meanings":[{"meaningId":"01a22584-08e9-7cd9-88de-8e2818f19026","topic":"free-time"}],"model":"claude-code"}
 {"key":"lead|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-0239-744e-8f48-2ac11fbc035f","topic":"getting-around"},{"meaningId":"01a22578-023a-736a-b16c-2b0ff5a97f78","topic":"work-study"}],"model":"claude-code"}
 {"key":"learn|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-0279-76ef-86ba-5e9f53af9033","topic":"work-study"}],"model":"claude-code"}
-{"key":"least|pronoun","from":"essential-english","meanings":[{"meaningId":"01a22578-02b7-797c-b859-857563ed7c97","topic":"describing-things"}],"missing":"at least: anyway, the good thing is","model":"claude-code"}
+{"key":"least|pronoun","from":"essential-english","meanings":[{"meaningId":"01a22578-02b7-797c-b859-857563ed7c97","topic":"describing-things"}],"model":"claude-code"}
 {"key":"leave|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-00be-7dc2-b978-4214b07b6ebf","topic":"work-study"}],"model":"claude-code"}
 {"key":"leave|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-00c0-72d3-9df7-81ce4692d2f1","topic":"getting-around"},{"meaningId":"01a22578-00c2-7ecb-872f-4ca0097e6a65","topic":"everyday-actions"}],"model":"claude-code"}
 {"key":"less|pronoun","from":"essential-english","meanings":[{"meaningId":"01a22578-0261-7757-9ffb-e401aa437c59","topic":"describing-things"}],"model":"claude-code"}
@@ -444,7 +444,7 @@
 {"key":"light|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-039c-7126-a4fc-64808db1aab8","topic":"home-routines"}],"model":"claude-code"}
 {"key":"like|conjunction","from":"essential-english","meanings":[{"meaningId":"01a1f1b9-05ca-7dbc-808c-edb99110b1f1","topic":"conversation-words"}],"model":"claude-code"}
 {"key":"like|preposition","from":"essential-english","meanings":[{"meaningId":"01a1f1b9-05ca-7dbc-808c-edbc596d3ed3","topic":"describing-things"},{"meaningId":"01a1f1b9-05ca-7dbc-808c-edbfef6d4611","topic":"describing-things"}],"model":"claude-code"}
-{"key":"like|verb","from":"essential-english","meanings":[{"meaningId":"01a1f1b9-05ca-7dbc-808c-edc5b1dabb72","topic":"feelings-reactions"}],"missing":"would like: want, said politely","model":"claude-code"}
+{"key":"like|verb","from":"essential-english","meanings":[{"meaningId":"01a1f1b9-05ca-7dbc-808c-edc5b1dabb72","topic":"feelings-reactions"}],"model":"claude-code"}
 {"key":"line|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-02a2-76f3-abc2-320fa5ac57db","topic":"shopping-money"},{"meaningId":"01a22578-02a3-741b-980c-96e1cf3ddcd6","topic":"phone-messages"}],"model":"claude-code"}
 {"key":"line|verb","from":"essential-english","meanings":[],"model":"claude-code"}
 {"key":"list|noun","from":"essential-english","meanings":[{"meaningId":"01a2414a-4135-758e-95f9-393313d9aae9","topic":"shopping-money"}],"model":"claude-code"}
@@ -455,7 +455,7 @@
 {"key":"little|pronoun","from":"essential-english","meanings":[{"meaningId":"01a22578-00d9-7ae3-9d3a-76a22977e4f4","topic":"describing-things"}],"model":"claude-code"}
 {"key":"live|adjective","from":"essential-english","meanings":[{"meaningId":"01a22584-08e3-7b3e-8326-b3ff50112167","topic":"free-time"}],"model":"claude-code"}
 {"key":"live|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-011a-75d6-bc5f-5f55f2a9a1ba","topic":"home-routines"}],"model":"claude-code"}
-{"key":"load|noun","from":"essential-english","meanings":[{"meaningId":"01a25912-4f7d-78e3-b84b-133214e15816","topic":"home-routines"}],"missing":"loads of: a lot of","model":"claude-code"}
+{"key":"load|noun","from":"essential-english","meanings":[{"meaningId":"01a25912-4f7d-78e3-b84b-133214e15816","topic":"home-routines"}],"model":"claude-code"}
 {"key":"load|verb","from":"essential-english","meanings":[{"meaningId":"01a25912-4f7f-7e82-8be2-28523a34779a","topic":"phone-messages"}],"model":"claude-code"}
 {"key":"local|adjective","from":"essential-english","meanings":[{"meaningId":"01a22578-02ee-79cf-9799-17b9e83f83b5","topic":"getting-around"}],"model":"claude-code"}
 {"key":"long|adjective","from":"essential-english","meanings":[{"meaningId":"01a22578-009a-764e-b45c-253b4ae6e8fa","topic":"describing-things"}],"model":"claude-code"}
@@ -491,12 +491,12 @@
 {"key":"meet|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-00e2-79d0-a2be-feb61e2a8730","topic":"plans-time"},{"meaningId":"01a22578-00e5-7619-8b19-d6b21cd4bd09","topic":"greetings-small-talk"}],"model":"claude-code"}
 {"key":"member|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-028c-78ad-9a7c-fc39e8882e02","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"mention|noun","from":"essential-english","meanings":[],"model":"claude-code"}
-{"key":"mention|verb","from":"essential-english","meanings":[{"meaningId":"01a2414a-41bc-7902-ac0c-d9ab1e621642","topic":"conversation-words"}],"missing":"don't mention it (you're welcome)","model":"claude-code"}
+{"key":"mention|verb","from":"essential-english","meanings":[{"meaningId":"01a2414a-41bc-7902-ac0c-d9ab1e621642","topic":"conversation-words"}],"model":"claude-code"}
 {"key":"middle|adjective","from":"essential-english","meanings":[{"meaningId":"01a254fb-6fcb-7bc8-8e41-dc29dab2a8a4","topic":"describing-things"}],"model":"claude-code"}
 {"key":"middle|noun","from":"essential-english","meanings":[{"meaningId":"01a254fb-6fcb-7bc8-8e41-dc2c63e78926","topic":"describing-things"}],"model":"claude-code"}
 {"key":"mile|noun","from":"essential-english","meanings":[{"meaningId":"01a254e6-90e3-734d-950c-266b9e492930","topic":"getting-around"}],"model":"claude-code"}
 {"key":"mind|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-037a-7313-bfe2-73d1a787e0d9","topic":"opinions-requests"}],"model":"claude-code"}
-{"key":"mind|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-037b-7e3d-9014-6a2cc5fb202c","topic":"opinions-requests"}],"missing":"never mind (it doesn't matter)","model":"claude-code"}
+{"key":"mind|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-037b-7e3d-9014-6a2cc5fb202c","topic":"opinions-requests"}],"model":"claude-code"}
 {"key":"mine|noun","from":"essential-english","meanings":[],"model":"claude-code"}
 {"key":"mine|pronoun","from":"essential-english","meanings":[{"meaningId":"01a25509-aef5-7396-b989-33f2a3154c53","topic":"conversation-words"}],"model":"claude-code"}
 {"key":"minute|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-03d6-7b43-bd4d-ea11785392a6","topic":"plans-time"},{"meaningId":"01a22578-03d7-729b-8747-76b33899d6f1","topic":"conversation-words"}],"model":"claude-code"}
@@ -652,7 +652,7 @@
 {"key":"public|adjective","from":"essential-english","meanings":[{"meaningId":"01a22578-02ca-7cb9-a70f-807fe193b685","topic":"getting-around"}],"model":"claude-code"}
 {"key":"public|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-02cc-7a7f-b482-7be6f85b7d10","topic":"travel-holidays"}],"model":"claude-code"}
 {"key":"pull|verb","from":"essential-english","meanings":[{"meaningId":"01a254e6-910d-7da3-977e-3449ad0c12ee","topic":"everyday-actions"},{"meaningId":"01a254e6-9110-7c81-b606-53e3dd088bac","topic":"health-body"}],"model":"claude-code"}
-{"key":"purpose|noun","from":"essential-english","meanings":[{"meaningId":"01a254bd-72e0-7fc4-a195-adc379cdeb8d","topic":"opinions-requests"}],"missing":"on purpose (deliberately)","model":"claude-code"}
+{"key":"purpose|noun","from":"essential-english","meanings":[{"meaningId":"01a254bd-72e0-7fc4-a195-adc379cdeb8d","topic":"opinions-requests"}],"model":"claude-code"}
 {"key":"push|noun","from":"essential-english","meanings":[{"meaningId":"01a254fb-700a-7b8d-8474-c1f593f3c638","topic":"everyday-actions"}],"model":"claude-code"}
 {"key":"push|verb","from":"essential-english","meanings":[{"meaningId":"01a254fb-700b-7473-938a-2aa6fdfd759c","topic":"everyday-actions"}],"model":"claude-code"}
 {"key":"put|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-00ef-75ea-8e2e-c1b98a2f75ac","topic":"everyday-actions"},{"meaningId":"01a22578-00f4-75c4-967a-3745f3b01f90","topic":"conversation-words"}],"model":"claude-code"}
@@ -665,7 +665,7 @@
 {"key":"raise|verb","from":"essential-english","meanings":[{"meaningId":"01a23c56-7ade-7cc5-a374-7d840272419f","topic":"people-relationships"},{"meaningId":"01a23c56-7adc-7543-9d56-ed01d1520ae0","topic":"shopping-money"}],"model":"claude-code"}
 {"key":"rate|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0314-74d6-b4ff-a7fe774cb2f0","topic":"shopping-money"}],"model":"claude-code"}
 {"key":"rate|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-0317-7624-9bac-8ae393d20ba2","topic":"opinions-requests"}],"model":"claude-code"}
-{"key":"rather|adverb","from":"essential-english","meanings":[{"meaningId":"01a22578-02d7-730d-a669-c69299a195c8","topic":"describing-things"}],"missing":"would rather (prefer)","model":"claude-code"}
+{"key":"rather|adverb","from":"essential-english","meanings":[{"meaningId":"01a22578-02d7-730d-a669-c69299a195c8","topic":"describing-things"}],"model":"claude-code"}
 {"key":"read|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-01bb-7a20-89a3-74df2946f283","topic":"free-time"}],"model":"claude-code"}
 {"key":"ready|adjective","from":"essential-english","meanings":[{"meaningId":"01a254e6-90db-75b9-b9fa-c82ea597f680","topic":"plans-time"}],"model":"claude-code"}
 {"key":"real|adjective","from":"essential-english","meanings":[{"meaningId":"01a22578-03b1-727e-bfe3-3064a7155e85","topic":"describing-things"}],"model":"claude-code"}
@@ -725,7 +725,7 @@
 {"key":"seem|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-014d-70da-827f-11e8a91ddc9d","topic":"opinions-requests"}],"model":"claude-code"}
 {"key":"sell|verb","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cfa5-728f-8fc8-576f46db1093","topic":"shopping-money"}],"model":"claude-code"}
 {"key":"send|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-033a-711e-b5bb-21c757bcdb7e","topic":"phone-messages"}],"model":"claude-code"}
-{"key":"sense|noun","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cf90-7b12-aca1-c4544f068d6e","topic":"people-relationships"}],"missing":"make sense (be logical or understandable)","model":"claude-code"}
+{"key":"sense|noun","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cf90-7b12-aca1-c4544f068d6e","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"sense|verb","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cf91-7d2a-b2b5-1ccb44619edc","topic":"feelings-reactions"}],"model":"claude-code"}
 {"key":"service|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-01f4-7898-97c5-4cee6b4fb3ca","topic":"food-eating-out"}],"model":"claude-code"}
 {"key":"service|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-01f7-75fe-b3df-6cc75097faf8","topic":"getting-around"}],"model":"claude-code"}
@@ -767,8 +767,8 @@
 {"key":"sometimes|adverb","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cff0-7fc7-93d7-be673dee622c","topic":"plans-time"}],"model":"claude-code"}
 {"key":"somewhere|adverb","from":"essential-english","meanings":[{"meaningId":"01a2589f-bb8f-79a3-ab56-0744cb3e6d69","topic":"describing-things"}],"model":"claude-code"}
 {"key":"soon|adverb","from":"essential-english","meanings":[{"meaningId":"01a22578-0342-77c8-b31f-c86cf1812609","topic":"plans-time"}],"model":"claude-code"}
-{"key":"sorry|adjective","from":"essential-english","meanings":[{"meaningId":"01a254e6-90cb-7101-bf22-4f4bf821f64b","topic":"greetings-small-talk"},{"meaningId":"01a254e6-90cc-7136-9f22-cc6a1bfb1410","topic":"greetings-small-talk"}],"missing":"asking someone to repeat (Sorry?)","model":"claude-code"}
-{"key":"sort|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0321-7896-b067-bc6952300061","topic":"describing-things"}],"missing":"sort of = a little, somewhat","model":"claude-code"}
+{"key":"sorry|adjective","from":"essential-english","meanings":[{"meaningId":"01a254e6-90cb-7101-bf22-4f4bf821f64b","topic":"greetings-small-talk"},{"meaningId":"01a254e6-90cc-7136-9f22-cc6a1bfb1410","topic":"greetings-small-talk"}],"model":"claude-code"}
+{"key":"sort|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-0321-7896-b067-bc6952300061","topic":"describing-things"}],"model":"claude-code"}
 {"key":"sort|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-0322-7c8e-87ac-df300e4c95e7","topic":"home-routines"}],"model":"claude-code"}
 {"key":"sound|adjective","from":"essential-english","meanings":[],"model":"claude-code"}
 {"key":"sound|noun","from":"essential-english","meanings":[{"meaningId":"01a23c3b-cf4f-743d-9474-17af4b8f90e1","topic":"describing-things"}],"model":"claude-code"}
@@ -814,7 +814,7 @@
 {"key":"summer|noun","from":"essential-english","meanings":[{"meaningId":"01a2549c-edac-7651-a6be-589c58329957","topic":"plans-time"}],"model":"claude-code"}
 {"key":"support|noun","from":"essential-english","meanings":[{"meaningId":"01a22578-029c-7bd0-bd90-c646a85e25ec","topic":"people-relationships"}],"model":"claude-code"}
 {"key":"support|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-029e-7a29-956e-146f652032d8","topic":"people-relationships"}],"model":"claude-code"}
-{"key":"suppose|verb","from":"essential-english","meanings":[{"meaningId":"01a2549c-ed3c-7527-bc0b-17dfa05f31f3","topic":"opinions-requests"}],"missing":"be supposed to (be expected to, should)","model":"claude-code"}
+{"key":"suppose|verb","from":"essential-english","meanings":[{"meaningId":"01a2549c-ed3c-7527-bc0b-17dfa05f31f3","topic":"opinions-requests"}],"model":"claude-code"}
 {"key":"sure|adjective","from":"essential-english","meanings":[{"meaningId":"01a22578-02b1-766e-a357-517e9116ec6d","topic":"opinions-requests"}],"model":"claude-code"}
 {"key":"sure|adverb","from":"essential-english","meanings":[{"meaningId":"01a22578-02b4-76e0-b062-ffb561167121","topic":"conversation-words"},{"meaningId":"01a22578-02b4-76e0-b062-ffb858ada0da","topic":"conversation-words"}],"model":"claude-code"}
 {"key":"surprise|noun","from":"essential-english","meanings":[{"meaningId":"01a2549c-ed77-7b79-9fc0-2a13ca9c312d","topic":"feelings-reactions"}],"model":"claude-code"}
@@ -893,7 +893,7 @@
 {"key":"understand|verb","from":"essential-english","meanings":[{"meaningId":"01a22578-0240-76ad-ba31-68abf64ba755","topic":"conversation-words"},{"meaningId":"01a22578-0242-71c4-b1d0-d3fc8d7ceae3","topic":"feelings-reactions"}],"model":"claude-code"}
 {"key":"unless|conjunction","from":"essential-english","meanings":[{"meaningId":"01a25853-420b-7039-929b-5c724a5c98e3","topic":"conversation-words"}],"model":"claude-code"}
 {"key":"until|preposition","from":"essential-english","meanings":[{"meaningId":"01a22578-0266-7412-ac24-9571c6787786","topic":"plans-time"}],"model":"claude-code"}
-{"key":"up|adverb","from":"essential-english","meanings":[{"meaningId":"01a1f1e0-4a86-72e1-a1e3-f15d391cc19f","topic":"home-routines"},{"meaningId":"01a22577-ffe1-7c9d-bf13-020801e0a552","topic":"everyday-actions"}],"missing":"what's going on (what's up?)","model":"claude-code"}
+{"key":"up|adverb","from":"essential-english","meanings":[{"meaningId":"01a1f1e0-4a86-72e1-a1e3-f15d391cc19f","topic":"home-routines"},{"meaningId":"01a22577-ffe1-7c9d-bf13-020801e0a552","topic":"everyday-actions"}],"model":"claude-code"}
 {"key":"up|preposition","from":"essential-english","meanings":[{"meaningId":"01a22577-ffe1-7c9d-bf13-020bc9786e5f","topic":"getting-around"}],"model":"claude-code"}
 {"key":"use|noun","from":"essential-english","meanings":[],"model":"claude-code"}
 {"key":"use|verb","from":"essential-english","meanings":[{"meaningId":"01a1f1b9-05de-7b6f-b4ca-a8751368dbe3","topic":"everyday-actions"}],"model":"claude-code"}

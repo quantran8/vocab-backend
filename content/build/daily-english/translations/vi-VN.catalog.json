@@ -1,0 +1,77 @@
+{
+  "sourceHash": "62f6069d2b2ccc72",
+  "collection": {
+    "title": "Tiếng Anh hằng ngày",
+    "description": "Những từ người ta dùng nhiều nhất khi trò chuyện, cho các cuộc hội thoại đời thường."
+  },
+  "topics": {
+    "greetings-small-talk": {
+      "title": "Chào hỏi & Trò chuyện",
+      "description": "Nói xin chào, tạm biệt, cảm ơn, xin lỗi và trò chuyện phiếm."
+    },
+    "conversation-words": {
+      "title": "Từ nối khi trò chuyện",
+      "description": "Những từ nhỏ giúp cuộc trò chuyện tiếp diễn."
+    },
+    "feelings-reactions": {
+      "title": "Cảm xúc & Phản ứng",
+      "description": "Nói về cảm xúc của bạn và phản ứng trước tin tức."
+    },
+    "people-relationships": {
+      "title": "Gia đình, bạn bè & mọi người",
+      "description": "Nói về những người trong cuộc sống của bạn."
+    },
+    "home-routines": {
+      "title": "Nhà cửa & Thói quen hằng ngày",
+      "description": "Ngôi nhà, việc nhà và những thói quen thường ngày."
+    },
+    "everyday-actions": {
+      "title": "Hành động thường ngày",
+      "description": "Những động từ phổ biến để làm, tạo ra và di chuyển đồ vật."
+    },
+    "food-eating-out": {
+      "title": "Ăn uống & Đi ăn ngoài",
+      "description": "Bữa ăn, nấu nướng, quán cà phê và nhà hàng."
+    },
+    "shopping-money": {
+      "title": "Mua sắm & Tiền bạc",
+      "description": "Mua đồ, giá cả và thanh toán."
+    },
+    "getting-around": {
+      "title": "Đi lại",
+      "description": "Chỉ đường, phương tiện giao thông và tìm đường."
+    },
+    "travel-holidays": {
+      "title": "Du lịch & Kỳ nghỉ",
+      "description": "Chuyến đi, khách sạn, đặt chỗ và tham quan."
+    },
+    "plans-time": {
+      "title": "Kế hoạch & Thời gian",
+      "description": "Lên kế hoạch, hẹn gặp và nói về thời điểm."
+    },
+    "work-study": {
+      "title": "Công việc & Học tập",
+      "description": "Công việc, đồng nghiệp, lớp học và một ngày của bạn."
+    },
+    "health-body": {
+      "title": "Sức khỏe & Cơ thể",
+      "description": "Khi bị ốm, đi khám bác sĩ và giữ gìn sức khỏe."
+    },
+    "free-time": {
+      "title": "Thời gian rảnh & Sở thích",
+      "description": "Thể thao, trò chơi, âm nhạc, phim ảnh và cuối tuần."
+    },
+    "phone-messages": {
+      "title": "Điện thoại, Tin nhắn & Công nghệ",
+      "description": "Cuộc gọi, tin nhắn, email và internet."
+    },
+    "opinions-requests": {
+      "title": "Ý kiến, Yêu cầu & Lời khuyên",
+      "description": "Hỏi, đề nghị, gợi ý và nêu quan điểm."
+    },
+    "describing-things": {
+      "title": "Mô tả đồ vật & Số lượng",
+      "description": "Đồ vật như thế nào, bao nhiêu và ở đâu."
+    }
+  }
+}

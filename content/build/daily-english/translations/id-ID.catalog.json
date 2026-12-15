@@ -1,0 +1,77 @@
+{
+  "sourceHash": "62f6069d2b2ccc72",
+  "collection": {
+    "title": "Bahasa Inggris Sehari-hari",
+    "description": "Kata-kata yang paling sering dipakai saat bercakap-cakap, untuk percakapan sehari-hari."
+  },
+  "topics": {
+    "greetings-small-talk": {
+      "title": "Sapaan & Obrolan Ringan",
+      "description": "Mengucapkan halo, selamat tinggal, terima kasih, maaf, dan mengobrol."
+    },
+    "conversation-words": {
+      "title": "Kata-kata Percakapan",
+      "description": "Kata-kata kecil yang menjaga percakapan tetap berjalan."
+    },
+    "feelings-reactions": {
+      "title": "Perasaan & Reaksi",
+      "description": "Mengungkapkan perasaan dan menanggapi kabar."
+    },
+    "people-relationships": {
+      "title": "Keluarga, Teman & Orang",
+      "description": "Membicarakan orang-orang dalam hidupmu."
+    },
+    "home-routines": {
+      "title": "Rumah & Rutinitas Harian",
+      "description": "Rumahmu, pekerjaan rumah, dan kebiasaan sehari-hari."
+    },
+    "everyday-actions": {
+      "title": "Tindakan Sehari-hari",
+      "description": "Kata kerja umum untuk melakukan, membuat, dan memindahkan sesuatu."
+    },
+    "food-eating-out": {
+      "title": "Makanan & Makan di Luar",
+      "description": "Makanan, memasak, kafe, dan restoran."
+    },
+    "shopping-money": {
+      "title": "Belanja & Uang",
+      "description": "Membeli barang, harga, dan pembayaran."
+    },
+    "getting-around": {
+      "title": "Bepergian",
+      "description": "Petunjuk arah, transportasi, dan mencari jalan."
+    },
+    "travel-holidays": {
+      "title": "Perjalanan & Liburan",
+      "description": "Perjalanan, hotel, pemesanan, dan wisata."
+    },
+    "plans-time": {
+      "title": "Rencana & Waktu",
+      "description": "Membuat rencana, bertemu, dan menyebut waktu."
+    },
+    "work-study": {
+      "title": "Percakapan Kerja & Belajar",
+      "description": "Pekerjaan, rekan kerja, kelas, dan harimu."
+    },
+    "health-body": {
+      "title": "Kesehatan & Tubuh",
+      "description": "Saat sakit, ke dokter, dan menjaga kesehatan."
+    },
+    "free-time": {
+      "title": "Waktu Luang & Hobi",
+      "description": "Olahraga, game, musik, film, dan akhir pekan."
+    },
+    "phone-messages": {
+      "title": "Telepon, Pesan & Teknologi",
+      "description": "Panggilan, pesan, email, dan internet."
+    },
+    "opinions-requests": {
+      "title": "Pendapat, Permintaan & Saran",
+      "description": "Bertanya, menawarkan, menyarankan, dan menyampaikan pendapat."
+    },
+    "describing-things": {
+      "title": "Mendeskripsikan Benda & Jumlah",
+      "description": "Seperti apa suatu benda, berapa banyak, dan di mana."
+    }
+  }
+}

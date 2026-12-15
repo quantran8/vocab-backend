@@ -1,0 +1,31 @@
+{"key":"01a277c7-f89f-7829-b926-eca32287b579","sourceHash":"d90114a82fcb7624","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a2-72cd-a5ba-a115165a9d1e","sourceHash":"de5c6a8e711a23b9","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a5-7b22-b82d-ab3e7d10ef71","sourceHash":"682b6a679267952c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a8-7968-9374-29943f8d290b","sourceHash":"3811174fc541dda5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8aa-73c2-a0cf-6507e906daea","sourceHash":"7554f2171e8bf4de","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8ae-70d9-815e-4befef0b5de6","sourceHash":"36d6c27b8783c998","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b1-7d1e-b9e8-6d4f766344b2","sourceHash":"8cc61d954e51231b","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b5-7c07-99a5-06ffac4f1103","sourceHash":"2f89f855a65e0fa5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7502bf61b5","sourceHash":"67e768220c9c91cd","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7834c2dc16","sourceHash":"669af1f06da9d03b","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b9-72d6-ab2c-7d4fad0ebe73","sourceHash":"7f9566879f12cbf8","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8be-73cc-b107-e16d2f4f48e3","sourceHash":"2c946fa5e5f197c0","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"77ff9e1cc45e36ac","problems":[{"kind":"unnatural","note":"meaningText: 'paling kurang' / 'paling tidak' read as 'at least', not adverb 'least'. Use 'paling sedikit' or a pattern like 'paling tidak + sifat' only if the example matches (e.g. 'paling tidak suka')."}],"model":"claude-code"}
+{"key":"01a277c7-f8d0-77f6-abe5-86120eea6651","sourceHash":"988995004ff5ba6a","problems":[{"kind":"unnatural","note":"meaningText 'status tunggu' is not natural Indonesian. Use 'ditahan (telepon)', 'ditunda'."},{"kind":"example","note":"'menahan telepon saya' is unnatural for 'put me on hold'. Use 'Bisa tolong tunggu sebentar di telepon?' or 'Mohon ditunggu sebentar.'"}],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba173de24ae","sourceHash":"39a437beccaeca5d","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba4da21c824","sourceHash":"b5ebac100fd3b540","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d5-7112-9989-ddd667dfc33d","sourceHash":"5630af5fc48466fd","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d6-7ec0-b082-ba08bd18f0b5","sourceHash":"ded83b0662f5c5b9","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e3-73b6-a565-272cfbe2470a","sourceHash":"9ed4ed503fd09678","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"ec99493c10f87dc7","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8eb-7af1-987f-0249802fa21e","sourceHash":"6d9902eb13c3abae","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f3-7d18-8665-95b4cf58e36e","sourceHash":"42cc75b371a705af","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f8-753e-bd12-8687b108650b","sourceHash":"60e452ddbbd8ced5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fa-7b43-a745-79f51979f2d8","sourceHash":"7adcf1a7b93dc7b2","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fd-717f-9fcd-5c4fd7a0f3ef","sourceHash":"6f5a852e7beb88de","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbce3c0feb21","sourceHash":"29ff117f0b06fc4e","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbd1cf204607","sourceHash":"c93478747a246b04","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f900-7614-83c3-e937e41aecc9","sourceHash":"4612c34489bf7b21","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"a78de0109fbef836","problems":[{"kind":"unnatural","note":"\"paling tidak\" is the stock phrase for \"at least\", so the card reads as a different word. Prefer \"paling kurang (+ sifat)\" or \"yang paling tidak ~\"; example 1 \"paling murah\" = cheapest, better \"paling tidak mahal\"."}],"model":"claude-code"}
+{"key":"01a277c7-f8d0-77f6-abe5-86120eea6651","sourceHash":"620a22936a55965d","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"9dd0f4a14e5c4594","problems":[{"kind":"unnatural","note":"\"paling kurang\" in Indonesian usually means \"at the very least\", so it points to another sense and is not the superlative of \"less\". Use \"paling tidak (+ sifat)\" or \"paling … sedikit\" as the card form; in example 1, \"paling murah\" is more natural than \"paling tidak mahal\"."}],"model":"claude-code"}

@@ -1,0 +1,32 @@
+{"key":"01a277c7-f89f-7829-b926-eca32287b579","sourceHash":"23ef7fce2a503646","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a2-72cd-a5ba-a115165a9d1e","sourceHash":"c9f03827d823c531","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a5-7b22-b82d-ab3e7d10ef71","sourceHash":"036b329950ee2ed1","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a8-7968-9374-29943f8d290b","sourceHash":"8262646945a24a3e","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8aa-73c2-a0cf-6507e906daea","sourceHash":"f6298ea440fbf8b7","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8ae-70d9-815e-4befef0b5de6","sourceHash":"cd566a23a6c7fd91","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b1-7d1e-b9e8-6d4f766344b2","sourceHash":"86d7c85a9877fb2e","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b5-7c07-99a5-06ffac4f1103","sourceHash":"619412016212efaa","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7502bf61b5","sourceHash":"2f8cf1a85b2761b8","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7834c2dc16","sourceHash":"dc664484ac908541","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b9-72d6-ab2c-7d4fad0ebe73","sourceHash":"d404d214c60462bd","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8be-73cc-b107-e16d2f4f48e3","sourceHash":"9cb2283f9fd8f8f5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"f347c8d0db76ee19","problems":[{"kind":"unnatural","note":"\"가장 덜, 제일 덜\" is awkward as a headword equivalent; use \"가장 ~지 않게, 제일 덜 ~한\" style, e.g. \"가장 덜 ~한, 제일 안 ~한\"."}],"model":"claude-code"}
+{"key":"01a277c7-f8d0-77f6-abe5-86120eea6651","sourceHash":"9ea3f393076ed926","problems":[{"kind":"example","note":"\"대기 상태로 해 주시겠어요?\" is unnatural for \"put me on hold\"; use \"잠깐만 보류로 해 주시겠어요?\" or \"잠시만 기다려 주시겠어요?\"."}],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba173de24ae","sourceHash":"2106bc5d0ecf5588","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba4da21c824","sourceHash":"dc104e44b7e7008d","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d5-7112-9989-ddd667dfc33d","sourceHash":"32684a6ea33b9929","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d6-7ec0-b082-ba08bd18f0b5","sourceHash":"6f439897d0201738","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e3-73b6-a565-272cfbe2470a","sourceHash":"ee657bdb2d471bc0","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"92090545d6c4d352","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8eb-7af1-987f-0249802fa21e","sourceHash":"efc7f146a8c9455c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f3-7d18-8665-95b4cf58e36e","sourceHash":"28c7416cf128d9ae","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f8-753e-bd12-8687b108650b","sourceHash":"61f8028b4e5d1b63","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fa-7b43-a745-79f51979f2d8","sourceHash":"39440370c90df1e6","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fd-717f-9fcd-5c4fd7a0f3ef","sourceHash":"390ddb5bc200e4be","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbce3c0feb21","sourceHash":"b6aed6fdd24a1872","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbd1cf204607","sourceHash":"9808567affe741b5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f900-7614-83c3-e937e41aecc9","sourceHash":"ab25b497e834ec3a","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"026d6f18d9b48654","problems":[{"kind":"example","note":"\"like least\" is rendered as 덜 마음에 들어요 (like less). Use \"어느 쪽이 가장 마음에 안 들어요?\" or \"어느 쪽을 가장 덜 좋아해요?\"."}],"model":"claude-code"}
+{"key":"01a277c7-f8d0-77f6-abe5-86120eea6651","sourceHash":"a0f28ae9a095421f","problems":[{"kind":"example","note":"\"put me on hold\" is not rendered, it reads as plain \"please wait\". Use \"잠시만 전화를 대기 상태로 해 주시겠어요?\" or \"잠시 통화 대기 좀 해 주시겠어요?\"."}],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"9733285ad34a0307","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d0-77f6-abe5-86120eea6651","sourceHash":"a6de690d130bb4cf","problems":[],"model":"claude-code"}

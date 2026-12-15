@@ -1,0 +1,34 @@
+{"key":"01a277c7-f89f-7829-b926-eca32287b579","sourceHash":"a357a1782a2b333b","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a2-72cd-a5ba-a115165a9d1e","sourceHash":"4837034271f366c8","problems":[{"kind":"unnatural","note":"\"nào\" is not a natural opener for topic change here; use \"vậy thì\" or \"thế\"."}],"model":"claude-code"}
+{"key":"01a277c7-f8a5-7b22-b82d-ab3e7d10ef71","sourceHash":"27315b9d7c56a084","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a8-7968-9374-29943f8d290b","sourceHash":"a91f4e0e1643e8eb","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8aa-73c2-a0cf-6507e906daea","sourceHash":"7ded23271aabaa8b","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8ae-70d9-815e-4befef0b5de6","sourceHash":"997bfa359f7a555e","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b1-7d1e-b9e8-6d4f766344b2","sourceHash":"d6f1b808fbe6ac1b","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b5-7c07-99a5-06ffac4f1103","sourceHash":"52f1617bdb012dd5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7502bf61b5","sourceHash":"459142d583759407","problems":[{"kind":"example","note":"\"Vậy sau bữa trưa tiếp theo mình làm gì?\" is ambiguous; use \"Vậy sau bữa trưa, tiếp theo mình làm gì?\""}],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7834c2dc16","sourceHash":"ee76d981bbcb0862","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b9-72d6-ab2c-7d4fad0ebe73","sourceHash":"d093e0de501e2b0b","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8be-73cc-b107-e16d2f4f48e3","sourceHash":"306884dd2d5b0071","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"e3a9639893849915","problems":[{"kind":"unnatural","note":"\"kém nhất\" means worst/poorest; use \"ít … nhất\" only."}],"model":"claude-code"}
+{"key":"01a277c7-f8d0-77f6-abe5-86120eea6651","sourceHash":"2ba954fdc615329c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba173de24ae","sourceHash":"8050343dc7197e5b","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d1-7e5e-8c5d-3ba4da21c824","sourceHash":"f9e17585ac76c5b5","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8d5-7112-9989-ddd667dfc33d","sourceHash":"fdfdf93fc26e6fab","problems":[{"kind":"unnatural","note":"\"bớt\" means to reduce (a verb); not an equivalent of adverb \"less\". Use \"ít hơn\"."}],"model":"claude-code"}
+{"key":"01a277c7-f8d6-7ec0-b082-ba08bd18f0b5","sourceHash":"3dba842bfaf19cea","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e3-73b6-a565-272cfbe2470a","sourceHash":"55d2b78d13e3b8cd","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"009546e0bb1c9389","problems":[{"kind":"not_an_equivalent","note":"\"thôi (không dùng)\" is a confusing hint; use \"xin kiếu, từ chối khéo\"."}],"model":"claude-code"}
+{"key":"01a277c7-f8eb-7af1-987f-0249802fa21e","sourceHash":"3d04e8049a718816","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f3-7d18-8665-95b4cf58e36e","sourceHash":"a864ba0506394b07","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8f8-753e-bd12-8687b108650b","sourceHash":"643f394594bab756","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fa-7b43-a745-79f51979f2d8","sourceHash":"c49396782a4da3aa","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fd-717f-9fcd-5c4fd7a0f3ef","sourceHash":"1aa0557d8b01c306","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbce3c0feb21","sourceHash":"42ded19c9701330c","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8fe-781c-b7aa-fbd1cf204607","sourceHash":"635922658fce97da","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f900-7614-83c3-e937e41aecc9","sourceHash":"1a9a3a0047906bf7","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8a2-72cd-a5ba-a115165a9d1e","sourceHash":"377563cb5c294f5a","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8b7-7aac-8767-8c7502bf61b5","sourceHash":"f4af23ff86cc6d49","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"3a0bd9cc304aeac3","problems":[{"kind":"example","note":"Second example is unnatural: 'thích cái nào ít nhất'. Say 'Bạn ít thích cái nào nhất, cái đỏ hay cái xanh?'"}],"model":"claude-code"}
+{"key":"01a277c7-f8d5-7112-9989-ddd667dfc33d","sourceHash":"40fffb93a928c7b9","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8e5-7041-bd7b-1f65ec037a06","sourceHash":"40a47e6ade5a58ef","problems":[],"model":"claude-code"}
+{"key":"01a277c7-f8cc-77ef-8f2f-136ce66992ea","sourceHash":"16fbd96545a78cd2","problems":[],"model":"claude-code"}

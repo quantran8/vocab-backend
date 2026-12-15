@@ -1,0 +1,77 @@
+{
+  "sourceHash": "62f6069d2b2ccc72",
+  "collection": {
+    "title": "일상 영어",
+    "description": "대화할 때 가장 많이 쓰는 단어를 일상 대화에 맞춰 배워요."
+  },
+  "topics": {
+    "greetings-small-talk": {
+      "title": "인사 & 가벼운 대화",
+      "description": "인사, 작별, 감사, 사과 표현과 수다를 배워요."
+    },
+    "conversation-words": {
+      "title": "대화 필수 표현",
+      "description": "대화를 이어 가게 해 주는 작은 단어들이에요."
+    },
+    "feelings-reactions": {
+      "title": "감정 & 반응",
+      "description": "내 기분을 말하고 소식에 반응해요."
+    },
+    "people-relationships": {
+      "title": "가족, 친구 & 사람들",
+      "description": "내 주변 사람들에 대해 이야기해요."
+    },
+    "home-routines": {
+      "title": "집 & 하루 일과",
+      "description": "집, 집안일, 매일의 습관이에요."
+    },
+    "everyday-actions": {
+      "title": "일상 동작",
+      "description": "하기, 만들기, 옮기기에 쓰는 흔한 동사예요."
+    },
+    "food-eating-out": {
+      "title": "음식 & 외식",
+      "description": "식사, 요리, 카페, 레스토랑이에요."
+    },
+    "shopping-money": {
+      "title": "쇼핑 & 돈",
+      "description": "물건 사기, 가격, 결제예요."
+    },
+    "getting-around": {
+      "title": "이동 & 길 찾기",
+      "description": "길 안내, 교통수단, 길 찾기 표현이에요."
+    },
+    "travel-holidays": {
+      "title": "여행 & 휴가",
+      "description": "여행, 호텔, 예약, 관광이에요."
+    },
+    "plans-time": {
+      "title": "계획 & 시간",
+      "description": "계획 세우기, 약속 잡기, 시간 말하기예요."
+    },
+    "work-study": {
+      "title": "직장 & 학교 이야기",
+      "description": "직업, 동료, 수업, 나의 하루예요."
+    },
+    "health-body": {
+      "title": "건강 & 몸",
+      "description": "아플 때, 병원, 건강 관리 표현이에요."
+    },
+    "free-time": {
+      "title": "여가 & 취미",
+      "description": "운동, 게임, 음악, 영화, 주말이에요."
+    },
+    "phone-messages": {
+      "title": "전화, 메시지 & 기술",
+      "description": "통화, 문자, 이메일, 인터넷이에요."
+    },
+    "opinions-requests": {
+      "title": "의견, 부탁 & 조언",
+      "description": "묻기, 제안하기, 권하기, 의견 말하기예요."
+    },
+    "describing-things": {
+      "title": "사물 & 수량 묘사",
+      "description": "사물이 어떤지, 얼마나 되는지, 어디 있는지 말해요."
+    }
+  }
+}
