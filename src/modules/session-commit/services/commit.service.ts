@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Clock } from '../../../common/clock';
-import { MEMORY_SIGNAL, SESSION_MODE, SESSION_STATUS, SessionMode } from '../../../common/constants/domain';
+import { MEMORY_SIGNAL, PerceivedLoad, SESSION_MODE, SESSION_STATUS, SessionMode } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { Tx } from '../../../db/db';
 import { reviewResult } from '../../journey/domain/journey';
@@ -17,6 +17,7 @@ import { CommitRepository, ProgressRow, SpeakingRow } from '../repositories/comm
 import { countedAsReview, Labels, newWordSummary, planOrder, practiceSummary, reviewSummary, SpeakingOutcome, speakingSummary } from '../domain/result-summary';
 import { applySpeaking, latestState } from '../../speaking/speaking-progress';
 import { wordMilestone } from '../domain/word-milestone';
+import { addSample, EMPTY_PACE, paceSample, type PaceSums } from '../../review-load/domain/pace';
 import { countedTasks, evaluateBatch, EvaluatedTask, LearnStepRow, memoryDrafts, sessionResult, speakingResults, TargetRow } from '../domain/commit-evaluator';
 
 // A word marked known with no check has no recall to judge; only a miss in a shared task undoes it.
@@ -37,6 +38,15 @@ export class CommitService {
   commit(userId: string, sessionId: string, body: CommitBody) {
     const requestHash = canonicalHash(body);
     return this.repository.transaction((tx) => this.run(tx, userId, sessionId, body, requestHash));
+  }
+
+  async feedback(userId: string, sessionId: string, load: PerceivedLoad) {
+    const row = await this.repository.recordFeedback(userId, sessionId, load, this.clock.now());
+    if (!row) throw new ApiError('NOT_FOUND', 'Session not found');
+    if (row.userId !== userId) throw new ApiError('SESSION_NOT_OWNED');
+    if (row.mode !== SESSION_MODE.DAILY) throw new ApiError('INVALID_SUBMISSION', 'Feedback is only for daily sessions');
+    if (row.status !== SESSION_STATUS.COMMITTED) throw new ApiError('SESSION_NOT_COMMITTED');
+    return { sessionId, load: row.load };
   }
 
   async status(userId: string, sessionId: string) {
@@ -109,9 +119,17 @@ export class CommitService {
     const withScopeEvents = session.mode === SESSION_MODE.DAILY && steps.length > 0;
     const withNeedPractice = PRACTICE_MODES.includes(session.mode);
 
+    const pace = session.mode === SESSION_MODE.DAILY ? addSample(session.pace ?? EMPTY_PACE, paceSample({
+      tasks: evaluated.map((e) => ({ phase: e.task.phase, template: e.task.template, elapsedMs: e.rawEvents.map((ev) => ev.elapsedMs) })),
+      learnSteps: steps.length,
+      issuedAt: session.issuedAt,
+      committedAt: now,
+      reviewed: memory.filter((m) => !learnedHere.has(m.meaningId)).map((m) => m.signal),
+    })) : null;
+
     const stored = await this.write(tx, {
       userId, sessionId, now, requestHash, response, evaluated, speaking: speaking.rows, memory, newStates, newMeaningIds, viaTopics, declared, targets, receiptMap,
-      withScopeEvents, withNeedPractice, stats: results.stats,
+      withScopeEvents, withNeedPractice, stats: results.stats, pace,
     });
     const settled = withNeedPractice ? await this.repository.settleNeedPractice(tx, sessionId, userId, now) : stored;
     await this.repository.settleBacklog(tx, userId, now);
@@ -226,9 +244,9 @@ export class CommitService {
     userId: string; sessionId: string; now: Date; requestHash: string; response: object;
     evaluated: EvaluatedTask[]; speaking: SpeakingRow[]; memory: MemoryDraft[]; newStates: Map<string, SrsState>; newMeaningIds: string[];
     viaTopics: Map<string, string | null>; declared: Set<string>; withScopeEvents: boolean; withNeedPractice: boolean; stats: object | null;
-    targets: TargetRow[]; receiptMap: Map<string, { assessedAt: Date; accuracyScore: number | null }>;
+    targets: TargetRow[]; receiptMap: Map<string, { assessedAt: Date; accuracyScore: number | null }>; pace: PaceSums | null;
   }) {
-    const { userId, sessionId, now, requestHash, response, evaluated, speaking, memory, newStates, newMeaningIds, viaTopics, declared, withScopeEvents, withNeedPractice, targets, receiptMap, stats } = input;
+    const { userId, sessionId, now, requestHash, response, evaluated, speaking, memory, newStates, newMeaningIds, viaTopics, declared, withScopeEvents, withNeedPractice, targets, receiptMap, stats, pace } = input;
     const learnedHere = new Set(newMeaningIds);
     const data = JSON.stringify({
       rawEvents: evaluated.map((e) => ({ taskId: e.task.id, events: e.rawEvents })),
@@ -255,7 +273,11 @@ export class CommitService {
         lapse_count: state.lapseCount,
       })),
       consumed: evaluated.flatMap((e) => e.receiptId ?? []),
+      pace: pace && {
+        review_ms: pace.reviewMs, review_count: pace.reviewCount, new_ms: pace.newMs, new_count: pace.newCount,
+        recall_hits: pace.recallHits, recall_attempts: pace.recallAttempts,
+      },
     });
-    return this.repository.writeCommit(tx, { userId, sessionId, now, requestHash, response, data, withScopeEvents, withNeedPractice });
+    return this.repository.writeCommit(tx, { userId, sessionId, now, requestHash, response, data, withScopeEvents, withNeedPractice, withPace: pace !== null });
   }
 }

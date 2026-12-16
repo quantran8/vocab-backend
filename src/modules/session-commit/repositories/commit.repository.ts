@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, sql } from 'drizzle-orm';
-import { CHECKPOINT_STATE, CONTENT_STATUS, NEW_WORD_OVERRIDE_MODE, SCHEDULER_VERSION, SESSION_STATUS, SessionMode, TEMPLATE } from '../../../common/constants/domain';
+import { CHECKPOINT_STATE, CONTENT_STATUS, NEW_WORD_OVERRIDE_MODE, PerceivedLoad, SCHEDULER_VERSION, SESSION_MODE, SESSION_STATUS, SessionMode, TEMPLATE } from '../../../common/constants/domain';
 import { POLICY } from '../../../config/policy';
 import { DB, Db, toDate, Tx } from '../../../db/db';
 import { checkpointChallenges, learningSessions } from '../../../db/schema';
@@ -9,6 +9,8 @@ import { backlogSql, scopeLevelSql, scopeMembershipSql } from '../../review-load
 import { SessionPlan } from '../../session-planner/domain/session-plan';
 import { lpContextColumnsSql, parseLpContext, RawLpContext } from '../../learning-points/repositories/effort.repository';
 import { needPracticeWordsSql, weakSince } from '../../review-load/repositories/weak-scope.sql';
+import { newWordCostSql, storedPaceSql } from '../../review-load/repositories/pace.sql';
+import type { StoredPace } from '../../review-load/domain/pace';
 import { SpeakingState } from '../../speaking/speaking-progress';
 import { learnedFormsSql } from '../../speaking/spoken-form.sql';
 import { TargetRow } from '../domain/commit-evaluator';
@@ -137,6 +139,7 @@ export class CommitRepository {
       speaking: (Omit<SpeakingRow, keyof SpeakingDates> & { lastAssessedAt: string; fluentAt: string | null })[];
       speakingSiblings: Record<string, string[]>;
       wordCount: WordCount | null;
+      pace: StoredPace | null;
     }>(sql`
       SELECT s.user_id AS "userId", s.mode, s.status, s.issued_at AS "issuedAt", s.expires_at AS "expiresAt", s.scope_snapshot AS "scopeSnapshot",
         s.commit_request_sha256 AS "commitRequestSha256", s.commit_response AS "commitResponse",
@@ -175,6 +178,7 @@ export class CommitRepository {
         COALESCE((SELECT json_object_agg(rs.recorded, rs.siblings)
           FROM (SELECT recorded, json_agg(sibling) AS siblings FROM (${recordedSiblings}) x GROUP BY recorded) rs), '{}'::json) AS "speakingSiblings",
         CASE WHEN jsonb_array_length(s.plan->'learnSteps') > 0 THEN ${wordCountSql(userId)} END AS "wordCount",
+        CASE WHEN s.mode = ${SESSION_MODE.DAILY} THEN ${storedPaceSql(userId)} END AS pace,
         ${lpContextColumnsSql(userId, planMeanings, now)}
       FROM learning_sessions s
       WHERE s.id = ${sessionId}::uuid
@@ -219,13 +223,33 @@ export class CommitRepository {
   // Returns the stored response, so the first answer and every retry are the same JSON.
   // withNeedPractice stores the pre-write count as summary.needPractice.before; settleNeedPractice adds `after`.
   async writeCommit(tx: Tx, input: {
-    userId: string; sessionId: string; now: Date; requestHash: string; response: object; data: string; withScopeEvents: boolean; withNeedPractice: boolean;
+    userId: string; sessionId: string; now: Date; requestHash: string; response: object; data: string;
+    withScopeEvents: boolean; withNeedPractice: boolean; withPace: boolean;
   }) {
-    const { userId, sessionId, now, requestHash, response, data, withScopeEvents, withNeedPractice } = input;
+    const { userId, sessionId, now, requestHash, response, data, withScopeEvents, withNeedPractice, withPace } = input;
     const events = withScopeEvents ? scopeEventsSql(userId) : sql`${JSON.stringify(NO_SCOPE_EVENTS)}::jsonb`;
     const stored = withNeedPractice
       ? sql`jsonb_set(${JSON.stringify(response)}::jsonb, '{summary,needPractice}', jsonb_build_object('before', ${needPracticeWordsSql(userId, weakSince(now))}, 'after', null))`
       : sql`${JSON.stringify(response)}::jsonb`;
+    // Daily only: folds the session's pace sample in and refreshes reviews_per_new_word (docs/adaptive-pacing.md §1).
+    const pace = withPace ? sql`
+      , cost AS (${newWordCostSql(now, userId)}
+      ), pace AS (
+        -- load_factor comes only from the learner's feedback.
+        INSERT INTO user_learning_pace (user_id, review_ms, review_count, new_ms, new_count, recall_hits, recall_attempts,
+          reviews_per_new_word, new_words_measured, policy_version, updated_at)
+        SELECT ${userId}::uuid, x.review_ms, x.review_count, x.new_ms, x.new_count, x.recall_hits, x.recall_attempts,
+          c.cost, COALESCE(c.words, 0), ${POLICY.pace.version}, ${now}::timestamptz
+        FROM p CROSS JOIN jsonb_to_record(p.d->'pace') AS x(
+          review_ms float8, review_count float8, new_ms float8, new_count float8, recall_hits float8, recall_attempts float8)
+        LEFT JOIN cost c ON true
+        ON CONFLICT (user_id) DO UPDATE SET
+          review_ms = EXCLUDED.review_ms, review_count = EXCLUDED.review_count,
+          new_ms = EXCLUDED.new_ms, new_count = EXCLUDED.new_count,
+          recall_hits = EXCLUDED.recall_hits, recall_attempts = EXCLUDED.recall_attempts,
+          reviews_per_new_word = EXCLUDED.reviews_per_new_word, new_words_measured = EXCLUDED.new_words_measured,
+          policy_version = EXCLUDED.policy_version, updated_at = EXCLUDED.updated_at
+      )` : sql``;
     const { rows: [row] } = await tx.execute<{ response: object }>(sql`
       WITH p AS (SELECT ${data}::jsonb AS d),
       speaking AS (
@@ -271,7 +295,7 @@ export class CommitRepository {
           lapse_count = EXCLUDED.lapse_count,
           scheduler_version = EXCLUDED.scheduler_version,
           version = user_meaning_progress.version + 1
-      ), consumed AS (
+      )${pace}, consumed AS (
         UPDATE speech_assessment_receipts SET consumed_at = ${now}::timestamptz
         WHERE id IN (SELECT jsonb_array_elements_text(p.d->'consumed')::uuid FROM p)
       )
@@ -297,6 +321,34 @@ export class CommitRepository {
       WHERE id = ${sessionId}::uuid
       RETURNING learning_sessions.commit_response AS response`);
     return row.response;
+  }
+
+  /**
+   * The learner's one-tap answer after a Daily (docs/adaptive-pacing.md §4). The first answer is kept and scales
+   * load_factor once; a repeat changes nothing. Returns the session's owner, mode, status and the kept answer.
+   */
+  async recordFeedback(userId: string, sessionId: string, load: PerceivedLoad, now: Date) {
+    const { min, max } = POLICY.pace.loadFactor;
+    const step = POLICY.pace.loadStep[load];
+    const { rows: [row] } = await this.db.execute<{ userId: string; mode: SessionMode; status: string; load: PerceivedLoad | null }>(sql`
+      WITH s AS (
+        SELECT id, user_id, mode, status, perceived_load FROM learning_sessions WHERE id = ${sessionId}::uuid
+      ), upd AS (
+        UPDATE learning_sessions SET perceived_load = ${load}
+        WHERE id = ${sessionId}::uuid AND user_id = ${userId}::uuid AND mode = ${SESSION_MODE.DAILY}
+          AND status = ${SESSION_STATUS.COMMITTED} AND perceived_load IS NULL
+        RETURNING id
+      ), pace AS (
+        INSERT INTO user_learning_pace (user_id, load_factor, policy_version, updated_at)
+        SELECT ${userId}::uuid, LEAST(${max}::float8, GREATEST(${min}::float8, ${step}::float8)), ${POLICY.pace.version}, ${now}::timestamptz FROM upd
+        ON CONFLICT (user_id) DO UPDATE SET
+          load_factor = LEAST(${max}::float8, GREATEST(${min}::float8, user_learning_pace.load_factor * ${step}::float8)),
+          updated_at = EXCLUDED.updated_at
+      )
+      SELECT s.user_id AS "userId", s.mode, s.status,
+        CASE WHEN EXISTS (SELECT 1 FROM upd) THEN ${load}::text ELSE s.perceived_load END AS load
+      FROM s`);
+    return row;
   }
 
   // Runs after the write so B counts the new schedule. Ends an until_backlog_clear override and re-arms the prompt (§7.2, §7.4).

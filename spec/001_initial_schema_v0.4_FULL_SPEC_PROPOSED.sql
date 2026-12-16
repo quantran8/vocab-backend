@@ -360,6 +360,8 @@ CREATE TABLE learning_sessions (
     raw_events JSONB CHECK (jsonb_typeof(raw_events) = 'array'),
     -- Durable per-task and per-target outcomes; kept after plan and raw_events are purged.
     result JSONB CHECK (jsonb_typeof(result) = 'object'),
+    -- The learner's one-tap answer on the results screen (docs/adaptive-pacing.md §4); set once.
+    perceived_load VARCHAR(8) CHECK (perceived_load IN ('light','right','heavy')),
     CHECK (expires_at > issued_at),
     CHECK (
        (status = 'committed' AND committed_at IS NOT NULL AND commit_request_sha256 IS NOT NULL AND commit_response IS NOT NULL AND result IS NOT NULL)
@@ -370,6 +372,22 @@ CREATE TABLE learning_sessions (
 );
 CREATE INDEX idx_sessions_user_issued ON learning_sessions(user_id, issued_at DESC);
 CREATE INDEX idx_sessions_expiry ON learning_sessions(expires_at) WHERE status = 'issued';
+
+-- Per-learner pace for Daily sizing (docs/adaptive-pacing.md). Sums decay per session, so counts are not integers.
+CREATE TABLE user_learning_pace (
+    user_id UUID PRIMARY KEY REFERENCES app_user(id) ON DELETE CASCADE,
+    review_ms DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (review_ms >= 0),
+    review_count DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (review_count >= 0),
+    new_ms DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (new_ms >= 0),
+    new_count DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (new_count >= 0),
+    recall_hits DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (recall_hits >= 0),
+    recall_attempts DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (recall_attempts >= recall_hits),
+    load_factor DOUBLE PRECISION NOT NULL DEFAULT 1 CHECK (load_factor > 0),
+    reviews_per_new_word DOUBLE PRECISION CHECK (reviews_per_new_word >= 0),
+    new_words_measured INTEGER NOT NULL DEFAULT 0 CHECK (new_words_measured >= 0),
+    policy_version VARCHAR(40) NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL
+);
 CREATE INDEX idx_sessions_user_committed ON learning_sessions(user_id, committed_at) WHERE status = 'committed';
 CREATE INDEX idx_sessions_unpurged_committed ON learning_sessions(committed_at) WHERE plan IS NOT NULL AND status = 'committed';
 CREATE INDEX idx_sessions_unpurged_expired ON learning_sessions(expires_at) WHERE plan IS NOT NULL AND status = 'expired';

@@ -11,6 +11,8 @@ import { DistractorView, MeaningSnapshot } from '../../practice-resolver/task.ty
 import { DECAY, FACTOR } from '../../memory-srs/fsrs';
 import { weakMeaningsSql } from '../../review-load/repositories/weak-scope.sql';
 import { NewWordOverride } from '../../review-load/domain/review-load';
+import type { PaceInputs } from '../../review-load/domain/pace';
+import { paceInputsSql, paceUpcomingSql } from '../../review-load/repositories/pace.sql';
 import { formStateSql, learnedFormsSql } from '../../speaking/spoken-form.sql';
 import {
   backlogSql, CEFR_ARRAY, expansionPoolSql, knownWordSql, pendingCustomWordsSql, remainingNewWordsSql, reviewableSql, scopeLevelSql, scopeTopicsSql, tierRankSql,
@@ -47,8 +49,10 @@ export interface Learner {
     override: NewWordOverride | null;
   };
   activeTopics: { topicId: string }[];
-  // Daily only, in Words: unknown Words in scope and in the roadmap.
-  budget: { remaining: number; pendingCustom: number; backlog: number } | null;
+  // Daily only, in Words: unknown Words in scope and in the roadmap; `upcoming` falls due within the pace window.
+  budget: { remaining: number; pendingCustom: number; backlog: number; upcoming: number } | null;
+  /** Daily only; other modes get the starting pace, which nothing reads. */
+  pace: PaceInputs;
 }
 
 
@@ -88,13 +92,14 @@ export class PlannerRepository {
     const locale = sql`us.explanation_locale`;
     const budget = withBudget
       ? sql`, ${remainingNewWordsSql(userId, locale)} AS remaining, ${pendingCustomWordsSql(userId, locale)} AS "pendingCustom",
-          ${backlogSql(userId, locale, now)} AS backlog`
+          ${backlogSql(userId, locale, now)} AS backlog, ${paceUpcomingSql(userId, locale, now)} AS upcoming,
+          ${paceInputsSql(userId, now, sql`us.weekly_session_goal`)} AS pace`
       : sql``;
     const { rows: [row] } = await this.db.execute<{
       proficiencyLevel: string | null; scopeLevel: string | null; organizedBy: OrganizedBy | null; explanationLocale: string; uiLocale: string; dailyNewWordGoal: number | null; weeklySessionGoal: number; reviewsPerSession: number | null; dailySpeaking: boolean;
       sessionMinutes: number | null; expandKnownWords: boolean;
       autoBalanceNewWords: boolean; overrideValue: number | null; overrideMode: NewWordOverrideMode | null; overrideUntil: string | null;
-      topicIds: string[]; remaining?: number; pendingCustom?: number; backlog?: number;
+      topicIds: string[]; remaining?: number; pendingCustom?: number; backlog?: number; upcoming?: number; pace?: PaceInputs;
     }>(sql`
       SELECT u.proficiency_level AS "proficiencyLevel", ${scopeLevelSql(userId)} AS "scopeLevel",
         (SELECT c.organized_by FROM user_learning_scope s JOIN collections c ON c.id = s.collection_id WHERE s.user_id = u.id) AS "organizedBy",
@@ -128,7 +133,8 @@ export class PlannerRepository {
         },
       },
       activeTopics: row.topicIds.map((topicId) => ({ topicId })),
-      budget: withBudget ? { remaining: row.remaining!, pendingCustom: row.pendingCustom!, backlog: row.backlog! } : null,
+      budget: withBudget ? { remaining: row.remaining!, pendingCustom: row.pendingCustom!, backlog: row.backlog!, upcoming: row.upcoming! } : null,
+      pace: row.pace ?? { stored: null, attendance: { sessions: 0, historyDays: 0 }, weeklySessionGoal: row.weeklySessionGoal },
     };
   }
 

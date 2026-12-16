@@ -172,6 +172,14 @@ export const backlogSql = (userId: string, locale: SQL, now: Date) => sql`(
   WHERE ump_b.user_id = ${userId}::uuid AND ump_b.next_review_at <= ${now}::timestamptz
     AND ${reviewableSql(userId, sql`ump_b.meaning_id`)})`;
 
+/** Reviewable Meanings that fall due within `days` after `now`, with the same filters as B; drives the pace (docs/adaptive-pacing.md §3). */
+export const upcomingDueSql = (userId: string, locale: SQL, now: Date, days: number) => sql`(
+  SELECT count(*)::int FROM user_meaning_progress ump_u
+  JOIN active_meaning_publications a_u ON a_u.meaning_id = ump_u.meaning_id AND a_u.locale = ${locale} AND a_u.recalled_at IS NULL
+  WHERE ump_u.user_id = ${userId}::uuid AND ump_u.next_review_at > ${now}::timestamptz
+    AND ump_u.next_review_at <= ${now}::timestamptz + make_interval(days => ${days}::int)
+    AND ${reviewableSql(userId, sql`ump_u.meaning_id`)})`;
+
 /** Why Daily has no new words at all (R and C are both 0; EXISTS stops at the first unlearned Meaning); checkpoint_gate is reserved because nothing gates Daily. */
 export const newWordsBlockedSql = (userId: string, locale: SQL) => sql`
   CASE WHEN NOT EXISTS (SELECT 1 FROM (${scopeMembershipSql(userId, locale)}) sm WHERE ${unlearnedSql(userId, sql`sm.meaning_id`)})

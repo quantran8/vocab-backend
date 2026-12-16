@@ -21,6 +21,7 @@
     "db:seed": "nest build && node --env-file-if-exists=.env dist/seed/seed.js",
     "db:seed:heteronyms": "nest build && node --env-file-if-exists=.env dist/seed/seed-heteronyms.js",
     "db:seed:redeem": "nest build && node --env-file-if-exists=.env dist/seed/seed-redeem-codes.js",
+    "db:backfill-pace": "nest build && node --env-file-if-exists=.env dist/seed/backfill-pace.js",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {

@@ -1,29 +1,21 @@
 import { NEW_WORD_OVERRIDE_MODE, NEW_WORD_REASON, SCOPE_STATUS } from '../../../common/constants/domain';
-import { autoBalanced, effectiveNewWords, scopeStatus, shouldPromptChoice, withheldReason, type NewWordBudgetInput } from './review-load';
+import { effectiveNewWords, scopeStatus, shouldPromptChoice, withheldReason, type NewWordBudgetInput } from './review-load';
 
 const now = new Date('2026-11-11T00:00:00Z');
-const base: NewWordBudgetInput = { goal: 5, override: null, autoBalance: false, backlog: 0, remaining: 100, pendingCustom: 0, now };
-
-describe('autoBalanced', () => {
-  it.each([[0, 5], [10, 5], [20, 3], [50, 2], [500, 2]])('goal 5, backlog %i gives %i', (backlog, expected) => {
-    expect(autoBalanced(5, backlog)).toBe(expected);
-  });
-  it('never goes below the goal when the goal is under the floor', () => {
-    expect(autoBalanced(1, 500)).toBe(1);
-  });
-});
+const base: NewWordBudgetInput = { goal: 5, override: null, autoBalance: false, sustainable: null, remaining: 100, pendingCustom: 0, now };
 
 describe('effectiveNewWords', () => {
-  it('keeps the goal whatever the backlog without override or auto-balance', () => {
-    expect(effectiveNewWords({ ...base, backlog: 300 })).toEqual({ value: 5, chosen: 5, reason: NEW_WORD_REASON.GOAL });
+  it('keeps the goal whatever the pace without override or auto-balance', () => {
+    expect(effectiveNewWords({ ...base, sustainable: 1 })).toEqual({ value: 5, chosen: 5, reason: NEW_WORD_REASON.GOAL });
   });
-  it('applies auto-balance only when enabled', () => {
-    expect(effectiveNewWords({ ...base, autoBalance: true, backlog: 20 })).toMatchObject({ value: 3, reason: NEW_WORD_REASON.AUTO_BALANCED });
-    expect(effectiveNewWords({ ...base, autoBalance: true, backlog: 5 })).toMatchObject({ value: 5, reason: NEW_WORD_REASON.GOAL });
+  it('auto-balance caps the goal at what the pace sustains, only when enabled', () => {
+    expect(effectiveNewWords({ ...base, autoBalance: true, sustainable: 3 })).toMatchObject({ value: 3, reason: NEW_WORD_REASON.AUTO_BALANCED });
+    expect(effectiveNewWords({ ...base, autoBalance: true, sustainable: 8 })).toMatchObject({ value: 5, reason: NEW_WORD_REASON.GOAL });
+    expect(effectiveNewWords({ ...base, autoBalance: true, sustainable: null })).toMatchObject({ value: 5, reason: NEW_WORD_REASON.GOAL });
   });
   it('prefers an active override over auto-balance', () => {
     const override = { value: 4, mode: NEW_WORD_OVERRIDE_MODE.UNTIL_BACKLOG_CLEAR, until: null };
-    expect(effectiveNewWords({ ...base, autoBalance: true, backlog: 50, override })).toMatchObject({ value: 4, reason: NEW_WORD_REASON.USER_OVERRIDE });
+    expect(effectiveNewWords({ ...base, autoBalance: true, sustainable: 1, override })).toMatchObject({ value: 4, reason: NEW_WORD_REASON.USER_OVERRIDE });
   });
   it('ignores an expired until_date override', () => {
     const override = { value: 1, mode: NEW_WORD_OVERRIDE_MODE.UNTIL_DATE, until: new Date(now.getTime() - 1) };

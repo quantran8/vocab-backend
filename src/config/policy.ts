@@ -1,4 +1,4 @@
-import { BOARD_REFILL, DAY_PART, DayPart, EVIDENCE_CLASS, PRONUNCIATION_BAND, TEMPLATE, TIER_KEY } from '../common/constants/domain';
+import { BOARD_REFILL, DAY_PART, DayPart, EVIDENCE_CLASS, PERCEIVED_LOAD, PRONUNCIATION_BAND, TEMPLATE, TIER_KEY } from '../common/constants/domain';
 import { HOURS_PER_DAY } from '../common/constants/time';
 
 // Every [TRIAL] value from the spec; tune here, not at call sites.
@@ -126,7 +126,6 @@ export const POLICY = {
     backlogStatusThreshold: 10,
     backlogPromptThreshold: 20,
     backlogRepromptMultiplier: 2,
-    autoBalanceFloor: 2,
     // Scope is "low" when it has fewer new words than this many weeks of sessions.
     scopeLowWeeks: 1,
     // Goal hint rows from the simulation; empty turns the hint off.
@@ -155,11 +154,12 @@ export const POLICY = {
   // mastered when every counted Meaning has stability ≥ masteryStabilityDays.
   wordProgress: { senseUnlockStabilityDays: 7, masteryStabilityDays: 21, maxExpansionsPerSession: 3 },
   // Auto mode [TRIAL], docs/word-and-meaning.md: a session length split into reviews, new words and expansions.
-  // secondsPerStep are guesses until real task times are measured; a review is one Daily task, a new item its learn cycle.
+  // secondsPerStep are the starting pace; each learner's own pace replaces them (docs/adaptive-pacing.md).
   sessionBudget: {
     minuteOptions: [5, 10, 15] as readonly number[],
     reviewShareMax: 0.6,
-    minNewWordsAuto: 2,
+    // New items a Daily always offers while scope or expansions remain, catching up or not.
+    minNewItems: 1,
     maxNewWordsAuto: 20,
     secondsPerStep: {
       learnCard: 20,
@@ -169,6 +169,31 @@ export const POLICY = {
       [TEMPLATE.FLY_REORDER]: 11,
       [TEMPLATE.RECORDING]: 12,
     },
+  },
+  // Per-learner pace [TRIAL], docs/adaptive-pacing.md. Bump `version` when any value changes.
+  pace: {
+    version: 'pace-trial-v3',
+    // Each stored sum is multiplied by this before a session's sample is added.
+    decay: 0.9,
+    // How many samples the starting value counts as when blended with the learner's own.
+    priorWeight: { reviewTasks: 10, newItems: 3, recallAttempts: 20, newWordsMeasured: 20, attendanceWeeks: 1 },
+    prior: { reviewsPerNewWord: 4 },
+    // A learn card takes about this many task transitions.
+    cardTransitionUnits: 2,
+    transitionSecondsPrior: 2,
+    // Session wall time counts only when at most factor × task time + slack; otherwise the plan was fetched early.
+    plausibleWall: { factor: 3, slackSeconds: 120 },
+    upcomingDays: 7,
+    attendanceDays: 28,
+    // reviews_per_new_word: words learned between these many days ago, reviews in their first window.
+    newWordCost: { windowDays: 30, maxAgeDays: 120 },
+    // Measured recall below this slows new words. Lower than fsrs.desiredRetention: due words are scheduled at about 90%, but measured success runs lower.
+    recallTarget: 0.8,
+    recallSensitivity: 5,
+    minRecallFactor: 0.25,
+    // The chosen length is the ceiling: "light" only gives back what "heavy" took.
+    loadFactor: { min: 0.5, max: 1 },
+    loadStep: { [PERCEIVED_LOAD.LIGHT]: 1.1, [PERCEIVED_LOAD.RIGHT]: 1, [PERCEIVED_LOAD.HEAVY]: 0.7 },
   },
   journey: { defaultHistorySegments: 2, maxHistorySegments: 10, defaultFutureSegments: 1, maxFutureSegments: 3 },
   // Match Madness [TRIAL]: recognition practice only, never SRS or speaking progress. Bump `version` when any value changes.

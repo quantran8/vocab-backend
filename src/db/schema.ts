@@ -2,13 +2,13 @@
 // CHECK constraints, partial indexes, triggers and foreign keys live in the SQL migrations.
 import { relations } from 'drizzle-orm';
 import {
-  bigint, boolean, char, date, index, integer, jsonb, numeric, pgTable, primaryKey, smallint, text, timestamp, unique, uuid, varchar,
+  bigint, boolean, char, date, doublePrecision, index, integer, jsonb, numeric, pgTable, primaryKey, smallint, text, timestamp, unique, uuid, varchar,
 } from 'drizzle-orm/pg-core';
 import {
   CONTENT_STATUS, EDITORIAL_STATE, ITEM_STATUS, MEANING_ORIGIN, SESSION_STATUS, CHECKPOINT_STATE, CHALLENGE_RUN_STATUS,
   type ChallengeRole, type ChallengeRunStatus, type GameMode,
   PUZZLE_ATTEMPT_STATUS, type AppLanguage, type PuzzleAttemptKind, type PuzzleAttemptStatus, type PuzzleKind, type PuzzleOutcome, type PuzzleReplayGrant,
-  type LexicalDraftKind, type MeaningOrigin, type SenseTier, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type SessionMode, type SessionStatus, type StoredSpeakingStatus, type Template, type Validity, type Variant, type CheckpointState,
+  type LexicalDraftKind, type MeaningOrigin, type SenseTier, type NewWordOverrideMode, type CefrLevel, type ContentStatus, type EditorialState, type ItemStatus, type FsrsGrade, type MemorySignal, type PartOfSpeech, type PerceivedLoad, type SessionMode, type SessionStatus, type StoredSpeakingStatus, type Template, type Validity, type Variant, type CheckpointState,
   type AvatarKey, type ContentProvenance, ORGANIZED_BY, type OrganizedBy, type JobKind,type EntitlementSource, type EntitlementStatus, type LpAwardType, type ReportReason, type ReportResolution, type TierKey, type TierUnlockSource,
   CONTENT_REPORT_STATUS, type ContentReportReason, type ContentReportSource, type ContentReportStatus,
 } from '../common/constants/domain';
@@ -338,10 +338,27 @@ export const learningSessions = pgTable('learning_sessions', {
   plan: jsonb('plan').$type<SessionPlan>(),
   rawEvents: jsonb('raw_events'),
   result: jsonb('result'),
+  perceivedLoad: varchar('perceived_load', { length: 8 }).$type<PerceivedLoad>(),
 }, (t) => [
   unique('learning_sessions_id_user_id_key').on(t.id, t.userId),
   index('idx_sessions_user_issued').on(t.userId, t.issuedAt.desc()),
 ]);
+
+// docs/adaptive-pacing.md; counts are decayed sums, not integers.
+export const userLearningPace = pgTable('user_learning_pace', {
+  userId: uuid('user_id').primaryKey(),
+  reviewMs: doublePrecision('review_ms').notNull().default(0),
+  reviewCount: doublePrecision('review_count').notNull().default(0),
+  newMs: doublePrecision('new_ms').notNull().default(0),
+  newCount: doublePrecision('new_count').notNull().default(0),
+  recallHits: doublePrecision('recall_hits').notNull().default(0),
+  recallAttempts: doublePrecision('recall_attempts').notNull().default(0),
+  loadFactor: doublePrecision('load_factor').notNull().default(1),
+  reviewsPerNewWord: doublePrecision('reviews_per_new_word'),
+  newWordsMeasured: integer('new_words_measured').notNull().default(0),
+  policyVersion: varchar('policy_version', { length: 40 }).notNull(),
+  updatedAt: ts('updated_at').notNull(),
+});
 
 export const speechAssessmentReceipts = pgTable('speech_assessment_receipts', {
   id: id(),
