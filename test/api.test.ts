@@ -868,9 +868,11 @@ describe('Vocab Flow API', () => {
       expect(lowLevel).not.toContain('rated context');
 
       await h.db.update(appUsers).set({ proficiencyLevel: 'C1' });
-      const highLevel = await issuedText();
-      expect(highLevel).toContain('"rated context"');
-      expect(highLevel).not.toContain('unrated context');
+      // One plan picks the item ~19% of the time; plan until it shows rather than a fixed 25.
+      let rated = false;
+      for (let i = 0; i < 150 && !rated; i += 1) rated = JSON.stringify(tasksOf(await plan('random_practice')).map((t) => t.prompt)).includes('"rated context"');
+      expect(rated).toBe(true);
+      expect(await issuedText()).not.toContain('unrated context');
 
       // A topic collection caps the sentence by the Meaning's own level (B1 here), whatever the learner's.
       await h.db.update(collections).set({ organizedBy: ORGANIZED_BY.TOPIC });
