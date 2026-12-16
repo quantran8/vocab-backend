@@ -362,6 +362,8 @@ CREATE TABLE learning_sessions (
     result JSONB CHECK (jsonb_typeof(result) = 'object'),
     -- The learner's one-tap answer on the results screen (docs/adaptive-pacing.md §4); set once.
     perceived_load VARCHAR(8) CHECK (perceived_load IN ('light','right','heavy')),
+    -- When the results asked how heavy the Daily felt (docs/adaptive-pacing.md §4).
+    load_asked_at TIMESTAMPTZ,
     CHECK (expires_at > issued_at),
     CHECK (
        (status = 'committed' AND committed_at IS NOT NULL AND commit_request_sha256 IS NOT NULL AND commit_response IS NOT NULL AND result IS NOT NULL)

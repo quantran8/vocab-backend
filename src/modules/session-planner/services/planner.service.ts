@@ -144,6 +144,8 @@ export class PlannerService {
       ...(request.reviewOnly && { reviewOnly: true }),
       // The app plans a follow-up Daily for new words after exactly this plan; the journey counts the two as one.
       ...(chainsToNewWords && { chainsToNewWords: true }),
+      // The length this Daily was sized for: a new length starts the load questions afresh (docs/adaptive-pacing.md §4).
+      ...(request.mode === SESSION_MODE.DAILY && settings.sessionMinutes !== null && { sessionMinutes: settings.sessionMinutes }),
       ...(request.knownCheck && { knownCheck: true }),
       ...(request.filter && { filter: request.filter }),
     });

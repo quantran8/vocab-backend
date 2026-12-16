@@ -339,6 +339,7 @@ export const learningSessions = pgTable('learning_sessions', {
   rawEvents: jsonb('raw_events'),
   result: jsonb('result'),
   perceivedLoad: varchar('perceived_load', { length: 8 }).$type<PerceivedLoad>(),
+  loadAskedAt: ts('load_asked_at'),
 }, (t) => [
   unique('learning_sessions_id_user_id_key').on(t.id, t.userId),
   index('idx_sessions_user_issued').on(t.userId, t.issuedAt.desc()),

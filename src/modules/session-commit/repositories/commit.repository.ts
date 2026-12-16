@@ -11,6 +11,7 @@ import { lpContextColumnsSql, parseLpContext, RawLpContext } from '../../learnin
 import { needPracticeWordsSql, weakSince } from '../../review-load/repositories/weak-scope.sql';
 import { newWordCostSql, storedPaceSql } from '../../review-load/repositories/pace.sql';
 import type { StoredPace } from '../../review-load/domain/pace';
+import type { LoadAskHistory } from '../../review-load/domain/load-ask';
 import { SpeakingState } from '../../speaking/speaking-progress';
 import { learnedFormsSql } from '../../speaking/spoken-form.sql';
 import { TargetRow } from '../domain/commit-evaluator';
@@ -26,6 +27,21 @@ export interface ScopeEvents { completedTopicIds: string[]; scopeExhausted: bool
 export const NO_SCOPE_EVENTS: ScopeEvents = { completedTopicIds: [], scopeExhausted: false, collectionCompleted: false };
 
 const settingsLocale = (userId: string) => sql`(SELECT explanation_locale FROM user_settings WHERE user_id = ${userId}::uuid)`;
+
+type RawLoadAskHistory = Omit<LoadAskHistory, 'askedAt' | 'committedAt'> & { askedAt: string | null; committedAt: string | null; issuedAt: string };
+
+// The Daily's chosen length and the learner's earlier Dailies, newest first, for whether its results ask how heavy it felt.
+const loadAskSql = (userId: string) => sql`json_build_object(
+  'minutes', (SELECT us.session_minutes FROM user_settings us WHERE us.user_id = ${userId}::uuid),
+  'history', COALESCE((SELECT json_agg(h ORDER BY h."issuedAt" DESC, h.id DESC) FROM (
+    SELECT o.id, (o.scope_snapshot->>'sessionMinutes')::int AS minutes, o.status = ${SESSION_STATUS.COMMITTED} AS committed,
+      COALESCE((o.scope_snapshot->>'chainsToNewWords')::boolean, false) AS chains,
+      o.load_asked_at AS "askedAt", o.perceived_load IS NOT NULL AS answered, o.committed_at AS "committedAt", o.issued_at AS "issuedAt"
+    FROM learning_sessions o
+    -- Ids are UUID v7, so they order sessions issued in the same instant.
+    WHERE o.user_id = ${userId}::uuid AND o.mode = ${SESSION_MODE.DAILY} AND (o.issued_at, o.id) < (s.issued_at, s.id)
+    ORDER BY o.issued_at DESC, o.id DESC
+    LIMIT ${POLICY.pace.loadAsk.historyLimit}) h), '[]'::json))`;
 
 // Reads the pre-write snapshot: "before" is what was unlearned, and a transition is when everything left was learned now.
 function scopeEventsSql(userId: string) {
@@ -130,7 +146,7 @@ export class CommitRepository {
       JOIN user_meaning_progress ump ON ump.meaning_id = pr.meaning_id AND ump.user_id = ${userId}::uuid
       WHERE pr.id = ANY(ARRAY(${planPronunciations}))`;
     const { rows } = await tx.execute<RawLpContext & {
-      userId: string; mode: SessionMode; status: string; issuedAt: string; expiresAt: string; scopeSnapshot: { challengeId?: string };
+      userId: string; mode: SessionMode; status: string; issuedAt: string; expiresAt: string; scopeSnapshot: { challengeId?: string; chainsToNewWords?: boolean };
       commitRequestSha256: string | null; commitResponse: unknown;
       plan: SessionPlan | null;
       receipts: { id: string; taskId: string; validity: string; passed: boolean | null; accuracyScore: number | null; assessedAt: string }[];
@@ -140,6 +156,7 @@ export class CommitRepository {
       speakingSiblings: Record<string, string[]>;
       wordCount: WordCount | null;
       pace: StoredPace | null;
+      loadAsk: { minutes: number | null; history: RawLoadAskHistory[] } | null;
     }>(sql`
       SELECT s.user_id AS "userId", s.mode, s.status, s.issued_at AS "issuedAt", s.expires_at AS "expiresAt", s.scope_snapshot AS "scopeSnapshot",
         s.commit_request_sha256 AS "commitRequestSha256", s.commit_response AS "commitResponse",
@@ -179,6 +196,7 @@ export class CommitRepository {
           FROM (SELECT recorded, json_agg(sibling) AS siblings FROM (${recordedSiblings}) x GROUP BY recorded) rs), '{}'::json) AS "speakingSiblings",
         CASE WHEN jsonb_array_length(s.plan->'learnSteps') > 0 THEN ${wordCountSql(userId)} END AS "wordCount",
         CASE WHEN s.mode = ${SESSION_MODE.DAILY} THEN ${storedPaceSql(userId)} END AS pace,
+        CASE WHEN s.mode = ${SESSION_MODE.DAILY} THEN ${loadAskSql(userId)} END AS "loadAsk",
         ${lpContextColumnsSql(userId, planMeanings, now)}
       FROM learning_sessions s
       WHERE s.id = ${sessionId}::uuid
@@ -200,6 +218,13 @@ export class CommitRepository {
       }])),
       speakingSiblings: new Map(Object.entries(row.speakingSiblings)),
       lp: parseLpContext(row),
+      loadAsk: row.loadAsk && {
+        minutes: row.loadAsk.minutes,
+        history: row.loadAsk.history.map((h): LoadAskHistory & { issuedAt: Date } => ({
+          ...h, askedAt: h.askedAt === null ? null : toDate(h.askedAt), committedAt: h.committedAt === null ? null : toDate(h.committedAt),
+          issuedAt: toDate(h.issuedAt),
+        })),
+      },
       progress: new Map<string, ProgressRow>(row.progress.map((p) => [p.meaningId, {
         ...p,
         learnedAt: toDate(p.learnedAt!),
@@ -224,9 +249,9 @@ export class CommitRepository {
   // withNeedPractice stores the pre-write count as summary.needPractice.before; settleNeedPractice adds `after`.
   async writeCommit(tx: Tx, input: {
     userId: string; sessionId: string; now: Date; requestHash: string; response: object; data: string;
-    withScopeEvents: boolean; withNeedPractice: boolean; withPace: boolean;
+    withScopeEvents: boolean; withNeedPractice: boolean; withPace: boolean; loadAsked: boolean;
   }) {
-    const { userId, sessionId, now, requestHash, response, data, withScopeEvents, withNeedPractice, withPace } = input;
+    const { userId, sessionId, now, requestHash, response, data, withScopeEvents, withNeedPractice, withPace, loadAsked } = input;
     const events = withScopeEvents ? scopeEventsSql(userId) : sql`${JSON.stringify(NO_SCOPE_EVENTS)}::jsonb`;
     const stored = withNeedPractice
       ? sql`jsonb_set(${JSON.stringify(response)}::jsonb, '{summary,needPractice}', jsonb_build_object('before', ${needPracticeWordsSql(userId, weakSince(now))}, 'after', null))`
@@ -303,7 +328,8 @@ export class CommitRepository {
       SET status = ${SESSION_STATUS.COMMITTED}, committed_at = ${now}::timestamptz,
           commit_request_sha256 = ${requestHash},
           commit_response = ${stored} || jsonb_build_object('scopeEvents', ${events}),
-          raw_events = p.d->'rawEvents', result = p.d->'result'
+          raw_events = p.d->'rawEvents', result = p.d->'result',
+          load_asked_at = ${loadAsked ? now : null}::timestamptz
       FROM p
       WHERE id = ${sessionId}::uuid
       RETURNING learning_sessions.commit_response AS response`);

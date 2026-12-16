@@ -194,6 +194,19 @@ export const POLICY = {
     // The chosen length is the ceiling: "light" only gives back what "heavy" took.
     loadFactor: { min: 0.5, max: 1 },
     loadStep: { [PERCEIVED_LOAD.LIGHT]: 1.1, [PERCEIVED_LOAD.RIGHT]: 1, [PERCEIVED_LOAD.HEAVY]: 0.7 },
+    // When a Daily's results ask how heavy it felt: on a signal, never every session (docs/adaptive-pacing.md §4).
+    loadAsk: {
+      // The Nth Daily at a length asks.
+      calibrationDailies: [2, 5],
+      overrunFactor: 1.3,
+      // While sessions are shortened, ask again after this many Dailies.
+      shortenedRecheckDailies: 5,
+      cooldownDays: 7,
+      // Asked and left unanswered this many times in a row: only a new length asks again.
+      maxSkips: 3,
+      // Earlier Dailies read to decide; enough for every rule above.
+      historyLimit: 40,
+    },
   },
   journey: { defaultHistorySegments: 2, maxHistorySegments: 10, defaultFutureSegments: 1, maxFutureSegments: 3 },
   // Match Madness [TRIAL]: recognition practice only, never SRS or speaking progress. Bump `version` when any value changes.
