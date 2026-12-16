@@ -1292,7 +1292,15 @@ Chi tiết: `docs/adaptive-pacing.md`.
 
 - Mỗi lần commit daily, server ghi nhận thời gian từng bài (từ `elapsedMs`), tỉ lệ nhớ khi ôn và số buổi mỗi tuần. **Gửi `elapsedMs` cho mọi event**: thiếu ở bài nào thì phần thời gian của cả buổi bị bỏ qua.
 - Từ mới mỗi buổi (Tự động, hoặc Tự chọn có `autoBalanceNewWords`) không vượt số mà nhịp học gánh được: còn nợ ôn hơn sức một buổi thì chỉ 1 từ mới (`catching_up`), nhớ dưới 80% thì giảm (`recall_below_target`).
-- Màn kết quả daily hỏi một chạm: **"Buổi này: Nhẹ · Vừa · Nặng"**. Gửi `POST /v1/sessions/{sessionId}/feedback` `{"load": "light" | "right" | "heavy"}` → `200 {sessionId, load}`. Chỉ lần trả lời đầu được tính; gửi lại trả về câu trả lời đã lưu. Mỗi lần "Nặng" làm các buổi Tự động sau ngắn đi khoảng 30% (tối đa còn một nửa); "Nhẹ" chỉ trả lại phần đã giảm, không vượt thời lượng đã chọn.
+- Màn kết quả daily (chỉ ở Tự động: ở Tự chọn câu trả lời không đổi gì) cho người học đánh giá **"Nhẹ · Vừa · Nặng"**, theo hai cách:
+  - Người học tự mở: nút "Đánh giá buổi học" dưới "Xong", có ở mọi buổi Daily Tự động.
+  - App chủ động hỏi (hàng chip trên "Xong") **chỉ khi server bảo**: response commit của Daily có `loadFeedback`:
+    ```jsonc
+    "loadFeedback": { "ask": true, "reason": "calibration | overrun | abandoned | shortened" } // hoặc null
+    ```
+    Server quyết định theo dấu hiệu nó đo được: buổi Daily thứ 2 và thứ 5 ở một thời lượng (`calibration`), buổi dài hơn 1,3 × thời lượng đã chọn (`overrun`), buổi Daily trước được cấp mà không commit (`abandoned`), buổi đang bị rút ngắn và 5 buổi chưa hỏi (`shortened`); tối đa một lần mỗi 7 ngày (một câu trả lời tự mở cũng tính); hỏi 3 lần không được trả lời thì chỉ hỏi lại khi đổi thời lượng. Số liệu: `POLICY.pace.loadAsk`. `null` ở Tự chọn và ở lượt ôn có `chainsToNewWords` (màn kết quả của nó không hiện); không có khoá này ở các mode khác. Retry trả lại đúng giá trị cũ. `reason` chỉ để thống kê, app không cần hiện.
+  - Daily hai lượt (ôn rồi từ mới): gửi cho session của lần commit cuối.
+- Gửi `POST /v1/sessions/{sessionId}/feedback` `{"load": "light" | "right" | "heavy"}` → `200 {sessionId, load}`. Chỉ lần trả lời đầu được tính; gửi lại trả về câu trả lời đã lưu. Mỗi lần "Nặng" làm các buổi Tự động sau ngắn đi khoảng 30% (tối đa còn một nửa); "Nhẹ" chỉ trả lại phần đã giảm, không vượt thời lượng đã chọn.
   - Lỗi: `409 SESSION_NOT_COMMITTED` (chưa commit), `422 INVALID_SUBMISSION` (không phải daily), `403 SESSION_NOT_OWNED`, `404`, `400` (sai `load`).
   - Không bắt buộc: bỏ qua câu hỏi thì không gửi gì.
 
@@ -1356,6 +1364,7 @@ Theo "Syll — Ranking & Tier" v1.2. Mọi con số là thử nghiệm và lấy
   },
   "ranking": { "weeklyLP": 330, "listed": true },
   "wordMilestone": { "words": 100 }, // hoặc null
+  "loadFeedback": { "ask": true, "reason": "calibration" }, // chỉ Daily; hoặc null (§13.8)
 }
 ```
 

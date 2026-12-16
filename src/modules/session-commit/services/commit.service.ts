@@ -18,10 +18,13 @@ import { countedAsReview, Labels, newWordSummary, planOrder, practiceSummary, re
 import { applySpeaking, latestState } from '../../speaking/speaking-progress';
 import { wordMilestone } from '../domain/word-milestone';
 import { addSample, EMPTY_PACE, paceSample, type PaceSums } from '../../review-load/domain/pace';
+import { loadAskReason, sessionElapsedMs } from '../../review-load/domain/load-ask';
 import { countedTasks, evaluateBatch, EvaluatedTask, LearnStepRow, memoryDrafts, sessionResult, speakingResults, TargetRow } from '../domain/commit-evaluator';
 
 // A word marked known with no check has no recall to judge; only a miss in a shared task undoes it.
 const SLIP_SIGNALS: string[] = [MEMORY_SIGNAL.FAILED_RECALL, MEMORY_SIGNAL.FAILED_RECOGNITION, MEMORY_SIGNAL.ASSISTED_RECALL];
+
+type CommitSession = NonNullable<Awaited<ReturnType<CommitRepository['loadSession']>>>;
 
 /** Modes whose results screen shows practice groups and the need-practice count. */
 const PRACTICE_MODES: SessionMode[] = [SESSION_MODE.RANDOM_PRACTICE, SESSION_MODE.WEAK_WORDS_PRACTICE];
@@ -114,7 +117,12 @@ export class CommitService {
         checkpoint: reviewResult(memory.length, memory.filter((m) => m.signal === MEMORY_SIGNAL.UNAIDED_RECALL).length),
       }),
     };
-    const response = { sessionId, status: SESSION_STATUS.COMMITTED, committedAt: now.toISOString(), summary, ...this.effortResponse(effort, now), wordMilestone: session.wordCount && wordMilestone(session.wordCount) };
+    const loadAsk = session.mode === SESSION_MODE.DAILY ? this.loadAsk(session, evaluated, now) : null;
+    const response = {
+      sessionId, status: SESSION_STATUS.COMMITTED, committedAt: now.toISOString(), summary, ...this.effortResponse(effort, now),
+      wordMilestone: session.wordCount && wordMilestone(session.wordCount),
+      ...(session.mode === SESSION_MODE.DAILY && { loadFeedback: loadAsk && { ask: true, reason: loadAsk } }),
+    };
     const viaTopics = new Map(steps.map((s) => [s.meaningId, s.viaTopicId ?? null]));
     const withScopeEvents = session.mode === SESSION_MODE.DAILY && steps.length > 0;
     const withNeedPractice = PRACTICE_MODES.includes(session.mode);
@@ -129,11 +137,25 @@ export class CommitService {
 
     const stored = await this.write(tx, {
       userId, sessionId, now, requestHash, response, evaluated, speaking: speaking.rows, memory, newStates, newMeaningIds, viaTopics, declared, targets, receiptMap,
-      withScopeEvents, withNeedPractice, stats: results.stats, pace,
+      withScopeEvents, withNeedPractice, stats: results.stats, pace, loadAsked: loadAsk !== null,
     });
     const settled = withNeedPractice ? await this.repository.settleNeedPractice(tx, sessionId, userId, now) : stored;
     await this.repository.settleBacklog(tx, userId, now);
     return settled;
+  }
+
+  /** Auto mode only, and never on a review the app follows with new words: its results screen is never shown. */
+  private loadAsk(session: CommitSession, evaluated: EvaluatedTask[], now: Date) {
+    const minutes = session.loadAsk?.minutes;
+    if (!session.loadAsk || minutes == null || session.scopeSnapshot.chainsToNewWords) return null;
+    const { history } = session.loadAsk;
+    const taskMs = evaluated.reduce((sum, e) => sum + Math.max(0, ...e.rawEvents.map((ev) => ev.elapsedMs ?? 0)), 0);
+    const chained = history[0]?.committed && history[0].chains && history[0].committedAt
+      ? history[0].committedAt.getTime() - history[0].issuedAt.getTime() : 0;
+    return loadAskReason({
+      minutes, loadFactor: session.pace?.loadFactor ?? 1, now, history,
+      elapsedMs: sessionElapsedMs(now.getTime() - session.issuedAt.getTime(), taskMs) + chained,
+    });
   }
 
   // One result per spoken form, written to every learned Meaning that shares it; see docs/DECISIONS.md "Speaking progress".
@@ -244,9 +266,9 @@ export class CommitService {
     userId: string; sessionId: string; now: Date; requestHash: string; response: object;
     evaluated: EvaluatedTask[]; speaking: SpeakingRow[]; memory: MemoryDraft[]; newStates: Map<string, SrsState>; newMeaningIds: string[];
     viaTopics: Map<string, string | null>; declared: Set<string>; withScopeEvents: boolean; withNeedPractice: boolean; stats: object | null;
-    targets: TargetRow[]; receiptMap: Map<string, { assessedAt: Date; accuracyScore: number | null }>; pace: PaceSums | null;
+    targets: TargetRow[]; receiptMap: Map<string, { assessedAt: Date; accuracyScore: number | null }>; pace: PaceSums | null; loadAsked: boolean;
   }) {
-    const { userId, sessionId, now, requestHash, response, evaluated, speaking, memory, newStates, newMeaningIds, viaTopics, declared, withScopeEvents, withNeedPractice, targets, receiptMap, stats, pace } = input;
+    const { userId, sessionId, now, requestHash, response, evaluated, speaking, memory, newStates, newMeaningIds, viaTopics, declared, withScopeEvents, withNeedPractice, targets, receiptMap, stats, pace, loadAsked } = input;
     const learnedHere = new Set(newMeaningIds);
     const data = JSON.stringify({
       rawEvents: evaluated.map((e) => ({ taskId: e.task.id, events: e.rawEvents })),
@@ -278,6 +300,6 @@ export class CommitService {
         recall_hits: pace.recallHits, recall_attempts: pace.recallAttempts,
       },
     });
-    return this.repository.writeCommit(tx, { userId, sessionId, now, requestHash, response, data, withScopeEvents, withNeedPractice, withPace: pace !== null });
+    return this.repository.writeCommit(tx, { userId, sessionId, now, requestHash, response, data, withScopeEvents, withNeedPractice, withPace: pace !== null, loadAsked });
   }
 }

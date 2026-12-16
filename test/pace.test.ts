@@ -139,6 +139,41 @@ describe('learning pace (docs/adaptive-pacing.md)', () => {
     });
   });
 
+  describe('asking how heavy it felt', () => {
+    const daily = async () => {
+      const p = await plan();
+      return { p, body: (await commit(p, answers(p)).expect(200)).body };
+    };
+
+    it('auto mode asks on the second Daily at a length, once a week, and records it', async () => {
+      await onboard(40);
+      await settings({ sessionMinutes: 10 });
+      expect((await daily()).body.loadFeedback).toBeNull();
+      const second = await daily();
+      expect(second.body.loadFeedback).toEqual({ ask: true, reason: 'calibration' });
+      expect((await h.first(learningSessions, eq(learningSessions.id, second.p.sessionId))).loadAskedAt).not.toBeNull();
+      expect((await commit(second.p, answers(second.p)).expect(200)).body).toEqual(second.body);
+      expect((await daily()).body.loadFeedback).toBeNull();
+    });
+
+    it('a Daily left unfinished makes the next one ask', async () => {
+      await onboard(40);
+      await settings({ sessionMinutes: 10 });
+      await daily();
+      await plan();
+      expect((await daily()).body.loadFeedback).toEqual({ ask: true, reason: 'abandoned' });
+    });
+
+    it('fixed mode and practice never ask', async () => {
+      await onboard(40);
+      await settings({ dailyNewWordGoal: 3 });
+      await daily();
+      expect((await daily()).body.loadFeedback).toBeNull();
+      const practice = (await api('post', '/v1/sessions/plan').send({ mode: 'random_practice', capabilities: CAPS }).expect(200)).body;
+      expect((await commit(practice, answers(practice)).expect(200)).body).not.toHaveProperty('loadFeedback');
+    });
+  });
+
   describe('sizing', () => {
     it('learn-home reports the pace and what it allows', async () => {
       await onboard(20);

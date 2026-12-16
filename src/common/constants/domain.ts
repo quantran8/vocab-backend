@@ -391,6 +391,15 @@ export const PERCEIVED_LOAD = { LIGHT: 'light', RIGHT: 'right', HEAVY: 'heavy' }
 export type PerceivedLoad = (typeof PERCEIVED_LOAD)[keyof typeof PERCEIVED_LOAD];
 export const PERCEIVED_LOADS = Object.values(PERCEIVED_LOAD);
 
+/** Why a Daily's results ask how heavy it felt (docs/adaptive-pacing.md §4). */
+export const LOAD_ASK_REASON = {
+  CALIBRATION: 'calibration',
+  OVERRUN: 'overrun',
+  ABANDONED: 'abandoned',
+  SHORTENED: 'shortened',
+} as const;
+export type LoadAskReason = (typeof LOAD_ASK_REASON)[keyof typeof LOAD_ASK_REASON];
+
 export const NEW_WORDS_BLOCKED_REASON = { SCOPE_EXHAUSTED: 'scope_exhausted', CHECKPOINT_GATE: 'checkpoint_gate' } as const;
 export type NewWordsBlockedReason = (typeof NEW_WORDS_BLOCKED_REASON)[keyof typeof NEW_WORDS_BLOCKED_REASON];
 

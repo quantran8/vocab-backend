@@ -86,7 +86,7 @@ Ký hiệu: B là số từ đến hạn hiện tại; U là số từ sẽ đ�
 
 ## 4. Cảm nhận sau buổi
 
-Màn kết quả hỏi một chạm "Buổi này: Nhẹ · Vừa · Nặng" (`POST /v1/sessions/{id}/feedback`, chỉ cho buổi Daily đã commit, mỗi buổi một lần). Câu trả lời nhân hệ số tải: Nặng × `loadStep.heavy` (0,7), Nhẹ × `loadStep.light`, Vừa giữ nguyên, kẹp trong [`loadFactor.min`, `loadFactor.max`]. Hệ số tải nhân vào thời lượng ở chế độ Tự động, nên người thấy nặng sẽ nhận buổi nhẹ hơn dù số đo thời gian cho thấy họ làm kịp.
+Sau buổi Daily ở Tự động, người học đánh giá "Nhẹ · Vừa · Nặng" (`POST /v1/sessions/{id}/feedback`, chỉ cho buổi Daily đã commit, mỗi buổi một lần): tự mở bằng nút "Đánh giá buổi học", hoặc app hỏi khi response commit có `loadFeedback.ask`. Server quyết định (`review-load/domain/load-ask.ts`, `POLICY.pace.loadAsk`), vì nó đo được các dấu hiệu và một luật dùng chung cho iOS và Android: buổi thứ 2 và thứ 5 ở một thời lượng (thời lượng ghi trong `scope_snapshot.sessionMinutes`), buổi dài hơn 1,3 × thời lượng (thời gian thật nếu hợp lý, không thì thời gian bài; Daily hai lượt cộng cả lượt ôn), buổi trước được cấp mà không commit, buổi đang bị rút ngắn và 5 buổi chưa hỏi. Tối đa một lần mỗi 7 ngày; 3 lần hỏi không được trả lời thì chỉ hỏi lại khi đổi thời lượng. Lần hỏi ghi ở `learning_sessions.load_asked_at`; bỏ qua được suy ra từ các buổi đã hỏi mà `perceived_load` vẫn trống. Hỏi mỗi buổi sẽ khiến người học quen tay bỏ qua. Câu trả lời nhân hệ số tải: Nặng × `loadStep.heavy` (0,7), Nhẹ × `loadStep.light`, Vừa giữ nguyên, kẹp trong [`loadFactor.min`, `loadFactor.max`]. Hệ số tải nhân vào thời lượng ở chế độ Tự động, nên người thấy nặng sẽ nhận buổi nhẹ hơn dù số đo thời gian cho thấy họ làm kịp.
 
 Trần của hệ số tải là 1: thời lượng user chọn là mức tối đa, "Nhẹ" chỉ trả lại phần "Nặng" đã giảm. Mô phỏng cho thấy nếu "Nhẹ" được vượt 1, các buổi đầu (chỉ có từ mới, bị nhịp học giới hạn nên ngắn) đẩy hệ số lên 1,5, rồi buổi đầu tiên có từ đến hạn gom 20–22 từ ôn. Muốn buổi dài hơn thì chọn thời lượng dài hơn.
 
@@ -94,9 +94,9 @@ Trần của hệ số tải là 1: thời lượng user chọn là mức tối 
 
 ## 5. API
 
-- `learn-home` thêm `pace`: `reason`, `suggestedNewPerSession`, `recallRate`, `sessionsPerWeek`, `loadFactor`.
+- `learn-home` thêm `pace`: `reason`, `suggestedNewPerSession`, `upcomingDue`, `recallRate`, `sessionsPerWeek`, `loadFactor`.
 - `POST /v1/sessions/{id}/feedback` `{ "load": "light" | "right" | "heavy" }`.
-- Chi tiết: `docs/FRONTEND_FLOW.md` §13.7.
+- Chi tiết: `docs/FRONTEND_FLOW.md` §13.7, §13.8.
 
 ## 6. User đã có lịch sử
 
