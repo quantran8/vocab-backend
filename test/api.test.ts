@@ -368,7 +368,9 @@ describe('Vocab Flow API', () => {
 
     it('rejects one invalid task as a whole batch', async () => {
       await onboard();
+      h.planner.setRng(() => 0);
       const p = await plan();
+      expect(tasksOf(p).some((t) => t.template === TEMPLATE.TYPING)).toBe(true);
       await commit(p, answers(p, { override: (t) => (t.template === TEMPLATE.TYPING ? [{ seq: 1, action: 'submit' }] : undefined) })).expect(422);
       expect((await h.first(learningSessions)).result).toBeNull();
     });
