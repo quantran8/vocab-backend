@@ -62,6 +62,24 @@ describe('generated tasks', () => {
     expect(audio.serverEvaluation.promptIsTargetAudio).toBe(true);
   });
 
+  it('prefers Meanings the learner has seen, but not one whose shape would stand out', () => {
+    const contract = snapshot('contract', 'mắc (bệnh), phát sinh (sự cố)');
+    const longPool = ['đưa ra (ý kiến), trình bày (vấn đề)', 'giữ (lời hứa), duy trì (quan hệ)', 'nộp (đơn), gửi (hồ sơ)', 'quên']
+      .map((meaningText, i) => ({ wordId: `w-p${i}`, lemma: `p${i}`, meaningText }));
+    const seen = [
+      { wordId: 'w-gather', lemma: 'gather', meaningText: 'tụ tập (đám đông), thu thập (dữ liệu)' },
+      { wordId: 'w-good', lemma: 'good', meaningText: 'tốt' },
+    ];
+    for (let seed = 1; seed < 20; seed += 1) {
+      let state = seed;
+      const seeded = () => ((state = (state * 16807) % 2147483647) / 2147483647);
+      const texts = (buildSelectGloss(contract, longPool, PROMPT_TYPE.TEXT, ctx, seeded, seen)!.clientPayload.options as { text: string }[]).map((o) => o.text);
+      expect(texts).toContain('tụ tập (đám đông), thu thập (dữ liệu)');
+      expect(texts).not.toContain('tốt');
+      expect(texts).not.toContain('quên');
+    }
+  });
+
   it('C08 rejects when no unambiguous distractor exists', () => {
     const collide = [{ wordId: 'w-x', lemma: 'x', meaningText: 'làm rõ' }];
     expect(buildSelectGloss(clarify, collide, PROMPT_TYPE.TEXT, ctx, rng)).toBeNull();

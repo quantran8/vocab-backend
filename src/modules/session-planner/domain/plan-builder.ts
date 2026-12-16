@@ -209,13 +209,13 @@ function withRecordings(tasks: ResolvedTask[], input: PlanInput) {
 }
 
 // Falls back to text when the word has no playable audio.
-function buildGloss(target: MeaningSnapshot, { pool, ctx, rng }: PlanInput, prompt: PromptType = pickModality(rng)) {
+function buildGloss(target: MeaningSnapshot, { pool, ctx, rng }: PlanInput, prompt: PromptType = pickModality(rng), seen: DistractorView[] = []) {
   return (
-    buildSelectGloss(target, pool, prompt, ctx, rng) ?? buildSelectGloss(target, pool, PROMPT_TYPE.TEXT, ctx, rng)
+    buildSelectGloss(target, pool, prompt, ctx, rng, seen) ?? buildSelectGloss(target, pool, PROMPT_TYPE.TEXT, ctx, rng, seen)
   );
 }
 
-function buildNewSlot(slot: TaskSlot, target: MeaningSnapshot, input: PlanInput) {
+function buildNewSlot(slot: TaskSlot, target: MeaningSnapshot, input: PlanInput, seen: DistractorView[]) {
   const { pool, ctx, rng } = input;
   if (slot.template === TEMPLATE.RECORDING) {
     // The Learn card just showed the word, so a meaning cue would test nothing.
@@ -225,7 +225,9 @@ function buildNewSlot(slot: TaskSlot, target: MeaningSnapshot, input: PlanInput)
     const fly = slot.template === TEMPLATE.FLY_REORDER ? buildFlyReorder(target, ctx, rng) : null;
     return fly ?? buildTypingRecall(target, ctx);
   }
-  return slot.variant === VARIANT.REVERSE_GLOSS ? buildSelectReverse(target, pool, ctx, rng) : buildGloss(target, input, slot.prompt);
+  return slot.variant === VARIANT.REVERSE_GLOSS
+    ? buildSelectReverse(target, pool, ctx, rng, seen)
+    : buildGloss(target, input, slot.prompt, seen);
 }
 
 // C29/C30: a Meaning lacking any mandatory group is dropped before issue. Recording is optional, so it is not one.
@@ -276,9 +278,12 @@ export function buildPlan(input: PlanInput): PlannedStep[] {
   const learnable = input.newTargets.filter((target) => canLearn(target, input));
   // Batched apart, so the app can open each part with its own screen (docs/FRONTEND_FLOW.md 5.2).
   const isExpansion = (target: MeaningSnapshot) => input.expansions?.has(target.meaningId) ?? false;
+  // Meanings whose card was shown, as wrong options for later selects.
+  const seen = new Map<string, DistractorView>();
   for (const targets of [learnable.filter((t) => !isExpansion(t)), learnable.filter(isExpansion)]) {
     const learnSteps = new Map<number, PlannedLearn>();
-    for (const slot of planNewMeanings(targets.map((t) => splitGraphemes(t.lemma).length), input.rng, speaking)) {
+    const slots = planNewMeanings(targets.map((t) => splitGraphemes(t.lemma).length), input.rng, speaking);
+    slots.forEach((slot, index) => {
       const target = targets[slot.meaningIndex];
       const known = input.expansions?.get(target.meaningId);
       const syllables = input.syllables?.get(target.meaningId);
@@ -294,16 +299,20 @@ export function buildPlan(input: PlanInput): PlannedStep[] {
         };
         steps.push(learn);
         learnSteps.set(slot.meaningIndex, learn);
-        continue;
+        seen.set(target.meaningId, { wordId: target.wordId, lemma: target.lemma, meaningText: target.meaningText });
+        return;
       }
-      const built = buildNewSlot(slot, target, input);
-      if (!built) continue;
+      // An option showing the next steps' answer would prime them (markPriming).
+      const upcoming = new Set(slots.slice(index + 1, index + 1 + POLICY.priming.windowTasks).map((s) => targets[s.meaningIndex].meaningId));
+      const options = [...seen].filter(([meaningId]) => !upcoming.has(meaningId)).map(([, view]) => view);
+      const built = buildNewSlot(slot, target, input, options);
+      if (!built) return;
       const planned = addTask(built, TASK_PHASE.NEW_PRACTICE, newItemKind);
       if (slot.isFirstRecall) {
         planned.task.serverEvaluation.isFirstRecall = true;
         learnSteps.get(slot.meaningIndex)!.firstRecallTaskId = planned.id;
       }
-    }
+    });
   }
   if (input.knownCheck) markSkippable(steps, learnable);
   markPriming(steps);

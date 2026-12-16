@@ -416,6 +416,8 @@ Từ mới được chia thành nhóm tối đa 3 Meaning (`introBatchSize`); lo
 4. `recording/scriptedPronunciation`
 5. `select/gloss` lần nữa, luôn với prompt audio (nghe từ rồi chọn nghĩa); từ không có audio thì dùng prompt text
 
+Đáp án sai của các bài `select` ở đây lấy trước từ các nghĩa **đã có `learn` card trong buổi**, thiếu mới lấy thêm từ kho chung. Nếu lấy hết từ kho chung thì chỉ đáp án đúng là thứ người học vừa thấy, nên chỉ cần nhận ra nó là chọn đúng. Không lấy nghĩa của step liền sau làm đáp án sai, vì như vậy step đó sẽ thành nhắc bài (`isPrimed`).
+
 Task ôn tập (due review) đứng trước phần từ mới.
 
 Phần học mới gồm **từ mới** trước, rồi **mở rộng**. Step practice (`new_practice`, `known_check`) của phần này có `newItemKind` như learn step của nghĩa đó.
@@ -1249,6 +1251,7 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
   - **Client chỉ tự plan tiếp daily khi `withheldReason == null`.** Mọi lý do khác thì đi thẳng tới màn kết quả.
 - Step ôn (`phase: "due_review"`) có thêm `sourceTopic: {id, name}`, tên đã localize. Từ tự thêm có tên "Từ của bạn" / "Your words".
 - Plan daily có thêm `reviewWords: [{wordId, meaningId, lemma, sourceTopic}]`, gồm đúng các từ plan này ôn, dùng cho màn "Ôn từ bạn đã học".
+  - Màn này chỉ hiện **số từ** (`reviewWords.length`) và **các chủ đề** (`sourceTopic.name` không trùng). **Không hiện `lemma`**: bài ôn ngay sau có thể là gõ từ hoặc ghép chữ, nên hiện chữ trước sẽ thành chép lại, mà server vẫn chấm là tự nhớ.
 
 ### 13.4 Commit
 

@@ -189,6 +189,28 @@ describe('New learning kinds', () => {
     expect(learns[1].card).not.toHaveProperty('syllables');
   });
 
+  it('a select offers the session\'s shown Meanings as wrong options, never the next step\'s answer', () => {
+    const batch = ['gather', 'borrow', 'choose'];
+    for (let seed = 1; seed < 30; seed += 1) {
+      let state = seed;
+      const rng = () => ((state = (state * 16807) % 2147483647) / 2147483647);
+      const steps = learn({ newTargets: batch.map(snapshot), rng });
+      steps.forEach((step, index) => {
+        if (step.kind !== 'task' || step.task.template !== TEMPLATE.SELECT) return;
+        const target = step.task.targets[0].meaningId!.slice(2);
+        const options = (step.task.clientPayload.options as { text: string }[]).map((o) => o.text);
+        const next = steps[index + 1];
+        const nextLemma = next?.kind === 'task' ? next.task.targets[0].meaningId?.slice(2) : undefined;
+        const expected = batch.filter((w) => w !== target && w !== nextLemma);
+        const asOption = (w: string) => (options.includes(w) || options.includes(`nghĩa ${w}`));
+        expect(expected.every(asOption)).toBe(true);
+        if (nextLemma && nextLemma !== target) expect(asOption(nextLemma)).toBe(false);
+      });
+      const recalls = steps.filter((s): s is PlannedTask => s.kind === 'task' && s.task.serverEvaluation.isFirstRecall === true);
+      expect(recalls.every((s) => !s.task.serverEvaluation.isPrimed)).toBe(true);
+    }
+  });
+
   it('a match never pairs two Meanings of one Word', () => {
     const sense = (id: string): MeaningSnapshot => ({ ...snapshot('bank'), meaningId: `m-${id}`, meaningText: `nghĩa ${id}` });
     for (let seed = 0; seed < 20; seed += 1) {

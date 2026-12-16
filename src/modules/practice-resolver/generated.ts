@@ -5,7 +5,7 @@ import { POLICY } from '../../config/policy';
 import { normalizeAnswer, splitGraphemes } from '../practice-evaluator/normalizer';
 import { Rng, shuffle } from '../session-planner/domain/interleave';
 import { resolveAudioUrl } from './asset-url';
-import { pickLookalikes } from './distractor-shape';
+import { lookalikeCutoff, pickLookalikes, shapeDistance } from './distractor-shape';
 import { copyFor } from './locale-copy';
 import {
   ClientPayload, DistractorView, MeaningSnapshot, Prompt, PronunciationView, ResolveContext, ResolvedTask, ServerEvaluation,
@@ -74,8 +74,16 @@ function buildOptions(correct: string, wrong: string[], rng: Rng) {
 }
 
 // Rejects same-Word and same-label candidates (C08) rather than risking an ambiguous question.
-function pickDistractors(values: string[], correct: string, rng: Rng) {
-  const wrong = pickLookalikes(values, (value) => value, correct, POLICY.newLearning.selectOptionCount - 1, rng);
+// `seen` options go first, unless their shape would stand out more than the pool's lookalikes (docs/FRONTEND_FLOW.md 5.2).
+function pickDistractors(values: string[], correct: string, rng: Rng, seen: string[] = []) {
+  const wanted = POLICY.newLearning.selectOptionCount - 1;
+  const cutoff = lookalikeCutoff(values, correct, wanted);
+  const fits = (value: string) => shapeDistance(value, correct) <= cutoff;
+  const fromSeen = shuffle([...new Set(seen)].filter((value) => value !== correct && fits(value)), rng).slice(0, wanted);
+  const rest = fromSeen.length < wanted
+    ? pickLookalikes(values.filter((value) => !fromSeen.includes(value)), (value) => value, correct, wanted - fromSeen.length, rng)
+    : [];
+  const wrong = [...fromSeen, ...rest];
   return wrong.length > 0 ? wrong : null;
 }
 
@@ -85,8 +93,13 @@ const othersOf = (target: MeaningSnapshot, pool: DistractorView[]) => {
   return pool.filter((d) => d.wordId !== target.wordId && d.lemma.trim().toLowerCase() !== lemma);
 };
 
-export function buildSelectGloss(target: MeaningSnapshot, pool: DistractorView[], promptType: PromptType, ctx: ResolveContext, rng: Rng) {
-  const wrong = pickDistractors(othersOf(target, pool).map((d) => d.meaningText), target.meaningText, rng);
+/** `seen`: Meanings the learner met this session, preferred as wrong options. */
+export function buildSelectGloss(
+  target: MeaningSnapshot, pool: DistractorView[], promptType: PromptType, ctx: ResolveContext, rng: Rng, seen: DistractorView[] = [],
+) {
+  const gloss = normalizeAnswer(target.meaningText);
+  const seenGlosses = othersOf(target, seen).filter((d) => normalizeAnswer(d.meaningText) !== gloss).map((d) => d.meaningText);
+  const wrong = pickDistractors(othersOf(target, pool).map((d) => d.meaningText), target.meaningText, rng, seenGlosses);
   if (!wrong) return null;
   const { options, correctOptionId } = buildOptions(target.meaningText, wrong, rng);
   const pronunciation = promptType === PROMPT_TYPE.AUDIO ? playablePronunciation(target, ctx) : null;
@@ -106,11 +119,11 @@ export function buildSelectGloss(target: MeaningSnapshot, pool: DistractorView[]
   });
 }
 
-export function buildSelectReverse(target: MeaningSnapshot, pool: DistractorView[], ctx: ResolveContext, rng: Rng) {
+export function buildSelectReverse(target: MeaningSnapshot, pool: DistractorView[], ctx: ResolveContext, rng: Rng, seen: DistractorView[] = []) {
   // A synonym with the same gloss would be a second right answer.
   const gloss = normalizeAnswer(target.meaningText);
-  const others = othersOf(target, pool).filter((d) => normalizeAnswer(d.meaningText) !== gloss);
-  const wrong = pickDistractors(others.map((d) => d.lemma), target.lemma, rng);
+  const othersIn = (views: DistractorView[]) => othersOf(target, views).filter((d) => normalizeAnswer(d.meaningText) !== gloss);
+  const wrong = pickDistractors(othersIn(pool).map((d) => d.lemma), target.lemma, rng, othersIn(seen).map((d) => d.lemma));
   if (!wrong) return null;
   const { options, correctOptionId } = buildOptions(target.lemma, wrong, rng);
   return assemble({
