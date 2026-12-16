@@ -382,6 +382,15 @@ export const NEW_WORD_OVERRIDE_MODES = Object.values(NEW_WORD_OVERRIDE_MODE);
 export const SESSION_SIZE_MODE = { AUTO: 'auto', FIXED: 'fixed' } as const;
 export type SessionSizeMode = (typeof SESSION_SIZE_MODE)[keyof typeof SESSION_SIZE_MODE];
 
+/** Why the pace allows this many new items (docs/adaptive-pacing.md §3). */
+export const PACE_REASON = { STEADY: 'steady', CATCHING_UP: 'catching_up', RECALL_BELOW_TARGET: 'recall_below_target' } as const;
+export type PaceReason = (typeof PACE_REASON)[keyof typeof PACE_REASON];
+
+/** The learner's one-tap answer after a Daily (docs/adaptive-pacing.md §4). */
+export const PERCEIVED_LOAD = { LIGHT: 'light', RIGHT: 'right', HEAVY: 'heavy' } as const;
+export type PerceivedLoad = (typeof PERCEIVED_LOAD)[keyof typeof PERCEIVED_LOAD];
+export const PERCEIVED_LOADS = Object.values(PERCEIVED_LOAD);
+
 export const NEW_WORDS_BLOCKED_REASON = { SCOPE_EXHAUSTED: 'scope_exhausted', CHECKPOINT_GATE: 'checkpoint_gate' } as const;
 export type NewWordsBlockedReason = (typeof NEW_WORDS_BLOCKED_REASON)[keyof typeof NEW_WORDS_BLOCKED_REASON];
 

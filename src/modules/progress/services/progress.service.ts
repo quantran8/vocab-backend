@@ -116,7 +116,7 @@ const wordSummary = (rows: MeaningRow[], meaningCount: number, ipaVaries: boolea
 });
 
 /** What the next Daily's `newTargets` would pick: expansion slots, filled by ready Words; auto mode spills the rest to new words. */
-function dailyNewItems(row: Sized<LearnHomeRow>, newWords: number, free: number | null) {
+function dailyNewItems(row: SizedRow, newWords: number, free: number | null) {
   const { sessionBudget, expandKnownWords } = row;
   const slots = sessionBudget && expandKnownWords ? sessionBudget.expansions : POLICY.wordProgress.maxExpansionsPerSession;
   const expansions = Math.min(row.expansionsReady, slots);
@@ -129,7 +129,7 @@ function dailyNewItems(row: Sized<LearnHomeRow>, newWords: number, free: number 
  * the chosen topics with new words left in the learner's order. `justCompletedTopicIds`: priority or ordered topics the
  * latest Daily finished, until the next Daily is planned.
  */
-function scopeOrderView({ organizedBy, sequential, topics, lastCompletedTopicIds }: LearnHomeRow) {
+function scopeOrderView({ organizedBy, sequential, topics, lastCompletedTopicIds }: Pick<LearnHomeRow, 'organizedBy' | 'sequential' | 'topics' | 'lastCompletedTopicIds'>) {
   const level = organizedBy === ORGANIZED_BY.LEVEL;
   const ordered = !level && sequential;
   const open = topics.filter((t) => t.position !== null && t.remainingNewWords > 0).sort((a, b) => a.position! - b.position!);
@@ -143,12 +143,16 @@ function scopeOrderView({ organizedBy, sequential, topics, lastCompletedTopicIds
   };
 }
 
-function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
+const round = (value: number, digits: number) => Math.round(value * 10 ** digits) / 10 ** digits;
+
+type SizedRow = Sized<Omit<LearnHomeRow, 'pace'>>;
+
+function learnHomeView(row: SizedRow, now: Date, plan: PlanView) {
   const order = scopeOrderView(row);
   const { organizedBy: _organizedBy, sequential: _sequential, lastCompletedTopicIds: _completed,
     remaining, pendingCustom, remainingNewWords, pendingCustomWords, remainingExpansions, expansionsReady: _ready, topics, dailyNewWordGoal,
     reviewsPerSession: chosenReviews, autoBalanceNewWords, overrideValue, overrideMode, overrideUntil, lastPromptedBacklog,
-    sessionMinutes, dailySpeaking, expandKnownWords: _expand, sessionBudget: _budget, ...counts } = row;
+    sessionMinutes, dailySpeaking, expandKnownWords: _expand, sessionBudget: _budget, weeklySessionGoal: _weekly, upcomingDue, pace, ...counts } = row;
   const backlog = counts.dueCount;
   const stored = overrideValue === null || overrideMode === null
     ? null
@@ -157,7 +161,7 @@ function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
   const free = freeRemaining(plan);
   // The budget counts Words, as the planner does.
   const budget = effectiveNewWords({
-    goal: dailyNewWordGoal, override, autoBalance: autoBalanceNewWords, backlog, remaining: remainingNewWords, pendingCustom: pendingCustomWords, freeRemaining: free, now,
+    goal: dailyNewWordGoal, override, autoBalance: autoBalanceNewWords, sustainable: pace.verdict?.newItems ?? null, remaining: remainingNewWords, pendingCustom: pendingCustomWords, freeRemaining: free, now,
   });
   const status = scopeStatus(remaining, remainingNewWords, budget.chosen, counts.checkpointSessionsRequired);
   const dueCap = reviewsPerSession(chosenReviews, dailyNewWordGoal);
@@ -180,7 +184,15 @@ function learnHomeView(row: Sized<LearnHomeRow>, now: Date, plan: PlanView) {
       // Review Load Choice is fixed-mode only: auto mode balances by time.
       promptChoice: sessionMinutes === null && shouldPromptChoice(backlog, lastPromptedBacklog),
     },
-    sessionSize: { mode: sizeMode(row), sessionMinutes, estimatedMinutes: estimateMinutes(content, dailySpeaking), content },
+    sessionSize: { mode: sizeMode(row), sessionMinutes, estimatedMinutes: estimateMinutes(pace.profile, content, dailySpeaking), content },
+    pace: {
+      reason: pace.verdict?.reason ?? null,
+      suggestedNewPerSession: pace.verdict?.newItems ?? null,
+      upcomingDue,
+      recallRate: round(pace.profile.recallRate, 2),
+      sessionsPerWeek: round(pace.profile.sessionsPerWeek, 1),
+      loadFactor: round(pace.profile.loadFactor, 2),
+    },
     // Free tier only: how many of its new words the learner has used.
     freeAllowance: plan.limits && { used: plan.limits.newWordsUsed, max: plan.limits.maxNewWords, remaining: free },
   };

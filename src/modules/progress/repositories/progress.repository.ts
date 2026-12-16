@@ -7,6 +7,8 @@ import { DB, Db } from '../../../db/db';
 import { MeaningOverride } from '../../practice-resolver/meaning-override';
 import { MeaningSnapshot } from '../../practice-resolver/task.types';
 import { needPracticeWordsSql, weakMeaningsSql, weakSince } from '../../review-load/repositories/weak-scope.sql';
+import { paceInputsSql, paceUpcomingSql } from '../../review-load/repositories/pace.sql';
+import type { PaceInputs } from '../../review-load/domain/pace';
 import {
   backlogSql, expansionCountsSql, pendingCustomSql, pendingCustomWordsSql, scopeCountsSql, scopeLevelSql, scopeWordsCte, tierRankSql,
 } from '../../review-load/repositories/review-scope.sql';
@@ -25,6 +27,7 @@ export type LearnHomeRow = {
   sessionMinutes: number | null; dailySpeaking: boolean; expandKnownWords: boolean;
   overrideValue: number | null; overrideMode: NewWordOverrideMode | null; overrideUntil: string | null;
   lastPromptedBacklog: number | null;
+  weeklySessionGoal: number; upcomingDue: number; pace: PaceInputs;
 };
 
 export type RawMeaningRow = {
@@ -75,6 +78,9 @@ export class ProgressRepository {
       WITH ${scopeWordsCte(userId, locale)}
       SELECT
         ${backlogSql(userId, locale, now)} AS "dueCount",
+        ${paceUpcomingSql(userId, locale, now)} AS "upcomingDue",
+        ${paceInputsSql(userId, now, sql`us.weekly_session_goal`)} AS pace,
+        us.weekly_session_goal::int AS "weeklySessionGoal",
         (SELECT count(*)::int FROM checkpoint_challenges
          WHERE user_id = ${userId}::uuid AND state = ${CHECKPOINT_STATE.AVAILABLE}) AS "checkpointAvailable",
         -- Legacy counter: no challenge is generated any more, so it stops at the goal.

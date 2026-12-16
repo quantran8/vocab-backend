@@ -14,7 +14,8 @@ export interface NewWordBudgetInput {
   goal: number;
   override: NewWordOverride | null;
   autoBalance: boolean;
-  backlog: number;
+  /** New words the learner's pace sustains (docs/adaptive-pacing.md); auto-balance caps the goal at it. */
+  sustainable: number | null;
   /** Unknown Words left in scope; expansions are never budgeted here. */
   remaining: number;
   /** Unknown Words in the learner's roadmap. */
@@ -33,7 +34,7 @@ export interface NewWordBudget {
   reason: NewWordReason;
 }
 
-const { backlogStatusThreshold, autoBalanceFloor, backlogPromptThreshold, backlogRepromptMultiplier, scopeLowWeeks } = POLICY.reviewLoad;
+const { backlogPromptThreshold, backlogRepromptMultiplier, scopeLowWeeks } = POLICY.reviewLoad;
 
 /** Reviews a daily session holds: the learner's choice, else the new-word goal, never below `followMin`. */
 export function reviewsPerSession(chosen: number | null, dailyNewWordGoal: number): number {
@@ -46,12 +47,7 @@ export function activeOverride(override: NewWordOverride | null, now: Date): New
   return override;
 }
 
-export function autoBalanced(goal: number, backlog: number): number {
-  if (backlog <= backlogStatusThreshold) return goal;
-  return Math.max(Math.min(goal, autoBalanceFloor), Math.round((goal * backlogStatusThreshold) / backlog));
-}
-
-/** E: override, then auto-balance, then goal; capped by what scope and custom words still hold, then by the free tier. */
+/** E: override, then auto-balance to the pace, then goal; capped by what scope and custom words still hold, then by the free tier. */
 export function effectiveNewWords(input: NewWordBudgetInput): NewWordBudget {
   if (input.reviewOnly) return { value: 0, chosen: 0, reason: NEW_WORD_REASON.REVIEW_ONLY };
   const override = activeOverride(input.override, input.now);
@@ -60,12 +56,9 @@ export function effectiveNewWords(input: NewWordBudgetInput): NewWordBudget {
   if (override) {
     chosen = Math.min(override.value, input.goal);
     reason = NEW_WORD_REASON.USER_OVERRIDE;
-  } else if (input.autoBalance) {
-    const balanced = autoBalanced(input.goal, input.backlog);
-    if (balanced < input.goal) {
-      chosen = balanced;
-      reason = NEW_WORD_REASON.AUTO_BALANCED;
-    }
+  } else if (input.autoBalance && input.sustainable !== null && input.sustainable < input.goal) {
+    chosen = input.sustainable;
+    reason = NEW_WORD_REASON.AUTO_BALANCED;
   }
   const available = input.remaining + input.pendingCustom;
   if (available === 0) return { value: 0, chosen, reason: NEW_WORD_REASON.SCOPE_EXHAUSTED };

@@ -13,6 +13,8 @@ export const ERROR = {
   SESSION_PAYLOAD_CONFLICT: { status: 409, retryable: false },
   SESSION_STALE: { status: 409, retryable: false },
   SESSION_EXPIRED: { status: 410, retryable: false },
+  // Feedback is only for a committed Daily.
+  SESSION_NOT_COMMITTED: { status: 409, retryable: false },
   INVALID_SUBMISSION: { status: 422, retryable: false },
   TASK_DATA_INVALID: { status: 422, retryable: false },
   VALIDATION_FAILED: { status: 400, retryable: false },

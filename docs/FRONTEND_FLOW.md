@@ -706,6 +706,7 @@ Mọi lỗi có dạng `{code, message, retryable, requestId}`, một số lỗi
 | 429  | `RATE_LIMITED`                                             | Quá nhiều request từ một IP (§2, §3.1). Báo user thử lại sau `details.retryAfterSeconds` giây |
 | 409  | `SESSION_PAYLOAD_CONFLICT`                                 | Session đã commit với dữ liệu khác. Gọi `commit-status`, đồng bộ trạng thái                   |
 | 409  | `SESSION_STALE`                                            | Session đã commit, hoặc một Meaning đã được học ở session khác. Bỏ session, plan lại          |
+| 409  | `SESSION_NOT_COMMITTED`                                    | Gửi feedback cho session chưa commit (§13.8). Commit trước                                    |
 | 410  | `SESSION_EXPIRED`                                          | Quá 72 giờ. Bỏ session, plan lại                                                              |
 | 413  | `PAYLOAD_TOO_LARGE`                                        | Audio vượt 2 MB                                                                               |
 | 422  | `INVALID_SUBMISSION`                                       | Events không hợp lệ hoặc thiếu kết quả, là lỗi của client. Kiểm tra mục 7 và 8                |
@@ -1205,7 +1206,7 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 - Scope (Collection + các Topic đã chọn) chỉ quyết định **từ mới**. Phần ôn của daily, Random "Tất cả" và Weak lấy mọi nghĩa đã học, trừ nghĩa chỉ thuộc Collection đang tạm dừng (§13.5).
 - Đổi scope không đổi tiến trình. Nghĩa đã học ở chỗ khác không bị dạy lại.
 
-### 13.2 `GET /v1/me/learn-home`: thêm ba khối
+### 13.2 `GET /v1/me/learn-home`: thêm bốn khối
 
 ```jsonc
 "scope": { "status": "ok | low | exhausted", "remainingNewMeanings": 14, "pendingCustomMeanings": 0, "sessionsLeftEstimate": 3,
@@ -1218,12 +1219,15 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
                 "override": { "value": 2, "mode": "until_date", "until": "2026-11-15T16:59:59.000Z" } /* hoặc null */,
                 "autoBalance": false, "promptChoice": true },
 "sessionSize": { "mode": "auto | fixed", "sessionMinutes": 10 /* null ở Tự chọn */, "estimatedMinutes": 9,
-                 "content": { "reviews": 10, "newWords": 2, "expansions": 2 } }
+                 "content": { "reviews": 10, "newWords": 2, "expansions": 2 } },
+"pace": { "reason": "steady | catching_up | recall_below_target", "suggestedNewPerSession": 3, "upcomingDue": 24,
+          "recallRate": 0.85, "sessionsPerWeek": 4.5, "loadFactor": 0.7 }
 ```
 
 - `sessionSize.content` là nội dung buổi daily kế tiếp đúng như planner sẽ chọn. Thẻ "Bài học hôm nay" hiển thị `newWords` và `expansions` từ đây ("2 từ mới · 2 nghĩa mới"). `expansions` chỉ đếm từ đã biết có thể mở rộng ngay (lộ trình riêng, hoặc từ đã nhớ chắc), mỗi từ một nghĩa. Ở Tự động, chỗ mở rộng không dùng hết được chuyển sang từ mới, nên `content.newWords` có thể lớn hơn `effectiveNewPerSession`.
 - `sessionSize.estimatedMinutes` là thời lượng ước tính của buổi daily kế tiếp (theo `content` và `dailySpeaking`). Tự chọn: hiện "≈ 12 phút". Tự động: hiện "Khoảng 10 phút" theo `sessionMinutes`; `estimatedMinutes` có thể nhỏ hơn khi không còn đủ nội dung. 0 khi không có gì để học.
 - Ở Tự động, `dueCap` và `effectiveNewPerSession` là phần chia của thời lượng (§13.7), `newWordReason: "goal"` nghĩa là theo thời lượng, `override` luôn `null`, `autoBalance` và `promptChoice` luôn `false`.
+- `pace` là nhịp học đo từ chính người học (§13.8). `suggestedNewPerSession` là số từ mới mỗi buổi mà nhịp đó gánh được, kèm `reason`. Ở Tự chọn, khi `dailyNewWordGoal` lớn hơn con số này, Home có thể gợi ý giảm ("Bạn đang nhớ 85%, nên học 3 từ mới mỗi buổi"). `null` khi chưa có số liệu daily. `upcomingDue`: số từ đến hạn trong 7 ngày tới. `loadFactor` < 1 nghĩa là user từng báo buổi học nặng.
 - `dueCount` bằng `reviewLoad.backlog`: chỉ đếm nghĩa thuộc diện ôn.
 - Đếm theo **từ** (dùng để hiển thị "Còn 12 từ mới · 3 nghĩa mở rộng"): `remainingNewWords` = số từ chưa biết còn nghĩa trong scope; `pendingCustomWords` = số từ chưa biết trong lộ trình riêng; `remainingExpansions` = số nghĩa chưa học của từ đã biết mà Daily có thể mở rộng (lộ trình riêng luôn tính; khi `expandKnownWords` bật thêm nghĩa lõi/thông dụng từ level user trở lên và nghĩa trong topic đang học), chưa xét từ đã nhớ chắc hay chưa. Theo từng topic: mở rộng là nghĩa chưa học của từ đã biết trong topic, bằng 0 khi toggle tắt. `remainingNewMeanings` / `pendingCustomMeanings` vẫn đếm theo nghĩa như cũ.
 - Bộ theo trình độ: `topics` là mọi topic của bộ (scope là cả bộ). `organizedBy`, `priorityTopicIds`, `sequential`, `sequence`, `justCompletedTopicIds`: xem §3.2.
@@ -1277,10 +1281,20 @@ Theo spec "Scope Completion & Review Load" v1.0. Mọi ngưỡng nằm trong `PO
 
 ### 13.7 Chế độ Tự động: chia thời lượng
 
-- Mỗi lần plan daily (và mỗi lần mở learn-home), server quy `sessionMinutes` ra số item bằng thời gian ước tính từng loại bài (`POLICY.sessionBudget`, giá trị thử nghiệm). Một từ ôn là một bài; một từ mới hoặc mở rộng là thẻ học + 4 bài; `dailySpeaking` bật (và `capabilities.microphone`) thì tính thêm phần ghi âm.
-- Thứ tự: **ôn đến hạn** trước, tối đa 60% thời lượng khi còn nội dung mới; **từ mới** ít nhất 2 khi scope còn; rồi **mở rộng** (tối đa 3); thời gian còn lại cho thêm từ mới (tối đa 20). Hết nội dung mới thì phần ôn lấy cả buổi. `reviewsPerSession` đã chọn vẫn là giới hạn trên của phần ôn.
-- Plan daily: `newWords.requested` là số từ mới theo thời lượng. Scope hết từ mới: `requested` là 2, `issued: 0`, `withheldReason: "scope_exhausted"`. Free limit vẫn cắt phần từ mới như Tự chọn (`free_limit`).
+- Mỗi lần plan daily (và mỗi lần mở learn-home), server quy `sessionMinutes` ra số item bằng **tốc độ thật của user** (§13.8): số giây một từ ôn, một từ mới. User mới dùng giá trị khởi đầu (`POLICY.sessionBudget.secondsPerStep`). `dailySpeaking` bật (và `capabilities.microphone`) thì tính thêm phần ghi âm. Thời lượng nhân với `pace.loadFactor`.
+- Thứ tự: **ôn đến hạn** trước, tối đa 60% thời lượng khi còn nội dung mới; rồi **từ mới và mở rộng**, không quá số mà nhịp học gánh được (`pace.suggestedNewPerSession`) và thời gian còn lại, ít nhất 1 khi scope còn. Phần thời gian nhịp học giữ lại không dồn sang ôn, nên buổi có thể ngắn hơn `sessionMinutes`. Hết nội dung mới thì phần ôn lấy cả buổi. `reviewsPerSession` đã chọn vẫn là giới hạn trên của phần ôn.
+- Plan daily: `newWords.requested` là số từ mới theo thời lượng. Scope hết từ mới: `requested` là 1, `issued: 0`, `withheldReason: "scope_exhausted"`. Free limit vẫn cắt phần từ mới như Tự chọn (`free_limit`).
 - Thời lượng chỉ là ước lượng ("khoảng"), không phải giới hạn cứng: client không đếm giờ, không cắt buổi.
+
+### 13.8 Nhịp học và câu hỏi sau buổi
+
+Chi tiết: `docs/adaptive-pacing.md`.
+
+- Mỗi lần commit daily, server ghi nhận thời gian từng bài (từ `elapsedMs`), tỉ lệ nhớ khi ôn và số buổi mỗi tuần. **Gửi `elapsedMs` cho mọi event**: thiếu ở bài nào thì phần thời gian của cả buổi bị bỏ qua.
+- Từ mới mỗi buổi (Tự động, hoặc Tự chọn có `autoBalanceNewWords`) không vượt số mà nhịp học gánh được: còn nợ ôn hơn sức một buổi thì chỉ 1 từ mới (`catching_up`), nhớ dưới 80% thì giảm (`recall_below_target`).
+- Màn kết quả daily hỏi một chạm: **"Buổi này: Nhẹ · Vừa · Nặng"**. Gửi `POST /v1/sessions/{sessionId}/feedback` `{"load": "light" | "right" | "heavy"}` → `200 {sessionId, load}`. Chỉ lần trả lời đầu được tính; gửi lại trả về câu trả lời đã lưu. Mỗi lần "Nặng" làm các buổi Tự động sau ngắn đi khoảng 30% (tối đa còn một nửa); "Nhẹ" chỉ trả lại phần đã giảm, không vượt thời lượng đã chọn.
+  - Lỗi: `409 SESSION_NOT_COMMITTED` (chưa commit), `422 INVALID_SUBMISSION` (không phải daily), `403 SESSION_NOT_OWNED`, `404`, `400` (sai `load`).
+  - Không bắt buộc: bỏ qua câu hỏi thì không gửi gì.
 
 ### 13.6 "Tôi biết từ này" (thử nghiệm, bật bằng `knownCheck: true`)
 

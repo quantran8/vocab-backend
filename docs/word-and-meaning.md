@@ -100,7 +100,7 @@ Hệ quả: user chọn 5 từ nhưng có buổi chỉ nhận 3 từ mới; "+5 
 ### Ưu tiên trong một buổi
 
 1. **Ôn đến hạn** trước: ôn đúng hạn mới giữ được trí nhớ. Ở Tự động, ôn chiếm tối đa `reviewShareMax` ngân sách thời gian khi scope còn từ mới; `reviewsPerSession` (nếu user đặt) vẫn là giới hạn trên.
-2. **Từ mới:** Tự chọn đúng X; Tự động lấy phần còn lại, tối thiểu `minNewWordsAuto` khi scope còn.
+2. **Từ mới:** Tự chọn đúng X; Tự động lấy phần còn lại trong giới hạn nhịp học của user (`docs/adaptive-pacing.md`), tối thiểu `minNewItems` khi scope còn.
 3. **Mở rộng:** nghĩa user chọn ("Học nghĩa này") trước, rồi theo toggle; ≤ `maxExpansionsPerSession`.
 4. **Scope hết từ mới:** mở rộng là toàn bộ phần học mới (vẫn theo toggle và giới hạn). `scope_exhausted` chỉ khi cả hai đều hết.
 
@@ -146,9 +146,9 @@ Mục tiêu là mỗi buổi. Học xong một buổi luôn plan được buổi
 | `masteryStabilityDays` | 21 |
 | `senseUnlockStabilityDays` | 7 |
 | `maxExpansionsPerSession` | 3 |
-| `minNewWordsAuto` | 2 |
+| `minNewItems` | 1, kể cả khi đang trả nợ ôn hoặc nhớ kém |
 | `reviewShareMax` | 0.6 |
-| Thời gian ước tính mỗi loại bài | tạm: thẻ học 20 s, `select` 6, `cloze_select` 9, `typing` 14, `fly_reorder` 11, `recording` 12 (`POLICY.sessionBudget`); cần đo |
+| Thời gian ước tính mỗi loại bài | giá trị khởi đầu: thẻ học 20 s, `select` 6, `cloze_select` 9, `typing` 14, `fly_reorder` 11, `recording` 12 (`POLICY.sessionBudget`); sau vài buổi được thay bằng tốc độ đo của từng user (`docs/adaptive-pacing.md`) |
 | `maxNewWordsAuto` | 20 |
 | Lựa chọn thời lượng | 5 · 10 · 15 phút |
 
@@ -185,4 +185,3 @@ Mục tiêu là mỗi buổi. Học xong một buổi luôn plan được buổi
 
 ## Còn mở
 
-- **Thời gian ước tính mỗi loại bài:** cần số đo thật trước khi bật chế độ Tự động. `raw_events` có dấu thời gian từng bài không, hay chỉ dùng được thời lượng cả session.

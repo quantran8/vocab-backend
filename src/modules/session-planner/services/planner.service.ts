@@ -186,7 +186,7 @@ export class PlannerService {
         goal: settings.dailyNewWordGoal,
         override: settings.override,
         autoBalance: settings.autoBalanceNewWords,
-        backlog: counts.backlog,
+        sustainable: settings.pace.verdict?.newItems ?? null,
         remaining: counts.remaining,
         pendingCustom: counts.pendingCustom,
         reviewOnly,

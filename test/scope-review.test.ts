@@ -145,14 +145,16 @@ describe('scope completion and review load', () => {
       await api('put', '/v1/me/settings').send({ reviewsPerSession: 51 }).expect(400);
     });
 
-    it('auto-balance lowers new words only when enabled', async () => {
+    it('auto-balance lowers new words to the pace only when enabled', async () => {
       await onboard(words(30));
       await learn(22);
       h.clock.advance(1000);
       await goal(5);
+      expect((await home()).reviewLoad).toMatchObject({ effectiveNewPerSession: 5, newWordReason: 'goal' });
       await api('put', '/v1/me/settings').send({ autoBalanceNewWords: true }).expect(200);
-      expect((await home()).reviewLoad).toMatchObject({ effectiveNewPerSession: 2, newWordReason: 'auto_balanced', autoBalance: true });
-      expect((await plan()).newWords).toEqual({ requested: 5, issued: 2, expansions: 0, withheldReason: 'auto_balanced' });
+      // 22 due against a 5-review session: catching up, so one new word (docs/adaptive-pacing.md §3).
+      expect((await home()).reviewLoad).toMatchObject({ effectiveNewPerSession: 1, newWordReason: 'auto_balanced', autoBalance: true });
+      expect((await plan()).newWords).toEqual({ requested: 5, issued: 1, expansions: 0, withheldReason: 'auto_balanced' });
     });
 
     it('review-only plans no new words, moves the schedule and takes no journey slot', async () => {

@@ -1,6 +1,7 @@
 import { eq, sql } from 'drizzle-orm';
 import { POLICY } from '../src/config/policy';
-import { userSettings } from '../src/db/schema';
+import { userLearningPace, userSettings } from '../src/db/schema';
+import { paceProfile } from '../src/modules/review-load/domain/pace';
 import { estimateMinutes, sessionBudget } from '../src/modules/review-load/domain/session-budget';
 import { CAPS, createHarness, Harness, seedWord } from './support/app';
 import { answers, learnIds } from './support/driver';
@@ -24,6 +25,12 @@ describe('session length (auto mode)', () => {
     const seeded = await h.seed('topic-a', words(n));
     await api('put', '/v1/me/levels').send({ proficiencyLevel: 'B1' }).expect(200);
     await api('put', '/v1/me/scope').send({ collectionId: seeded.collectionId, topicIds: [seeded.topicId] }).expect(200);
+  }
+  // The learner's pace as the server reads it; `attendance` is what the last 28 days hold.
+  async function pace(attendance = { sessions: 0, historyDays: 0 }) {
+    const [stored] = await h.db.select().from(userLearningPace);
+    const { weeklySessionGoal } = await h.first(userSettings);
+    return paceProfile({ stored: stored ?? null, attendance, weeklySessionGoal });
   }
   async function learn(n: number) {
     await settings({ dailyNewWordGoal: n }).expect(200);
@@ -75,7 +82,8 @@ describe('session length (auto mode)', () => {
     it('with nothing due, fills the time with new words', async () => {
       await onboard(40);
       await settings({ sessionMinutes: 10 }).expect(200);
-      const expected = sessionBudget({ minutes: 10, dueAvailable: 0, newWordsAvailable: 40, expansions, speaking: false, reviewCap: null });
+      const starting = await pace();
+      const expected = sessionBudget({ minutes: 10, dueAvailable: 0, upcomingDue: 0, newWordsAvailable: 40, expansions, speaking: false, reviewCap: null, pace: starting });
       const p = await plan();
       // No Word is settled yet, so the expansion slots spill to new words.
       const issued = expected.newWords + expected.expansions;
@@ -84,7 +92,7 @@ describe('session length (auto mode)', () => {
 
       const view = await home();
       expect(view.sessionSize).toMatchObject({
-        mode: 'auto', sessionMinutes: 10, estimatedMinutes: estimateMinutes(expected, false),
+        mode: 'auto', sessionMinutes: 10, estimatedMinutes: estimateMinutes(starting, expected, false),
       });
       expect(view.reviewLoad).toMatchObject({ effectiveNewPerSession: expected.newWords, newWordReason: 'goal', dueCap: 0 });
       // The card shows what the plan issues, spill included.
@@ -92,14 +100,15 @@ describe('session length (auto mode)', () => {
     });
 
     it.each([
-      [5, 'a large backlog: reviews stop at their share and new words keep the minimum'],
+      [5, 'a large backlog: reviews stop at their share and one new word while catching up'],
       [15, 'a long session reviews the whole backlog'],
     ])('%i minutes, %s', async (minutes) => {
       await onboard(60);
       await learn(30);
       h.clock.advance(24 * 365);
       await settings({ sessionMinutes: minutes }).expect(200);
-      const expected = sessionBudget({ minutes, dueAvailable: 30, newWordsAvailable: 30, expansions, speaking: false, reviewCap: null });
+      const learner = await pace({ sessions: 0, historyDays: POLICY.pace.attendanceDays });
+      const expected = sessionBudget({ minutes, dueAvailable: 30, upcomingDue: 0, newWordsAvailable: 30, expansions, speaking: false, reviewCap: null, pace: learner });
       const p = await plan();
       expect(reviews(p)).toHaveLength(expected.reviews);
       // The seeded Words have one Meaning each, so expansion slots spill to new words.
@@ -107,7 +116,8 @@ describe('session length (auto mode)', () => {
       expect((await home()).reviewLoad).toMatchObject({ backlog: 30, dueCap: expected.reviews, effectiveNewPerSession: expected.newWords });
       if (minutes === 5) {
         expect(expected.reviews).toBeLessThan(30);
-        expect(expected.newWords).toBe(POLICY.sessionBudget.minNewWordsAuto);
+        expect(expected.newWords).toBe(POLICY.sessionBudget.minNewItems);
+        expect((await home()).pace).toMatchObject({ reason: 'catching_up', suggestedNewPerSession: POLICY.sessionBudget.minNewItems });
       } else {
         expect(expected.reviews).toBe(30);
       }
@@ -121,10 +131,12 @@ describe('session length (auto mode)', () => {
       expect(reviews(await plan())).toHaveLength(4);
 
       await settings({ reviewsPerSession: null, dailySpeaking: true }).expect(200);
-      const speaking = sessionBudget({ minutes: 5, dueAvailable: 30, newWordsAvailable: 30, expansions, speaking: true, reviewCap: null });
+      const learner = await pace({ sessions: 0, historyDays: POLICY.pace.attendanceDays });
+      const input = { minutes: 5, dueAvailable: 30, upcomingDue: 0, newWordsAvailable: 30, expansions, reviewCap: null, pace: learner };
+      const speaking = sessionBudget({ ...input, speaking: true });
       expect(reviews(await plan())).toHaveLength(speaking.reviews);
       // Without a microphone the plan has no recordings, so its budget leaves them out.
-      const silent = sessionBudget({ minutes: 5, dueAvailable: 30, newWordsAvailable: 30, expansions, speaking: false, reviewCap: null });
+      const silent = sessionBudget({ ...input, speaking: false });
       expect(speaking.reviews).toBeLessThan(silent.reviews);
       expect(reviews(await plan({ capabilities: { ...CAPS, microphone: false } }))).toHaveLength(silent.reviews);
     });
@@ -133,7 +145,7 @@ describe('session length (auto mode)', () => {
       await onboard(3);
       await learn(3);
       await settings({ sessionMinutes: 5 }).expect(200);
-      expect((await plan()).newWords).toEqual({ requested: POLICY.sessionBudget.minNewWordsAuto, issued: 0, expansions: 0, withheldReason: 'scope_exhausted' });
+      expect((await plan()).newWords).toEqual({ requested: POLICY.sessionBudget.minNewItems, issued: 0, expansions: 0, withheldReason: 'scope_exhausted' });
     });
 
     it('fixed mode is unchanged and shows an estimate', async () => {
@@ -141,7 +153,7 @@ describe('session length (auto mode)', () => {
       await settings({ dailyNewWordGoal: 5 }).expect(200);
       expect((await plan()).newWords).toEqual({ requested: 5, issued: 5, expansions: 0, withheldReason: null });
       expect((await home()).sessionSize).toMatchObject({
-        mode: 'fixed', sessionMinutes: null, estimatedMinutes: estimateMinutes({ reviews: 0, newWords: 5, expansions: 0 }, false),
+        mode: 'fixed', sessionMinutes: null, estimatedMinutes: estimateMinutes(await pace(), { reviews: 0, newWords: 5, expansions: 0 }, false),
       });
     });
   });
