@@ -15,6 +15,10 @@ describe('custom word text', () => {
     expect(locateTarget('She RAN home.', 'ran')).toEqual({ start: 4, end: 7 });
     expect(locateTarget('She ran home.', 'walked')).toBeNull();
     expect(locateTarget('She ran home.', '  ')).toBeNull();
+    expect(locateTarget('I bought gold. We go now.', 'go')).toEqual({ start: 18, end: 20 });
+    expect(locateTarget('She is running and tries again.', 'run')).toEqual({ start: 7, end: 14 });
+    expect(locateTarget('She tried hard.', 'try')).toEqual({ start: 4, end: 9 });
+    expect(locateTarget('We went home.', 'go')).toBeNull();
   });
 
   it('strips the delimiters editors type around IPA', () => {

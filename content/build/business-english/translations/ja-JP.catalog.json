@@ -1,0 +1,49 @@
+{
+  "sourceHash": "3e6cdc1965f5e5ec",
+  "collection": {
+    "title": "ビジネス英語",
+    "description": "仕事、お金、市場、貿易に関する単語（B1〜C1）。"
+  },
+  "topics": {
+    "money-finance": {
+      "title": "お金と金融",
+      "description": "口座、投資、銀行、税金。"
+    },
+    "markets-economy": {
+      "title": "市場と経済",
+      "description": "経済や市場の浮き沈み。"
+    },
+    "sales-marketing": {
+      "title": "営業とマーケティング",
+      "description": "顧客、ブランド、販売、広告。"
+    },
+    "companies-management": {
+      "title": "企業と経営",
+      "description": "企業の所有、運営、組織のしくみ。"
+    },
+    "work-careers": {
+      "title": "仕事とキャリア",
+      "description": "職業、採用、給与、働き方。"
+    },
+    "law-contracts": {
+      "title": "法律と契約",
+      "description": "合意、規則、権利、紛争。"
+    },
+    "government-policy": {
+      "title": "政府と政策",
+      "description": "政府、公共政策とビジネスへの影響。"
+    },
+    "trade-operations": {
+      "title": "貿易と業務",
+      "description": "製品の製造、輸送、配送。"
+    },
+    "meetings-communication": {
+      "title": "会議とコミュニケーション",
+      "description": "会議、交渉、報告書、プレゼンテーション。"
+    },
+    "planning-analysis": {
+      "title": "計画と分析",
+      "description": "データ、リスク、目標、意思決定。"
+    }
+  }
+}

@@ -67,6 +67,8 @@ export const userSettings = pgTable('user_settings', {
   dailySpeaking: boolean('daily_speaking').notNull().default(false),
   /** Daily may teach further meanings of words already known and settled. */
   expandKnownWords: boolean('expand_known_words').notNull().default(true),
+  /** "Share usage data": product analytics only when true; null = never answered. */
+  shareUsageData: boolean('share_usage_data'),
 });
 
 // Written by a trigger on user_settings (drizzle/0037_weekly_goal_changes.sql).

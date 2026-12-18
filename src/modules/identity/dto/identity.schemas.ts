@@ -34,6 +34,8 @@ export const settingsSchema = z
     dailySpeaking: z.boolean().optional(),
     // Daily may add further Meanings of known, settled Words (docs/word-and-meaning.md).
     expandKnownWords: z.boolean().optional(),
+    // "Share usage data": the server sends product analytics only when true.
+    shareUsageData: z.boolean().optional(),
   })
   .refine((value) => Object.keys(value).length > 0, 'No settings provided')
   .refine((value) => value.sessionMinutes === undefined || value.dailyNewWordGoal === undefined, {

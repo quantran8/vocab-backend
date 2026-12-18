@@ -1,0 +1,73 @@
+{
+  "sourceHash": "1547cc777ce1b8dd",
+  "collection": {
+    "title": "TOEIC शब्दावली",
+    "description": "TOEIC लिसनिंग और रीडिंग में आने वाली दफ़्तर, व्यापार और यात्रा की स्थितियों के शब्द, A2 से C1 तक।"
+  },
+  "topics": {
+    "office-documents": {
+      "title": "ऑफ़िस और दस्तावेज़",
+      "description": "फ़ाइलें, फ़ॉर्म, ऑफ़िस का सामान और रोज़ के दफ़्तरी काम।"
+    },
+    "meetings-communication": {
+      "title": "मीटिंग और बातचीत",
+      "description": "मीटिंग, प्रेज़ेंटेशन, अनुरोध और जवाब।"
+    },
+    "hiring-careers": {
+      "title": "भर्ती और करियर",
+      "description": "नौकरी के आवेदन, वेतन, ट्रेनिंग और पदोन्नति।"
+    },
+    "management-strategy": {
+      "title": "प्रबंधन और रणनीति",
+      "description": "कंपनी चलाना, योजना बनाना और विकास।"
+    },
+    "sales-marketing": {
+      "title": "सेल्स और मार्केटिंग",
+      "description": "ग्राहक, विज्ञापन और प्रमोशन।"
+    },
+    "shopping-orders": {
+      "title": "ख़रीदारी और ऑर्डर",
+      "description": "ऑर्डर, क़ीमतें, रिफ़ंड और ग्राहक सेवा।"
+    },
+    "shipping-production": {
+      "title": "शिपिंग और उत्पादन",
+      "description": "सामान बनाना, रखना और पहुँचाना।"
+    },
+    "finance-banking": {
+      "title": "वित्त और बैंकिंग",
+      "description": "बजट, खाते, लोन और निवेश।"
+    },
+    "travel-transport": {
+      "title": "यात्रा और परिवहन",
+      "description": "उड़ानें, बुकिंग, ट्रैफ़िक और रोज़ का आना-जाना।"
+    },
+    "dining-hospitality-events": {
+      "title": "खान-पान, होटल और इवेंट",
+      "description": "रेस्टोरेंट, होटल, पार्टियाँ और शो।"
+    },
+    "property-maintenance": {
+      "title": "प्रॉपर्टी और रखरखाव",
+      "description": "इमारतें, किराया, मरम्मत और निर्माण।"
+    },
+    "contracts-rules": {
+      "title": "अनुबंध, नियम और सुरक्षा",
+      "description": "समझौते, नीतियाँ, अनुमति और सुरक्षा।"
+    },
+    "technology-media": {
+      "title": "टेक्नोलॉजी और मीडिया",
+      "description": "डिवाइस, सॉफ़्टवेयर, रिसर्च और प्रेस।"
+    },
+    "health-daily-life": {
+      "title": "स्वास्थ्य और समुदाय",
+      "description": "स्वास्थ्य सेवा, मौसम, स्थानीय जीवन और पर्यावरण।"
+    },
+    "linking-time": {
+      "title": "जोड़ने वाले और समय के शब्द",
+      "description": "विचारों को जोड़ना और यह बताना कि कुछ कब या कितनी बार होता है।"
+    },
+    "degree-description": {
+      "title": "मात्रा और वर्णन",
+      "description": "यह बताना कि कुछ कितना है, कितना अच्छा है और कैसा है।"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "sourceHash": "1547cc777ce1b8dd",
+  "collection": {
+    "title": "TOEIC英単語",
+    "description": "TOEICリスニング＆リーディングに出る職場・ビジネス・旅行の場面の単語を、A2からC1まで収録しています。"
+  },
+  "topics": {
+    "office-documents": {
+      "title": "オフィス・書類",
+      "description": "ファイル、申込用紙、備品、日常のオフィス業務。"
+    },
+    "meetings-communication": {
+      "title": "会議・コミュニケーション",
+      "description": "会議、プレゼンテーション、依頼、返答。"
+    },
+    "hiring-careers": {
+      "title": "採用・キャリア",
+      "description": "求人への応募、給与、研修、昇進。"
+    },
+    "management-strategy": {
+      "title": "経営・戦略",
+      "description": "会社の経営、計画、成長。"
+    },
+    "sales-marketing": {
+      "title": "営業・マーケティング",
+      "description": "顧客、広告、販売促進。"
+    },
+    "shopping-orders": {
+      "title": "買い物・注文",
+      "description": "注文、価格、返金、カスタマーサービス。"
+    },
+    "shipping-production": {
+      "title": "配送・生産",
+      "description": "商品の製造、保管、配送。"
+    },
+    "finance-banking": {
+      "title": "金融・銀行",
+      "description": "予算、口座、ローン、投資。"
+    },
+    "travel-transport": {
+      "title": "旅行・交通",
+      "description": "フライト、予約、交通、通勤。"
+    },
+    "dining-hospitality-events": {
+      "title": "食事・ホテル・イベント",
+      "description": "レストラン、ホテル、パーティー、ショー。"
+    },
+    "property-maintenance": {
+      "title": "不動産・メンテナンス",
+      "description": "建物、賃貸、修理、建設。"
+    },
+    "contracts-rules": {
+      "title": "契約・規則・安全",
+      "description": "契約、方針、許可、安全。"
+    },
+    "technology-media": {
+      "title": "テクノロジー・メディア",
+      "description": "機器、ソフトウェア、研究、報道。"
+    },
+    "health-daily-life": {
+      "title": "健康・地域社会",
+      "description": "医療、天気、地域の暮らし、環境。"
+    },
+    "linking-time": {
+      "title": "つなぎ言葉・時の表現",
+      "description": "考えをつなぐ言葉や、時期・頻度を表す言葉。"
+    },
+    "degree-description": {
+      "title": "程度・描写",
+      "description": "量や程度、出来ばえ、物事の様子を表す言葉。"
+    }
+  }
+}

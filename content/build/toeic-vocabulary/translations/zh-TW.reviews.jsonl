@@ -1,0 +1,103 @@
+{"key":"01a2750b-88bf-7ccd-b232-18eecfe522d1","sourceHash":"39baabb0070adfae","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c4-779b-b669-f3ecd5a57ce9","sourceHash":"ba6642b6c0229bdf","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c5-708c-932f-4f05803996b1","sourceHash":"eeccc3af9579d484","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c7-72a8-8276-b4ee6666a8a9","sourceHash":"11962f6d7e29d73b","problems":[],"model":"claude-code"}
+{"key":"01a27511-b14b-7ed0-8583-8d256de2c903","sourceHash":"72cffb4a1563031a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c8-7988-bd4e-49c738afa20c","sourceHash":"d16065072bf26f9e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c9-753a-b1c8-363f80bf4501","sourceHash":"ca779046f7b30ecf","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ca-7c17-9560-966099ee6027","sourceHash":"d794fa5035b6407a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cb-7b97-94f4-719501981883","sourceHash":"f4456455605b00b1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ce-7bbb-bec9-fb08682a1588","sourceHash":"a64638157c670c28","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cf-7701-a7bb-8f7020909a9a","sourceHash":"e85add2a39513d89","problems":[{"kind":"definition","note":"\"最發達的理念、方法\" is a wrong collocation: 發達 describes economies, industries or muscles, not ideas or methods. Better: \"採用最新、最前沿的理念、方法或設備的。\""}],"model":"claude-code"}
+{"key":"01a2750b-88d1-7b0f-a171-fc23a3b218ac","sourceHash":"05ffac3e0b1d8411","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d3-720d-a379-ec8a3c3cbd24","sourceHash":"4ff9a3cdf5d36a0a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d5-7855-a230-9fd6a53e3f39","sourceHash":"741db8a64a40fea1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d7-79ca-83c9-6891b4e1af73","sourceHash":"8e0f104dffe6b161","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d9-76f7-a62d-fdb2c93730cf","sourceHash":"3d7832a674647afd","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e0-7ee2-99af-ec24597dee7f","sourceHash":"f65fb05dd2504dc6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e2-7f08-82b1-bc62cf0a9dbf","sourceHash":"9739441643714b12","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e3-71c0-8d5d-926b5190a1ce","sourceHash":"9bd2678197124234","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e5-72a2-8481-d927e009e08c","sourceHash":"ec38aa5919123d50","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e6-743d-9ad8-f13bacc11758","sourceHash":"a021428d830321af","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e7-712b-9c58-2e53467f42fc","sourceHash":"85d280dd001dc526","problems":[{"kind":"example","note":"Example 2: \"完全合格的技師\" is a calque of \"fully qualified\". Better: \"我們修車廠的所有維修工作都由具備專業資格的技師完成。\""}],"model":"claude-code"}
+{"key":"01a2750b-88e9-7097-9278-4fabb3b24b02","sourceHash":"c7a6f70422fc6255","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88eb-73bd-b732-f7739bc7ba99","sourceHash":"30e8284058ec2f83","problems":[{"kind":"example","note":"Example 1: in Taiwan 建商 is a property developer (it is the equivalent on the card for \"developer\"), not the construction firm that bids to build a hospital. Better: \"幾家營造公司計劃今年春天投標新醫院的工程。\""}],"model":"claude-code"}
+{"key":"01a2750b-88ec-786f-867d-2512c654f7ba","sourceHash":"8b1ff5ffe17dc857","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ed-797e-b98a-8f02ced84dc8","sourceHash":"cbc0aeef565ca921","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ef-7df6-9134-64295d9fc6d4","sourceHash":"bc34234eb11691bf","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f1-7902-8832-60db7ad499a3","sourceHash":"04ac789b4d5280f7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f3-7e11-9af4-2eb9a8fa26e5","sourceHash":"2330ce6e89fec2a7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f5-7e3a-8227-91c7afd644ec","sourceHash":"ddf3ad3b9090de8d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f7-72ac-bb92-06d6f4f4e0df","sourceHash":"e8dc3f81fab4dbf1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fc-7d4d-b55d-432d72dcc7b7","sourceHash":"9826c996d1c82d6a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fe-784e-a919-c660291a0c6d","sourceHash":"8086c318206dfe32","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ff-7bd0-8bcf-019bb9730609","sourceHash":"4384c68eb388e24c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8900-736c-a4fa-036c40cdf629","sourceHash":"2a09cf980bdd0583","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8902-7543-b7cc-6b44b408428a","sourceHash":"02187a4ef20a143d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8903-7528-b556-85180f548a43","sourceHash":"9b6b5e87389f40b8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8904-7c6a-80e1-ec22f6639251","sourceHash":"e35db8fb83186396","problems":[{"kind":"unnatural","note":"\"僅僅\" means \"merely, no more than\", not \"only for this group\"; it cannot be used in either example, which rightly say 僅供 and 專供. Better: \"專門，僅限，獨家\"."}],"model":"claude-code"}
+{"key":"01a2750b-8905-7ed7-8309-700eecedccbc","sourceHash":"0d15fd63f880c770","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e17533ce4e1","sourceHash":"a0804900928eb8a3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e1aaf77354e","sourceHash":"42ed6a5c7a5d813e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8909-78f5-9ab9-9abd720d536e","sourceHash":"59207526be7400b3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890a-7e82-bd1a-f4c1b3b0c0c3","sourceHash":"22ad441f93131816","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890c-7312-bf2d-76bec2929342","sourceHash":"2fdea100c6002500","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890d-7b60-9262-ed935dfdc32a","sourceHash":"d89eb42ceefb2848","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890e-7bc6-905f-e1cea8279dce","sourceHash":"cb4e2501ad29a8f9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8910-78cc-8748-772b3810a084","sourceHash":"795b1f68c7b437df","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8915-7e13-a4f2-7ec80313d250","sourceHash":"f4de1ef76ebe07ba","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8925-7ecf-b371-593fbdf240ac","sourceHash":"5e22d2d9beb6908d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8927-7279-b765-b869af77f41e","sourceHash":"69d42dc8c3103340","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8928-7e80-816c-558d8e5ba003","sourceHash":"dd2eea60e0fa360e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892a-7119-8023-57c2c27c5d39","sourceHash":"b9fc152109f35636","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892c-7c0e-8f43-2b52a7e3517e","sourceHash":"c31470d0e9bdd278","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892d-70a8-9c0c-457ea6a1f4fd","sourceHash":"db83f82465f9498d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8933-7f82-8b0d-cfa90a9c1e5f","sourceHash":"d99d512800421ce1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8935-7944-94e7-aeb257ea9767","sourceHash":"1867bbc5c308fb8f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8936-7916-869e-5bc0be71b163","sourceHash":"2a937c40b95b0cff","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8937-7f31-903d-d25110a65494","sourceHash":"acbfc3e9c9594775","problems":[{"kind":"example","note":"Example 2: \"等待講者能在5月5日前來的確認\" is a calque with a heavy modifier, and \"5月5日前來\" can be misread as \"come before May 5\". Better: \"我們仍在等待講者確認能在5月5日到場。\""}],"model":"claude-code"}
+{"key":"01a2750b-8939-7578-ae74-5517241e965f","sourceHash":"b5cdf54daa6c22de","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893a-7be2-81da-7bf21ffa3f2f","sourceHash":"e4455be26a4a4fac","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893b-7cb8-925f-6dc84a86f086","sourceHash":"39fe4eb1ca4e9bd7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893c-707a-b8da-cf9bc5c51bae","sourceHash":"95861f56b0cc0f8b","problems":[{"kind":"unnatural","note":"\"全國範圍的\" is mainland-style wording and not used as an adjective in Taiwan; both examples use 全國性的. Better: \"全國性的，遍及全國的\"."}],"model":"claude-code"}
+{"key":"01a2750b-893e-78cc-878e-5ee0c1735bd2","sourceHash":"d6dd2271bc3ec9da","problems":[],"model":"claude-code"}
+{"key":"01a27511-b164-78a6-90a6-ce2e751c536d","sourceHash":"277888e3b4ba624e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8940-7ac1-902d-b3e33ce34210","sourceHash":"7d18cd765ce6701f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8941-74cf-94a5-ba81e084d4af","sourceHash":"2adb150b0837b661","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8942-7fe0-bf0d-5fd978e33bbc","sourceHash":"fe1a8fddb0889bb3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8944-7489-a71f-b11e246bbd6a","sourceHash":"c671b8bec700fec1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8945-7b46-9f5a-c851095b8f73","sourceHash":"b8814ca594d20a53","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894a-76ea-acc9-7f3169f59a1d","sourceHash":"52efdfe73280da62","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894c-7721-baf2-4636007e1453","sourceHash":"31680d5ca2ff0973","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894d-7f82-b06a-e6b3cdffd62a","sourceHash":"8008704dec56d0ca","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894f-72ec-8e7c-4efe21815328","sourceHash":"93fc89abf0790fb8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8951-7081-a7ab-f34fe786ed4d","sourceHash":"25ad57ad1790d546","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8952-78e0-b7c3-3069b60eda08","sourceHash":"28f15bc3730944a0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8954-718a-8547-8b57d796e2b6","sourceHash":"7ce4576d7116629b","problems":[{"kind":"example","note":"Example 2: \"並透過郵寄收到\" is translated word for word and leaves the verb without an object. Better: \"有5,000多人訂閱這本雜誌，雜誌會郵寄到府。\""}],"model":"claude-code"}
+{"key":"01a2750b-8956-7ecb-a25e-966d0f0f124f","sourceHash":"6e35a2ede1f5eb3e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8957-7616-80d0-c4fe6704a130","sourceHash":"de9793d476aa6228","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8958-7a01-a22e-fd678be8f1b5","sourceHash":"44c5da7ac62ba3f6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895a-7d97-9319-ca54b977beb4","sourceHash":"55fd8d6786e65b0f","problems":[{"kind":"example","note":"Example 1: \"季度報告\" is mainland wording; a company's quarterly report is 季報 in Taiwan. Better: \"季報顯示，1月至3月期間利潤有所成長。\""}],"model":"claude-code"}
+{"key":"01a2750b-895c-7b5e-a6cd-4db11fd903f9","sourceHash":"a51b419f42a70227","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895d-7f77-827f-4713a87d229d","sourceHash":"ebeee512142c58d7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895f-77c0-b4c8-864c4c541972","sourceHash":"f6cb7bbe82ed874b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8960-7427-9e7b-d4c7dcf29832","sourceHash":"5336693799d14569","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8962-7808-84b3-c31d88ae5ebf","sourceHash":"5a6e384ed9a3777a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8967-77b3-abc2-af917ace968c","sourceHash":"bb0076a4f8048401","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8968-7e2a-b8a1-c8a06670908e","sourceHash":"ca5a4801c9b5f18e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896a-7e6e-b437-c5a18272e728","sourceHash":"d6bc92be6a2dc697","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896b-7391-9a09-b513a6e5ba62","sourceHash":"d7d3374b3e3a5e0b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896d-7bfa-a9e5-2c8610a0cbc6","sourceHash":"84dc7bb9cfdc53de","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896e-754d-9cb2-eec61d29a4d2","sourceHash":"79cce3dbe96269c9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8970-734c-b7a5-b237599e5abe","sourceHash":"4de5cbc7ffe21598","problems":[{"kind":"example","note":"Example 1: \"工作坊是非強制參加的\" is not natural Chinese. Better: \"星期五的工作坊可自由參加，有興趣再來即可。\""}],"model":"claude-code"}
+{"key":"01a2750b-88ce-7bbb-bec9-fb08682a1588","sourceHash":"a64638157c670c28","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cf-7701-a7bb-8f7020909a9a","sourceHash":"7e97d6891ac5087e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e7-712b-9c58-2e53467f42fc","sourceHash":"b27cec6359e9561c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e9-7097-9278-4fabb3b24b02","sourceHash":"c7a6f70422fc6255","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88eb-73bd-b732-f7739bc7ba99","sourceHash":"d086fd0d35cd3dbf","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8904-7c6a-80e1-ec22f6639251","sourceHash":"6b6c8093fd8274d2","problems":[{"kind":"definition","note":"The sentence has no verb after 只為/只由, so it is incomplete: \"只為或只由特定的人、群體、地點或事物，而不包括其他。\" Better: \"僅供特定的人、群體、地點或事物使用，或僅由其進行，而不包括其他。\""}],"model":"claude-code"}
+{"key":"01a2750b-8937-7f31-903d-d25110a65494","sourceHash":"7746414744a8f714","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893c-707a-b8da-cf9bc5c51bae","sourceHash":"92f98c06f499f5d6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8954-718a-8547-8b57d796e2b6","sourceHash":"18150d3e1166b1cf","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895a-7d97-9319-ca54b977beb4","sourceHash":"f41ba13b7b3a3add","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8970-734c-b7a5-b237599e5abe","sourceHash":"5e5ce2faa24c913c","problems":[],"model":"claude-code"}

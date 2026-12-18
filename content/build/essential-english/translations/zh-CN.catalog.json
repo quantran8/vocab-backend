@@ -1,0 +1,113 @@
+{
+  "sourceHash": "5043ad42a5106d47",
+  "collection": {
+    "title": "核心英语",
+    "description": "日常英语中最实用的 2800 个单词，难度从 A1 到 B2。"
+  },
+  "topics": {
+    "people-family": {
+      "title": "人物与家庭",
+      "description": "家人、朋友和身边的人。"
+    },
+    "relationships": {
+      "title": "人际关系与社交",
+      "description": "结识、帮助他人以及与人相处。"
+    },
+    "feelings-character": {
+      "title": "情感与性格",
+      "description": "情绪、心情和人的性格特点。"
+    },
+    "body-health": {
+      "title": "身体与健康",
+      "description": "身体、疾病、健身和护理。"
+    },
+    "home-daily-life": {
+      "title": "居家与日常",
+      "description": "房间、家具、家务和居家的一天。"
+    },
+    "food-drink": {
+      "title": "饮食",
+      "description": "三餐、烹饪、口味和餐馆。"
+    },
+    "clothes-appearance": {
+      "title": "服装与外貌",
+      "description": "人们的穿着和长相。"
+    },
+    "shopping-money": {
+      "title": "购物与金钱",
+      "description": "购买、付款、价格和个人财务。"
+    },
+    "work-jobs": {
+      "title": "工作与职业",
+      "description": "职位、工作场所和职业发展。"
+    },
+    "business-economy": {
+      "title": "商业与经济",
+      "description": "公司、贸易、市场和经济。"
+    },
+    "school-learning": {
+      "title": "学校与学习",
+      "description": "学业、课堂、考试和知识。"
+    },
+    "communication": {
+      "title": "交谈与沟通",
+      "description": "说话、写作、提问和解释。"
+    },
+    "thinking-opinions": {
+      "title": "思考与观点",
+      "description": "想法、信念、决定和认知。"
+    },
+    "travel-transport": {
+      "title": "旅行与交通",
+      "description": "出行、车辆、道路和假期。"
+    },
+    "places-buildings": {
+      "title": "地点与建筑",
+      "description": "城镇、城市、国家和建筑物。"
+    },
+    "nature-weather": {
+      "title": "自然、动物与天气",
+      "description": "自然界、动物、植物和天气。"
+    },
+    "science-technology": {
+      "title": "科学与技术",
+      "description": "计算机、互联网、机器和科学。"
+    },
+    "media-arts": {
+      "title": "媒体、艺术与娱乐",
+      "description": "音乐、电影、书籍、新闻和艺术。"
+    },
+    "sports-free-time": {
+      "title": "运动与休闲",
+      "description": "游戏、体育、爱好和娱乐。"
+    },
+    "society-law": {
+      "title": "社会、法律与政府",
+      "description": "政府、法规、犯罪和公共生活。"
+    },
+    "time-events": {
+      "title": "时间与事件",
+      "description": "日子、日期、频率和事情发生的时间。"
+    },
+    "numbers-amounts": {
+      "title": "数字与数量",
+      "description": "数量、度量和比较。"
+    },
+    "position-movement": {
+      "title": "位置与移动",
+      "description": "事物在哪里、如何移动。"
+    },
+    "describing-things": {
+      "title": "描述事物",
+      "description": "大小、形状、质量和其他特征。"
+    },
+    "everyday-actions": {
+      "title": "日常动作",
+      "description": "表示做事、制作和使用物品的常用动词。"
+    },
+    "linking-words": {
+      "title": "连接词与功能词",
+      "description": "用来连接意思和句子的小词。"
+    }
+  }
+}

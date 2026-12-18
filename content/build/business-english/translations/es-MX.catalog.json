@@ -1,0 +1,49 @@
+{
+  "sourceHash": "3e6cdc1965f5e5ec",
+  "collection": {
+    "title": "Inglés de negocios",
+    "description": "Palabras sobre trabajo, dinero, mercados y comercio, del B1 al C1."
+  },
+  "topics": {
+    "money-finance": {
+      "title": "Dinero y finanzas",
+      "description": "Cuentas, inversión, banca e impuestos."
+    },
+    "markets-economy": {
+      "title": "Mercados y economía",
+      "description": "Cómo suben y bajan las economías y los mercados."
+    },
+    "sales-marketing": {
+      "title": "Ventas y marketing",
+      "description": "Clientes, marcas, ventas y publicidad."
+    },
+    "companies-management": {
+      "title": "Empresas y gestión",
+      "description": "Cómo se poseen, dirigen y organizan las empresas."
+    },
+    "work-careers": {
+      "title": "Trabajo y carrera",
+      "description": "Empleos, contratación, sueldos y vida laboral."
+    },
+    "law-contracts": {
+      "title": "Derecho y contratos",
+      "description": "Acuerdos, normas, derechos y disputas."
+    },
+    "government-policy": {
+      "title": "Gobierno y políticas",
+      "description": "Gobiernos, políticas públicas y su efecto en los negocios."
+    },
+    "trade-operations": {
+      "title": "Comercio y operaciones",
+      "description": "Fabricar, transportar y entregar mercancías."
+    },
+    "meetings-communication": {
+      "title": "Reuniones y comunicación",
+      "description": "Reuniones, negociación, informes y presentaciones."
+    },
+    "planning-analysis": {
+      "title": "Planificación y análisis",
+      "description": "Datos, riesgos, objetivos y decisiones."
+    }
+  }
+}

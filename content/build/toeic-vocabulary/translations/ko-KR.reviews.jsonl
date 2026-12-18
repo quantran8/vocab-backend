@@ -1,0 +1,103 @@
+{"key":"01a2750b-88bf-7ccd-b232-18eecfe522d1","sourceHash":"6aec38058bea2810","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c4-779b-b669-f3ecd5a57ce9","sourceHash":"ac310928317dd085","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c5-708c-932f-4f05803996b1","sourceHash":"7b7d06f1d7bf8e9e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c7-72a8-8276-b4ee6666a8a9","sourceHash":"f492272216f792f3","problems":[],"model":"claude-code"}
+{"key":"01a27511-b14b-7ed0-8583-8d256de2c903","sourceHash":"deea9c43d9202d2c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c8-7988-bd4e-49c738afa20c","sourceHash":"7a1754c64d727001","problems":[{"kind":"example","note":"Example 2: 「휴가 신청은 관리자의 승인을 조건으로 해요」 is translationese; it is the leave, not the application, that depends on approval. Better: 「휴가는 관리자의 승인을 조건으로 허용돼요.」"}],"model":"claude-code"}
+{"key":"01a2750b-88c9-753a-b1c8-363f80bf4501","sourceHash":"868fd733fc4f16a7","problems":[{"kind":"unnatural","note":"「채용 자리」 is not a set Korean expression, and 「일자리」 alone is just 'job'. The usual word for an unfilled post is 「공석」. Better meaningText: 「(채용 중인) 일자리, 공석」"}],"model":"claude-code"}
+{"key":"01a2750b-88ca-7c17-9560-966099ee6027","sourceHash":"edd388a204093cb3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cb-7b97-94f4-719501981883","sourceHash":"46b9c89b83835dc3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ce-7bbb-bec9-fb08682a1588","sourceHash":"5a051b1314cf53b2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cf-7701-a7bb-8f7020909a9a","sourceHash":"5da55a82c5bbb141","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d1-7b0f-a171-fc23a3b218ac","sourceHash":"6a20f6fc4f7300d2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d3-720d-a379-ec8a3c3cbd24","sourceHash":"0734f4f5ea16d7f0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d5-7855-a230-9fd6a53e3f39","sourceHash":"31f0d5a7c6040809","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d7-79ca-83c9-6891b4e1af73","sourceHash":"f01551c33ef006da","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d9-76f7-a62d-fdb2c93730cf","sourceHash":"3766c360e78c7d99","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e0-7ee2-99af-ec24597dee7f","sourceHash":"6f937b2ee0cf6b63","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e2-7f08-82b1-bc62cf0a9dbf","sourceHash":"c6f169f96f7b274e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e3-71c0-8d5d-926b5190a1ce","sourceHash":"796d1d8328a8b05e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e5-72a2-8481-d927e009e08c","sourceHash":"5ca7de42d12a1996","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e6-743d-9ad8-f13bacc11758","sourceHash":"942785e79594cdc0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e7-712b-9c58-2e53467f42fc","sourceHash":"7e76d5dadd287e15","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e9-7097-9278-4fabb3b24b02","sourceHash":"79684c9e4d82b7b9","problems":[{"kind":"example","note":"Example 1: 「계약에 입찰을 냈어요」 is not idiomatic; a company does 입찰에 참여하다 or 입찰서를 제출하다. Better: 「건설 회사 세 곳이 역 보수 공사 계약을 따내려고 입찰서를 제출했어요.」"}],"model":"claude-code"}
+{"key":"01a2750b-88eb-73bd-b732-f7739bc7ba99","sourceHash":"bba7e4e50a006360","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ec-786f-867d-2512c654f7ba","sourceHash":"76c76c27ed72cb2c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ed-797e-b98a-8f02ced84dc8","sourceHash":"cd6ae496779dd4f4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ef-7df6-9134-64295d9fc6d4","sourceHash":"407e0c9a760aa15d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f1-7902-8832-60db7ad499a3","sourceHash":"e8d0ea2a41bf0a4d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f3-7e11-9af4-2eb9a8fa26e5","sourceHash":"1b187ea785416120","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f5-7e3a-8227-91c7afd644ec","sourceHash":"4a6f53be7857f3ea","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f7-72ac-bb92-06d6f4f4e0df","sourceHash":"139ea539e2f6aaf3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fc-7d4d-b55d-432d72dcc7b7","sourceHash":"1ce06f5216c5c119","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fe-784e-a919-c660291a0c6d","sourceHash":"ec8201f0d8fa28fc","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ff-7bd0-8bcf-019bb9730609","sourceHash":"2a151d923a846f60","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8900-736c-a4fa-036c40cdf629","sourceHash":"93a11b8d25569c04","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8902-7543-b7cc-6b44b408428a","sourceHash":"00f9ea93b12d3f5b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8903-7528-b556-85180f548a43","sourceHash":"357867c5e5b94b59","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8904-7c6a-80e1-ec22f6639251","sourceHash":"3126043bb327d2b9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8905-7ed7-8309-700eecedccbc","sourceHash":"982a29a7c658d178","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e17533ce4e1","sourceHash":"c37f31deeb285039","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e1aaf77354e","sourceHash":"f33fd80748a39021","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8909-78f5-9ab9-9abd720d536e","sourceHash":"f043fd7f3c94e0c6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890a-7e82-bd1a-f4c1b3b0c0c3","sourceHash":"f7c0104c84e9f399","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890c-7312-bf2d-76bec2929342","sourceHash":"70e5506cbec9b1cf","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890d-7b60-9262-ed935dfdc32a","sourceHash":"d7323da104d96413","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890e-7bc6-905f-e1cea8279dce","sourceHash":"76a2c4b1a0f9820c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8910-78cc-8748-772b3810a084","sourceHash":"f83447fb0dee95a7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8915-7e13-a4f2-7ec80313d250","sourceHash":"e46ae5152384ce7e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8925-7ecf-b371-593fbdf240ac","sourceHash":"349ac7a861693e2e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8927-7279-b765-b869af77f41e","sourceHash":"6dd0950ac3f117a3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8928-7e80-816c-558d8e5ba003","sourceHash":"23fae4a027e16873","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892a-7119-8023-57c2c27c5d39","sourceHash":"f7e82b586beec37d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892c-7c0e-8f43-2b52a7e3517e","sourceHash":"85fe61f3fc34086a","problems":[{"kind":"unnatural","note":"「안내 메모」 means an information note and loses the idea of reminding; no one uses it for a reminder. Better meaningText: 「알림, 알림 메시지」"}],"model":"claude-code"}
+{"key":"01a2750b-892d-70a8-9c0c-457ea6a1f4fd","sourceHash":"fe833784f679abf0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8933-7f82-8b0d-cfa90a9c1e5f","sourceHash":"55a16c4bd43893b6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8935-7944-94e7-aeb257ea9767","sourceHash":"6a1b9c7fb6d14e59","problems":[{"kind":"example","note":"Example 2: 「담당 의료 서비스 제공자에게 물어보세요」 is administrative wording nobody says to a patient. Better: 「이 약이 어린이에게 안전한지 이용하시는 의료 기관에 물어보세요.」"}],"model":"claude-code"}
+{"key":"01a2750b-8936-7916-869e-5bc0be71b163","sourceHash":"50911038af6cefbc","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8937-7f31-903d-d25110a65494","sourceHash":"6029f5c33c4bc5b6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8939-7578-ae74-5517241e965f","sourceHash":"df7806df72d5b0dd","problems":[{"kind":"unnatural","note":"「아주」 on a card is read as 'very', not 'permanently'. Better meaningText: 「영구적으로, 완전히」, and in example 2 「그녀는 그곳으로 완전히 이사하기로 했어요」"}],"model":"claude-code"}
+{"key":"01a2750b-893a-7be2-81da-7bf21ffa3f2f","sourceHash":"48c5a66f0c98f985","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893b-7cb8-925f-6dc84a86f086","sourceHash":"b92d07514fe42e2d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893c-707a-b8da-cf9bc5c51bae","sourceHash":"ad741b1776f87a11","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893e-78cc-878e-5ee0c1735bd2","sourceHash":"d66b6b022bd74b51","problems":[],"model":"claude-code"}
+{"key":"01a27511-b164-78a6-90a6-ce2e751c536d","sourceHash":"470953f79f1b3e34","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8940-7ac1-902d-b3e33ce34210","sourceHash":"0abcf67091e87c70","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8941-74cf-94a5-ba81e084d4af","sourceHash":"09eb416dad01beed","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8942-7fe0-bf0d-5fd978e33bbc","sourceHash":"2764469bd5bfd801","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8944-7489-a71f-b11e246bbd6a","sourceHash":"4212cba25bb53397","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8945-7b46-9f5a-c851095b8f73","sourceHash":"c54bede023bacb64","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894a-76ea-acc9-7f3169f59a1d","sourceHash":"95116fb09c43adce","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894c-7721-baf2-4636007e1453","sourceHash":"bd551c6bb13f9935","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894d-7f82-b06a-e6b3cdffd62a","sourceHash":"56373571a11f9e08","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894f-72ec-8e7c-4efe21815328","sourceHash":"50ff86111613a882","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8951-7081-a7ab-f34fe786ed4d","sourceHash":"44578fd00a2274fa","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8952-78e0-b7c3-3069b60eda08","sourceHash":"107e4b80337c5a31","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8954-718a-8547-8b57d796e2b6","sourceHash":"24632d8450e8122d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8956-7ecb-a25e-966d0f0f124f","sourceHash":"17e381c51c0bdb6a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8957-7616-80d0-c4fe6704a130","sourceHash":"5f19a8f7188c25c4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8958-7a01-a22e-fd678be8f1b5","sourceHash":"01b1dad79452bcfd","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895a-7d97-9319-ca54b977beb4","sourceHash":"9ebb1817e1ce2a1d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895c-7b5e-a6cd-4db11fd903f9","sourceHash":"46f49fc10c4231ec","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895d-7f77-827f-4713a87d229d","sourceHash":"e153139f5d11520b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895f-77c0-b4c8-864c4c541972","sourceHash":"d7c93b27e9aa5c01","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8960-7427-9e7b-d4c7dcf29832","sourceHash":"c41c88444247067d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8962-7808-84b3-c31d88ae5ebf","sourceHash":"2191ba40f631b312","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8967-77b3-abc2-af917ace968c","sourceHash":"077241c4c35a587c","problems":[{"kind":"example","note":"Example 1: the speaker addresses the hotel ('your hotel'), but 「그 호텔」 points to some other hotel. Better: 「이 호텔에 2박 예약을 하고 싶어요.」"}],"model":"claude-code"}
+{"key":"01a2750b-8968-7e2a-b8a1-c8a06670908e","sourceHash":"298cc57b3c76a74d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896a-7e6e-b437-c5a18272e728","sourceHash":"df865a5c2c6e556a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896b-7391-9a09-b513a6e5ba62","sourceHash":"469bbdad9d88afe9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896d-7bfa-a9e5-2c8610a0cbc6","sourceHash":"c8063afd6f106aa3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896e-754d-9cb2-eec61d29a4d2","sourceHash":"fecf8941b90f62a8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8970-734c-b7a5-b237599e5abe","sourceHash":"78705cc0710497b5","problems":[{"kind":"unnatural","note":"「선택적인」 normally means 'selective' and fits neither example (nobody says 참석은 선택적이다 for a voluntary event). Better meaningText: 「선택 사항인, 필수가 아닌」"}],"model":"claude-code"}
+{"key":"01a27511-b14b-7ed0-8583-8d256de2c903","sourceHash":"deea9c43d9202d2c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c8-7988-bd4e-49c738afa20c","sourceHash":"e84975c0f7016543","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c9-753a-b1c8-363f80bf4501","sourceHash":"722a158a66c1d432","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ca-7c17-9560-966099ee6027","sourceHash":"edd388a204093cb3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e9-7097-9278-4fabb3b24b02","sourceHash":"214b4a15dd29f23e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88eb-73bd-b732-f7739bc7ba99","sourceHash":"bba7e4e50a006360","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892c-7c0e-8f43-2b52a7e3517e","sourceHash":"09e1f69678b05009","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8935-7944-94e7-aeb257ea9767","sourceHash":"e79a478a53f50f22","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8939-7578-ae74-5517241e965f","sourceHash":"0172a8926fc60a6c","problems":[{"kind":"wrong_sense","note":"\"완전히\" means \"completely\", not \"for all future time\"; on a card it teaches the wrong word (완전히 이해하다 is not \"permanently\"). Use \"영구적으로, 영구히\", and in example 2 \"그녀는 그곳으로 영구적으로 이주하기로 했어요.\""}],"model":"claude-code"}
+{"key":"01a2750b-8967-77b3-abc2-af917ace968c","sourceHash":"88d0527adc180618","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8970-734c-b7a5-b237599e5abe","sourceHash":"fbcdc11000792931","problems":[],"model":"claude-code"}

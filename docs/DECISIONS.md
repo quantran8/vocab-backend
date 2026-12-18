@@ -309,6 +309,21 @@ Daily runs on FSRS, and FSRS measures memory of a Meaning. A `recording` (`scrip
 | Meaning cue on recordings **iOS**  | A recording of a learned word (Daily due words, Random, Weak) carries `meaningCue {text, question}`: the client shows the meaning for an unscored try at saying the word, then reveals it for the scored read-aloud. A new word's recording has no cue                                                                                                                                                                                                        | Retrieval practice without polluting either measure; a new word was just shown on its Learn card, so a cue would test nothing |
 | Speaking skill                     | Superseded by "Skill system removed". New-word recordings stay `new_practice` (never a pass or failure). Due-word recordings are normal speaking evidence: they can demonstrate the skill or open a speaking issue, which Weak then practises                                                                                                                                                                                                                 | Speaking is the one skill Daily can train only by opt-in; review recordings are the learner's real attempts                   |
 
+## Product analytics
+
+The iOS and Android apps send product events to PostHog (contract: the iOS repo's `docs/ANALYTICS.md`). The server sends the facts it owns to the same project, so they are exact even when the app is killed after a commit, and Android gets them without its own code.
+
+| Topic | Current behavior | Why |
+| --- | --- | --- |
+| Events | `session_completed` (session commit), `purchase_completed`, `subscription_renewed`, `subscription_ended` (App Store and Play, sync and notifications), `code_redeemed`. Names in `src/common/constants/analytics.ts`. `distinct_id` is the user id, the id the apps pass to `identify`. No amounts, prices, emails or names | Funnels mix app and server events; revenue stays in the stores' consoles |
+| Consent | `user_settings.share_usage_data` (`PUT /v1/me/settings {shareUsageData}`), `NULL` until answered. Events go out only when it is `true`; `NULL` and `false` send nothing. The apps decide the default by region and save the answer | The server must not be a way around the learner's switch |
+| When | After the transaction commits, never inside it. A commit replayed from `commit_response` sends nothing; a purchase counts only when its row is new (`xmax = 0`) and grants Premium, or on an App Store `SUBSCRIBED`/`RESUBSCRIBE`; a notification sends once per UUID / Pub/Sub message id | Retries and resyncs must not count twice |
+| Delivery | `posthog-node`, batched (20 events or 10 s), no retries (a failed batch is dropped), GeoIP off, flushed on shutdown. Fire-and-forget: a failure is logged, never fails a request. `POSTHOG_KEY` empty: no client, nothing sent | Analytics must never slow or break learning or purchases |
+| Reads | The commit reads consent inside its existing `loadSession` statement. Store events and redeem read it once by primary key, only while a key is set | No extra round trip on the hot path |
+| Platform | `session_completed.platform` from the `X-Client-Platform` header (`ios`, `android`; anything else is left out) | The server can't tell the apps apart otherwise |
+| Ends | App Store: `EXPIRED` (`BILLING_RETRY` subtype → `billing`, else `expired`), `REFUND` → `refunded`, `REVOKE` → `revoked`; `GRACE_PERIOD_EXPIRED` is not counted (the `EXPIRED` that follows is). Play: `SUBSCRIPTION_EXPIRED` → `expired`, `SUBSCRIPTION_REVOKED` → `revoked`, a voided one-time purchase → `refunded`; `ON_HOLD` is not counted, so a Play billing failure shows as `expired` | One end per subscription period |
+| Not sent | `milestone: words` (the commit has no word milestone yet); Play's `intro_offer` (not read from Google) | Only facts the server already has |
+
 ## Skill system removed
 
 Plan: `docs/SPEAKING_PLAN.md`. Supersedes the skill rows of "FSRS and weighted evidence", the "Speaking skill" row of "Daily speaking", and every row above that reads `skill_evidence`. Migration 0024 drops `skill_evidence` with no backfill (export it before deploying if the old rows matter).

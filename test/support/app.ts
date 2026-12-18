@@ -33,6 +33,7 @@ import { TtsProvider } from '../../src/modules/custom-words/providers/tts.provid
 import { PublicationService } from '../../src/modules/admin/services/publication.service';
 import { PlannerService } from '../../src/modules/session-planner/services/planner.service';
 import { SpeechProvider, SpeechResult } from '../../src/modules/speech/providers/speech.provider';
+import { ANALYTICS_CLIENT, AnalyticsClient } from '../../src/modules/analytics/services/analytics.service';
 
 export const START = new Date('2026-11-02T03:00:00Z');
 export const CAPS = { audioPlayback: true, microphone: true };
@@ -182,6 +183,17 @@ export const seedWord = (i: number, overrides: Partial<SeedWord> = {}): SeedWord
   };
 };
 
+/** Records what would go to PostHog. */
+export class FakeAnalytics implements AnalyticsClient {
+  captured: { distinctId: string; event: string; properties?: Record<string, unknown> }[] = [];
+
+  capture(message: { distinctId: string; event: string; properties?: Record<string, unknown> }) {
+    this.captured.push(message);
+  }
+
+  async shutdown() {}
+}
+
 export class FakeAuthAdmin {
   deleted: string[] = [];
   deleteStatus = 200;
@@ -199,6 +211,7 @@ export interface Harness {
   tts: FakeTts;
   authAdmin: FakeAuthAdmin;
   play: FakeGooglePlay;
+  analytics: FakeAnalytics;
   customWords: CustomWordsService;
   planner: PlannerService;
   http: () => ReturnType<typeof request>;
@@ -295,6 +308,7 @@ export async function createHarness({ freePlan = false } = {}): Promise<Harness>
   const lexical = new FakeLexical();
   const tts = new FakeTts();
   const play = new FakeGooglePlay();
+  const analytics = new FakeAnalytics();
   const module = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(Clock).useValue(clock)
     .overrideProvider(SpeechProvider).useValue(speech)
@@ -303,6 +317,7 @@ export async function createHarness({ freePlan = false } = {}): Promise<Harness>
     .overrideProvider(AudioStorage).useValue(new FakeAudioStorage())
     .overrideProvider(GooglePlayClient).useValue(play)
     .overrideProvider(PubSubPushVerifier).useValue(new FakePushVerifier())
+    .overrideProvider(ANALYTICS_CLIENT).useValue(analytics)
     .compile();
   const app = module.createNestApplication<NestFastifyApplication>(createHttpAdapter());
   configureCors(app);
@@ -319,7 +334,7 @@ export async function createHarness({ freePlan = false } = {}): Promise<Harness>
   const stats = app.get(QueryStats);
 
   return {
-    app, db, authUsers, authAdmin, clock, speech, lexical, tts, play,
+    app, db, authUsers, authAdmin, clock, speech, lexical, tts, play, analytics,
     customWords: app.get(CustomWordsService),
     count: async (table, where) => (await db.select({ n: countRows() }).from(table).where(where))[0].n,
     first: async (table, where) => {
@@ -349,6 +364,7 @@ export async function createHarness({ freePlan = false } = {}): Promise<Harness>
       Object.assign(authAdmin, { deleted: [], deleteStatus: 200 });
       Object.assign(play, { calls: [], error: undefined });
       play.subscriptions.clear();
+      analytics.captured.length = 0;
       // Reference codes come from migration 0042 and are kept.
       const { rows } = await db.execute<{ tablename: string }>(sql`SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename NOT IN ('locales', 'languages')`);
       await db.execute(sql.raw(`TRUNCATE ${rows.map((t) => `"${t.tablename}"`).join(', ')} CASCADE`));

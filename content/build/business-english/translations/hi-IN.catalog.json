@@ -1,0 +1,49 @@
+{
+  "sourceHash": "3e6cdc1965f5e5ec",
+  "collection": {
+    "title": "बिज़नेस इंग्लिश",
+    "description": "काम, पैसे, बाज़ार और व्यापार के शब्द, B1 से C1 तक।"
+  },
+  "topics": {
+    "money-finance": {
+      "title": "पैसा और वित्त",
+      "description": "खाते, निवेश, बैंकिंग और टैक्स।"
+    },
+    "markets-economy": {
+      "title": "बाज़ार और अर्थव्यवस्था",
+      "description": "अर्थव्यवस्थाएँ और बाज़ार कैसे चढ़ते और गिरते हैं।"
+    },
+    "sales-marketing": {
+      "title": "बिक्री और मार्केटिंग",
+      "description": "ग्राहक, ब्रांड, बिक्री और विज्ञापन।"
+    },
+    "companies-management": {
+      "title": "कंपनियाँ और प्रबंधन",
+      "description": "कंपनियों का स्वामित्व, संचालन और संगठन कैसे होता है।"
+    },
+    "work-careers": {
+      "title": "काम और करियर",
+      "description": "नौकरियाँ, भर्ती, वेतन और कामकाजी जीवन।"
+    },
+    "law-contracts": {
+      "title": "कानून और अनुबंध",
+      "description": "समझौते, नियम, अधिकार और विवाद।"
+    },
+    "government-policy": {
+      "title": "सरकार और नीति",
+      "description": "सरकारें, सार्वजनिक नीति और व्यापार पर उनका असर।"
+    },
+    "trade-operations": {
+      "title": "व्यापार और संचालन",
+      "description": "माल बनाना, भेजना और पहुँचाना।"
+    },
+    "meetings-communication": {
+      "title": "मीटिंग और संवाद",
+      "description": "मीटिंग, बातचीत, रिपोर्ट और प्रेज़ेंटेशन।"
+    },
+    "planning-analysis": {
+      "title": "योजना और विश्लेषण",
+      "description": "डेटा, जोखिम, लक्ष्य और फ़ैसले।"
+    }
+  }
+}

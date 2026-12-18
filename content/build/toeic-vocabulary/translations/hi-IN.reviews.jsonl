@@ -1,0 +1,113 @@
+{"key":"01a2750b-88bf-7ccd-b232-18eecfe522d1","sourceHash":"e3a6624511b3bbb5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c4-779b-b669-f3ecd5a57ce9","sourceHash":"c434e0e0eda56d78","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c5-708c-932f-4f05803996b1","sourceHash":"a7511ef42ae666f0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c7-72a8-8276-b4ee6666a8a9","sourceHash":"1598a939cdf060d2","problems":[],"model":"claude-code"}
+{"key":"01a27511-b14b-7ed0-8583-8d256de2c903","sourceHash":"9fbebec0ef3284f7","problems":[{"kind":"not_an_equivalent","note":"\"से प्रभावित हो सकने वाला\" paraphrases the definition and fits neither example. Use \"(बदलाव, देरी आदि) की संभावना वाला\"."}],"model":"claude-code"}
+{"key":"01a2750b-88c8-7988-bd4e-49c738afa20c","sourceHash":"da71f7b2e0e9cba3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c9-753a-b1c8-363f80bf4501","sourceHash":"98efa49c5e5a4cf6","problems":[{"kind":"unnatural","note":"\"नौकरी की जगह\" is normally read as \"workplace\". Use \"रिक्त पद, नौकरी की रिक्ति\"."}],"model":"claude-code"}
+{"key":"01a2750b-88ca-7c17-9560-966099ee6027","sourceHash":"607895670e6bee75","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cb-7b97-94f4-719501981883","sourceHash":"9599bd854a6a7375","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ce-7bbb-bec9-fb08682a1588","sourceHash":"23c89ab5cae6b091","problems":[{"kind":"example","note":"Example 2: \"छात्र कमरा 5 में मिलते हैं\" says the students meet up or are found there, not that their class is held there. Use \"और उच्च स्तर के छात्रों की कक्षा कमरा 5 में होती है\"."}],"model":"claude-code"}
+{"key":"01a2750b-88cf-7701-a7bb-8f7020909a9a","sourceHash":"5e16bc273ba7d436","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d1-7b0f-a171-fc23a3b218ac","sourceHash":"98867afedc031452","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d3-720d-a379-ec8a3c3cbd24","sourceHash":"a9c690375eca252c","problems":[{"kind":"example","note":"Example 1: \"दो दिन पहले से बुक कर लें\" mixes \"पहले से\" with a time span, where it means \"since two days before\". Use \"कृपया अपनी टेबल कम से कम दो दिन पहले बुक कर लें।\""}],"model":"claude-code"}
+{"key":"01a2750b-88d5-7855-a230-9fd6a53e3f39","sourceHash":"1f96aa9f10ffc7a5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d7-79ca-83c9-6891b4e1af73","sourceHash":"2d72f7553464b4cd","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d9-76f7-a62d-fdb2c93730cf","sourceHash":"1adb04f2f8df849c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e0-7ee2-99af-ec24597dee7f","sourceHash":"4edabcfb3d10bac5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e2-7f08-82b1-bc62cf0a9dbf","sourceHash":"52150b31fdab56f9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e3-71c0-8d5d-926b5190a1ce","sourceHash":"87229651413d579d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e5-72a2-8481-d927e009e08c","sourceHash":"8e150e1b9b05fba8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e6-743d-9ad8-f13bacc11758","sourceHash":"dc59896aa76561b5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e7-712b-9c58-2e53467f42fc","sourceHash":"0d4da7bdbfe6f08b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88e9-7097-9278-4fabb3b24b02","sourceHash":"5e90281879aab959","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88eb-73bd-b732-f7739bc7ba99","sourceHash":"a7eddce858cc919a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ec-786f-867d-2512c654f7ba","sourceHash":"8482e00b90a63d72","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ed-797e-b98a-8f02ced84dc8","sourceHash":"bce391b8819493d1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ef-7df6-9134-64295d9fc6d4","sourceHash":"5c366ed8b51f6274","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f1-7902-8832-60db7ad499a3","sourceHash":"8659ba5d0937c872","problems":[{"kind":"example","note":"Example 2: \"हाईवे से बाहर जाने का दूसरा रास्ता लें\" reads as \"take another way off the highway\". Use \"हाईवे के दूसरे निकास से बाहर निकलें और पेट्रोल पंप पर बाएँ मुड़ें।\""}],"model":"claude-code"}
+{"key":"01a2750b-88f3-7e11-9af4-2eb9a8fa26e5","sourceHash":"7ac6a0f616afc2f7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f5-7e3a-8227-91c7afd644ec","sourceHash":"8352c3ab59bc0564","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f7-72ac-bb92-06d6f4f4e0df","sourceHash":"8a82ca301fd02a3a","problems":[{"kind":"example","note":"Example 1: \"समाचार-पत्रिका\" is a news magazine, not a newsletter. Use \"न्यूज़लेटर में ...\", as the example for \"subscribe\" does."}],"model":"claude-code"}
+{"key":"01a2750b-88fc-7d4d-b55d-432d72dcc7b7","sourceHash":"6712fa2086065380","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88fe-784e-a919-c660291a0c6d","sourceHash":"fa845ab5b606bca8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ff-7bd0-8bcf-019bb9730609","sourceHash":"f8ffa081287b180b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8900-736c-a4fa-036c40cdf629","sourceHash":"24dae7d01ed44c1a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8902-7543-b7cc-6b44b408428a","sourceHash":"37d3db5a6ae34be5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8903-7528-b556-85180f548a43","sourceHash":"b39fc3543cb9af5d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8904-7c6a-80e1-ec22f6639251","sourceHash":"2422cb09c2b5692d","problems":[{"kind":"wrong_sense","note":"\"विशेष रूप से\" means \"especially, specially\" and does not exclude others; neither example uses it. Use \"केवल, सिर्फ़\"."}],"model":"claude-code"}
+{"key":"01a2750b-8905-7ed7-8309-700eecedccbc","sourceHash":"b53dd6474347f5bb","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e17533ce4e1","sourceHash":"84e610d34942481a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8907-7682-8725-7e1aaf77354e","sourceHash":"a50643791a758edc","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8909-78f5-9ab9-9abd720d536e","sourceHash":"85d1b45e75b94417","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890a-7e82-bd1a-f4c1b3b0c0c3","sourceHash":"f43a4a7f82fe5387","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890c-7312-bf2d-76bec2929342","sourceHash":"7e32c26fe9cd9a49","problems":[{"kind":"not_an_equivalent","note":"\"प्रोग्राम बनाने वाला\" is a description (and \"प्रोग्राम\" can also be an event). Use \"सॉफ़्टवेयर डेवलपर, प्रोग्रामर\"."}],"model":"claude-code"}
+{"key":"01a2750b-890d-7b60-9262-ed935dfdc32a","sourceHash":"375078eac4ad02e6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890e-7bc6-905f-e1cea8279dce","sourceHash":"abeb95a952bf0bcb","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8910-78cc-8748-772b3810a084","sourceHash":"1ffc49618faa70de","problems":[{"kind":"example","note":"Example 1: \"रात भर की ट्रेन ली\" is not said. Use \"हमने रात भर चलने वाली ट्रेन ली और सुबह सात बजे रोम पहुँचे।\""}],"model":"claude-code"}
+{"key":"01a2750b-8915-7e13-a4f2-7ec80313d250","sourceHash":"b1120f56ff851e87","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8925-7ecf-b371-593fbdf240ac","sourceHash":"9c855d46db572214","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8927-7279-b765-b869af77f41e","sourceHash":"a81fd8c52166c737","problems":[{"kind":"unnatural","note":"The word is only met in \"in accordance with\"; neither example can use \"अनुपालन, अनुरूपता\" and \"अनुपालन\" is \"compliance\". Use \"(के) अनुसार, (के) अनुरूप\", as the card for \"advance\" does with \"पहले से\"."}],"model":"claude-code"}
+{"key":"01a2750b-8928-7e80-816c-558d8e5ba003","sourceHash":"99ee746493ad0cc0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892a-7119-8023-57c2c27c5d39","sourceHash":"76db6d3c5cd50b73","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892c-7c0e-8f43-2b52a7e3517e","sourceHash":"8df203da0ad9d831","problems":[],"model":"claude-code"}
+{"key":"01a2750b-892d-70a8-9c0c-457ea6a1f4fd","sourceHash":"fd5339a765e5a363","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8933-7f82-8b0d-cfa90a9c1e5f","sourceHash":"6d4d737ce928a839","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8935-7944-94e7-aeb257ea9767","sourceHash":"c8fb83cb35e23624","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8936-7916-869e-5bc0be71b163","sourceHash":"69114dd372b9f4e0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8937-7f31-903d-d25110a65494","sourceHash":"44e2e2e35f54fa52","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8939-7578-ae74-5517241e965f","sourceHash":"3a0d72570cb537d6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893a-7be2-81da-7bf21ffa3f2f","sourceHash":"7890bf74cb5e5fe7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893b-7cb8-925f-6dc84a86f086","sourceHash":"707d3a2f61113d24","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893c-707a-b8da-cf9bc5c51bae","sourceHash":"06518169341bcbd7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893e-78cc-878e-5ee0c1735bd2","sourceHash":"e13bf29419568cc0","problems":[{"kind":"not_an_equivalent","note":"\"भेजी गई रचना\" (\"work that was sent\") describes the meaning and is not a term. Keep only \"प्रविष्टि\", with a hint if wanted: \"प्रविष्टि (प्रतियोगिता आदि में)\"."}],"model":"claude-code"}
+{"key":"01a27511-b164-78a6-90a6-ce2e751c536d","sourceHash":"7c5536753ed2b6b6","problems":[{"kind":"unnatural","note":"\"प्रस्तुतीकरण\" is understood as \"presentation\". Use \"जमा करना, दाख़िल करना\"."}],"model":"claude-code"}
+{"key":"01a2750b-8940-7ac1-902d-b3e33ce34210","sourceHash":"9aa56e6eba420cd6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8941-74cf-94a5-ba81e084d4af","sourceHash":"72ab4ed3c9666486","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8942-7fe0-bf0d-5fd978e33bbc","sourceHash":"16da8cfa0f54cb5b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8944-7489-a71f-b11e246bbd6a","sourceHash":"61c8a15954e80e63","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8945-7b46-9f5a-c851095b8f73","sourceHash":"3bac3ed4cb525726","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894a-76ea-acc9-7f3169f59a1d","sourceHash":"68ca8bf1fff97d10","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894c-7721-baf2-4636007e1453","sourceHash":"ed7bd5a2ff31c58d","problems":[{"kind":"unnatural","note":"Nobody calls a hotel lobby \"प्रवेश हॉल\" or \"प्रवेश कक्ष\"; the Hindi word is \"लॉबी\", which the example for \"directory\" already uses. Use \"लॉबी, प्रवेश हॉल\"."},{"kind":"example","note":"Both examples: replace \"प्रवेश हॉल\" with \"लॉबी\": \"होटल की लॉबी में मिलेगा\", \"लॉबी में रखे सोफ़ों पर\"."}],"model":"claude-code"}
+{"key":"01a2750b-894d-7f82-b06a-e6b3cdffd62a","sourceHash":"5158ad08d2f57f83","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894f-72ec-8e7c-4efe21815328","sourceHash":"4186b91d12b624ea","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8951-7081-a7ab-f34fe786ed4d","sourceHash":"cbd11d223a4465ee","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8952-78e0-b7c3-3069b60eda08","sourceHash":"d3ca1ebcf64ccb85","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8954-718a-8547-8b57d796e2b6","sourceHash":"85a6e3ac0397dad0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8956-7ecb-a25e-966d0f0f124f","sourceHash":"5a44434dd3a6e92e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8957-7616-80d0-c4fe6704a130","sourceHash":"d9a48810d468692d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8958-7a01-a22e-fd678be8f1b5","sourceHash":"6030e5ee10f9d604","problems":[{"kind":"definition","note":"The definition of an adjective is written as a noun phrase (\"... स्वीकार्य न होना\"). Use \"जो किसी विशेष स्थिति के लिए उपयुक्त या स्वीकार्य न हो।\""}],"model":"claude-code"}
+{"key":"01a2750b-895a-7d97-9319-ca54b977beb4","sourceHash":"1df57ea2767cb604","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895c-7b5e-a6cd-4db11fd903f9","sourceHash":"b29ae0a345477795","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895d-7f77-827f-4713a87d229d","sourceHash":"643ac867f5574dca","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895f-77c0-b4c8-864c4c541972","sourceHash":"32fca0400f50f662","problems":[{"kind":"unnatural","note":"Only general words for getting on; at an airport Hindi says \"बोर्डिंग\". Use \"बोर्डिंग, (विमान, जहाज़, ट्रेन में) सवार होना\"."},{"kind":"example","note":"Example 1: \"यात्रियों का सवार होना ... शुरू होगा\" is stilted. Use \"मैड्रिड जाने वाली फ़्लाइट 27 की बोर्डिंग दस मिनट में गेट 12 पर शुरू होगी।\" Example 2: \"बोर्डिंग शुरू होने से पहले ...\"."}],"model":"claude-code"}
+{"key":"01a2750b-8960-7427-9e7b-d4c7dcf29832","sourceHash":"4cfe07071264225b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8962-7808-84b3-c31d88ae5ebf","sourceHash":"f7ff05a5d5591854","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8967-77b3-abc2-af917ace968c","sourceHash":"6d818fe5f7a835d9","problems":[{"kind":"example","note":"Example 2: \"रात के खाने का आरक्षण\" is not said; \"आरक्षण\" is for trains and quotas. Use \"इसलिए कृपया रात के खाने के लिए बुकिंग एक हफ़्ते पहले करा लें।\""}],"model":"claude-code"}
+{"key":"01a2750b-8968-7e2a-b8a1-c8a06670908e","sourceHash":"e1fe01484199f753","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896a-7e6e-b437-c5a18272e728","sourceHash":"f3aa35a4e16fb79f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896b-7391-9a09-b513a6e5ba62","sourceHash":"c8628e6182003c49","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896d-7bfa-a9e5-2c8610a0cbc6","sourceHash":"0018960d8e1f3ff0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896e-754d-9cb2-eec61d29a4d2","sourceHash":"96f961b063ed659a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8970-734c-b7a5-b237599e5abe","sourceHash":"aea3986e41999f37","problems":[],"model":"claude-code"}
+{"key":"01a27511-b14b-7ed0-8583-8d256de2c903","sourceHash":"818ce4d09444f3df","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c8-7988-bd4e-49c738afa20c","sourceHash":"da71f7b2e0e9cba3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88c9-753a-b1c8-363f80bf4501","sourceHash":"4ec88f0a6d7e66a4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ca-7c17-9560-966099ee6027","sourceHash":"607895670e6bee75","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88ce-7bbb-bec9-fb08682a1588","sourceHash":"ea54705982b27136","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88cf-7701-a7bb-8f7020909a9a","sourceHash":"5e16bc273ba7d436","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88d3-720d-a379-ec8a3c3cbd24","sourceHash":"024c3d3f00086ff4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f1-7902-8832-60db7ad499a3","sourceHash":"aab5023da134588a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f3-7e11-9af4-2eb9a8fa26e5","sourceHash":"7ac6a0f616afc2f7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-88f7-72ac-bb92-06d6f4f4e0df","sourceHash":"e18a12ef09a351a8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8904-7c6a-80e1-ec22f6639251","sourceHash":"676c539934cf7bd4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890c-7312-bf2d-76bec2929342","sourceHash":"b7f8ea0a4a4ac69f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-890d-7b60-9262-ed935dfdc32a","sourceHash":"375078eac4ad02e6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8910-78cc-8748-772b3810a084","sourceHash":"8219ea517ca3628b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8927-7279-b765-b869af77f41e","sourceHash":"1b06a6bf7ae854f9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-893e-78cc-878e-5ee0c1735bd2","sourceHash":"896e1fab7e4b2946","problems":[],"model":"claude-code"}
+{"key":"01a27511-b164-78a6-90a6-ce2e751c536d","sourceHash":"92f31787334e9985","problems":[],"model":"claude-code"}
+{"key":"01a2750b-894c-7721-baf2-4636007e1453","sourceHash":"70a77bdb223e81fc","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8958-7a01-a22e-fd678be8f1b5","sourceHash":"9afa9320a6b6819b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-895f-77c0-b4c8-864c4c541972","sourceHash":"a82d938e1e00a1c3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8967-77b3-abc2-af917ace968c","sourceHash":"9ca0c16b66a317dc","problems":[],"model":"claude-code"}

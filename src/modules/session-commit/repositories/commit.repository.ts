@@ -147,7 +147,7 @@ export class CommitRepository {
       WHERE pr.id = ANY(ARRAY(${planPronunciations}))`;
     const { rows } = await tx.execute<RawLpContext & {
       userId: string; mode: SessionMode; status: string; issuedAt: string; expiresAt: string; scopeSnapshot: { challengeId?: string; chainsToNewWords?: boolean };
-      commitRequestSha256: string | null; commitResponse: unknown;
+      commitRequestSha256: string | null; commitResponse: unknown; shareUsageData: boolean | null;
       plan: SessionPlan | null;
       receipts: { id: string; taskId: string; validity: string; passed: boolean | null; accuracyScore: number | null; assessedAt: string }[];
       progress: (Omit<ProgressRow, keyof SrsDates> & Record<keyof SrsDates, string | null>)[];
@@ -160,6 +160,7 @@ export class CommitRepository {
     }>(sql`
       SELECT s.user_id AS "userId", s.mode, s.status, s.issued_at AS "issuedAt", s.expires_at AS "expiresAt", s.scope_snapshot AS "scopeSnapshot",
         s.commit_request_sha256 AS "commitRequestSha256", s.commit_response AS "commitResponse",
+        (SELECT share_usage_data FROM user_settings WHERE user_id = ${userId}::uuid) AS "shareUsageData",
         s.plan,
         COALESCE((SELECT json_agg(json_build_object(
             'id', r.id, 'taskId', r.task_id, 'validity', r.validity, 'passed', r.passed,

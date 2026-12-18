@@ -1,0 +1,73 @@
+{
+  "sourceHash": "1547cc777ce1b8dd",
+  "collection": {
+    "title": "Từ vựng TOEIC",
+    "description": "Từ vựng cho các tình huống công sở, kinh doanh và du lịch trong bài thi TOEIC Nghe và Đọc, từ A2 đến C1."
+  },
+  "topics": {
+    "office-documents": {
+      "title": "Văn phòng & Giấy tờ",
+      "description": "Hồ sơ, biểu mẫu, văn phòng phẩm và công việc văn phòng hằng ngày."
+    },
+    "meetings-communication": {
+      "title": "Họp hành & Giao tiếp",
+      "description": "Cuộc họp, bài thuyết trình, yêu cầu và phản hồi."
+    },
+    "hiring-careers": {
+      "title": "Tuyển dụng & Sự nghiệp",
+      "description": "Xin việc, lương bổng, đào tạo và thăng tiến."
+    },
+    "management-strategy": {
+      "title": "Quản lý & Chiến lược",
+      "description": "Điều hành công ty, lập kế hoạch và tăng trưởng."
+    },
+    "sales-marketing": {
+      "title": "Bán hàng & Tiếp thị",
+      "description": "Khách hàng, quảng cáo và khuyến mãi."
+    },
+    "shopping-orders": {
+      "title": "Mua sắm & Đơn hàng",
+      "description": "Đơn hàng, giá cả, hoàn tiền và dịch vụ khách hàng."
+    },
+    "shipping-production": {
+      "title": "Vận chuyển & Sản xuất",
+      "description": "Sản xuất, lưu kho và giao hàng hóa."
+    },
+    "finance-banking": {
+      "title": "Tài chính & Ngân hàng",
+      "description": "Ngân sách, tài khoản, khoản vay và đầu tư."
+    },
+    "travel-transport": {
+      "title": "Du lịch & Giao thông",
+      "description": "Chuyến bay, đặt chỗ, giao thông và đi làm hằng ngày."
+    },
+    "dining-hospitality-events": {
+      "title": "Ăn uống, Khách sạn & Sự kiện",
+      "description": "Nhà hàng, khách sạn, tiệc tùng và biểu diễn."
+    },
+    "property-maintenance": {
+      "title": "Bất động sản & Bảo trì",
+      "description": "Tòa nhà, cho thuê, sửa chữa và xây dựng."
+    },
+    "contracts-rules": {
+      "title": "Hợp đồng, Quy định & An toàn",
+      "description": "Thỏa thuận, chính sách, sự cho phép và an toàn."
+    },
+    "technology-media": {
+      "title": "Công nghệ & Truyền thông",
+      "description": "Thiết bị, phần mềm, nghiên cứu và báo chí."
+    },
+    "health-daily-life": {
+      "title": "Sức khỏe & Cộng đồng",
+      "description": "Chăm sóc sức khỏe, thời tiết, đời sống địa phương và môi trường."
+    },
+    "linking-time": {
+      "title": "Từ nối & Từ chỉ thời gian",
+      "description": "Liên kết các ý và nói về thời điểm hoặc tần suất."
+    },
+    "degree-description": {
+      "title": "Mức độ & Miêu tả",
+      "description": "Nói về mức độ nhiều ít, tốt xấu và đặc điểm của sự vật."
+    }
+  }
+}

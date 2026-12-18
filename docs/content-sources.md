@@ -1,0 +1,185 @@
+# Nguồn nội dung từ vựng
+
+Nguồn dữ liệu cho nội dung học (tiếng Anh), phần nào lấy từ data, phần nào do AI làm, collection nào làm trước,
+và thứ tự làm curated template. App phát hành công khai nên mọi nguồn phải **dùng thương mại được**.
+
+## 1. Nguồn dữ liệu
+
+| Nguồn | Dùng cho | License |
+|---|---|---|
+| CEFR-J Wordlist (Tono Lab, TUFS) | Lemma, từ loại, CEFR A1–B2 | Free cả thương mại, phải ghi nguồn |
+| Octanove Vocabulary Profile | CEFR C1–C2 | CC BY-SA 4.0 |
+| NGSL 1.2, NAWL, TSL, BSL | Tập từ lõi, thứ hạng dạy, collection theo mục tiêu | CC BY-SA 4.0 (đã xác nhận trên trang NGSL 1.2) |
+| Open English WordNet 2025 | Danh sách nghĩa theo thứ tự phổ biến, lexname, cách đọc của từ đồng tự | CC BY 4.0 |
+| Princeton WordNet 3.0 (`index.sense`) | Số đếm SemCor theo nghĩa, để xếp nghĩa phổ biến trước | WordNet 3.0 license (kiểu BSD) |
+| CMUdict | IPA US (đổi từ ARPAbet), trọng âm | Kiểu BSD |
+| Britfone | IPA UK, trọng âm | MIT |
+| wordfreq | Tần suất bổ trợ cho từ ngoài NGSL, chỉ tính nội bộ | Data CC BY-SA 4.0 |
+
+Cần đọc lại văn bản gốc trước khi phát hành: điều khoản trên cefr-j.org (hiện mới xác nhận qua README của
+`openlanguageprofiles/olp-en-cefrj`). Bản tải về và license từng nguồn nằm trong `content/sources/manifest.json`.
+
+**Không dùng:** Oxford 3000/5000, English Vocabulary Profile (Cambridge), COCA, Longman, Collins, list chính thức
+của các kỳ thi riêng từng nước (Eiken, GEPT, 수능), và mọi repo scrape lại các nguồn này. CEFRLex/EFLLex nghi là
+license phi thương mại, chưa dùng.
+
+**Ngoại lệ:** `content/reference/vi-VN.oxford3000.json` là bản Việt hóa Oxford 3000 của Effortless English Club
+(tách từ PDF trên english4u.com.vn, không ghi license). File này chỉ được đưa vào task `tasks translate` (mục `references`)
+để AI dịch `vi-VN` tham khảo. Không dùng để chọn từ, không chép nguyên văn, và không có gì trong file được gửi xuống app.
+Nhiều nghĩa trong file đã cũ hoặc thuộc nghĩa khác, nên reviewer bản dịch vẫn soát như mọi bản dịch khác.
+
+**ShareAlike:** dữ liệu CC BY-SA (OVP, NGSL, wordfreq) nếu gửi nguyên văn xuống app thì phần đó phải giữ CC BY-SA.
+Lấy A1–B2 từ CEFR-J, chỉ dùng OVP cho C1–C2, và dùng thứ hạng NGSL/wordfreq để sắp xếp nội bộ.
+
+**Wiktionary/Kaikki, Tatoeba:** chỉ dùng tham khảo khi gen. Wiktionary vướng CC BY-SA kèm GFDL; câu Tatoeba không
+gắn với nghĩa cụ thể nên không khớp được `target_locator` đúng sense.
+
+App phải có trang ghi nguồn: CEFR-J, Octanove, NGSL project (NGSL, BSL, NAWL, TSL), Open English WordNet, Princeton WordNet 3.0, CMUdict, Britfone.
+
+## 2. Hai lớp dữ liệu
+
+| Lớp | Phạm vi | Nơi lưu |
+|---|---|---|
+| **Kho tra cứu**: lemma, từ loại, CEFR, thứ hạng NGSL, synset, IPA, trọng âm, cặp từ dễ nhầm | Toàn bộ, chỉ từ data, không AI, không dịch | Staging, **không** ghi vào `words`/`meanings` |
+| **Nội dung học**: nghĩa, định nghĩa, ví dụ, bản dịch, audio | Chỉ collection đã chốt (§4) | `words` → `meanings` → `topic_meanings` |
+
+AI gen và dịch rất tốn, vì mỗi nghĩa và mỗi câu ví dụ nhân 11 ngôn ngữ (xem `LOCALIZATION_MARKETS.md` của app iOS).
+Chỗ nghẽn thật là người bản ngữ duyệt, nên chỉ gen cho collection đã chốt. Kho tra cứu thì import đủ, để mở collection
+mới không phải nhập lại và để code có dữ liệu kiểm tra đầu ra AI (§5).
+
+## 3. Phân công theo bảng
+
+| Bảng / trường | Làm bằng | Quy tắc |
+|---|---|---|
+| `words.lemma`, `language` | Data | Hợp nhất CEFR-J, OVP và NGSL. Dò khóa unique `lower(btrim(lemma))` trước khi ghi |
+| `words.homograph_key` | Không dùng | Từ đồng tự phân biệt bằng IPA theo meaning |
+| `word_types.part_of_speech` | Data | CEFR-J/OVP. Determiner gộp vào pronoun (app không có từ loại determiner). NGSL gộp mọi từ loại nên không dùng để tách từ loại |
+| Danh sách `meanings` | Data làm khung, AI chọn, AI khác review | Synset OEWN → chia như từ điển cho người học (một ý cốt lõi một nghĩa); hai nghĩa của một từ không được trùng bản dịch; tối đa 5 (từ cốt lõi) hoặc 3 nghĩa |
+| `meanings.sense_tier` | AI gán, data kiểm tra | `core`/`common`/`peripheral` theo từ (gộp từ loại); mỗi từ có ít nhất một `core`; số đếm SemCor là bằng chứng và chặn việc xếp ngược rõ ràng giữa hai từ loại. `popularity` không còn được ghi |
+| `meanings.cefr_level` | Data làm nền, AI chỉnh | Nghĩa phổ biến nhất lấy level của cặp (từ, từ loại). Nghĩa phụ do AI gán, **không thấp hơn level nền** |
+| `meanings.core_definition` | AI | Tiếng Anh đơn giản, không chép nguyên gloss WordNet |
+| `meaning_localizations` | AI | |
+| `pronunciations.ipa` | Data | CMUdict (đổi sang IPA). AI chỉ chọn cách đọc nào trong CMUdict ứng với nghĩa nào ở từ đồng tự (*read*, *lead*) |
+| `pronunciations.audio_asset_key` | TTS | |
+| `meaning_examples.source_text` | AI | Đúng nghĩa, đúng level; không dùng lại làm bài tập (§6) |
+| `meaning_examples.target_locator` | Code | Tìm vị trí từ đích trong câu, kể cả dạng chia. Không lấy offset do AI trả |
+| `example_localizations` | AI | |
+| `collections` | Data | §4 |
+| `topics` + localizations | Người chốt danh sách, AI xếp meaning vào topic | Danh sách topic nằm trong spec của collection |
+| `topic_meanings.curated_rank` | Data | Level, rồi thứ hạng NGSL, rồi `sense_tier` |
+| `practice_items` (curated) | AI sinh, người duyệt | §6 |
+
+## 4. Collection
+
+Chốt danh sách collection trước rồi mới gen. Mỗi user học một collection (`user_learning_scope`), nên collection là
+mục tiêu học chọn theo thị trường, không suy ngược từ kho từ.
+
+| Đợt | Collection | Nguồn | Quy mô | Thị trường chính |
+|---|---|---|---|---|
+| 1 | Essential English (A1→B2, topic theo chủ đề) | NGSL ∩ CEFR-J | ~2.8k từ | Tất cả |
+| 2 | TOEIC (A2→C1, topic theo tình huống) | TSL + từ Essential sát đề + từ bổ sung | ~1.200 từ | JP, KR, TW, VN, TH, ID |
+| 2 | Business English (B1→C1, `business-english`) | BSL ∩ CEFR-J/OVP | ~950 từ tới C1 | IN, MX, BR, SA, ES |
+| 2 | IELTS Vocabulary (B1→C2, topic theo chủ đề) | NAWL + CEFR-J/OVP theo chủ đề + từ bổ sung | ~1.000 từ | VN, IN, SA, KR |
+| 3 | Academic | NAWL | ~960 từ | IN, VN, SA, KR |
+| 3 | Advanced English (C1→C2, `advanced-english`) | OVP, trừ từ Essential/Business đã dạy | ~930 mục | JP, KR |
+
+TSL, BSL, NAWL loại sẵn các từ đã có trong NGSL, nên giả định người học biết từ cơ bản. Nghĩa NGSL mang nghĩa riêng
+trong ngữ cảnh chuyên đề (*bill* = hoá đơn) có thể thêm vào topic của collection đó.
+OVP không có thứ hạng tần suất, nên Advanced xếp từ có hạng NGSL trước, rồi tới tổng số đếm SemCor của các nghĩa (cao trước).
+Topic dùng lại danh sách của Essential, bỏ `linking-words`.
+Collection chuyên đề đặt `focus` trong spec: generator chỉ giữ nghĩa thuộc chuyên đề, reviewer không đòi nghĩa đời thường.
+
+### IELTS Vocabulary
+
+Không tìm thấy danh sách từ IELTS chính thức nào, nên danh sách được chọn từ các nguồn ở §1 và lưu ở
+`content/wordlists/ielts-vocabulary.tsv` (bản đọc nhanh: `ielts-vocabulary.review.md`). Mỗi dòng là một từ, gồm cả từ bị loại và lý do.
+
+- **Nguồn (`source`):** `nawl`, `cefrj`, `ovp`, `essential` (dùng lại nghĩa đã có, không sinh lại), `supplement` (không có trong nguồn
+  nào, tối đa 100 từ; 99 từ đã được duyệt ngày 2026-12-14). AI chỉ chọn và xếp topic; từ ngoài nguồn phải vào `supplement`.
+- **Chọn từ:** một lượt AI chọn, một lượt AI khác chấm 1–3. Điểm 1 bị loại (`drop`); điểm 2 yếu nhất để dự phòng (`reserve`).
+- **Không loại từ vì dễ:** từ sát IELTS mà Essential đã dạy (*rise, proportion, climate*) vẫn được giữ và dùng lại nghĩa có sẵn.
+- **Ưu tiên (`priority`):** `core` dạy trước, rồi `extended`, rồi `recognition` (từ chuyên ngành, chủ yếu để nhận ra khi đọc). Tách khỏi CEFR.
+  `zipf` là tần suất từ wordfreq, chỉ dùng nội bộ để soát từ hiếm; không có dữ liệu tần suất từ đề IELTS.
+- **Topic:** 14 topic. Data & Trends (mô tả số liệu), Argument & Opinion (lập luận) và Academic Core (từ học thuật chung) tách riêng.
+- **Cụm từ** (`ielts-phrases.tsv`): làm đợt sau. Pipeline chưa nạp được cụm từ vì CMUdict chỉ có IPA của từ đơn. Mẫu câu
+  (*play a crucial role, pose a threat*) không làm thẻ riêng mà đưa vào câu ví dụ của *role*, *threat*.
+- **Level:** lấy từ CEFR-J/OVP. Từ không có level thì hai lượt AI gán độc lập (`level_source = ai`); lệch nhau (`level_agreed = no`)
+  thì lấy mức thấp hơn, vì level nền chỉ là mức sàn cho các nghĩa.
+- **Danh sách trên mạng** (IDP, ELSA, Smartcom, "33 chủ đề") chỉ dùng để đối chiếu từ nào sát chủ đề: không nêu cách chọn từ,
+  không thấy giấy phép dùng lại, và có lỗi dịch. Không chép từ, nghĩa hay phiên âm từ đó.
+- **Chưa xong trước khi phát hành:** xác nhận nghĩa vụ CC BY-SA của NAWL/OVP; cách dùng tên "IELTS" (nhãn hiệu đã đăng ký).
+
+### TOEIC
+
+Danh sách đã duyệt (1.236 từ): `content/wordlists/toeic-vocabulary.tsv` (bản đọc nhanh: `toeic-vocabulary.review.md`), cùng định dạng với IELTS.
+Slug là `toeic-vocabulary` vì seed đã có collection mẫu `toeic`.
+
+- **Nguồn:** TSL 1.2 (CC BY-SA 4.0). TSL bỏ sẵn từ của NGSL, nên từ sát đề mà Essential đã dạy (*schedule, order, available*) được thêm vào và dùng lại nghĩa.
+- **Chọn từ:** như IELTS, hai lượt AI độc lập; lượt sau chấm 1–3 mà không thấy lựa chọn của lượt trước. Từ bị chấm 1 vẫn có thể giữ ở `extended`
+  nếu sát tình huống TOEIC. Từ cả hai lượt không chọn (quá dễ, lạc đề, từ của sách luyện thi như *distractor*) bị loại.
+- **Level:** như IELTS; từ do lượt hai thêm vào mà không nguồn nào có level thì chỉ một lượt gán (`level_agreed = no`).
+- **Topic:** 16 topic. Từ chung chia hai: `linking-time` (từ nối, thời gian, tần suất) và `degree-description` (mức độ, tính từ mô tả).
+- **Ưu tiên:** `priority` là mức cần dạy sớm, `score` là điểm của lượt chấm thứ hai; hai cột được phép lệch nhau.
+- **Cụm từ** (*on behalf of, subject to, tentative schedule*): chưa làm thẻ riêng, đưa vào câu ví dụ của từ chính khi sinh nghĩa.
+- **Chưa xong trước khi phát hành:** cách dùng tên "TOEIC" (nhãn hiệu của ETS).
+
+## 5. Kiểm tra đầu ra AI bằng code
+
+- Câu ví dụ chứa lemma hoặc dạng chia của nó và tìm được `target_locator`.
+- Các từ còn lại trong câu ví dụ nằm trong CEFR-J ở level ≤ level của nghĩa (cho lệch 1–2 từ).
+- `cefr_level` của nghĩa phụ không thấp hơn level nền.
+- IPA chỉ chứa ký tự IPA hợp lệ, và khớp CMUdict/Britfone khi từ có trong nguồn.
+- Mỗi nghĩa AI giữ lại map được về một synset gốc.
+
+Bản ghi không qua kiểm tra giữ ở `editorial_state = draft` để người duyệt.
+
+## 6. Curated template
+
+App vẫn chạy đủ với template generated; curated chỉ xuất hiện khi có item đã duyệt (`DECISIONS.md`, "Generated vs curated").
+Vì vậy curated **làm sau** nội dung đợt 1. `practice_item_targets` trỏ tới meaning, nên soạn khi nghĩa còn đổi sẽ phải tạo
+bản thay thế (`supersedes_item_id`).
+
+**Pipeline sinh hai loại**, dùng chung một stage sinh câu luyện tập:
+
+| Loại | Trọng số FSRS | AI sinh | Code ghép khi `load` |
+|---|---|---|---|
+| `cloze_select` / `single_blank` | 0.4 | Câu + 3 từ nhiễu | Tách câu quanh chỗ trống |
+| `select` / `meaning_clash` | 0.3 | Câu | Vị trí từ cần đánh dấu; đáp án nhiễu là bản dịch các nghĩa khác của cùng từ, thiếu thì bù bằng nghĩa của từ khác |
+
+**Không sinh cho session học:** `surgery`, `phonetic_choice`, `stress_choice`. Chúng không hỏi nghĩa nên không có trọng số
+FSRS. Giữ template để dùng cho game sau này (kiểu Match Madness); khi làm game mới sinh dữ liệu.
+
+**Câu luyện tập:**
+
+- 2–3 câu mỗi nghĩa, **tách khỏi `meaning_examples`**. Thẻ học và word detail hiện mọi câu ví dụ, nên dùng lại thì người học
+  nhận ra câu quen thay vì hiểu từ. Câu luyện tập chỉ nằm trong `practice_items`.
+- Khác hẳn câu ví dụ: đổi tình huống và từ đi kèm, không chỉ thay tên hay chủ ngữ.
+- Đủ rõ: `cloze_select` chỉ một đáp án điền vừa, `meaning_clash` chỉ hợp một nghĩa. Một lượt AI khác soát lại. Nghĩa không viết
+  được câu đạt yêu cầu (hay gặp ở từ chức năng: and, of) thì bỏ qua.
+- Mỗi câu chỉ dùng cho một loại bài, để bài này không lộ đáp án bài kia.
+- Có `context_cefr_level`; planner chỉ phát item có level không cao hơn trình độ người học.
+- Không dịch câu: cloze không cần gợi ý, còn bản dịch làm lộ đáp án `meaning_clash`. Item vẫn cần một bản ghi
+  `practice_item_localizations` đã duyệt cho mỗi locale trong `APP_LOCALES`.
+- Sửa bản dịch của một nghĩa thì phải tạo bản thay thế cho mọi item `meaning_clash` dùng nghĩa đó, kể cả làm đáp án nhiễu.
+
+Kho tra cứu giữ sẵn trọng âm (dấu 0/1/2 của CMUdict, Britfone) và cặp từ dễ nhầm (`confusables`): cặp từ dễ nhầm để gợi ý
+từ nhiễu cho cloze, cả hai để dành cho game.
+
+Thứ tự:
+
+1. Đợt 1: kho tra cứu → Essential với template generated → chạy thử ở một thị trường.
+2. Đợt 1.5, khi nghĩa của Essential đã publish ổn định: stage câu luyện tập, người duyệt.
+3. Đợt 2 trở đi: sinh nghĩa và câu luyện tập trong cùng một đợt cho mỗi collection mới.
+
+## 7. Locale nội dung
+
+Backend lưu nội dung theo đúng `uiLocale` (`vi-VN`, `hi-IN`…), không theo mã ngôn ngữ. Danh sách là `APP_LOCALES`
+trong `src/common/constants/domain.ts`, gồm 11 ngôn ngữ của app iOS và `zh-CN`
+(tiếng Trung giản thể cho Trung Quốc; `zh-TW` là phồn thể cho Đài Loan). **Nội dung phải có đủ mọi locale**: meaning thiếu
+một locale thì không được nạp. Tiếng Anh (`en-US`) lấy thẳng từ nguồn. Mexico và Tây Ban Nha dùng chung `es-MX` (tiếng Tây Ban Nha
+trung tính).
+
+Chưa xong ở backend: `practice-resolver/locale-copy.ts` mới có text hệ thống cho `vi-VN`, `en-US` và `zh-CN`, nên
+`PUT /v1/me/settings` từ chối các `uiLocale` khác. Cần thêm file text cho 9 locale còn lại thì user ở các thị trường đó mới dùng được.
+
+Cách chạy pipeline: `content/README.md`.

@@ -1,0 +1,49 @@
+{
+  "sourceHash": "3e6cdc1965f5e5ec",
+  "collection": {
+    "title": "비즈니스 영어",
+    "description": "일, 돈, 시장, 무역에 관한 단어 (B1~C1)."
+  },
+  "topics": {
+    "money-finance": {
+      "title": "돈과 금융",
+      "description": "계좌, 투자, 은행, 세금."
+    },
+    "markets-economy": {
+      "title": "시장과 경제",
+      "description": "경제와 시장의 상승과 하락."
+    },
+    "sales-marketing": {
+      "title": "영업과 마케팅",
+      "description": "고객, 브랜드, 판매, 광고."
+    },
+    "companies-management": {
+      "title": "기업과 경영",
+      "description": "기업의 소유, 운영, 조직 방식."
+    },
+    "work-careers": {
+      "title": "일과 커리어",
+      "description": "직업, 채용, 급여, 직장 생활."
+    },
+    "law-contracts": {
+      "title": "법률과 계약",
+      "description": "합의, 규칙, 권리, 분쟁."
+    },
+    "government-policy": {
+      "title": "정부와 정책",
+      "description": "정부, 공공 정책과 기업에 미치는 영향."
+    },
+    "trade-operations": {
+      "title": "무역과 운영",
+      "description": "상품의 생산, 운송, 배송."
+    },
+    "meetings-communication": {
+      "title": "회의와 소통",
+      "description": "회의, 협상, 보고서, 발표."
+    },
+    "planning-analysis": {
+      "title": "기획과 분석",
+      "description": "데이터, 위험, 목표, 의사 결정."
+    }
+  }
+}

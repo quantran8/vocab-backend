@@ -1,0 +1,65 @@
+{
+  "sourceHash": "d99ac6de982c3286",
+  "collection": {
+    "title": "IELTS英単語",
+    "description": "IELTSに役立つ学術語彙とテーマ別の単語（B1〜C2）。日常英語の基礎が必要です。"
+  },
+  "topics": {
+    "environment-climate": {
+      "title": "環境と気候",
+      "description": "自然、汚染、エネルギー、気候変動。"
+    },
+    "education-learning": {
+      "title": "教育と学習",
+      "description": "学校、大学、人の学び方。"
+    },
+    "health-lifestyle": {
+      "title": "健康とライフスタイル",
+      "description": "病気、医療、食生活、健康的な習慣。"
+    },
+    "technology-innovation": {
+      "title": "テクノロジーとイノベーション",
+      "description": "機器、コンピューター、新しい発明。"
+    },
+    "work-economy": {
+      "title": "仕事と経済",
+      "description": "職業、企業、お金、貿易。"
+    },
+    "society-social-issues": {
+      "title": "社会と社会問題",
+      "description": "人々、人間関係、平等、社会の変化。"
+    },
+    "government-law-crime": {
+      "title": "政府・法律・犯罪",
+      "description": "政治、規則、司法、犯罪。"
+    },
+    "cities-housing-transport": {
+      "title": "都市・住宅・交通",
+      "description": "都市生活、建物、移動手段。"
+    },
+    "media-communication": {
+      "title": "メディアとコミュニケーション",
+      "description": "ニュース、広告、言語、表現。"
+    },
+    "culture-travel-globalisation": {
+      "title": "文化・旅行・グローバル化",
+      "description": "遺産、芸術、観光、つながる世界。"
+    },
+    "science-research": {
+      "title": "科学と研究",
+      "description": "実験、証拠、自然科学。"
+    },
+    "data-trends": {
+      "title": "データと傾向",
+      "description": "グラフや数値、時間による変化の説明。"
+    },
+    "argument-opinion": {
+      "title": "議論と意見",
+      "description": "意見、原因、影響、解決策の述べ方。"
+    },
+    "academic-core": {
+      "title": "学術基本語彙",
+      "description": "さまざまな学術文書に出てくる一般的な単語。"
+    }
+  }
+}

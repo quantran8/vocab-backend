@@ -1,0 +1,65 @@
+{
+  "sourceHash": "d99ac6de982c3286",
+  "collection": {
+    "title": "雅思單字",
+    "description": "對雅思測驗有幫助的學術與主題單字，程度 B1 到 C2。需具備日常英文基礎。"
+  },
+  "topics": {
+    "environment-climate": {
+      "title": "環境與氣候",
+      "description": "自然、汙染、能源與氣候變遷。"
+    },
+    "education-learning": {
+      "title": "教育與學習",
+      "description": "中小學、大學以及人們的學習方式。"
+    },
+    "health-lifestyle": {
+      "title": "健康與生活型態",
+      "description": "疾病、醫學、飲食與健康習慣。"
+    },
+    "technology-innovation": {
+      "title": "科技與創新",
+      "description": "裝置、電腦運算與新發明。"
+    },
+    "work-economy": {
+      "title": "工作與經濟",
+      "description": "職業、公司、金錢與貿易。"
+    },
+    "society-social-issues": {
+      "title": "社會與社會議題",
+      "description": "人、人際關係、平等與社會變遷。"
+    },
+    "government-law-crime": {
+      "title": "政府、法律與犯罪",
+      "description": "政治、規定、司法與犯罪。"
+    },
+    "cities-housing-transport": {
+      "title": "城市、住宅與交通",
+      "description": "都市生活、建築與交通往來。"
+    },
+    "media-communication": {
+      "title": "媒體與傳播",
+      "description": "新聞、廣告、語言與表達。"
+    },
+    "culture-travel-globalisation": {
+      "title": "文化、旅遊與全球化",
+      "description": "文化遺產、藝術、觀光與相互連結的世界。"
+    },
+    "science-research": {
+      "title": "科學與研究",
+      "description": "實驗、證據與自然科學。"
+    },
+    "data-trends": {
+      "title": "數據與趨勢",
+      "description": "描述圖表、數字與隨時間的變化。"
+    },
+    "argument-opinion": {
+      "title": "論證與觀點",
+      "description": "表達看法、原因、影響與解決方案。"
+    },
+    "academic-core": {
+      "title": "核心學術單字",
+      "description": "各類學術文章中常見的通用單字。"
+    }
+  }
+}

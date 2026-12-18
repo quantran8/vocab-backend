@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Clock } from '../../../common/clock';
+import { ANALYTICS_EVENT, ClientPlatform, SESSION_MILESTONE } from '../../../common/constants/analytics';
 import { MEMORY_SIGNAL, PerceivedLoad, SESSION_MODE, SESSION_STATUS, SessionMode } from '../../../common/constants/domain';
 import { ApiError } from '../../../common/http/api-error';
 import { Tx } from '../../../db/db';
@@ -13,7 +14,8 @@ import { lpAwards } from '../../learning-points/domain/lp-awards';
 import { nextTier, tierKey, unlockedBetween } from '../../learning-points/domain/tier';
 import { EffortRepository, EffortResult } from '../../learning-points/repositories/effort.repository';
 import { canonicalHash } from '../domain/canonical';
-import { CommitRepository, ProgressRow, SpeakingRow } from '../repositories/commit.repository';
+import { CommitRepository, ProgressRow, ScopeEvents, SpeakingRow } from '../repositories/commit.repository';
+import { AnalyticsProperties, AnalyticsService } from '../../analytics/services/analytics.service';
 import { countedAsReview, Labels, newWordSummary, planOrder, practiceSummary, reviewSummary, SpeakingOutcome, speakingSummary } from '../domain/result-summary';
 import { applySpeaking, latestState } from '../../speaking/speaking-progress';
 import { wordMilestone } from '../domain/word-milestone';
@@ -36,11 +38,15 @@ export class CommitService {
     private readonly effort: EffortRepository,
     private readonly config: AppConfig,
     private readonly clock: Clock,
+    private readonly analytics: AnalyticsService,
   ) {}
 
-  commit(userId: string, sessionId: string, body: CommitBody) {
+  async commit(userId: string, sessionId: string, body: CommitBody, platform?: ClientPlatform) {
     const requestHash = canonicalHash(body);
-    return this.repository.transaction((tx) => this.run(tx, userId, sessionId, body, requestHash));
+    const { response, completed } = await this.repository.transaction((tx) => this.run(tx, userId, sessionId, body, requestHash));
+    // After the transaction committed; a replayed commit has no `completed`, so it never counts twice.
+    if (completed) this.analytics.capture(userId, ANALYTICS_EVENT.SESSION_COMPLETED, { ...completed.properties, platform }, completed.shareUsageData);
+    return response;
   }
 
   async feedback(userId: string, sessionId: string, load: PerceivedLoad) {
@@ -66,7 +72,9 @@ export class CommitService {
   }
 
   // Round trips are the commit's cost: lock, one read, the LP write, one write, the backlog settle (plus the challenge update for a legacy checkpoint session).
-  private async run(tx: Tx, userId: string, sessionId: string, body: CommitBody, requestHash: string) {
+  private async run(tx: Tx, userId: string, sessionId: string, body: CommitBody, requestHash: string): Promise<{
+    response: unknown; completed: { properties: AnalyticsProperties; shareUsageData: boolean | null } | null;
+  }> {
     await this.repository.lockUser(tx, userId);
     const now = this.clock.now();
     const session = await this.repository.loadSession(tx, userId, sessionId, now);
@@ -74,7 +82,7 @@ export class CommitService {
     if (!session) throw new ApiError('NOT_FOUND', 'Session not found');
     if (session.userId !== userId) throw new ApiError('SESSION_NOT_OWNED');
     if (session.status === SESSION_STATUS.COMMITTED) {
-      if (session.commitRequestSha256 === requestHash) return session.commitResponse;
+      if (session.commitRequestSha256 === requestHash) return { response: session.commitResponse, completed: null };
       throw new ApiError('SESSION_PAYLOAD_CONFLICT');
     }
     if (session.status === SESSION_STATUS.EXPIRED || session.expiresAt <= now) throw new ApiError('SESSION_EXPIRED');
@@ -141,7 +149,17 @@ export class CommitService {
     });
     const settled = withNeedPractice ? await this.repository.settleNeedPractice(tx, sessionId, userId, now) : stored;
     await this.repository.settleBacklog(tx, userId, now);
-    return settled;
+    const properties: AnalyticsProperties = {
+      mode: session.mode,
+      task_count: evaluated.length,
+      correct_first_try: evaluated.filter((e) => e.targets.length > 0 && e.targets.every((t) => t.firstAttemptCorrect === true && t.hintCount === 0)).length,
+      new_words_learned: newMeaningIds.length,
+      reviews_done: memory.filter((m) => !learnedHere.has(m.meaningId)).length,
+      lp_earned: effort.earned,
+      milestone: (settled as { scopeEvents?: ScopeEvents }).scopeEvents?.collectionCompleted ? SESSION_MILESTONE.COLLECTION
+        : effort.level > effort.oldLevel ? SESSION_MILESTONE.TIER : undefined,
+    };
+    return { response: settled, completed: { properties, shareUsageData: session.shareUsageData } };
   }
 
   /** Auto mode only, and never on a review the app follows with new words: its results screen is never shown. */

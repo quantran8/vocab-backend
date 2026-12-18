@@ -1,0 +1,65 @@
+{
+  "sourceHash": "d99ac6de982c3286",
+  "collection": {
+    "title": "IELTS शब्दावली",
+    "description": "IELTS के लिए उपयोगी अकादमिक और विषय-आधारित शब्द, B1 से C2 तक। इसके लिए रोज़मर्रा की अंग्रेज़ी की बुनियादी समझ ज़रूरी है।"
+  },
+  "topics": {
+    "environment-climate": {
+      "title": "पर्यावरण और जलवायु",
+      "description": "प्रकृति, प्रदूषण, ऊर्जा और जलवायु परिवर्तन।"
+    },
+    "education-learning": {
+      "title": "शिक्षा और सीखना",
+      "description": "स्कूल, विश्वविद्यालय और लोग कैसे सीखते हैं।"
+    },
+    "health-lifestyle": {
+      "title": "स्वास्थ्य और जीवनशैली",
+      "description": "बीमारी, चिकित्सा, खान-पान और स्वस्थ आदतें।"
+    },
+    "technology-innovation": {
+      "title": "टेक्नोलॉजी और इनोवेशन",
+      "description": "डिवाइस, कंप्यूटिंग और नए आविष्कार।"
+    },
+    "work-economy": {
+      "title": "काम और अर्थव्यवस्था",
+      "description": "नौकरियाँ, कंपनियाँ, पैसा और व्यापार।"
+    },
+    "society-social-issues": {
+      "title": "समाज और सामाजिक मुद्दे",
+      "description": "लोग, रिश्ते, समानता और सामाजिक बदलाव।"
+    },
+    "government-law-crime": {
+      "title": "सरकार, कानून और अपराध",
+      "description": "राजनीति, नियम, न्याय और अपराध।"
+    },
+    "cities-housing-transport": {
+      "title": "शहर, आवास और परिवहन",
+      "description": "शहरी जीवन, इमारतें और आना-जाना।"
+    },
+    "media-communication": {
+      "title": "मीडिया और संचार",
+      "description": "समाचार, विज्ञापन, भाषा और अभिव्यक्ति।"
+    },
+    "culture-travel-globalisation": {
+      "title": "संस्कृति, यात्रा और वैश्वीकरण",
+      "description": "विरासत, कला, पर्यटन और आपस में जुड़ी दुनिया।"
+    },
+    "science-research": {
+      "title": "विज्ञान और शोध",
+      "description": "प्रयोग, प्रमाण और प्राकृतिक विज्ञान।"
+    },
+    "data-trends": {
+      "title": "डेटा और रुझान",
+      "description": "चार्ट, आँकड़ों और समय के साथ होने वाले बदलाव का वर्णन।"
+    },
+    "argument-opinion": {
+      "title": "तर्क और राय",
+      "description": "विचार, कारण, प्रभाव और समाधान बताना।"
+    },
+    "academic-core": {
+      "title": "मुख्य अकादमिक शब्द",
+      "description": "अकादमिक लेखन में हर जगह मिलने वाले सामान्य शब्द।"
+    }
+  }
+}

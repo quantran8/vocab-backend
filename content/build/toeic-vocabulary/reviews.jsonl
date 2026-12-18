@@ -1,0 +1,592 @@
+{"key":"check-in|noun","sourceHash":"349a1036f1f4736a","model":"claude-code","problems":[]}
+{"key":"online|adverb","sourceHash":"50027ced06db3f65","model":"claude-code","problems":[{"key":"online|adverb","gloss":"using the internet","kind":"duplicate","note":"Same core idea and translation as the taught adjective \"available on the internet\" (vi \"trực tuyến\", es \"en línea\", ja \"オンライン\"); the two cards could not be told apart. Drop this meaning and skip the entry."}]}
+{"key":"training|noun","sourceHash":"67f42a80c86aa1c4","model":"claude-code","problems":[]}
+{"key":"meeting|noun","sourceHash":"6eb9eccc6cd1123c","model":"claude-code","problems":[]}
+{"key":"potential|adjective","sourceHash":"3392ef38c8363cc1","model":"claude-code","problems":[]}
+{"key":"subject|adjective","sourceHash":"ddcff4ba11ce825a","model":"claude-code","problems":[{"key":"subject|adjective","gloss":"affected by or depending on","kind":"merged","note":"Joins two senses that dictionaries list separately and that need different translations: \"subject to change\" = likely to be affected by something (vi \"có thể bị\"), \"subject to availability\" = only possible if something else allows it (vi \"tùy thuộc vào\"). Split into two meanings, \"likely to be affected\" (subject to change, delays, a fee) and \"depending on\" (subject to availability, approval), each with two examples."}]}
+{"key":"opening|noun","sourceHash":"baa0fd271656a8d9","model":"claude-code","problems":[{"key":"opening|noun","gloss":"start of a new business","kind":"wrong_definition","note":"The gloss is too narrow: the definition covers a store, building or event, and the second example is a public library, not a business. Change the gloss to e.g. \"first day open to the public\"."}]}
+{"key":"host|verb","sourceHash":"8ac5eccf29114366","model":"claude-code","problems":[]}
+{"key":"advanced|adjective","sourceHash":"6428b3e7c80f0090","model":"claude-code","problems":[]}
+{"key":"launch|noun","sourceHash":"785d9aa37cb2322c","model":"claude-code","problems":[]}
+{"key":"advance|adjective","sourceHash":"5647820053c8c33f","model":"claude-code","problems":[{"key":"advance|adjective","gloss":"done or given beforehand","kind":"duplicate","note":"Same core idea and translation as the noun meaning \"time before an event\" (advance notice / notice in advance, both vi \"trước\"). Keep the noun meaning for \"in advance\", which this collection needs, and drop this one."}]}
+{"key":"advance|noun","sourceHash":"65cf0d290fc6c426","model":"claude-code","problems":[{"key":"advance|noun","gloss":"progress in knowledge","kind":"duplicate","note":"Same as the already taught noun meaning \"progress or new development\" (a change that improves what people know or can do, especially in science). Drop it and keep only \"time before an event\"."}]}
+{"key":"experienced|adjective","sourceHash":"a8e8599866a01c6c","model":"claude-code","problems":[{"key":"experienced|adjective","gloss":"skilled from past work","kind":"example_mismatch","note":"\"with twenty years in the job\" is British; American English says \"on the job\". Change to \"Mr. Ortiz is our most experienced mechanic, with twenty years on the job.\""}]}
+{"key":"draft|verb","sourceHash":"e05390b7aeab0bd1","model":"claude-code","problems":[]}
+{"key":"dedicated|adjective","sourceHash":"ab4b64fbbb09f7f6","model":"claude-code","problems":[]}
+{"key":"anniversary|noun","sourceHash":"c63c6edc59c51927","model":"claude-code","problems":[]}
+{"key":"shipping|noun","sourceHash":"1df62ba180d4219c","model":"claude-code","problems":[]}
+{"key":"detailed|adjective","sourceHash":"5abf8f00db8436d4","model":"claude-code","problems":[]}
+{"key":"cabinet|noun","sourceHash":"c7cc22c79ba4ba2a","model":"claude-code","problems":[]}
+{"key":"shortly|adverb","sourceHash":"3b896b6b04b71d54","model":"claude-code","problems":[]}
+{"key":"qualified|adjective","sourceHash":"a24043bdf3abe1e4","model":"claude-code","problems":[]}
+{"key":"bid|noun","sourceHash":"daf1d09087cf8531","model":"claude-code","problems":[]}
+{"key":"bid|verb","sourceHash":"49ecdff28975fba2","model":"claude-code","problems":[{"key":"bid|verb","gloss":"offer a price","kind":"duplicate","note":"Same gloss and core idea as the taught verb meaning \"offer a price\" (offer money to buy something, especially at a public sale); the auction example shows exactly that sense. Limit this meaning to the new use, gloss e.g. \"compete for a contract\", definition \"To offer to do work for a particular price, in competition with other companies.\", and replace the auction example with one about a contract, e.g. \"Our firm decided not to bid on the road repair contract.\""}]}
+{"key":"headquarters|noun","sourceHash":"6a3581139c9f2b07","model":"claude-code","problems":[]}
+{"key":"user-friendly|adjective","sourceHash":"1b140c11ef7542d8","model":"claude-code","problems":[]}
+{"key":"discount|verb","sourceHash":"805c62d3239939c0","model":"claude-code","problems":[]}
+{"key":"exit|noun","sourceHash":"88425f326040b1e3","model":"claude-code","problems":[]}
+{"key":"exit|verb","sourceHash":"dc3a98e7c633d3bc","model":"claude-code","problems":[]}
+{"key":"preferred|adjective","sourceHash":"699b8727b805f03d","model":"claude-code","problems":[]}
+{"key":"upcoming|adjective","sourceHash":"574f036684b0194d","model":"claude-code","problems":[]}
+{"key":"ongoing|adjective","sourceHash":"07c68afb23378fc8","model":"claude-code","problems":[]}
+{"key":"accounting|noun","sourceHash":"738253516db7b1a4","model":"claude-code","problems":[]}
+{"key":"collaboration|noun","sourceHash":"43b88ebea13f5b8a","model":"claude-code","problems":[]}
+{"key":"satisfied|adjective","sourceHash":"83d902b0e71666cf","model":"claude-code","problems":[]}
+{"key":"inspector|noun","sourceHash":"1f2f8c8b89d8cbc0","model":"claude-code","problems":[]}
+{"key":"consistently|adverb","sourceHash":"d0f98911d2628134","model":"claude-code","problems":[]}
+{"key":"exclusively|adverb","sourceHash":"da9e5f035a0cf545","model":"claude-code","problems":[]}
+{"key":"reception|noun","sourceHash":"1ed560bb226c8ff6","model":"claude-code","problems":[]}
+{"key":"permit|noun","sourceHash":"5b9e5d6fe23a6319","model":"claude-code","problems":[]}
+{"key":"clinic|noun","sourceHash":"6fbd45829c745513","model":"claude-code","problems":[]}
+{"key":"operational|adjective","sourceHash":"39536d5800644455","model":"claude-code","problems":[]}
+{"key":"developer|noun","sourceHash":"db0f3f900cc53c08","model":"claude-code","problems":[]}
+{"key":"loyal|adjective","sourceHash":"aabe2d9db399e9ac","model":"claude-code","problems":[]}
+{"key":"overnight|adjective","sourceHash":"b3fc483ac6ac1daf","model":"claude-code","problems":[]}
+{"key":"overnight|adverb","sourceHash":"cf51dd50e8f64f9a","model":"claude-code","problems":[{"key":"overnight|adverb","gloss":"during the whole night","kind":"duplicate","note":"Same core idea and translation as the adjective \"lasting through the night\" (an overnight stay / stay overnight, both vi \"qua đêm\"). Keep the adjective meaning and drop this one."}]}
+{"key":"consecutive|adjective","sourceHash":"6f2671aa84a48f52","model":"claude-code","problems":[]}
+{"key":"suite|noun","sourceHash":"f3bfbe3697d59670","model":"claude-code","problems":[]}
+{"key":"unnecessary|adjective","sourceHash":"5e1edabc8810ddb1","model":"claude-code","problems":[]}
+{"key":"connecting|adjective","sourceHash":"8cdd5fd121d9d5c2","model":"claude-code","problems":[{"key":"connecting|adjective","gloss":"joining two flights","kind":"wrong_definition","note":"The gloss is misleading: a connecting flight is the next one you change to, not something that joins two flights, and the second example is a train. Change the gloss to e.g. \"that you change to\", and the definition to \"A connecting flight, train, or bus is one that you change to in order to continue your trip.\""}]}
+{"key":"exhibit|noun","sourceHash":"245d28b37c0e2765","model":"claude-code","problems":[]}
+{"key":"installation|noun","sourceHash":"d2bedd1ab99781b4","model":"claude-code","problems":[]}
+{"key":"preliminary|adjective","sourceHash":"dff8bb7af40c8d36","model":"claude-code","problems":[]}
+{"key":"convenient|adjective","sourceHash":"0f01d235461e2e97","model":"claude-code","problems":[]}
+{"key":"urgent|adjective","sourceHash":"5b2df4c01c721468","model":"claude-code","problems":[]}
+{"key":"inventory|noun","sourceHash":"3b0e55191a32575c","model":"claude-code","problems":[]}
+{"key":"accordance|noun","sourceHash":"0cfd37ed2d28ffa1","model":"claude-code","problems":[]}
+{"key":"applicable|adjective","sourceHash":"a8be1ce3ce75ed6e","model":"claude-code","problems":[]}
+{"key":"mandatory|adjective","sourceHash":"a4643bec7638dfd0","model":"claude-code","problems":[]}
+{"key":"reminder|noun","sourceHash":"df4a48ef6c49c1a4","model":"claude-code","problems":[]}
+{"key":"resume|verb","sourceHash":"e1a6c764d34f7c1e","model":"claude-code","problems":[]}
+{"key":"promising|adjective","sourceHash":"7dd184dfc113107a","model":"claude-code","problems":[]}
+{"key":"provider|noun","sourceHash":"2f468e173f5da3d4","model":"claude-code","problems":[]}
+{"key":"thoroughly|adverb","sourceHash":"7bbdf1b5098a0f61","model":"claude-code","problems":[]}
+{"key":"confirmation|noun","sourceHash":"d7b4c14613f939b0","model":"claude-code","problems":[]}
+{"key":"permanently|adverb","sourceHash":"923c6f755bff2af9","model":"claude-code","problems":[]}
+{"key":"trainer|noun","sourceHash":"568e186996ce1e86","model":"claude-code","problems":[]}
+{"key":"warehouse|noun","sourceHash":"3932cf5594655a39","model":"claude-code","problems":[{"key":"warehouse|noun","gloss":"building for storing goods","kind":"example_mismatch","note":"\"use small trucks to lift heavy boxes onto high shelves\" is unnatural: small trucks do not lift boxes onto shelves, forklifts do. Change to e.g. \"Workers at the warehouse pack hundreds of boxes for delivery every day.\""}]}
+{"key":"nationwide|adjective","sourceHash":"dcb04e138bda5a88","model":"claude-code","problems":[]}
+{"key":"nationwide|adverb","sourceHash":"298f0dbe64df8e0c","model":"claude-code","problems":[{"key":"nationwide|adverb","gloss":"across the whole country","kind":"duplicate","note":"Same core idea and translation as the adjective \"covering the whole country\" (vi \"trên toàn quốc\"). Keep the adjective meaning and drop this one."}]}
+{"key":"submission|noun","sourceHash":"6556990904eb00e6","model":"claude-code","problems":[{"key":"submission|noun","gloss":"document sent for a decision","kind":"merged","note":"The definition joins the thing sent and the act of sending it, which need different translations (vi \"bài dự thi\" vs \"việc nộp\"); the gloss names only the thing, while \"The deadline for the submission of job applications\" shows the act. Either split into two meanings with two examples each, or keep only the document meaning: cut \"or the act of sending it\" and replace the second example, e.g. \"All submissions must reach our office by March 31.\""}]}
+{"key":"subscription|noun","sourceHash":"55ab66db3c30e581","model":"claude-code","problems":[]}
+{"key":"temporarily|adverb","sourceHash":"e7a928a8bde2fc36","model":"claude-code","problems":[]}
+{"key":"exceptional|adjective","sourceHash":"31131cee667a7f78","model":"claude-code","problems":[]}
+{"key":"orientation|noun","sourceHash":"cf2b17f01644d8d9","model":"claude-code","problems":[]}
+{"key":"proceeds|noun","sourceHash":"0b4ececce864052a","model":"claude-code","problems":[]}
+{"key":"container|noun","sourceHash":"ccf87b17de661da2","model":"claude-code","problems":[{"key":"container|noun","gloss":"box or bottle for storage","kind":"example_mismatch","note":"\"The ship carried each container of new cars across the sea\" is unnatural, and a shipping container is not the \"box or bottle for storage\" of the gloss. Replace with e.g. \"Keep the small screws in a container with a lid.\""}]}
+{"key":"lobby|noun","sourceHash":"80e28f940928d5ba","model":"claude-code","problems":[{"key":"lobby|noun","gloss":"entrance area of a building","kind":"example_mismatch","note":"Waiting on the sofas \"until the elevator arrives\" is unnatural, since people stand at an elevator for a moment. Change to e.g. \"Visitors can wait on the sofas in the lobby until someone meets them.\""}]}
+{"key":"accommodate|verb","sourceHash":"7d1608f09edb84a4","model":"claude-code","problems":[]}
+{"key":"convenience|noun","sourceHash":"476834cb110abf68","model":"claude-code","problems":[{"key":"convenience|noun","gloss":"being easy and useful","kind":"example_mismatch","note":"\"bank machine\" is not American usage; Americans say \"ATM\". Change to \"For your convenience, there is an ATM next to the hotel entrance.\""}]}
+{"key":"premises|noun","sourceHash":"208bcedd1f685b5b","model":"claude-code","problems":[]}
+{"key":"subscribe|verb","sourceHash":"64f5f992ae30c582","model":"claude-code","problems":[{"key":"subscribe|verb","gloss":"pay to receive regularly","kind":"wrong_definition","note":"The gloss says \"pay\", but the definition says \"arrange\", and the first example is a newsletter, which is normally free. Change the gloss to e.g. \"sign up to receive regularly\"."}]}
+{"key":"accurately|adverb","sourceHash":"fc11a41b825ab17f","model":"claude-code","problems":[]}
+{"key":"freight|noun","sourceHash":"a9b66edd37be2bda","model":"claude-code","problems":[]}
+{"key":"inappropriate|adjective","sourceHash":"8d2a6018c01aef4e","model":"claude-code","problems":[]}
+{"key":"quarterly|adjective","sourceHash":"e62c89c18873972d","model":"claude-code","problems":[]}
+{"key":"certification|noun","sourceHash":"833f2480227454d7","model":"claude-code","problems":[]}
+{"key":"thorough|adjective","sourceHash":"748c5c74743565f2","model":"claude-code","problems":[]}
+{"key":"boarding|noun","sourceHash":"eac566c480cb8020","model":"claude-code","problems":[]}
+{"key":"dedication|noun","sourceHash":"f3f7ec11ef82748b","model":"claude-code","problems":[]}
+{"key":"appealing|adjective","sourceHash":"ea4c15837aa517e3","model":"claude-code","problems":[]}
+{"key":"reservation|noun","sourceHash":"b4053ed2ea249655","model":"claude-code","problems":[{"key":"reservation|noun","gloss":"booking made in advance","kind":"example_mismatch","note":"\"should be made a week early\" is unnatural and suggests earlier than planned. Change to \"Because the restaurant is popular, dinner reservations should be made a week in advance.\""}]}
+{"key":"recipient|noun","sourceHash":"06262909801a2d0b","model":"claude-code","problems":[]}
+{"key":"refund|noun","sourceHash":"7c1150f6e132a6c9","model":"claude-code","problems":[]}
+{"key":"refund|verb","sourceHash":"b47bcd0756580f68","model":"claude-code","problems":[]}
+{"key":"directory|noun","sourceHash":"1fb17d105965d38f","model":"claude-code","problems":[{"key":"directory|noun","gloss":"list of names and contacts","kind":"example_mismatch","note":"\"on floor six\" is not natural American English. Change to \"The directory in the lobby shows that the dental office is on the sixth floor.\""}]}
+{"key":"charitable|adjective","sourceHash":"3244a3c37ebc3bd2","model":"claude-code","problems":[]}
+{"key":"optional|adjective","sourceHash":"f73cf785eb377e94","model":"claude-code","problems":[]}
+{"key":"confidential|adjective","sourceHash":"5a900079af0dcee6","model":"claude-code","problems":[]}
+{"key":"shuttle|noun","sourceHash":"936c1d9ab3168131","model":"claude-code","problems":[]}
+{"key":"pharmacy|noun","sourceHash":"6f2d4e2c5d2d7b4f","model":"claude-code","problems":[{"key":"pharmacy|noun","gloss":"store that sells medicine","kind":"example_mismatch","note":"You take a prescription to a pharmacy; a \"note from your doctor\" is normally an excuse for missing work or school. Change to \"Take this prescription from your doctor to the nearest pharmacy.\""}]}
+{"key":"promotional|adjective","sourceHash":"78f83dd889a918f8","model":"claude-code","problems":[]}
+{"key":"coupon|noun","sourceHash":"604d348a6e79b265","model":"claude-code","problems":[]}
+{"key":"fragile|adjective","sourceHash":"ad330e99f9ed91bb","model":"claude-code","problems":[]}
+{"key":"logistics|noun","sourceHash":"114e77e59eaa7d04","model":"claude-code","problems":[]}
+{"key":"timely|adjective","sourceHash":"deae0dfc2b267903","model":"claude-code","problems":[]}
+{"key":"enthusiastic|adjective","sourceHash":"e93eb3f2ce07964f","model":"claude-code","problems":[]}
+{"key":"paperwork|noun","sourceHash":"8c7c6848d5f0bea8","model":"claude-code","problems":[]}
+{"key":"promptly|adverb","sourceHash":"050c0deeae1c999e","model":"claude-code","problems":[{"key":"promptly|adverb","gloss":"without delay","kind":"merged","note":"The definition joins two ideas, \"without delay\" (responds promptly) and \"at exactly the arranged time\" (leaves promptly at 8 a.m.), which need different translations, and the gloss covers only the first. Make two meanings: \"without delay\" (Quickly and without delay.) and \"exactly on time\" (At exactly the time that was arranged.), each with two examples; or keep only \"without delay\" and replace the tour bus example, e.g. \"Please report any damage promptly to the building manager.\""}]}
+{"key":"renewal|noun","sourceHash":"942fbc10753429da","model":"claude-code","problems":[]}
+{"key":"alternatively|adverb","sourceHash":"174ff99cfc843ad3","model":"claude-code","problems":[]}
+{"key":"memo|noun","sourceHash":"74199f6c0089bea3","model":"claude-code","problems":[]}
+{"key":"luggage|noun","sourceHash":"f1cd5ccdebeed3d7","model":"claude-code","problems":[]}
+{"key":"vacant|adjective","sourceHash":"e24cdb5c4654a1e7","model":"claude-code","problems":[]}
+{"key":"bulletin|noun","sourceHash":"a837d55a0b011c74","model":"claude-code","problems":[{"key":"bulletin|noun","gloss":"short news report","kind":"example_mismatch","note":"\"Read the company bulletin each month\" shows a regular publication (a newsletter), not the short official report or notice that is defined. Replace it with a single announcement, e.g. \"The airline issued a bulletin about changes to its baggage rules.\""}]}
+{"key":"cooperate|verb","sourceHash":"b76bcc1963f4a35e","model":"claude-code","problems":[]}
+{"key":"efficiently|adverb","sourceHash":"1bcdfc6d7b5d5b05","model":"claude-code","problems":[]}
+{"key":"vendor|noun","sourceHash":"d8af850b08f6c2b5","model":"claude-code","problems":[]}
+{"key":"presenter|noun","sourceHash":"a947b7e34127e22c","model":"claude-code","problems":[]}
+{"key":"cancellation|noun","sourceHash":"29672aa89f136d94","model":"claude-code","problems":[]}
+{"key":"dispatch|verb","sourceHash":"c4b23598170e9b8d","model":"claude-code","problems":[]}
+{"key":"newsletter|noun","sourceHash":"0a232b35a059963c","model":"claude-code","problems":[]}
+{"key":"payroll|noun","sourceHash":"7f754a6e64e5f112","model":"claude-code","problems":[{"key":"payroll|noun","gloss":"list of staff and wages","kind":"merged","note":"The definition adds \"or the total amount of those wages\", a second idea with another translation (a sum of money, not a list) that the gloss and examples do not show. Remove it: \"A company's list of employees and what each one is paid.\""}]}
+{"key":"shipment|noun","sourceHash":"a84db5ccd091ff8a","model":"claude-code","problems":[]}
+{"key":"authorization|noun","sourceHash":"41ffea37174d825f","model":"claude-code","problems":[]}
+{"key":"baggage|noun","sourceHash":"525fa017df38f5a1","model":"claude-code","problems":[{"key":"baggage|noun","gloss":"bags checked for a trip","kind":"wrong_definition","note":"The gloss limits the word to checked bags, but the definition covers all the bags passengers take, and carry-on baggage is also baggage. Change the gloss, e.g. to \"passengers' bags and suitcases\"."}]}
+{"key":"expenditure|noun","sourceHash":"3a74e24e9f50d49f","model":"claude-code","problems":[]}
+{"key":"folder|noun","sourceHash":"b93d0274e62b6ac7","model":"claude-code","problems":[{"key":"folder|noun","gloss":null,"kind":"missing_core","note":"Add the computer meaning, which is very common in office e-mails and has a different translation in many languages: gloss \"place for computer files\", definition \"A place on a computer where you keep a group of files together.\", e.g. \"I saved the sales report in the shared folder on our network.\" The entry has room (1 of 2 meanings)."}]}
+{"key":"ingredient|noun","sourceHash":"3ba6148e85d4cba6","model":"claude-code","problems":[]}
+{"key":"renovation|noun","sourceHash":"506c9016163b924d","model":"claude-code","problems":[]}
+{"key":"notify|verb","sourceHash":"6fc417f6c34a895f","model":"claude-code","problems":[]}
+{"key":"feasible|adjective","sourceHash":"1c656280f1e27b1e","model":"claude-code","problems":[]}
+{"key":"hallway|noun","sourceHash":"bea0f60a1691ef9e","model":"claude-code","problems":[]}
+{"key":"technician|noun","sourceHash":"1c654a01a9adbf64","model":"claude-code","problems":[{"key":"technician|noun","gloss":"worker skilled with equipment","kind":"example_mismatch","note":"A laboratory technician carries out tests and practical lab work; the definition covers only people who set up, check or repair machines. Replace the example, e.g. \"The technician checked the copier and replaced a broken part.\""}]}
+{"key":"beverage|noun","sourceHash":"8a11586eae38802b","model":"claude-code","problems":[]}
+{"key":"inconvenience|noun","sourceHash":"027785f9482413a0","model":"claude-code","problems":[]}
+{"key":"defect|noun","sourceHash":"427ed19965d3abcf","model":"claude-code","problems":[]}
+{"key":"depart|verb","sourceHash":"b882c2ebeba8f9c9","model":"claude-code","problems":[]}
+{"key":"fixture|noun","sourceHash":"0f6670919a67dd6f","model":"claude-code","problems":[]}
+{"key":"intern|noun","sourceHash":"575c6a8318ff54fc","model":"claude-code","problems":[]}
+{"key":"terminate|verb","sourceHash":"7858920fdbc34d4a","model":"claude-code","problems":[]}
+{"key":"catering|noun","sourceHash":"c644dae9423c1b87","model":"claude-code","problems":[]}
+{"key":"inspect|verb","sourceHash":"5ee08c5db78ee8ad","model":"claude-code","problems":[]}
+{"key":"unavailable|adjective","sourceHash":"8c0712209053100e","model":"claude-code","problems":[{"key":"unavailable|adjective","gloss":"not possible to get or reach","kind":"merged","note":"The definition joins two ideas with different translations: goods that cannot be bought or used, and a person who is not free to meet or talk. The app already teaches \"available\" as two meanings. Split in the same way: \"not able to be bought or used\" (the sweater) and \"not free to meet or talk\" (Dr. Patel), with two examples each."}]}
+{"key":"beforehand|adverb","sourceHash":"1782e3586dfe2398","model":"claude-code","problems":[]}
+{"key":"faulty|adjective","sourceHash":"7dd4c4c31d14ab17","model":"claude-code","problems":[]}
+{"key":"banquet|noun","sourceHash":"1bdfa5425611316b","model":"claude-code","problems":[]}
+{"key":"commence|verb","sourceHash":"bb7bfadf51c38888","model":"claude-code","problems":[]}
+{"key":"conveniently|adverb","sourceHash":"7d0e30fb72978c9f","model":"claude-code","problems":[]}
+{"key":"flyer|noun","sourceHash":"723243a48db471fa","model":"claude-code","problems":[]}
+{"key":"cashier|noun","sourceHash":"e9578a21d340b3e6","model":"claude-code","problems":[]}
+{"key":"defective|adjective","sourceHash":"e9447bf70c8d2406","model":"claude-code","problems":[]}
+{"key":"inexpensive|adjective","sourceHash":"b769c01fd2b9053c","model":"claude-code","problems":[]}
+{"key":"organizer|noun","sourceHash":"b6a0a7a79288d27f","model":"claude-code","problems":[]}
+{"key":"relocation|noun","sourceHash":"1f9c12fe508d6c54","model":"claude-code","problems":[]}
+{"key":"satisfactory|adjective","sourceHash":"71589e1e18c1e7cb","model":"claude-code","problems":[]}
+{"key":"traveler|noun","sourceHash":"876e90e74446e823","model":"claude-code","problems":[]}
+{"key":"amend|verb","sourceHash":"188e7c77db3aa044","model":"claude-code","problems":[]}
+{"key":"cater|verb","sourceHash":"199aef809e8f6131","model":"claude-code","problems":[]}
+{"key":"buffet|noun","sourceHash":"eb94c4a49811363e","model":"claude-code","problems":[]}
+{"key":"subscriber|noun","sourceHash":"d805b39a0a927e31","model":"claude-code","problems":[]}
+{"key":"collaborate|verb","sourceHash":"cbaf3f71a079632c","model":"claude-code","problems":[]}
+{"key":"introductory|adjective","sourceHash":"4110dfaeb2cc953b","model":"claude-code","problems":[{"key":"introductory|adjective","gloss":"for people new to something","kind":"merged","note":"An introductory course (teaching the basics to beginners) and an introductory price (a low price offered for a short time to attract new customers) are separate dictionary senses with different translations. Split them: \"teaching the basics\" and \"offered cheaply at first\", with two examples each; or keep only the price/offer meaning."}]}
+{"key":"quotation|noun","sourceHash":"635c1f4471accc57","model":"claude-code","problems":[{"key":"quotation|noun","gloss":"statement of expected cost","kind":"example_mismatch","note":"The second example has 15 words; the limit is 14. Shorten it, e.g. \"The quotation includes the price of the windows but not the installation cost.\""}]}
+{"key":"equip|verb","sourceHash":"271310c13d5cc136","model":"claude-code","problems":[]}
+{"key":"overdue|adjective","sourceHash":"8ddcab02b0a4212c","model":"claude-code","problems":[]}
+{"key":"complimentary|adjective","sourceHash":"9004e5fb5a642ba0","model":"claude-code","problems":[]}
+{"key":"recycle|verb","sourceHash":"8414fb029145d89f","model":"claude-code","problems":[]}
+{"key":"reimbursement|noun","sourceHash":"08e3e105fd3af9a3","model":"claude-code","problems":[]}
+{"key":"supervise|verb","sourceHash":"feaf89c72d1f801b","model":"claude-code","problems":[]}
+{"key":"instruct|verb","sourceHash":"49db29e8fe0b3432","model":"claude-code","problems":[]}
+{"key":"luncheon|noun","sourceHash":"22ed60c262176e32","model":"claude-code","problems":[]}
+{"key":"coworker|noun","sourceHash":"96a8a48506ec7a52","model":"claude-code","problems":[]}
+{"key":"malfunction|noun","sourceHash":"f4035b40abf82677","model":"claude-code","problems":[]}
+{"key":"proficient|adjective","sourceHash":"99f1e55c7114c592","model":"claude-code","problems":[]}
+{"key":"stationery|noun","sourceHash":"c755b04ce7095881","model":"claude-code","problems":[{"key":"stationery|noun","gloss":"paper and office writing supplies","kind":"example_mismatch","note":"\"Stationery cupboard\" is British; American offices say \"supply closet\" or \"supply cabinet\". Change it, e.g. \"Envelopes, notepads and other stationery are in the cabinet next to the printer.\""}]}
+{"key":"electrician|noun","sourceHash":"51766f7c4c278a40","model":"claude-code","problems":[]}
+{"key":"outage|noun","sourceHash":"b6e67c8d3a7dd4b9","model":"claude-code","problems":[]}
+{"key":"receptionist|noun","sourceHash":"1bdc00edfde1c540","model":"claude-code","problems":[{"key":"receptionist|noun","gloss":"front desk worker","kind":"example_mismatch","note":"\"A visitor's card\" is not the natural American term for what a visitor gets at a front desk. Use \"badge\" or \"pass\": \"The receptionist at the front desk will give you a visitor's badge.\""}]}
+{"key":"recruiter|noun","sourceHash":"6f65e3d0b784a1a8","model":"claude-code","problems":[]}
+{"key":"waive|verb","sourceHash":"7c751800109dcb38","model":"claude-code","problems":[]}
+{"key":"detour|noun","sourceHash":"cf59e4721d53a987","model":"claude-code","problems":[]}
+{"key":"streamline|verb","sourceHash":"f291696cd0071df2","model":"claude-code","problems":[]}
+{"key":"furnish|verb","sourceHash":"86785822cfe272c6","model":"claude-code","problems":[]}
+{"key":"vacate|verb","sourceHash":"61f21eb57a1f4e86","model":"claude-code","problems":[]}
+{"key":"deduct|verb","sourceHash":"cb01a6164dbe7de4","model":"claude-code","problems":[]}
+{"key":"certify|verb","sourceHash":"33a3d5493788271b","model":"claude-code","problems":[]}
+{"key":"reimburse|verb","sourceHash":"ca2d3cf7def896a3","model":"claude-code","problems":[]}
+{"key":"expedite|verb","sourceHash":"0112776c351c339d","model":"claude-code","problems":[]}
+{"key":"handout|noun","sourceHash":"bd48aa997ebc7dc3","model":"claude-code","problems":[]}
+{"key":"refreshment|noun","sourceHash":"58eb1ca58f6d609e","model":"claude-code","problems":[]}
+{"key":"remodel|verb","sourceHash":"4190d170280908fb","model":"claude-code","problems":[]}
+{"key":"reschedule|verb","sourceHash":"381d2ef39f0b4137","model":"claude-code","problems":[]}
+{"key":"checkup|noun","sourceHash":"673877467db71465","model":"claude-code","problems":[]}
+{"key":"appetizer|noun","sourceHash":"5793bc435ce26804","model":"claude-code","problems":[]}
+{"key":"publicize|verb","sourceHash":"c5ca47e6c55e89a8","model":"claude-code","problems":[]}
+{"key":"salesperson|noun","sourceHash":"1d7bc681fce23d83","model":"claude-code","problems":[]}
+{"key":"airfare|noun","sourceHash":"2b7659106c111daf","model":"claude-code","problems":[]}
+{"key":"résumé|noun","sourceHash":"cc01190cd8547ff3","model":"claude-code","problems":[]}
+{"key":"enclose|verb","sourceHash":"73dac2ded58ad7f2","model":"claude-code","problems":[]}
+{"key":"refundable|adjective","sourceHash":"ec3928ab08af7902","model":"claude-code","problems":[{"key":"refundable|adjective","gloss":"possible to get money back","kind":"wrong_definition","note":"\"If a payment is like this\" does not define the word directly, and it leaves out tickets, which the second example describes. Use e.g. \"Sold or paid on terms that let you get your money back, for example if you cancel.\""}]}
+{"key":"caterer|noun","sourceHash":"910dedca49d81672","model":"claude-code","problems":[]}
+{"key":"attendee|noun","sourceHash":"38070adc557ea2bf","model":"claude-code","problems":[]}
+{"key":"copier|noun","sourceHash":"6de0aa05781e89f6","model":"claude-code","problems":[]}
+{"key":"proofread|verb","sourceHash":"a5eeb6eb61098aed","model":"claude-code","problems":[]}
+{"key":"leading|adjective","sourceHash":"7a3e3eb12995e7b3","model":"claude-code","problems":[]}
+{"key":"carry-on|adjective","sourceHash":"c4246e7e5679183c","model":"claude-code","problems":[]}
+{"key":"brand-new|adjective","sourceHash":"73e2297061390c38","model":"claude-code","problems":[{"key":"brand-new|adjective","gloss":"never used before","kind":"example_mismatch","note":"Example 2: a pool that opened last week has already been used, which contradicts \"not used by anyone before\". Use e.g. \"The hotel has brand-new rooms that will open to guests next week.\""}]}
+{"key":"housing|noun","sourceHash":"17fbe4826a8df3a1","model":"claude-code","problems":[]}
+{"key":"attorney|noun","sourceHash":"56b1647c4d08e489","model":"claude-code","problems":[]}
+{"key":"officially|adverb","sourceHash":"c1a872bd3d078ee1","model":"claude-code","problems":[]}
+{"key":"license|noun","sourceHash":"c1ccdff7629627c2","model":"claude-code","problems":[]}
+{"key":"recognize|verb","sourceHash":"30077e75a6276e53","model":"claude-code","problems":[{"key":"recognize|verb","gloss":"know from before","kind":"duplicate","note":"Same core idea and almost the same definition as the already taught \"know someone or something again\". Remove this meaning and keep only \"honor for good work\"."}]}
+{"key":"highway|noun","sourceHash":"d789f9ecbf638611","model":"claude-code","problems":[]}
+{"key":"surrounding|adjective","sourceHash":"00e2492921052f15","model":"claude-code","problems":[]}
+{"key":"healthcare|noun","sourceHash":"05fa19e2d91db555","model":"claude-code","problems":[]}
+{"key":"parking|noun","sourceHash":"b501d905fa6713e6","model":"claude-code","problems":[]}
+{"key":"founder|noun","sourceHash":"a14eeef61ff0d60e","model":"claude-code","problems":[]}
+{"key":"photography|noun","sourceHash":"da1de78d3a6f3a7d","model":"claude-code","problems":[]}
+{"key":"savings|noun","sourceHash":"d90284ea523dc7b3","model":"claude-code","problems":[{"key":"savings|noun","gloss":null,"kind":"missing_core","note":"Add the meaning used in advertisements: the amount of money you do not have to spend because a price is lower (\"Enjoy savings of up to 40 percent on all office chairs this week.\"). It is a separate sense in learner's dictionaries and translates differently from money kept in a bank. There is room for it (maxMeanings 2)."}]}
+{"key":"tag|noun","sourceHash":"83c7a8e0e43f52f1","model":"claude-code","problems":[]}
+{"key":"behalf|noun","sourceHash":"388a23409c72369e","model":"claude-code","problems":[]}
+{"key":"electrical|adjective","sourceHash":"89369bbd8ffbfd60","model":"claude-code","problems":[]}
+{"key":"lately|adverb","sourceHash":"03d0b6aafcfdcf83","model":"claude-code","problems":[]}
+{"key":"vacation|noun","sourceHash":"e6cb1f59a95fcae7","model":"claude-code","problems":[]}
+{"key":"amendment|noun","sourceHash":"9b989aa210dce0e2","model":"claude-code","problems":[]}
+{"key":"automatic|adjective","sourceHash":"2fe7d655cb0b6d5d","model":"claude-code","problems":[]}
+{"key":"landscape|noun","sourceHash":"728b3f2bc8b7f8cc","model":"claude-code","problems":[{"key":"landscape|noun","gloss":"wide view of the land","kind":"duplicate","note":"Same core idea and almost the same definition as the already taught \"view of the land\". Remove it; no further workplace meaning is needed, so skip the entry and reuse the existing meaning if the collection needs the word."}]}
+{"key":"removal|noun","sourceHash":"4f00c64e96587a45","model":"claude-code","problems":[]}
+{"key":"alert|verb","sourceHash":"2df344528428e1e1","model":"claude-code","problems":[]}
+{"key":"fleet|noun","sourceHash":"6a6b8d1150e8bb95","model":"claude-code","problems":[]}
+{"key":"premium|adjective","sourceHash":"f82fcc57abe4fed4","model":"claude-code","problems":[]}
+{"key":"terminal|noun","sourceHash":"4e8dc986f5192448","model":"claude-code","problems":[]}
+{"key":"calendar|noun","sourceHash":"a3d44064bf064679","model":"claude-code","problems":[]}
+{"key":"franchise|noun","sourceHash":"d3bb3ccb043e1afc","model":"claude-code","problems":[{"key":"franchise|noun","gloss":"right to use company's brand","kind":"merged","note":"The definition joins two ideas with \"or\": the right to sell under a company's name (example 1) and a store or restaurant run under that right (example 2, \"supports each new franchise with staff training\"). The gloss fits only the first, and the two have different translations. Split into two meanings, the second e.g. \"business using a company's brand\": \"A store or restaurant that sells a company's products under its name.\""}]}
+{"key":"logo|noun","sourceHash":"fcd6da5ce4f8948e","model":"claude-code","problems":[]}
+{"key":"photographer|noun","sourceHash":"8affb21f22f7c927","model":"claude-code","problems":[]}
+{"key":"auction|noun","sourceHash":"1d121c16332d26d9","model":"claude-code","problems":[]}
+{"key":"asset|noun","sourceHash":"50d0d78e86d53e7c","model":"claude-code","problems":[]}
+{"key":"casual|adjective","sourceHash":"3b62bdfb18bcf3ce","model":"claude-code","problems":[]}
+{"key":"chef|noun","sourceHash":"10c1fb96e605ef7b","model":"claude-code","problems":[]}
+{"key":"cruise|noun","sourceHash":"1aa1e32ba4242b8e","model":"claude-code","problems":[]}
+{"key":"delete|verb","sourceHash":"3f20f4d2afbc2b15","model":"claude-code","problems":[]}
+{"key":"outfit|noun","sourceHash":"dde2b932453ce277","model":"claude-code","problems":[]}
+{"key":"safely|adverb","sourceHash":"27516d17dcb80cae","model":"claude-code","problems":[]}
+{"key":"additionally|adverb","sourceHash":"8581ed02befdc542","model":"claude-code","problems":[]}
+{"key":"bulk|noun","sourceHash":"9ae894f3040170b2","model":"claude-code","problems":[{"key":"bulk|noun","gloss":"largest part of something","kind":"duplicate","note":"Same meaning as the already taught \"main part\" (the largest part or most of something). Remove it and keep only \"large quantities\" (in bulk)."}]}
+{"key":"cargo|noun","sourceHash":"12baf96d266bdb15","model":"claude-code","problems":[]}
+{"key":"customs|noun","sourceHash":"9dcd2d00814af317","model":"claude-code","problems":[]}
+{"key":"partially|adverb","sourceHash":"09deccd9f66e7020","model":"claude-code","problems":[]}
+{"key":"poster|noun","sourceHash":"fe69b78547f402f1","model":"claude-code","problems":[]}
+{"key":"advisory|adjective","sourceHash":"43ff6be2520321c8","model":"claude-code","problems":[]}
+{"key":"basement|noun","sourceHash":"b6b583a6988ac55f","model":"claude-code","problems":[]}
+{"key":"ceiling|noun","sourceHash":"74aade3d60b0cb1d","model":"claude-code","problems":[]}
+{"key":"patent|noun","sourceHash":"b2630e7026dbca97","model":"claude-code","problems":[]}
+{"key":"liability|noun","sourceHash":"027e680a228b0ad5","model":"claude-code","problems":[{"key":"liability|noun","gloss":"money a company owes","kind":"example_mismatch","note":"Example 2 is unnatural: \"assets\" has no owner while \"its liabilities\" seems to refer to the report. Use e.g. \"The report lists company assets on the left and liabilities on the right.\""}]}
+{"key":"realistic|adjective","sourceHash":"499b4814b5570025","model":"claude-code","problems":[]}
+{"key":"violation|noun","sourceHash":"a1d64808f88e8fe4","model":"claude-code","problems":[]}
+{"key":"aboard|adverb","sourceHash":"dd74732749cd15d6","model":"claude-code","problems":[]}
+{"key":"cabin|noun","sourceHash":"bca4b9ef46aa64c4","model":"claude-code","problems":[]}
+{"key":"courtesy|noun","sourceHash":"6127e714a53a7898","model":"claude-code","problems":[]}
+{"key":"protective|adjective","sourceHash":"53a9fd027c98e1b0","model":"claude-code","problems":[]}
+{"key":"visa|noun","sourceHash":"67c779b0100720b2","model":"claude-code","problems":[]}
+{"key":"adjacent|adjective","sourceHash":"c347fc347cab5113","model":"claude-code","problems":[]}
+{"key":"appreciation|noun","sourceHash":"c291e25e4f372575","model":"claude-code","problems":[]}
+{"key":"dental|adjective","sourceHash":"970e13a7d40b2c35","model":"claude-code","problems":[]}
+{"key":"locally|adverb","sourceHash":"bcd8a1dc3f1a4170","model":"claude-code","problems":[]}
+{"key":"booth|noun","sourceHash":"2ad7656e9a969c23","model":"claude-code","problems":[]}
+{"key":"import|noun","sourceHash":"05186adca2e2613a","model":"claude-code","problems":[]}
+{"key":"unlimited|adjective","sourceHash":"c046c56733b84751","model":"claude-code","problems":[]}
+{"key":"forecast|verb","sourceHash":"bd006bc5e2de0707","model":"claude-code","problems":[]}
+{"key":"leak|noun","sourceHash":"b92d477de90ad6e4","model":"claude-code","problems":[]}
+{"key":"leak|verb","sourceHash":"76e837205906ecda","model":"claude-code","problems":[]}
+{"key":"fabric|noun","sourceHash":"73d694e8e65a97ab","model":"claude-code","problems":[]}
+{"key":"toll|noun","sourceHash":"f1751488b7f07915","model":"claude-code","problems":[]}
+{"key":"administrator|noun","sourceHash":"32c6236cf730c32e","model":"claude-code","problems":[]}
+{"key":"nomination|noun","sourceHash":"baf732ec94395ec5","model":"claude-code","problems":[]}
+{"key":"grocery|noun","sourceHash":"e58bf992811b3a44","model":"claude-code","problems":[]}
+{"key":"interactive|adjective","sourceHash":"0b8749ef9b7c4c08","model":"claude-code","problems":[]}
+{"key":"laundry|noun","sourceHash":"c485804745f5b647","model":"claude-code","problems":[{"key":"laundry|noun","gloss":"clothes that need washing","kind":"example_mismatch","note":"Example 2: \"has a machine\" is too vague to be natural. Say \"Each apartment has a washing machine, so you can do your laundry at home.\""}]}
+{"key":"password|noun","sourceHash":"34ea00e8933da5f2","model":"claude-code","problems":[]}
+{"key":"passport|noun","sourceHash":"05dc52501fa1d23d","model":"claude-code","problems":[]}
+{"key":"stack|noun","sourceHash":"ff9f2dc2931ed6fe","model":"claude-code","problems":[]}
+{"key":"stack|verb","sourceHash":"d67d34d50072e962","model":"claude-code","problems":[]}
+{"key":"donate|verb","sourceHash":"356e3c5027775bad","model":"claude-code","problems":[]}
+{"key":"placement|noun","sourceHash":"f3d9a2176e5f385b","model":"claude-code","problems":[]}
+{"key":"recreation|noun","sourceHash":"7f4ac5c617dd2d9b","model":"claude-code","problems":[]}
+{"key":"eager|adjective","sourceHash":"c52907a92ccf5014","model":"claude-code","problems":[]}
+{"key":"ladder|noun","sourceHash":"de0c07105d18417f","model":"claude-code","problems":[]}
+{"key":"reasonably|adverb","sourceHash":"9d101b08fee2cbab","model":"claude-code","problems":[{"key":"reasonably|adverb","gloss":"at a fair level","kind":"duplicate","note":"\"In a way that is fair and sensible\" repeats the already taught \"in a sensible way\" (in a way that is fair and shows good judgement). Make the meaning only about price, e.g. gloss \"at a fair price\", definition \"At a price that is not too high.\", so that it is clearly a separate use, or skip the entry."},{"key":"reasonably|adverb","gloss":"at a fair level","kind":"example_mismatch","note":"Example 2: \"we charge reasonably for small jobs\" is not natural American English. Use the usual combination, e.g. \"The store sells reasonably priced office furniture and delivers it for free.\""}]}
+{"key":"remainder|noun","sourceHash":"c4cd66e9a3717fbb","model":"claude-code","problems":[]}
+{"key":"badge|noun","sourceHash":"199bc931c7c26723","model":"claude-code","problems":[]}
+{"key":"consultation|noun","sourceHash":"65ee1e619e1f0fcb","model":"claude-code","problems":[]}
+{"key":"ferry|noun","sourceHash":"035157ebc18e99e1","model":"claude-code","problems":[]}
+{"key":"instructor|noun","sourceHash":"149f5227c9c6d26c","model":"claude-code","problems":[]}
+{"key":"advisor|noun","sourceHash":"18e8d24f48a901d7","model":"claude-code","problems":[]}
+{"key":"formally|adverb","sourceHash":"84fea61853c29837","model":"claude-code","problems":[{"key":"formally|adverb","gloss":"in an official way","kind":"example_mismatch","note":"Example 1: \"press meeting\" is not natural American English; say \"press conference\": \"The company will formally announce its new president at Monday's press conference.\""}]}
+{"key":"insert|verb","sourceHash":"4d9a483feb58e39d","model":"claude-code","problems":[]}
+{"key":"clerk|noun","sourceHash":"69449e7f42b3cb07","model":"claude-code","problems":[]}
+{"key":"distinctive|adjective","sourceHash":"c8609f08fd7507a7","model":"claude-code","problems":[]}
+{"key":"donation|noun","sourceHash":"01bfb913e408ba06","model":"claude-code","problems":[]}
+{"key":"escort|verb","sourceHash":"7f0addf25a8a9a2f","model":"claude-code","problems":[]}
+{"key":"dock|noun","sourceHash":"542245978dfa821d","model":"claude-code","problems":[]}
+{"key":"archive|noun","sourceHash":"e9341f312e239b12","model":"claude-code","problems":[]}
+{"key":"cart|noun","sourceHash":"2137f9b66d77cb3c","model":"claude-code","problems":[]}
+{"key":"seasonal|adjective","sourceHash":"45c223f16342f302","model":"claude-code","problems":[]}
+{"key":"caution|noun","sourceHash":"d6a4424cedd15719","model":"claude-code","problems":[]}
+{"key":"wholesale|adjective","sourceHash":"e63108b4db5ec8da","model":"claude-code","problems":[]}
+{"key":"clearance|noun","sourceHash":"2ff491eb2a8faad9","model":"claude-code","problems":[]}
+{"key":"preview|noun","sourceHash":"24d55782c6d3e477","model":"claude-code","problems":[]}
+{"key":"documentation|noun","sourceHash":"7c8af8daeb88719f","model":"claude-code","problems":[]}
+{"key":"elevator|noun","sourceHash":"0404c641b47e761c","model":"claude-code","problems":[]}
+{"key":"internationally|adverb","sourceHash":"094ff837fc5e648e","model":"claude-code","problems":[]}
+{"key":"spouse|noun","sourceHash":"fdb93dd3498e5952","model":"claude-code","problems":[]}
+{"key":"generator|noun","sourceHash":"3bb835f16a9e54e7","model":"claude-code","problems":[]}
+{"key":"automotive|adjective","sourceHash":"aa0c4b9c308580cc","model":"claude-code","problems":[]}
+{"key":"incoming|adjective","sourceHash":"54da2fd311f64b4f","model":"claude-code","problems":[]}
+{"key":"overhead|adjective","sourceHash":"02634db98197721d","model":"claude-code","problems":[]}
+{"key":"overhead|noun","sourceHash":"e206be3619c43ceb","model":"claude-code","problems":[]}
+{"key":"enrollment|noun","sourceHash":"1a3c1e15c0cd4afa","model":"claude-code","problems":[{"key":"enrollment|noun","gloss":"joining a course or program","kind":"merged","note":"The definition also covers \"the number of people who join\", a different idea (a count, not the act) that neither example shows and that many languages translate differently. Define only the act: \"The act of officially joining a course, school, or program.\""}]}
+{"key":"lounge|noun","sourceHash":"fba4978bdcfd3cbc","model":"claude-code","problems":[]}
+{"key":"subsidiary|noun","sourceHash":"14153bb3481ef31e","model":"claude-code","problems":[]}
+{"key":"automated|adjective","sourceHash":"36441e7bbc00df1a","model":"claude-code","problems":[]}
+{"key":"batch|noun","sourceHash":"68bb51776fa5970f","model":"claude-code","problems":[{"key":"batch|noun","gloss":"group of things made together","kind":"wrong_level","note":"A2 is too low for this production and shipping word; learners usually meet it later. Set B2."}]}
+{"key":"coordinator|noun","sourceHash":"5094c83432b83b2c","model":"claude-code","problems":[]}
+{"key":"enjoyable|adjective","sourceHash":"14cbb6c6981bc817","model":"claude-code","problems":[]}
+{"key":"recreational|adjective","sourceHash":"2b90dcf360960bbf","model":"claude-code","problems":[{"key":"recreational|adjective","gloss":"done for fun","kind":"example_mismatch","note":"Example 2: the usual American name is \"recreation center\", so \"recreational center\" sounds unnatural. Use \"The hotel's recreational facilities include a pool, a gym, and tennis courts.\""}]}
+{"key":"individually|adverb","sourceHash":"a588146eac8ede17","model":"claude-code","problems":[]}
+{"key":"opt|verb","sourceHash":"b1532f6587c210cf","model":"claude-code","problems":[]}
+{"key":"pharmaceutical|adjective","sourceHash":"cd6781cf30622b22","model":"claude-code","problems":[]}
+{"key":"rack|noun","sourceHash":"90c85fc2d581863e","model":"claude-code","problems":[]}
+{"key":"broker|noun","sourceHash":"9fd2451329931cb0","model":"claude-code","problems":[]}
+{"key":"sincerely|adverb","sourceHash":"bc01fbf958c20bdc","model":"claude-code","problems":[{"key":"sincerely|adverb","gloss":null,"kind":"missing_core","note":"Add the closing use: the word written before your name at the end of a formal letter or e-mail. TOEIC letters end with it constantly, and it is translated with a closing formula, not with \"honestly\". Example: \"The letter ended with 'Sincerely,' followed by the manager's signature.\""}]}
+{"key":"yearly|adjective","sourceHash":"b3d6aa6f3e0571ab","model":"claude-code","problems":[]}
+{"key":"underway|adjective","sourceHash":"d4a5ee89991b8ec4","model":"claude-code","problems":[]}
+{"key":"dentist|noun","sourceHash":"64c929f22bd3aa4a","model":"claude-code","problems":[{"key":"dentist|noun","gloss":"doctor for your teeth","kind":"example_mismatch","note":"Example 2: \"clean my teeth\" is British; Americans say \"brush\". Use \"The dentist told me to brush my teeth twice a day.\""}]}
+{"key":"handbook|noun","sourceHash":"370fc09f5c505999","model":"claude-code","problems":[]}
+{"key":"incomplete|adjective","sourceHash":"98494f766de8c0d8","model":"claude-code","problems":[]}
+{"key":"lengthy|adjective","sourceHash":"3c03965b9f397b30","model":"claude-code","problems":[]}
+{"key":"disclose|verb","sourceHash":"d2e250ac669bb9e2","model":"claude-code","problems":[]}
+{"key":"convey|verb","sourceHash":"8ed73a16bda64ca9","model":"claude-code","problems":[]}
+{"key":"dessert|noun","sourceHash":"dac25f616c7c9a5b","model":"claude-code","problems":[]}
+{"key":"prototype|noun","sourceHash":"4eeda9ece29e6aa3","model":"claude-code","problems":[]}
+{"key":"ramp|noun","sourceHash":"bcd6fb59d342a838","model":"claude-code","problems":[]}
+{"key":"dividend|noun","sourceHash":"74b45d36f8a0e7ed","model":"claude-code","problems":[]}
+{"key":"advancement|noun","sourceHash":"6d7b3837edf4de1e","model":"claude-code","problems":[{"key":"advancement|noun","gloss":"progress in a career","kind":"merged","note":"The definition joins promotion at work with progress in science or technology, which many languages translate differently (Vietnamese \"thăng tiến\" and \"tiến bộ\"), and the gloss fits only the first. Keep the career meaning: \"Progress to a higher position at work.\" Replace example 2 with \"Managers discuss training and advancement with each employee once a year.\""}]}
+{"key":"carpenter|noun","sourceHash":"e73da8c38ac43b7d","model":"claude-code","problems":[]}
+{"key":"cautious|adjective","sourceHash":"7b21d28e02d5d1ed","model":"claude-code","problems":[]}
+{"key":"mechanic|noun","sourceHash":"dc3d7b81fde93ce3","model":"claude-code","problems":[]}
+{"key":"exempt|adjective","sourceHash":"f44e1682121d2e69","model":"claude-code","problems":[]}
+{"key":"lightweight|adjective","sourceHash":"e7e217617eadf7c0","model":"claude-code","problems":[]}
+{"key":"turnover|noun","sourceHash":"2eb2ce39665de762","model":"claude-code","problems":[]}
+{"key":"unusually|adverb","sourceHash":"64cc74dbd0c3ffbe","model":"claude-code","problems":[]}
+{"key":"patron|noun","sourceHash":"cf395e9931af282a","model":"claude-code","problems":[]}
+{"key":"termination|noun","sourceHash":"dbf644f1df9d8b2c","model":"claude-code","problems":[]}
+{"key":"aisle|noun","sourceHash":"ecf01e5e512afd19","model":"claude-code","problems":[]}
+{"key":"apparel|noun","sourceHash":"349ed94341558743","model":"claude-code","problems":[]}
+{"key":"microphone|noun","sourceHash":"d89bc7b8899c8647","model":"claude-code","problems":[]}
+{"key":"tow|verb","sourceHash":"d48be8119f158818","model":"claude-code","problems":[{"key":"tow|verb","gloss":"pull a vehicle behind","kind":"example_mismatch","note":"Example 1 has 15 words; the limit is 14. Shorten it to \"Cars parked by the fire exit will be towed at the owner's expense.\""}]}
+{"key":"ample|adjective","sourceHash":"31dcd9551684f248","model":"claude-code","problems":[]}
+{"key":"disruption|noun","sourceHash":"1ae4ef6fab297bed","model":"claude-code","problems":[]}
+{"key":"hourly|adjective","sourceHash":"78f70dcea73d43a0","model":"claude-code","problems":[{"key":"hourly|adjective","gloss":"for every sixty minutes","kind":"wrong_definition","note":"\"Calculated once every sixty minutes\" is wrong for an hourly wage, which is an amount for each hour worked. Change to \"Happening once every hour, or calculated for each hour of work.\""},{"key":"hourly|adjective","gloss":"for every sixty minutes","kind":"example_mismatch","note":"Example 2 has 15 words; the limit is 14. Shorten it to \"There is an hourly shuttle bus from the hotel to the airport.\""}]}
+{"key":"apprentice|noun","sourceHash":"fb4a3d9331862a1e","model":"claude-code","problems":[]}
+{"key":"accomplishment|noun","sourceHash":"d696076f690f5e3c","model":"claude-code","problems":[]}
+{"key":"takeover|noun","sourceHash":"43e6d75eecb8d28e","model":"claude-code","problems":[]}
+{"key":"courier|noun","sourceHash":"e42ce7073633aef8","model":"claude-code","problems":[]}
+{"key":"durable|adjective","sourceHash":"6d706cf31890a209","model":"claude-code","problems":[]}
+{"key":"freelance|adjective","sourceHash":"1d1118de954384b1","model":"claude-code","problems":[]}
+{"key":"rehearsal|noun","sourceHash":"350bc5584547fa00","model":"claude-code","problems":[]}
+{"key":"sidewalk|noun","sourceHash":"456a56845d016e23","model":"claude-code","problems":[]}
+{"key":"smoothly|adverb","sourceHash":"c99d264079866df9","model":"claude-code","problems":[{"key":"smoothly|adverb","gloss":"without problems","kind":"wrong_level","note":"A2 is too low for this figurative sense (\"without problems\", as in go or run smoothly). Set B1."}]}
+{"key":"morale|noun","sourceHash":"9e35d80795e3e7bb","model":"claude-code","problems":[]}
+{"key":"outdated|adjective","sourceHash":"26df7d9da7d318b4","model":"claude-code","problems":[]}
+{"key":"evenly|adverb","sourceHash":"04116e2779c33018","model":"claude-code","problems":[]}
+{"key":"checkout|noun","sourceHash":"38549e9e9099403f","model":"claude-code","problems":[]}
+{"key":"compartment|noun","sourceHash":"b96c86be132eabf8","model":"claude-code","problems":[]}
+{"key":"mileage|noun","sourceHash":"0014b9d8cb2dc881","model":"claude-code","problems":[{"key":"mileage|noun","gloss":"distance a vehicle has traveled","kind":"example_mismatch","note":"Example 1 has 15 words; the limit is 14. Shorten it to \"The rental price includes unlimited mileage, so drive as far as you like.\""}]}
+{"key":"spokesperson|noun","sourceHash":"6cb736930767e513","model":"claude-code","problems":[]}
+{"key":"accessory|noun","sourceHash":"053213b4c5330976","model":"claude-code","problems":[]}
+{"key":"podium|noun","sourceHash":"5ed7695b516f15ba","model":"claude-code","problems":[{"key":"podium|noun","gloss":"raised place for a speaker","kind":"merged","note":"The definition covers two objects, a raised platform and a tall stand for notes, which many languages name differently; the gloss gives only the platform, while example 2 (a glass placed on it) shows the stand. Teach the stand, which fits both examples: gloss \"stand for a speaker's notes\", definition \"A tall stand that a person stands behind to give a speech.\""}]}
+{"key":"seldom|adverb","sourceHash":"51cd3bde2af9b51d","model":"claude-code","problems":[]}
+{"key":"shareholder|noun","sourceHash":"74380fb8702cca80","model":"claude-code","problems":[]}
+{"key":"interrupt|verb","sourceHash":"e4a4f4557caebf58","model":"claude-code","problems":[{"key":"interrupt|verb","gloss":"stop someone or something briefly","kind":"example_mismatch","note":"Example 2 has 15 words; the limit is 14. Shorten it to \"Please do not interrupt the speaker; you may ask questions at the end.\""}]}
+{"key":"tailor|verb","sourceHash":"8f8669ef88722d13","model":"claude-code","problems":[]}
+{"key":"attendant|noun","sourceHash":"35752ee614a2777c","model":"claude-code","problems":[]}
+{"key":"referral|noun","sourceHash":"9823dd30c0624a23","model":"claude-code","problems":[]}
+{"key":"disrupt|verb","sourceHash":"2eb75f833b0bbc1e","model":"claude-code","problems":[{"key":"disrupt|verb","gloss":"stop something continuing normally","kind":"example_mismatch","note":"Example 2 has 15 words; the limit is 14. Shorten it to \"The repairs will be done at night so they do not disrupt business.\""}]}
+{"key":"fundraiser|noun","sourceHash":"3d62c2d37b06a04f","model":"claude-code","problems":[]}
+{"key":"garment|noun","sourceHash":"c36481a15421640f","model":"claude-code","problems":[]}
+{"key":"periodically|adverb","sourceHash":"89b327f6502b1f16","model":"claude-code","problems":[{"key":"periodically|adverb","gloss":"from time to time","kind":"example_mismatch","note":"Example 2 has 15 words; the limit is 14. Shorten it to \"Safety inspectors visit the plant periodically to make sure the machines work properly.\""}]}
+{"key":"plumbing|noun","sourceHash":"bfd67f42b9ecceda","model":"claude-code","problems":[]}
+{"key":"installment|noun","sourceHash":"5feb1d12f5569be9","model":"claude-code","problems":[]}
+{"key":"nominate|verb","sourceHash":"08204882c9701560","model":"claude-code","problems":[]}
+{"key":"unauthorized|adjective","sourceHash":"11339c86a09a5df4","model":"claude-code","problems":[]}
+{"key":"culinary|adjective","sourceHash":"498708757142ea06","model":"claude-code","problems":[{"key":"culinary|adjective","gloss":"of food preparation","kind":"example_mismatch","note":"Example 1 has 15 words; the limit is 14. Shorten it to \"The head chef developed his culinary skills in the best kitchens in Paris.\""}]}
+{"key":"managerial|adjective","sourceHash":"3ee1ccdcc0bf405b","model":"claude-code","problems":[{"key":"managerial|adjective","gloss":"of supervising staff or business","kind":"example_mismatch","note":"Example 1 has 17 words; the limit is 14. Shorten it to \"Applicants must have at least five years of managerial experience leading a large team.\""},{"key":"managerial|adjective","gloss":"of supervising staff or business","kind":"example_mismatch","note":"Example 2 has 15 words; the limit is 14. Shorten it to \"After two years as a sales clerk, she was promoted to a managerial position.\""}]}
+{"key":"suitcase|noun","sourceHash":"f5dd88ed756ffcbb","model":"claude-code","problems":[]}
+{"key":"administer|verb","sourceHash":"c1e28c4b936f0f1f","model":"claude-code","problems":[{"key":"administer|verb","gloss":"manage or carry out officially","kind":"merged","note":"\"Be responsible for organizing\" (a plan, a fund) and \"carry out\" (a test, a survey) are different ideas with different translations (Vietnamese \"quản lý\" and \"tiến hành\"). Keep managing: gloss \"manage officially\", definition \"To be responsible for managing something, such as a program, a fund, or a plan.\" Replace example 2 with \"A small team administers the fund and decides which projects receive money.\""}]}
+{"key":"invaluable|adjective","sourceHash":"488e3567849ea1d7","model":"claude-code","problems":[]}
+{"key":"conform|verb","sourceHash":"dad5a48237b262b0","model":"claude-code","problems":[]}
+{"key":"dispose|verb","sourceHash":"91b175d6f2480e92","model":"claude-code","problems":[]}
+{"key":"evacuate|verb","sourceHash":"2b23ff1802d8145a","model":"claude-code","problems":[]}
+{"key":"planner|noun","sourceHash":"e6eb19113a9df6b8","model":"claude-code","problems":[{"key":"planner|noun","gloss":"person who organizes things","kind":"example_mismatch","note":"Example 1 has 15 words; the limit is 14. Shorten it to \"The event planner booked the hall, the band, and the food for our party.\""},{"key":"planner|noun","gloss":"book for dates and tasks","kind":"example_mismatch","note":"Example 1 has 16 words; the limit is 14. Shorten it to \"I wrote the meeting date in my planner so I would not forget it.\""}]}
+{"key":"unreliable|adjective","sourceHash":"54906dfd5475f194","model":"claude-code","problems":[]}
+{"key":"appendix|noun","sourceHash":"de849002ce1f5b78","model":"claude-code","problems":[{"key":"appendix|noun","gloss":"extra section ending a document","kind":"example_mismatch","note":"Example 2 has 15 words; the limit is 14. Shorten it to \"See Appendix B at the end of the contract for a list of fees.\""}]}
+{"key":"auditorium|noun","sourceHash":"39343cd86afd0450","model":"claude-code","problems":[]}
+{"key":"postage|noun","sourceHash":"95fb5d1594a10bdb","model":"claude-code","problems":[]}
+{"key":"attire|noun","sourceHash":"0e523c270ae2a4c6","model":"claude-code","problems":[{"key":"attire|noun","gloss":"clothes for an occasion","kind":"example_mismatch","note":"Example 1 has 15 words; the limit is 14. Shorten it to \"Business attire is required for the awards dinner, so please wear a suit.\""}]}
+{"key":"auditor|noun","sourceHash":"6b1e30d61bf3e3e2","model":"claude-code","problems":[]}
+{"key":"keynote|noun","sourceHash":"aa2e2d736d3cbc4b","model":"claude-code","problems":[]}
+{"key":"crate|noun","sourceHash":"7ccc65ce785a8b0a","model":"claude-code","problems":[]}
+{"key":"reviewer|noun","sourceHash":"61b5493c04994f5d","model":"claude-code","problems":[]}
+{"key":"timetable|noun","sourceHash":"01a5fc6daa65a7e3","model":"claude-code","problems":[]}
+{"key":"appraisal|noun","sourceHash":"90dc35e541feb66b","model":"claude-code","problems":[{"key":"appraisal|noun","gloss":"expert opinion of value","kind":"example_mismatch","note":"The second example has 16 words; the limit is 14. Use: \"An expert's appraisal showed that the painting was worth over a million dollars.\""}]}
+{"key":"dealership|noun","sourceHash":"4c51aa9c5ac3d99c","model":"claude-code","problems":[]}
+{"key":"reopen|verb","sourceHash":"87f2adb066125f73","model":"claude-code","problems":[]}
+{"key":"hesitant|adjective","sourceHash":"308050365689daa9","model":"claude-code","problems":[]}
+{"key":"projector|noun","sourceHash":"2e234d0859a63108","model":"claude-code","problems":[{"key":"projector|noun","gloss":"machine for showing large images","kind":"example_mismatch","note":"Both examples have 16 words; the limit is 14. Use: \"Connect your laptop to the projector so that everyone can see the slides.\" and \"The projector in the meeting room needs a new lamp.\""}]}
+{"key":"insure|verb","sourceHash":"656e53082ac4ec36","model":"claude-code","problems":[]}
+{"key":"precaution|noun","sourceHash":"566981fd5e7cd278","model":"claude-code","problems":[]}
+{"key":"restroom|noun","sourceHash":"efbcd18d9ad1d1d3","model":"claude-code","problems":[{"key":"restroom|noun","gloss":"public toilet","kind":"example_mismatch","note":"The first example has 15 words; the limit is 14. Use: \"Excuse me, is there a restroom on this floor?\""}]}
+{"key":"compile|verb","sourceHash":"e8c12e1d3e588bca","model":"claude-code","problems":[]}
+{"key":"designate|verb","sourceHash":"e1fbd8c0775e6f00","model":"claude-code","problems":[]}
+{"key":"discard|verb","sourceHash":"c202b2ecd46f26de","model":"claude-code","problems":[]}
+{"key":"occupancy|noun","sourceHash":"d01cf16949a93e94","model":"claude-code","problems":[]}
+{"key":"appliance|noun","sourceHash":"217ec4e68eada7be","model":"claude-code","problems":[{"key":"appliance|noun","gloss":"electrical machine for household work","kind":"example_mismatch","note":"\"Unplug the appliance before you clean the inside of the oven\" reads as if the appliance and the oven were two different things. Use: \"Always unplug a kitchen appliance before you clean it.\""}]}
+{"key":"pharmacist|noun","sourceHash":"c73c7a2168def7c3","model":"claude-code","problems":[]}
+{"key":"pamphlet|noun","sourceHash":"ee99f04611ae1f83","model":"claude-code","problems":[]}
+{"key":"dissatisfied|adjective","sourceHash":"ecfcec5b39f675b6","model":"claude-code","problems":[]}
+{"key":"prioritize|verb","sourceHash":"b8b357b9f1bf2947","model":"claude-code","problems":[]}
+{"key":"rebate|noun","sourceHash":"15fecbd4457b28a2","model":"claude-code","problems":[{"key":"rebate|noun","gloss":"partial refund after paying","kind":"wrong_definition","note":"The definition fits \"refund\" just as well, because it does not say that only part of the money comes back, as the gloss does. Use: \"A part of the money you paid for something that is later returned to you.\""}]}
+{"key":"broaden|verb","sourceHash":"817d0ee2092e09db","model":"claude-code","problems":[]}
+{"key":"reassure|verb","sourceHash":"0ff192914932388e","model":"claude-code","problems":[]}
+{"key":"discrepancy|noun","sourceHash":"2a1aa2a860a8f923","model":"claude-code","problems":[]}
+{"key":"housekeeper|noun","sourceHash":"42ca9d1a2d3f2186","model":"claude-code","problems":[]}
+{"key":"customize|verb","sourceHash":"ecf08fcdf24e1f69","model":"claude-code","problems":[]}
+{"key":"departmental|adjective","sourceHash":"dddf9b349f51aa5d","model":"claude-code","problems":[]}
+{"key":"advisable|adjective","sourceHash":"7566980c1d1056bc","model":"claude-code","problems":[]}
+{"key":"dependable|adjective","sourceHash":"c60157ec6084495d","model":"claude-code","problems":[]}
+{"key":"realtor|noun","sourceHash":"3569883b5fb72b6d","model":"claude-code","problems":[]}
+{"key":"housekeeping|noun","sourceHash":"840cc833bac8d795","model":"claude-code","problems":[]}
+{"key":"unload|verb","sourceHash":"17f14237c99484e4","model":"claude-code","problems":[]}
+{"key":"landscaping|noun","sourceHash":"c7ca854576185606","model":"claude-code","problems":[{"key":"landscaping|noun","gloss":"designing and planting outdoor areas","kind":"example_mismatch","note":"The definition is the work, but the first example (\"includes young trees and a small pond\") shows the finished grounds. Use: \"Landscaping around the new office, including planting trees, will begin next month.\""}]}
+{"key":"backlog|noun","sourceHash":"962ee7b618fac714","model":"claude-code","problems":[]}
+{"key":"courteous|adjective","sourceHash":"def5057858b6889f","model":"claude-code","problems":[]}
+{"key":"carton|noun","sourceHash":"a2053fc9d7c4c825","model":"claude-code","problems":[]}
+{"key":"shopper|noun","sourceHash":"48db6770499be258","model":"claude-code","problems":[]}
+{"key":"unattended|adjective","sourceHash":"07b1c523add75ffa","model":"claude-code","problems":[]}
+{"key":"circulate|verb","sourceHash":"cb258e5c80ad48e5","model":"claude-code","problems":[]}
+{"key":"showroom|noun","sourceHash":"07ef0932c3e3e2ed","model":"claude-code","problems":[]}
+{"key":"tentatively|adverb","sourceHash":"bb223bfc662d86db","model":"claude-code","problems":[]}
+{"key":"concierge|noun","sourceHash":"f85e4f80d32eb186","model":"claude-code","problems":[]}
+{"key":"discontinue|verb","sourceHash":"6396fc6bf833eeda","model":"claude-code","problems":[]}
+{"key":"occupant|noun","sourceHash":"d72290f1e45cb558","model":"claude-code","problems":[]}
+{"key":"omit|verb","sourceHash":"6c0f058051a56e4a","model":"claude-code","problems":[]}
+{"key":"convene|verb","sourceHash":"0767038b64ad0848","model":"claude-code","problems":[]}
+{"key":"escalator|noun","sourceHash":"481fa07088cc3a88","model":"claude-code","problems":[]}
+{"key":"rearrange|verb","sourceHash":"399adccc1cc6d124","model":"claude-code","problems":[]}
+{"key":"restructure|verb","sourceHash":"ae1a835cccee9ad0","model":"claude-code","problems":[]}
+{"key":"boardroom|noun","sourceHash":"dfeb6a0bf73d10df","model":"claude-code","problems":[]}
+{"key":"extinguisher|noun","sourceHash":"8f19de0a10ac8d74","model":"claude-code","problems":[]}
+{"key":"finalize|verb","sourceHash":"1860a8c0beeaf3b2","model":"claude-code","problems":[]}
+{"key":"forklift|noun","sourceHash":"7cbe134179fed80d","model":"claude-code","problems":[]}
+{"key":"wholesaler|noun","sourceHash":"90fb8e2c91f0947f","model":"claude-code","problems":[]}
+{"key":"brainstorm|verb","sourceHash":"87c4cc8beba22fb9","model":"claude-code","problems":[]}
+{"key":"punctual|adjective","sourceHash":"f33b604fdb6be4d8","model":"claude-code","problems":[]}
+{"key":"reorganize|verb","sourceHash":"d0e0b972504e3f25","model":"claude-code","problems":[]}
+{"key":"familiarize|verb","sourceHash":"d53ceffd7f60c9b8","model":"claude-code","problems":[]}
+{"key":"layoff|noun","sourceHash":"f92c0479699677a2","model":"claude-code","problems":[]}
+{"key":"renter|noun","sourceHash":"54da6e1dd6702198","model":"claude-code","problems":[]}
+{"key":"photocopy|noun","sourceHash":"94bf6cf8fa1b22f9","model":"claude-code","problems":[]}
+{"key":"photocopy|verb","sourceHash":"e7c2e12b7fc3d8a6","model":"claude-code","problems":[]}
+{"key":"stopover|noun","sourceHash":"dccd3988deb25f5b","model":"claude-code","problems":[]}
+{"key":"personalize|verb","sourceHash":"ea4bcebcbad574ff","model":"claude-code","problems":[]}
+{"key":"layover|noun","sourceHash":"6779c6400596be4c","model":"claude-code","problems":[]}
+{"key":"crosswalk|noun","sourceHash":"4e9ef7e5681f9991","model":"claude-code","problems":[]}
+{"key":"troubleshoot|verb","sourceHash":"9bc4584553ec5970","model":"claude-code","problems":[]}
+{"key":"stapler|noun","sourceHash":"dbefaf5c435aba79","model":"claude-code","problems":[]}
+{"key":"utensil|noun","sourceHash":"70d282f42f6ca287","model":"claude-code","problems":[]}
+{"key":"overcharge|verb","sourceHash":"718c2d2ebaf01b56","model":"claude-code","problems":[]}
+{"key":"entrée|noun","sourceHash":"10575dbe8cb02033","model":"claude-code","problems":[]}
+{"key":"misplace|verb","sourceHash":"03e1e9c183fac43b","model":"claude-code","problems":[{"key":"misplace|verb","gloss":"lose by forgetting where","kind":"example_mismatch","note":"The first example has 15 words; the limit is 14. Use: \"If you misplace your boarding pass, ask for a new one at check-in.\""}]}
+{"key":"report|verb","sourceHash":"d4f2acccd330bc86","model":"claude-code","problems":[]}
+{"key":"account|noun","sourceHash":"3e7889e6de8f12fd","model":"claude-code","problems":[]}
+{"key":"offer|noun","sourceHash":"f654e66fdc0ad8b9","model":"claude-code","problems":[{"key":"offer|noun","gloss":"chance to take a job","kind":"duplicate","note":"Same core idea as the taught \"proposal to give\" (saying you will give someone something): a job is only a different object, and most languages use the same word. Skip the entry; a job offer can be an example of the taught meaning."}]}
+{"key":"credit|noun","sourceHash":"e16d2b20484ecc23","model":"claude-code","problems":[{"key":"credit|noun","gloss":"amount to spend later","kind":"duplicate","note":"Overlaps the taught \"money left in account\" (money in your account, ready to use); \"The hotel put a $50 credit on my account\" fits both. Narrow it to store credit: gloss \"store refund not in cash\", definition \"An amount that a store lets you spend there later instead of giving your money back.\" Replace the hotel example with \"We can offer you store credit if you return the jacket after thirty days.\""}]}
+{"key":"contact|noun","sourceHash":"49910b10c9edfcca","model":"claude-code","problems":[{"key":"contact|noun","gloss":"person to call or email","kind":"example_mismatch","note":"An emergency contact is usually a relative or friend, not \"the person in an organization\" of the definition. Replace the second example with: \"If you have a problem, your contact at our office is Ms. Lee.\""}]}
+{"key":"effective|adjective","sourceHash":"284ad0914c2b613e","model":"claude-code","problems":[{"key":"effective|adjective","gloss":"in use from a date","kind":"example_mismatch","note":"American notices normally write \"effective June 1\" without \"from\", and this is the form TOEIC uses. Change the first example to: \"The new parking rules are effective June 1 for all employees.\""}]}
+{"key":"award|verb","sourceHash":"fb7f243e84683dae","model":"claude-code","problems":[{"key":"award|verb","gloss":"officially choose for a contract","kind":"duplicate","note":"Same core idea as the taught \"give a prize to someone\" (to officially give someone money or a prize), and the new definition even repeats \"an amount of money\". A contract is only another object of the same verb, as in learner's dictionaries. Skip the entry; add a contract example to the taught meaning instead."}]}
+{"key":"representative|noun","sourceHash":"dc3fbd4786418c27","model":"claude-code","problems":[{"key":"representative|noun","gloss":"employee who deals with customers","kind":"duplicate","note":"The taught \"person speaking for a group\" already covers a person who acts for a company, and most languages use the same word for both. Skip the entry; sales or customer service representative can be an example of the taught meaning."}]}
+{"key":"resource|noun","sourceHash":"43c18bc00dfd8916","model":"claude-code","problems":[{"key":"resource|noun","gloss":"staff, money or equipment available","kind":"duplicate","note":"Same core idea as the taught \"useful supply a country has\", whose definition is a supply of something, such as oil, water or money, that can be used. Most languages use one word for both. Skip the entry; a company's staff and money can be an example of the taught meaning."}]}
+{"key":"extend|verb","sourceHash":"b1dbf95e472150b4","model":"claude-code","problems":[]}
+{"key":"compensation|noun","sourceHash":"a4699003570ab407","model":"claude-code","problems":[]}
+{"key":"certificate|noun","sourceHash":"54cb4bedb4b5f5a4","model":"claude-code","problems":[{"key":"certificate|noun","gloss":"card for buying things","kind":"wrong_definition","note":"This is the meaning of the fixed compound \"gift certificate\", not of \"certificate\" alone, and both examples use the compound. Skip the entry and teach \"gift certificate\" as a phrase entry."}]}
+{"key":"upgrade|verb","sourceHash":"4c1b276bddfb4a5b","model":"claude-code","problems":[]}
+{"key":"qualify|verb","sourceHash":"e4704aaab44f4e20","model":"claude-code","problems":[{"key":"qualify|verb","gloss":"have the right job skills","kind":"merged","note":"The definition joins \"have the skills\" and \"give someone the skills\", which many languages translate differently, and \"to qualify for this job\" is the taught \"have the right to receive\" (meet the necessary conditions). Keep only the transitive use: gloss \"make suitable for a job\", definition \"To give someone the skills or experience that a job needs.\" Replace the second example with: \"This training course will qualify you to work as a tour guide.\""}]}
+{"key":"qualification|noun","sourceHash":"6c209135768aff52","model":"claude-code","problems":[{"key":"qualification|noun","gloss":"skill needed for a job","kind":"example_mismatch","note":"In the second example the qualifications could equally be degrees or certificates, the meaning already taught. Use: \"Her main qualification for the job is ten years of sales experience.\""}]}
+{"key":"vacancy|noun","sourceHash":"ea6a7608e3422fcd","model":"claude-code","problems":[]}
+{"key":"amenity|noun","sourceHash":"ab39ee0cec46b25b","model":"claude-code","problems":[{"key":"amenity|noun","gloss":"extra comfort for guests","kind":"duplicate","note":"Same core idea as the taught \"useful local facility\" (something that makes a place more comfortable or pleasant); only the place differs, a hotel instead of a neighborhood. Skip the entry; a hotel amenity can be an example of the taught meaning."}]}
+{"key":"succeed|verb","sourceHash":"a8f100854a8a07bf","model":"claude-code","problems":[]}
+{"key":"admission|noun","sourceHash":"2aa0c3d6ccdfd6a3","model":"claude-code","problems":[{"key":"admission|noun","gloss":"price of entry","kind":"example_mismatch","note":"In \"The price of admission\", admission means entry, not the money, so the definition does not fit. Use: \"Admission is $15 and includes a guided tour and a drink.\""}]}
+{"key":"outlet|noun","sourceHash":"451360bece056b1b","model":"claude-code","problems":[]}
+{"key":"allowance|noun","sourceHash":"a43bb59015577032","model":"claude-code","problems":[]}
+{"key":"subject|adjective","sourceHash":"8e551b1c3a963c99","model":"claude-code","problems":[]}
+{"key":"opening|noun","sourceHash":"b52a5cc12f417562","model":"claude-code","problems":[]}
+{"key":"advance|noun","sourceHash":"a94397be40e2b826","model":"claude-code","problems":[]}
+{"key":"experienced|adjective","sourceHash":"b985383059d69417","model":"claude-code","problems":[]}
+{"key":"bid|noun","sourceHash":"daf1d09087cf8531","model":"claude-code","problems":[]}
+{"key":"bid|verb","sourceHash":"d92b2a52ee9f8c9e","model":"claude-code","problems":[]}
+{"key":"connecting|adjective","sourceHash":"bc1cfafdb99f5972","model":"claude-code","problems":[]}
+{"key":"warehouse|noun","sourceHash":"4dfc3df5f69e0868","model":"claude-code","problems":[]}
+{"key":"submission|noun","sourceHash":"2708cd824a2e798d","model":"claude-code","problems":[]}
+{"key":"container|noun","sourceHash":"b7e6a3c3f5392569","model":"claude-code","problems":[]}
+{"key":"lobby|noun","sourceHash":"e1b369d06ccf1805","model":"claude-code","problems":[]}
+{"key":"convenience|noun","sourceHash":"ff9eef6b4ec1a6b9","model":"claude-code","problems":[]}
+{"key":"subscribe|verb","sourceHash":"17a6745794f4a3ba","model":"claude-code","problems":[]}
+{"key":"reservation|noun","sourceHash":"e1fc0b33b8689f0c","model":"claude-code","problems":[]}
+{"key":"directory|noun","sourceHash":"0e3d77b340190116","model":"claude-code","problems":[]}
+{"key":"pharmacy|noun","sourceHash":"e110440a09570e79","model":"claude-code","problems":[]}
+{"key":"promptly|adverb","sourceHash":"b8682c9c8b60890d","model":"claude-code","problems":[]}
+{"key":"bulletin|noun","sourceHash":"bdf001a799e0a997","model":"claude-code","problems":[]}
+{"key":"payroll|noun","sourceHash":"73813681309718e2","model":"claude-code","problems":[]}
+{"key":"baggage|noun","sourceHash":"09ca70cc1227bc97","model":"claude-code","problems":[]}
+{"key":"folder|noun","sourceHash":"44808950013cde1d","model":"claude-code","problems":[]}
+{"key":"technician|noun","sourceHash":"ef5c648189531805","model":"claude-code","problems":[]}
+{"key":"unavailable|adjective","sourceHash":"3e3437434d5f9dc4","model":"claude-code","problems":[]}
+{"key":"introductory|adjective","sourceHash":"33ac3ed1a8fc8c46","model":"claude-code","problems":[]}
+{"key":"quotation|noun","sourceHash":"3975dd55d634f70a","model":"claude-code","problems":[]}
+{"key":"stationery|noun","sourceHash":"701c4b71ca7c5c24","model":"claude-code","problems":[]}
+{"key":"receptionist|noun","sourceHash":"280c86a9f27fcb3a","model":"claude-code","problems":[]}
+{"key":"refundable|adjective","sourceHash":"a6c76f50e52ec017","model":"claude-code","problems":[]}
+{"key":"brand-new|adjective","sourceHash":"3e98faf871c052a7","model":"claude-code","problems":[]}
+{"key":"recognize|verb","sourceHash":"51d157ee8a56ef1e","model":"claude-code","problems":[]}
+{"key":"savings|noun","sourceHash":"88bd7339d84a79d4","model":"claude-code","problems":[]}
+{"key":"premium|adjective","sourceHash":"f82fcc57abe4fed4","model":"claude-code","problems":[]}
+{"key":"premium|noun","sourceHash":"dcb18af58a5ed6fa","model":"claude-code","problems":[]}
+{"key":"franchise|noun","sourceHash":"dc1f091a5af5f1b6","model":"claude-code","problems":[]}
+{"key":"bulk|noun","sourceHash":"3143328e1df6f9b1","model":"claude-code","problems":[]}
+{"key":"liability|noun","sourceHash":"86b1c40da3f52be3","model":"claude-code","problems":[]}
+{"key":"laundry|noun","sourceHash":"599117412f07a8bc","model":"claude-code","problems":[]}
+{"key":"reasonably|adverb","sourceHash":"f1a970d101e8e1d2","model":"claude-code","problems":[]}
+{"key":"formally|adverb","sourceHash":"8c50ec80e174eb23","model":"claude-code","problems":[]}
+{"key":"enrollment|noun","sourceHash":"d388e9fc97a8f716","model":"claude-code","problems":[]}
+{"key":"batch|noun","sourceHash":"1c42f66e156630a0","model":"claude-code","problems":[]}
+{"key":"recreational|adjective","sourceHash":"e2a376163e90f911","model":"claude-code","problems":[]}
+{"key":"sincerely|adverb","sourceHash":"bdb57676865d8460","model":"claude-code","problems":[]}
+{"key":"dentist|noun","sourceHash":"563ec32db6e6166c","model":"claude-code","problems":[]}
+{"key":"advancement|noun","sourceHash":"b88cf3916e870ac7","model":"claude-code","problems":[]}
+{"key":"tow|verb","sourceHash":"131778f5b715329b","model":"claude-code","problems":[]}
+{"key":"hourly|adjective","sourceHash":"f1165befbc9fd877","model":"claude-code","problems":[]}
+{"key":"smoothly|adverb","sourceHash":"524b30bcf0a0ea5e","model":"claude-code","problems":[]}
+{"key":"mileage|noun","sourceHash":"e3427468ec9c4675","model":"claude-code","problems":[]}
+{"key":"podium|noun","sourceHash":"c5600ddf0fc2e6c6","model":"claude-code","problems":[]}
+{"key":"interrupt|verb","sourceHash":"d027d1152e5a71bc","model":"claude-code","problems":[]}
+{"key":"disrupt|verb","sourceHash":"48b46d67c6e24111","model":"claude-code","problems":[]}
+{"key":"periodically|adverb","sourceHash":"5f6d4c59a03c6467","model":"claude-code","problems":[]}
+{"key":"culinary|adjective","sourceHash":"555c519d4461ceed","model":"claude-code","problems":[]}
+{"key":"managerial|adjective","sourceHash":"3ca53f3552661d84","model":"claude-code","problems":[]}
+{"key":"administer|verb","sourceHash":"30c61be0769c6244","model":"claude-code","problems":[]}
+{"key":"planner|noun","sourceHash":"fa4597700ba52c27","model":"claude-code","problems":[]}
+{"key":"appendix|noun","sourceHash":"39b126a4891d6547","model":"claude-code","problems":[]}
+{"key":"attire|noun","sourceHash":"af3ac87306b59457","model":"claude-code","problems":[]}
+{"key":"appraisal|noun","sourceHash":"720c074b64eb9b80","model":"claude-code","problems":[]}
+{"key":"projector|noun","sourceHash":"61f1cafc74fe8d38","model":"claude-code","problems":[]}
+{"key":"restroom|noun","sourceHash":"578e9970c9539a9f","model":"claude-code","problems":[]}
+{"key":"appliance|noun","sourceHash":"9ceaddb99f985d0b","model":"claude-code","problems":[]}
+{"key":"rebate|noun","sourceHash":"1f2b44fb32e94444","model":"claude-code","problems":[{"key":"rebate|noun","gloss":"partial refund after paying","kind":"example_mismatch","note":"The second example shows a tax rebate, which is tax money given back, not part of the price paid for a purchase as the definition says; learners would translate it with a different word. Replace it with: \"Homeowners who buy energy-saving windows may qualify for a rebate from the power company.\""}]}
+{"key":"landscaping|noun","sourceHash":"4ab6fd7d582c9e4d","model":"claude-code","problems":[]}
+{"key":"misplace|verb","sourceHash":"b1d617fe44439aa1","model":"claude-code","problems":[]}
+{"key":"credit|noun","sourceHash":"488d68b6bb026beb","model":"claude-code","problems":[]}
+{"key":"contact|noun","sourceHash":"1d85942e2c717f89","model":"claude-code","problems":[]}
+{"key":"effective|adjective","sourceHash":"b5995d2d893fc435","model":"claude-code","problems":[]}
+{"key":"qualify|verb","sourceHash":"8c85da337f4c44e7","model":"claude-code","problems":[]}
+{"key":"qualification|noun","sourceHash":"af0eb4737beb3be9","model":"claude-code","problems":[]}
+{"key":"admission|noun","sourceHash":"bdf2f7ec92fa38a6","model":"claude-code","problems":[]}
+{"key":"rebate|noun","sourceHash":"af0361b046862101","model":"claude-code","problems":[]}
+{"key":"payable|adjective","sourceHash":"62ecff8fed1214bb","model":"claude-code","problems":[{"key":"payable|adjective","gloss":"that must be paid","kind":"merged","note":"Two uses are joined: money that is due (payable within 30 days) and a check with a name on it showing who gets the money (make a check payable to someone). The check example says nothing about an obligation or a time, and needs a different translation. Split them. 1: gloss \"that must be paid\", definition \"That must be paid, usually by a particular date.\", with the invoice example and \"A deposit of $200 is payable when you sign the lease.\" 2: gloss \"made out to someone\", definition \"Used for a check that has the name of the person or company who will receive the money.\", with the Riverside Community Center example and \"Checks should be made payable to the hotel, not to the manager.\""}]}
+{"key":"paycheck|noun","sourceHash":"473dbea31b5969c6","model":"claude-code","problems":[]}
+{"key":"dine|verb","sourceHash":"5eb5144e32f89798","model":"claude-code","problems":[]}
+{"key":"diner|noun","sourceHash":"ff0bc4871fa6d653","model":"claude-code","problems":[{"key":"diner|noun","gloss":null,"kind":"missing_core","note":"Add the common American meaning, which travel and restaurant texts use and learners would translate with a different word: gloss \"small casual restaurant\", definition \"A small restaurant that serves simple, cheap meals.\", B2, with examples such as \"We stopped at a diner near the highway for pancakes and coffee.\" and \"The diner across from the office opens at 6 a.m. for breakfast.\" The entry has room for it."}]}
+{"key":"expiration|noun","sourceHash":"f6e38538cad87da8","model":"claude-code","problems":[]}
+{"key":"postpone|verb","sourceHash":"823f0b79791272b7","model":"claude-code","problems":[]}
+{"key":"urgently|adverb","sourceHash":"742324848bd80a94","model":"claude-code","problems":[]}
+{"key":"voucher|noun","sourceHash":"ebd2f32d77a5825f","model":"claude-code","problems":[]}
+{"key":"tentative|adjective","sourceHash":"5085eadab33539ae","model":"claude-code","problems":[]}
+{"key":"cafeteria|noun","sourceHash":"05cc5a4917fa402a","model":"claude-code","problems":[]}
+{"key":"commuter|noun","sourceHash":"9af0cdfc6717fb2b","model":"claude-code","problems":[]}
+{"key":"proficiency|noun","sourceHash":"016c1575169740d8","model":"claude-code","problems":[]}
+{"key":"prescribe|verb","sourceHash":"8cbe513301dc5904","model":"claude-code","problems":[]}
+{"key":"brochure|noun","sourceHash":"47196573db02387e","model":"claude-code","problems":[]}
+{"key":"plumber|noun","sourceHash":"cb7b51ed5b69dc6a","model":"claude-code","problems":[]}
+{"key":"payable|adjective","sourceHash":"302fb05141ccf844","model":"claude-code","problems":[]}
+{"key":"diner|noun","sourceHash":"7512fc4804420805","model":"claude-code","problems":[]}
