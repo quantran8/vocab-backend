@@ -98,15 +98,16 @@ export class EntitlementRepository {
   /**
    * Inserts or moves the subscription to `userId`. The newest paid period wins; within one period (and for Play,
    * which has none) the newest payload does. See docs/DECISIONS.md (App Store ordering).
+   * Returns true only when the row is new: a resent or synced-again transaction updates it.
    */
-  async upsertSubscription(userId: string, source: StoreSource, update: EntitlementUpdate, now: Date, db: Executor = this.db) {
+  async upsertSubscription(userId: string, source: StoreSource, update: EntitlementUpdate, now: Date, db: Executor = this.db): Promise<boolean> {
     const values = { ...update, userId, source, updatedAt: now };
     const stored = userEntitlements;
     // A device's transaction carries no renewal info, so it must not end the grace period of its own period.
     const inGrace = sql`(${stored.purchasedAt} = excluded.purchased_at AND ${stored.status} = ${ENTITLEMENT_STATUS.GRACE}
       AND excluded.status = ${ENTITLEMENT_STATUS.ACTIVE} AND excluded.expires_at < ${stored.expiresAt})`;
     const samePeriod = or(isNull(stored.purchasedAt), sql`excluded.purchased_at IS NULL`, sql`${stored.purchasedAt} = excluded.purchased_at`);
-    await db.insert(userEntitlements).values(values).onConflictDoUpdate({
+    const rows = await db.insert(userEntitlements).values(values).onConflictDoUpdate({
       target: userEntitlements.originalTransactionId,
       set: {
         userId, productId: update.productId, environment: update.environment,
@@ -119,22 +120,26 @@ export class EntitlementRepository {
         sql`${stored.purchasedAt} < excluded.purchased_at`,
         and(samePeriod, or(isNull(stored.signedAt), lte(stored.signedAt, update.signedAt))),
       ),
-    });
+    }).returning({ inserted: sql<boolean>`(xmax = 0)` });
+    return rows[0]?.inserted === true;
   }
 
   /** Writes a Play subscription and ends the one it replaced (upgrade, downgrade, resubscribe) in one transaction. */
-  async upsertPlayStore(userId: string, update: EntitlementUpdate, replacedToken: string | null, now: Date, db?: Executor): Promise<void> {
+  async upsertPlayStore(userId: string, update: EntitlementUpdate, replacedToken: string | null, now: Date, db?: Executor): Promise<boolean> {
     if (!db) return this.db.transaction((tx) => this.upsertPlayStore(userId, update, replacedToken, now, tx));
-    await this.upsertSubscription(userId, ENTITLEMENT_SOURCE.PLAYSTORE, update, now, db);
-    if (!replacedToken || replacedToken === update.originalTransactionId) return;
+    const inserted = await this.upsertSubscription(userId, ENTITLEMENT_SOURCE.PLAYSTORE, update, now, db);
+    if (!replacedToken || replacedToken === update.originalTransactionId) return inserted;
     await db.update(userEntitlements).set({ status: ENTITLEMENT_STATUS.EXPIRED, autoRenew: false, signedAt: update.signedAt, updatedAt: now })
       .where(and(eq(userEntitlements.originalTransactionId, replacedToken), eq(userEntitlements.source, ENTITLEMENT_SOURCE.PLAYSTORE)));
+    return inserted;
   }
 
   /** A refunded or voided one-time Play purchase: its Premium ends now. */
   async revokePlayStore(purchaseToken: string, now: Date, db: Executor = this.db) {
-    await db.update(userEntitlements).set({ status: ENTITLEMENT_STATUS.REVOKED, signedAt: now, updatedAt: now })
-      .where(and(eq(userEntitlements.originalTransactionId, purchaseToken), eq(userEntitlements.source, ENTITLEMENT_SOURCE.PLAYSTORE)));
+    const [row] = await db.update(userEntitlements).set({ status: ENTITLEMENT_STATUS.REVOKED, signedAt: now, updatedAt: now })
+      .where(and(eq(userEntitlements.originalTransactionId, purchaseToken), eq(userEntitlements.source, ENTITLEMENT_SOURCE.PLAYSTORE)))
+      .returning({ userId: userEntitlements.userId, productId: userEntitlements.productId });
+    return row;
   }
 
   /** Runs `apply` once per notification UUID: a redelivery finds the row and skips it. */

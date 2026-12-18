@@ -159,6 +159,13 @@ describe('Vocab Flow API', () => {
       await api('put', '/v1/me/settings').send({ explanationLocale: 'xx-XX' }).expect(400);
       await api('put', '/v1/me/settings').send({ timeZone: 'Mars/Base' }).expect(400);
     });
+
+    it('keeps "Share usage data" unanswered until the learner chooses', async () => {
+      expect((await api('get', '/v1/me')).body.settings.shareUsageData).toBeNull();
+      expect((await api('put', '/v1/me/settings').send({ shareUsageData: true }).expect(200)).body.shareUsageData).toBe(true);
+      expect((await api('get', '/v1/me')).body.settings.shareUsageData).toBe(true);
+      await api('put', '/v1/me/settings').send({ shareUsageData: 'yes' }).expect(400);
+    });
   });
 
   describe('publication', () => {
@@ -392,6 +399,28 @@ describe('Vocab Flow API', () => {
       expect(second.body).toEqual(first.body);
       expect(await h.count(memoryObservations)).toBe(learnIds(p).length);
       expect((await progressRows()).every((r) => r.version === 1)).toBe(true);
+    });
+
+    it('sends session_completed once, after the commit, only to a learner sharing usage data', async () => {
+      await onboard();
+      const quiet = await plan();
+      await commit(quiet, answers(quiet)).expect(200);
+      expect(h.analytics.captured).toEqual([]);
+
+      await api('put', '/v1/me/settings').send({ shareUsageData: true }).expect(200);
+      const p = await plan();
+      const body = answers(p);
+      const send = () => commit(p, body).set('X-Client-Platform', 'iOS');
+      const { body: response } = await send().expect(200);
+      await send().expect(200);
+      const userId = (await api('get', '/v1/me')).body.id;
+      expect(h.analytics.captured).toEqual([{
+        distinctId: userId, event: 'session_completed',
+        properties: {
+          mode: 'daily', platform: 'ios', task_count: tasksOf(p).length, correct_first_try: tasksOf(p).length,
+          new_words_learned: 1, reviews_done: 0, lp_earned: response.lp.earned, milestone: 'collection',
+        },
+      }]);
     });
 
     it('C13 retry with a different payload conflicts', async () => {

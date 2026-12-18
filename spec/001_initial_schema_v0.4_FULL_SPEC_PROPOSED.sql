@@ -49,6 +49,7 @@ CREATE TABLE user_settings (
     reviews_per_session SMALLINT CHECK (reviews_per_session BETWEEN 1 AND 50), -- NULL follows daily_new_word_goal
     daily_speaking BOOLEAN NOT NULL DEFAULT false, -- opt-in recordings in Daily; never move memory
     expand_known_words BOOLEAN NOT NULL DEFAULT true, -- Daily may teach further meanings of known, settled words
+    share_usage_data BOOLEAN, -- product analytics consent; NULL = never answered, only true sends events
     CHECK ((daily_new_word_goal IS NULL) <> (session_minutes IS NULL)),
     CHECK ((new_word_override IS NULL) = (new_word_override_mode IS NULL)),
     CHECK ((new_word_override_until IS NOT NULL) = (new_word_override_mode IS NOT DISTINCT FROM 'until_date'))

@@ -106,6 +106,9 @@ import { LearningHistoryService } from './modules/learning-history/services/lear
 import { AppStoreService } from './modules/entitlement/services/appstore.service';
 import { EntitlementService } from './modules/entitlement/services/entitlement.service';
 import { PlayStoreService } from './modules/entitlement/services/playstore.service';
+import { ANALYTICS_CLIENT, AnalyticsService, createAnalyticsClient } from './modules/analytics/services/analytics.service';
+import { AnalyticsRepository } from './modules/analytics/repositories/analytics.repository';
+import { AppConfig } from './config/app-config';
 
 @Module({
   imports: [DbModule, ScheduleModule.forRoot()],
@@ -128,6 +131,8 @@ import { PlayStoreService } from './modules/entitlement/services/playstore.servi
     { provide: AudioStorage, useClass: R2AudioStorage },
     { provide: GooglePlayClient, useClass: GooglePlayApiClient },
     { provide: PubSubPushVerifier, useClass: GooglePubSubPushVerifier },
+    { provide: ANALYTICS_CLIENT, inject: [AppConfig], useFactory: createAnalyticsClient },
+    AnalyticsService, AnalyticsRepository,
     AuthProvider, AuthService, IdentityService, PlacementRepository, PlacementService, AccountDeletionService, ProgressService, PlannerRepository, PlannerService, CommitService,
     SpeechService, SpeechQuotaService, CheckpointService, JourneyService, ChallengeMapService, ChallengeRunService, ChallengeRepository, MaintenanceService, AdminService, PublicationService,
     AdminRepository, PublicationRepository, AdminWordsRepository, AdminPracticeItemsRepository, AdminCatalogRepository, AdminUsersRepository,

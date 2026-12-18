@@ -6,9 +6,12 @@ import { isUuid } from '../../../common/ids';
 import { AppConfig } from '../../../config/app-config';
 import { Executor } from '../../../db/db';
 import {
-  entitlementFrom, HANDLED_NOTIFICATIONS,
+  entitlementFrom, HANDLED_NOTIFICATIONS, INTRODUCTORY_OFFER, NON_CONSUMABLE,
   type AppStoreNotification, type AppStoreRenewalInfo, type AppStoreTransaction,
 } from '../domain/appstore';
+import { ANALYTICS_STORE } from '../../../common/constants/analytics';
+import { appStoreEvent, purchaseEvent, type StoreEvent } from '../domain/store-events';
+import { AnalyticsService } from '../../analytics/services/analytics.service';
 import { AppleJwsError, verifyAppleJws } from '../domain/apple-jws';
 import { EntitlementRepository } from '../repositories/entitlement.repository';
 import { EntitlementService } from './entitlement.service';
@@ -22,6 +25,7 @@ export class AppStoreService {
     private readonly entitlements: EntitlementService,
     private readonly config: AppConfig,
     private readonly clock: Clock,
+    private readonly analytics: AnalyticsService,
   ) {}
 
   /**
@@ -36,7 +40,8 @@ export class AppStoreService {
     if (owner && owner !== userId) throw new ApiError('APPSTORE_TRANSACTION_OWNED');
     const update = entitlementFrom(tx, null, null);
     if (await this.repository.revokedSince(tx.transactionId, update.signedAt)) update.status = ENTITLEMENT_STATUS.REVOKED;
-    await this.repository.upsertSubscription(userId, ENTITLEMENT_SOURCE.APPSTORE, update, this.clock.now());
+    const inserted = await this.repository.upsertSubscription(userId, ENTITLEMENT_SOURCE.APPSTORE, update, this.clock.now());
+    this.send(userId, purchaseEvent(ANALYTICS_STORE.APP_STORE, update, inserted, purchaseFacts(tx)));
     return this.entitlements.plan(userId);
   }
 
@@ -49,6 +54,7 @@ export class AppStoreService {
     const tx = notification.data?.signedTransactionInfo ? await this.decode<AppStoreTransaction>(notification.data.signedTransactionInfo) : null;
     const renewal = notification.data?.signedRenewalInfo ? await this.decode<AppStoreRenewalInfo>(notification.data.signedRenewalInfo) : null;
 
+    let sent = null as { userId: string; event: StoreEvent | null } | null;
     const applied = await this.repository.onceForNotification({
       notificationUuid: notification.notificationUUID,
       notificationType: notification.notificationType,
@@ -66,9 +72,17 @@ export class AppStoreService {
         this.logger.warn(`No account for original transaction ${tx.originalTransactionId}`);
         return;
       }
-      await this.repository.upsertSubscription(userId, ENTITLEMENT_SOURCE.APPSTORE, entitlementFrom(tx, renewal, notification.notificationType), this.clock.now(), db);
+      const update = entitlementFrom(tx, renewal, notification.notificationType);
+      const inserted = await this.repository.upsertSubscription(userId, ENTITLEMENT_SOURCE.APPSTORE, update, this.clock.now(), db);
+      sent = { userId, event: appStoreEvent(notification.notificationType, notification.subtype ?? null, update, inserted, purchaseFacts(tx)) };
     });
+    // Once per notification UUID, after its transaction committed.
+    if (applied && sent) this.send(sent.userId, sent.event);
     return { applied };
+  }
+
+  private send(userId: string, event: StoreEvent | null) {
+    if (event) void this.analytics.captureForUser(userId, event.event, event.properties);
   }
 
   private async ownerFor(tx: AppStoreTransaction, db: Executor) {
@@ -95,4 +109,8 @@ export class AppStoreService {
       throw error;
     }
   }
+}
+
+function purchaseFacts(tx: AppStoreTransaction) {
+  return { lifetime: tx.type === NON_CONSUMABLE, introOffer: tx.offerType === INTRODUCTORY_OFFER };
 }

@@ -14,10 +14,13 @@ export interface AppStoreTransaction {
   environment: string;
   signedDate: number;
   type?: string;
+  /** 1 introductory, 2 promotional, 3 offer code, 4 win-back. */
+  offerType?: number;
 }
 
 /** `AppStoreTransaction.type` of a one-time purchase that never expires. */
 export const NON_CONSUMABLE = 'Non-Consumable';
+export const INTRODUCTORY_OFFER = 1;
 
 /** JWSRenewalInfoDecodedPayload. */
 export interface AppStoreRenewalInfo {

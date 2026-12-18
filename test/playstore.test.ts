@@ -142,6 +142,25 @@ describe('Google Play subscriptions', () => {
       expect((await me()).plan.tier).toBe('free');
     });
 
+    it('reports the purchase once, then a renewal and the end, to a learner sharing usage data', async () => {
+      await h.http().put('/v1/me/settings').set('Authorization', `Bearer ${auth}`).send({ shareUsageData: true }).expect(200);
+      h.play.subscriptions.set('token-1', subscription());
+      await sync().expect(200);
+      await push(notification(PLAY_NOTIFICATION.PURCHASED)).expect(200);
+      h.clock.advance(1);
+      await push(notification(PLAY_NOTIFICATION.RENEWED), 'msg-renew').expect(200);
+      await push(notification(PLAY_NOTIFICATION.RENEWED), 'msg-renew').expect(200);
+      h.clock.advance(1);
+      h.play.subscriptions.set('token-1', subscription({ subscriptionState: SUBSCRIPTION_STATE.EXPIRED }));
+      await push(notification(PLAY_NOTIFICATION.EXPIRED)).expect(200);
+      const store = 'google_play';
+      await vi.waitFor(() => expect(h.analytics.captured.map((c) => ({ event: c.event, ...c.properties }))).toEqual([
+        { event: 'purchase_completed', store, product_id: PRODUCT, lifetime: false },
+        { event: 'subscription_renewed', store, product_id: PRODUCT },
+        { event: 'subscription_ended', store, product_id: PRODUCT, cause: 'expired' },
+      ]));
+    });
+
     it('skips a purchase whose account is unknown, and other packages', async () => {
       h.play.subscriptions.set('token-1', subscription({ externalAccountIdentifiers: { obfuscatedExternalAccountId: crypto.randomUUID() } }));
       expect((await push(notification(PLAY_NOTIFICATION.PURCHASED)).expect(200)).body).toEqual({ applied: true });
