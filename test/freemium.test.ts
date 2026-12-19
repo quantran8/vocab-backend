@@ -28,10 +28,10 @@ describe('freemium', () => {
     transactionId: 't-1', originalTransactionId: 'orig-1', bundleId: BUNDLE, productId: PRODUCT, environment: 'Xcode',
     expiresDate: h.clock.now().getTime() + 30 * DAY, signedDate: h.clock.now().getTime(), appAccountToken: userId, ...over,
   });
-  const notify = (type: string, tx: object, uuid = crypto.randomUUID(), extra: object = {}) =>
+  const notify = (type: string, tx: object, uuid = crypto.randomUUID(), extra: object = {}, subtype?: string) =>
     h.http().post('/v1/appstore/notifications').send({
       signedPayload: jws({
-        notificationType: type, notificationUUID: uuid, signedDate: h.clock.now().getTime(),
+        notificationType: type, subtype, notificationUUID: uuid, signedDate: h.clock.now().getTime(),
         data: { bundleId: BUNDLE, environment: 'Xcode', signedTransactionInfo: jws(tx), ...extra },
       }),
     });
@@ -296,6 +296,38 @@ describe('freemium', () => {
       });
     });
 
+    it('reports a new purchase once, then renewals and the end, only while the learner shares usage data', async () => {
+      await api('put', '/v1/me/settings').send({ shareUsageData: true }).expect(200);
+      const events = () => h.analytics.captured.map((c) => ({ event: c.event, ...c.properties }));
+      const store = 'app_store';
+      const product_id = PRODUCT;
+      await api('post', '/v1/me/subscriptions/appstore').send({ signedTransaction: jws(transaction({ offerType: 1 })) }).expect(200);
+      await api('post', '/v1/me/subscriptions/appstore').send({ signedTransaction: jws(transaction({ offerType: 1 })) }).expect(200);
+      await notify('SUBSCRIBED', transaction()).expect(200);
+      const renewal = crypto.randomUUID();
+      h.clock.advance(1);
+      await notify('DID_RENEW', transaction({ transactionId: 't-2', signedDate: h.clock.now().getTime() }), renewal).expect(200);
+      await notify('DID_RENEW', transaction({ transactionId: 't-2', signedDate: h.clock.now().getTime() }), renewal).expect(200);
+      h.clock.advance(1);
+      await notify('EXPIRED', transaction({ transactionId: 't-2', signedDate: h.clock.now().getTime() }), undefined, {}, 'BILLING_RETRY').expect(200);
+      await vi.waitFor(() => expect(events()).toEqual([
+        { event: 'purchase_completed', store, product_id, intro_offer: true, lifetime: false },
+        { event: 'subscription_renewed', store, product_id },
+        { event: 'subscription_ended', store, product_id, cause: 'billing' },
+      ]));
+      expect(h.analytics.captured.every((c) => c.distinctId === userId)).toBe(true);
+
+      h.analytics.captured.length = 0;
+      await api('put', '/v1/me/settings').send({ shareUsageData: false }).expect(200);
+      await api('post', '/v1/me/subscriptions/appstore').send({ signedTransaction: jws(transaction({ originalTransactionId: 'orig-2' })) }).expect(200);
+      await api('put', '/v1/me/settings').send({ shareUsageData: true }).expect(200);
+      await api('post', '/v1/me/subscriptions/appstore').send({ signedTransaction: jws(transaction({ originalTransactionId: 'orig-3' })) }).expect(200);
+      // Each event waits on its own consent read; the later one landing means the earlier read has finished too.
+      await vi.waitFor(() => expect(h.analytics.captured).toHaveLength(1));
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(events()).toEqual([{ event: 'purchase_completed', store, product_id, intro_offer: false, lifetime: false }]);
+    });
+
     it('records a notification for an account it cannot find', async () => {
       await notify('SUBSCRIBED', transaction({ appAccountToken: crypto.randomUUID() })).expect(200);
       expect(await h.count(userEntitlements)).toBe(0);
@@ -308,6 +340,13 @@ describe('freemium', () => {
     beforeEach(async () => { adminToken = await h.token('admin-1', 'admin'); });
     const create = (body: object) => api('post', '/admin/redeem-codes', adminToken).send(body);
     const redeem = (code: string, token = auth) => api('post', '/v1/me/redeem', token).send({ code });
+
+    it('reports a redeemed code to a learner sharing usage data', async () => {
+      await create({ code: 'SHARE-7', durationDays: 7 }).expect(201);
+      await api('put', '/v1/me/settings').send({ shareUsageData: true }).expect(200);
+      await redeem('SHARE-7').expect(200);
+      await vi.waitFor(() => expect(h.analytics.captured).toEqual([{ distinctId: userId, event: 'code_redeemed', properties: {} }]));
+    });
 
     it('grants Premium for its days and stacks a second code', async () => {
       await create({ code: 'WELCOME-30', durationDays: 30, maxUses: 5 }).expect(201);

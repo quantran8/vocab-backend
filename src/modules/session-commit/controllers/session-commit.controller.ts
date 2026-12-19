@@ -1,4 +1,5 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post } from '@nestjs/common';
+import { Body, Controller, Get, Headers, HttpCode, Param, ParseUUIDPipe, Post } from '@nestjs/common';
+import { CLIENT_PLATFORM_HEADER, clientPlatform } from '../../../common/constants/analytics';
 import { AuthUser, CurrentUser } from '../../../common/auth/auth.decorators';
 import { ZodPipe } from '../../../common/http/zod.pipe';
 import { CommitBody, commitBodySchema } from '../../practice-evaluator/events';
@@ -14,8 +15,9 @@ export class SessionCommitController {
     @CurrentUser() user: AuthUser,
     @Param('sessionId', ParseUUIDPipe) sessionId: string,
     @Body(new ZodPipe(commitBodySchema, 'INVALID_SUBMISSION')) body: CommitBody,
+    @Headers(CLIENT_PLATFORM_HEADER) platform: string | undefined,
   ) {
-    return this.commits.commit(user.id, sessionId, body);
+    return this.commits.commit(user.id, sessionId, body, clientPlatform(platform));
   }
 
   @Get('commit-status')

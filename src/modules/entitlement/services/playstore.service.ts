@@ -12,6 +12,9 @@ import { GooglePlayClient } from '../providers/google-play.client';
 import { PubSubPushVerifier } from '../providers/pubsub-push.verifier';
 import { EntitlementRepository } from '../repositories/entitlement.repository';
 import { EntitlementService } from './entitlement.service';
+import { ANALYTICS_EVENT, ANALYTICS_STORE, SUBSCRIPTION_END_CAUSE } from '../../../common/constants/analytics';
+import { playStoreEvent, purchaseEvent, type StoreEvent } from '../domain/store-events';
+import { AnalyticsService } from '../../analytics/services/analytics.service';
 
 const pushPipe = new ZodPipe(pubSubPushSchema, 'VALIDATION_FAILED');
 
@@ -26,6 +29,7 @@ export class PlayStoreService {
     private readonly push: PubSubPushVerifier,
     private readonly config: AppConfig,
     private readonly clock: Clock,
+    private readonly analytics: AnalyticsService,
   ) {}
 
   /**
@@ -44,7 +48,8 @@ export class PlayStoreService {
     if (owner && owner !== userId) throw new ApiError('PLAYSTORE_PURCHASE_OWNED');
     const { accountId } = found;
     if (accountId && accountId !== userId && (await this.repository.userExists(accountId))) throw new ApiError('PLAYSTORE_PURCHASE_OWNED');
-    await this.repository.upsertPlayStore(userId, found.update, found.replacedToken, now);
+    const inserted = await this.repository.upsertPlayStore(userId, found.update, found.replacedToken, now);
+    this.send(userId, purchaseEvent(ANALYTICS_STORE.GOOGLE_PLAY, found.update, inserted, { lifetime: this.isLifetime(productId) }));
     return this.entitlements.plan(userId, now);
   }
 
@@ -75,6 +80,7 @@ export class PlayStoreService {
       : oneTime ? await this.read(oneTime.purchaseToken, oneTime.sku, now) : null;
     const eventMs = notification.eventTimeMillis ?? (message.publishTime ? Date.parse(message.publishTime) : now.getTime());
 
+    let sent = null as { userId: string; event: StoreEvent | null } | null;
     const applied = await this.repository.onceForPlayNotification({
       messageId: message.messageId,
       notificationType: subscription?.notificationType ?? null,
@@ -82,7 +88,11 @@ export class PlayStoreService {
       eventAt: new Date(eventMs),
     }, async (db) => {
       if (voided) {
-        await this.repository.revokePlayStore(voided.purchaseToken, now, db);
+        const revoked = await this.repository.revokePlayStore(voided.purchaseToken, now, db);
+        if (revoked?.productId) {
+          const properties = { store: ANALYTICS_STORE.GOOGLE_PLAY, product_id: revoked.productId, cause: SUBSCRIPTION_END_CAUSE.REFUNDED };
+          sent = { userId: revoked.userId, event: { event: ANALYTICS_EVENT.SUBSCRIPTION_ENDED, properties } };
+        }
         return;
       }
       if (!token || !found?.update) return;
@@ -92,9 +102,20 @@ export class PlayStoreService {
         this.logger.warn(`No account for Play purchase token ${token.slice(0, 12)}…`);
         return;
       }
-      await this.repository.upsertPlayStore(userId, found.update, found.replacedToken, now, db);
+      const inserted = await this.repository.upsertPlayStore(userId, found.update, found.replacedToken, now, db);
+      sent = { userId, event: playStoreEvent(subscription?.notificationType ?? null, found.update, inserted, this.isLifetime(found.update.productId)) };
     });
+    // Once per Pub/Sub message, after its transaction committed.
+    if (applied && sent) this.send(sent.userId, sent.event);
     return { applied };
+  }
+
+  private isLifetime(productId: string) {
+    return this.config.playStoreLifetimeProductIds.includes(productId);
+  }
+
+  private send(userId: string, event: StoreEvent | null) {
+    if (event) void this.analytics.captureForUser(userId, event.event, event.properties);
   }
 
   /** What Google says about a purchase of one of our products; null when it isn't ours or Google doesn't know it. */

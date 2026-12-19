@@ -102,6 +102,9 @@ const envSchema = z.object({
     .default('')
     .transform((v) => v.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean))
     .pipe(z.array(z.url({ protocol: /^https?$/ }))),
+  // PostHog project key (the app's and landing's project); empty sends no product analytics.
+  POSTHOG_KEY: z.string().trim().default(''),
+  POSTHOG_HOST: z.preprocess((v) => (v === '' ? undefined : v), z.url({ protocol: /^https?$/ }).default('https://eu.i.posthog.com')),
   APP_VERSION: z.string().default('dev'),
   APP_COMMIT: z.string().default('unknown'),
 });
@@ -168,6 +171,8 @@ export class AppConfig {
   readonly seedAdminEmail = this.env.SEED_ADMIN_EMAIL;
   readonly seedAdminPassword = this.env.SEED_ADMIN_PASSWORD;
   readonly corsOrigins = this.env.CORS_ORIGINS;
+  readonly posthogKey = this.env.POSTHOG_KEY;
+  readonly posthogHost = this.env.POSTHOG_HOST;
   readonly appVersion = this.env.APP_VERSION;
   readonly appCommit = this.env.APP_COMMIT;
 }

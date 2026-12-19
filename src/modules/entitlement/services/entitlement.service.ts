@@ -4,11 +4,18 @@ import { ApiError } from '../../../common/http/api-error';
 import { AppConfig } from '../../../config/app-config';
 import { currentEntitlement, freeRemaining, limitOfferEligible, normalizeCode, planView, type EntitlementRow, type LimitOffer, type PlanView } from '../domain/entitlement';
 import { EntitlementRepository, type NewRedeemCode } from '../repositories/entitlement.repository';
+import { ANALYTICS_EVENT } from '../../../common/constants/analytics';
+import { AnalyticsService } from '../../analytics/services/analytics.service';
 
 /** The server decides who is Premium; every limit below reads this, never the client. */
 @Injectable()
 export class EntitlementService {
-  constructor(private readonly repository: EntitlementRepository, private readonly config: AppConfig, private readonly clock: Clock) {}
+  constructor(
+    private readonly repository: EntitlementRepository,
+    private readonly config: AppConfig,
+    private readonly clock: Clock,
+    private readonly analytics: AnalyticsService,
+  ) {}
 
   async plan(userId: string, now = this.clock.now()): Promise<PlanView> {
     return this.planFrom(userId, await this.repository.entitlements(userId), now);
@@ -61,6 +68,7 @@ export class EntitlementService {
     if (!this.config.redeemEnabled) throw new ApiError('NOT_FOUND');
     const now = this.clock.now();
     await this.repository.redeem(userId, normalizeCode(code), now);
+    void this.analytics.captureForUser(userId, ANALYTICS_EVENT.CODE_REDEEMED);
     return this.plan(userId, now);
   }
 
