@@ -553,3 +553,37 @@
 {"key":"01a27517-75e5-78a5-a3e4-37ca9c1dc18d","sourceHash":"8e50534bd004dd14","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e7-7782-be65-53341a2d0004","sourceHash":"394edaa26de50298","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e8-79f6-b302-842c2c3b81a0","sourceHash":"6ed745b2874c3a70","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a3d-7946-8e3c-13f920c04907","sourceHash":"03ec7f1d7c86e604","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a43-7255-844b-ea396684d724","sourceHash":"e11772331dd67c26","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a48-72e6-8b37-1390a7586384","sourceHash":"d53d8e2b01ae712b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a4d-7a3a-b851-768650deac5c","sourceHash":"1f9e40fcde4fc4e4","problems":[{"kind":"not_an_equivalent","note":"Drop the hint \"(diumumkan)\": it narrows the sense to announcing, while the first example is about officially opening. Use \"secara resmi\"."}],"model":"claude-code"}
+{"key":"01a2750b-8ab6-7a8e-a2ca-773d78272bd8","sourceHash":"a3c3c8baaa08c73a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8b61-7e42-a2e9-b27b9e75b381","sourceHash":"7e291bf671f18645","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bb4-7d18-a08f-10e48ae9ea0e","sourceHash":"7601f2d09624df7d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bb6-7563-b611-dd498d769374","sourceHash":"bf4a602dc18d7f78","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bce-7dff-8547-277323e261dc","sourceHash":"7e75275dedd93f14","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bd1-7c3d-8212-e66db8ba61c4","sourceHash":"f3439ec80cafe912","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bd1-7c3d-8212-e670b2bb73b4","sourceHash":"41f58b6adaafe884","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8be1-7167-baac-8d9ee324226e","sourceHash":"4e29734448a8458d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8be3-7a2a-9eaa-050949d25335","sourceHash":"90e92225b081968f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8beb-7daf-956f-6d9870adbbde","sourceHash":"643ef0946d362515","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c09-7a9f-a052-90af9c9f7a31","sourceHash":"b8982c0035046473","problems":[{"kind":"example","note":"Example 2: \"penundaan yang berlarut-larut\" is unnatural for waiting at airport security; use \"Untuk menghindari antrean/penundaan yang lama di pemeriksaan keamanan, ...\"."}],"model":"claude-code"}
+{"key":"01a2750b-8c64-7724-beba-4c735436c277","sourceHash":"46385ca47dcc3eb6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c65-77c7-8f1f-0fd0f72a69c1","sourceHash":"4a5081d596769c42","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c7b-7137-a114-938ae325da4c","sourceHash":"f2f4cd55f3b95af0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8d6b-7a1e-a892-61339f81cab5","sourceHash":"92e4b0f97c49f89c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8db7-7989-b7f0-714a47383c59","sourceHash":"890816d90df1b73c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8dbf-7e36-a051-d6cb05449d01","sourceHash":"7981c86b238c74fc","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8dc9-7846-8205-7659ff6e6384","sourceHash":"60157ebed9c51447","problems":[{"kind":"unnatural","note":"\"menenteramkan\" is rather literary and not what the examples use; the natural equivalent is \"meyakinkan (agar tidak khawatir), menenangkan\"."}],"model":"claude-code"}
+{"key":"01a2750b-8e03-7ffa-84f8-2eb9ea4f4163","sourceHash":"4f62353bcceaad6d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e14-722f-9be4-fffa40da06f9","sourceHash":"3c5868a73c8d3730","problems":[{"kind":"unnatural","note":"\"kereta angkat barang\" is not a term Indonesians use; keep only \"truk garpu\"."}],"model":"claude-code"}
+{"key":"01a2750b-8e30-762b-8091-8940e235502c","sourceHash":"e40a95c930aeba2f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e34-7807-a159-816367a68649","sourceHash":"b52c5839b21a6053","problems":[],"model":"claude-code"}
+{"key":"01a2750c-8806-7d6d-8669-d5a479169545","sourceHash":"d83e43ec990640d7","problems":[],"model":"claude-code"}
+{"key":"01a2750c-8811-7e37-b364-02ad87e5a436","sourceHash":"5796ab0f5d37de5d","problems":[],"model":"claude-code"}
+{"key":"01a27517-75dd-7b66-a9f8-45d5eaedf7b7","sourceHash":"317c84945309c8b1","problems":[{"kind":"example","note":"Example 1: \"Rumah sakit segera membutuhkan\" reads as \"will soon need\"; use \"Rumah sakit sangat membutuhkan tambahan perawat secepatnya untuk sif malam.\""}],"model":"claude-code"}
+{"key":"01a2750b-8a4d-7a3a-b851-768650deac5c","sourceHash":"a77b3c47e9accefb","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c09-7a9f-a052-90af9c9f7a31","sourceHash":"14d9bbff9424db2d","problems":[{"kind":"example","note":"Example 2 turns \"lengthy delays\" into \"antrean yang lama\" (long queues), which changes the noun. Use: \"Untuk menghindari penundaan yang lama di pemeriksaan keamanan, datanglah ke bandara tiga jam lebih awal.\""}],"model":"claude-code"}
+{"key":"01a2750b-8dc9-7846-8205-7659ff6e6384","sourceHash":"ae75985abc690bcd","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e14-722f-9be4-fffa40da06f9","sourceHash":"5e0ac6d9b7ec369c","problems":[],"model":"claude-code"}
+{"key":"01a27517-75dd-7b66-a9f8-45d5eaedf7b7","sourceHash":"46d1176016c62673","problems":[],"model":"claude-code"}

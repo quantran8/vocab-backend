@@ -547,3 +547,20 @@
 {"key":"01a27517-75e5-78a5-a3e4-37ca9c1dc18d","sourceHash":"afb417acb9ed7243","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e7-7782-be65-53341a2d0004","sourceHash":"69bad69da2b8b49a","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e8-79f6-b302-842c2c3b81a0","sourceHash":"265baf45c9fc0e0b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a43-7255-844b-ea396684d724","sourceHash":"f471ae0e22b93127","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a66-7bb2-98dc-bb06a6c607b5","sourceHash":"3c0a5155f7bb0069","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a68-75c0-a785-a6aa1a0bdc11","sourceHash":"4aa9dc6c44b1cf6e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8beb-7daf-956f-6d9870adbbde","sourceHash":"64b08f7840a770fd","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c2c-7399-a68b-ddb25cbd97b6","sourceHash":"9461092aee4f170f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8d8c-720d-bd91-e8f22989cd00","sourceHash":"690ca513c4973b74","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8dc9-7846-8205-7659ff6e6384","sourceHash":"90d663f89bcd358b","problems":[{"kind":"unnatural","note":"The natural equivalent is \"يُطمئِن\" (as the examples themselves use: طمأن، نطمئن); \"يُهدّئ من رَوع\" is literary and incomplete without an object. Use meaningText \"يُطمئِن، يبدّد مخاوف\"."}],"model":"claude-code"}
+{"key":"01a2750b-8dcd-7483-8b08-73c880fa3a1d","sourceHash":"77e005f8f822c5f6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8de0-7a70-8733-516e4045589b","sourceHash":"f5e79fb93654b6c3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e27-7700-a00d-d773b8e556ea","sourceHash":"9f88b3ace42c4fd2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e28-76b7-bd04-d1b623383767","sourceHash":"77a84dad79257b08","problems":[],"model":"claude-code"}
+{"key":"01a2750c-8808-7d23-adc1-7c00504b7e4f","sourceHash":"2212a67cb4fed993","problems":[],"model":"claude-code"}
+{"key":"01a2750c-880c-7497-84d9-3a60c5a2e157","sourceHash":"a4bee7762b3308a2","problems":[],"model":"claude-code"}
+{"key":"01a2750c-8811-7e37-b364-02ad87e5a436","sourceHash":"e48de683133ca9a0","problems":[],"model":"claude-code"}
+{"key":"01a2750c-8818-72e8-bfef-1a2d0396dd13","sourceHash":"900e14cf3a7a64af","problems":[],"model":"claude-code"}
+{"key":"01a27517-75df-7f9a-9207-e5c3ce4da312","sourceHash":"96393fe965cf630c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8dc9-7846-8205-7659ff6e6384","sourceHash":"98d1e0ef41304cf1","problems":[],"model":"claude-code"}

@@ -560,3 +560,34 @@
 {"key":"01a27517-75e5-78a5-a3e4-37ca9c1dc18d","sourceHash":"b4571ee398aa8bbe","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e7-7782-be65-53341a2d0004","sourceHash":"04827838be7e8378","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e8-79f6-b302-842c2c3b81a0","sourceHash":"5ef803134cfbc032","problems":[{"kind":"example","note":"\"नलसाज़\" is rare and bookish; Indians say \"प्लंबर\". Use \"शौचालय जाम होने पर किरायेदारों को प्लंबर को नहीं, बल्कि बिल्डिंग मैनेजर को फ़ोन करना चाहिए।\""}],"model":"claude-code"}
+{"key":"01a2750b-8a10-73ea-9c27-c3f1001d378f","sourceHash":"1e4edd624ec4b92b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a68-75c0-a785-a6aa1a0bdc11","sourceHash":"99f1a72454fc2c60","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a7b-71b1-bcee-741df8313d54","sourceHash":"1e504382be988ab0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a82-76f3-afe4-df9d3bf667bc","sourceHash":"bb2b6661b6df001a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8ab8-713a-904f-720f11bc3ae5","sourceHash":"ae49ac29a5c57d63","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8acd-71d7-8fd0-72e91bf8cb80","sourceHash":"a166f90ab01a9a10","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8ace-773a-96a6-b168eaf608d5","sourceHash":"dc14f16bc447c804","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8b03-7d88-9b75-5a518aa37ae2","sourceHash":"a6f5c146e65a1569","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8b75-718d-bbb3-18d6dede80f3","sourceHash":"0114cf5d71635c34","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8b77-79be-ba31-657aa17bec30","sourceHash":"667e398df2ca929c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8beb-7daf-956f-6d9870adbbde","sourceHash":"c6c077e2e058ac30","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c13-7c6f-857d-5599f68f58ba","sourceHash":"a0b9973c0fca462e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c5d-7432-9c09-f098b21f43d5","sourceHash":"3b07d5f50a695ba6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c7b-7137-a114-938ae325da4c","sourceHash":"e0e684c9b4ab4b47","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c86-7bdf-82a4-47b728972b3d","sourceHash":"076b1502ca0b6cc5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c91-79d9-b2ab-4ad51edec0ab","sourceHash":"ffd883e33cf72629","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8d65-7f64-8131-bb766c0bb1e2","sourceHash":"540802a4a3c17b54","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8d66-7629-9640-0b902a62d8b0","sourceHash":"c6fb467a63429766","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8d78-7869-819c-a327922bc7c2","sourceHash":"9d0bfc302749f2fb","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8db3-7c4e-b030-2f1c1e541f11","sourceHash":"e00da1acf5f786b4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8db5-70b5-ae05-23f54854ab02","sourceHash":"c4ac03f280093b65","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8db9-7a0a-b9da-ab491fc91f6f","sourceHash":"b8b337d7ea11c00c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8dc3-7fc1-adb8-05b9ab5b7712","sourceHash":"334d9435ffcc2f4e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8ddc-7cc6-9708-24b527b1ea58","sourceHash":"6af0dca71cc6e49c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e0c-725b-8fc7-a5431fe687c3","sourceHash":"4065014a5f4de33a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e2c-79d6-8db1-53d8ec7ea675","sourceHash":"4acebc44a7f2bbbb","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e35-7cab-94e8-350397994a52","sourceHash":"e08fad38c8a71569","problems":[],"model":"claude-code"}
+{"key":"01a2750c-8800-77a1-9de0-10545258d10b","sourceHash":"18e3e0b9f11c41d9","problems":[],"model":"claude-code"}
+{"key":"01a27517-75df-7f9a-9207-e5c3ce4da312","sourceHash":"ac2849c78d64061a","problems":[{"kind":"unnatural","note":"\"संभावित\" means \"probable/potential\", not \"not yet final\". Use \"अस्थायी, प्रारंभिक (अभी तय नहीं)\" and in example 1 \"यह केवल एक अस्थायी कार्यक्रम है, अंतिम संस्करण अगले हफ़्ते आएगा।\""}],"model":"claude-code"}
+{"key":"01a27517-75e8-79f6-b302-842c2c3b81a0","sourceHash":"2f51c05dd124baf9","problems":[],"model":"claude-code"}
+{"key":"01a27517-75df-7f9a-9207-e5c3ce4da312","sourceHash":"e31b326fd9983940","problems":[{"kind":"unnatural","note":"\"अस्थायी\" means temporary (not permanent), not \"not yet final\". Use \"अनंतिम, संभावित (अभी तय नहीं)\"; a native speaker says \"संभावित कार्यक्रम\" / \"अनंतिम समझौता\"."},{"kind":"example","note":"Example 1: \"अस्थायी कार्यक्रम\" reads as a temporary schedule. Write: \"यह केवल एक संभावित कार्यक्रम है, अंतिम संस्करण अगले हफ़्ते भेजा जाएगा।\""}],"model":"claude-code"}

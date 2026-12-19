@@ -559,3 +559,33 @@
 {"key":"01a27517-75e5-78a5-a3e4-37ca9c1dc18d","sourceHash":"b18fdd5fc17fa7e4","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e7-7782-be65-53341a2d0004","sourceHash":"f6e62e32ce737bf4","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e8-79f6-b302-842c2c3b81a0","sourceHash":"9c2a8b24099cf6e4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8917-74cf-be92-dd4a9f0f8467","sourceHash":"76c9c1e12638ba41","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a86-7e77-93da-224657c1209a","sourceHash":"5d2792970089a20b","problems":[],"model":"claude-code"}
+{"key":"01a27511-b1b4-7974-9f8a-5c4c1d63c2cc","sourceHash":"a717339846792421","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8ab8-713a-904f-720f11bc3ae5","sourceHash":"93fe09888a2eb3eb","problems":[{"kind":"unnatural","note":"\"cố vấn chuyên môn\" is a noun (an expert adviser), not the adjective used in \"advisory board/role\"; use \"(mang tính) tư vấn, cố vấn\"."}],"model":"claude-code"}
+{"key":"01a2750b-8abf-7224-a625-f9a4e66f2c96","sourceHash":"039375d154ec483f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8ac2-78fe-ba71-f43f71e81cfb","sourceHash":"bc13739dda516bc5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8b29-7063-9d50-7928b761ab21","sourceHash":"0ee2a0c17b8fc195","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8b97-7b5b-a791-058a118d989f","sourceHash":"f6c74b52cb6833cd","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bce-7dff-8547-277323e261dc","sourceHash":"ef9e394e075a1690","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bd1-7c3d-8212-e66db8ba61c4","sourceHash":"8e4835cf90dd5498","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bd6-7fca-bfb6-8e99bbee11ff","sourceHash":"71ea057b026dbf07","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bdf-7552-a436-335e3eb5c8fa","sourceHash":"2752d8e54fef64c4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bec-7916-9a95-88f7ab3c8337","sourceHash":"d0117c034fb6c895","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c02-79d6-a2cb-c07c7a0e7fc7","sourceHash":"3d2b681a2849ccce","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c0d-797a-95cf-cc5bee09da0a","sourceHash":"f06aab259f1576e2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c3d-7004-9e87-87b4cc8e659c","sourceHash":"f5f10fb8f90ba5a8","problems":[{"kind":"example","note":"\"để có dư dả thời gian\" has awkward word order; write \"để có thời gian dư dả làm thủ tục an ninh\" (or \"để có đủ thời gian\")."}],"model":"claude-code"}
+{"key":"01a2750b-8c5f-7af9-867e-e4e19b44cd49","sourceHash":"b3ac84610aeda451","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c8f-71c8-800f-19574ead93cc","sourceHash":"809aae626447576c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8ddc-7cc6-9708-24b527b1ea58","sourceHash":"d5844d08f4f79d88","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8dfd-77f7-8881-c9871eca2cb5","sourceHash":"d9349d9adef60945","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e27-7700-a00d-d773b8e556ea","sourceHash":"7d236b35fbfb0be0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e28-76b7-bd04-d1b623383767","sourceHash":"0b2dd2bc0afff964","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e2c-79d6-8db1-53d8ec7ea675","sourceHash":"b7ecb3f2da381d76","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e30-762b-8091-8940e235502c","sourceHash":"84e8cfb46c21b725","problems":[],"model":"claude-code"}
+{"key":"01a2750c-87fe-70f2-893b-335358fed4d9","sourceHash":"5fbc4183ad2c4f06","problems":[],"model":"claude-code"}
+{"key":"01a2750c-8814-7148-892d-baed80294a0d","sourceHash":"2e783f779bcfbcaa","problems":[],"model":"claude-code"}
+{"key":"01a27517-75d4-741f-804c-b255ef61395c","sourceHash":"dec888ecb4a70c83","problems":[],"model":"claude-code"}
+{"key":"01a27517-75df-7f9a-9207-e5c3ce4da312","sourceHash":"1edb2e632a3d086a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8ab8-713a-904f-720f11bc3ae5","sourceHash":"7377cbaf5b39eab4","problems":[{"kind":"unnatural","note":"\"mang tính tham vấn\" is not what a native speaker uses for \"advisory board / advisory role\"; the examples themselves use \"cố vấn\". Use \"(mang tính) cố vấn, tư vấn\"."}],"model":"claude-code"}
+{"key":"01a2750b-8c3d-7004-9e87-87b4cc8e659c","sourceHash":"0e60769332635541","problems":[],"model":"claude-code"}

@@ -549,3 +549,28 @@
 {"key":"01a27517-75e5-78a5-a3e4-37ca9c1dc18d","sourceHash":"bd2516a933e73b3e","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e7-7782-be65-53341a2d0004","sourceHash":"f960a399f93a767d","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e8-79f6-b302-842c2c3b81a0","sourceHash":"8a48b806a86dc8fa","problems":[],"model":"claude-code"}
+{"key":"01a27511-b19b-72c1-a0f2-23ce1664dbb3","sourceHash":"b4ddb6b77f88dc49","problems":[{"kind":"unnatural","note":"\"출시 기념(가)의\" with the parenthetical \"가\" is clumsy and not dictionary wording. Use \"신규 가입 할인의, 출시 기념 할인의\" (or \"(가격이) 첫 이용 할인의\")."}],"model":"claude-code"}
+{"key":"01a27511-b19d-7789-89e2-ecabbe5c440a","sourceHash":"673daa76a66fcf0a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a39-7cd2-9037-24526ac794c7","sourceHash":"569d6c501e94852a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a48-72e6-8b37-1390a7586384","sourceHash":"41d4483e5cd7cfc7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a78-7a83-9614-2d073d284181","sourceHash":"1a14f519cd696c0e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a7b-71b1-bcee-741df8313d54","sourceHash":"585547e48a58e8d5","problems":[{"kind":"not_an_equivalent","note":"\"운용 대수\" means the number of vehicles, not the group, and \"차량\" alone leaves out ships and planes (the second example is an airline). Use \"(회사가 보유한) 차량[선박·항공기] 전체, 보유 차량, 기단\"."}],"model":"claude-code"}
+{"key":"01a2750b-8aba-7df0-b5f4-c8ac06facb7e","sourceHash":"10453b78cc772626","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8b75-718d-bbb3-18d6dede80f3","sourceHash":"75cec314df64073d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8b77-79be-ba31-657aa17bec30","sourceHash":"c3368d8f87e1f11b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8b97-7b5b-a791-058a118d989f","sourceHash":"558c73b6a8f7f191","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8beb-7daf-956f-6d9870adbbde","sourceHash":"7fc9fa69d1a6e8c7","problems":[{"kind":"example","note":"\"첫 회분 빵을 구워요\" is unnatural for bread. Write \"그 제빵사는 매일 오전 5시에 첫 판 빵을 구워요.\""}],"model":"claude-code"}
+{"key":"01a2750b-8c3f-7bb3-a9d1-5234b760b11e","sourceHash":"a55d57266ce9122e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c7e-76b1-b722-4b92f714bda4","sourceHash":"0f154ec7f21321c6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8d71-733f-99c0-6309aa9a478b","sourceHash":"7983641551464ad0","problems":[{"kind":"example","note":"Example 1 uses 합니다체; use 해요체: \"시상식은 800석 규모의 대강당에서 열려요.\""}],"model":"claude-code"}
+{"key":"01a2750b-8db5-70b5-ae05-23f54854ab02","sourceHash":"7662a82e3293ffd8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8dc5-725e-9296-4366415ffe4c","sourceHash":"d005975243a33d42","problems":[{"kind":"example","note":"\"젊은 고객층까지 인기를 넓히려고\" is awkward. Write \"그 식당은 젊은 고객층에게까지 인기의 폭을 넓히려고 채식 메뉴를 추가했어요.\""}],"model":"claude-code"}
+{"key":"01a2750b-8e03-7ffa-84f8-2eb9ea4f4163","sourceHash":"a2f01ead32c18a7c","problems":[{"kind":"example","note":"Example 1 uses 합니다체; use 해요체: \"직원 명부에서 실수로 귀하의 전화번호가 누락됐어요.\""}],"model":"claude-code"}
+{"key":"01a27511-b15b-7a37-bb4e-d016ae47e822","sourceHash":"138b8ba9a899e629","problems":[{"kind":"unnatural","note":"\"적임자로 만들다\" is not natural Korean dictionary wording. Use \"자격을 주다, 자격을 갖추게 하다\"."}],"model":"claude-code"}
+{"key":"01a2750c-8812-781a-9640-f1de38ae830b","sourceHash":"fb00dd4f614cfff7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a7b-71b1-bcee-741df8313d54","sourceHash":"96be662e89726f1b","problems":[{"kind":"definition","note":"\"무리\" is not used for vehicles, ships or planes. Use: \"한 회사가 소유하거나 운영하는 차량, 선박, 항공기 전체.\""}],"model":"claude-code"}
+{"key":"01a2750b-8beb-7daf-956f-6d9870adbbde","sourceHash":"9f23cd75dd504dfd","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8d71-733f-99c0-6309aa9a478b","sourceHash":"b9b107eae51250ae","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8dc5-725e-9296-4366415ffe4c","sourceHash":"40774f3e804dfe7f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e03-7ffa-84f8-2eb9ea4f4163","sourceHash":"bf290192edd248f0","problems":[],"model":"claude-code"}
+{"key":"01a27511-b15b-7a37-bb4e-d016ae47e822","sourceHash":"d85184bbeedd6a7c","problems":[],"model":"claude-code"}

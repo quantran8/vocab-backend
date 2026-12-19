@@ -546,3 +546,16 @@
 {"key":"01a27517-75e5-78a5-a3e4-37ca9c1dc18d","sourceHash":"41460ba2ed83ea94","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e7-7782-be65-53341a2d0004","sourceHash":"cb1e9e04fce2ffdf","problems":[],"model":"claude-code"}
 {"key":"01a27517-75e8-79f6-b302-842c2c3b81a0","sourceHash":"8032e12f0c55b6d1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a3f-7fd7-b2c6-c41aae564650","sourceHash":"66bf2f3a0676c887","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a8b-7453-9d30-1100cd3c1ae7","sourceHash":"5211ad5ea3d88de4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8b9f-7fad-904a-75b91e045b0e","sourceHash":"ad75c845c56b1f0c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8bb8-7244-97d2-677d7ba729fa","sourceHash":"9c11e0e033c0c20e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c2a-75ad-b30b-c86e68692579","sourceHash":"b1dc22493921148b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c3f-7bb3-a9d1-5234b760b11e","sourceHash":"4a75744f986cbb09","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c56-7bf6-b3d2-b81f32e71157","sourceHash":"e5960d047165c121","problems":[{"kind":"unnatural","note":"“自由的”单独使用意为 free，并非 freelance 的对等词；改为“自由职业的”（可保留提示：如自由摄影师）。"}],"model":"claude-code"}
+{"key":"01a2750b-8c68-7f6f-9e1a-79670ec14e3b","sourceHash":"15efb7d6d1690671","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c7f-7e15-a740-db631bc0e194","sourceHash":"6c3085c76cb89d73","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8d71-733f-99c0-6309aa9a478b","sourceHash":"8b184ff400f17f59","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8deb-71b2-9a75-dae5663d69fe","sourceHash":"ce7077ec0c4a0487","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8e38-7d3d-a5a8-e5b8cc7df707","sourceHash":"abef281222735bc2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8c56-7bf6-b3d2-b81f32e71157","sourceHash":"373f96a236a1ded4","problems":[],"model":"claude-code"}
