@@ -104,3 +104,108 @@
 {"key":"01a2750b-8967-77b3-abc2-af917ace968c","sourceHash":"023cd631d78075b4","problems":[],"model":"claude-code"}
 {"key":"01a2750b-896a-7e6e-b437-c5a18272e728","sourceHash":"f9333f8d0f1d4ead","problems":[{"kind":"example","note":"Example 2: \"đã đề nghị trả khoản hoàn tiền\" is redundant (trả + hoàn) and no Vietnamese editor would write it. Better: \"Hãng hàng không đã đề nghị hoàn lại tiền cho tất cả hành khách có chuyến bay bị hủy.\""}],"model":"claude-code"}
 {"key":"01a2750b-896b-7391-9a09-b513a6e5ba62","sourceHash":"a75692f388f3905b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8917-74cf-be92-dd4a9f0f8467","sourceHash":"2caedd34f98ec9d0","problems":[{"kind":"example","note":"Example 2: an office suite number is just 'phòng' in Vietnamese; 'dãy phòng 210' is unnatural. Use: 'Phòng khám nha khoa nằm ở phòng 210, trên tầng hai.'"}],"model":"claude-code"}
+{"key":"01a2750b-8918-7a96-82f7-8652f227a68f","sourceHash":"d0fa3796a1f8df16","problems":[],"model":"claude-code"}
+{"key":"01a2750b-891a-7a7e-a5ca-e13eab6ee3f3","sourceHash":"3b9557825961ee74","problems":[],"model":"claude-code"}
+{"key":"01a2750b-891c-79e1-ae45-144058756ef2","sourceHash":"becd5b0ee9a92173","problems":[],"model":"claude-code"}
+{"key":"01a2750b-891d-7742-8d4c-6afb10ee7234","sourceHash":"c2c7a2fd0661273d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-891f-79e8-a6b7-0482556dc506","sourceHash":"98da8afe261a036c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8921-7bd2-8af5-1fecff4688f7","sourceHash":"f09b200f107b398f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8923-7654-a588-d22a8afe4021","sourceHash":"c007b705aa3e2617","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896a-7e6e-b437-c5a18272e728","sourceHash":"25a6a1f4c9a1cfe0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-896b-7391-9a09-b513a6e5ba62","sourceHash":"a75692f388f3905b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8972-7fd0-be5b-91f5a7a25cc8","sourceHash":"dfd8e059ec597f76","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8973-7eba-9c62-1c2cd53b8bdb","sourceHash":"4399562b45a798d4","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8975-7d93-a76a-6de8b2c63fe2","sourceHash":"57db08a19eead061","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8976-750a-94f7-430313f452ad","sourceHash":"8d24f707396cf135","problems":[{"kind":"unnatural","note":"'(để) quảng cáo, khuyến mại' is awkward and 'khuyến mại' means a sales promotion/discount, not advertising. Use: 'quảng cáo, quảng bá'."}],"model":"claude-code"}
+{"key":"01a2750b-8978-711e-8f0c-858f0ee9bf56","sourceHash":"ae4e87748208b24a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-897a-7088-b12f-80957255f23b","sourceHash":"fce522c2d496eb27","problems":[],"model":"claude-code"}
+{"key":"01a2750b-897c-768a-8e48-00414cf6cc34","sourceHash":"6bc39b903a8b9683","problems":[],"model":"claude-code"}
+{"key":"01a2750b-897d-78d0-8396-b1c901aa789e","sourceHash":"1844c78be3fca92e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8983-74ec-9e76-2c08e9f3dd72","sourceHash":"3b640e4a3828e953","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8985-788a-ac1b-53ae5c612581","sourceHash":"101f78973ce6b495","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8986-734c-ac2a-c38912a72f00","sourceHash":"856f0400475bf354","problems":[],"model":"claude-code"}
+{"key":"01a27511-b191-777e-9020-3abc605f3faf","sourceHash":"08f3d4fb39ef213c","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8987-7538-a04d-ae242bc466dd","sourceHash":"3c7dc46d465a5192","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8988-7db4-b520-72637ada1f6e","sourceHash":"69b99a3295bfc429","problems":[{"kind":"unnatural","note":"'ngoài ra' means 'in addition', not 'as another choice'. Use: 'hoặc là, cách khác là'."}],"model":"claude-code"}
+{"key":"01a2750b-8989-7bc2-ac27-d18ddb96c672","sourceHash":"decdc740873b017f","problems":[{"kind":"definition","note":"'Tin nhắn' reads as a text message (SMS). Use: 'Thông báo ngắn bằng văn bản gửi cho những người làm cùng một công ty.'"}],"model":"claude-code"}
+{"key":"01a2750b-898b-7c45-9ad1-59ecc49a661c","sourceHash":"864d2a65737ebfee","problems":[],"model":"claude-code"}
+{"key":"01a2750b-898c-7c56-b04b-86b7c4c8d899","sourceHash":"35f75e625124b003","problems":[],"model":"claude-code"}
+{"key":"01a2750b-898e-7aa6-b83c-c35bcc342030","sourceHash":"e4fd85c3c7e23ddf","problems":[],"model":"claude-code"}
+{"key":"01a2750b-898f-7f27-9805-0562b5374d10","sourceHash":"31c14ec5e7a04405","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8991-7cca-b78d-5f2c255698e0","sourceHash":"0514b26bb745b217","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8992-73a5-86b0-8433d8740dea","sourceHash":"8c4e213c8463d7a9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8994-7dcf-ab51-ef42ae5157bf","sourceHash":"3040cc7da13b1589","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8995-7384-8e2c-533b34af46c3","sourceHash":"b98e4f9932213baa","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8997-7ff1-9aa5-469d11e9a401","sourceHash":"c92cc69065989f41","problems":[],"model":"claude-code"}
+{"key":"01a2750b-899e-7b8e-8ccc-f714e0a2168b","sourceHash":"5f231c1a6e5011a3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89a0-7fdf-be4d-6fac7f977a58","sourceHash":"8cad62a91380c6ce","problems":[{"kind":"unnatural","note":"'biên chế' means civil-service staffing and does not fit a company's payroll. Use: 'bảng lương, danh sách trả lương'."},{"kind":"example","note":"Example 1: 'trong biên chế' is wrong for a factory. Use: 'Nhà máy có hơn 600 công nhân trong bảng lương.' or '...có hơn 600 công nhân hưởng lương.'"}],"model":"claude-code"}
+{"key":"01a2750b-89a1-73fb-adb8-fad8f6e1f594","sourceHash":"c1a3818301507ccf","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89a2-7edc-91cc-48c7429fb751","sourceHash":"51f3bcd6287acb99","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89a4-767b-942c-7feed2eb5104","sourceHash":"0cdc629b11ab5c60","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89a5-743f-95d7-11c66ae39445","sourceHash":"2c7f32d56963f0e3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89a6-76b7-854c-32fd0a7f7e61","sourceHash":"75f88dc44c20da24","problems":[],"model":"claude-code"}
+{"key":"01a27511-b196-7b0e-9971-5e776f2d9cdc","sourceHash":"98f1ee146fa6fc07","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89a8-7952-a858-4e114c524d9c","sourceHash":"ac3dbc01ca8d544e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89aa-7066-9ca4-7a56d6aec435","sourceHash":"fc4292677a2ff14b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89ab-75f7-a046-6514676cc63a","sourceHash":"fde08b36efb918d6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89ad-7d8f-9afa-1fd9a48ba5f3","sourceHash":"31e8b283055bfac8","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89af-7adf-b286-5c672f3a2c2b","sourceHash":"ebd8cfa00bd9944a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89b0-709b-bc10-8a9942d792de","sourceHash":"814de62fe4910510","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89b2-7160-a54c-ea63720df20b","sourceHash":"13af22a5bdbdeba7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89b3-78cb-a7d8-dacdfb35099f","sourceHash":"f7f3f8f47e764941","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89b9-7d6a-a089-beb777832baa","sourceHash":"baa33e23203391c1","problems":[{"kind":"unnatural","note":"'khuyết tật' is mainly used for human disability; for a product say 'khiếm khuyết'. Use: 'lỗi sản xuất, khiếm khuyết'."}],"model":"claude-code"}
+{"key":"01a2750b-89bb-7d3d-a0eb-690b02f85a90","sourceHash":"56f67be235d7fc6e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89bd-7cd6-a63b-174d66633062","sourceHash":"80d9811fa095662d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89be-799d-a90c-b8e3ff2a583d","sourceHash":"1ae6db023afde845","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89c0-74a5-8768-3f58a5067e64","sourceHash":"c29e6152bd16c3c3","problems":[{"kind":"unnatural","note":"\"đình chỉ\" means suspend (temporarily stop), not end officially; use \"chấm dứt\" (or \"chấm dứt, hủy bỏ\")."}],"model":"claude-code"}
+{"key":"01a2750b-89c2-7247-983f-f0a1dc0066f8","sourceHash":"6b51052329fe41b5","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89c3-7bae-9048-0b03204112b8","sourceHash":"d161c6e1c739e66f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89c5-77a5-be4d-61c810c53c5a","sourceHash":"c8d111f39c438ff7","problems":[],"model":"claude-code"}
+{"key":"01a27511-b19a-7d46-bc83-87d13a94b982","sourceHash":"45ee453840da7deb","problems":[{"kind":"unnatural","note":"\"không thể tiếp\" is clipped and odd without an object; use \"bận, không rảnh\" (or \"bận, không tiếp được\")."}],"model":"claude-code"}
+{"key":"01a2750b-89c7-7843-b923-ab8b35b7d0e9","sourceHash":"1982803cd97c3735","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89c9-7116-930b-b12d9e2c7a54","sourceHash":"43e9ea9e063be3e2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89cb-786b-8a1b-e932d3423cc2","sourceHash":"8e82b5fcffd23b26","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89cc-7773-b914-a7d811351e1d","sourceHash":"4628147e06ef97b7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89ce-75bc-af03-b236a79a91ee","sourceHash":"88f004424ff373be","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89cf-7d34-9b0d-33f9c83ba98a","sourceHash":"5247b7fb943dff48","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89d0-73d2-a47e-af4edead33f8","sourceHash":"1caa2995a8270f89","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89d5-722a-a37e-656b24d35a9f","sourceHash":"58ecdf3d481d2f7f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89d7-78e1-ae60-1da5da317bf2","sourceHash":"e3536032d8f7bf15","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89d8-71a1-a4b6-617541bd56f2","sourceHash":"62abd446896a401b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89da-72c6-af74-6010ff7e0091","sourceHash":"abaff7437d21b884","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89db-7cc9-9c91-ab114f3356c3","sourceHash":"ff2be76034ce9081","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89dd-744f-9693-b0e7ea999a69","sourceHash":"682086d7813c535a","problems":[{"kind":"unnatural","note":"\"người đi đường xa\" is not a natural dictionary equivalent; use \"khách du lịch, người đi xa\" (or \"du khách, hành khách\")."}],"model":"claude-code"}
+{"key":"01a2750b-89de-7d81-84d2-8a9fcc9c93bf","sourceHash":"a67043e70edf6d99","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89e0-7612-a6c1-4954eb2de937","sourceHash":"ffc004ade0e171d9","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89e3-7785-b4bc-e6e2b9c6bb42","sourceHash":"54ae3eb04587fe47","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89e5-7ad4-adcf-503829e364a9","sourceHash":"77e126c6ea0568f0","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89e6-7678-ab38-1b8bc028a9cf","sourceHash":"8d3354dd4604cea6","problems":[],"model":"claude-code"}
+{"key":"01a27511-b19b-72c1-a0f2-23ce1664dbb3","sourceHash":"1b9016f0a93f18c4","problems":[],"model":"claude-code"}
+{"key":"01a27511-b19d-7789-89e2-ecabbe5c440a","sourceHash":"ff09e1100a114912","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89eb-7dd1-b320-4d2de2af014e","sourceHash":"86f4063b1ff4dee2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89ec-7a76-b7ce-dac14c7e4c55","sourceHash":"704069bfe2a42d55","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89ee-7423-8c77-af86191389fe","sourceHash":"cfe7ef0e51cae584","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89f3-7bf5-97f7-c2523d02ebd0","sourceHash":"a294e691c1fcb9c3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89f5-7dd0-a541-a0a6e39daa8f","sourceHash":"9eb9409988af3817","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89f7-7097-9a7c-175ac10f8fb8","sourceHash":"63e97bac3084bc1f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89f8-726b-9a9f-228c165cc7dd","sourceHash":"32e725f74e39c86f","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89fb-7f01-b212-08380aef1b43","sourceHash":"a5571ac6b3cc06d1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89fd-775f-9806-c6c426033f35","sourceHash":"9ccbb7d76f0c7a4e","problems":[],"model":"claude-code"}
+{"key":"01a2750b-89ff-7e10-839f-a70b9973afa3","sourceHash":"fc893b1f476f10c2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a00-7340-9ced-35fbd4710fde","sourceHash":"8fa619a078118c47","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a02-717e-badf-5baf0c17332c","sourceHash":"845f03c0912351f2","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a04-771f-91e7-90c98f18770f","sourceHash":"997382df5ebe6591","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a05-75fb-a9c4-8dfc807ce13a","sourceHash":"c4f9e96221b885e3","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a06-769a-a645-7200fbcc37c6","sourceHash":"fcf7e91753716f5d","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a08-7de7-99f2-f83d1988ca6f","sourceHash":"262f487a08463cc6","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a09-7a02-8dad-1829eda4e8c4","sourceHash":"d521b6eee945cbbf","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a0a-7582-aaa6-f70bc97f983a","sourceHash":"265cf9c8adc11e95","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a10-73ea-9c27-c3f1001d378f","sourceHash":"e41562aa52414e3a","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a12-7541-9ae3-a97894928a29","sourceHash":"b675117c26ff215b","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a14-70e8-a2b5-72b2ed0b0255","sourceHash":"fdc95b2e759979d7","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a16-70c6-8b8b-e7ed511b9a7f","sourceHash":"93956e128aabf000","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a18-7007-b7dd-780d31e88bfb","sourceHash":"8eb5c81197767e33","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a1b-74fe-9a1b-38021356ec7a","sourceHash":"98501ce957a655a1","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a1e-771b-845c-cddc1e4b7ee1","sourceHash":"3aaa8c661f932a42","problems":[],"model":"claude-code"}
+{"key":"01a2750b-8a20-7fb9-8840-9f9e25c9e104","sourceHash":"880d95ce20be61bc","problems":[{"kind":"unnatural","note":"\"xúc tiến\" means promote/advance (as in \"xúc tiến thương mại\"), not make faster; use \"đẩy nhanh, xử lý nhanh\"."}],"model":"claude-code"}
