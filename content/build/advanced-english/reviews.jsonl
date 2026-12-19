@@ -118,3 +118,265 @@
 {"key":"echo|noun","sourceHash":"29cf796db316b515","model":"claude-code","problems":[]}
 {"key":"synthesis|noun","sourceHash":"436e1d7cd3b089e5","model":"claude-code","problems":[{"key":"synthesis|noun","gloss":"combining parts into a whole","kind":"merged","note":"Split into two meanings: combining ideas/information into a coherent whole (a synthesis of history and philosophy; Chinese 综合, Japanese 総合) and the chemical production of a substance from simpler ones, natural or in a lab (protein synthesis, the synthesis of sugars; Chinese/Japanese 合成). Learner's dictionaries list these separately and several target languages translate them differently. Keep one example per meaning and adjust the definitions."}]}
 {"key":"synthesis|noun","sourceHash":"65575545fb030fe5","model":"claude-code","problems":[]}
+{"key":"brief|noun","sourceHash":"4e3e541417b3d96d","model":"claude-code","problems":[]}
+{"key":"brief|verb","sourceHash":"1dc6fb26e416f3bb","model":"claude-code","problems":[]}
+{"key":"man|verb","sourceHash":"f275c43c4fab0474","model":"claude-code","problems":[]}
+{"key":"house|verb","sourceHash":"4b523f7942ee84f4","model":"claude-code","problems":[]}
+{"key":"class|verb","sourceHash":"aca765896a1d9335","model":"claude-code","problems":[]}
+{"key":"condition|verb","sourceHash":"cd8ee0521630c1e9","model":"claude-code","problems":[{"key":"condition|verb","gloss":"soften hair","kind":"wrong_definition","note":"The gloss says hair only, but the definition and the second example are about skin. Change the gloss to something like \"treat hair or skin\", or make both examples about hair."}]}
+{"key":"ground|verb","sourceHash":"2927e0ffb0f8191b","model":"claude-code","problems":[]}
+{"key":"voice|verb","sourceHash":"8c8661d798f3fbad","model":"claude-code","problems":[]}
+{"key":"firm|verb","sourceHash":"743d341aeaa31bd3","model":"claude-code","problems":[]}
+{"key":"campaign|verb","sourceHash":"0f81940f51105225","model":"claude-code","problems":[]}
+{"key":"stock|verb","sourceHash":"dfc570a785f295e3","model":"claude-code","problems":[]}
+{"key":"contract|verb","sourceHash":"3cee6ab088cc0f2f","model":"claude-code","problems":[]}
+{"key":"perfect|verb","sourceHash":"74fd26ee0b16ab2b","model":"claude-code","problems":[]}
+{"key":"launch|noun","sourceHash":"7770968302aabc97","model":"claude-code","problems":[]}
+{"key":"engineer|verb","sourceHash":"5c15156a498163e4","model":"claude-code","problems":[]}
+{"key":"recall|noun","sourceHash":"b6e418e9ac7e6e63","model":"claude-code","problems":[]}
+{"key":"signal|verb","sourceHash":"b5211e5ec3a2f818","model":"claude-code","problems":[]}
+{"key":"till|noun","sourceHash":"8594e4051edefb80","model":"claude-code","problems":[]}
+{"key":"commission|verb","sourceHash":"787722d1ce24952e","model":"claude-code","problems":[]}
+{"key":"tone|verb","sourceHash":"e7b73ea1dd29a93f","model":"claude-code","problems":[{"key":"tone|verb","gloss":"make muscles firmer","kind":"wrong_part_of_speech","note":"\"his body looked lean and toned\" uses toned as an adjective after look. Replace it with a verb use, e.g. \"These exercises tone the muscles of your back.\""}]}
+{"key":"chart|verb","sourceHash":"6160080831f97a3f","model":"claude-code","problems":[]}
+{"key":"mechanism|noun","sourceHash":"59f88f03b57638ec","model":"claude-code","problems":[]}
+{"key":"criteria|noun","sourceHash":"97ca54c174dc5404","model":"claude-code","problems":[]}
+{"key":"premise|noun","sourceHash":"bae3b3adf51ed17d","model":"claude-code","problems":[{"key":"premise|noun","gloss":"buildings and land","kind":"wrong_definition","note":"This sense is used only in the plural form premises, as both examples show. The definition should say so (\"premises: the buildings and land...\"), or learners will write \"the premise of a company\"."}]}
+{"key":"landscape|verb","sourceHash":"0534f1f48ac99322","model":"claude-code","problems":[]}
+{"key":"coverage|noun","sourceHash":"07d0dcaa01d0685e","model":"claude-code","problems":[]}
+{"key":"isolate|verb","sourceHash":"535d0a7a5b858d17","model":"claude-code","problems":[]}
+{"key":"hence|adverb","sourceHash":"186f31f9ed5b8e22","model":"claude-code","problems":[]}
+{"key":"pace|verb","sourceHash":"ce5644b90db60543","model":"claude-code","problems":[{"key":"pace|verb","gloss":"control the speed","kind":"example_mismatch","note":"\"The course was well paced\" is the sense of setting the speed at which a course, story or film moves forward. It is not about controlling your own effort so you do not get tired. Replace it with a pace-yourself example, e.g. \"Experienced runners pace themselves in the first few miles.\""}]}
+{"key":"tune|verb","sourceHash":"c6ee609d4ebf45d1","model":"claude-code","problems":[{"key":"tune|verb","gloss":"set to a station","kind":"example_mismatch","note":"\"Stay tuned\" is a fixed phrase meaning keep watching or listening. Use a plain verb example instead, e.g. \"She tuned the TV to the news channel.\""}]}
+{"key":"pose|verb","sourceHash":"57c96492adb03263","model":"claude-code","problems":[]}
+{"key":"resort|verb","sourceHash":"22a072630341d8c9","model":"claude-code","problems":[]}
+{"key":"cite|verb","sourceHash":"d958b92a00f888e9","model":"claude-code","problems":[]}
+{"key":"desert|verb","sourceHash":"719fe56a93eb17cc","model":"claude-code","problems":[]}
+{"key":"dependent|noun","sourceHash":"ff168391710a59a0","model":"claude-code","problems":[]}
+{"key":"angle|verb","sourceHash":"9e0ef8321c2f1733","model":"claude-code","problems":[]}
+{"key":"clinical|adjective","sourceHash":"cc76196bb50def9a","model":"claude-code","problems":[{"key":"clinical|adjective","gloss":"cold and unemotional","kind":"example_mismatch","note":"\"The team won with a clinical performance, scoring every chance they had\" shows the \"very efficient, precise\" sense, not \"cold and unemotional\"; replace it with an example of showing no feeling (e.g. a clinical tone, clinical detachment)."}]}
+{"key":"absolute|noun","sourceHash":"66255828206a8286","model":"claude-code","problems":[]}
+{"key":"burst|noun","sourceHash":"de20223dec5b9482","model":"claude-code","problems":[]}
+{"key":"contest|verb","sourceHash":"ff8c27c4580481f4","model":"claude-code","problems":[]}
+{"key":"whilst|conjunction","sourceHash":"fe86f410dbda3f27","model":"claude-code","problems":[]}
+{"key":"constraint|noun","sourceHash":"638ff33d12c1e5a1","model":"claude-code","problems":[]}
+{"key":"diversity|noun","sourceHash":"c2cf89c4a70fb3a2","model":"claude-code","problems":[]}
+{"key":"allege|verb","sourceHash":"b626bb9a6fc72588","model":"claude-code","problems":[]}
+{"key":"craft|verb","sourceHash":"1cc191f945219376","model":"claude-code","problems":[]}
+{"key":"exhaust|verb","sourceHash":"3ecae93cf4eaef22","model":"claude-code","problems":[]}
+{"key":"harbor|verb","sourceHash":"faa45507d86b761f","model":"claude-code","problems":[]}
+{"key":"comprise|verb","sourceHash":"1c3c2730733e198a","model":"claude-code","problems":[]}
+{"key":"voluntary|adjective","sourceHash":"01c44f5e9eef7556","model":"claude-code","problems":[]}
+{"key":"structural|adjective","sourceHash":"5b2c829282376f36","model":"claude-code","problems":[]}
+{"key":"sketch|noun","sourceHash":"fe1ca040bfd7210a","model":"claude-code","problems":[]}
+{"key":"suburban|adjective","sourceHash":"b0991e57badde840","model":"claude-code","problems":[]}
+{"key":"profound|adjective","sourceHash":"950018a3fee7640f","model":"claude-code","problems":[]}
+{"key":"clutch|verb","sourceHash":"236f06b697a57147","model":"claude-code","problems":[]}
+{"key":"clutch|noun","sourceHash":"0194e465523699d3","model":"claude-code","problems":[{"key":"clutch|noun","gloss":"small group","kind":"merged","note":"Merges \"a set of eggs laid at one time\" (ổ trứng) with \"a small group of similar people or things\" (a clutch of new restaurants); these need different translations. Keep the group-of-people/things sense for C1-C2 and drop the eggs example, or split them."}]}
+{"key":"isolated|adjective","sourceHash":"442285e8b8573a5e","model":"claude-code","problems":[]}
+{"key":"stagger|verb","sourceHash":"ad8b55b8de0b57b4","model":"claude-code","problems":[]}
+{"key":"grounds|noun","sourceHash":"03081824d8aca106","model":"claude-code","problems":[]}
+{"key":"resent|verb","sourceHash":"5a5ea9a9528c38cb","model":"claude-code","problems":[]}
+{"key":"evoke|verb","sourceHash":"f0c120c282d08f3a","model":"claude-code","problems":[]}
+{"key":"preach|verb","sourceHash":"2707743ba8aefbb0","model":"claude-code","problems":[]}
+{"key":"stiffen|verb","sourceHash":"f9fe21af96d90bcc","model":"claude-code","problems":[]}
+{"key":"abstraction|noun","sourceHash":"ba0f023ac84c4974","model":"claude-code","problems":[]}
+{"key":"aesthetic|adjective","sourceHash":"58b9fdfb509e83bb","model":"claude-code","problems":[{"key":"aesthetic|adjective","gloss":"attractive to look at","kind":"duplicate","note":"Same core idea and same translation as 'relating to beauty' (thẩm mỹ / estético / 美的); as two cards they cannot be told apart. Merge into one meaning and keep one example of each use."}]}
+{"key":"commend|verb","sourceHash":"becb3c3afd8aa442","model":"claude-code","problems":[]}
+{"key":"mythological|adjective","sourceHash":"b0b25651c8d7b8aa","model":"claude-code","problems":[]}
+{"key":"repel|verb","sourceHash":"37c715bcb79980d7","model":"claude-code","problems":[]}
+{"key":"amateur|noun","sourceHash":"05b2b216e0372165","model":"claude-code","problems":[]}
+{"key":"amateur|adjective","sourceHash":"92f616908f3d3714","model":"claude-code","problems":[{"key":"amateur|adjective","gloss":"done for pleasure","kind":"duplicate","note":"Same idea and translation as the noun meaning 'non-professional' (nghiệp dư / aficionado); the adjective is just the noun used before another noun. Keep one of the two."},{"key":"amateur|adjective","gloss":"unskilled","kind":"duplicate","note":"Same idea and translation as the noun meaning 'unskilled person' (lacking professional skill). Keep one of the two."}]}
+{"key":"bloom|verb","sourceHash":"e9a413c7f5622f67","model":"claude-code","problems":[]}
+{"key":"mingle|verb","sourceHash":"bd74bdd7f0d048c0","model":"claude-code","problems":[]}
+{"key":"salvation|noun","sourceHash":"66f0f5af8900486a","model":"claude-code","problems":[]}
+{"key":"startling|adjective","sourceHash":"ef1fed1e449a977e","model":"claude-code","problems":[]}
+{"key":"apprentice|noun","sourceHash":"4637bbbbfb5feb6b","model":"claude-code","problems":[]}
+{"key":"apprentice|verb","sourceHash":"156a3a822a9ce8da","model":"claude-code","problems":[]}
+{"key":"bearded|adjective","sourceHash":"7e84899fa60c35c4","model":"claude-code","problems":[]}
+{"key":"muscular|adjective","sourceHash":"7b120b6c9d27daf5","model":"claude-code","problems":[]}
+{"key":"perpetuate|verb","sourceHash":"8249503d0acb2e2c","model":"claude-code","problems":[]}
+{"key":"posture|noun","sourceHash":"b72aaf7f64231647","model":"claude-code","problems":[]}
+{"key":"posture|verb","sourceHash":"cdfee9c0c20a920d","model":"claude-code","problems":[]}
+{"key":"rotate|verb","sourceHash":"67a813694fb84810","model":"claude-code","problems":[]}
+{"key":"rustle|verb","sourceHash":"bf1c086041e58d2e","model":"claude-code","problems":[]}
+{"key":"rustle|noun","sourceHash":"940af56cff244eca","model":"claude-code","problems":[]}
+{"key":"sprawl|verb","sourceHash":"09e7aec04ec50d4b","model":"claude-code","problems":[]}
+{"key":"sprawl|noun","sourceHash":"f5d19c5f2cd03752","model":"claude-code","problems":[]}
+{"key":"collaborate|verb","sourceHash":"7d075319dc1bb03c","model":"claude-code","problems":[]}
+{"key":"gadget|noun","sourceHash":"84dc4f36e4e57b98","model":"claude-code","problems":[]}
+{"key":"grumble|verb","sourceHash":"368fbfc403714fa2","model":"claude-code","problems":[]}
+{"key":"homely|adjective","sourceHash":"03a1dd8666b8bd92","model":"claude-code","problems":[]}
+{"key":"ordinarily|adverb","sourceHash":"5b2f6bf2386270a4","model":"claude-code","problems":[]}
+{"key":"relinquish|verb","sourceHash":"91a8178f3f98d4af","model":"claude-code","problems":[]}
+{"key":"vitality|noun","sourceHash":"13462922455466b6","model":"claude-code","problems":[]}
+{"key":"carpenter|noun","sourceHash":"e9565118c7c9c8ca","model":"claude-code","problems":[]}
+{"key":"customary|adjective","sourceHash":"3281ee12ad8d8fa1","model":"claude-code","problems":[]}
+{"key":"indefinite|adjective","sourceHash":"dd1748958e18f714","model":"claude-code","problems":[]}
+{"key":"irony|noun","sourceHash":"454090dc2f1082e1","model":"claude-code","problems":[]}
+{"key":"preacher|noun","sourceHash":"34300cc374e1fbbb","model":"claude-code","problems":[]}
+{"key":"profess|verb","sourceHash":"cfea7a3b8ce30e4e","model":"claude-code","problems":[]}
+{"key":"specimen|noun","sourceHash":"83a026d36cb6ac8b","model":"claude-code","problems":[]}
+{"key":"spontaneous|adjective","sourceHash":"bb7e1ee6676f3faa","model":"claude-code","problems":[]}
+{"key":"confide|verb","sourceHash":"d99e994014b7fce7","model":"claude-code","problems":[]}
+{"key":"domination|noun","sourceHash":"aa8610d56e628441","model":"claude-code","problems":[]}
+{"key":"ego|noun","sourceHash":"0ef3633ec06b567d","model":"claude-code","problems":[]}
+{"key":"elevate|verb","sourceHash":"f777c94d02b95e0f","model":"claude-code","problems":[]}
+{"key":"flatter|verb","sourceHash":"e61873e91b3570ad","model":"claude-code","problems":[]}
+{"key":"impersonal|adjective","sourceHash":"5af1e95a7f125b3c","model":"claude-code","problems":[]}
+{"key":"latent|adjective","sourceHash":"d8d5266b5f383886","model":"claude-code","problems":[]}
+{"key":"negligible|adjective","sourceHash":"612cf2812c79e2bb","model":"claude-code","problems":[]}
+{"key":"peasant|noun","sourceHash":"cb4a628305ee5178","model":"claude-code","problems":[]}
+{"key":"pertinent|adjective","sourceHash":"6c5637c48c04bf41","model":"claude-code","problems":[]}
+{"key":"saloon|noun","sourceHash":"df6c91769d23a4f0","model":"claude-code","problems":[{"key":"saloon|noun","gloss":"family car","kind":"wrong_definition","note":"A saloon is a sedan (car type with a separate boot), not specifically a family car; change the gloss to \"sedan car (UK)\"."}]}
+{"key":"scorn|noun","sourceHash":"3407771c64f87d28","model":"claude-code","problems":[]}
+{"key":"tangled|adjective","sourceHash":"3e3f2922d829da10","model":"claude-code","problems":[]}
+{"key":"tract|noun","sourceHash":"9d9224aabcc7372f","model":"claude-code","problems":[]}
+{"key":"wrench|verb","sourceHash":"c4fd1a9d4e576991","model":"claude-code","problems":[]}
+{"key":"anchor|verb","sourceHash":"040b222a4caacb75","model":"claude-code","problems":[{"key":"anchor|verb","gloss":"fix firmly","kind":"merged","note":"Covers physically fastening an object (tent pegged to the ground) and basing an idea firmly on something (arguments anchored in research); these translate differently. Make it the figurative \"be firmly based on\" sense with two figurative examples; the physical fastening is close to the boat sense and can be dropped to stay within 3 meanings."}]}
+{"key":"apt|adjective","sourceHash":"15aff154ffad803c","model":"claude-code","problems":[]}
+{"key":"chill|noun","sourceHash":"d1a06c83b52f3035","model":"claude-code","problems":[]}
+{"key":"chill|verb","sourceHash":"9b529e65d86559c5","model":"claude-code","problems":[]}
+{"key":"commercially|adverb","sourceHash":"feea3f235ae30a72","model":"claude-code","problems":[]}
+{"key":"concur|verb","sourceHash":"c09e4b2ab325f788","model":"claude-code","problems":[]}
+{"key":"corps|noun","sourceHash":"eae53d9283b8919c","model":"claude-code","problems":[]}
+{"key":"dismay|noun","sourceHash":"e2feb916fc7876b6","model":"claude-code","problems":[]}
+{"key":"dismay|verb","sourceHash":"81e648897619b4d8","model":"claude-code","problems":[]}
+{"key":"intellect|noun","sourceHash":"faf229225af8f4b2","model":"claude-code","problems":[{"key":"intellect|noun","gloss":"very clever person","kind":"example_mismatch","note":"\"writers and other intellects\" is unnatural; English says \"intellectuals\" there. Replace with an example like \"She was one of the finest intellects of her generation.\""}]}
+{"key":"magnetism|noun","sourceHash":"a2eb41001ebf99d6","model":"claude-code","problems":[]}
+{"key":"naive|adjective","sourceHash":"9c037aa80668768e","model":"claude-code","problems":[]}
+{"key":"occupant|noun","sourceHash":"eff48680386b9f41","model":"claude-code","problems":[]}
+{"key":"realism|noun","sourceHash":"443574853b82b8dd","model":"claude-code","problems":[]}
+{"key":"retrace|verb","sourceHash":"4332d588d3056da0","model":"claude-code","problems":[{"key":"retrace|verb","gloss":"go over events again","kind":"example_mismatch","note":"The detectives example means following or reconstructing someone's route, which is the first sense or an investigative sense, not thinking again about past events. Replace it with a mental example such as 'She retraced the events of that evening in her mind.'"}]}
+{"key":"scrutinize|verb","sourceHash":"5fdaa161067c4fb7","model":"claude-code","problems":[]}
+{"key":"suspension|noun","sourceHash":"e1484ed1f545ecff","model":"claude-code","problems":[{"key":"suspension|noun","gloss":"temporary official stop","kind":"example_mismatch","note":"'The union called for an immediate suspension of the peace talks' is implausible because unions do not take part in peace talks. Use e.g. 'The government announced the suspension of all flights to the region.'"}]}
+{"key":"twitch|verb","sourceHash":"013dc38f8ce345b5","model":"claude-code","problems":[]}
+{"key":"twitch|noun","sourceHash":"0210130412183104","model":"claude-code","problems":[]}
+{"key":"vicious|adjective","sourceHash":"9baceaec5e12c3b3","model":"claude-code","problems":[]}
+{"key":"acutely|adverb","sourceHash":"7177744c48248aa0","model":"claude-code","problems":[]}
+{"key":"climax|noun","sourceHash":"e3f85263db21a391","model":"claude-code","problems":[]}
+{"key":"compulsion|noun","sourceHash":"1ec564073ef408be","model":"claude-code","problems":[]}
+{"key":"conformity|noun","sourceHash":"c8e24df0626a5fce","model":"claude-code","problems":[]}
+{"key":"crave|verb","sourceHash":"8573930eaf118e1d","model":"claude-code","problems":[]}
+{"key":"debut|noun","sourceHash":"8b69bdb8c5ddb1d2","model":"claude-code","problems":[]}
+{"key":"debut|verb","sourceHash":"76ccfb678e2fd3b2","model":"claude-code","problems":[]}
+{"key":"descent|noun","sourceHash":"320d8c382f156fcf","model":"claude-code","problems":[{"key":"descent|noun","gloss":null,"kind":"missing_core","note":"Add the figurative sense 'a change to a worse state' (the country's descent into chaos/civil war, his descent into madness), which is very common at C1-C2. The entry is at maxMeanings, so drop 'downward slope', which is close to 'movement downward' and gets a similar translation."}]}
+{"key":"eccentric|adjective","sourceHash":"da81e44626650a86","model":"claude-code","problems":[]}
+{"key":"eccentric|noun","sourceHash":"4a1c62203d439ee8","model":"claude-code","problems":[]}
+{"key":"gush|verb","sourceHash":"5c88362eefd7c8f5","model":"claude-code","problems":[]}
+{"key":"gush|noun","sourceHash":"9091ea59b53657e6","model":"claude-code","problems":[]}
+{"key":"hostess|noun","sourceHash":"71507aafc3b913ca","model":"claude-code","problems":[]}
+{"key":"immense|adjective","sourceHash":"e04fd742f1ade1d8","model":"claude-code","problems":[]}
+{"key":"intuition|noun","sourceHash":"2c91095948b7c83e","model":"claude-code","problems":[{"key":"intuition|noun","gloss":"a feeling something is true","kind":"duplicate","note":"This is the countable use of 'instinctive understanding', and both get the same translation (trực giác, 直觉, 直感). Merge them into one meaning."},{"key":"intuition|noun","gloss":"instinctive understanding","kind":"example_mismatch","note":"'years of intuition' is unnatural, since intuition is not accumulated in years. Use e.g. 'Good doctors combine scientific knowledge with intuition.'"}]}
+{"key":"lapse|noun","sourceHash":"1a8d9d9a618e3379","model":"claude-code","problems":[]}
+{"key":"lapse|verb","sourceHash":"caf71f9370ff1af5","model":"claude-code","problems":[]}
+{"key":"lodge|verb","sourceHash":"431194f3a694b3d0","model":"claude-code","problems":[]}
+{"key":"marvel|verb","sourceHash":"d259474bc9ecac84","model":"claude-code","problems":[]}
+{"key":"marvel|noun","sourceHash":"ff5e1076a2b2b29e","model":"claude-code","problems":[]}
+{"key":"profoundly|adverb","sourceHash":"0c1d3f3b93ee92cf","model":"claude-code","problems":[]}
+{"key":"reluctantly|adverb","sourceHash":"274f4d7092ff13d4","model":"claude-code","problems":[]}
+{"key":"respite|noun","sourceHash":"acf71ac025d97bf5","model":"claude-code","problems":[]}
+{"key":"silhouette|noun","sourceHash":"7ea593cc5110e9c5","model":"claude-code","problems":[]}
+{"key":"taut|adjective","sourceHash":"cf1a3532e2679654","model":"claude-code","problems":[]}
+{"key":"alignment|noun","sourceHash":"ad27900a6307a48d","model":"claude-code","problems":[]}
+{"key":"appalling|adjective","sourceHash":"3a1adc3e0ec3ecb9","model":"claude-code","problems":[]}
+{"key":"bulky|adjective","sourceHash":"e4d4f6e43b1e5fbc","model":"claude-code","problems":[{"key":"bulky|adjective","gloss":null,"kind":"missing_core","note":"Add the person sense 'large, heavy and solidly built' (a bulky man in a dark suit), which learner's dictionaries list and which is translated differently from 'too big to carry'."}]}
+{"key":"bypass|verb","sourceHash":"35f451a74c4dd21f","model":"claude-code","problems":[]}
+{"key":"characterization|noun","sourceHash":"aae32361a104d8ec","model":"claude-code","problems":[]}
+{"key":"elevation|noun","sourceHash":"d5147d994b6a4253","model":"claude-code","problems":[]}
+{"key":"exploitation|noun","sourceHash":"ff5d1b0fa28d7eef","model":"claude-code","problems":[]}
+{"key":"exuberant|adjective","sourceHash":"27cc1fe8a6f5f18d","model":"claude-code","problems":[]}
+{"key":"fatigue|noun","sourceHash":"2230c72bfe45e838","model":"claude-code","problems":[]}
+{"key":"fiend|noun","sourceHash":"ec2f00bb54a24a78","model":"claude-code","problems":[]}
+{"key":"flask|noun","sourceHash":"1a04215f6bd72369","model":"claude-code","problems":[{"key":"flask|noun","gloss":"container for drinks","kind":"merged","note":"Covers two different objects that get different translations: a vacuum flask that keeps drinks hot or cold (flask of hot coffee) and a small flat hip flask for alcohol (silver flask of whisky). Split into two meanings, as learner's dictionaries do."}]}
+{"key":"flick|verb","sourceHash":"00e94a42a722eab5","model":"claude-code","problems":[]}
+{"key":"fuse|verb","sourceHash":"c5e809f96a38336f","model":"claude-code","problems":[{"key":"fuse|verb","gloss":null,"kind":"missing_core","note":"The noun is missing: fuse as the safety part in an electrical circuit (the fuse has blown) and the cord or device that sets off a bomb or firework (light the fuse) are core senses learners meet often. Add a fuse|noun entry."}]}
+{"key":"fusion|noun","sourceHash":"fe7a4c503f760eb6","model":"claude-code","problems":[]}
+{"key":"induction|noun","sourceHash":"56d0e5347bf6bcb3","model":"claude-code","problems":[]}
+{"key":"meaningless|adjective","sourceHash":"de793edfed91154e","model":"claude-code","problems":[]}
+{"key":"neutralize|verb","sourceHash":"cc2a359f7fb027f4","model":"claude-code","problems":[]}
+{"key":"occupational|adjective","sourceHash":"e1a1f7ca033dd581","model":"claude-code","problems":[]}
+{"key":"offspring|noun","sourceHash":"519051b81bd854c7","model":"claude-code","problems":[]}
+{"key":"outset|noun","sourceHash":"f89bdc004466128f","model":"claude-code","problems":[]}
+{"key":"parasite|noun","sourceHash":"c63f2115786e783b","model":"claude-code","problems":[]}
+{"key":"peacock|noun","sourceHash":"0ac0be6ad7e1dab3","model":"claude-code","problems":[]}
+{"key":"privileged|adjective","sourceHash":"2ad48c4d211b3699","model":"claude-code","problems":[]}
+{"key":"prophet|noun","sourceHash":"9bd32c3b24d4a4e4","model":"claude-code","problems":[]}
+{"key":"psychiatrist|noun","sourceHash":"5f816ad147b298d1","model":"claude-code","problems":[]}
+{"key":"purity|noun","sourceHash":"4d044a7f5761653e","model":"claude-code","problems":[{"key":"purity|noun","gloss":"cleanness","kind":"wrong_definition","note":"The gloss 'cleanness' is misleading: the definition and the gold example mean not mixed with any other substance, not clean. Use a gloss like 'being pure, unmixed'."}]}
+{"key":"reassurance|noun","sourceHash":"7544a8a13d4ed253","model":"claude-code","problems":[]}
+{"key":"recognizable|adjective","sourceHash":"3369b50262480ed0","model":"claude-code","problems":[]}
+{"key":"rumble|noun","sourceHash":"ae250652bd1db276","model":"claude-code","problems":[]}
+{"key":"rumble|verb","sourceHash":"3c1d80656e8e7f02","model":"claude-code","problems":[]}
+{"key":"sarcastic|adjective","sourceHash":"0f6cf22d226c5671","model":"claude-code","problems":[]}
+{"key":"scoff|verb","sourceHash":"0f8aa0101434b4c6","model":"claude-code","problems":[]}
+{"key":"somersault|noun","sourceHash":"d57dcd7e98d42700","model":"claude-code","problems":[]}
+{"key":"somersault|verb","sourceHash":"9a71644b8406d171","model":"claude-code","problems":[]}
+{"key":"sprout|verb","sourceHash":"e925edf6be7e1c2a","model":"claude-code","problems":[]}
+{"key":"sprout|noun","sourceHash":"6ef04c05fd34c84b","model":"claude-code","problems":[{"key":"sprout|noun","gloss":null,"kind":"missing_core","note":"Missing the vegetable sense: a Brussels sprout (sprouts with Christmas dinner), which learner's dictionaries list and learners meet often; the entry has room (1 of 3)."}]}
+{"key":"superficial|adjective","sourceHash":"d0970d7cb6e5a7aa","model":"claude-code","problems":[]}
+{"key":"topple|verb","sourceHash":"cd86c6b59c54f78d","model":"claude-code","problems":[]}
+{"key":"totter|verb","sourceHash":"33c1268130cd4cde","model":"claude-code","problems":[]}
+{"key":"undaunted|adjective","sourceHash":"7fffb3393f0f6889","model":"claude-code","problems":[]}
+{"key":"ventilation|noun","sourceHash":"c36a40ff75d8af8a","model":"claude-code","problems":[]}
+{"key":"vicinity|noun","sourceHash":"cb37fde41e1fa963","model":"claude-code","problems":[]}
+{"key":"wicked|adjective","sourceHash":"27669099d42e9061","model":"claude-code","problems":[{"key":"wicked|adjective","gloss":null,"kind":"missing_core","note":"Add the informal sense 'very good, excellent' (That party was wicked!), listed by Oxford and Cambridge and common in speech; at maxMeanings, drop 'extremely severe'."}]}
+{"key":"adjoin|verb","sourceHash":"837fa3f36dae84dd","model":"claude-code","problems":[]}
+{"key":"aimless|adjective","sourceHash":"0df7b7435bbec036","model":"claude-code","problems":[]}
+{"key":"alienate|verb","sourceHash":"c76bc91cb23d9c44","model":"claude-code","problems":[]}
+{"key":"alleviate|verb","sourceHash":"630a1d8ede32c687","model":"claude-code","problems":[]}
+{"key":"anthropologist|noun","sourceHash":"7c71dcaf1ea8dab6","model":"claude-code","problems":[]}
+{"key":"apprehend|verb","sourceHash":"44f115f5728818ef","model":"claude-code","problems":[]}
+{"key":"aptitude|noun","sourceHash":"6cbd5de4678cf92f","model":"claude-code","problems":[]}
+{"key":"ardor|noun","sourceHash":"001b6a1e0d4af104","model":"claude-code","problems":[]}
+{"key":"batter|verb","sourceHash":"b948b89eb1707a37","model":"claude-code","problems":[]}
+{"key":"batter|noun","sourceHash":"0e65ca0f0deef995","model":"claude-code","problems":[]}
+{"key":"battered|adjective","sourceHash":"a21446de6a653d61","model":"claude-code","problems":[]}
+{"key":"belligerent|adjective","sourceHash":"3afb8e0c92f719b9","model":"claude-code","problems":[]}
+{"key":"bogus|adjective","sourceHash":"3c4f0a3586fb9b70","model":"claude-code","problems":[]}
+{"key":"bouquet|noun","sourceHash":"4be0e48ac4980e02","model":"claude-code","problems":[]}
+{"key":"brandish|verb","sourceHash":"81bedfc724ed4f53","model":"claude-code","problems":[]}
+{"key":"calamity|noun","sourceHash":"4af68e0751071b01","model":"claude-code","problems":[]}
+{"key":"callous|adjective","sourceHash":"09b4ecd72d3487a4","model":"claude-code","problems":[]}
+{"key":"carpentry|noun","sourceHash":"e57855f9c9eb70bc","model":"claude-code","problems":[]}
+{"key":"clinch|verb","sourceHash":"d08c16967b31b643","model":"claude-code","problems":[]}
+{"key":"commensurate|adjective","sourceHash":"10c18647bcfa0bf0","model":"claude-code","problems":[]}
+{"key":"concerto|noun","sourceHash":"129546fa0f4121d4","model":"claude-code","problems":[]}
+{"key":"condensation|noun","sourceHash":"d066b73375ca96d6","model":"claude-code","problems":[]}
+{"key":"denunciation|noun","sourceHash":"3fd608960c5deed6","model":"claude-code","problems":[]}
+{"key":"diffuse|verb","sourceHash":"c43c360d542fab14","model":"claude-code","problems":[]}
+{"key":"diffuse|adjective","sourceHash":"2df46d59d6889f1e","model":"claude-code","problems":[]}
+{"key":"discard|verb","sourceHash":"d5c7e5fe3161d8b3","model":"claude-code","problems":[]}
+{"key":"dispense|verb","sourceHash":"390d21dacd188b3a","model":"claude-code","problems":[]}
+{"key":"dissection|noun","sourceHash":"ec98d713206eef56","model":"claude-code","problems":[]}
+{"key":"distillation|noun","sourceHash":"fb8c9dfb0571268e","model":"claude-code","problems":[]}
+{"key":"docile|adjective","sourceHash":"132f0f64aeebeacd","model":"claude-code","problems":[]}
+{"key":"dwarf|verb","sourceHash":"c1eca95bc39f6f4c","model":"claude-code","problems":[]}
+{"key":"condition|verb","sourceHash":"2e2edb4577b8b48d","model":"claude-code","problems":[]}
+{"key":"tone|verb","sourceHash":"b88fbfb57a5f8d48","model":"claude-code","problems":[]}
+{"key":"premise|noun","sourceHash":"2b35317b766e351d","model":"claude-code","problems":[]}
+{"key":"pace|verb","sourceHash":"2e7f5e8c1ae8602b","model":"claude-code","problems":[]}
+{"key":"tune|verb","sourceHash":"3ffee2098a47279c","model":"claude-code","problems":[]}
+{"key":"clinical|adjective","sourceHash":"c0f60d9c6cf96643","model":"claude-code","problems":[]}
+{"key":"clutch|verb","sourceHash":"236f06b697a57147","model":"claude-code","problems":[]}
+{"key":"clutch|noun","sourceHash":"99d27cb0237d5f95","model":"claude-code","problems":[]}
+{"key":"aesthetic|adjective","sourceHash":"da748d6c91b13631","model":"claude-code","problems":[{"key":"aesthetic|adjective","gloss":"relating to beauty","kind":"example_mismatch","note":"\"The new park is both useful and highly aesthetic\" is unnatural: aesthetic is rarely used predicatively with 'highly' to mean 'beautiful'. Replace with a natural attributive use, e.g. 'The design has little aesthetic appeal.' or 'aesthetic judgements'."}]}
+{"key":"amateur|noun","sourceHash":"05b2b216e0372165","model":"claude-code","problems":[]}
+{"key":"amateur|adjective","sourceHash":"dcae6da8e71fbfdb","model":"claude-code","problems":[]}
+{"key":"saloon|noun","sourceHash":"c2413f6cf62003d0","model":"claude-code","problems":[]}
+{"key":"anchor|verb","sourceHash":"0817c5ab8c439e39","model":"claude-code","problems":[{"key":"anchor|verb","gloss":null,"kind":"missing_core","note":"Add the common physical sense 'fix firmly in place' (anchor the tent to the ground, shelves anchored to the wall), which learners translate differently from 'base firmly on'; at maxMeanings, drop 'present a news programme' (mainly American, less frequent)."}]}
+{"key":"intellect|noun","sourceHash":"2ea0204f67878629","model":"claude-code","problems":[]}
+{"key":"retrace|verb","sourceHash":"4db4ac54d031b796","model":"claude-code","problems":[]}
+{"key":"suspension|noun","sourceHash":"1c7dbcbbb8330019","model":"claude-code","problems":[]}
+{"key":"descent|noun","sourceHash":"27e8fceccbb256aa","model":"claude-code","problems":[]}
+{"key":"intuition|noun","sourceHash":"703e368340d2eea0","model":"claude-code","problems":[]}
+{"key":"bulky|adjective","sourceHash":"e92a7afb0b7e37fe","model":"claude-code","problems":[]}
+{"key":"flask|noun","sourceHash":"43891aca5a67de4f","model":"claude-code","problems":[]}
+{"key":"fuse|verb","sourceHash":"6ff011d350fa8c30","model":"claude-code","problems":[]}
+{"key":"purity|noun","sourceHash":"909eb624a4385d35","model":"claude-code","problems":[]}
+{"key":"sprout|verb","sourceHash":"e925edf6be7e1c2a","model":"claude-code","problems":[]}
+{"key":"sprout|noun","sourceHash":"d66fc473bb4bb0d3","model":"claude-code","problems":[]}
+{"key":"wicked|adjective","sourceHash":"e10a81994f2d9ff1","model":"claude-code","problems":[]}
+{"key":"aesthetic|adjective","sourceHash":"bf56f1239928c006","model":"claude-code","problems":[]}
+{"key":"anchor|verb","sourceHash":"1bcea8dfd6db469b","model":"claude-code","problems":[]}
+{"key":"naive|adjective","sourceHash":"f84c31d7380d71e1","model":"claude-code","problems":[]}
